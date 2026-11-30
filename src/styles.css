@@ -5440,3 +5440,5 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .mnav-thumb.icon .mega-tile-icon svg { width: 22px; height: 22px; }
 .mnav-machines .mnav-links { margin-top: 6px; }
 @media (max-width: 1280px) { .mega-tiles.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* menus never run past the bottom of short screens: the panel scrolls */
+.mega { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; }
