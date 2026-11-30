@@ -10,9 +10,10 @@ const hasMenu = (n) => !!(n.series || n.tiles);
 /* Lowest price in a collection, for a tile's "From $". */
 const fromPrice = (key) => { const c = collections[key]; const list = c ? products.filter((p) => c.filter(p) && p.available !== false) : []; return list.length ? Math.min(...list.map((p) => p.price)) : null; };
 /** The one action of a menu (bottom of "More"): the booking popup ("book"), a call, or a page. */
-function MenuAction({ action: [label, to], onDone }) {
-  if (to === "book") return <button type="button" className="mega-help" onClick={() => { onDone(); openPopup("book"); }}>{t(label)}</button>;
-  return <Go url={to} className="mega-help" onClick={onDone}>{t(label)}</Go>;
+function MenuAction({ action: [label, to], onDone, soft }) {
+  const cls = soft ? "mnav-soft" : "mega-help";
+  if (to === "book") return <button type="button" className={cls} onClick={() => { onDone(); openPopup("book"); }}>{t(label)}</button>;
+  return <Go url={to} className={cls} onClick={onDone}>{t(label)}</Go>;
 }
 /** The picture of a menu tile: a product's photo, a store image or an icon (one style per menu). */
 function TileArt({ tile, size = 800 }) {
@@ -235,7 +236,7 @@ export function Header({ path }) {
                         const from = tile.from ? fromPrice(tile.from) : null;
                         return (
                           <article key={tile.title}>
-                            <Go url={tile.to} className="mnav-row">
+                            <Go url={tile.to} className="mnav-row" onClick={() => setMobile(false)}>
                               <span className={`mnav-thumb${tile.icon ? " icon" : ""}`}><TileArt tile={tile} size={200} /></span>
                               <span className="mnav-text"><b>{t(tile.title)}</b><em>{t(tile.desc)}</em></span>
                               {from != null && <strong>{tf("From {price}", { price: usd(from).replace(".00", "") })}</strong>}
@@ -243,7 +244,8 @@ export function Header({ path }) {
                           </article>
                         );
                       })}
-                      <div className="mnav-links">{n.more.map(([label, url]) => <Go key={label} url={url}>{t(label)}<Icon name="chevron" size={14} /></Go>)}</div>
+                      <div className="mnav-links">{n.more.map(([label, url]) => <Go key={label} url={url} onClick={() => setMobile(false)}>{t(label)}<Icon name="chevron" size={14} /></Go>)}</div>
+                      {n.action && <MenuAction action={n.action} onDone={() => setMobile(false)} soft />}
                     </div>
                   )}
                 </details>

@@ -74,7 +74,7 @@ export const nav = [
     tiles: [
       { title: "Acrylic Sheets", to: "/collections/acrylic", desc: "Frosted, translucent, glitter and mirror", image: "material-acrylic.webp", from: "acrylic" },
       { title: "Leatherette", to: "/collections/leatherette", desc: "Heat-activated sheets for patches and gifts", image: "material-leather.webp", from: "leatherette" },
-      { title: "Material settings", to: "/wiki", desc: "Speed and power guides for each material", image: "home-project-walnut-mountain-wall.webp" },
+      { title: "Material settings", to: "/wiki/materials", desc: "Speed and power guides for each material", image: "home-project-walnut-mountain-wall.webp" },
     ],
     more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
     action: ["Shop all materials", "/collections/materials"],
@@ -87,7 +87,7 @@ export const nav = [
       { title: "Book a free call", to: "/pages/sales-consultation", desc: "30 minutes with a U.S.-based laser expert", icon: "calendar" },
       { title: "Product Knowledge Base", to: "/wiki", desc: "Setup, fixes, manuals and downloads", icon: "search" },
       { title: "Contact Support", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Open a ticket with our tech team", icon: "headset" },
-      { title: "1-on-1 Support", to: "/products/engineer-1-on-1-training-support", desc: "One hour on video with an engineer", icon: "user" },
+      { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "One hour on video with an engineer", icon: "user" },
     ],
     // Community and Contact used to be top-level items; they live here so the bar has room for "Find my machine".
     more: [["Financing", "/pages/financing"], ["Contact us", `${SITE}/pages/contact-us`], ["Community", `${SITE}/pages/laser-engraving-community`], ["Blogs", `${SITE}/blogs/topic`], ["Shipping Policy", `${SITE}/pages/shipping-policy`]],
