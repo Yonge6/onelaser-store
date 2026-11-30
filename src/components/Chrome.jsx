@@ -1,12 +1,26 @@
 import { useEffect, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
-import { asset, byHandle, go, img, products, frontImg } from "../lib.js";
+import { asset, byHandle, go, img, openPopup, products, frontImg } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
+import { collections, nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
 
-const hasMenu = (n) => !!(n.series || n.cards);
+const hasMenu = (n) => !!(n.series || n.tiles);
+/* Lowest price in a collection, for a tile's "From $". */
+const fromPrice = (key) => { const c = collections[key]; const list = c ? products.filter((p) => c.filter(p) && p.available !== false) : []; return list.length ? Math.min(...list.map((p) => p.price)) : null; };
+/** The one action of a menu (bottom of "More"): the booking popup ("book"), a call, or a page. */
+function MenuAction({ action: [label, to], onDone }) {
+  if (to === "book") return <button type="button" className="mega-help" onClick={() => { onDone(); openPopup("book"); }}>{t(label)}</button>;
+  return <Go url={to} className="mega-help" onClick={onDone}>{t(label)}</Go>;
+}
+/** The picture of a menu tile: a product's photo, a store image or an icon (one style per menu). */
+function TileArt({ tile, size = 800 }) {
+  if (tile.icon) return <span className="mega-tile-icon"><Icon name={tile.icon} size={34} /></span>;
+  if (tile.image) return <img className="mega-tile-cover" src={asset(tile.image)} alt="" />;
+  const p = byHandle[tile.product];
+  return p ? <img className="mega-tile-product" src={img(p.kind === "machine" ? frontImg(p) : p.images[0], size)} alt="" /> : null;
+}
 /** Internal store route or external official-site URL. */
 const Go = ({ url, children, ...rest }) => (/^(https?:|mailto:|tel:)/.test(url) ? <Link href={url} {...rest}>{children}</Link> : <Link to={url} {...rest}>{children}</Link>);
 
@@ -137,11 +151,27 @@ export function Header({ path }) {
                 </div>
               </div>
             ) : (
-              <div className="mega-cards">
-                {n.cards.map(([label, url, image]) => (
-                  <Go key={label} url={url} className="mega-card"><img src={img(image, 600)} alt="" /><span>{t(label)}<Icon name="chevron" size={18} /></span></Go>
-                ))}
-                <ul>{n.links.map(([label, url]) => <li key={label}><Go url={url}>{t(label)}<Icon name="chevron" size={14} /></Go></li>)}</ul>
+              <div className="mega-machines">
+                <div className={`mega-series mega-tiles n${n.tiles.length}`}>
+                  {n.tiles.map((tile) => {
+                    const from = tile.from ? fromPrice(tile.from) : null;
+                    return (
+                      <article key={tile.title}>
+                        <Go url={tile.to} className="mega-series-main">
+                          <span className={`mega-series-img${tile.icon ? " icon" : ""}`}><TileArt tile={tile} /></span>
+                          <b>{t(tile.title)}</b>
+                          <em>{t(tile.desc)}</em>
+                          {from != null && <strong>{tf("From {price}", { price: usd(from).replace(".00", "") })}</strong>}
+                        </Go>
+                      </article>
+                    );
+                  })}
+                </div>
+                <div className="mega-more">
+                  <p>{t("More")}</p>
+                  <ul>{n.more.map(([label, url]) => <li key={label}><Go url={url}>{t(label)}<Icon name="chevron" size={16} /></Go></li>)}</ul>
+                  {n.action && <MenuAction action={n.action} onDone={() => setOpen(null)} />}
+                </div>
               </div>
             )}
           </div>
@@ -200,8 +230,20 @@ export function Header({ path }) {
                       <button type="button" className="mnav-soft" onClick={openFinder}>{t("Help me choose")}</button>
                     </div>
                   ) : (
-                    <div className="mnav-links">
-                      {[...n.cards, ...n.links].map(([label, url]) => <Go key={label} url={url}>{t(label)}<Icon name="chevron" size={14} /></Go>)}
+                    <div className="mnav-machines">
+                      {n.tiles.map((tile) => {
+                        const from = tile.from ? fromPrice(tile.from) : null;
+                        return (
+                          <article key={tile.title}>
+                            <Go url={tile.to} className="mnav-row">
+                              <span className={`mnav-thumb${tile.icon ? " icon" : ""}`}><TileArt tile={tile} size={200} /></span>
+                              <span className="mnav-text"><b>{t(tile.title)}</b><em>{t(tile.desc)}</em></span>
+                              {from != null && <strong>{tf("From {price}", { price: usd(from).replace(".00", "") })}</strong>}
+                            </Go>
+                          </article>
+                        );
+                      })}
+                      <div className="mnav-links">{n.more.map(([label, url]) => <Go key={label} url={url}>{t(label)}<Icon name="chevron" size={14} /></Go>)}</div>
                     </div>
                   )}
                 </details>

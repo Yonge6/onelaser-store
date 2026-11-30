@@ -53,18 +53,45 @@ export const nav = [
     ],
     more: [["All laser machines", "/collections/machines"], ["Accessories", "/collections/accessories"], ["Compare machines", "/compare"]],
   },
-  { label: "Accessories", to: "/collections/accessories" },
-  { label: "Materials", to: "/collections/materials" },
+  /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
+     "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own
+     photo (product), a store image (image) or an icon (icon); "from" names the collection whose lowest price is shown. */
+  {
+    label: "Accessories", to: "/collections/accessories",
+    tiles: [
+      { title: "Rotary Attachments", to: "/collections/rotary", desc: "Tumblers, mugs and bottles", product: "piburn-omni-for-onelaser", from: "rotary" },
+      { title: "Fume Extractors", to: "/collections/fume", desc: "FiltraBox filters and systems", product: "filtrabox-compact-x", from: "fume" },
+      { title: "Lens, Mirrors & Tubes", to: "/collections/optics", desc: "Lenses, mirrors and laser tubes", product: "2-inch-focal-lens-laser-engraver", from: "optics" },
+      { title: "Chillers", to: "/collections/cooling", desc: "Cooling for glass-tube lasers", product: "onelaser-industrial-chiller-for-hydra-laser-engraver", from: "cooling" },
+      { title: "Expansion", to: "/collections/expansion", desc: "Riser base, conveyor and air assist", product: "onelaser-automatic-conveyor-feeder", from: "expansion" },
+      { title: "Software & Training", to: "/collections/software", desc: "LightBurn and 1-on-1 training", product: "lightburn-software-pro-license-key", from: "software" },
+    ],
+    more: [["All accessories", "/collections/accessories"], ["Materials", "/collections/materials"], ["Product Knowledge Base", "/wiki"]],
+    action: ["Not sure what fits? Ask an engineer", "book"],
+  },
+  {
+    label: "Materials", to: "/collections/materials",
+    tiles: [
+      { title: "Acrylic Sheets", to: "/collections/acrylic", desc: "Frosted, translucent, glitter and mirror", image: "material-acrylic.webp", from: "acrylic" },
+      { title: "Leatherette", to: "/collections/leatherette", desc: "Heat-activated sheets for patches and gifts", image: "material-leather.webp", from: "leatherette" },
+      { title: "Material settings", to: "/wiki", desc: "Speed and power guides for each material", image: "home-project-walnut-mountain-wall.webp" },
+    ],
+    more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
+    action: ["Shop all materials", "/collections/materials"],
+  },
   ...(saleOn ? [{ label: "Black Friday", to: "/collections/deals", hot: true }] : []),
   {
     label: "Support", to: "/pages/sales-consultation",
-    // Two picture cards plus a link list, as on 1laser.com.
-    cards: [
-      ["Book a free call", "/pages/sales-consultation", `${SITE}/cdn/shop/files/Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744`],
-      ["1-on-1 Support", `${SITE}/products/engineer-1-on-1-training-support`, `${SITE}/cdn/shop/files/1-on-1_training.png?v=1764920272`],
+    // Same card menu; four icon cards (one style for all), the rest of the old link list in "More".
+    tiles: [
+      { title: "Book a free call", to: "/pages/sales-consultation", desc: "30 minutes with a U.S.-based laser expert", icon: "calendar" },
+      { title: "Product Knowledge Base", to: "/wiki", desc: "Setup, fixes, manuals and downloads", icon: "search" },
+      { title: "Contact Support", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Open a ticket with our tech team", icon: "headset" },
+      { title: "1-on-1 Support", to: "/products/engineer-1-on-1-training-support", desc: "One hour on video with an engineer", icon: "user" },
     ],
     // Community and Contact used to be top-level items; they live here so the bar has room for "Find my machine".
-    links: [["Contact Support", "https://zohodesk.1laser.com/portal/en/newticket"], ["Contact us", `${SITE}/pages/contact-us`], ["Financing", "/pages/financing"], ["Community", `${SITE}/pages/laser-engraving-community`], ["Policy", `${SITE}/pages/shipping-policy`], ["Blogs", `${SITE}/blogs/topic`], ["Product Knowledge Base", "/wiki"]],
+    more: [["Financing", "/pages/financing"], ["Contact us", `${SITE}/pages/contact-us`], ["Community", `${SITE}/pages/laser-engraving-community`], ["Blogs", `${SITE}/blogs/topic`], ["Shipping Policy", `${SITE}/pages/shipping-policy`]],
+    action: ["Call 626 800 4130", "tel:+16268004130"],
   },
 ];
 export const contact = { phone: "626 800 4130", tel: "+16268004130", call: "/pages/sales-consultation" };
