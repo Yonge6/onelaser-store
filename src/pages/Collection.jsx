@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
-import { useCart } from "../cart.jsx";
 import { collections, newHandles, saleOn } from "../data/site.js";
-import { Icon, Link } from "../components/ui.jsx";
+import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
 
@@ -50,16 +49,8 @@ const TREE = [
 const thumb = (h) => products.find(collections[h]?.filter || (() => false))?.images[0];
 
 function Card({ product }) {
-  const { add } = useCart();
-  const [added, setAdded] = useState(false);
   const machine = product.kind === "machine";
-  const single = product.variants.length === 1;
   const to = `/products/${product.handle}`;
-  const addNow = () => {
-    add(product.handle, product.variants[0].id, 1);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1800);
-  };
   return (
     <article className="il-card">
       <Link to={to} className={`il-card-media${machine ? " front" : ""}`} tabIndex={-1} aria-hidden="true"><img src={img(machine ? frontImg(product) : product.images[0], 500)} alt="" loading="lazy" /></Link>
@@ -77,10 +68,10 @@ function Card({ product }) {
         <span className="il-price">{product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money(product.price)}{product.compareAt && <s>{money(product.compareAt)}</s>}</span>
         {!product.available ? (
           <button type="button" className="il-pill muted" disabled>{t("Notify me")}</button>
-        ) : machine || !single ? (
-          <Link to={to} className="il-pill">{machine ? t("Buy now") : t("Select options")}</Link>
+        ) : machine ? (
+          <Link to={to} className="il-pill">{t("Buy now")}</Link>
         ) : (
-          <button type="button" className={`il-pill${added ? " added" : ""}`} onClick={addNow} aria-live="polite">{added ? t("Added") : t("Add to cart")}</button>
+          <AddButton product={product} className="il-pill" drop="up" iconSize={15} />
         )}
       </div>
     </article>

@@ -6,7 +6,7 @@ import PayOptions, { QuoteDialog } from "../components/PayOptions.jsx";
 import { t, tf } from "../i18n.js";
 import { useCart } from "../cart.jsx";
 import { saleOn } from "../data/site.js";
-import { Icon, Link } from "../components/ui.jsx";
+import { AddButton, Icon, Link } from "../components/ui.jsx";
 
 /* Cart after the Insta360 Store cart (store.insta360.com/cart, checked again 2026-11-19 at 1440):
    gray page, "Shopping cart" title, left column of white cards (delivery note, then each item with a tick box,
@@ -139,7 +139,6 @@ export function OfferGate() {
 const picture = (p, v) => (p.kind === "machine" ? frontImg(p) : v?.image || p.images[0]);
 
 function Suggestions({ exclude = [] }) {
-  const { add } = useCart();
   const list = SUGGEST.filter((h) => !exclude.includes(h)).map((h) => byHandle[h]).filter(Boolean).slice(0, 4);
   return (
     <section className="ic-more">
@@ -149,8 +148,8 @@ function Suggestions({ exclude = [] }) {
           <li key={p.handle}>
             <Link to={`/products/${p.handle}`} className="ic-more-img"><img src={img(p.images[0], 400)} alt="" loading="lazy" /></Link>
             <h3><Link to={`/products/${p.handle}`}>{p.name}</Link></h3>
-            <p><b>{money(p.price)}</b>{p.compareAt > p.price && <s>{money(p.compareAt)}</s>}</p>
-            <button type="button" className="ic-more-add" onClick={() => add(p.handle, p.variants[0].id)}><Icon name="cart" size={16} />{t("Add to cart")}</button>
+            <p><b>{p.priceVaries ? tf("From {price}", { price: money(p.price) }) : money(p.price)}</b>{p.compareAt > p.price && <s>{money(p.compareAt)}</s>}</p>
+            <AddButton product={p} className="ic-more-add" drop="up" />
           </li>
         ))}
       </ul>

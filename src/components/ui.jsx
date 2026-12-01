@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, money } from "../lib.js";
 import { useCart } from "../cart.jsx";
@@ -218,17 +219,28 @@ export function Rail({ children, label, className = "" }) {
   );
 }
 
-/** Add-to-cart button that stays on the page. One option: adds straight away. Several options (power, bundle, size…): opens a
-    small list above (or below) the button so the shopper picks one first. Confirms with "Added" for a moment. */
+/** Add-to-cart button that stays on the page. One option: adds straight away. Several options (colour, size, model…): opens a
+    small list above (or below) the button so the shopper picks one first; on phones the list is a sheet from the bottom of the
+    screen, so a card in a swipe row or at the screen edge can't cut it off. Confirms with "Added" for a moment. */
+const PHONE = "(max-width: 760px)";
 export function AddButton({ product, className = "", drop = "up", iconSize = 16 }) {
   const { add } = useCart();
   const [open, setOpen] = useState(false);
   const [added, setAdded] = useState(false);
+  const [side, setSide] = useState("");
   const box = useRef(null);
+  const menu = useRef(null);
   const many = product.variants.length > 1;
+  const sheet = open && typeof window !== "undefined" && window.matchMedia(PHONE).matches;
   useEffect(() => {
     if (!open) return undefined;
-    const away = (e) => { if (!box.current?.contains(e.target)) setOpen(false); };
+    const r = box.current?.getBoundingClientRect();
+    // Open toward the side with room (below the sticky header), and keep it inside the screen's right edge.
+    const top = Math.max(0, document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0);
+    const room = (up) => (up ? r.top - top - 10 : window.innerHeight - r.bottom - 10);
+    const up = drop === "up" ? room(true) >= 300 || room(true) > room(false) : !(room(false) < 300 && room(true) > room(false));
+    setSide(r ? `${up ? " up" : " down"}${r.left + 296 > window.innerWidth ? " end" : ""}` : "");
+    const away = (e) => { if (!box.current?.contains(e.target) && !menu.current?.contains(e.target)) setOpen(false); };
     const key = (e) => e.key === "Escape" && setOpen(false);
     document.addEventListener("mousedown", away);
     window.addEventListener("keydown", key);
@@ -240,23 +252,31 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
     setTimeout(() => setAdded(false), 1800);
   };
   const click = () => (many ? setOpen((o) => !o) : put(product.variants.find((v) => v.available) || product.variants[0]));
+  const list = (
+    <span className="addbtn-menu" role="listbox" aria-label={t("Choose an option")} ref={menu}>
+      <b>{sheet ? product.name : t("Choose an option")}</b>
+      {product.variants.map((v) => (
+        <button key={v.id} type="button" role="option" aria-selected="false" disabled={!v.available} onClick={() => put(v)}>
+          <span>{v.title || product.name}</span>
+          <em>{v.available ? <>{usd(v.price).replace(".00", "")}{v.compareAt > v.price && <s>{usd(v.compareAt).replace(".00", "")}</s>}</> : t("Sold out")}</em>
+          {v.available && <i aria-hidden="true"><Icon name="cart" size={15} /></i>}
+        </button>
+      ))}
+    </span>
+  );
   return (
-    <span className={`addbtn${open ? " open" : ""} ${drop}`} ref={box}>
+    <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
       <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
         {added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
-      {open && (
-        <span className="addbtn-menu" role="listbox" aria-label={t("Choose an option")}>
-          <b>{t("Choose an option")}</b>
-          {product.variants.map((v) => (
-            <button key={v.id} type="button" role="option" aria-selected="false" disabled={!v.available} onClick={() => put(v)}>
-              <span>{v.title || product.name}</span>
-              <em>{v.available ? <>{usd(v.price).replace(".00", "")}{v.compareAt > v.price && <s>{usd(v.compareAt).replace(".00", "")}</s>}</> : t("Sold out")}</em>
-              {v.available && <i aria-hidden="true"><Icon name="cart" size={15} /></i>}
-            </button>
-          ))}
-        </span>
-      )}
+      {open && !sheet && list}
+      {sheet && createPortal(
+        <div className="addbtn-sheet" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+          <div className="addbtn-sheet-box">
+            {list}
+            <button type="button" className="addbtn-close" aria-label={t("Close")} onClick={() => setOpen(false)}>×</button>
+          </div>
+        </div>, document.body)}
     </span>
   );
 }

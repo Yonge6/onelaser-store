@@ -3,7 +3,7 @@ import { t, tf, tx } from "../i18n.js";
 import { byHandle, frontImg, go, img, machines, popupLink, products } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { addOns, faq, promo } from "../data/site.js";
-import { Icon, Link, usd } from "../components/ui.jsx";
+import { AddButton, Icon, Link, usd } from "../components/ui.jsx";
 import stories from "../data/stories.json";
 import Story, { Look } from "../components/Story.jsx";
 import Glance from "../components/Glance.jsx";
@@ -70,7 +70,6 @@ export default function Product({ handle }) {
   const qty = 1;
   const [details, setDetails] = useState(null);
   const [active, setActive] = useState("overview");
-  const [added, setAdded] = useState(null);
   useEffect(() => {
     setVariantId(null); setPhoto(0); setAllSpecs(false); setDetails(null); setActive("specs");
   }, [handle]);
@@ -305,8 +304,7 @@ export default function Product({ handle }) {
                 <Link to={`/products/${a.handle}`}><img src={img(a.images[0], 600)} alt="" loading="lazy" /><b>{a.name}</b></Link>
                 <p>{a.variants.length > 1 ? tf("From {price}", { price: usd(a.price) }) : usd(a.price)}</p>
                 {!a.available ? <button type="button" disabled>{t("Out of stock")}</button>
-                  : a.variants.length > 1 ? <Link to={`/products/${a.handle}`} className="btn">{t("Select options")}</Link>
-                  : <button type="button" onClick={() => { add(a.handle, a.variants[0].id, 1); setAdded(a.handle); }}>{added === a.handle ? t("Added") : t("Add to cart")}</button>}
+                  : <AddButton product={a} drop="up" />}
               </article>
             ))}
           </div>
