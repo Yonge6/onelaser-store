@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
-import { img, money } from "../lib.js";
+import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
 
 export const Link = ({ to, href, children, ...rest }) =>
@@ -230,6 +230,7 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
   const [side, setSide] = useState("");
   const box = useRef(null);
   const menu = useRef(null);
+  const sheetRef = useRef(null);
   const many = product.variants.length > 1;
   const sheet = open && typeof window !== "undefined" && window.matchMedia(PHONE).matches;
   useEffect(() => {
@@ -241,11 +242,15 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
     const up = drop === "up" ? room(true) >= 300 || room(true) > room(false) : !(room(false) < 300 && room(true) > room(false));
     setSide(r ? `${up ? " up" : " down"}${r.left + 296 > window.innerWidth ? " end" : ""}` : "");
     const away = (e) => { if (!box.current?.contains(e.target) && !menu.current?.contains(e.target)) setOpen(false); };
-    const key = (e) => e.key === "Escape" && setOpen(false);
+    // Esc closes only this list, not a dialog it sits in (the assistant, the machine finder).
+    const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); setOpen(false); } };
     document.addEventListener("mousedown", away);
-    window.addEventListener("keydown", key);
-    return () => { document.removeEventListener("mousedown", away); window.removeEventListener("keydown", key); };
+    document.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("mousedown", away); document.removeEventListener("keydown", key, true); };
   }, [open]);
+  // The phone sheet is a dialog of its own: it takes focus and holds the page still behind it.
+  useFocusTrap(sheetRef, sheet);
+  useEffect(() => (sheet ? lockScroll() : undefined), [sheet]);
   const put = (v) => {
     add(product.handle, v.id, 1);
     setOpen(false); setAdded(true);
@@ -271,7 +276,7 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
       </button>
       {open && !sheet && list}
       {sheet && createPortal(
-        <div className="addbtn-sheet" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+        <div className="addbtn-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={product.name} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
           <div className="addbtn-sheet-box">
             {list}
             <button type="button" className="addbtn-close" aria-label={t("Close")} onClick={() => setOpen(false)}>×</button>
