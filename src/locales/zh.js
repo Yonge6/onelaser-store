@@ -1884,9 +1884,9 @@ export default {
   "Added to your cart.": "已加入购物车。",
   "View cart": "查看购物车",
   "This item could not be added to the cart.": "这件商品没能加入购物车。",
-  "We could not confirm this item was added. Check your cart before adding it again.": "没能确认这件商品是否已加入。再次添加前请先看一下购物车。",
-  "You can ask to return a machine within 30 days of delivery. Conditions and fees apply: read our Refund Policy for the details before you order.": "收货后 30 天内可以申请退货。退货有条件和费用，下单前请先看退款政策里的具体说明。",
+  "We couldn't confirm this was added. Check your cart before adding again.": "没能确认这件商品是否已加入。再次添加前请先看一下购物车。",
+  "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "收货后 30 天内可以申请退货。退货有条件和费用，下单前请先看退款政策里的具体说明。",
   "30-day returns. Conditions and fees apply.": "30 天内可退货，有条件和费用。",
   "30-day returns, with conditions": "30 天退货，有条件",
-  "Read the Refund Policy before you order: conditions and fees apply to returns.": "下单前请先看退款政策：退货有条件和费用。",
+  "Check our Refund Policy first: conditions and fees apply.": "下单前请先看退款政策：退货有条件和费用。",
 };

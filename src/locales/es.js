@@ -1884,9 +1884,9 @@ export default {
   "Added to your cart.": "Añadido al carrito.",
   "View cart": "Ver carrito",
   "This item could not be added to the cart.": "No se pudo añadir este artículo al carrito.",
-  "We could not confirm this item was added. Check your cart before adding it again.": "No pudimos confirmar que se añadió este artículo. Revisa tu carrito antes de añadirlo otra vez.",
-  "You can ask to return a machine within 30 days of delivery. Conditions and fees apply: read our Refund Policy for the details before you order.": "Puedes solicitar la devolución de una máquina dentro de los 30 días posteriores a la entrega. Se aplican condiciones y cargos: lee nuestra Política de reembolso antes de hacer el pedido.",
+  "We couldn't confirm this was added. Check your cart before adding again.": "No pudimos confirmar que se añadió este artículo. Revisa tu carrito antes de añadirlo otra vez.",
+  "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "Puedes solicitar la devolución de una máquina dentro de los 30 días posteriores a la entrega. Se aplican condiciones y cargos: lee nuestra Política de reembolso antes de hacer el pedido.",
   "30-day returns. Conditions and fees apply.": "Devoluciones en 30 días. Se aplican condiciones y cargos.",
   "30-day returns, with conditions": "Devoluciones en 30 días, con condiciones",
-  "Read the Refund Policy before you order: conditions and fees apply to returns.": "Lee la Política de reembolso antes de hacer el pedido: las devoluciones tienen condiciones y cargos.",
+  "Check our Refund Policy first: conditions and fees apply.": "Lee la Política de reembolso antes de hacer el pedido: las devoluciones tienen condiciones y cargos.",
 };

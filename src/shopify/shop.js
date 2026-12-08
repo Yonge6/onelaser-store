@@ -119,10 +119,10 @@ export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";
    payment processing fee plus round-trip shipping. Put a figure back only once the store says one thing
    (scripts/shopify-theme.mjs refuses a percentage or "restocking" in the drawn pages until then). */
 export const SHOP_COPY = {
-  returnsAnswer: "You can ask to return a machine within 30 days of delivery. Conditions and fees apply: read our Refund Policy for the details before you order.",
+  returnsAnswer: "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.",
   returnsPromise: "30-day returns. Conditions and fees apply.",
   returnsHead: "30-day returns, with conditions",
-  returnsOrder: "Read the Refund Policy before you order: conditions and fees apply to returns.",
+  returnsOrder: "Check our Refund Policy first: conditions and fees apply.",
   // the finder's result: there is no written-quote form in the store, so it offers the real booking page instead
   finderLead: "Talk it through with a laser expert before you decide.",
 };

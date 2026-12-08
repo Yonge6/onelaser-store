@@ -1884,9 +1884,9 @@ export default {
   "Added to your cart.": "In den Warenkorb gelegt.",
   "View cart": "Warenkorb ansehen",
   "This item could not be added to the cart.": "Dieser Artikel konnte nicht in den Warenkorb gelegt werden.",
-  "We could not confirm this item was added. Check your cart before adding it again.": "Wir konnten nicht bestätigen, dass der Artikel hinzugefügt wurde. Prüfen Sie Ihren Warenkorb, bevor Sie ihn erneut hinzufügen.",
-  "You can ask to return a machine within 30 days of delivery. Conditions and fees apply: read our Refund Policy for the details before you order.": "Sie können innerhalb von 30 Tagen nach Lieferung die Rückgabe einer Maschine beantragen. Es gelten Bedingungen und Gebühren: Lesen Sie vor der Bestellung unsere Rückerstattungsrichtlinie.",
+  "We couldn't confirm this was added. Check your cart before adding again.": "Wir konnten nicht bestätigen, dass der Artikel hinzugefügt wurde. Prüfen Sie Ihren Warenkorb, bevor Sie ihn erneut hinzufügen.",
+  "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "Sie können innerhalb von 30 Tagen nach Lieferung die Rückgabe einer Maschine beantragen. Es gelten Bedingungen und Gebühren: Lesen Sie vor der Bestellung unsere Rückerstattungsrichtlinie.",
   "30-day returns. Conditions and fees apply.": "30 Tage Rückgabe. Es gelten Bedingungen und Gebühren.",
   "30-day returns, with conditions": "30 Tage Rückgabe, mit Bedingungen",
-  "Read the Refund Policy before you order: conditions and fees apply to returns.": "Lesen Sie vor der Bestellung die Rückerstattungsrichtlinie: Für Rückgaben gelten Bedingungen und Gebühren.",
+  "Check our Refund Policy first: conditions and fees apply.": "Lesen Sie vor der Bestellung die Rückerstattungsrichtlinie: Für Rückgaben gelten Bedingungen und Gebühren.",
 };

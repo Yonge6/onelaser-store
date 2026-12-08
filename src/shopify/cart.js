@@ -9,7 +9,7 @@ const subs = new Set();
 const emit = () => subs.forEach((f) => f());
 const json = { Accept: "application/json", "Content-Type": "application/json" };
 const FAILED = "This item could not be added to the cart.";
-const UNSURE = "We could not confirm this item was added. Check your cart before adding it again.";
+const UNSURE = "We couldn't confirm this was added. Check your cart before adding again.";
 /* How many of each option the cart holds (option id → quantity), as last read from the store; null when not known.
    Only used to tell whether an add went through when the store's answer to it never arrived. */
 const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };

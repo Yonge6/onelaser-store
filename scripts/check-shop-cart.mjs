@@ -54,7 +54,7 @@ const cartOf = (q) => answer(true, { item_count: q, items: q ? [{ variant_id: 1,
 const lost = new Error("Failed to fetch"); // the request went out, its answer never came back
 const ADDED = "Added to your cart.";
 const FAILED = "This item could not be added to the cart.";
-const UNSURE = "We could not confirm this item was added. Check your cart before adding it again.";
+const UNSURE = "We couldn't confirm this was added. Check your cart before adding again.";
 const timeout = answer(false, {}, 504); // the store's servers answered with an error; the add may have gone through
 // the cart starts empty (window.__OS26__.cart.lines); each case goes on from the cart the case before it read
 await run("store added it, count refresh fails", { add: answer(true, {}), cart: new Error("offline") }, { ok: true, toast: ADDED });

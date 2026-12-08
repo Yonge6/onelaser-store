@@ -1884,9 +1884,9 @@ export default {
   "Added to your cart.": "カートに追加しました。",
   "View cart": "カートを見る",
   "This item could not be added to the cart.": "この商品をカートに追加できませんでした。",
-  "We could not confirm this item was added. Check your cart before adding it again.": "この商品が追加されたか確認できませんでした。もう一度追加する前にカートをご確認ください。",
-  "You can ask to return a machine within 30 days of delivery. Conditions and fees apply: read our Refund Policy for the details before you order.": "お届けから30日以内であれば返品を申請できます。返品には条件と費用があります。ご注文前に返金ポリシーで詳細をご確認ください。",
+  "We couldn't confirm this was added. Check your cart before adding again.": "この商品が追加されたか確認できませんでした。もう一度追加する前にカートをご確認ください。",
+  "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "お届けから30日以内であれば返品を申請できます。返品には条件と費用があります。ご注文前に返金ポリシーで詳細をご確認ください。",
   "30-day returns. Conditions and fees apply.": "30日以内の返品に対応。条件と費用があります。",
   "30-day returns, with conditions": "30日以内の返品（条件あり）",
-  "Read the Refund Policy before you order: conditions and fees apply to returns.": "ご注文前に返金ポリシーをご確認ください。返品には条件と費用があります。",
+  "Check our Refund Policy first: conditions and fees apply.": "ご注文前に返金ポリシーをご確認ください。返品には条件と費用があります。",
 };
