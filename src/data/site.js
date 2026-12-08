@@ -1,6 +1,6 @@
 // Editable store content: promo, navigation, homepage sections.
 // Copy and offers follow www.1laser.com as of 2026-11-16.
-import { SHOP, SHOP_PROMO } from "../shopify/shop.js";
+import { SHOP, SHOP_COPY, SHOP_PROMO } from "../shopify/shop.js";
 
 const blackFriday = {
   label: "Black Friday deals · Ends Cyber Monday, Nov 30",
@@ -313,7 +313,7 @@ export const homeProofSources = [
 export const homeFaq = [
   ["Which machine is right for me?", "Tap “Find my machine” at the top of any page and answer six quick questions, compare every model side by side, or book a call with a OneLaser engineer."],
   ["What warranty is included?", "X Series (XRF, XT) and Hydra: 3-year mechanical parts, 2-year electrical components, 1-year optics and laser source. Cobra: 1-year mechanical and electrical (optical lenses not covered). VertiGo: 1-year mechanical and electrical, 6-month laser source, 1-month lens and mirror."],
-  ["Can I return a machine?", "OneLaser offers 30-day easy returns. See the Refund Policy on 1laser.com for conditions."],
+  ["Can I return a machine?", SHOP ? SHOP_COPY.returnsAnswer : "OneLaser offers 30-day easy returns. See the Refund Policy on 1laser.com for conditions."],
   ["Is financing available?", "Yes. OneLaser works with Shop Pay Installments, Affirm and ClickLease. Rates and terms depend on the lender's approval."],
   ["Which software does it work with?", "OneLaser machines work with LightBurn, MakerBoost AI and RDWorks on Windows and macOS."],
   ["How does support work after I buy?", "You talk to U.S.-based support engineers by phone, email or a support ticket. Contact them from the Support page."],

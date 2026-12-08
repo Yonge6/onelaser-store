@@ -107,6 +107,18 @@ export const SHOP_PROMO = {
 };
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
 export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";
+/* Wording used only inside the theme, where it must match what the store really does.
+   Returns: figures from 1laser.com/policies/refund-policy (read 2026-12-08): claims within 30 days of delivery, a 25%
+   restocking fee on returns that are not for damage or defects, shipping not refunded, no returns on leased or
+   financed equipment. Update these lines when that policy changes. */
+export const SHOP_COPY = {
+  returnsAnswer: "You can return a machine within 30 days of delivery under our Refund Policy. Returns that are not for damage or defects carry a 25% restocking fee, shipping costs are not refunded, and leased or financed equipment cannot be returned.",
+  returnsPromise: "30-day returns. Conditions and fees apply.",
+  returnsHead: "30-day returns, with conditions",
+  returnsOrder: "Returns apply to machines paid in full. Leased or financed equipment cannot be returned.",
+  // the finder's result: there is no written-quote form in the store, so it offers the real booking page instead
+  finderLead: "Talk it through with a laser expert before you decide.",
+};
 /** Added to the payment estimate inside the theme. */
 export const CREDIT_NOTE = " Subject to credit approval.";
 

@@ -4,7 +4,7 @@ import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTr
 import { contact, footer, heroSlides, homeFaq, homeProof, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans, homeProofSources } from "../data/site.js";
 import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
-import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER } from "../shopify/shop.js";
+import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
 
 /* A page has one main heading. In the preview each slide title is one (only one slide shows at a time); inside the theme
    the page gets a single heading of its own (HOME_H1) and the slide titles are sub-headings. */
@@ -364,9 +364,9 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
   } else if (kind === "returns") {
     body = (
       <>
-        <Head title={t("Use it on real jobs first")} />
+        <Head title={SHOP ? SHOP_COPY.returnsHead : t("Use it on real jobs first")} />
         <ol className="tdlg-steps">
-          <li><b>1</b><span><strong>{t("Order your machine")}</strong><small>{t("Pay in full, or spread the cost with financing.")}</small></span></li>
+          <li><b>1</b><span><strong>{t("Order your machine")}</strong><small>{SHOP ? SHOP_COPY.returnsOrder : t("Pay in full, or spread the cost with financing.")}</small></span></li>
           <li><b>2</b><span><strong>{t("Put it to work")}</strong><small>{t("Run real jobs on your own materials.")}</small></span></li>
           <li><b>3</b><span><strong>{t("Not right? Return it within 30 days")}</strong><small>{t(faqText("Can I return"))}</small></span></li>
         </ol>
@@ -604,7 +604,7 @@ export function ReviewsDialog({ onClose }) {
 /* spec-plate labels per promise: [section code, figure] */
 const PROMISE_SPEC = { returns: ["Returns", "30 days"], warranty: ["Warranty", "3·2·1"], support: ["Support", "U.S."], training: ["Training", "1:1"] };
 const PROMISES = [ // [icon, worry, promise, link label, dialog]
-  ["refresh", "Picked the wrong one?", "30-day returns. Try it on real jobs first.", "Refund policy", "returns"],
+  ["refresh", "Picked the wrong one?", SHOP ? SHOP_COPY.returnsPromise : "30-day returns. Try it on real jobs first.", "Refund policy", "returns"],
   ["shield", "Something breaks?", "3-2-1 warranty on X Series and Hydra: 3 years mechanical, 2 electrical, 1 optics and laser source.", "Warranty policy", "warranty"],
   ["headset", "Stuck on a job?", "Talk directly with U.S.-based support engineers.", "Contact support", "support"],
   ["user", "First laser?", "Book a 1-hour, one-on-one video session with an engineer.", "1-on-1 training", "training"],

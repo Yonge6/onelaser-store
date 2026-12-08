@@ -59,7 +59,14 @@ if (view) {
 
 const el = document.getElementById("os26-root");
 if (el) {
+  /* The page was drawn ahead of time and is usable before this script arrives. Whatever the visitor already typed there
+     (the newsletter e-mail) and where the cursor was is carried over to the live page. */
+  const typed = [...el.querySelectorAll("input[name]:not([type=hidden]), textarea[name], select[name]")].filter((f) => f.value).map((f) => [f.name, f.value]);
+  const active = document.activeElement;
+  const focus = active && el.contains(active) && active.name ? [active.name, active.selectionStart, active.selectionEnd] : null;
   const root = createRoot(el);
   flushSync(() => root.render(<ShopApp />)); // in one go, so the pre-rendered page is swapped without a blank frame
+  for (const [name, value] of typed) { const f = el.querySelector(`[name="${CSS.escape(name)}"]`); if (f && !f.value) f.value = value; }
+  if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
   document.documentElement.classList.add("os26-on");
 }

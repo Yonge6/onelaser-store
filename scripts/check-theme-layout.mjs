@@ -45,4 +45,10 @@ if (missing.length || stale.length) {
   if (stale.length) console.error(`DROPPED lists items that os26.liquid loads after all, or that are not in LIVE:\n  ${stale.join("\n  ")}\nRemove them from DROPPED.`);
   process.exit(1);
 }
+/* Hand-written theme files print a product's price and compare-at price from the same (cheapest) option, like the page
+   script does. product.price with product.compare_at_price can pair the price of one option with the old price of another. */
+import { readdirSync } from "node:fs";
+const paired = ["sections", "snippets", "layout"].flatMap((d) => readdirSync(`shopify-theme/${d}`).map((f) => `shopify-theme/${d}/${f}`))
+  .filter((f) => /\bp\.compare_at_price\b/.test(readFileSync(f, "utf8")));
+if (paired.length) { console.error(`These theme files use p.compare_at_price:\n  ${paired.join("\n  ")}\nUse the cheapest option instead: {%- assign v = p.variants | sort: 'price' | first -%}, then v.price and v.compare_at_price (see snippets/os26-card-price.liquid).`); process.exit(1); }
 console.log(`theme layout: ${LIVE.length - Object.keys(DROPPED).length} live hooks carried over, ${Object.keys(DROPPED).length} left out with a reason`);

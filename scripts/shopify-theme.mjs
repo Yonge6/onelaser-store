@@ -43,10 +43,11 @@ if (!during.saleOn || after.saleOn) throw new Error("theme build: the campaign e
    looks like Liquid is wrapped in raw. */
 const raw = (html) => (/\{\{|\{%/.test(html) ? `{% raw %}${html}{% endraw %}` : html);
 const liquid = (html) => html
-  .split(/(@@ASSET:[^@]+@@|<p class="ih-card-price" data-os26-price="[^"]+" data-os26-kind="[^"]+"><\/p>)/)
+  .split(/(@@ASSET:[^@]+@@\??|<p class="ih-card-price" data-os26-price="[^"]+" data-os26-kind="[^"]+"><\/p>)/)
   .map((part) => {
-    const asset = /^@@ASSET:([^@]+)@@$/.exec(part);
-    if (asset) return `{{ '${asset[1]}' | asset_url }}`;
+    // asset_url already carries "?v=…", so a size added after it ("?width=700") continues with "&"
+    const asset = /^@@ASSET:([^@]+)@@(\?)?$/.exec(part);
+    if (asset) return `{{ '${asset[1]}' | asset_url }}${asset[2] ? "&amp;" : ""}`;
     const price = /data-os26-price="([^"]+)" data-os26-kind="([^"]+)"/.exec(part);
     if (price && part.startsWith("<p ")) return `{% render 'os26-card-price', p: all_products['${price[1]}'], machine: ${price[2] === "machine"} %}`;
     return raw(part);
@@ -78,6 +79,12 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}
 `);
+/* Wording of the design preview that must not reach the store: demo notices, the written-quote form that the store does not
+   have, and return promises the Refund Policy does not make. Checked in what the build produced (drawn pages and page script). */
+const BANNED = ["Design draft", "Email me a written quote", "Try it on real jobs first", "easy returns", "Easy Returns"];
+const shipped = [during, after].flatMap((d) => [d.home, d.header, d.headerHome, d.footer]).join("");
+const leaked = BANNED.filter((w) => shipped.includes(w));
+if (leaked.length) throw new Error(`theme build: the drawn pages still contain preview-only wording: ${leaked.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
 const stale = [during.home, after.home, during.headerHome, during.header, after.header, during.footer].join("").match(/\$\d[\d,.]*/g) || [];
 console.log(`pages drawn ahead of time; dollar figures left in the static drawing (must be campaign or policy copy, never a product price): ${[...new Set(stale)].join(" ") || "none"}`);
 

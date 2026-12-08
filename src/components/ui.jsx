@@ -260,9 +260,16 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
   // The phone sheet is a dialog of its own: it takes focus and holds the page still behind it.
   useFocusTrap(sheetRef, sheet);
   useEffect(() => (sheet ? lockScroll() : undefined), [sheet]);
-  const put = (v) => {
-    add(product.handle, v.id, 1);
-    setOpen(false); setAdded(true);
+  const [busy, setBusy] = useState(false);
+  /* "Added" shows only once the cart has taken the item. The preview's own cart answers at once (nothing returned);
+     the store's cart answers true or false after its request (shopify/cart.js). */
+  const put = async (v) => {
+    setOpen(false); setBusy(true);
+    let ok;
+    try { ok = await add(product.handle, v.id, 1); } catch { ok = false; }
+    setBusy(false);
+    if (ok === false) return;
+    setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
   const click = () => (many ? setOpen((o) => !o) : put(product.variants.find((v) => v.available) || product.variants[0]));
@@ -280,7 +287,7 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
   );
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
-      <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
+      <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available || busy} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
         {added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
       {open && !sheet && list}
