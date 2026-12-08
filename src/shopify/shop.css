@@ -4,3 +4,11 @@
 .os26-toast a { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
 /* App widgets (chat, rewards) stay below the redesign's own dialogs. */
 #os26-root { min-height: 100vh; }
+
+/* Christmas slide on phones: the picture is very wide (machines on the right), so the copy gets the top of the slide on the
+   campaign's dark green and the machines sit below it, instead of the copy lying across the machines. */
+@media (max-width: 860px) {
+  .ih-slide.os26-xmas { background: #0b2619; }
+  .ih-slide.os26-xmas > img { top: auto; height: 56%; object-position: 76% 50%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%); mask-image: linear-gradient(180deg, transparent 0, #000 26%); }
+  .ih-slide.os26-xmas::after { background: none; }
+}

@@ -52,7 +52,9 @@ export const ownPath = (href) => (href && href.startsWith(OWN) ? href.slice(OWN.
 /* Theme assets live in one flat folder, so "front/cobra-8-front.webp" is stored as "os26-front-cobra-8-front.webp".
    While pre-rendering (no window) the name is left as a marker that the build turns into the theme's asset_url. */
 export const shopAssetName = (name) => `os26-${name.replace(/\//g, "-")}`;
-export const shopAsset = (name) => (W ? `${shopData().assets || ""}${shopAssetName(name)}` : `@@ASSET:${shopAssetName(name)}@@`);
+/* shopData().files gives each asset's address with its version (snippets/os26-assets.liquid, written by the build), so a
+   replaced picture is never served from an old cached copy. */
+export const shopAsset = (name) => { const n = shopAssetName(name); return W ? shopData().files?.[n] || `${shopData().assets || ""}${n}` : `@@ASSET:${n}@@`; };
 
 /* Prices, stock and options always come from the store. The bundled catalog only adds what the store does not hold
    (short names, one-line slogans, spec tables, series). live[handle] = { t, a, k, i, v: [[id, title, cents, compareCents, available]] }. */
@@ -96,7 +98,7 @@ export const SHOP_PROMO = {
   link: "/collections/deals",
   nav: "Christmas Sale",
   lineup: LINEUP,
-  slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday Pricing", text: "Up to $3,500 off OneLaser lasers.", image: LINEUP, to: "/collections/deals", cta: "Shop the deals", dark: true, countdown: true },
+  slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday Pricing", text: "Up to $3,500 off OneLaser lasers.", image: LINEUP, to: "/collections/deals", cta: "Shop the deals", dark: true, countdown: true, cls: "os26-xmas" },
 };
 /** Added to the payment estimate inside the theme. */
 export const CREDIT_NOTE = " Subject to credit approval.";

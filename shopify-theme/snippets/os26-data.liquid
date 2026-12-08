@@ -17,6 +17,7 @@ window.__OS26__ = {
   page: {{ os26_page | json }},
   view: {{ template.suffix | json }},
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
+  files: {% render 'os26-assets' %},
   cart: { count: {{ cart.item_count }} },
   live: {
     {%- for os26_set in os26_sets -%}

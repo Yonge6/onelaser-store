@@ -108,7 +108,7 @@ function Hero() {
   return (
     <section ref={box} className="ih-hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
       {heroSlides.map((s, n) => (
-        <article key={s.title} className={`ih-slide${n === i ? " on" : ""}`} aria-hidden={n !== i}>
+        <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
           <img src={pic(s.image)} alt="" />
           {s.video && <HeroVideo src={pic(s.video)} poster={pic(s.image)} active={n === i && seen} />}
           {s.youtube && <HeroYouTube id={s.youtube} start={s.start} active={n === i && seen} />}

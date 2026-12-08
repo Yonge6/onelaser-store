@@ -1,7 +1,7 @@
 /* Builds the files of the redesign for the 1laser.com Shopify theme into shopify-theme/ (npm run theme):
    the page script and stylesheet (vite.shopify.config.mjs) plus the pictures in public/assets, all named "os26-…". */
 import { execFileSync } from "node:child_process";
-import { cpSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const out = "shopify-theme/assets";
@@ -20,4 +20,7 @@ const walk = (dir, prefix = "") => {
   }
 };
 walk("public/assets");
+/* Each picture's address with its version, for the page script (shopAsset in src/shopify/shop.js). */
+const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f)).sort();
+writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
