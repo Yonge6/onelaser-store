@@ -9,6 +9,9 @@ const W = typeof window !== "undefined" ? window : null;
 export const PRERENDER = SHOP && !W;
 /** What the theme wrote for this page: { live, cart, page, collection, assets, preview }. Empty while pre-rendering. */
 export const shopData = () => (W && W.__OS26__) || {};
+/** The currency the visitor's prices are in, as the store says (snippets/os26-data.liquid): the label next to every
+    price the page script draws. Never write "USD" next to a price by hand (scripts/check-theme-layout.mjs refuses it). */
+export const cur = () => shopData().currency || "USD";
 
 /* Prototype collection key → address in the store. Keys without a store collection point at the closest real page. */
 export const COLLECTION_URL = {

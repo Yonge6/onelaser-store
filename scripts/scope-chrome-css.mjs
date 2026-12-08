@@ -35,7 +35,28 @@ ${SCOPE} :where(i, em, cite, var, dfn, address) { font-style: italic !important;
    or move it. */
 const PAGE_ONLY = /^(overflow(-[xy])?|overscroll-behavior(-[xy])?|scroll-behavior|margin|min-height)$/;
 
-const DOC = /^(html|:root|body)(?![\w-])((?:[.#:[](?:[^\s>+~,()]|\([^)]*\))*)*)\s*(.*)$/s;
+/* "body.a:has(.b, .c:not(.d)) .x" → { tag: "body", cond: ".a:has(.b, .c:not(.d))", rest: ".x" }; null when the selector
+   does not start with a document tag. Brackets are counted, so what stands inside ":has(…)" stays with the tag. */
+function splitDoc(s) {
+  const m = /^(html|:root|body)(?![\w-])/.exec(s);
+  if (!m) return null;
+  let i = m[0].length;
+  for (let depth = 0; i < s.length; i += 1) {
+    if (s[i] === "(" || s[i] === "[") depth += 1;
+    else if (s[i] === ")" || s[i] === "]") depth -= 1;
+    else if (!depth && /[\s>+~,]/.test(s[i])) break;
+  }
+  return { tag: m[1], cond: s.slice(m[0].length, i), rest: s.slice(i).trim() };
+}
+
+/** True when a selector written by scopeSelector is tied to our places for real: the places stand outside every
+    bracket (inside ":has(…)" they would be a condition, or broken text the browser throws away). */
+export function tied(sel) {
+  if (PLACES.some((id) => sel.trim().startsWith(id))) return true; // the places themselves (RESET)
+  let flat = sel.replaceAll(SCOPE, "\u00a7");
+  for (let before = ""; before !== flat; ) { before = flat; flat = flat.replace(/\([^()]*\)|\[[^\[\]]*\]/g, ""); }
+  return flat.includes("\u00a7") && !/[()[\]]/.test(flat);
+}
 
 /** One selector of the full stylesheet → the same selector, tied to our places. null: the rule is dropped.
     "html.has-promo .x" keeps its condition on the document: "html.has-promo :is(places) .x"; a bare ":root" or "body"
@@ -44,9 +65,9 @@ export function scopeSelector(sel) {
   let s = sel.trim();
   if (/^#os26-/.test(s)) return null; // layout of the redesign's own pages (shop.css)
   const front = [];
-  for (let m = DOC.exec(s); m; m = s && DOC.exec(s)) {
-    if (m[2]) front.push(`${m[1] === ":root" ? "html" : m[1]}${m[2]}`);
-    s = m[3].replace(/^[>+~]\s*/, "");
+  for (let d = splitDoc(s); d; d = s && splitDoc(s)) {
+    if (d.cond) front.push(`${d.tag === ":root" ? "html" : d.tag}${d.cond}`);
+    s = d.rest.replace(/^[>+~]\s*/, "");
   }
   return [...front, SCOPE, s].filter(Boolean).join(" ");
 }

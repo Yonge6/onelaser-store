@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import catalog from "./data/catalog.json";
 
 import { saleOn } from "./data/site.js";
+import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
 import { SHOP, CONSULT_URL, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
@@ -155,13 +156,7 @@ export function lockScroll() {
     and focus goes back to the control that opened it on close. Without this, Tab reaches the page behind the
     dialog, where Enter can submit a form the visitor cannot see. */
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, iframe, [tabindex]';
-// Open dialogs, innermost last. Only the top one handles Tab and Escape, so a quote form opened from the finder
-// dialog is not fought over by both.
-const dialogs = [];
-/** True when el is the dialog on top (or no trapped dialog is open). Use it to guard Escape handlers. */
-export const isTopDialog = (el) => !dialogs.length || dialogs[dialogs.length - 1] === el;
-/** True while any focus-trapped dialog is open. */
-export const dialogOpen = () => dialogs.length > 0;
+export { isTopDialog, dialogOpen };
 
 /** Make everything outside the TOP dialog unreachable (inert): siblings of it and of each of its ancestors up to <body>.
     Recomputed from scratch whenever a dialog opens or closes, so two dialogs can never lock each other out

@@ -5,7 +5,7 @@ import { cpSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } fr
 import postcss from "postcss";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { PLACES, scopeChromeCss } from "./scope-chrome-css.mjs";
+import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -19,10 +19,17 @@ execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio:
   const free = [];
   postcss.parse(chrome).walkRules((rule) => {
     for (let up = rule.parent; up && up.type !== "root"; up = up.parent) if (up.type === "atrule" && /keyframes$/.test(up.name)) return;
-    for (const sel of rule.selectors) if (!PLACES.some((id) => sel.includes(id))) free.push(sel);
+    for (const sel of rule.selectors) if (!tied(sel)) free.push(sel);
   });
   if (free.length) throw new Error(`theme build: ${free.length} rule(s) of os26-chrome.css are not tied to ${PLACES.join(" / ")} and would restyle the old theme's pages, e.g. "${free.slice(0, 3).join('", "')}". Fix scopeSelector in scripts/scope-chrome-css.mjs.`);
   writeFileSync(join(out, "os26-chrome.css"), chrome);
+}
+
+/* Prices come from the store in the visitor's currency, so the label next to them must too: cur() in src/shopify/shop.js
+   (its "USD" is the only one allowed in the page script, as the fallback when the store's data is missing). */
+{
+  const fixed = (readFileSync(join(out, "os26-app.js"), "utf8").match(/USD/g) || []).length;
+  if (fixed !== 1) throw new Error(`theme build: the page script holds "USD" ${fixed} times, expected once (the fallback in cur()). A price label written by hand shows the wrong currency in another market: use cur() from src/shopify/shop.js.`);
 }
 
 /* Theme assets are one flat folder: "front/cobra-8-front.webp" → "os26-front-cobra-8-front.webp" (shopAssetName in src/shopify/shop.js).

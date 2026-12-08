@@ -86,6 +86,12 @@ if (missing.length || stale.length) {
   if (gone.length) { console.error(`shopify-theme/snippets/os26-chrome.liquid lacks:\n  ${gone.join("\n  ")}\nThe old pages' new menu needs each of these (see the snippet's own notes and src/shopify/oldtheme.js).`); process.exit(1); }
 }
 
+/* The page script labels prices with the currency the store says (cur() in src/shopify/shop.js). */
+if (!readFileSync("shopify-theme/snippets/os26-data.liquid", "utf8").includes("currency: {{ cart.currency.iso_code | json }}")) {
+  console.error("shopify-theme/snippets/os26-data.liquid must hand over the visitor's currency: currency: {{ cart.currency.iso_code | json }} (read by cur() in src/shopify/shop.js).");
+  process.exit(1);
+}
+
 /* Hand-written theme files print a product's price and compare-at price from the same (cheapest) option, like the page
    script does. product.price with product.compare_at_price can pair the price of one option with the old price of another. */
 const paired = ["sections", "snippets", "layout"].flatMap((d) => readdirSync(`shopify-theme/${d}`).map((f) => `shopify-theme/${d}/${f}`))

@@ -1,5 +1,5 @@
 {% doc %}
-  Store data for the redesign's page script (assets/os26-app.js): today's prices, stock and options of every product
+  Store data for the redesign's page script (assets/os26-app.js): the currency the visitor's prices are in, today's prices, stock and options of every product
   the menu, home page and listing pages can show, the cart count and what the cart holds (option id and quantity), and where the theme's assets are.
   The script never shows a price of its own: a product that is not listed here is not shown.
 {% enddoc %}
@@ -18,6 +18,7 @@ window.__OS26__ = {
   view: {{ template.suffix | json }},
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
+  currency: {{ cart.currency.iso_code | json }},
   cart: { count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
   live: {
     {%- for os26_set in os26_sets -%}

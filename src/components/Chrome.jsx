@@ -5,7 +5,7 @@ import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
-import { SHOP } from "../shopify/shop.js";
+import { SHOP, cur } from "../shopify/shop.js";
 import { openOldCart } from "../shopify/oldtheme.js";
 import ShopNews from "../shopify/ShopNews.jsx";
 
@@ -219,7 +219,7 @@ export function Header({ path }) {
               </div>
               {hits.length > 0 && (
                 <ul className="search-hits">
-                  {hits.map((p) => <li key={p.handle}><Link to={`/products/${p.handle}`}><img src={img(p.images[0], 120)} alt="" /><span>{p.name}</span><b>USD {usd(p.price)}</b></Link></li>)}
+                  {hits.map((p) => <li key={p.handle}><Link to={`/products/${p.handle}`}><img src={img(p.images[0], 120)} alt="" /><span>{p.name}</span><b>{cur()} {usd(p.price)}</b></Link></li>)}
                 </ul>
               )}
             </form>
