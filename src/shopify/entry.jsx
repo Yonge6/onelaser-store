@@ -13,7 +13,7 @@ import { flushSync } from "react-dom";
 import { Footer, Header } from "../components/Chrome.jsx";
 import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
-import { CONSULT_URL, collectionKey, shopData } from "./shop.js";
+import { CONSULT_URL, OLD_PAGE, collectionKey, shopData } from "./shop.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine) and "financing" (payment estimate). Booking is the store's own page. */
@@ -32,7 +32,12 @@ function Popup() {
 
 /* While the new pages are alternate templates ("?view=os26"), links between them keep that view, so the whole new
    flow can be clicked through in a theme preview. Once they are the store's default templates this does nothing. */
-const view = shopData().view;
+/* A page of the old theme with only the new menu and footer has a template name of its own, which says nothing about the
+   new pages: there the view is kept only for a visitor who came from one of the new alternate pages in this visit. */
+const VIEW_KEY = "os26-view";
+const remembered = () => { try { return sessionStorage.getItem(VIEW_KEY) || ""; } catch { return ""; } };
+const view = OLD_PAGE() ? remembered() : shopData().view;
+if (view && !OLD_PAGE()) { try { sessionStorage.setItem(VIEW_KEY, view); } catch { /* links from old pages then lead to the default pages */ } }
 if (view) {
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a[href]");
@@ -68,7 +73,7 @@ function mount(id, draw) {
 
 function start() {
   const d = shopData();
-  const home = d.page === "home";
+  const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
   mount("os26-header", () => <><Header path={home ? "/" : window.location.pathname} /><Popup /></>);
   mount("os26-page", () => (home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
   mount("os26-footer", () => <Footer />);

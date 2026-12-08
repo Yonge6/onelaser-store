@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { SHOP, ownPath, shopUrl } from "../shopify/shop.js";
+import { SHOP, layer, ownPath, shopUrl } from "../shopify/shop.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
 const ShopLink = ({ to, href, children, ...rest }) => {
@@ -297,7 +297,7 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
             {list}
             <button type="button" className="addbtn-close" aria-label={t("Close")} onClick={() => setOpen(false)}>×</button>
           </div>
-        </div>, document.body)}
+        </div>, layer())}
     </span>
   );
 }

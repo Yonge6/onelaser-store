@@ -4,7 +4,7 @@ import { t } from "../i18n.js";
 import { asset, byHandle, frontImg, img, lockScroll, money, monthlyText, popupLink, products, useFocusTrap, isTopDialog } from "../lib.js";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { contact, promo, saleOn } from "../data/site.js";
-import { SHOP, CONSULT_URL, SHOP_COPY } from "../shopify/shop.js";
+import { SHOP, CONSULT_URL, SHOP_COPY, layer } from "../shopify/shop.js";
 import { M, STEPS, rank as rankAll, roundFocus, hasRound, ready } from "./finderRules.js";
 
 const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0);
@@ -371,7 +371,7 @@ export function LeadDialog({ mode = "quote", product, lines = [], onClose }) {
         )}
       </div>
     </div>,
-    document.body
+    layer()
   );
 }
 

@@ -19,7 +19,7 @@ writeFileSync(join(dir, "package.json"), "{}");
 const toasts = [];
 const el = () => ({ append() {}, remove() {}, setAttribute() {}, set textContent(v) { if (v) toasts.push(v); } });
 globalThis.window = { __OS26__: { cart: { count: 0, lines: [] } } };
-globalThis.document = { createElement: el, querySelectorAll: () => [], body: { append() {} }, dispatchEvent() {} };
+globalThis.document = { createElement: el, querySelectorAll: () => [], querySelector: () => null, getElementById: () => null, body: { append() {} }, dispatchEvent() {} };
 globalThis.CustomEvent = class { constructor(type, init) { this.type = type; this.detail = init?.detail; } };
 const answer = (ok, body, status = ok ? 200 : 422) => ({ ok, status, json: async () => body });
 let plan = {};

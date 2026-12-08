@@ -37,7 +37,9 @@ const DROPPED = {
   "render 'ol-shipping-policy'": "only for policy pages, which keep layout/theme.liquid",
 };
 
-const layout = readFileSync("shopify-theme/layout/os26.liquid", "utf8");
+const seo = readFileSync("shopify-theme/snippets/os26-seo.liquid", "utf8"); // the company data, shared with the old pages' new menu
+const os26 = readFileSync("shopify-theme/layout/os26.liquid", "utf8");
+const layout = os26 + (os26.includes("{% render 'os26-seo' %}") ? seo : "");
 const missing = LIVE.filter((x) => !layout.includes(x) && !DROPPED[x]);
 const stale = Object.keys(DROPPED).filter((x) => layout.includes(x) || !LIVE.includes(x));
 if (missing.length || stale.length) {
@@ -70,6 +72,18 @@ if (missing.length || stale.length) {
     if (inLayout?.includes("content_for_layout")) bad.push(`<div id="${id}"> in layout/os26.liquid contains {{ content_for_layout }}: move it outside, the page script replaces everything inside its own places.`);
   }
   if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
+}
+
+/* Pages of the old theme get the new menu and footer through snippets/os26-chrome.liquid (rendered by the store's
+   layout/theme.liquid in place of its header and footer groups). It must offer the same places to the page script, the
+   layer for popups, the stand-in for the old cart symbol, and what the old menu section printed for search engines. */
+{
+  const chrome = readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8");
+  const need = ['<div id="os26-header">', '<div id="os26-footer">', '<div id="os26-layer">', 'id="cart-icon-bubble"', "{% render 'os26-seo' %}", "{% render 'os26-data' %}",
+    "'os26-chrome.css'", "'os26-app.js'", "render 'os26-pre-header', home: false", "render 'os26-pre-footer'"];
+  const gone = need.filter((x) => !chrome.includes(x));
+  if (chrome.includes("'os26-style.css'")) gone.push("(must not load 'os26-style.css': that stylesheet is not tied to our places and restyles the old page)");
+  if (gone.length) { console.error(`shopify-theme/snippets/os26-chrome.liquid lacks:\n  ${gone.join("\n  ")}\nThe old pages' new menu needs each of these (see the snippet's own notes and src/shopify/oldtheme.js).`); process.exit(1); }
 }
 
 /* Hand-written theme files print a product's price and compare-at price from the same (cheapest) option, like the page

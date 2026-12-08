@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { shopData, toast } from "./shop.js";
 import { t } from "../i18n.js";
+import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
    store's own page. */
@@ -44,7 +45,7 @@ const LIMIT = 8000; // a cart read that takes longer counts as "could not be rea
 const within = (p, ms) => Promise.race([p, new Promise((r) => { setTimeout(() => r(null), ms); })]);
 const arrived = (id, entry) => entry.want !== null && !!lines && (lines.get(id) || 0) >= entry.want;
 const landed = (handle, variantId, qty, cart) => {
-  toast(t("Added to your cart."), [t("View cart"), "/cart"]);
+  if (!oldDrawerAnswers()) toast(t("Added to your cart."), [t("View cart"), "/cart"]); // on an old page the theme's cart drawer slides in instead (oldtheme.js)
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 };
@@ -116,6 +117,7 @@ async function add(handle, variantId, qty = 1) {
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
+bridgeOldTheme(() => { if (!adding) refresh(); });
 const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };
 const sub = (f) => { subs.add(f); return () => subs.delete(f); };

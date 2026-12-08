@@ -129,6 +129,12 @@ export const SHOP_COPY = {
 /** Added to the payment estimate inside the theme. */
 export const CREDIT_NOTE = " Subject to credit approval.";
 
+/** Where popups and messages that sit over the whole page are put. On pages of the old theme that carry only the new menu
+    and footer this is "#os26-layer" (snippets/os26-chrome.liquid): our styles reach only our own places there. */
+export const layer = () => (W && document.getElementById("os26-layer")) || document.body;
+/** True on a page of the old theme that carries only the new menu and footer (layout/theme.liquid + snippets/os26-chrome.liquid). */
+export const OLD_PAGE = () => !!W && !document.getElementById("os26-root") && !!document.getElementById("os26-layer");
+
 /** Small message at the bottom of the screen (added to cart, cart errors), with an optional link: toast("Added", ["View cart", "/cart"]). */
 export function toast(text, link) {
   if (!W) return;
@@ -140,6 +146,6 @@ export function toast(text, link) {
   span.textContent = text;
   el.append(span);
   if (link) { const a = document.createElement("a"); a.href = link[1]; a.textContent = link[0]; el.append(a); }
-  document.body.append(el);
+  layer().append(el);
   setTimeout(() => el.remove(), 6000);
 }

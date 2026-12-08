@@ -6,6 +6,7 @@ import { collections, nav, promo, saleOn, benefits, contact, footer } from "../d
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
 import { SHOP } from "../shopify/shop.js";
+import { openOldCart } from "../shopify/oldtheme.js";
 import ShopNews from "../shopify/ShopNews.jsx";
 
 const hasMenu = (n) => !!(n.series || n.tiles || n.groups);
@@ -116,7 +117,7 @@ export function Header({ path }) {
             <Link to="/pages/sales-consultation" className="store-btn" onClick={toBooking}><Icon name="calendar" size={16} /><span>{t("Book a free call")}</span></Link>
             <button type="button" className="icon-btn" aria-label={t("Search")} onClick={() => setSearch((s) => !s)}><Icon name="search" size={22} /></button>
             <Link href="https://www.1laser.com/account/login" className="icon-btn hide-mobile" aria-label={t("Account")}><Icon name="user" size={22} /></Link>
-            <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>
+            <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`} onClick={SHOP ? openOldCart : undefined}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>
             {<div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
               <button type="button" className="icon-btn lang-btn" aria-haspopup="menu" aria-expanded={langOpen} aria-label={t("Choose your language")} onClick={() => setLangOpen((v) => !v)}><Icon name="globe" size={22} /></button>
               <ul role="menu">

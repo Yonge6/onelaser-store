@@ -1,0 +1,32 @@
+{% doc %}
+  The redesign's menu and footer on the pages that still have the old design. layout/theme.liquid renders this three
+  times, where it used to render the old header group and footer group:
+    part 'head'    at the end of <head>: our stylesheet for these pages, the store data and the page script
+    part 'header'  in place of {% raw %}{% sections 'header-group' %}{% endraw %}
+    part 'footer'  in place of {% raw %}{% sections 'footer-group' %}{% endraw %}
+  The page between them stays the old theme's. assets/os26-chrome.css is our stylesheet tied to "#os26-header",
+  "#os26-footer" and "#os26-layer" (popups and messages), so it cannot restyle the old page, and it rolls the old
+  theme's styles back inside those places (scripts/scope-chrome-css.mjs in the onelaser-store repository).
+  The hidden "#cart-icon-bubble" stands in for the old menu's cart symbol: the old theme's cart scripts rewrite it
+  after every change of the cart and open the cart drawer when it is clicked (src/shopify/oldtheme.js).
+
+  @param {string} part - 'head', 'header' or 'footer'
+{% enddoc %}
+{%- case part -%}
+  {%- when 'head' -%}
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
+    {{ 'os26-chrome.css' | asset_url | stylesheet_tag }}
+    <style>
+      /* Until the page script has started: a promo bar the visitor closed earlier stays hidden */
+      html.os26-nopromo:not(.os26-on) #os26-header .promo-bar{display:none}
+    </style>
+    {% render 'os26-seo' %}
+    {% render 'os26-data' %}
+    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer"></script>
+  {%- when 'header' -%}
+    <div id="os26-header">{%- render 'os26-pre-header', home: false -%}</div>
+    <a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>
+  {%- when 'footer' -%}
+    <div id="os26-footer">{%- render 'os26-pre-footer' -%}</div>
+    <div id="os26-layer"></div>
+{%- endcase -%}

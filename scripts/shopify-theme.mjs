@@ -1,13 +1,29 @@
 /* Builds the files of the redesign for the 1laser.com Shopify theme into shopify-theme/ (npm run theme):
    the page script and stylesheet (vite.shopify.config.mjs) plus the pictures in public/assets, all named "os26-…". */
 import { execFileSync } from "node:child_process";
-import { cpSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import postcss from "postcss";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { PLACES, scopeChromeCss } from "./scope-chrome-css.mjs";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
 execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio: "inherit" });
+
+/* The same stylesheet once more for the pages of the old theme that carry only the new menu and footer
+   (snippets/os26-chrome.liquid): tied to our own places, so the two designs cannot restyle each other. */
+{
+  const chrome = scopeChromeCss(readFileSync(join(out, "os26-style.css"), "utf8"));
+  // every rule must name one of our places; a rule that does not would restyle the old page around the menu
+  const free = [];
+  postcss.parse(chrome).walkRules((rule) => {
+    for (let up = rule.parent; up && up.type !== "root"; up = up.parent) if (up.type === "atrule" && /keyframes$/.test(up.name)) return;
+    for (const sel of rule.selectors) if (!PLACES.some((id) => sel.includes(id))) free.push(sel);
+  });
+  if (free.length) throw new Error(`theme build: ${free.length} rule(s) of os26-chrome.css are not tied to ${PLACES.join(" / ")} and would restyle the old theme's pages, e.g. "${free.slice(0, 3).join('", "')}". Fix scopeSelector in scripts/scope-chrome-css.mjs.`);
+  writeFileSync(join(out, "os26-chrome.css"), chrome);
+}
 
 /* Theme assets are one flat folder: "front/cobra-8-front.webp" → "os26-front-cobra-8-front.webp" (shopAssetName in src/shopify/shop.js).
    "pay" (payment icons) belongs to the cart, which the theme does not carry yet. */
