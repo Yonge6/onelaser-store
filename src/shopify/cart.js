@@ -34,8 +34,9 @@ if (typeof window !== "undefined" && window.addEventListener) {
 
 /** Adds to the store's cart. Resolves true once the item is in the cart, false when it is not, and null when that could
     not be found out (the message then asks to look at the cart first).
-    The store's answer to the add request decides. When that answer never arrives (connection dropped), the item may be in
-    the cart anyway: the cart is read again and compared with what it held before. What happens after the add (refreshing
+    A clear answer of the store to the add request decides (added, or refused with a 4xx). When no such answer arrives
+    (connection dropped, 5xx, time-out), the item may be in the cart anyway: the cart is read again and compared with
+    what it held before; if either is not known, the result is null. What happens after the add (refreshing
     the number shown) never changes the result. */
 async function add(handle, variantId, qty = 1) {
   const id = String(variantId);
@@ -51,21 +52,23 @@ async function add(handle, variantId, qty = 1) {
     answer = await send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) });
   } catch { /* no answer: handled below */ }
   adding -= 1;
-  if (answer && !answer.ok) { // the store refused it
+  if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)
     const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();
     await refresh();
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;
   }
-  if (!answer) { // no answer: ask the store what the cart holds now
+  if (!answer || !answer.ok) { // no answer, or an error on the way (5xx, time-out): the item may be in the cart anyway, so ask the store
     count = Math.max(0, count - qty); emit();
     cart = await refresh();
+    if (!cart) lines = null; // what the cart holds is not known any more
     if (!cart || had === null) { toast(t(UNSURE), [t("View cart"), "/cart"]); return null; }
     if ((lines.get(id) || 0) < had + qty) { toast(t(FAILED)); return false; }
   }
   toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   if (!cart) cart = await refresh();
+  if (!cart) lines = null; // the item is in, but the number read earlier is now too low: never compare against it
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 }

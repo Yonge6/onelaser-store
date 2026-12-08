@@ -74,5 +74,5 @@ function start() {
   mount("os26-footer", () => <Footer />);
   document.documentElement.classList.add("os26-on");
 }
-// a visitor who chose another language gets that language's dictionary first; the pre-rendered English page shows meanwhile
-langReady().then(start, start);
+start(); // the page works at once, in English
+langReady(); // a visitor who chose another language gets it as soon as its dictionary has arrived

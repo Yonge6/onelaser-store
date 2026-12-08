@@ -279,8 +279,9 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
   const [film, setFilm] = useState(false);
   const [clip, setClip] = useState(PRESS[0]);
   /* financing: opened from a cart or a machine, it starts on that amount or machine (start = { h, amount }) */
-  const finList = start?.h && byHandle[start.h] && !FIN_MACHINES.includes(start.h) ? [start.h, ...FIN_MACHINES] : FIN_MACHINES;
-  const [fin, setFin] = useState({ h: start?.amount > 0 ? "cart" : start?.h && byHandle[start.h] ? start.h : FIN_MACHINES[2], n: start?.amount > 0 || start?.h ? 24 : 36 });
+  // only machines the store sells right now can be picked; the estimate starts on one of them, never on a machine that is gone
+  const finList = (start?.h && byHandle[start.h] && !FIN_MACHINES.includes(start.h) ? [start.h, ...FIN_MACHINES] : FIN_MACHINES).filter((h) => byHandle[h]);
+  const [fin, setFin] = useState({ h: start?.amount > 0 ? "cart" : start?.h && byHandle[start.h] ? start.h : byHandle[FIN_MACHINES[2]] ? FIN_MACHINES[2] : finList[0] || "", n: start?.amount > 0 || start?.h ? 24 : 36 });
   const quotes = useRef(null);
   const swipe = useSwipeClose(onClose);
   const box = useRef(null);
@@ -485,9 +486,9 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
       <>
         <Head title={t("Spread the cost four ways")} />
         <div className="tdlg-calc">
-          <label><span>{t("Machine")}</span><select value={fin.h} onChange={(e) => setFin((f) => ({ ...f, h: e.target.value }))}>{start?.amount > 0 && <option value="cart">{start.label || t("My cart")} · {money(start.amount)}</option>}{finList.map((h) => byHandle[h] && <option key={h} value={h}>{byHandle[h].name} · {money(byHandle[h].price)}</option>)}</select></label>
+          <label><span>{t("Machine")}</span><select value={fin.h} onChange={(e) => setFin((f) => ({ ...f, h: e.target.value }))}>{start?.amount > 0 && <option value="cart">{start.label || t("My cart")} · {money(start.amount)}</option>}{finList.map((h) => <option key={h} value={h}>{byHandle[h].name} · {money(byHandle[h].price)}</option>)}</select></label>
           <div className="tdlg-seg">{[12, 24, 36, 60].map((n) => <button key={n} type="button" className={fin.n === n ? "on" : ""} onClick={() => setFin((f) => ({ ...f, n }))}>{tf("{n} months", { n })}</button>)}</div>
-          <p className="tdlg-pay"><b>{money(Math.round(pay))}</b><span>/{t("mo")}</span><small>{t("Estimate at 15% APR. Your rate is set by the lender.")}{SHOP && CREDIT_NOTE}</small></p>
+          {amount > 0 && <p className="tdlg-pay"><b>{money(Math.round(pay))}</b><span>/{t("mo")}</span><small>{t("Estimate at 15% APR. Your rate is set by the lender.")}{SHOP && CREDIT_NOTE}</small></p>}
         </div>
         <ul className="tdlg-fin">
           <li><b>{t("OneLaser Subsidy Loan")}</b><span>{t("$0 down, first 3 months payment-free, up to 60 months.")}</span></li>
