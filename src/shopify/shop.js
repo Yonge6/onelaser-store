@@ -100,7 +100,7 @@ export const SHOP_PROMO = {
   lineup: LINEUP,
   cta: "Shop the sale",
   // the offer itself is the headline (copy review 2026-12-08)
-  slide: { eyebrow: "Christmas & Year-End Sale", title: "Up to $3,500 off", text: "Holiday pricing on OneLaser lasers through Dec 31.", image: LINEUP, to: "/collections/deals", cta: "Shop the sale", dark: true, countdown: true, cls: "os26-xmas" },
+  slide: { eyebrow: "Christmas & Year-End Sale", title: "Up to $3,500 off", text: "Holiday pricing through Dec 31.", image: LINEUP, to: "/collections/deals", cta: "Shop the sale", dark: true, countdown: true, cls: "os26-xmas" },
 };
 /** Added to the payment estimate inside the theme. */
 export const CREDIT_NOTE = " Subject to credit approval.";
