@@ -5504,9 +5504,9 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 
 /* ===== Banner slide that is one finished picture (HeroBanner in Home.jsx) =====
    The picture is shown whole, below the menu bar; a blurred, darkened copy fills what its shape leaves free. */
-.ih-slide:has(> .ih-banner)::after { content: none; }
-.ih-banner { position: absolute; inset: 0; display: block; padding-top: 64px; overflow: hidden; background: #0b2619; }
-.ih-banner::before { content: ""; position: absolute; inset: -48px; background: var(--ih-banner-bg) center / cover no-repeat; filter: blur(28px) brightness(.55); }
-.ih-banner picture { position: relative; display: block; width: 100%; height: 100%; }
-.ih-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-@media (max-width: 860px) { .ih-banner { padding-top: 49px; } }
+.ih-slide:has(> .ih-pic-slide)::after { content: none; }
+.ih-pic-slide { position: absolute; inset: 0; display: block; padding-top: 64px; overflow: hidden; background: #0b2619; }
+.ih-pic-slide::before { content: ""; position: absolute; inset: -48px; background: var(--ih-pic-slide-bg) center / cover no-repeat; filter: blur(28px) brightness(.55); }
+.ih-pic-slide picture { position: relative; display: block; width: 100%; height: 100%; }
+.ih-pic-slide img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+@media (max-width: 860px) { .ih-pic-slide { padding-top: 49px; } }

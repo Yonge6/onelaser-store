@@ -9,7 +9,7 @@
 
 /* While the Christmas slide is in the banner, the banner takes the shape of the live store's banner pictures (3:1,
    on phones 5:6) plus the menu bar's height, so the picture is shown whole and at full width. Other slides fill the
-   same area as before. Outside these limits the blurred copy behind the picture fills in (styles.css, .ih-banner). */
+   same area as before. Outside these limits the blurred copy behind the picture fills in (styles.css, .ih-pic-slide). */
 #os26-root .ih-hero:has(.os26-xmas) { height: clamp(420px, calc(33.333vw + 64px), 760px); }
 @media (max-width: 860px) { #os26-root .ih-hero:has(.os26-xmas) { height: min(calc(120vw + 49px), 760px); } }
 
