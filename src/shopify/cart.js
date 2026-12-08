@@ -33,12 +33,15 @@ if (typeof window !== "undefined" && window.addEventListener) {
 }
 
 /* Adds whose result could not be found out (no answer, 5xx or time-out, and the cart did not show the item yet):
-   option id → { want, until }. "want" is the quantity the cart holds once that add has arrived (null when what it held
-   before is not known). Such a request can still reach the cart a little later, so until "until" the same option is
-   not sent a second time; the cart is looked at instead. */
+   option id → { want, seen }. "want" is the quantity the cart holds once that add has arrived (null when what it held
+   before is not known). Such a request can still reach the cart later, however long that takes, and the store's cart
+   has no way to tell a repeated request from a new one. So the same option is not sent again by itself or because time
+   has passed: only when the cart shows the item (then the click is answered by it), or after the visitor has opened the
+   cart ("seen") and adds it again knowing what is in there. */
 const unsure = new Map();
-const WAIT = 15000; // how long a request without an answer is given to show up in the cart
-const LOOKS = [4000, 12000]; // when the cart is read again by itself after such an add
+const LOOKS = [4000, 12000, 30000, 60000]; // when the cart is read again by itself after such an add
+const LIMIT = 8000; // a cart read that takes longer counts as "could not be read"
+const within = (p, ms) => Promise.race([p, new Promise((r) => { setTimeout(() => r(null), ms); })]);
 const arrived = (id, entry) => entry.want !== null && !!lines && (lines.get(id) || 0) >= entry.want;
 const landed = (handle, variantId, qty, cart) => {
   toast(t("Added to your cart."), [t("View cart"), "/cart"]);
@@ -46,32 +49,37 @@ const landed = (handle, variantId, qty, cart) => {
   return true;
 };
 const notKnown = () => { toast(t(UNSURE), [t("View cart"), "/cart"]); return null; };
-/* The item of an unconfirmed add turned up in the cart after all: say so, and show the new count. */
+/* The item of an unconfirmed add turned up in the cart after all: say so (once), and show the new count. */
 const lookLater = (handle, variantId, qty, entry) => {
   const id = String(variantId);
   for (const ms of LOOKS) setTimeout(async () => {
     if (unsure.get(id) !== entry || adding) return;
-    const cart = await refresh();
+    const cart = await within(refresh(), LIMIT);
     if (cart && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); landed(handle, variantId, qty, cart); }
   }, ms);
 };
+/* The visitor opens the cart (the link in the message, the cart in the header): from then on an unconfirmed option may be added again. */
+const looked = () => { for (const entry of unsure.values()) entry.seen = true; };
+if (typeof document !== "undefined" && document.addEventListener) {
+  document.addEventListener("click", (e) => { const a = e.target?.closest?.("a[href]"); if (a && /^\/cart(\?|#|$)/.test(a.getAttribute("href"))) looked(); }, true);
+}
 
 /** Adds to the store's cart. Resolves true once the item is in the cart, false when the store refused it, and null when
     it could not be found out (the message then asks to look at the cart first).
     A clear answer of the store to the add request decides (added, or refused with a 4xx). When no such answer arrives
     (connection dropped, 5xx, time-out), the cart is read again and compared with what it held before: more of this
     option means added. Anything else is "not known", never "failed": the request may still be on its way, and a
-    visitor told "failed" adds the item again and ends up with two. For the same reason the same option is not sent
-    again until the cart shows the item or WAIT has passed with a readable cart that still does not hold it. What
-    happens after the add (refreshing the number shown) never changes the result. */
+    visitor told "failed" adds the item again and ends up with two. For the same reason the same option is then held
+    back (see "unsure" above). What happens after the add (refreshing the number shown) never changes the result. */
 async function add(handle, variantId, qty = 1) {
   const id = String(variantId);
   const before = unsure.get(id);
-  if (before) { // an earlier add of this option has no known result yet: look at the cart before sending another one
-    const now = await refresh();
+  if (before) { // an earlier add of this option has no known result yet: look at the cart before anything is sent
+    const now = await within(refresh(), LIMIT);
+    if (unsure.get(id) !== before) return true; // found in the cart and announced meanwhile (lookLater)
     if (now && arrived(id, before)) { unsure.delete(id); return landed(handle, variantId, qty, now); } // that add did arrive: this click is answered by it
-    if (!now || Date.now() < before.until) return notKnown();
-    unsure.delete(id); // the cart can be read and still does not hold it after the wait: that add did not go through
+    if (!now || !before.seen) return notKnown();
+    unsure.delete(id); // the visitor has opened the cart since, it can be read and does not hold the item: this is a new add
   }
   const had = lines ? lines.get(id) || 0 : null;
   count += qty; emit(); // show it at once
@@ -88,26 +96,26 @@ async function add(handle, variantId, qty = 1) {
   if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)
     const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();
-    await refresh();
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
+    refresh();
     return false;
   }
   if (!answer || !answer.ok) { // no answer, or an error on the way (5xx, time-out): the item may be in the cart anyway, so ask the store
     count = Math.max(0, count - qty); emit();
-    cart = await refresh();
+    cart = await within(refresh(), LIMIT);
     if (!cart) lines = null; // what the cart holds is not known any more
     if (!cart || had === null || (lines.get(id) || 0) < had + qty) {
-      const entry = { want: had === null ? null : had + qty, until: Date.now() + WAIT };
+      const entry = { want: had === null ? null : had + qty, seen: false };
       unsure.set(id, entry);
       lookLater(handle, variantId, qty, entry);
       return notKnown();
     }
   }
-  if (!cart) cart = await refresh();
+  if (!cart) cart = await within(refresh(), LIMIT);
   if (!cart) lines = null; // the item is in, but the number read earlier is now too low: never compare against it
   return landed(handle, variantId, qty, cart);
 }
-export { add as addToShopCart }; // for scripts/check-shop-cart.mjs
+export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
 const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };
 const sub = (f) => { subs.add(f); return () => subs.delete(f); };
