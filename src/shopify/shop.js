@@ -4,6 +4,9 @@
 /* __OS26_SHOP__ is defined (as true) only by the theme build (vite.shopify.config.mjs); everywhere else it does not exist. */
 export const SHOP = typeof __OS26_SHOP__ !== "undefined";
 const W = typeof window !== "undefined" ? window : null;
+/** True while the theme build draws the pages ahead of time (scripts/shopify-theme.mjs): no browser, no store data.
+    Whatever depends on the day or on the store (prices, countdown) is left out there and printed by the theme instead. */
+export const PRERENDER = SHOP && !W;
 /** What the theme wrote for this page: { live, cart, page, collection, assets, preview }. Empty while pre-rendering. */
 export const shopData = () => (W && W.__OS26__) || {};
 

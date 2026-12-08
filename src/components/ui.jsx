@@ -199,6 +199,7 @@ export function Countdown({ endsAt }) {
     return () => clearInterval(t);
   }, []);
   const left = Math.max(0, new Date(endsAt).getTime() - now);
+  const pre = typeof window === "undefined"; // drawn ahead of time (theme build): no clock yet, show dashes
   const parts = [
     ["Days", Math.floor(left / 864e5)], ["Hours", Math.floor(left / 36e5) % 24],
     ["Minutes", Math.floor(left / 6e4) % 60], ["Seconds", Math.floor(left / 1e3) % 60],
@@ -206,7 +207,7 @@ export function Countdown({ endsAt }) {
   return (
     <div className="countdown" role="timer">
       {parts.map(([label, n]) => (
-        <span key={label} className={`cd-${label.toLowerCase()}`}><strong aria-label={String(n)}>{String(n).padStart(2, "0").split("").map((d, i) => <i key={`${i}-${d}`} aria-hidden="true">{d}</i>)}</strong><small>{t(label)}</small></span>
+        <span key={label} className={`cd-${label.toLowerCase()}`}><strong aria-label={pre ? undefined : String(n)}>{(pre ? "––" : String(n).padStart(2, "0")).split("").map((d, i) => <i key={`${i}-${d}`} aria-hidden="true">{d}</i>)}</strong><small>{t(label)}</small></span>
       ))}
     </div>
   );

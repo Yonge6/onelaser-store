@@ -4,7 +4,7 @@ import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTr
 import { contact, footer, heroSlides, homeFaq, homeProof, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans, homeProofSources } from "../data/site.js";
 import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
-import { SHOP, CONSULT_URL, CREDIT_NOTE } from "../shopify/shop.js";
+import { SHOP, CONSULT_URL, CREDIT_NOTE, PRERENDER } from "../shopify/shop.js";
 
 /* A picture is either a file in public/assets or a full address (store files). */
 const pic = (name) => (/^https?:/.test(name) ? name : asset(name));
@@ -152,7 +152,8 @@ function HomeCard({ p }) {
         <p>{t(shortSlogans[p.handle] || p.tagline)}</p>
       </div>
       <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} /></Link>
-      <p className="ih-card-price">
+      {/* drawn ahead of time by the theme build: the theme prints today's price here (snippets/os26-card-price.liquid) */}
+      {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={p.kind} /> : <><p className="ih-card-price">
         {p.priceVaries && <span>{t("From")}</span>}
         <b>{money(p.price)}</b>
         {p.compareAt > p.price && <s>{money(p.compareAt)}</s>}
@@ -160,7 +161,7 @@ function HomeCard({ p }) {
       </p>
       {p.kind === "machine" && (
         <p className="ih-card-monthly">{t("or")} <b>{monthlyText(p.price)}</b>{t("/mo for 24 months (est. 15% APR)")}</p>
-      )}
+      )}</>}
       <div className="ih-card-btns">
         <AddButton product={p} className="ih-btn line sm" />
         <Link to={`/products/${p.handle}`} className="ih-btn dark sm">{t("Buy now")}</Link>

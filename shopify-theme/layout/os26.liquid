@@ -54,9 +54,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .sca_aff_customer_refer_container .sca_aff_customer_refer_button{padding:14px 26px;border-radius:30px}
       @media screen and (max-width:768px){.sca_aff_customer_refer_container{display:none!important}}
       .jdgm-popup-widget-wrapper .jdgm-popup-widget .jdgm-popup-widget__cards-container{bottom:150px}
-      /* Shown until the page script has started (also what visitors without JavaScript and search engines get) */
-      .os26-boot-bar{height:64px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee;background:#fff}
-      .os26-boot-bar img{height:28px;width:auto}
+      /* Until the page script has started: a promo bar the visitor closed earlier stays hidden */
+      html.os26-nopromo:not(.os26-on) .promo-bar{display:none}
     {% endstyle %}
     <script>
       if (Shopify.designMode) {
@@ -72,10 +71,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <body class="os26 tt_{{ template.suffix }}">
     <div style="display:none;width:1px;height:1px;" id="activity-switch">{{ settings.activity_switch }}</div>
     <div id="os26-root">
-      <div class="os26-boot-bar"><a href="{{ routes.root_url }}"><img src="{{ 'os26-onelaser-logo-transparent.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="150" height="28"></a></div>
+      {%- comment -%} Drawn ahead of time by the build; assets/os26-app.js takes over when it has loaded. {%- endcomment -%}
+      {%- if request.page_type == 'index' -%}{%- render 'os26-pre-header', home: true -%}{%- else -%}{%- render 'os26-pre-header', home: false -%}{%- endif -%}
       <main id="MainContent" role="main">
         {{ content_for_layout }}
       </main>
+      {%- render 'os26-pre-footer' -%}
     </div>
 
     <script>

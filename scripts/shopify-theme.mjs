@@ -2,7 +2,8 @@
    the page script and stylesheet (vite.shopify.config.mjs) plus the pictures in public/assets, all named "os26-…". */
 import { execFileSync } from "node:child_process";
 import { cpSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -24,3 +25,59 @@ walk("public/assets");
 const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f)).sort();
 writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
+
+/* ---------- pages drawn ahead of time ----------
+   The same components are drawn here, without a browser, into theme snippets, so a visitor sees the page before the
+   page script has loaded (the script then takes over). Two things are never baked in:
+   - prices: each card's price is printed by the theme itself (snippets/os26-card-price.liquid, written below);
+   - the campaign: every snippet holds a "during the sale" and an "after the sale" drawing, and the theme picks by today's date. */
+execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs", "--ssr", "src/shopify/ssr.jsx"], { stdio: "inherit" });
+const realNow = Date.now;
+const drawAt = async (time, tag) => { Date.now = () => time; try { return (await import(pathToFileURL(resolve("node_modules/.os26-ssr/ssr.js")).href + `?${tag}`)).draw(); } finally { Date.now = realNow; } };
+const ends = Date.parse((await drawAt(realNow(), "probe")).endsAt);
+const during = await drawAt(ends - 36e5, "during");
+const after = await drawAt(ends + 36e5, "after");
+if (!during.saleOn || after.saleOn) throw new Error("theme build: the campaign end date did not switch the drawing (saleOn). Check promo.endsAt and saleOn in src/data/site.js.");
+
+/* Static HTML → Liquid: asset markers become asset_url, price placeholders become the price snippet, anything else that
+   looks like Liquid is wrapped in raw. */
+const raw = (html) => (/\{\{|\{%/.test(html) ? `{% raw %}${html}{% endraw %}` : html);
+const liquid = (html) => html
+  .split(/(@@ASSET:[^@]+@@|<p class="ih-card-price" data-os26-price="[^"]+" data-os26-kind="[^"]+"><\/p>)/)
+  .map((part) => {
+    const asset = /^@@ASSET:([^@]+)@@$/.exec(part);
+    if (asset) return `{{ '${asset[1]}' | asset_url }}`;
+    const price = /data-os26-price="([^"]+)" data-os26-kind="([^"]+)"/.exec(part);
+    if (price && part.startsWith("<p ")) return `{% render 'os26-card-price', p: all_products['${price[1]}'], machine: ${price[2] === "machine"} %}`;
+    return raw(part);
+  }).join("");
+const NOTE = "{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:\n  change the component in the onelaser-store repository and run the build again.\n{% enddoc %}\n";
+const bySale = (a, b) => `{%- assign os26_now = 'now' | date: '%s' | plus: 0 -%}\n{%- if os26_now < ${Math.floor(ends / 1000)} -%}\n${a}\n{%- else -%}\n${b}\n{%- endif -%}\n`;
+/* The promo bar can be closed for the visit: hide it at once in that case, and reserve its room otherwise. */
+const promoState = `<script>(function(c){try{if(sessionStorage.getItem('onelaser-promo-closed')==='1'){c.add('os26-nopromo');return}}catch(e){}c.add('has-promo')})(document.documentElement.classList)</script>`;
+const snip = (name, body) => { const text = NOTE + body; if (Buffer.byteLength(text) > 250000) throw new Error(`theme build: snippets/${name}.liquid is ${Buffer.byteLength(text)} bytes; Shopify allows 256 KB per file. Split the drawing into two snippets.`); writeFileSync(`shopify-theme/snippets/${name}.liquid`, text); };
+snip("os26-pre-header", `{%- if home -%}\n${bySale(promoState + liquid(during.headerHome), liquid(after.headerHome))}{%- else -%}\n${bySale(promoState + liquid(during.header), liquid(after.header))}{%- endif -%}\n`);
+snip("os26-pre-home-sale", liquid(during.home));
+snip("os26-pre-home-regular", liquid(after.home));
+snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
+if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
+snip("os26-pre-footer", liquid(during.footer));
+
+/* Today's price on a card, printed by the theme. Same figures as the page script shows: the cheapest option's price and
+   compare-at price, and the monthly estimate from the one formula in src/lib.js (perMonth), passed here as a factor. */
+const m = during.monthly;
+writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
+  Price lines of a home page card, as assets/os26-app.js draws them.
+  @param {product} p
+  @param {boolean} [machine] - machines also show the monthly estimate
+{% enddoc %}
+{%- if p.variants.size > 0 -%}
+  {%- assign v = p.variants | sort: 'price' | first -%}
+  <p class="ih-card-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><span class="ih-card-break" aria-hidden="true"></span><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{% endif %}</p>
+  {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
+{%- endif -%}
+`);
+const stale = [during.home, after.home, during.headerHome, during.header, after.header, during.footer].join("").match(/\$\d[\d,.]*/g) || [];
+console.log(`pages drawn ahead of time; dollar figures left in the static drawing (must be campaign or policy copy, never a product price): ${[...new Set(stale)].join(" ") || "none"}`);
+

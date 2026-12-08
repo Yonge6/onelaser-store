@@ -1,11 +1,8 @@
-{% comment %} Home page of the 2026 redesign. The page itself is drawn by assets/os26-app.js; this is what shows before it starts. {% endcomment %}
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{ page_title | default: shop.name }}</h1>
-<nav aria-label="Shop" style="min-height:70vh;display:grid;place-content:center;gap:12px;text-align:center;font:500 16px/24px Poppins,system-ui,sans-serif">
-  {%- assign os26_links = 'laser-engraving-cutting-marking-machines,x-series,cobra-series,hydra-gen-2-rf-laser-engravers-cutters,laser-accessories,materials-for-laser-engraving-cutting' | split: ',' -%}
-  {%- for h in os26_links -%}
-    {%- if collections[h].title != blank -%}<a href="{{ collections[h].url }}" style="color:#1d1d1f">{{ collections[h].title }}</a>{%- endif -%}
-  {%- endfor -%}
-</nav>
+{% comment %}
+  Home page of the 2026 redesign. Drawn ahead of time by the build (snippets/os26-pre-home*.liquid), so it shows at once
+  and search engines can read it; assets/os26-app.js then takes over.
+{% endcomment %}
+{% render 'os26-pre-home' %}
 {% schema %}
 { "name": "OS26 home", "settings": [] }
 {% endschema %}

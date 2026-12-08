@@ -1,0 +1,11 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
+  Price lines of a home page card, as assets/os26-app.js draws them.
+  @param {product} p
+  @param {boolean} [machine] - machines also show the monthly estimate
+{% enddoc %}
+{%- if p.variants.size > 0 -%}
+  {%- assign v = p.variants | sort: 'price' | first -%}
+  <p class="ih-card-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><span class="ih-card-break" aria-hidden="true"></span><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{% endif %}</p>
+  {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: 0.048486648046951165 | round | money }}</b>/mo for 24 months (est. 15% APR)</p>{%- endif -%}
+{%- endif -%}

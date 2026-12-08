@@ -1,0 +1,10 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- assign os26_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if os26_now < 1798790399 -%}
+{% render 'os26-pre-home-sale' %}
+{%- else -%}
+{% render 'os26-pre-home-regular' %}
+{%- endif -%}
