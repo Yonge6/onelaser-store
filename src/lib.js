@@ -171,8 +171,14 @@ function refreshInert() {
     const parent = node.parentElement;
     if (!parent) break;
     for (const sib of parent.children) {
-      if (sib === node || sib.inert || sib.hasAttribute("data-dialog-backdrop") || sib.hasAttribute("data-focus-sentinel") || ["SCRIPT", "STYLE", "LINK"].includes(sib.tagName)) continue;
-      sib.inert = true; inertApplied.push(sib);
+      if (sib === node) continue;
+      /* On a page of the old theme our popups, lists and messages go into "os26-layer" instead of the end of <body>
+         (shopify/shop.js, layer). It is treated like <body>: what is in it now is locked, the place itself is not,
+         so what a dialog elsewhere puts there afterwards (an option list, the "added" message) can be used. */
+      for (const x of sib.id === "os26-layer" ? sib.children : [sib]) {
+        if (x.inert || x.hasAttribute("data-dialog-backdrop") || x.hasAttribute("data-focus-sentinel") || ["SCRIPT", "STYLE", "LINK"].includes(x.tagName)) continue;
+        x.inert = true; inertApplied.push(x);
+      }
     }
   }
 }
