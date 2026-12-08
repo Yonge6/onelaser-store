@@ -789,7 +789,7 @@ export default function Home() {
               <small>{t(promo.label)}</small>
               <b>{t(promo.headline)}</b>
               <Countdown endsAt={promo.endsAt} />
-              <span className="ih-btn light">{t("Learn more")}</span>
+              <span className="ih-btn light">{promo.cta || t("Learn more")}</span>
             </span>
           </Link>
         </div>
