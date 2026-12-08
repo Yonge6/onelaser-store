@@ -1,0 +1,7 @@
+{% doc %}
+  One product for window.__OS26__.live: title, available, kind, picture, and per option [id, title, price, compare-at price, available]
+  (prices in cents).
+  @param {product} p
+  @param {string} kind - machine, accessory or material
+{% enddoc %}
+{{ p.handle | json }}:{t:{{ p.title | json }},a:{{ p.available | json }},k:{{ kind | json }},i:{% if p.featured_image %}{{ p.featured_image | image_url: width: 800 | json }}{% else %}null{% endif %},v:[{%- for v in p.variants -%}[{{ v.id }},{{ v.title | json }},{{ v.price }},{{ v.compare_at_price | default: 0 }},{{ v.available | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]},

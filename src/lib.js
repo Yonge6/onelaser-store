@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import catalog from "./data/catalog.json";
 
 import { saleOn } from "./data/site.js";
+import { SHOP, CONSULT_URL, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
 const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, compareAt: null } : v);
-export const products = saleOn ? catalog.products : catalog.products.map((p) => {
+/* Inside the Shopify theme (SHOP) prices and stock come from the store itself, sale or not. */
+export const products = SHOP ? mergeLive(catalog.products) : saleOn ? catalog.products : catalog.products.map((p) => {
   const variants = p.variants.map(regular);
   const prices = variants.map((v) => v.price);
   return { ...p, variants, price: Math.min(...prices), compareAt: null, priceVaries: new Set(prices).size > 1 };
@@ -15,7 +17,7 @@ export const machines = products.filter((p) => p.kind === "machine");
 export const accessories = products.filter((p) => p.kind === "accessory");
 export const materials = products.filter((p) => p.kind === "material");
 
-export const asset = (name) => `${import.meta.env.BASE_URL}assets/${name}`;
+export const asset = (name) => (SHOP ? shopAsset(name) : `${import.meta.env.BASE_URL}assets/${name}`);
 /** Shopify CDN image at a given width. */
 export const img = (src, width = 800) => (src ? `${src}${src.includes("?") ? "&" : "?"}width=${width}` : "");
 /* Straight front views of each series, from the 1laser.com home page product row (transparent PNGs).
@@ -119,6 +121,7 @@ export function useRoute() {
   return route;
 }
 export const go = (path) => {
+  if (SHOP) { window.location.assign(shopUrl(path)); return; }
   const same = window.location.hash.replace(/^#/, "") === path;
   intent = same ? null : "new"; // same page: no hashchange will consume the flag
   window.location.hash = path;
@@ -218,10 +221,11 @@ export function useFocusTrap(ref, on = true) {
 }
 
 /** Open a popup over the current page (Popup in App.jsx): "finder", "financing" ({ h, amount }) or "book" (the free-call picker). */
-export const openPopup = (kind, detail = {}) => window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind, ...detail } }));
+export const openPopup = (kind, detail = {}) => (SHOP && kind === "book" ? window.location.assign(CONSULT_URL) : window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind, ...detail } })));
 /** Props for a link that opens a popup instead of leaving the page. Keeps the page's address as href, so a new tab or
     no-JS still reaches the full page. Marked data-popup so an open popup does not treat it as "leaving". */
-export const popupLink = (kind, detail, href) => ({ href, "data-popup": "", onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPopup(kind, detail); } });
+/* In the store, booking is the real booking page (a plain link); other popups keep a real address as their fallback. */
+export const popupLink = (kind, detail, href) => (SHOP && kind === "book" ? { href: CONSULT_URL } : { href: SHOP && href?.startsWith("#/") ? shopUrl(href.slice(1)) : href, "data-popup": "", onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPopup(kind, detail); } });
 
 /* The one monthly-payment estimate shown anywhere on the site (product cards, finder, cart, payment popup):
    a standard loan payment at 15% APR. Pages never divide a price themselves (scripts/check-monthly.mjs). */

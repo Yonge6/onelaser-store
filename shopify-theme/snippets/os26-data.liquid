@@ -1,0 +1,30 @@
+{% doc %}
+  Store data for the redesign's page script (assets/os26-app.js): today's prices, stock and options of every product
+  the menu, home page and listing pages can show, the cart count, and where the theme's assets are.
+  The script never shows a price of its own: a product that is not listed here is not shown.
+{% enddoc %}
+{%- liquid
+  assign os26_sets = 'laser-accessories:accessory,materials-for-laser-engraving-cutting:material,hydra-series:machine,x-series:machine,cobra-series:machine,hydra-gen-2-rf-laser-engravers-cutters:machine,limited-offers:machine,laser-engraving-cutting-marking-machines:machine' | split: ','
+  assign os26_page = ''
+  if request.page_type == 'index'
+    assign os26_page = 'home'
+  elsif request.page_type == 'collection'
+    assign os26_page = 'collection'
+  endif
+-%}
+<script>
+window.__OS26__ = {
+  page: {{ os26_page | json }},
+  view: {{ template.suffix | json }},
+  assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
+  cart: { count: {{ cart.item_count }} },
+  live: {
+    {%- for os26_set in os26_sets -%}
+      {%- assign os26_pair = os26_set | split: ':' -%}
+      {%- for p in collections[os26_pair[0]].products limit: 50 -%}
+        {%- render 'os26-product-data', p: p, kind: os26_pair[1] -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  }
+};
+</script>

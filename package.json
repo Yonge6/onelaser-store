@@ -14,7 +14,9 @@
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:components": "node scripts/check-inner-components.mjs",
     "check:monthly": "node scripts/check-monthly.mjs",
-    "check:shipping": "node scripts/check-shipping.mjs"
+    "check:shipping": "node scripts/check-shipping.mjs",
+    "check:theme": "node scripts/check-theme-layout.mjs",
+    "theme": "node scripts/check-theme-layout.mjs && node scripts/check-monthly.mjs && node scripts/shopify-theme.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

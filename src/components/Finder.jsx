@@ -3,7 +3,8 @@ import { createPortal } from "react-dom";
 import { t } from "../i18n.js";
 import { asset, byHandle, frontImg, img, lockScroll, money, monthlyText, popupLink, products, useFocusTrap, isTopDialog } from "../lib.js";
 import { AddButton, Icon, Link } from "./ui.jsx";
-import { contact, saleOn } from "../data/site.js";
+import { contact, promo, saleOn } from "../data/site.js";
+import { SHOP, CONSULT_URL } from "../shopify/shop.js";
 import { M, STEPS, rank as rankAll, roundFocus, hasRound, ready } from "./finderRules.js";
 
 const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0);
@@ -321,9 +322,9 @@ export function LeadDialog({ mode = "quote", product, lines = [], onClose }) {
       <div className="lead-box">
         <button type="button" className="lead-x" aria-label={t("Close")} onClick={onClose}>×</button>
         <div className="lead-art">
-          <img src={asset("home-bf-lineup.jpg")} alt="" />
+          <img src={promo.lineup || asset("home-bf-lineup.jpg")} alt="" />
           {product && <p className="lead-pick"><span>{t("Your pick")}</span><b>{product.name}</b><em>{money(product.price)}{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}</em></p>}
-          {saleOn && <p className="lead-tag">{t("Up to")} <b>$3,000</b> {t("off")}</p>}
+          {saleOn && !SHOP && <p className="lead-tag">{t("Up to")} <b>$3,000</b> {t("off")}</p>}
         </div>
         {sent ? (
           <div className="lead-body lead-done" role="status">
@@ -419,7 +420,7 @@ function FinderResult({ answers, ranked }) {
           <p>{fill(t("Get a written quote for the {name} with your answers attached, or talk it through with a laser expert."), { name: top.name })}</p>
         </div>
         <div className="fr-lead-btns">
-          <button type="button" className="fx-quote" onClick={() => setLead("quote")}><Icon name="mail" size={16} />{t("Email me a written quote")}</button>
+          <button type="button" className="fx-quote" onClick={() => (SHOP ? window.location.assign(CONSULT_URL) : setLead("quote"))}><Icon name="mail" size={16} />{t("Email me a written quote")}</button>
           <a href={`tel:${contact.tel}`} className="fx-call"><Icon name="phone" size={16} />{t("Talk to a laser expert")}</a>
         </div>
       </div>
@@ -433,7 +434,7 @@ export function FinderHelp() {
   return (
     <>
       <p className="fd-links">
-        <Link to="/compare">{t("Compare every spec")} ›</Link>
+        {!SHOP && <Link to="/compare">{t("Compare every spec")} ›</Link>}
         <Link to="/pages/financing">{t("Pricing and financing")} ›</Link>
       </p>
       <div className="fd-help">

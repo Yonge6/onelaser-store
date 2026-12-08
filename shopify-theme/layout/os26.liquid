@@ -1,0 +1,93 @@
+{% comment %}
+  Layout of the 2026 store redesign ("os26"). Used only by templates that name it ("layout": "os26"); every other
+  page keeps layout/theme.liquid. What it carries over from theme.liquid and what it leaves out (with the reason)
+  is checked by scripts/check-theme-layout.mjs in the onelaser-store repository.
+{% endcomment %}
+<!doctype html>
+<html class="js os26" lang="{{ request.locale.iso_code }}">
+  <head>
+    {% render 'onelaser-consultation-preload' %}
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWSXC5J8');</script>
+<!-- End Google Tag Manager -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="icon" type="image/svg+xml" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_2.svg?v=1757909105">
+    <link rel="icon" type="image/x-icon" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_3.ico?v=1757909558">
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    {% render 'meta-tags', page_title: page_title, page_description: page_description %}
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.addEventListener('message', function (event) {
+        if (event.data && event.data.event) {
+          window.dataLayer.push(event.data);
+          window.dataLayer.push({ ecommerce: null }); // Clear ecommerce object
+        }
+      });
+    </script>
+    {% comment %} Apps installed on the store may expect the theme's jQuery, as on every other page. {% endcomment %}
+    <script src="{{ 'jquery.js' | asset_url }}"></script>
+    {% render 'onelaser-bfcm-gift-cart' %}
+    {{ content_for_header }}
+
+    <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
+    {{ 'os26-style.css' | asset_url | stylesheet_tag }}
+    {% style %}
+      /* Positions of app widgets, as in layout/theme.liquid */
+      .sca_aff_customer_refer_container{left:0;top:auto;bottom:64px;padding-left:0}
+      .sca_aff_customer_refer_container .sca_aff_customer_refer_button{padding:14px 26px;border-radius:30px}
+      @media screen and (max-width:768px){.sca_aff_customer_refer_container{display:none!important}}
+      .jdgm-popup-widget-wrapper .jdgm-popup-widget .jdgm-popup-widget__cards-container{bottom:150px}
+      /* Shown until the page script has started (also what visitors without JavaScript and search engines get) */
+      .os26-boot-bar{height:64px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #eee;background:#fff}
+      .os26-boot-bar img{height:28px;width:auto}
+    {% endstyle %}
+    <script>
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+    {% render 'onelaser-affirm-head' %}
+    <style>#spb__cartToastContainer.tw\:opacity-0{pointer-events:none!important}</style>
+    {% render 'os26-data' %}
+    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer"></script>
+  </head>
+
+  <body class="os26 tt_{{ template.suffix }}">
+    <div style="display:none;width:1px;height:1px;" id="activity-switch">{{ settings.activity_switch }}</div>
+    <div id="os26-root">
+      <div class="os26-boot-bar"><a href="{{ routes.root_url }}"><img src="{{ 'os26-onelaser-logo-transparent.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="150" height="28"></a></div>
+      <main id="MainContent" role="main">
+        {{ content_for_layout }}
+      </main>
+    </div>
+
+    <script>
+      window.shopUrl = '{{ request.origin }}';
+      window.routes = {
+        cart_add_url: '{{ routes.cart_add_url }}',
+        cart_change_url: '{{ routes.cart_change_url }}',
+        cart_update_url: '{{ routes.cart_update_url }}',
+        cart_url: '{{ routes.cart_url }}',
+        predictive_search_url: '{{ routes.predictive_search_url }}',
+      };
+    </script>
+    <script src="{{ 'onelaser-chat-position.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "layout": "os26",
+  "sections": { "main": { "type": "os26-home", "settings": {} } },
+  "order": ["main"]
+}

@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { byHandle } from "./lib.js";
+import { SHOP } from "./shopify/shop.js";
+import { useShopCart } from "./shopify/cart.js";
 
 const CartContext = createContext(null);
 const KEY = "onelaser-store-cart-v1";
@@ -11,7 +13,7 @@ const load = () => {
   }
 };
 
-export function CartProvider({ children }) {
+function LocalCartProvider({ children }) {
   const [lines, setLines] = useState(load); // [{handle, variantId, qty}]
   useEffect(() => {
     try {
@@ -51,4 +53,6 @@ export function CartProvider({ children }) {
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
-export const useCart = () => useContext(CartContext);
+/* In the store there is one real cart (shopify/cart.js); the provider is only needed for the preview's demo cart. */
+export const CartProvider = SHOP ? ({ children }) => children : LocalCartProvider;
+export const useCart = SHOP ? useShopCart : () => useContext(CartContext);

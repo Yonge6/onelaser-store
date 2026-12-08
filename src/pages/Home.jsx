@@ -4,6 +4,10 @@ import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTr
 import { contact, footer, heroSlides, homeFaq, homeProof, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans, homeProofSources } from "../data/site.js";
 import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
+import { SHOP, CONSULT_URL, CREDIT_NOTE } from "../shopify/shop.js";
+
+/* A picture is either a file in public/assets or a full address (store files). */
+const pic = (name) => (/^https?:/.test(name) ? name : asset(name));
 
 /* Module order, sizes and type follow the insta360.com homepage (measured 2026-11-17 at 1440 and 375):
    full-bleed hero 660 with segmented progress → headline + sticky pill tabs + 3-column product cards (416×554, radius 24)
@@ -19,10 +23,10 @@ function HeroButtons({ s, tab }) {
   const product = s.to.startsWith("/products/") ? byHandle[s.to.slice(10)] : null;
   return (
     <div className="ih-btns">
-      <Link to={s.to} className="ih-btn light" tabIndex={tab}>{product ? t("Buy now") : t("Shop now")}</Link>
+      <Link to={s.to} className="ih-btn light" tabIndex={tab}>{s.cta ? t(s.cta) : product ? t("Buy now") : t("Shop now")}</Link>
       {product && product.available ? (
         <AddButton product={product} className="ih-btn ghost" drop="down" iconSize={18} />
-      ) : (
+      ) : SHOP ? null : ( // the comparison page is not in the theme yet
         <Link to="/compare" className="ih-btn ghost" tabIndex={tab}>{t("Compare models")}</Link>
       )}
     </div>
@@ -105,8 +109,8 @@ function Hero() {
     <section ref={box} className="ih-hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}`} aria-hidden={n !== i}>
-          <img src={asset(s.image)} alt="" />
-          {s.video && <HeroVideo src={/^https?:/.test(s.video) ? s.video : asset(s.video)} poster={asset(s.image)} active={n === i && seen} />}
+          <img src={pic(s.image)} alt="" />
+          {s.video && <HeroVideo src={pic(s.video)} poster={pic(s.image)} active={n === i && seen} />}
           {s.youtube && <HeroYouTube id={s.youtube} start={s.start} active={n === i && seen} />}
           <div className="ih-slide-copy">
             <p className="ih-top">{t(s.eyebrow)}</p>
@@ -459,7 +463,7 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
         <div className="tdlg-calc">
           <label><span>{t("Machine")}</span><select value={fin.h} onChange={(e) => setFin((f) => ({ ...f, h: e.target.value }))}>{start?.amount > 0 && <option value="cart">{start.label || t("My cart")} · {money(start.amount)}</option>}{finList.map((h) => byHandle[h] && <option key={h} value={h}>{byHandle[h].name} · {money(byHandle[h].price)}</option>)}</select></label>
           <div className="tdlg-seg">{[12, 24, 36, 60].map((n) => <button key={n} type="button" className={fin.n === n ? "on" : ""} onClick={() => setFin((f) => ({ ...f, n }))}>{tf("{n} months", { n })}</button>)}</div>
-          <p className="tdlg-pay"><b>{money(Math.round(pay))}</b><span>/{t("mo")}</span><small>{t("Estimate at 15% APR. Your rate is set by the lender.")}</small></p>
+          <p className="tdlg-pay"><b>{money(Math.round(pay))}</b><span>/{t("mo")}</span><small>{t("Estimate at 15% APR. Your rate is set by the lender.")}{SHOP && CREDIT_NOTE}</small></p>
         </div>
         <ul className="tdlg-fin">
           <li><b>{t("OneLaser Subsidy Loan")}</b><span>{t("$0 down, first 3 months payment-free, up to 60 months.")}</span></li>
@@ -780,7 +784,7 @@ export default function Home() {
       {saleOn && <section className="ih-block">
         <div className="ih-wrap">
           <Link to={promo.link} className="ih-banner">
-            <img src={asset("home-bf-lineup.jpg")} alt="" loading="lazy" />
+            <img src={promo.lineup || asset("home-bf-lineup.jpg")} alt="" loading="lazy" />
             <span className="ih-banner-copy">
               <small>{t(promo.label)}</small>
               <b>{t(promo.headline)}</b>
@@ -797,7 +801,7 @@ export default function Home() {
           <h2 className="ih-h2">{t("Three easy ways to start.")}</h2>
           <ul>
             <li><button type="button" className="plate" onClick={() => setDlg("finder")} aria-haspopup="dialog"><span className="spec-idx"><span>01 / {t("Finder")}</span><span>{t("6 questions")}</span></span><SpecIcon name="search" /><small>{t("Do it yourself")}</small><b>{t("Find my machine in 30 seconds")}</b><p>{t("Answer six quick questions about what you make, and we'll suggest a machine.")}</p><em>{t("Start the finder")}<Icon name="chevron" size={16} /></em></button></li>
-            <li><button type="button" className="plate" onClick={() => setDlg("call")} aria-haspopup="dialog"><span className="spec-idx"><span>02 / {t("Call")}</span><span>{t("Free")}</span></span><SpecIcon name="calendar" /><small>{t("Ask an expert")}</small><b>{t("Free 30-minute call with a laser expert")}</b><p>{t("Talk through your materials, space and budget before you choose.")}</p><em>{t("Pick a time")}<Icon name="chevron" size={16} /></em></button></li>
+            <li><button type="button" className="plate" onClick={() => (SHOP ? window.location.assign(CONSULT_URL) : setDlg("call"))} aria-haspopup={SHOP ? undefined : "dialog"}><span className="spec-idx"><span>02 / {t("Call")}</span><span>{t("Free")}</span></span><SpecIcon name="calendar" /><small>{t("Ask an expert")}</small><b>{t("Free 30-minute call with a laser expert")}</b><p>{t("Talk through your materials, space and budget before you choose.")}</p><em>{t("Pick a time")}<Icon name="chevron" size={16} /></em></button></li>
             <li><button type="button" className="plate" onClick={() => setDlg("financing")} aria-haspopup="dialog"><span className="spec-idx"><span>03 / {t("Finance")}</span><span>{t("Estimate")}</span></span><SpecIcon name="card" /><small>{t("Check the cost")}</small><b>{t("Estimate your monthly payment")}</b><p>{t("Pick a machine and a term to see an estimated monthly payment.")}</p><em>{t("Estimate my payment")}<Icon name="chevron" size={16} /></em></button></li>
           </ul>
         </div>

@@ -3,13 +3,21 @@ import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
+import { SHOP, ownPath, shopUrl } from "../shopify/shop.js";
 
-export const Link = ({ to, href, children, ...rest }) =>
+/* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
+const ShopLink = ({ to, href, children, ...rest }) => {
+  const own = ownPath(href);
+  if (href && own == null) return <a href={href} {...(/^(tel:|mailto:)/.test(href) ? {} : { target: "_blank", rel: "noreferrer" })} {...rest}>{children}</a>;
+  return <a href={own ?? shopUrl(to)} {...rest}>{children}</a>;
+};
+const PreviewLink = ({ to, href, children, ...rest }) =>
   href ? (
     <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
   ) : (
     <a href={`#${to}`} {...rest}>{children}</a>
   );
+export const Link = SHOP ? ShopLink : PreviewLink;
 
 /* Icon set, redrawn on the 24px grid in one consistent outline style (1.75 stroke, round caps and joins).
    tone: a two-tone version for feature tiles; closed shapes get a soft tinted fill under the outline. */

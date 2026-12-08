@@ -5,6 +5,8 @@ import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
+import { SHOP } from "../shopify/shop.js";
+import ShopNews from "../shopify/ShopNews.jsx";
 
 const hasMenu = (n) => !!(n.series || n.tiles);
 /* Lowest price in a collection, for a tile's "From $". */
@@ -112,14 +114,14 @@ export function Header({ path }) {
             <button type="button" className="icon-btn" aria-label={t("Search")} onClick={() => setSearch((s) => !s)}><Icon name="search" size={22} /></button>
             <Link href="https://www.1laser.com/account/login" className="icon-btn hide-mobile" aria-label={t("Account")}><Icon name="user" size={22} /></Link>
             <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>
-            <div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
+            {!SHOP && <div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
               <button type="button" className="icon-btn lang-btn" aria-haspopup="menu" aria-expanded={langOpen} aria-label={t("Choose your language")} onClick={() => setLangOpen((v) => !v)}><Icon name="globe" size={22} /></button>
               <ul role="menu">
                 {LANGS.map((l) => (
                   <li key={l.code} role="none"><button type="button" role="menuitemradio" aria-checked={l.code === current.code} lang={l.code === "zh" ? "zh-CN" : l.code} className={l.code === current.code ? "on" : ""} onClick={() => { setLang(l.code); setLangOpen(false); }}><span>{l.label}</span>{l.code === current.code && <Icon name="check" size={16} />}</button></li>
                 ))}
               </ul>
-            </div>
+            </div>}
           </div>
         </div>
         {nav.filter((n) => n.label === open).map((n) => (
@@ -228,7 +230,7 @@ export function Header({ path }) {
                           </article>
                         );
                       })}
-                      <Link to="/compare" className="mnav-soft">{t("Compare all machines")}</Link>
+                      {!SHOP && <Link to="/compare" className="mnav-soft">{t("Compare all machines")}</Link>}
                       <button type="button" className="mnav-soft" onClick={openFinder}>{t("Help me choose")}</button>
                     </div>
                   ) : (
@@ -256,10 +258,10 @@ export function Header({ path }) {
               <button type="button" className="finder-pill wide" onClick={openFinder}><Icon name="sparkle" size={16} /><span>{t("Find my machine")}</span></button>
               <Link to="/pages/sales-consultation" className="store-btn" onClick={(e) => toBooking(e, () => setMobile(false))}><Icon name="calendar" size={16} /><span>{t("Book a free call")}</span></Link>
               <Link href={`tel:${contact.tel}`} className="drawer-phone"><Icon name="phone" size={16} />{contact.phone}</Link>
-              <details className="drawer-lang">
+              {!SHOP && <details className="drawer-lang">
                 <summary><Icon name="globe" size={20} /><span>{current.label}</span><Icon name="chevron" size={16} /></summary>
                 {LANGS.map((l) => <button key={l.code} type="button" lang={l.code === "zh" ? "zh-CN" : l.code} className={l.code === current.code ? "on" : ""} onClick={() => { setLang(l.code); setMobile(false); }}>{l.label}</button>)}
-              </details>
+              </details>}
             </div>
           </aside>
         </div>
@@ -385,7 +387,7 @@ export function Footer() {
           <p>{t("Questions? We're happy to help.")}</p>
           <Link to="/pages/sales-consultation" className="footer-pill">{t("Book a free call")}</Link>
         </div>
-        <form className="footer-news" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+        {SHOP ? <ShopNews /> : <form className="footer-news" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
           <h2>{t("Get deals and project ideas by email.")}</h2>
           <p>{t("Occasional laser tips and sales.")}</p>
           <div className="footer-field">
@@ -393,7 +395,7 @@ export function Footer() {
             <button type="submit" className="footer-pill">{t("Subscribe")}</button>
           </div>
           <small role="status">{sent ? t("Design draft — sign-up is not connected yet. Nothing was sent.") : t("By submitting, you agree to receive follow-ups from the OneLaser team (human or AI) by email, phone, or text regarding your inquiry.")}</small>
-        </form>
+        </form>}
       </div>
       <div className="footer-top">
         {footer.groups.map(([title, links]) => (
@@ -418,7 +420,7 @@ export function Footer() {
       <div className="footer-bottom">
         <p>© 2026, OneLaser {t("All rights reserved.")}</p>
         <p>{footer.legal.map(([l, url]) => <Go key={l} url={url}>{t(l)}</Go>)}<button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{t("Back to top")} ↑</button></p>
-        <small>{t("Design draft for internal review — not the live store. Content and prices from 1laser.com.")}</small>
+        {!SHOP && <small>{t("Design draft for internal review — not the live store. Content and prices from 1laser.com.")}</small>}
       </div>
     </footer>
   );

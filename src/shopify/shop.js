@@ -1,0 +1,117 @@
+/* Shopify adapter. The same components run inside the 1laser.com theme (layout "os26"): links become real store
+   addresses, prices and stock come from the store (window.__OS26__, written by the theme on every page load), and
+   "Add to cart" talks to the real cart. Nothing here runs in the GitHub preview build (SHOP is false there). */
+/* __OS26_SHOP__ is defined (as true) only by the theme build (vite.shopify.config.mjs); everywhere else it does not exist. */
+export const SHOP = typeof __OS26_SHOP__ !== "undefined";
+const W = typeof window !== "undefined" ? window : null;
+/** What the theme wrote for this page: { live, cart, page, collection, assets, preview }. Empty while pre-rendering. */
+export const shopData = () => (W && W.__OS26__) || {};
+
+/* Prototype collection key → address in the store. Keys without a store collection point at the closest real page. */
+export const COLLECTION_URL = {
+  machines: "/collections/laser-engraving-cutting-marking-machines",
+  "xrf-series": "/collections/x-series",
+  "cobra-series": "/collections/cobra-series",
+  "hydra-gen2": "/collections/hydra-gen-2-rf-laser-engravers-cutters",
+  vertigo: "/products/vertigo-vertical-laser-engraver",
+  "previous-generation": "/collections/hydra-series",
+  accessories: "/collections/laser-accessories",
+  rotary: "/collections/laser-rotary-attachments",
+  fume: "/collections/fume-extractors",
+  optics: "/collections/laser-focus-lens-mirrors",
+  cooling: "/collections/chiller-base",
+  expansion: "/collections/laser-accessories",
+  software: "/collections/laser-accessories",
+  materials: "/collections/materials-for-laser-engraving-cutting",
+  acrylic: "/collections/acrylic-sheets-for-laser-engraving-cutting",
+  leatherette: "/collections/leatherette-for-laser-engraving-cutting",
+  deals: "/pages/xmas26",
+};
+/** Keys that have a store collection of their own (the listing page shows only these in its category strip). */
+export const hasOwnCollection = (key) => !["expansion", "software", "deals"].includes(key);
+/** Store collection handle → prototype key (null when the redesign has no matching category). */
+export const collectionKey = (shopHandle) => Object.keys(COLLECTION_URL).find((k) => hasOwnCollection(k) && COLLECTION_URL[k] === `/collections/${shopHandle}`) || null;
+
+const PAGE_URL = {
+  "/wiki": "/pages/knowledge",
+  "/wiki/materials": "/pages/laser-cutter-engraving-settings-for-different-materials",
+};
+export const CONSULT_URL = "/pages/sales-consultation";
+const OWN = "https://www.1laser.com";
+
+/** Store address for a prototype route such as "/collections/rotary" or "/products/x". */
+export function shopUrl(to = "/") {
+  const [path, query] = to.split("?");
+  const m = path.match(/^\/collections\/([^/]+)$/);
+  const out = m ? COLLECTION_URL[m[1]] || path : PAGE_URL[path] || (path.startsWith("/wiki/") ? PAGE_URL["/wiki"] : path);
+  return query ? `${out}?${query}` : out;
+}
+/** A full 1laser.com address becomes a same-site path (same tab); anything else is left alone. */
+export const ownPath = (href) => (href && href.startsWith(OWN) ? href.slice(OWN.length) || "/" : null);
+
+/* Theme assets live in one flat folder, so "front/cobra-8-front.webp" is stored as "os26-front-cobra-8-front.webp".
+   While pre-rendering (no window) the name is left as a marker that the build turns into the theme's asset_url. */
+export const shopAssetName = (name) => `os26-${name.replace(/\//g, "-")}`;
+export const shopAsset = (name) => (W ? `${shopData().assets || ""}${shopAssetName(name)}` : `@@ASSET:${shopAssetName(name)}@@`);
+
+/* Prices, stock and options always come from the store. The bundled catalog only adds what the store does not hold
+   (short names, one-line slogans, spec tables, series). live[handle] = { t, a, k, i, v: [[id, title, cents, compareCents, available]] }. */
+export function mergeLive(list) {
+  const live = shopData().live;
+  if (!live) return list; // pre-render: structure only, the theme prints the prices
+  const out = [];
+  const known = new Set();
+  const fromStore = (L, old) => {
+    const variants = L.v.map(([id, title, price, compare, available]) => {
+      const was = old?.variants.find((v) => v.id === String(id));
+      return { ...was, id: String(id), title: title === "Default Title" ? "" : title, price: price / 100, compareAt: compare > price ? compare / 100 : null, available: !!available, image: was?.image || null };
+    });
+    const cheapest = variants.reduce((a, b) => (b.price < a.price ? b : a));
+    return { variants, price: cheapest.price, compareAt: cheapest.compareAt, priceVaries: new Set(variants.map((v) => v.price)).size > 1, available: !!L.a };
+  };
+  for (const p of list) {
+    const L = live[p.handle];
+    if (!L || !L.v.length) continue; // not sold in the store right now
+    known.add(p.handle);
+    out.push({ ...p, ...fromStore(L, p) });
+  }
+  // Products the store has added since the bundled catalog was made: shown with the store's own title and photo.
+  for (const [handle, L] of Object.entries(live)) {
+    if (known.has(handle) || !L.v.length) continue;
+    out.push({ handle, title: L.t, name: L.t, images: L.i ? [L.i] : [], kind: L.k || "accessory", category: "other", tagline: "", optionName: "", description: "", fit: "", machines: [], ...fromStore(L) });
+  }
+  return out;
+}
+
+/* The campaign running on 1laser.com: Christmas & Year-End 2026. Wording follows the live store's own promo bar
+   (read 2026-12-08); "/collections/deals" leads to the campaign page /pages/xmas26 (COLLECTION_URL above).
+   No prices in this copy: prices are always printed from the store's data. After endsAt the bar, the menu item,
+   the slide and the banner disappear by themselves. */
+const LINEUP = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/xmas26-hd-hero.jpg?v=1796291476"; // machines on dark green, no text
+export const SHOP_PROMO = {
+  label: "Holiday Pricing · Through Dec 31",
+  headline: "Save up to $3,500",
+  image: "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/xmas26-santa-sleigh.png?v=1796287725",
+  endsAt: "2027-01-01T07:59:59Z", // Dec 31, 11:59 PM PT
+  link: "/collections/deals",
+  nav: "Christmas Sale",
+  lineup: LINEUP,
+  slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday Pricing", text: "Up to $3,500 off OneLaser lasers.", image: LINEUP, to: "/collections/deals", cta: "Shop the deals", dark: true, countdown: true },
+};
+/** Added to the payment estimate inside the theme. */
+export const CREDIT_NOTE = " Subject to credit approval.";
+
+/** Small message at the bottom of the screen (added to cart, cart errors), with an optional link: toast("Added", ["View cart", "/cart"]). */
+export function toast(text, link) {
+  if (!W) return;
+  document.querySelectorAll(".os26-toast").forEach((x) => x.remove());
+  const el = document.createElement("div");
+  el.className = "os26-toast";
+  el.setAttribute("role", "status");
+  const span = document.createElement("span");
+  span.textContent = text;
+  el.append(span);
+  if (link) { const a = document.createElement("a"); a.href = link[1]; a.textContent = link[0]; el.append(a); }
+  document.body.append(el);
+  setTimeout(() => el.remove(), 6000);
+}

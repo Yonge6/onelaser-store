@@ -1,12 +1,16 @@
 // Editable store content: promo, navigation, homepage sections.
 // Copy and offers follow www.1laser.com as of 2026-11-16.
-export const promo = {
+import { SHOP, SHOP_PROMO } from "../shopify/shop.js";
+
+const blackFriday = {
   label: "Black Friday deals · Ends Cyber Monday, Nov 30",
   headline: "Save up to $3,000",
   image: "https://www.1laser.com/cdn/shop/files/exec-051cb678-d9c0-4c36-b080-528914f5f413.png?v=1794186467",
   endsAt: "2026-12-01T07:59:59Z", // Nov 30, 11:59 PM PT
   link: "/collections/deals", // the store's own Black Friday deals, so visitors stay in the store (official page: 1laser.com/pages/bfcm26)
 };
+/* Inside the 1laser.com theme the running campaign is the store's own (Christmas & Year-End 2026): SHOP_PROMO in shopify/shop.js. */
+export const promo = SHOP ? SHOP_PROMO : blackFriday;
 
 /* Black Friday runs until promo.endsAt (checked when the page loads). Afterwards the store shows regular prices only
    (lib.js swaps every sale price back to its compare-at price) and every Black Friday banner, link and line disappears.
@@ -14,6 +18,8 @@ export const promo = {
 const nowParam = import.meta.env?.DEV && typeof location !== "undefined" ? new URLSearchParams(location.search).get("now") : null;
 export const now = () => (nowParam && !Number.isNaN(Date.parse(nowParam)) ? Date.parse(nowParam) : Date.now());
 export const saleOn = now() < Date.parse(promo.endsAt);
+/** Black Friday wording only (never inside the 1laser.com theme). */
+const bf = saleOn && !SHOP;
 
 export const collections = {
   machines: { title: "Laser Machines", intro: "Engraving, cutting and marking machines for makers, workshops and production floors.", filter: (p) => p.kind === "machine" },
@@ -51,7 +57,7 @@ export const nav = [
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: "RF and hybrid lasers for larger projects", items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: "Vertical 38W RF engraving for drinkware", items: ["vertigo-vertical-laser-engraver"] },
     ],
-    more: [["All laser machines", "/collections/machines"], ["Accessories", "/collections/accessories"], ["Compare machines", "/compare"]],
+    more: [["All laser machines", "/collections/machines"], ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
   /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
      "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own
@@ -79,7 +85,7 @@ export const nav = [
     more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
     action: ["Shop all materials", "/collections/materials"],
   },
-  ...(saleOn ? [{ label: "Black Friday", to: "/collections/deals", hot: true }] : []),
+  ...(saleOn ? [{ label: promo.nav || "Black Friday", to: "/collections/deals", hot: true }] : []),
   {
     label: "Support", to: "/pages/sales-consultation",
     // Same card menu; four icon cards (one style for all), the rest of the old link list in "More".
@@ -130,9 +136,10 @@ export const homeStandard = {
 // is really playing, because YouTube shows a "sign in to confirm" wall to some visitors. Those visitors keep seeing `video`/`image`.
 // TODO(team): supply source files for Hydra Gen2 and VertiGo so these two do not depend on YouTube.
 export const heroSlides = [
-  { eyebrow: saleOn ? "Black Friday · Ends Nov 30" : "Fine detail, desktop size", title: "XRF 38W", text: saleOn ? "Desktop RF laser, now $1,000 off." : "All-in-one RF desktop laser for fast, detailed engraving.", image: "home-hero-xrf.jpg", video: "https://cdn.shopify.com/videos/c/vp/83a53061dc8c49e1a386ab106791b6a7/83a53061dc8c49e1a386ab106791b6a7.HD-720p-1.6Mbps-100665744.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: true },
+  ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "Fine detail, desktop size", title: "XRF 38W", text: bf ? "Desktop RF laser, now $1,000 off." : "All-in-one RF desktop laser for fast, detailed engraving.", image: "home-hero-xrf.jpg", video: "https://cdn.shopify.com/videos/c/vp/83a53061dc8c49e1a386ab106791b6a7/83a53061dc8c49e1a386ab106791b6a7.HD-720p-1.6Mbps-100665744.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
   { eyebrow: "Built for daily production", title: "Hydra Gen2", text: "70W RF or RF + glass-tube hybrid, built to run every day.", image: "home-product-hydra-gen2-scene.webp", youtube: "HdP62cQVzs0", start: 8, video: "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4?v=0", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cutting on a budget", title: "Cobra Series", text: saleOn ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", video: "https://www.1laser.com/cdn/shop/videos/c/vp/3c358b3af0db43979541e8293ed489ce/3c358b3af0db43979541e8293ed489ce.HD-1080p-7.2Mbps-81776550.mp4?v=0", to: "/collections/cobra-series", dark: true },
+  { eyebrow: "Cutting on a budget", title: "Cobra Series", text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", video: "https://www.1laser.com/cdn/shop/videos/c/vp/3c358b3af0db43979541e8293ed489ce/3c358b3af0db43979541e8293ed489ce.HD-1080p-7.2Mbps-81776550.mp4?v=0", to: "/collections/cobra-series", dark: true },
   { eyebrow: "Built for drinkware", title: "VertiGo", text: "Tumblers stand upright. The rotary is built in.", image: "home-product-vertigo-scene.webp", youtube: "CwMCGw1aPTA", start: 15, to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 
@@ -216,7 +223,7 @@ export const homeTabs = [
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
 export const newHandles = ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"];
-export const homeFeature = { title: "Hydra 9 Gen2", text: ["70W RF, or RF + glass-tube hybrid.", "Save up to $3,000 this Black Friday."], image: "promo-hydra9.jpg", to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
+export const homeFeature = { title: "Hydra 9 Gen2", text: ["70W RF, or RF + glass-tube hybrid.", SHOP ? "Holiday pricing through Dec 31." : "Save up to $3,000 this Black Friday."], image: "promo-hydra9.jpg", to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
 export const interests = [
   ["Wood décor", "home-project-walnut-mountain-wall.webp", "/collections/hydra-gen2"],
   ["Leather goods", "home-project-batch-leather-gifts.webp", "/collections/xrf-series"],

@@ -5,6 +5,10 @@ import { collections, newHandles, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
+import { SHOP, hasOwnCollection } from "../shopify/shop.js";
+
+/* Categories shown as links: inside the theme only those that are a real store collection. */
+const real = ([, h]) => !SHOP || hasOwnCollection(h);
 
 /* Machine filters in buyers' terms (what you'll make, how big, how much), worked out from the catalog specs. */
 const area = (p) => { const n = (p.specs?.["Work area"] || "").match(/[\d.]+/g); return p.series === "vertigo" || !n ? null : [parseFloat(n[0]), parseFloat(n[1])]; };
@@ -67,7 +71,7 @@ function Card({ product }) {
       <div className="il-card-foot">
         <span className="il-price">{product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money(product.price)}{product.compareAt && <s>{money(product.compareAt)}</s>}</span>
         {!product.available ? (
-          <button type="button" className="il-pill muted" disabled>{t("Notify me")}</button>
+          SHOP ? <Link to={to} className="il-pill muted">{t("Sold out")}</Link> : <button type="button" className="il-pill muted" disabled>{t("Notify me")}</button>
         ) : machine ? (
           <Link to={to} className="il-pill">{t("Buy now")}</Link>
         ) : (
@@ -88,8 +92,10 @@ function Group({ title, children }) {
   );
 }
 
-export default function Collection({ handle, search }) {
-  const col = search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
+export default function Collection({ handle, search, shop }) {
+  /* Inside the theme (shop = { title, handles }) the store decides which products are in the collection and their order. */
+  const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
+  const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
   const [sort, setSort] = useState("Recommended");
   const [onlySale, setOnlySale] = useState(false);
   const [onlyStock, setOnlyStock] = useState(false);
@@ -97,10 +103,12 @@ export default function Collection({ handle, search }) {
   // "Largest piece" is one answer (tap again to clear); the other groups allow several
   const flip = (k, id) => setPick((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : k === "size" ? [id] : [...s[k], id] }));
   const [filterOpen, setFilterOpen] = useState(false);
-  const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[0];
+  const kinds = { machine: 0, accessory: 1, material: 2 };
+  const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[(shop && kinds[products.find(col.filter)?.kind]) || 0];
   const list = useMemo(() => {
     if (!col) return [];
     let l = products.filter(col.filter);
+    if (order) l.sort((a, b) => order.get(a.handle) - order.get(b.handle));
     if (onlySale) l = l.filter((p) => p.compareAt);
     if (onlyStock) l = l.filter((p) => p.available);
     // within a group: any of the ticked options; across groups: all of them
@@ -113,7 +121,7 @@ export default function Collection({ handle, search }) {
   const count = Number(onlySale) + Number(onlyStock) + pick.job.length + pick.size.length + pick.budget.length;
   const machinesHere = group[1] === "machines";
   const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
-  const strip = [["All", group[1]], ...group[2]];
+  const strip = [["All", group[1]], ...group[2]].filter(real);
   return (
     <section className="il">
       <h1 className="il-sr">{t(col.title)}</h1>
@@ -150,7 +158,7 @@ export default function Collection({ handle, search }) {
             {TREE.map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === group[1] ? "on" : ""}>{t(label)}</Link>)}
           </Group>
           <Group title={group[0]}>
-            {group[2].map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>{t(label)}</Link>)}
+            {group[2].filter(real).map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>{t(label)}</Link>)}
           </Group>
           <button type="button" className="il-pill only-mobile" onClick={() => setFilterOpen(false)}>{t("Show")} {list.length} {t("items")}</button>
         </aside>
@@ -163,7 +171,7 @@ export default function Collection({ handle, search }) {
             </button>
           )}
           <div className="il-toolbar">
-            <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}{machinesHere && <Link to="/compare" className="il-compare">{t("Compare specs side by side")} →</Link>}</p>
+            <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}{machinesHere && !SHOP && <Link to="/compare" className="il-compare">{t("Compare specs side by side")} →</Link>}</p>
             <button type="button" className="il-filter-open only-mobile" onClick={() => setFilterOpen(true)}><Icon name="filter" size={16} /> {t("Filter")}</button>
             <label><span>{t("Sort by:")}</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.keys(SORTS).map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>
           </div>

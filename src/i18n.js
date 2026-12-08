@@ -27,7 +27,8 @@ const read = () => {
     return "en";
   }
 };
-let lang = read();
+/* Inside the 1laser.com theme the redesign is English only for now: the other languages have not been reviewed. */
+let lang = typeof __OS26_SHOP__ !== "undefined" ? "en" : read();
 if (typeof document !== "undefined") document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
 
 export const getLang = () => lang;

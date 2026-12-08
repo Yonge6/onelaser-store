@@ -1,0 +1,6 @@
+/* Only inside the 1laser.com theme. */
+.os26-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2147483000; max-width: min(92vw, 520px); display: flex; gap: 16px; align-items: center;
+  padding: 14px 18px; border-radius: 14px; background: #1d1d1f; color: #fff; font: 500 14px/20px Poppins, system-ui, sans-serif; box-shadow: 0 12px 40px rgba(0, 0, 0, .28); }
+.os26-toast a { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+/* App widgets (chat, rewards) stay below the redesign's own dialogs. */
+#os26-root { min-height: 100vh; }

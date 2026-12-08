@@ -1,0 +1,36 @@
+{% comment %}
+  Listing page of the 2026 redesign. The store decides which products are in the collection and in what order;
+  assets/os26-app.js draws the page from that. The plain grid below is what shows before the script starts.
+{% endcomment %}
+{%- paginate collection.products by 100 -%}
+<script>
+  window.__OS26__.collection = { handle: {{ collection.handle | json }}, title: {{ collection.title | json }}, handles: {{ collection.products | map: 'handle' | json }} };
+  // products of this collection that the site-wide list (snippets/os26-data.liquid) does not have yet
+  window.__OS26__.live = Object.assign({
+    {%- for p in collection.products -%}
+      {%- render 'os26-product-data', p: p, kind: section.settings.kind -%}
+    {%- endfor -%}
+  }, window.__OS26__.live);
+</script>
+<section class="il">
+  <h1 class="il-sr">{{ collection.title }}</h1>
+  <div class="il-body"><div class="il-main"><div class="il-grid">
+    {%- for p in collection.products -%}
+      <article class="il-card">
+        <a href="{{ p.url }}" class="il-card-media" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="{{ 500 | divided_by: p.featured_image.aspect_ratio | round }}">{% endif %}</a>
+        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        <div class="il-card-foot"><span class="il-price">{% if p.price_varies %}From {% endif %}{{ p.price | money_without_trailing_zeros }}{% if p.compare_at_price > p.price %}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span></div>
+      </article>
+    {%- endfor -%}
+  </div></div></div>
+</section>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "OS26 collection",
+  "settings": [
+    { "type": "select", "id": "kind", "label": "Products that are new to the redesign are shown as", "default": "accessory",
+      "options": [ { "value": "machine", "label": "Machines" }, { "value": "accessory", "label": "Accessories" }, { "value": "material", "label": "Materials" } ] }
+  ]
+}
+{% endschema %}
