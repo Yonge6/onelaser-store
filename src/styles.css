@@ -5488,8 +5488,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .cards .msup-item:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); }
 .cards .msup-pic { position: absolute; inset: 0; }
 .cards .msup-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%); pointer-events: none; }
-.cards .msup-text { position: absolute; z-index: 1; left: 14px; right: 34px; bottom: 12px; }
-.cards .msup-text b { color: #fff; }
+.cards .msup-text { position: absolute; z-index: 1; left: 12px; right: 30px; bottom: 12px; }
+.cards .msup-text b { color: #fff; font-size: 14px; }
 .cards .msup-item > svg { position: absolute; z-index: 1; right: 12px; bottom: 14px; color: #fff; transition: transform .2s; }
 .cards .msup-item:hover > svg { transform: translateX(3px); }
 .msup-contact { width: 260px; }
@@ -5510,3 +5510,5 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .ih-pic-slide picture { position: relative; display: block; width: 100%; height: 100%; }
 .ih-pic-slide img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 @media (max-width: 860px) { .ih-pic-slide { padding-top: 49px; } }
+/* the action button of a menu's last column may need two lines (long labels, other languages) */
+.mega-more .mega-help { height: auto; min-height: 48px; padding: 12px 14px; line-height: 22px; display: grid; place-items: center; text-align: center; }

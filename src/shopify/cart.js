@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { shopData, toast } from "./shop.js";
+import { t } from "../i18n.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
    store's own page. */
@@ -54,16 +55,16 @@ async function add(handle, variantId, qty = 1) {
     const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();
     await refresh();
-    toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : FAILED);
+    toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;
   }
   if (!answer) { // no answer: ask the store what the cart holds now
     count = Math.max(0, count - qty); emit();
     cart = await refresh();
-    if (!cart || had === null) { toast(UNSURE, ["View cart", "/cart"]); return null; }
-    if ((lines.get(id) || 0) < had + qty) { toast(FAILED); return false; }
+    if (!cart || had === null) { toast(t(UNSURE), [t("View cart"), "/cart"]); return null; }
+    if ((lines.get(id) || 0) < had + qty) { toast(t(FAILED)); return false; }
   }
-  toast("Added to your cart.", ["View cart", "/cart"]);
+  toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   if (!cart) cart = await refresh();
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;

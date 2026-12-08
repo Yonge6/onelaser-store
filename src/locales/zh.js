@@ -1877,4 +1877,12 @@ export default {
   "Shipping, returns and warranty terms": "配送、退货和保修条款",
   "Live training with a OneLaser engineer": "OneLaser 工程师在线一对一培训",
   "Get help from our US support team": "由美国本土支持团队为你解答",
+  "Christmas Sale": "圣诞特惠",
+  "Holiday Pricing · Through Dec 31": "节日优惠价 · 至 12 月 31 日",
+  "Save up to $3,500": "最高立省 $3,500",
+  "Shop the sale": "去看优惠",
+  "Added to your cart.": "已加入购物车。",
+  "View cart": "查看购物车",
+  "This item could not be added to the cart.": "这件商品没能加入购物车。",
+  "We could not confirm this item was added. Check your cart before adding it again.": "没能确认这件商品是否已加入。再次添加前请先看一下购物车。",
 };

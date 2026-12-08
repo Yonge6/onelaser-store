@@ -1877,4 +1877,12 @@ export default {
   "Shipping, returns and warranty terms": "Condiciones de envío, devolución y garantía",
   "Live training with a OneLaser engineer": "Formación en directo con un ingeniero de OneLaser",
   "Get help from our US support team": "Recibe ayuda de nuestro equipo de soporte en EE. UU.",
+  "Christmas Sale": "Ofertas de Navidad",
+  "Holiday Pricing · Through Dec 31": "Precios de fiestas · Hasta el 31 de dic.",
+  "Save up to $3,500": "Ahorra hasta $3,500",
+  "Shop the sale": "Ver ofertas",
+  "Added to your cart.": "Añadido al carrito.",
+  "View cart": "Ver carrito",
+  "This item could not be added to the cart.": "No se pudo añadir este artículo al carrito.",
+  "We could not confirm this item was added. Check your cart before adding it again.": "No pudimos confirmar que se añadió este artículo. Revisa tu carrito antes de añadirlo otra vez.",
 };

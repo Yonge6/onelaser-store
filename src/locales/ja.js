@@ -1877,4 +1877,12 @@ export default {
   "Shipping, returns and warranty terms": "配送・返品・保証の規定",
   "Live training with a OneLaser engineer": "OneLaser エンジニアによるライブトレーニング",
   "Get help from our US support team": "米国のサポートチームがお手伝いします",
+  "Christmas Sale": "クリスマスセール",
+  "Holiday Pricing · Through Dec 31": "ホリデー特別価格 · 12月31日まで",
+  "Save up to $3,500": "最大 $3,500 お得",
+  "Shop the sale": "セールを見る",
+  "Added to your cart.": "カートに追加しました。",
+  "View cart": "カートを見る",
+  "This item could not be added to the cart.": "この商品をカートに追加できませんでした。",
+  "We could not confirm this item was added. Check your cart before adding it again.": "この商品が追加されたか確認できませんでした。もう一度追加する前にカートをご確認ください。",
 };
