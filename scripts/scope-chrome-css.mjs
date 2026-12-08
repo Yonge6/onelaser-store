@@ -20,13 +20,16 @@ const SCOPE = `:is(${PLACES.join(", ")})`;
    would also drop the width, height and colours written in their tags.
    The old theme forces "box-sizing: border-box !important" on everything, pseudo-elements included. Our own pages
    have border-box on elements (our "*" rule) and the default on pseudo-elements; the few rules of ours that say
-   otherwise are marked important in scopeChromeCss so they still win. */
+   otherwise are marked important in scopeChromeCss so they still win.
+   The Christmas campaign layout forces "font-style: normal !important" on everything ("body.xmas26 *"): slanted tags
+   get their default back here, and our own font-style rules are marked important the same way. */
 const RESET = `/* Written by scripts/scope-chrome-css.mjs. Do not edit by hand. */
 ${PLACES.join(", ")} { all: initial; display: block; }
 #os26-layer { display: contents; }
 ${SCOPE} :where(*:not(svg, svg *, img, picture, source, video)), ${SCOPE} :where(*:not(svg *))::before, ${SCOPE} :where(*:not(svg *))::after { all: revert; }
 ${SCOPE} :where(img, video) { width: revert; height: revert; max-width: revert; object-fit: revert; object-position: revert; border-style: revert; vertical-align: revert; }
 ${SCOPE} *::before, ${SCOPE} *::after { box-sizing: content-box !important; }
+${SCOPE} :where(i, em, cite, var, dfn, address) { font-style: italic !important; }
 `;
 /* Said about the whole document in the full stylesheet; on a place of ours inside someone else's page they would clip
    or move it. */
@@ -59,6 +62,7 @@ export function scopeChromeCss(css) {
     let sized = false;
     rule.walkDecls("box-sizing", (d) => { d.important = true; sized = true; });
     if (!sized) rule.walkDecls("all", (d) => { if (/^(unset|initial)$/.test(d.value)) d.after({ prop: "box-sizing", value: "content-box", important: true }); });
+    rule.walkDecls("font-style", (d) => { d.important = true; });
     if (!rule.nodes.length) rule.remove();
   });
   return RESET + root.toString();
