@@ -26,6 +26,12 @@ window.__OS26__ = {
         {%- render 'os26-product-data', p: p, kind: os26_pair[1] -%}
       {%- endfor -%}
     {%- endfor -%}
+    {%- comment -%} products the menu shows that are in none of the collections above (software licence, training session) {%- endcomment -%}
+    {%- assign os26_extra = 'lightburn-software-pro-license-key,engineer-1-on-1-training-support' | split: ',' -%}
+    {%- for os26_handle in os26_extra -%}
+      {%- assign os26_p = all_products[os26_handle] -%}
+      {%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'accessory' -%}{%- endif -%}
+    {%- endfor -%}
   }
 };
 </script>
