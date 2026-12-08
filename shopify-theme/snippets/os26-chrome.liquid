@@ -4,13 +4,15 @@
     part 'head'    at the end of <head>: our stylesheet for these pages, the store data and the page script
     part 'header'  in place of {% raw %}{% sections 'header-group' %}{% endraw %}
     part 'footer'  in place of {% raw %}{% sections 'footer-group' %}{% endraw %}
+  A layout that has a footer of its own (layout/xmas2026.liquid, the Christmas page) renders part 'layer' instead of
+  'footer': only the place for our popups and messages.
   The page between them stays the old theme's. assets/os26-chrome.css is our stylesheet tied to "#os26-header",
   "#os26-footer" and "#os26-layer" (popups and messages), so it cannot restyle the old page, and it rolls the old
   theme's styles back inside those places (scripts/scope-chrome-css.mjs in the onelaser-store repository).
   The hidden "#cart-icon-bubble" stands in for the old menu's cart symbol: the old theme's cart scripts rewrite it
   after every change of the cart and open the cart drawer when it is clicked (src/shopify/oldtheme.js).
 
-  @param {string} part - 'head', 'header' or 'footer'
+  @param {string} part - 'head', 'header', 'footer' or 'layer'
 {% enddoc %}
 {%- case part -%}
   {%- when 'head' -%}
@@ -19,6 +21,10 @@
     <style>
       /* Until the page script has started: a promo bar the visitor closed earlier stays hidden */
       html.os26-nopromo:not(.os26-on) #os26-header .promo-bar{display:none}
+      /* The Christmas page's own sub-menu sticks right under the menu bar. It was placed for the old bar (80px);
+         the new bar is 64px tall, 49px on phones. */
+      body.xmas26 .shopify-section:has(> .snav){top:64px}
+      @media (max-width:860px){body.xmas26 .shopify-section:has(> .snav){top:49px}}
     </style>
     {% render 'os26-seo' %}
     {% render 'os26-data' %}
@@ -28,5 +34,7 @@
     <a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>
   {%- when 'footer' -%}
     <div id="os26-footer">{%- render 'os26-pre-footer' -%}</div>
+    <div id="os26-layer"></div>
+  {%- when 'layer' -%}
     <div id="os26-layer"></div>
 {%- endcase -%}

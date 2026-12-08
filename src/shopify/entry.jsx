@@ -74,7 +74,9 @@ function mount(id, draw) {
 function start() {
   const d = shopData();
   const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
-  mount("os26-header", () => <><Header path={home ? "/" : window.location.pathname} /><Popup /></>);
+  /* "/" tells the menu it floats over the new home page's banner. The old home page (old page, same address) gets the plain bar. */
+  const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
+  mount("os26-header", () => <><Header path={path} /><Popup /></>);
   mount("os26-page", () => (home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
   mount("os26-footer", () => <Footer />);
   document.documentElement.classList.add("os26-on");
