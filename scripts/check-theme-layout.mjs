@@ -17,6 +17,8 @@ const LIVE = [
   "'onelaser-mobile.css'", "'onelaser-responsive-content.css'", "'onelaser-responsive-content.js'",
   "render 'cart-drawer'", "'cart-drawer.js'", "sections 'header-group'", "sections 'footer-group'",
   "'onelaser-expired-campaign-form.js'", "render 'onelaser-event-ended'", "render 'ol-shipping-policy'", "settings.color_schemes", "font_face",
+  // printed by the old menu section (sections/header.liquid) on every page: search-engine data about the company and the site search
+  '"@type": "Organization"', '"@type": "WebSite"',
 ];
 const OLD_THEME = "styles and scripts of the old theme's own menu, footer, sections and cart drawer, which os26 pages do not use";
 const DROPPED = {

@@ -4,7 +4,11 @@ import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTr
 import { contact, footer, heroSlides, homeFaq, homeProof, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans, homeProofSources } from "../data/site.js";
 import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
-import { SHOP, CONSULT_URL, CREDIT_NOTE, PRERENDER } from "../shopify/shop.js";
+import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER } from "../shopify/shop.js";
+
+/* A page has one main heading. In the preview each slide title is one (only one slide shows at a time); inside the theme
+   the page gets a single heading of its own (HOME_H1) and the slide titles are sub-headings. */
+const SlideTitle = SHOP ? "h2" : "h1";
 
 /* A picture is either a file in public/assets or a full address (store files). */
 const pic = (name) => (/^https?:/.test(name) ? name : asset(name));
@@ -114,7 +118,7 @@ function Hero() {
           {s.youtube && <HeroYouTube id={s.youtube} start={s.start} active={n === i && seen} />}
           <div className="ih-slide-copy">
             <p className="ih-top">{t(s.eyebrow)}</p>
-            <h1>{t(s.title)}</h1>
+            <SlideTitle>{t(s.title)}</SlideTitle>
             <p className="ih-slogan">{t(s.text)}</p>
             <HeroButtons s={s} tab={n === i ? 0 : -1} />
           </div>
@@ -703,6 +707,7 @@ export default function Home() {
   };
   return (
     <div className="ih">
+      {SHOP && <h1 className="il-sr">{HOME_H1}</h1>}
       <Hero />
       <ProductBlock />
 

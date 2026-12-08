@@ -105,6 +105,8 @@ export const SHOP_PROMO = {
   // the offer itself is the headline (copy review 2026-12-08)
   slide: { eyebrow: "Christmas & Year-End Sale", title: "Up to $3,500 off", text: "Holiday pricing through Dec 31.", image: LINEUP, to: "/collections/deals", cta: "Shop the sale", dark: true, countdown: true, cls: "os26-xmas" },
 };
+/** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
+export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";
 /** Added to the payment estimate inside the theme. */
 export const CREDIT_NOTE = " Subject to credit approval.";
 
