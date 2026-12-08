@@ -9,6 +9,9 @@ import { SHOP } from "../shopify/shop.js";
 import ShopNews from "../shopify/ShopNews.jsx";
 
 const hasMenu = (n) => !!(n.series || n.tiles || n.groups);
+/* In the store the word "Support" only opens its menu: the page behind it (book a call) still has the old design and
+   is one click further, on the menu's "Book a free call" button. Remove this once that page is redesigned. */
+const menuOnly = (n) => SHOP && !!n.groups;
 /* Lowest price in a collection, for a tile's "From $". */
 const fromPrice = (key) => { const c = collections[key]; const list = c ? products.filter((p) => c.filter(p) && p.available !== false) : []; return list.length ? Math.min(...list.map((p) => p.price)) : null; };
 /** The one action of a menu (bottom of "More"): the booking popup ("book"), a call, or a page. */
@@ -104,7 +107,7 @@ export function Header({ path }) {
           <Link to="/" className="brand" aria-label={t("OneLaser Store home")}><img src={asset(overlay ? "onelaser-logo-red-white.svg" : "onelaser-logo-transparent.svg")} alt="OneLaser" /></Link>
           <nav className="site-nav" aria-label={t("Primary")}>
             {nav.map((n) => (
-              <Link key={n.label} to={n.to} href={n.href} className={`${n.hot ? "hot" : ""}${hasMenu(n) ? " has-menu" : ""}${open === n.label ? " open" : ""}`} onMouseEnter={() => setOpen(hasMenu(n) ? n.label : null)} onFocus={() => setOpen(hasMenu(n) ? n.label : null)}>{n.mark && <span className="nav-mark" aria-hidden="true">{n.mark}</span>}{t(n.label)}{hasMenu(n) && <Icon name="chevron" size={12} />}</Link>
+              <Link key={n.label} to={n.to} href={n.href} className={`${n.hot ? "hot" : ""}${hasMenu(n) ? " has-menu" : ""}${open === n.label ? " open" : ""}`} onMouseEnter={() => setOpen(hasMenu(n) ? n.label : null)} onFocus={() => setOpen(hasMenu(n) ? n.label : null)} {...(menuOnly(n) ? { onClick: (e) => { e.preventDefault(); setOpen(n.label); }, "aria-haspopup": "true", "aria-expanded": open === n.label } : {})}>{n.mark && <span className="nav-mark" aria-hidden="true">{n.mark}</span>}{t(n.label)}{hasMenu(n) && <Icon name="chevron" size={12} />}</Link>
             ))}
           </nav>
           <div className="site-actions">

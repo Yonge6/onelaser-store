@@ -90,6 +90,11 @@ const BANNED = ["Design draft", "Email me a written quote", "Try it on real jobs
 const shipped = [during, after].flatMap((d) => [d.home, d.header, d.headerHome, d.footer]).join("");
 const leaked = BANNED.filter((w) => shipped.includes(w));
 if (leaked.length) throw new Error(`theme build: the drawn pages still contain preview-only wording: ${leaked.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
+/* Return fees: the store's own pages disagree (Refund Policy: 25% restocking fee; XRF product page: 3% payment processing
+   fee plus round-trip shipping, both read 2026-12-08), so the new pages name no fee at all and send the reader to the
+   Refund Policy. Take this check out only when the store states one figure everywhere. */
+const fee = shipped.replace(/<[^>]+>/g, " ").match(/[^.>]{0,60}(restocking|processing fee|cancellation fee|\d+(\.\d+)?\s?%[^.<]{0,40}\bfees?\b)[^.<]{0,40}/i);
+if (fee) throw new Error(`theme build: the drawn pages name a return fee ("${fee[0].trim()}"). The store's pages state different fees, so the wording in SHOP_COPY (src/shopify/shop.js) must name none and point to the Refund Policy.`);
 /* Nothing of the live store's Support, Community and Contact menus may be missing from the new menu (addresses read from
    www.1laser.com on 2026-12-08; add an address here when the live menu gets a new item). */
 const LIVE_MENU = ["/pages/financing", "/blogs/topic", "/pages/knowledge", "/pages/policies", "/products/engineer-1-on-1-training-support", "https://zohodesk.1laser.com/portal/en/newticket",

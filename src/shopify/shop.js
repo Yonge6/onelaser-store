@@ -114,14 +114,15 @@ export const SHOP_PROMO = {
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
 export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";
 /* Wording used only inside the theme, where it must match what the store really does.
-   Returns: figures from 1laser.com/policies/refund-policy (read 2026-12-08): claims within 30 days of delivery, a 25%
-   restocking fee on returns that are not for damage or defects, shipping not refunded, no returns on leased or
-   financed equipment. Update these lines when that policy changes. */
+   Returns: only what every page of the store agrees on, the 30 days, and where the conditions are written. No fee or
+   percentage here: on 2026-12-08 the Refund Policy named a 25% restocking fee while the XRF product page named a 3%
+   payment processing fee plus round-trip shipping. Put a figure back only once the store says one thing
+   (scripts/shopify-theme.mjs refuses a percentage or "restocking" in the drawn pages until then). */
 export const SHOP_COPY = {
-  returnsAnswer: "You can return a machine within 30 days of delivery under our Refund Policy. Returns that are not for damage or defects carry a 25% restocking fee, shipping costs are not refunded, and leased or financed equipment cannot be returned.",
+  returnsAnswer: "You can ask to return a machine within 30 days of delivery. Conditions and fees apply: read our Refund Policy for the details before you order.",
   returnsPromise: "30-day returns. Conditions and fees apply.",
   returnsHead: "30-day returns, with conditions",
-  returnsOrder: "Returns apply to machines paid in full. Leased or financed equipment cannot be returned.",
+  returnsOrder: "Read the Refund Policy before you order: conditions and fees apply to returns.",
   // the finder's result: there is no written-quote form in the store, so it offers the real booking page instead
   finderLead: "Talk it through with a laser expert before you decide.",
 };

@@ -384,9 +384,9 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
   } else if (kind === "returns") {
     body = (
       <>
-        <Head title={SHOP ? SHOP_COPY.returnsHead : t("Use it on real jobs first")} />
+        <Head title={SHOP ? t(SHOP_COPY.returnsHead) : t("Use it on real jobs first")} />
         <ol className="tdlg-steps">
-          <li><b>1</b><span><strong>{t("Order your machine")}</strong><small>{SHOP ? SHOP_COPY.returnsOrder : t("Pay in full, or spread the cost with financing.")}</small></span></li>
+          <li><b>1</b><span><strong>{t("Order your machine")}</strong><small>{SHOP ? t(SHOP_COPY.returnsOrder) : t("Pay in full, or spread the cost with financing.")}</small></span></li>
           <li><b>2</b><span><strong>{t("Put it to work")}</strong><small>{t("Run real jobs on your own materials.")}</small></span></li>
           <li><b>3</b><span><strong>{t("Not right? Return it within 30 days")}</strong><small>{t(faqText("Can I return"))}</small></span></li>
         </ol>
