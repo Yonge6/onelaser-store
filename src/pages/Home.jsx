@@ -80,6 +80,21 @@ function HeroYouTube({ id, start = 0, active }) {
   );
 }
 
+/** A slide that is one finished banner picture with its text in it (the store's campaign banner): shown whole, as one link.
+    A blurred copy of the same picture fills whatever the picture's shape leaves free (styles in shopify/shop.css). */
+function HeroBanner({ s, tab }) {
+  const { desktop, mobile, alt } = s.banner;
+  const set = (src, widths) => widths.map((w) => `${img(src, w)} ${w}w`).join(", ");
+  return (
+    <a href={s.to} className="ih-banner" tabIndex={tab} style={{ "--ih-banner-bg": `url("${img(desktop, 160)}")` }}>
+      <picture>
+        <source media="(max-width: 860px)" srcSet={set(mobile, [750, 1100, 1600])} sizes="100vw" />
+        <img src={img(desktop, 1600)} srcSet={set(desktop, [1600, 2400, 3840])} sizes="100vw" alt={alt} />
+      </picture>
+    </a>
+  );
+}
+
 function Hero() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -113,15 +128,19 @@ function Hero() {
     <section ref={box} className="ih-hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
-          <img src={pic(s.image)} alt="" />
-          {s.video && <HeroVideo src={pic(s.video)} poster={pic(s.image)} active={n === i && seen} />}
-          {s.youtube && <HeroYouTube id={s.youtube} start={s.start} active={n === i && seen} />}
-          <div className="ih-slide-copy">
-            <p className="ih-top">{t(s.eyebrow)}</p>
-            <SlideTitle>{t(s.title)}</SlideTitle>
-            <p className="ih-slogan">{t(s.text)}</p>
-            <HeroButtons s={s} tab={n === i ? 0 : -1} />
-          </div>
+          {s.banner ? <HeroBanner s={s} tab={n === i ? 0 : -1} /> : (
+            <>
+              <img src={pic(s.image)} alt="" />
+              {s.video && <HeroVideo src={pic(s.video)} poster={pic(s.image)} active={n === i && seen} />}
+              {s.youtube && <HeroYouTube id={s.youtube} start={s.start} active={n === i && seen} />}
+              <div className="ih-slide-copy">
+                <p className="ih-top">{t(s.eyebrow)}</p>
+                <SlideTitle>{t(s.title)}</SlideTitle>
+                <p className="ih-slogan">{t(s.text)}</p>
+                <HeroButtons s={s} tab={n === i ? 0 : -1} />
+              </div>
+            </>
+          )}
         </article>
       ))}
       <button type="button" className="ih-hero-arrow prev" aria-label={t("Previous slide")} onClick={() => setI((i + heroSlides.length - 1) % heroSlides.length)}>

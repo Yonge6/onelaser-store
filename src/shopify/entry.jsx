@@ -14,6 +14,7 @@ import { Footer, Header } from "../components/Chrome.jsx";
 import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import { CONSULT_URL, collectionKey, shopData } from "./shop.js";
+import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine) and "financing" (payment estimate). Booking is the store's own page. */
 function Popup() {
@@ -47,7 +48,12 @@ if (view) {
    "os26-header", "os26-page" (inside our section) and "os26-footer". Only those are taken over. Everything else the
    store puts on the page (sections or app blocks added in the theme editor, the layout's <main>) is left as it is.
    Menu, page and footer share no React state: cart and popups go through the stores and events in this folder. */
-function mount(id, node) {
+/* Draws one place again whenever the language changes (every t() call reads the language when it runs). */
+function Place({ draw }) {
+  useLang();
+  return draw();
+}
+function mount(id, draw) {
   const el = document.getElementById(id);
   if (!el) return;
   /* The page is usable before this script arrives. Whatever the visitor already typed there (the newsletter e-mail)
@@ -55,14 +61,18 @@ function mount(id, node) {
   const typed = [...el.querySelectorAll("input[name]:not([type=hidden]), textarea[name], select[name]")].filter((f) => f.value).map((f) => [f.name, f.value]);
   const active = document.activeElement;
   const focus = active && el.contains(active) && active.name ? [active.name, active.selectionStart, active.selectionEnd] : null;
-  flushSync(() => createRoot(el).render(node)); // in one go, so the pre-rendered part is swapped without a blank frame
+  flushSync(() => createRoot(el).render(<Place draw={draw} />)); // in one go, so the pre-rendered part is swapped without a blank frame
   for (const [name, value] of typed) { const f = el.querySelector(`[name="${CSS.escape(name)}"]`); if (f && !f.value) f.value = value; }
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
 }
 
-const d = shopData();
-const home = d.page === "home";
-mount("os26-header", <><Header path={home ? "/" : window.location.pathname} /><Popup /></>);
-mount("os26-page", home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null);
-mount("os26-footer", <Footer />);
-document.documentElement.classList.add("os26-on");
+function start() {
+  const d = shopData();
+  const home = d.page === "home";
+  mount("os26-header", () => <><Header path={home ? "/" : window.location.pathname} /><Popup /></>);
+  mount("os26-page", () => (home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
+  mount("os26-footer", () => <Footer />);
+  document.documentElement.classList.add("os26-on");
+}
+// a visitor who chose another language gets that language's dictionary first; the pre-rendered English page shows meanwhile
+langReady().then(start, start);

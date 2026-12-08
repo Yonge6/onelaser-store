@@ -7,13 +7,11 @@
 /* Our three places in the layout make no box of their own: the menu stays sticky against the whole page. */
 #os26-header, #os26-page, #os26-footer { display: contents; }
 
-/* Christmas slide on phones: the picture is very wide (machines on the right), so the copy gets the top of the slide on the
-   campaign's dark green and the machines sit below it, instead of the copy lying across the machines. */
-@media (max-width: 860px) {
-  .ih-slide.os26-xmas { background: #0b2619; }
-  .ih-slide.os26-xmas > img { top: auto; height: 56%; object-position: 76% 50%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%); mask-image: linear-gradient(180deg, transparent 0, #000 26%); }
-  .ih-slide.os26-xmas::after { background: none; }
-}
+/* While the Christmas slide is in the banner, the banner takes the shape of the live store's banner pictures (3:1,
+   on phones 5:6) plus the menu bar's height, so the picture is shown whole and at full width. Other slides fill the
+   same area as before. Outside these limits the blurred copy behind the picture fills in (styles.css, .ih-banner). */
+#os26-root .ih-hero:has(.os26-xmas) { height: clamp(420px, calc(33.333vw + 64px), 760px); }
+@media (max-width: 860px) { #os26-root .ih-hero:has(.os26-xmas) { height: min(calc(120vw + 49px), 760px); } }
 
 /* Slide titles are sub-headings inside the theme (the page has one main heading): same look as in the preview. */
 .ih-slide-copy h2 { font-size: 48px; line-height: 56px; font-weight: 600; margin: 0; }

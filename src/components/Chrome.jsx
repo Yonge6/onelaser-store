@@ -8,7 +8,7 @@ import { goToFinder } from "./Finder.jsx";
 import { SHOP } from "../shopify/shop.js";
 import ShopNews from "../shopify/ShopNews.jsx";
 
-const hasMenu = (n) => !!(n.series || n.tiles);
+const hasMenu = (n) => !!(n.series || n.tiles || n.groups);
 /* Lowest price in a collection, for a tile's "From $". */
 const fromPrice = (key) => { const c = collections[key]; const list = c ? products.filter((p) => c.filter(p) && p.available !== false) : []; return list.length ? Math.min(...list.map((p) => p.price)) : null; };
 /** The one action of a menu (bottom of "More"): the booking popup ("book"), a call, or a page. */
@@ -104,7 +104,7 @@ export function Header({ path }) {
           <Link to="/" className="brand" aria-label={t("OneLaser Store home")}><img src={asset(overlay ? "onelaser-logo-red-white.svg" : "onelaser-logo-transparent.svg")} alt="OneLaser" /></Link>
           <nav className="site-nav" aria-label={t("Primary")}>
             {nav.map((n) => (
-              <Link key={n.label} to={n.to} href={n.href} className={`${n.hot ? "hot" : ""}${hasMenu(n) ? " has-menu" : ""}${open === n.label ? " open" : ""}`} onMouseEnter={() => setOpen(hasMenu(n) ? n.label : null)} onFocus={() => setOpen(hasMenu(n) ? n.label : null)}>{t(n.label)}{hasMenu(n) && <Icon name="chevron" size={12} />}</Link>
+              <Link key={n.label} to={n.to} href={n.href} className={`${n.hot ? "hot" : ""}${hasMenu(n) ? " has-menu" : ""}${open === n.label ? " open" : ""}`} onMouseEnter={() => setOpen(hasMenu(n) ? n.label : null)} onFocus={() => setOpen(hasMenu(n) ? n.label : null)}>{n.mark && <span className="nav-mark" aria-hidden="true">{n.mark}</span>}{t(n.label)}{hasMenu(n) && <Icon name="chevron" size={12} />}</Link>
             ))}
           </nav>
           <div className="site-actions">
@@ -114,7 +114,7 @@ export function Header({ path }) {
             <button type="button" className="icon-btn" aria-label={t("Search")} onClick={() => setSearch((s) => !s)}><Icon name="search" size={22} /></button>
             <Link href="https://www.1laser.com/account/login" className="icon-btn hide-mobile" aria-label={t("Account")}><Icon name="user" size={22} /></Link>
             <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>
-            {!SHOP && <div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
+            {<div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
               <button type="button" className="icon-btn lang-btn" aria-haspopup="menu" aria-expanded={langOpen} aria-label={t("Choose your language")} onClick={() => setLangOpen((v) => !v)}><Icon name="globe" size={22} /></button>
               <ul role="menu">
                 {LANGS.map((l) => (
@@ -152,6 +152,31 @@ export function Header({ path }) {
                   <p>{t("More")}</p>
                   <ul>{n.more.map(([label, url]) => <li key={label}><Go url={url}>{t(label)}<Icon name="chevron" size={16} /></Go></li>)}</ul>
                   <button type="button" className="mega-help" onClick={openFinder}>{t("Help me choose")}</button>
+                </div>
+              </div>
+            ) : n.groups ? (
+              <div className="mega-machines mega-support">
+                {n.groups.map((g) => (
+                  <section key={g.title} className={`msup-group ${g.kind}`}>
+                    <p className="msup-title">{t(g.title)}</p>
+                    <div className="msup-list">
+                      {g.tiles.map((tile) => (
+                        <Go key={tile.title} url={tile.to} className="msup-item">
+                          <span className="msup-pic"><img src={img(tile.photo, g.kind === "cards" ? 480 : 240)} alt="" loading="lazy" /></span>
+                          <span className="msup-text"><b>{t(tile.title)}</b>{tile.desc && <em>{t(tile.desc)}</em>}</span>
+                          {g.kind === "cards" && <Icon name="chevron" size={16} />}
+                        </Go>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+                <div className="mega-more msup-contact">
+                  <p>{t("Contact")}</p>
+                  <ul>
+                    {n.contact.map(([label, url]) => <li key={label}><Go url={url}>{t(label)}<Icon name="chevron" size={16} /></Go></li>)}
+                    <li><Link href={`tel:${contact.tel}`} className="msup-phone" aria-label={tf("Call {phone}", { phone: contact.phone })}><span>{contact.phone}</span><i><Icon name="phone" size={16} /></i></Link></li>
+                  </ul>
+                  <MenuAction action={n.action} onDone={() => setOpen(null)} />
                 </div>
               </div>
             ) : (
@@ -210,7 +235,7 @@ export function Header({ path }) {
             </div>
             <div className="mobile-nav">
               {nav.map((n, k) => !hasMenu(n) ? (
-                <Link key={n.label} to={n.to} href={n.href} className={`mnav-link${n.hot ? " hot" : ""}`}>{t(n.label)}<Icon name="chevron" size={16} /></Link>
+                <Link key={n.label} to={n.to} href={n.href} className={`mnav-link${n.hot ? " hot" : ""}`}><span>{n.mark && <span className="nav-mark" aria-hidden="true">{n.mark}</span>}{t(n.label)}</span><Icon name="chevron" size={16} /></Link>
               ) : (
                 <details key={n.label} open={k === 0}>
                   <summary>{t(n.label)}<Icon name="chevron" size={18} /></summary>
@@ -232,6 +257,25 @@ export function Header({ path }) {
                       })}
                       {!SHOP && <Link to="/compare" className="mnav-soft">{t("Compare all machines")}</Link>}
                       <button type="button" className="mnav-soft" onClick={openFinder}>{t("Help me choose")}</button>
+                    </div>
+                  ) : n.groups ? (
+                    <div className="mnav-machines">
+                      {n.groups.map((g, gi) => [
+                        gi > 0 && <p key={g.title} className="mnav-group">{t(g.title)}</p>,
+                        ...g.tiles.map((tile) => (
+                          <article key={tile.title}>
+                            <Go url={tile.to} className="mnav-row" onClick={() => setMobile(false)}>
+                              <span className="mnav-thumb"><img className="mega-tile-cover" src={img(tile.photo, 200)} alt="" loading="lazy" /></span>
+                              <span className="mnav-text"><b>{t(tile.title)}</b>{tile.desc && <em>{t(tile.desc)}</em>}</span>
+                            </Go>
+                          </article>
+                        )),
+                      ])}
+                      <p className="mnav-group">{t("Contact")}</p>
+                      <div className="mnav-links">
+                        {n.contact.map(([label, url]) => <Go key={label} url={url} onClick={() => setMobile(false)}>{t(label)}<Icon name="chevron" size={14} /></Go>)}
+                        <Link href={`tel:${contact.tel}`}>{contact.phone}<Icon name="phone" size={14} /></Link>
+                      </div>
                     </div>
                   ) : (
                     <div className="mnav-machines">
@@ -258,7 +302,7 @@ export function Header({ path }) {
               <button type="button" className="finder-pill wide" onClick={openFinder}><Icon name="sparkle" size={16} /><span>{t("Find my machine")}</span></button>
               <Link to="/pages/sales-consultation" className="store-btn" onClick={(e) => toBooking(e, () => setMobile(false))}><Icon name="calendar" size={16} /><span>{t("Book a free call")}</span></Link>
               <Link href={`tel:${contact.tel}`} className="drawer-phone"><Icon name="phone" size={16} />{contact.phone}</Link>
-              {!SHOP && <details className="drawer-lang">
+              {<details className="drawer-lang">
                 <summary><Icon name="globe" size={20} /><span>{current.label}</span><Icon name="chevron" size={16} /></summary>
                 {LANGS.map((l) => <button key={l.code} type="button" lang={l.code === "zh" ? "zh-CN" : l.code} className={l.code === current.code ? "on" : ""} onClick={() => { setLang(l.code); setMobile(false); }}>{l.label}</button>)}
               </details>}

@@ -92,7 +92,8 @@ export function mergeLive(list) {
    (read 2026-12-08); "/collections/deals" leads to the campaign page /pages/xmas26 (COLLECTION_URL above).
    No prices in this copy: prices are always printed from the store's data. After endsAt the bar, the menu item,
    the slide and the banner disappear by themselves. */
-const LINEUP = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/xmas26-hd-hero.jpg?v=1796291476"; // machines on dark green, no text
+const FILES = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/";
+const LINEUP = `${FILES}xmas26-hd-hero.jpg?v=1796291476`; // machines on dark green, no text
 export const SHOP_PROMO = {
   label: "Holiday Pricing · Through Dec 31",
   headline: "Save up to $3,500",
@@ -102,8 +103,13 @@ export const SHOP_PROMO = {
   nav: "Christmas Sale",
   lineup: LINEUP,
   cta: "Shop the sale",
-  // the offer itself is the headline (copy review 2026-12-08)
-  slide: { eyebrow: "Christmas & Year-End Sale", title: "Up to $3,500 off", text: "Holiday pricing through Dec 31.", image: LINEUP, to: "/collections/deals", cta: "Shop the sale", dark: true, countdown: true, cls: "os26-xmas" },
+  navMark: "\u{1F384}", // the tree in front of the menu item, as in the live store's menu
+  /* First slide of the home banner: the live Christmas theme's own banner pictures (home page slideshow, read
+     2026-12-08), wide for desktop and tall for phones. The offer is written in the picture, so the slide shows the
+     picture whole and nothing on top of it; "alt" is what it says. It leads where the live banner leads. */
+  slide: { title: "Up to $3,500 off", to: "/?view=christmas2026", cls: "os26-xmas",
+    banner: { desktop: `${FILES}onelaser-xmas26-home-3500-desktop.png?v=1796443690`, mobile: `${FILES}onelaser-xmas26-home-3500-mobile.png?v=1796443690`,
+      alt: "Christmas & Year-End Sale: holiday pricing on laser engravers and cutters, up to $3,500 off" } },
 };
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
 export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";

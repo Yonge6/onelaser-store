@@ -21,8 +21,13 @@ const walk = (dir, prefix = "") => {
   }
 };
 walk("public/assets");
-/* Each picture's address with its version, for the page script (shopAsset in src/shopify/shop.js). */
-const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f)).sort();
+/* Languages other than English: one file each, fetched when a visitor picks that language (src/shopify/lang.js). */
+for (const code of ["zh", "ja", "es", "fr", "de"]) {
+  const dict = (await import(pathToFileURL(resolve(`src/locales/${code}.js`)).href)).default;
+  writeFileSync(join(out, `os26-locale-${code}.js`), `window.__OS26_LOCALE__=Object.assign(window.__OS26_LOCALE__||{},{${code}:${JSON.stringify(dict)}});\n`);
+}
+/* Each picture's and each language file's address with its version, for the page script (shopData().files in src/shopify/shop.js). */
+const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-locale-\w+\.js$/.test(f)).sort();
 writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
 
@@ -85,6 +90,12 @@ const BANNED = ["Design draft", "Email me a written quote", "Try it on real jobs
 const shipped = [during, after].flatMap((d) => [d.home, d.header, d.headerHome, d.footer]).join("");
 const leaked = BANNED.filter((w) => shipped.includes(w));
 if (leaked.length) throw new Error(`theme build: the drawn pages still contain preview-only wording: ${leaked.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
+/* Nothing of the live store's Support, Community and Contact menus may be missing from the new menu (addresses read from
+   www.1laser.com on 2026-12-08; add an address here when the live menu gets a new item). */
+const LIVE_MENU = ["/pages/financing", "/blogs/topic", "/pages/knowledge", "/pages/policies", "/products/engineer-1-on-1-training-support", "https://zohodesk.1laser.com/portal/en/newticket",
+  "/pages/laser-engraving-community", "/pages/testimonials", "/pages/onelaser-rewards", "/pages/partners", "/pages/contact-us"];
+const lost = LIVE_MENU.filter((u) => !during.menuLinks.includes(u));
+if (lost.length) throw new Error(`theme build: the Support menu no longer has these addresses of the live store's Support / Community / Contact menus: ${lost.join(", ")}. Add them back to the Support item of nav in src/data/site.js.`);
 const stale = [during.home, after.home, during.headerHome, during.header, after.header, during.footer].join("").match(/\$\d[\d,.]*/g) || [];
 console.log(`pages drawn ahead of time; dollar figures left in the static drawing (must be campaign or policy copy, never a product price): ${[...new Set(stale)].join(" ") || "none"}`);
 

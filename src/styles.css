@@ -5451,3 +5451,62 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 @media (max-width: 1280px) { .mega-tiles.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* menus never run past the bottom of short screens: the panel scrolls */
 .mega { max-height: calc(100vh - 110px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* ===== Menu bar details that follow the live store (www.1laser.com, read 2026-12-08) =====
+   Phone: a round button with a red ring and red handset (the number is in its label and in the Support menu).
+   Campaign item: red and semibold, with the campaign's mark in front. */
+.site-actions .header-phone { width: 40px; height: 40px; flex: none; justify-content: center; gap: 0; margin: 0 4px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--brand); transition: background .2s, color .2s; }
+.site-actions .header-phone span { display: none; }
+.site-actions .header-phone svg, .site-header.overlay .site-actions .header-phone svg { color: inherit; }
+.site-actions .header-phone:hover { background: var(--brand); color: #fff; }
+.site-header.overlay .site-actions .header-phone { background: #fff; }
+.site-header.overlay .site-actions .header-phone:hover { background: var(--brand); }
+.site-nav a.hot { font-weight: 600; }
+.site-header.overlay .site-nav a.hot { color: #ff6a4a; } /* the same red, lighter, so it reads on the dark banner */
+.nav-mark { margin-right: 2px; }
+
+/* ===== Support menu: Support, Community and Contact of the live store in one panel =====
+   Support = six rows (small picture, title, one line) in two columns; Community = four picture cards; Contact = the
+   "More" column (contact page, phone, booking button). */
+.mega-support { gap: 0; align-items: stretch; }
+.msup-group { min-width: 0; display: flex; flex-direction: column; }
+.msup-group.rows { flex: 1.7; }
+.msup-group.cards { flex: 1; margin-left: 32px; padding-left: 32px; border-left: 1px solid #e6e8ee; }
+.msup-title { font-size: 13px; line-height: 17px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #76767f; margin-bottom: 14px; }
+.msup-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.msup-item { transition: box-shadow .2s, transform .2s; }
+.msup-pic { display: block; overflow: hidden; background: #f1f2f5; }
+.msup-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.msup-item:hover .msup-pic img { transform: scale(1.07); }
+.msup-text { display: grid; gap: 2px; min-width: 0; }
+.msup-text b { font-size: 15px; line-height: 20px; font-weight: 600; color: #1d1d1f; }
+.msup-text em { font-style: normal; font-size: 13px; line-height: 18px; color: #6e6e73; }
+.rows .msup-item { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 14px 10px 10px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px #e6e8ee; }
+.rows .msup-item:hover { box-shadow: inset 0 0 0 1px #1d1d1f, 0 10px 28px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.rows .msup-pic { width: 78px; height: 56px; border-radius: 10px; }
+.cards .msup-item { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #17181b; }
+.cards .msup-item:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); }
+.cards .msup-pic { position: absolute; inset: 0; }
+.cards .msup-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%); pointer-events: none; }
+.cards .msup-text { position: absolute; z-index: 1; left: 14px; right: 34px; bottom: 12px; }
+.cards .msup-text b { color: #fff; }
+.cards .msup-item > svg { position: absolute; z-index: 1; right: 12px; bottom: 14px; color: #fff; transition: transform .2s; }
+.cards .msup-item:hover > svg { transform: translateX(3px); }
+.msup-contact { width: 260px; }
+.msup-contact .msup-phone i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--brand); color: var(--brand); transition: background .2s, color .2s; }
+.msup-contact .msup-phone i svg, .mega-more li a.msup-phone:hover i svg { color: inherit; transform: none; }
+.msup-contact .msup-phone:hover i { background: var(--brand); color: #fff; }
+.msup-contact .mega-help { margin-top: auto; }
+@media (max-width: 1320px) { .rows .msup-text em { display: none; } .msup-contact { width: 220px; margin-left: 24px; padding-left: 24px; } .msup-group.cards { margin-left: 24px; padding-left: 24px; } }
+@media (max-width: 1100px) { .rows .msup-item { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; } .rows .msup-pic { width: 56px; height: 44px; } }
+/* in the phone menu the groups are lists of rows under a small heading */
+.mnav-group { margin: 10px 4px 2px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #76767f; }
+
+/* ===== Banner slide that is one finished picture (HeroBanner in Home.jsx) =====
+   The picture is shown whole, below the menu bar; a blurred, darkened copy fills what its shape leaves free. */
+.ih-slide:has(> .ih-banner)::after { content: none; }
+.ih-banner { position: absolute; inset: 0; display: block; padding-top: 64px; overflow: hidden; background: #0b2619; }
+.ih-banner::before { content: ""; position: absolute; inset: -48px; background: var(--ih-banner-bg) center / cover no-repeat; filter: blur(28px) brightness(.55); }
+.ih-banner picture { position: relative; display: block; width: 100%; height: 100%; }
+.ih-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+@media (max-width: 860px) { .ih-banner { padding-top: 49px; } }

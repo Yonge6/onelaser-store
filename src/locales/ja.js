@@ -1869,4 +1869,12 @@ export default {
   "Please contact our support team before trying it, so a technician can confirm it's the right fix for your machine.": "試す前にサポートチームにご連絡ください。技術者がお使いのマシンに合った対処か確認します。",
   "Recommended fixes": "おすすめの解決策",
   "This fix switches off a safety protection.": "この対処は安全保護を無効にします。",
+  "Tech Blog": "技術ブログ",
+  "Knowledge Center": "ナレッジセンター",
+  "Flexible monthly payment plans": "柔軟な月々の分割払いプラン",
+  "Laser tips, project ideas and how-tos": "レーザーのコツ、作品アイデア、使い方ガイド",
+  "Guides, fixes and manuals": "ガイド、トラブル解決、マニュアル",
+  "Shipping, returns and warranty terms": "配送・返品・保証の規定",
+  "Live training with a OneLaser engineer": "OneLaser エンジニアによるライブトレーニング",
+  "Get help from our US support team": "米国のサポートチームがお手伝いします",
 };

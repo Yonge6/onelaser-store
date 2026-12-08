@@ -44,6 +44,7 @@ export const collections = {
 // Top navigation: labels, order and grouping follow www.1laser.com (read 2026-11-18). Shop links point to this store's pages;
 // service links go to the official site.
 const SITE = "https://www.1laser.com";
+const FILES = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/"; // pictures uploaded to the store (Content → Files)
 export const nav = [
   {
     label: "Lasers", to: "/collections/machines",
@@ -85,19 +86,32 @@ export const nav = [
     more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
     action: ["Shop all materials", "/collections/materials"],
   },
-  ...(saleOn ? [{ label: promo.nav || "Black Friday", to: "/collections/deals", hot: true }] : []),
+  ...(saleOn ? [{ label: promo.nav || "Black Friday", to: "/collections/deals", hot: true, mark: promo.navMark }] : []),
   {
     label: "Support", to: "/pages/sales-consultation",
-    // Same card menu; four icon cards (one style for all), the rest of the old link list in "More".
-    tiles: [
-      { title: "Book a free call", to: "/pages/sales-consultation", desc: "30 minutes with a U.S.-based laser expert", icon: "calendar" },
-      { title: "Product Knowledge Base", to: "/wiki", desc: "Setup, fixes, manuals and downloads", icon: "search" },
-      { title: "Contact Support", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Open a ticket with our tech team", icon: "headset" },
-      { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "One hour on video with an engineer", icon: "user" },
+    /* One menu for everything the live store keeps under Support, Community and Contact (www.1laser.com, read 2026-12-08):
+       titles, one-line descriptions, pictures and addresses are the live store's own. Nothing of those three menus may be
+       missing here (the theme build checks the addresses: LIVE_MENU in scripts/shopify-theme.mjs).
+       kind "rows" = small picture with title and one line; kind "cards" = picture card with the title on it. */
+    groups: [
+      { title: "Support", kind: "rows", tiles: [
+        { title: "Financing", to: "/pages/financing", desc: "Flexible monthly payment plans", photo: `${FILES}laser_engraver_financing_desktop.jpg?v=1734316009` },
+        { title: "Tech Blog", to: `${SITE}/blogs/topic`, desc: "Laser tips, project ideas and how-tos", photo: `${FILES}Ridgeline_Metal_Business_Card_in_Workshop.jpg?v=1789373211` },
+        { title: "Knowledge Center", to: "/wiki", desc: "Guides, fixes and manuals", photo: `${FILES}One_Laser_Guides_Manuals_1.jpg?v=1737971455` },
+        { title: "Policy", to: `${SITE}/pages/policies`, desc: "Shipping, returns and warranty terms", photo: `${FILES}OneLaser_Policy.jpg?v=1735270603` },
+        { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "Live training with a OneLaser engineer", photo: `${FILES}1-on-1_training.png?v=1764920272` },
+        { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our US support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
+      ] },
+      { title: "Community", kind: "cards", tiles: [
+        { title: "Join Community", to: `${SITE}/pages/laser-engraving-community`, photo: `${FILES}One_Laser_Community.jpg?v=1738838751` },
+        { title: "Testimonials", to: `${SITE}/pages/testimonials`, photo: `${FILES}Vertigo_machine_customer_2.jpg?v=1753286697` },
+        { title: "Purchase Rewards", to: `${SITE}/pages/onelaser-rewards`, photo: `${FILES}megamenu-community-rewards.png?v=1796067939` },
+        { title: "Become Affiliate", to: `${SITE}/pages/partners`, photo: `${FILES}home-industry-business-v3.webp?v=1788447362` },
+      ] },
     ],
-    // Community and Contact used to be top-level items; they live here so the bar has room for "Find my machine".
-    more: [["Financing", "/pages/financing"], ["Contact us", `${SITE}/pages/contact-us`], ["Community", `${SITE}/pages/laser-engraving-community`], ["Blogs", `${SITE}/blogs/topic`], ["Shipping Policy", `${SITE}/pages/shipping-policy`]],
-    action: ["Call 626 800 4130", "tel:+16268004130"],
+    // the third column, "Contact": the contact page, then the phone number and the booking button (drawn by the menu itself)
+    contact: [["Contact us", `${SITE}/pages/contact-us`]],
+    action: ["Book a free call", "book"],
   },
 ];
 export const contact = { phone: "626 800 4130", tel: "+16268004130", call: "/pages/sales-consultation" };

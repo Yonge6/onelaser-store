@@ -4,6 +4,7 @@ import fr from "./locales/fr.js";
 import de from "./locales/de.js";
 import zh from "./locales/zh.js";
 import ja from "./locales/ja.js";
+import { loadDict } from "./shopify/lang.js";
 
 /* Interface language. English strings are the keys; a missing entry falls back to English.
    Product names, descriptions, specs and the long product stories come from 1laser.com in English and are not translated here.
@@ -27,16 +28,28 @@ const read = () => {
     return "en";
   }
 };
-/* Inside the 1laser.com theme the redesign is English only for now: the other languages have not been reviewed. */
-let lang = typeof __OS26_SHOP__ !== "undefined" ? "en" : read();
-if (typeof document !== "undefined") document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+/* Inside the 1laser.com theme the dictionaries are not part of the page script (the imports above are empty there):
+   each language is fetched when it is first needed (shopify/lang.js). The page starts in English and langReady()
+   switches to the visitor's saved language before the page script takes the page over. */
+const THEME = typeof __OS26_SHOP__ !== "undefined";
+const have = (code) => code === "en" || Object.keys(DICT[code] || {}).length > 0;
+const tag = (code) => (code === "zh" ? "zh-CN" : code);
+let lang = THEME ? "en" : read();
+if (typeof document !== "undefined" && !THEME) document.documentElement.lang = tag(lang);
+/** Theme only: resolves once the saved language can be shown (or cannot be fetched: English stays). */
+export const langReady = () => {
+  const code = read();
+  if (!THEME || code === "en") return Promise.resolve();
+  return loadDict(code).then((d) => { DICT[code] = d; lang = code; document.documentElement.lang = tag(code); }, () => {});
+};
 
 export const getLang = () => lang;
 export function setLang(code) {
   if (!LANGS.some((l) => l.code === code) || code === lang) return;
+  if (!have(code)) { loadDict(code).then((d) => { DICT[code] = d; setLang(code); }, () => {}); return; } // theme: fetch it first
   lang = code;
   try { localStorage.setItem(KEY, code); } catch { /* private mode: keep it for this visit only */ }
-  document.documentElement.lang = code === "zh" ? "zh-CN" : code;
+  document.documentElement.lang = tag(code);
   listeners.forEach((fn) => fn());
 }
 export const useLang = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), getLang);

@@ -1869,4 +1869,12 @@ export default {
   "Please contact our support team before trying it, so a technician can confirm it's the right fix for your machine.": "动手之前请先联系售后，由技术人员确认这是否适合你的机器。",
   "Recommended fixes": "推荐的解决办法",
   "This fix switches off a safety protection.": "这个修法会关掉一项安全保护。",
+  "Tech Blog": "技术博客",
+  "Knowledge Center": "知识中心",
+  "Flexible monthly payment plans": "灵活的月付方案",
+  "Laser tips, project ideas and how-tos": "激光技巧、项目灵感和操作教程",
+  "Guides, fixes and manuals": "指南、故障排查和说明书",
+  "Shipping, returns and warranty terms": "配送、退货和保修条款",
+  "Live training with a OneLaser engineer": "OneLaser 工程师在线一对一培训",
+  "Get help from our US support team": "由美国本土支持团队为你解答",
 };

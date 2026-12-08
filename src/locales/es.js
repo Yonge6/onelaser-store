@@ -1869,4 +1869,12 @@ export default {
   "Please contact our support team before trying it, so a technician can confirm it's the right fix for your machine.": "Contacta con nuestro equipo de soporte antes de intentarlo, para que un técnico confirme que es la solución adecuada para tu máquina.",
   "Recommended fixes": "Soluciones recomendadas",
   "This fix switches off a safety protection.": "Esta solución desactiva una protección de seguridad.",
+  "Tech Blog": "Blog técnico",
+  "Knowledge Center": "Centro de conocimiento",
+  "Flexible monthly payment plans": "Planes flexibles de pago mensual",
+  "Laser tips, project ideas and how-tos": "Consejos de láser, ideas de proyectos y tutoriales",
+  "Guides, fixes and manuals": "Guías, soluciones y manuales",
+  "Shipping, returns and warranty terms": "Condiciones de envío, devolución y garantía",
+  "Live training with a OneLaser engineer": "Formación en directo con un ingeniero de OneLaser",
+  "Get help from our US support team": "Recibe ayuda de nuestro equipo de soporte en EE. UU.",
 };
