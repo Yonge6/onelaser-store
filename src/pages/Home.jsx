@@ -86,7 +86,7 @@ function HeroBanner({ s, tab }) {
   const { desktop, mobile, alt } = s.banner;
   const set = (src, widths) => widths.map((w) => `${img(src, w)} ${w}w`).join(", ");
   return (
-    <a href={s.to} className="ih-banner" tabIndex={tab} style={{ "--ih-banner-bg": `url("${img(desktop, 160)}")` }}>
+    <a href={s.to} className="ih-pic-slide" tabIndex={tab} style={{ "--ih-pic-slide-bg": `url("${img(desktop, 160)}")` }}>
       <picture>
         <source media="(max-width: 860px)" srcSet={set(mobile, [750, 1100, 1600])} sizes="100vw" />
         <img src={img(desktop, 1600)} srcSet={set(desktop, [1600, 2400, 3840])} sizes="100vw" alt={alt} />
