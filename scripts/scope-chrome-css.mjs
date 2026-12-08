@@ -16,12 +16,21 @@ const SCOPE = `:is(${PLACES.join(", ")})`;
 
 /* Inside our places every element starts from the browser's own defaults, as on the redesign's own pages, where no
    other stylesheet exists. ":where" keeps these rules as weak as a bare id, so each rule of ours that follows wins.
-   Pictures and drawings are left out: "revert" would also drop the width, height and colours written in their tags. */
+   Drawings (svg) are left out, and pictures get only the properties the old theme sets on every img: a full "revert"
+   would also drop the width, height and colours written in their tags.
+   The old theme forces "box-sizing: border-box !important" on everything, pseudo-elements included. Our own pages
+   have border-box on elements (our "*" rule) and the default on pseudo-elements; the few rules of ours that say
+   otherwise are marked important in scopeChromeCss so they still win. */
 const RESET = `/* Written by scripts/scope-chrome-css.mjs. Do not edit by hand. */
 ${PLACES.join(", ")} { all: initial; display: block; }
 #os26-layer { display: contents; }
 ${SCOPE} :where(*:not(svg, svg *, img, picture, source, video)), ${SCOPE} :where(*:not(svg *))::before, ${SCOPE} :where(*:not(svg *))::after { all: revert; }
+${SCOPE} :where(img, video) { width: revert; height: revert; max-width: revert; object-fit: revert; object-position: revert; border-style: revert; vertical-align: revert; }
+${SCOPE} *::before, ${SCOPE} *::after { box-sizing: content-box !important; }
 `;
+/* Said about the whole document in the full stylesheet; on a place of ours inside someone else's page they would clip
+   or move it. */
+const PAGE_ONLY = /^(overflow(-[xy])?|overscroll-behavior(-[xy])?|scroll-behavior|margin|min-height)$/;
 
 const DOC = /^(html|:root|body)(?![\w-])((?:[.#:[](?:[^\s>+~,()]|\([^)]*\))*)*)\s*(.*)$/s;
 
@@ -42,11 +51,15 @@ export function scopeSelector(sel) {
 export function scopeChromeCss(css) {
   const root = postcss.parse(css);
   root.walkRules((rule) => {
-    let up = rule.parent;
-    while (up && up.type !== "root") { if (up.type === "atrule" && /keyframes$/.test(up.name)) return; up = up.parent; }
+    for (let up = rule.parent; up && up.type !== "root"; up = up.parent) if (up.type === "atrule" && /keyframes$/.test(up.name)) return;
     const kept = rule.selectors.map(scopeSelector).filter(Boolean);
     if (!kept.length) { rule.remove(); return; }
     rule.selectors = kept;
+    if (kept.every((k) => k.endsWith(SCOPE))) rule.walkDecls((d) => { if (PAGE_ONLY.test(d.prop)) d.remove(); }); // a rule about the document itself
+    let sized = false;
+    rule.walkDecls("box-sizing", (d) => { d.important = true; sized = true; });
+    if (!sized) rule.walkDecls("all", (d) => { if (/^(unset|initial)$/.test(d.value)) d.after({ prop: "box-sizing", value: "content-box", important: true }); });
+    if (!rule.nodes.length) rule.remove();
   });
   return RESET + root.toString();
 }
