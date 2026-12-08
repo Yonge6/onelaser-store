@@ -1,5 +1,4 @@
-/* Entry of the redesign inside the 1laser.com theme (layout "os26"). One React tree for menu, page and footer, as in
-   App.jsx, minus what the theme does not carry yet (product, cart, comparison, booking, knowledge base, assistant). */
+/* Entry of the redesign inside the 1laser.com theme (layout "os26"). Menu, page and footer as in App.jsx, each in its own place of the theme's layout, minus what the theme does not carry yet (product, cart, comparison, booking, knowledge base, assistant). */
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
@@ -30,19 +29,6 @@ function Popup() {
   return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onBook={() => window.location.assign(CONSULT_URL)} />;
 }
 
-function ShopApp() {
-  const d = shopData();
-  const home = d.page === "home";
-  return (
-    <>
-      <Header path={home ? "/" : window.location.pathname} />
-      <main>{home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null}</main>
-      <Footer />
-      <Popup />
-    </>
-  );
-}
-
 /* While the new pages are alternate templates ("?view=os26"), links between them keep that view, so the whole new
    flow can be clicked through in a theme preview. Once they are the store's default templates this does nothing. */
 const view = shopData().view;
@@ -57,16 +43,26 @@ if (view) {
   }, true);
 }
 
-const el = document.getElementById("os26-root");
-if (el) {
-  /* The page was drawn ahead of time and is usable before this script arrives. Whatever the visitor already typed there
-     (the newsletter e-mail) and where the cursor was is carried over to the live page. */
+/* The theme's layout (layout/os26.liquid) and the page sections hold three places of our own, each drawn ahead of time:
+   "os26-header", "os26-page" (inside our section) and "os26-footer". Only those are taken over. Everything else the
+   store puts on the page (sections or app blocks added in the theme editor, the layout's <main>) is left as it is.
+   Menu, page and footer share no React state: cart and popups go through the stores and events in this folder. */
+function mount(id, node) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  /* The page is usable before this script arrives. Whatever the visitor already typed there (the newsletter e-mail)
+     and where the cursor was is carried over to the live page. */
   const typed = [...el.querySelectorAll("input[name]:not([type=hidden]), textarea[name], select[name]")].filter((f) => f.value).map((f) => [f.name, f.value]);
   const active = document.activeElement;
   const focus = active && el.contains(active) && active.name ? [active.name, active.selectionStart, active.selectionEnd] : null;
-  const root = createRoot(el);
-  flushSync(() => root.render(<ShopApp />)); // in one go, so the pre-rendered page is swapped without a blank frame
+  flushSync(() => createRoot(el).render(node)); // in one go, so the pre-rendered part is swapped without a blank frame
   for (const [name, value] of typed) { const f = el.querySelector(`[name="${CSS.escape(name)}"]`); if (f && !f.value) f.value = value; }
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
-  document.documentElement.classList.add("os26-on");
 }
+
+const d = shopData();
+const home = d.page === "home";
+mount("os26-header", <><Header path={home ? "/" : window.location.pathname} /><Popup /></>);
+mount("os26-page", home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null);
+mount("os26-footer", <Footer />);
+document.documentElement.classList.add("os26-on");

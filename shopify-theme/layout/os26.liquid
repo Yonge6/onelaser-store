@@ -108,12 +108,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <body class="os26 tt_{{ template.suffix }}">
     <div style="display:none;width:1px;height:1px;" id="activity-switch">{{ settings.activity_switch }}</div>
     <div id="os26-root">
-      {%- comment -%} Drawn ahead of time by the build; assets/os26-app.js takes over when it has loaded. {%- endcomment -%}
-      {%- if request.page_type == 'index' -%}{%- render 'os26-pre-header', home: true -%}{%- else -%}{%- render 'os26-pre-header', home: false -%}{%- endif -%}
+      {%- comment -%}
+        "os26-header", "os26-footer" and "os26-page" (in our sections) are drawn ahead of time by the build and taken over
+        by assets/os26-app.js. <main> itself is the store's: sections added in the theme editor stay on the page.
+      {%- endcomment -%}
+      <div id="os26-header">{%- if request.page_type == 'index' -%}{%- render 'os26-pre-header', home: true -%}{%- else -%}{%- render 'os26-pre-header', home: false -%}{%- endif -%}</div>
       <main id="MainContent" role="main">
         {{ content_for_layout }}
       </main>
-      {%- render 'os26-pre-footer' -%}
+      <div id="os26-footer">{%- render 'os26-pre-footer' -%}</div>
     </div>
 
     <script>

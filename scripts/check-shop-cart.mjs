@@ -1,6 +1,7 @@
 /* The store cart of the redesign (src/shopify/cart.js): "added" is decided by the store's answer to the add request alone.
-   A failed refresh of the cart count afterwards must never turn a successful add into a reported failure (the visitor
-   would add the item a second time). Run by npm run theme. */
+   A failed refresh of the cart count afterwards must never turn a successful add into a reported failure, and an add
+   whose answer got lost on the way back must not be reported as failed when the item is in the cart (either way the
+   visitor would add the item a second time). Run by npm run theme. */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,7 +16,7 @@ writeFileSync(join(dir, "package.json"), "{}");
 
 const toasts = [];
 const el = () => ({ append() {}, remove() {}, setAttribute() {}, set textContent(v) { if (v) toasts.push(v); } });
-globalThis.window = { __OS26__: { cart: { count: 0 } } };
+globalThis.window = { __OS26__: { cart: { count: 0, lines: [] } } };
 globalThis.document = { createElement: el, querySelectorAll: () => [], body: { append() {} }, dispatchEvent() {} };
 globalThis.CustomEvent = class { constructor(type, init) { this.type = type; this.detail = init?.detail; } };
 const answer = (ok, body) => ({ ok, status: ok ? 200 : 422, json: async () => body });
@@ -32,11 +33,19 @@ const fails = [];
 const expect = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
 const run = async (name, p, want) => { toasts.length = 0; plan = p; const ok = await addToShopCart("x", 1, 1); expect(`${name} → result`, ok, want.ok); expect(`${name} → message`, toasts[0], want.toast); };
 
-await run("store added it, count refresh fails", { add: answer(true, {}), cart: new Error("offline") }, { ok: true, toast: "Added to your cart." });
-await run("store added it, count refresh answers 500", { add: answer(true, {}), cart: answer(false, {}) }, { ok: true, toast: "Added to your cart." });
-await run("store added it", { add: answer(true, {}), cart: answer(true, { item_count: 3 }) }, { ok: true, toast: "Added to your cart." });
-await run("store refused it", { add: answer(false, { description: "Sold out." }), cart: answer(true, { item_count: 3 }) }, { ok: false, toast: "Sold out." });
-await run("request did not go through", { add: new Error("Failed to fetch"), cart: answer(true, { item_count: 3 }) }, { ok: false, toast: "Failed to fetch" });
+const cartOf = (q) => answer(true, { item_count: q, items: q ? [{ variant_id: 1, quantity: q }] : [] });
+const lost = new Error("Failed to fetch"); // the request went out, its answer never came back
+const ADDED = "Added to your cart.";
+const FAILED = "This item could not be added to the cart.";
+const UNSURE = "We could not confirm this item was added. Check your cart before adding it again.";
+// the cart starts empty (window.__OS26__.cart.lines); each case goes on from the cart the case before it read
+await run("store added it, count refresh fails", { add: answer(true, {}), cart: new Error("offline") }, { ok: true, toast: ADDED });
+await run("store added it, count refresh answers 500", { add: answer(true, {}), cart: answer(false, {}) }, { ok: true, toast: ADDED });
+await run("store added it", { add: answer(true, {}), cart: cartOf(3) }, { ok: true, toast: ADDED });
+await run("store refused it", { add: answer(false, { description: "Sold out." }), cart: cartOf(3) }, { ok: false, toast: "Sold out." });
+await run("answer lost, the cart holds one more (3 → 4)", { add: lost, cart: cartOf(4) }, { ok: true, toast: ADDED });
+await run("answer lost, the cart holds the same (4 → 4)", { add: lost, cart: cartOf(4) }, { ok: false, toast: FAILED });
+await run("answer lost, the cart cannot be read", { add: lost, cart: new Error("offline") }, { ok: null, toast: UNSURE });
 
-if (fails.length) { console.error(`src/shopify/cart.js: add() must report what the store answered to the add request.\n  ${fails.join("\n  ")}\nFix add() so its result and message depend only on the add request; refreshing the count must not change them.`); process.exit(1); }
-console.log("shop cart: add() reports the store's answer in all 5 cases");
+if (fails.length) { console.error(`src/shopify/cart.js: add() must report whether the item is in the store's cart.\n  ${fails.join("\n  ")}\nThe store's answer to the add request decides; when no answer arrives, compare the cart before and after (true / false), and return null with the "check your cart" message when the cart cannot be read. Refreshing the count must never change the result.`); process.exit(1); }
+console.log("shop cart: add() reports what the store's cart holds in all 7 cases");

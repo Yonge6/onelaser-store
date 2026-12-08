@@ -8,38 +8,63 @@ const subs = new Set();
 const emit = () => subs.forEach((f) => f());
 const json = { Accept: "application/json", "Content-Type": "application/json" };
 const FAILED = "This item could not be added to the cart.";
-/* The count the store has right now (gifts included). Only a refresh of the number shown: if it fails, the number stays. */
+const UNSURE = "We could not confirm this item was added. Check your cart before adding it again.";
+/* How many of each option the cart holds (option id → quantity), as last read from the store; null when not known.
+   Only used to tell whether an add went through when the store's answer to it never arrived. */
+const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };
+let lines = Array.isArray(shopData().cart?.lines) ? tally(shopData().cart.lines) : null;
+let adding = 0;
+/* The count the store has right now (gifts included). Only a refresh of what is shown: if it fails, nothing changes. */
 const refresh = async () => {
   try {
     const r = await fetch("/cart.js", { headers: json, cache: "no-store" });
     if (!r.ok) return null;
     const cart = await r.json();
-    count = cart.item_count; emit();
+    count = cart.item_count; lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
     return cart;
   } catch { return null; }
 };
+/* Coming back to this tab (the cart may have changed in another one) or to this page with the Back button. */
+if (typeof window !== "undefined" && window.addEventListener) {
+  const again = () => { if (!adding) refresh(); };
+  window.addEventListener("pageshow", (e) => { if (e.persisted) again(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") again(); });
+}
 
-/** Adds to the store's cart. Resolves true once the store has confirmed the item is in the cart, false when it refused.
-    Whether the item was added is decided by the store's answer to the add request alone, never by what happens afterwards. */
+/** Adds to the store's cart. Resolves true once the item is in the cart, false when it is not, and null when that could
+    not be found out (the message then asks to look at the cart first).
+    The store's answer to the add request decides. When that answer never arrives (connection dropped), the item may be in
+    the cart anyway: the cart is read again and compared with what it held before. What happens after the add (refreshing
+    the number shown) never changes the result. */
 async function add(handle, variantId, qty = 1) {
+  const id = String(variantId);
+  const had = lines ? lines.get(id) || 0 : null;
   count += qty; emit(); // show it at once
+  adding += 1;
+  let answer = null;
+  let cart = null;
   try {
     /* The theme's gift script (onelaser-bfcm-gift.js) offers "mutate": the same request, after which it puts the free
        gifts that belong to a machine into the cart. Without it (script not loaded yet) the store adds them on the next page. */
     const send = window.OneLaserGiftCart?.mutate || ((url, options) => fetch(url, options));
-    const r = await send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) });
-    if (!r.ok) {
-      const e = await r.json().catch(() => ({}));
-      throw new Error(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : FAILED);
-    }
-  } catch (err) {
+    answer = await send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) });
+  } catch { /* no answer: handled below */ }
+  adding -= 1;
+  if (answer && !answer.ok) { // the store refused it
+    const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();
-    await refresh(); // the request may have reached the store even though its answer did not reach us: show the real count
-    toast(err.message || FAILED);
+    await refresh();
+    toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : FAILED);
     return false;
   }
+  if (!answer) { // no answer: ask the store what the cart holds now
+    count = Math.max(0, count - qty); emit();
+    cart = await refresh();
+    if (!cart || had === null) { toast(UNSURE, ["View cart", "/cart"]); return null; }
+    if ((lines.get(id) || 0) < had + qty) { toast(FAILED); return false; }
+  }
   toast("Added to your cart.", ["View cart", "/cart"]);
-  const cart = await refresh();
+  if (!cart) cart = await refresh();
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 }

@@ -262,13 +262,13 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
   useEffect(() => (sheet ? lockScroll() : undefined), [sheet]);
   const [busy, setBusy] = useState(false);
   /* "Added" shows only once the cart has taken the item. The preview's own cart answers at once (nothing returned);
-     the store's cart answers true or false after its request (shopify/cart.js). */
+     the store's cart answers true, false or null (could not be confirmed) after its request (shopify/cart.js). */
   const put = async (v) => {
     setOpen(false); setBusy(true);
     let ok;
     try { ok = await add(product.handle, v.id, 1); } catch { ok = false; }
     setBusy(false);
-    if (ok === false) return;
+    if (ok === false || ok === null) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };

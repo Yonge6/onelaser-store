@@ -3,7 +3,7 @@
    must therefore be in os26.liquid too, or be listed below as left out on purpose, with the reason.
    LIVE is what the live theme's layout/theme.liquid loads (read from the store on 2026-12-08). When theme.liquid
    changes, add the new item to LIVE; this check then fails until os26.liquid carries it or DROPPED explains why not. */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const LIVE = [
   "render 'onelaser-consultation-preload'", "GTM-TWSXC5J8", "render 'meta-tags'", "window.dataLayer", "'jquery.js'",
@@ -45,9 +45,35 @@ if (missing.length || stale.length) {
   if (stale.length) console.error(`DROPPED lists items that os26.liquid loads after all, or that are not in LIVE:\n  ${stale.join("\n  ")}\nRemove them from DROPPED.`);
   process.exit(1);
 }
+/* The page script takes over only its own places (mount("…") in src/shopify/entry.jsx). What the store renders itself,
+   {{ content_for_layout }} with every section a colleague adds in the theme editor, must sit outside of them, or it would
+   vanish when the script starts. */
+{
+  const entry = readFileSync("src/shopify/entry.jsx", "utf8");
+  const ids = [...entry.matchAll(/\bmount\("([\w-]+)"/g)].map((m) => m[1]);
+  const layout = readFileSync("shopify-theme/layout/os26.liquid", "utf8");
+  const inside = (text, id) => { // what the element with this id contains (elements are <div>s; snippets are balanced)
+    const open = text.indexOf(`<div id="${id}">`);
+    if (open < 0) return null;
+    const re = /<div\b|<\/div>/g; re.lastIndex = open + 4;
+    for (let depth = 1, m; (m = re.exec(text)); ) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) return text.slice(open, m.index); }
+    return text.slice(open);
+  };
+  const sections = readdirSync("shopify-theme/sections").map((f) => readFileSync(`shopify-theme/sections/${f}`, "utf8"));
+  const bad = [];
+  if (!ids.length) bad.push('src/shopify/entry.jsx no longer calls mount("…"): the page script must take over named places only.');
+  if ((entry.match(/createRoot\(/g) || []).length !== 1) bad.push("src/shopify/entry.jsx: createRoot( must be called in mount() only, never on a place that holds the store's own sections.");
+  if (!layout.includes("{{ content_for_layout }}")) bad.push("layout/os26.liquid must print {{ content_for_layout }}.");
+  for (const id of ids) {
+    const inLayout = inside(layout, id);
+    if (inLayout === null && !sections.some((t) => inside(t, id) !== null)) bad.push(`mount("${id}") has no <div id="${id}"> in layout/os26.liquid or in a section.`);
+    if (inLayout?.includes("content_for_layout")) bad.push(`<div id="${id}"> in layout/os26.liquid contains {{ content_for_layout }}: move it outside, the page script replaces everything inside its own places.`);
+  }
+  if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
+}
+
 /* Hand-written theme files print a product's price and compare-at price from the same (cheapest) option, like the page
    script does. product.price with product.compare_at_price can pair the price of one option with the old price of another. */
-import { readdirSync } from "node:fs";
 const paired = ["sections", "snippets", "layout"].flatMap((d) => readdirSync(`shopify-theme/${d}`).map((f) => `shopify-theme/${d}/${f}`))
   .filter((f) => /\bp\.compare_at_price\b/.test(readFileSync(f, "utf8")));
 if (paired.length) { console.error(`These theme files use p.compare_at_price:\n  ${paired.join("\n  ")}\nUse the cheapest option instead: {%- assign v = p.variants | sort: 'price' | first -%}, then v.price and v.compare_at_price (see snippets/os26-card-price.liquid).`); process.exit(1); }

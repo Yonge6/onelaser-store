@@ -4,6 +4,8 @@
 .os26-toast a { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
 /* App widgets (chat, rewards) stay below the redesign's own dialogs. */
 #os26-root { min-height: 100vh; }
+/* Our three places in the layout make no box of their own: the menu stays sticky against the whole page. */
+#os26-header, #os26-page, #os26-footer { display: contents; }
 
 /* Christmas slide on phones: the picture is very wide (machines on the right), so the copy gets the top of the slide on the
    campaign's dark green and the machines sit below it, instead of the copy lying across the machines. */
