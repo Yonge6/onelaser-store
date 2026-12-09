@@ -245,13 +245,14 @@ export const homeTabs = [
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Each shows only the
-   machine itself, from outside: 8-10 s cut from OneLaser's own footage, 1280x588 without sound, in the store's Files
-   (os26-card-*.mp4). "band" shows it as a band across the card, where the picture was. The previous models have no clip. */
+   machine itself, from outside: 7-9 s cut from OneLaser's own footage, upright 660x880 (the card's 3:4) without sound,
+   the frame sliding slowly across the machine, in the store's Files (os26-card-*-v2.mp4). It fills the whole card, as
+   the team asked. The previous models have no clip. */
 const CLIPS = {
-  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/5fcc82386f7b4b0999c3dbda7e2b9ecd.mp4", band: true },
-  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/c9b395cf18624c3d9e385e3e2427a1ac.mp4", band: true },
-  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/4af2520786194b74bacb4fdc3137d3fa.mp4", band: true },
-  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/b57bed3e2c984cd4ba06196348792a8a.mp4", band: true },
+  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/be8dcddfa5ae46208bc8d7d07f52bdab.mp4" },
+  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/b7fac57e05894eddb62045ba4ff5e6e4.mp4" },
+  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/1cee2dc657274700b40393c26a1b98a4.mp4" },
+  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/cde548fca7444fde93ba2d5e73707ec8.mp4" },
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,

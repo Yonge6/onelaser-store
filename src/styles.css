@@ -1184,7 +1184,7 @@ ul { list-style: none; }
 /* the machine's clip fills the card while the pointer rests on it (Home.jsx, useHoverClip): the clip, a shade for
    the words, then the card's own contents on top, in white */
 .ih-card-clip { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-.ih-card:not(.fc)::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(180deg, rgba(8, 10, 14, 0.72) 0%, rgba(8, 10, 14, 0.18) 30%, rgba(8, 10, 14, 0.12) 50%, rgba(8, 10, 14, 0.78) 78%, rgba(8, 10, 14, 0.88) 100%); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.ih-card:not(.fc)::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(180deg, rgba(8, 10, 14, 0.8) 0%, rgba(8, 10, 14, 0.5) 22%, rgba(8, 10, 14, 0.12) 40%, rgba(8, 10, 14, 0.12) 50%, rgba(8, 10, 14, 0.84) 70%, rgba(8, 10, 14, 0.92) 100%); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 .ih-card.clip-on .ih-card-clip, .ih-card.clip-on::before { opacity: 1; }
 .ih-card.clip-on > .ih-card-info, .ih-card.clip-on > .ih-card-media, .ih-card.clip-on > .ih-card-price, .ih-card.clip-on > .ih-card-monthly, .ih-card.clip-on > .ih-card-btns { position: relative; z-index: 2; }
 .ih-card-media img, .ih-card-info h3 a, .ih-card-info p, .ih-card-price, .ih-card-price b, .ih-card-price s, .ih-card-monthly, .ih-card-monthly b { transition-property: color, opacity, transform; transition-duration: .3s; }
@@ -1193,10 +1193,6 @@ ul { list-style: none; }
 .ih-card.clip-on .ih-card-info p, .ih-card.clip-on .ih-card-price, .ih-card.clip-on .ih-card-monthly { color: rgba(255, 255, 255, 0.86); }
 .ih-card.clip-on .ih-card-price s { color: rgba(255, 255, 255, 0.62); }
 .ih-card.clip-on .ih-btn.dark { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
-/* a wide clip: the card goes dark and the clip runs across it as a band where the picture was, its upper and lower
-   edge fading into the card, so the machine shows whole instead of being cut to the card's tall shape */
-.ih-card.clip-band .ih-card-clip { inset: 50% 0 auto; height: auto; aspect-ratio: 1280 / 588; transform: translateY(-58%); border-radius: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
-.ih-card.clip-band:not(.fc)::before { z-index: 0; background: #0b0d11; }
 .ih-card { transition: background .25s; }
 .ih-card:hover { background: #f2f4f9; }
 .ih-card-price { width: 100%; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 4px; font-size: 14px; line-height: 24px; color: #76767f; }

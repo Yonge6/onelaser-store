@@ -134,8 +134,7 @@ function Hero() {
 // It is an illustration, not an offer: the real rate and term depend on the lender's approval.
 
 /* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the card turns dark, the clip
-   shows the machine itself, and the card's words and buttons stay on top, in white. A tall clip fills the whole card;
-   a wide one runs as a band across it ("band"), so the machine is not cut off at the sides. A clip is a passage of a
+   shows the machine itself and fills the whole card, and the card's words and buttons stay on top, in white. A clip is a passage of a
    longer video: it starts at "start", starts over at "end", and may run slower ("rate"). Only with a mouse: a phone has
    no pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who
    asked for less motion or less data. When the pointer leaves, the card is as it was. */
@@ -160,7 +159,7 @@ function useHoverClip(clip) {
   const leave = () => { clearTimeout(timer.current); setOver(false); };
   const again = (e) => { const v = e.currentTarget; if ((clip.end && v.currentTime >= clip.end) || v.currentTime < start - 0.5) v.currentTime = start; }; // the passage only, also after the video's own end
   return {
-    cls: `${clip.band ? " clip-band" : ""}${playing && over ? " clip-on" : ""}`,
+    cls: playing && over ? " clip-on" : "",
     card: { onMouseEnter: enter, onMouseLeave: leave },
     clip: !armed ? null : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} />,
   };

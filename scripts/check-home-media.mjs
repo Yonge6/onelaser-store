@@ -6,6 +6,7 @@
 //  - play a file uploaded to the store's Files (https://cdn.shopify.com/videos/c/o/v/…mp4, the os26-hero-* / os26-card-*
 //    uploads), and a hero slide also its phone copy (`videoSmall`, Shopify's …/videos/c/vp/<same id>/… rendition);
 //  - a hero slide stays as long as its clip (`ms`), so the finished pieces at the end of the clip are seen.
+//  - a card clip fills the whole card (upright 3:4 file, no `band` or other layout switch), as the team asked.
 // Fix: cut the clip from OneLaser's footage, upload it to Files and put its address in heroSlides / CLIPS (src/data/site.js).
 import { build } from "esbuild";
 import path from "path";
@@ -35,6 +36,8 @@ for (const s of heroSlides) {
 for (const [handle, c] of Object.entries(cardVideo)) {
   if ("youtube" in c) bad.push(`card ${handle}: has a YouTube clip`);
   if (!OWN.test(c.src || "")) bad.push(`card ${handle}: clip is not one of our uploads in Files (${c.src})`);
+  // the team asked for the clip to fill the whole card: an upright clip, no band or other layout switch
+  for (const k of Object.keys(c)) if (!["src", "start", "end", "rate", "pos"].includes(k)) bad.push(`card ${handle}: "${k}" is not allowed, a card clip fills the whole card (cut it upright, 3:4)`);
 }
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads:\n  " + bad.join("\n  ")); process.exit(1); }
 console.log(`home media: ${heroSlides.length} banner slides and ${Object.keys(cardVideo).length} cards play our own clips.`);
