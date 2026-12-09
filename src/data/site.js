@@ -245,15 +245,17 @@ export const homeTabs = [
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). The team asked to
-   see the whole machine from several sides: each clip runs through OneLaser's own studio photos of that machine (front,
-   both three-quarter sides, and the lid open or the feeder on where there is one), each easing in and passing to the
-   next through white, looping without a seam. Upright 660x880 (the card's 3:4), no sound, in the store's Files
-   (os26-card-*-v4.mp4); the card blends the white into its own colour. The previous models have no clip. */
+   see the whole machine from several sides: each clip runs through the white-background photos of that machine in the
+   team's image library (yonge6.github.io/onelaser-product-images): front, both three-quarter sides, the back, and the
+   lid or door open or the feeder on, each easing in and passing to the next through white, looping without a seam.
+   The photos must be the exact model the card sells (XRF 38W: first-generation XRF, never an XRF Gen2 render; Hydra:
+   Hydra 9 Gen2; Cobra: Cobra 10; VertiGo). Upright 660x880 (the card's 3:4), no sound, in the store's Files
+   (os26-card-*-v5.mp4); the card blends the white into its own colour. The previous models have no clip. */
 const CLIPS = {
-  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/347e21f3cc0749d3b3faac5295543ac5.mp4" },
-  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/e4f8873584d94988aebe084c2d8d8b8a.mp4" },
-  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/7a1d6003af1d4d22b03904de11ca9639.mp4" },
-  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/509963a05a2a4734a8da00d4745f250b.mp4" },
+  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/1e2a2a81a32742a4be7af292c97534ac.mp4" },
+  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/904253ad553a4731a9383f7903436c91.mp4" },
+  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/9254119dffad4b23adf7623abee82252.mp4" },
+  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/507e0d3a64274b39b6b6dbe497e13225.mp4" },
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
