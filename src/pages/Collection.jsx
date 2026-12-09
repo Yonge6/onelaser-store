@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
-import { collections, newHandles, saleOn } from "../data/site.js";
+import { collections, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
@@ -59,7 +59,7 @@ function Card({ product }) {
     <article className="il-card">
       <Link to={to} className={`il-card-media${machine ? " front" : ""}`} tabIndex={-1} aria-hidden="true"><img src={img(machine ? frontImg(product) : product.images[0], 500)} alt="" loading="lazy" /></Link>
       <p className="il-card-tag">
-        {!product.available ? <span>{t("Out of stock")}</span> : newHandles.includes(product.handle) ? <b>{t("New")}</b> : product.compareAt ? <b>{t("Save")} {money(product.compareAt - product.price)}</b> : null}
+        {!product.available ? <span>{t("Out of stock")}</span> : product.compareAt ? <b>{t("Save")} {money(product.compareAt - product.price)}</b> : null}
       </p>
       <h3><Link to={to}>{product.name}</Link></h3>
       {machine && (

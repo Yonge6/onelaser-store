@@ -1181,25 +1181,20 @@ ul { list-style: none; }
 .ih-card:not(.fc) .ih-card-media { flex: none; height: var(--mh); margin: auto 0; padding: 0; }
 .ih-card:not(.fc) .ih-card-media img { width: var(--mh); height: var(--mh); max-height: none; transform: none; }
 .ih-card:not(.fc):hover .ih-card-media img { transform: scale(1.06); }
-/* the machine's clip fills the card while the pointer rests on it (Home.jsx, useHoverClip): the clip, a shade for
-   the words, then the card's own contents on top, in white */
-.ih-card-clip { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-.ih-card:not(.fc)::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: linear-gradient(180deg, rgba(8, 10, 14, 0.8) 0%, rgba(8, 10, 14, 0.5) 22%, rgba(8, 10, 14, 0.12) 40%, rgba(8, 10, 14, 0.12) 50%, rgba(8, 10, 14, 0.84) 70%, rgba(8, 10, 14, 0.92) 100%); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-.ih-card.clip-on .ih-card-clip, .ih-card.clip-on::before { opacity: 1; }
+/* the machine's clip fills the card while the pointer rests on it (Home.jsx, useHoverClip): the machine turning
+   through its angles on white, which the card blends into its own colour; the words stay on top as they are */
+.ih-card-clip { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity .3s ease; }
+.ih-card.clip-on .ih-card-clip { opacity: 1; }
 .ih-card.clip-on > .ih-card-info, .ih-card.clip-on > .ih-card-media, .ih-card.clip-on > .ih-card-price, .ih-card.clip-on > .ih-card-monthly, .ih-card.clip-on > .ih-card-btns { position: relative; z-index: 2; }
 .ih-card-media img, .ih-card-info h3 a, .ih-card-info p, .ih-card-price, .ih-card-price b, .ih-card-price s, .ih-card-monthly, .ih-card-monthly b { transition-property: color, opacity, transform; transition-duration: .3s; }
 .ih-card.clip-on .ih-card-media img { opacity: 0; }
-.ih-card.clip-on .ih-card-info h3 a, .ih-card.clip-on .ih-card-price b, .ih-card.clip-on .ih-card-monthly b { color: #fff; }
-.ih-card.clip-on .ih-card-info p, .ih-card.clip-on .ih-card-price, .ih-card.clip-on .ih-card-monthly { color: rgba(255, 255, 255, 0.86); }
-.ih-card.clip-on .ih-card-price s { color: rgba(255, 255, 255, 0.62); }
-.ih-card.clip-on .ih-btn.dark { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
 .ih-card { transition: background .25s; }
 .ih-card:hover { background: #f2f4f9; }
 .ih-card-price { width: 100%; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 4px; font-size: 14px; line-height: 24px; color: #76767f; }
 .ih-card-monthly { margin: 0 0 14px; font-size: 14px; line-height: 21px; color: #76767f; }
-.ih-card-monthly b { font-weight: 600; color: var(--accent-ink); }
+.ih-card-monthly b { font-weight: 600; color: var(--brand); }
 .ih-card-price:has(+ .ih-card-btns) { margin-bottom: 16px; }
-.ih-card-price b { font-size: 20px; line-height: 24px; font-weight: 600; color: #262629; }
+.ih-card-price b { font-size: 20px; line-height: 24px; font-weight: 600; color: var(--brand); }
 .ih-card-price s { font-size: 14px; color: #a1a1aa; }
 .ih-card-price em { font-style: normal; font-size: 13px; line-height: 21px; font-weight: 600; color: var(--brand); background: var(--brand-soft); border-radius: 4px; padding: 0 8px; align-self: center; }
 .ih-card-btns { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -4175,6 +4170,11 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 .icv-meta small, .icv-text small { font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
 .icv-meta b { font-size: 22px; line-height: 30px; font-weight: 700; color: var(--title); }
 .icv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* wide screens: the list is as tall as the player column and scrolls inside it, however many films there are */
+@media (min-width: 1181px) {
+  .icv { align-items: stretch; }
+  .icv-list { height: 0; min-height: 100%; overflow-y: auto; align-content: start; padding-right: 4px; scrollbar-width: thin; }
+}
 .icv-list button { width: 100%; display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; border-radius: 14px; background: transparent; text-align: left; transition: background .2s, box-shadow .2s; }
 .icv-list button:hover { background: var(--page); }
 .icv-list button.on { background: var(--page); box-shadow: inset 0 0 0 1.5px var(--brand); }
@@ -4484,8 +4484,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .fx-peek-card { animation-duration: .2s; }
 
 /* NEW as a corner tab in the card's top-left corner (follows the card's own rounding) */
-.ih-card > .ih-new { position: absolute; left: 0; top: 0; z-index: 2; transform: none; padding: 0 16px; border-radius: 24px 0 14px 0; background: #e7310e; color: #fff; font-size: 13px; line-height: 30px; font-weight: 800; letter-spacing: .06em; }
-@media (max-width: 1180px) { .ih-card > .ih-new { border-radius: 16px 0 12px 0; line-height: 28px; font-size: 12px; } }
 
 /* Cart, after store.insta360.com/cart (2026-11-20): add-ons listed under the item as plain rows split by hairlines —
    picture, name, one-line point, Learn more, "× 1", price over the struck price, and a text "Add" in the accent ink. */

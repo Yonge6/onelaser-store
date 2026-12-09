@@ -244,15 +244,16 @@ export const homeTabs = [
   { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
-/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Each shows only the
-   machine itself, from outside: 7-9 s cut from OneLaser's own footage, upright 660x880 (the card's 3:4) without sound,
-   the frame sliding slowly across the machine, in the store's Files (os26-card-*-v2.mp4; XRF and VertiGo are -v3: regular XRF, no Gen2 badge, and the VertiGo outside). It fills the whole card, as
-   the team asked. The previous models have no clip. */
+/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). The team asked to
+   see the whole machine from several sides: each clip runs through OneLaser's own studio photos of that machine (front,
+   both three-quarter sides, and the lid open or the feeder on where there is one), each easing in and passing to the
+   next through white, looping without a seam. Upright 660x880 (the card's 3:4), no sound, in the store's Files
+   (os26-card-*-v4.mp4); the card blends the white into its own colour. The previous models have no clip. */
 const CLIPS = {
-  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/5859ecd11cdd4f8aac9e7c40474435d4.mp4" },
-  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/b7fac57e05894eddb62045ba4ff5e6e4.mp4" },
-  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/1cee2dc657274700b40393c26a1b98a4.mp4" },
-  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/646c3b197ac04cacb66b0a6c0286ac5b.mp4" },
+  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/347e21f3cc0749d3b3faac5295543ac5.mp4" },
+  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/e4f8873584d94988aebe084c2d8d8b8a.mp4" },
+  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/7a1d6003af1d4d22b03904de11ca9639.mp4" },
+  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/509963a05a2a4734a8da00d4745f250b.mp4" },
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
@@ -265,7 +266,6 @@ export const cardVideo = {
   "cobra-10-100w-co2-laser-engraver-cutter": CLIPS.cobra,
   "cobra-14-130w-co2-laser-engraver-cutter": CLIPS.cobra,
 };
-export const newHandles = ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"];
 export const homeFeature = { title: "Hydra 9 Gen2", text: ["70W RF, or RF + glass-tube hybrid.", SHOP ? "Holiday pricing through Dec 31." : "Save up to $3,000 this Black Friday."], image: "promo-hydra9.jpg", to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
 export const interests = [
   ["Wood décor", "home-project-walnut-mountain-wall.webp", "/collections/hydra-gen2"],
@@ -326,6 +326,20 @@ export const homeVideos = [
     ["F1ZJvoeANgk", "Meet the COBRA™: Official Product Tour & Launch Announcement", "OneLaser"],
     ["UxN-bVOpAKg", "I Spent 10 Years Evaluating Lasers—Here's Why I Chose the Cobra", "OneLaser"],
   ] },
+];
+
+// The rest of the team's list above, in the home video wall (Home.jsx, Credibility) after the brand, TV, news and show
+// films: every video the team sent is on the home page, there or in the owners' band (scripts/check-home-media.mjs).
+// [id, tag, title]
+export const wallMoreFilms = [
+  ["F1ZJvoeANgk", "Product tour", "Meet Cobra: the official tour"],
+  ["r5m8As2oOJ4", "Speed test", "Hobby laser vs. XRF: does speed matter?"],
+  ["j0WL-yfH3wE", "Creator review", "ESENTL LASERHYDE: an XRF overview"],
+  ["y0YUu-4rx7A", "Creator review", "Make or Break Shop: should you get an industrial-size laser?"],
+  ["G9fXsZAbUXs", "Creator review", "Make or Break Shop: if you sell tumblers, buy this laser"],
+  ["CwMCGw1aPTA", "Creator review", "LensDigital: VertiGo, the best tumbler machine"],
+  ["zHtW_nGm19U", "Creator review", "Make or Break Shop reviews the X Series"],
+  ["jNaj50MkKiE", "Creator review", "Make or Break Shop: I was wrong about the X"],
 ];
 
 // Home buying FAQ (after "Questions? Answers." on thunderlaserusa.com). Answers restate the policies and pages on 1laser.com.

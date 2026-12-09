@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, shortSlogans } from "../data/site.js";
+import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, shortSlogans, wallMoreFilms } from "../data/site.js";
 import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
@@ -133,8 +133,8 @@ function Hero() {
 // Monthly figure = price ÷ 24, the same "24-month payment" 1laser.com shows on its product pages ($4,399 → $183.29/mo.).
 // It is an illustration, not an offer: the real rate and term depend on the lender's approval.
 
-/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the card turns dark, the clip
-   shows the machine itself and fills the whole card, and the card's words and buttons stay on top, in white. A clip is a passage of a
+/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the whole machine from one angle
+   after another, on white that the card blends into its own colour, so the words and buttons stay as they are. A clip is a passage of a
    longer video: it starts at "start", starts over at "end", and may run slower ("rate"). Only with a mouse: a phone has
    no pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who
    asked for less motion or less data. When the pointer leaves, the card is as it was. */
@@ -170,7 +170,6 @@ function HomeCard({ p }) {
   return (
     <article className={`ih-card${hover.cls}`} {...hover.card}>
       {hover.clip}
-      {newHandles.includes(p.handle) && <span className="ih-new">{t("NEW")}</span>}
       <div className="ih-card-info">
         <h3><Link to={`/products/${p.handle}`}>{p.name}</Link></h3>
         <p>{t(shortSlogans[p.handle] || p.tagline)}</p>
@@ -518,7 +517,7 @@ const CLIP_START = { seseyuxIZt4: 3, KAtO7_wkmMk: 353 };
 const embed = (id, title) => <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${CLIP_START[id] ? `&start=${CLIP_START[id]}` : ""}`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />;
 /* Video wall: one large player and a list of OneLaser's own clips (brand film, TV, news, trade show, conference).
    Picking a clip loads it into the player and plays it there; nothing leaves the page. */
-const CLIPS = [[BRAND_FILM[0], "Brand film", "What makes OneLaser different"], ...PRESS];
+const CLIPS = [[BRAND_FILM[0], "Brand film", "What makes OneLaser different"], ...PRESS, ...wallMoreFilms];
 function Credibility() {
   const [cur, setCur] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -790,9 +789,9 @@ export default function Home() {
         <div className="ih-wrap">
           <div className="ibook-panel">
             <div className="ibook-copy">
-              <p className="ist-kicker">{t("Ready when you are")}</p>
-              <h2 className="ih-h2">{t("Find the OneLaser built for you.")}</h2>
-              <p className="ibook-sub">{t("Tell us what you make, the materials you use and the volume you need. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.")}</p>
+              <p className="ist-kicker">{t("Not sure which one fits?")}</p>
+              <h2 className="ih-h2">{t("Find the right OneLaser for you.")}</h2>
+              <p className="ibook-sub">{t("Tell us about your projects, your materials and how much you plan to make. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.")}</p>
               <ul className="ibook-facts">
                 <li><Icon name="headset" size={18} />{t("Free 1:1 consultation")}</li>
                 <li><Icon name="flag" size={18} />{t("U.S.-based engineers")}</li>
@@ -803,7 +802,7 @@ export default function Home() {
               <p className="ibook-card-head"><span className="ibook-dot" aria-hidden="true" />{t("Talk to a laser specialist")}</p>
               <ol className="ibook-steps">
                 <li><span>1</span>{t("Pick a time that works for you.")}</li>
-                <li><span>2</span>{t("We call you. It's free and takes about 30 minutes.")}</li>
+                <li><span>2</span>{t("We call you at that time. It's free.")}</li>
                 <li><span>3</span>{t("Get a machine recommendation for your work.")}</li>
               </ol>
               <a {...popupLink("book", {}, contact.call)} className="ibook-cta" aria-haspopup="dialog"><Icon name="calendar" size={18} />{t("Book a free call")}</a>

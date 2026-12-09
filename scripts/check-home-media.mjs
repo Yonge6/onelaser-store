@@ -8,6 +8,9 @@
 //  - a hero slide stays as long as its clip (`ms`), so the finished pieces at the end of the clip are seen.
 //  - a card clip fills the whole card (upright 3:4 file, no `band` or other layout switch), as the team asked.
 // Fix: cut the clip from OneLaser's footage, upload it to Files and put its address in heroSlides / CLIPS (src/data/site.js).
+// Also: every video the team sent (homeVideos in site.js) is on the home page, in the owners' band (ownerVideos), the
+// video wall (wallMoreFilms) or the brand / TV / news / show films written in Home.jsx. Fix: add a missing one to wallMoreFilms.
+import fs from "fs";
 import { build } from "esbuild";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
@@ -15,11 +18,11 @@ import { fileURLToPath, pathToFileURL } from "url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "node_modules", ".os26-check", "home-media.mjs"); // inside the project, so "react" resolves
 await build({
-  stdin: { contents: 'export { heroSlides, cardVideo } from "./src/data/site.js";', resolveDir: root, loader: "js" },
+  stdin: { contents: 'export { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js";', resolveDir: root, loader: "js" },
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { heroSlides, cardVideo } = await import(pathToFileURL(out).href);
+const { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } = await import(pathToFileURL(out).href);
 
 const OWN = /^https:\/\/cdn\.shopify\.com\/videos\/c\/o\/v\/([0-9a-f]{32})\.mp4$/;
 const bad = [];
@@ -39,5 +42,9 @@ for (const [handle, c] of Object.entries(cardVideo)) {
   // the team asked for the clip to fill the whole card: an upright clip, no band or other layout switch
   for (const k of Object.keys(c)) if (!["src", "start", "end", "rate", "pos"].includes(k)) bad.push(`card ${handle}: "${k}" is not allowed, a card clip fills the whole card (cut it upright, 3:4)`);
 }
-if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads:\n  " + bad.join("\n  ")); process.exit(1); }
+const homeSrc = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8");
+const shown = new Set([...ownerVideos.map((v) => v.id), ...wallMoreFilms.map(([id]) => id)]);
+for (const g of homeVideos) for (const [id, title] of g.items)
+  if (!shown.has(id) && !homeSrc.includes(`"${id}"`)) bad.push(`video ${id} ("${title}") from the team's list is not on the home page: add it to wallMoreFilms`);
+if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }
 console.log(`home media: ${heroSlides.length} banner slides and ${Object.keys(cardVideo).length} cards play our own clips.`);
