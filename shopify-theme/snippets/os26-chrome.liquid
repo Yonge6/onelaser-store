@@ -18,6 +18,8 @@
   {%- when 'head' -%}
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
     {{ 'os26-chrome.css' | asset_url | stylesheet_tag }}
+    {%- comment -%} The old footer loaded the theme's payment-icon list styles; the product page's "Safe & secure checkout" row needs them too {%- endcomment -%}
+    {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
     <style>
       /* Until the page script has started: a promo bar the visitor closed earlier stays hidden */
       html.os26-nopromo:not(.os26-on) #os26-header .promo-bar{display:none}
