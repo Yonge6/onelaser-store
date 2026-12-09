@@ -7,11 +7,15 @@
 /* Our three places in the layout make no box of their own: the menu stays sticky against the whole page. */
 #os26-header, #os26-page, #os26-footer { display: contents; }
 
-/* While the Christmas slide is in the banner, the banner takes the shape of the live store's banner pictures (3:1,
-   on phones 5:6) plus the menu bar's height, so the picture is shown whole and at full width. Other slides fill the
-   same area as before. Outside these limits the blurred copy behind the picture fills in (styles.css, .ih-pic-slide). */
-#os26-root .ih-hero:has(.os26-xmas) { height: clamp(420px, calc(33.333vw + 64px), 760px); }
-@media (max-width: 860px) { #os26-root .ih-hero:has(.os26-xmas) { height: min(calc(120vw + 49px), 760px); } }
+/* The Christmas slide: a clip like the other slides (photos of the campaign on the right, or under the text on phones,
+   evergreen behind the text), with the offer in gold. Clip and stills: scratchpad render.py, see SHOP_PROMO in shop.js. */
+.os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
+.os26-xmas.ih-slide::after { content: none; } /* the clip's own evergreen panel keeps the text readable */
+.ih-slide.os26-xmas > picture > img { object-position: 50% 50%; }
+@media (max-width: 860px) {
+  .os26-xmas .ih-slogan { font-size: 24px; line-height: 32px; margin-top: 4px; }
+  .os26-xmas .ih-top { font-size: 12px; line-height: 16px; }
+}
 
 /* Slide titles are sub-headings inside the theme (the page has one main heading): same look as in the preview. */
 .ih-slide-copy h2 { font-size: 48px; line-height: 56px; font-weight: 600; margin: 0; }

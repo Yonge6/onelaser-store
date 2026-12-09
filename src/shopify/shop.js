@@ -119,12 +119,15 @@ export const SHOP_PROMO = {
   nav: "Christmas Sale",
   lineup: LINEUP,
   navMark: "\u{1F384}", // the tree in front of the menu item, as in the live store's menu
-  /* First slide of the home banner: the live Christmas theme's own banner pictures (home page slideshow, read
-     2026-12-08), wide for desktop and tall for phones. The offer is written in the picture, so the slide shows the
-     picture whole and nothing on top of it; "alt" is what it says. It leads where the live banner leads. */
-  slide: { title: "Up to $3,500 off", to: "/?view=christmas2026", cls: "os26-xmas",
-    banner: { desktop: `${FILES}onelaser-xmas26-home-3500-desktop.png?v=1796443690`, mobile: `${FILES}onelaser-xmas26-home-3500-mobile.png?v=1796443690`,
-      alt: "Christmas & Year-End Sale: holiday pricing on laser engravers and cutters, up to $3,500 off" } },
+  /* First slide of the home banner: a clip cut from the campaign's own photos (the three-machine lineup, Hydra 9 with
+     its maker, Hydra 7 Gen2, XRF, and what they make), evergreen behind the text, offer in gold (shop.css, .os26-xmas).
+     Wording as on the live store's banner pictures. Phones get an upright cut of their own (photos under the text).
+     Clips made with scratchpad xv/render.py on 2026-12-09, in Files as xmas26-hero-desktop.mp4 / xmas26-hero-phone.mp4. */
+  slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
+    cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, ms: 18800,
+    image: "hero-xmas-desktop.webp", imagePhone: "hero-xmas-phone.webp",
+    video: "https://cdn.shopify.com/videos/c/o/v/199cd700d0dd4c85b58228f88a2c4695.mp4",
+    videoPhone: "https://cdn.shopify.com/videos/c/o/v/37e09904cf944c4d96bbfe18cc6caf92.mp4" },
 };
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
 export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";

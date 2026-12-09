@@ -2070,4 +2070,8 @@ export default {
   "Why the XRF joined their hat-patch shop": "帽子パッチ工房に XRF を導入した理由",
   "David Degraaf": "David Degraaf",
   "Make or Break Shop": "Make or Break Shop",
+  "Christmas & Year-End Sale · Through Dec 31": "クリスマス＆年末セール · 12月31日まで",
+  "Holiday pricing on laser engravers & cutters": "レーザー彫刻機・カッターがホリデー特別価格",
+  "Up to $3,500 off": "最大 $3,500 オフ",
+  "Shop the deals": "セール商品を見る",
 };

@@ -1127,7 +1127,7 @@ ul { list-style: none; }
 .ih-slide video { pointer-events: none; } /* background media must not swallow the swipe */
 .ih-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
 .ih-slide.on { opacity: 1; visibility: visible; }
-.ih-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); }
+.ih-slide > img, .ih-slide > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--still-pos, 50% 50%); transform: scale(1.001); } /* --still-pos: a still whose machine sits low keeps its top and feet in the wide strip */
 .ih-slide > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
 .ih-slide > video.ready { opacity: 1; }
 .ih-slide-copy > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -1300,7 +1300,7 @@ ul { list-style: none; }
   .ih-btn { height: 40px; padding: 0 20px; font-size: 14px; line-height: 40px; }
   .ih-btn.dark, .ih-btn.dark.wide { padding: 0 20px; }
   .ih-hero { height: 600px; }
-  .ih-slide > img { object-position: 86% 50%; } /* the stills keep the machine right of centre (for the headline on wide screens): a narrow phone frame follows it */
+  .ih-slide > img, .ih-slide > picture > img { object-position: 86% 50%; } /* the stills keep the machine right of centre (for the headline on wide screens): a narrow phone frame follows it */
   .ih-slide::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.2) 45%, rgba(0, 0, 0, 0) 70%); }
   .ih-slide-copy { left: 20px; right: 20px; width: auto; max-width: none; top: 68px; bottom: auto; align-items: center; text-align: center; }
   .ih-top { font-size: 16px; line-height: 24px; margin-bottom: 4px; }
@@ -5354,14 +5354,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* in the phone menu the groups are lists of rows under a small heading */
 .mnav-group { margin: 10px 4px 2px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #76767f; }
 
-/* ===== Banner slide that is one finished picture (HeroBanner in Home.jsx) =====
-   The picture is shown whole, below the menu bar; a blurred, darkened copy fills what its shape leaves free. */
-.ih-slide:has(> .ih-pic-slide)::after { content: none; }
-.ih-pic-slide { position: absolute; inset: 0; display: block; padding-top: 64px; overflow: hidden; background: #0b2619; }
-.ih-pic-slide::before { content: ""; position: absolute; inset: -48px; background: var(--ih-pic-slide-bg) center / cover no-repeat; filter: blur(28px) brightness(.55); }
-.ih-pic-slide picture { position: relative; display: block; width: 100%; height: 100%; }
-.ih-pic-slide img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-@media (max-width: 860px) { .ih-pic-slide { padding-top: 49px; } }
 /* the action button of a menu's last column may need two lines (long labels, other languages) */
 .mega-more .mega-help { height: auto; min-height: 48px; padding: 12px 14px; line-height: 22px; display: grid; place-items: center; text-align: center; }
 

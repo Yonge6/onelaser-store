@@ -30,7 +30,7 @@ const NO_MOTION = typeof window !== "undefined" && !!window.matchMedia?.("(prefe
 function HeroButtons({ s, tab }) {
   return (
     <div className="ih-btns">
-      <Link to={s.to} className="ih-btn light" tabIndex={tab}>{t("Learn more")}</Link>
+      <Link to={s.to} className="ih-btn light" tabIndex={tab}>{t(s.cta || "Learn more")}</Link>
     </div>
   );
 }
@@ -39,7 +39,7 @@ function HeroButtons({ s, tab }) {
     hovers or the banner is off screen, rewinds when the slide leaves. It tells the banner its length, whether it is
     moving, and when it ends. Phones get the smaller copy (`small`). */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
-function HeroVideo({ src, small, poster, active, soon, run, onLength, onMoving, onEnd }) {
+function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
@@ -54,25 +54,10 @@ function HeroVideo({ src, small, poster, active, soon, run, onLength, onMoving, 
   if (NO_MOTION) return null;
   const mine = (f) => (e) => { if (active) f(e); };
   return (
-    <video ref={ref} className={ready ? "ready" : ""} src={active || soon || ready ? (phone ? small : src) : undefined} poster={poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
+    <video ref={ref} className={ready ? "ready" : ""} src={active || soon || ready ? (phone ? small : src) : undefined} poster={phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
       onLoadedMetadata={mine((e) => onLength(Math.round(e.currentTarget.duration * 1000)))}
       onPlaying={(e) => { setReady(true); mine(() => onMoving(true))(e); }}
       onWaiting={mine(() => onMoving(false))} onPause={mine(() => onMoving(false))} onEnded={mine(onEnd)} />
-  );
-}
-
-/** A slide that is one finished banner picture with its text in it (the store's campaign banner): shown whole, as one link.
-    A blurred copy of the same picture fills whatever the picture's shape leaves free (styles in shopify/shop.css). */
-function HeroBanner({ s, tab }) {
-  const { desktop, mobile, alt } = s.banner;
-  const set = (src, widths) => widths.map((w) => `${img(src, w)} ${w}w`).join(", ");
-  return (
-    <a href={s.to} className="ih-pic-slide" tabIndex={tab} style={{ "--ih-pic-slide-bg": `url("${img(desktop, 160)}")` }}>
-      <picture>
-        <source media="(max-width: 860px)" srcSet={set(mobile, [750, 1100, 1600])} sizes="100vw" />
-        <img src={img(desktop, 1600)} srcSet={set(desktop, [1600, 2400, 3840])} sizes="100vw" alt={alt} />
-      </picture>
-    </a>
   );
 }
 
@@ -118,10 +103,11 @@ function Hero() {
     <section ref={box} className="ih-hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
-          {s.banner ? <HeroBanner s={s} tab={n === i ? 0 : -1} /> : (
-            <>
-              <img src={pic(s.image)} alt="" />
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoSmall} poster={pic(s.image)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
+          <>
+              {s.imagePhone ? (
+                <picture><source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} /><img src={pic(s.image)} alt="" /></picture>
+              ) : <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
@@ -129,8 +115,7 @@ function Hero() {
                 <p className={`ih-slogan${s.long ? " long" : ""}`}>{t(s.text)}</p>
                 <HeroButtons s={s} tab={n === i ? 0 : -1} />
               </div>
-            </>
-          )}
+          </>
         </article>
       ))}
       <button type="button" className="ih-hero-arrow prev" aria-label={t("Previous slide")} onClick={() => setI((i + heroSlides.length - 1) % heroSlides.length)}>

@@ -4,7 +4,8 @@
 // its own pause button, notices and title). So every hero slide and every card clip must:
 //  - have no `youtube` field;
 //  - play a file uploaded to the store's Files (https://cdn.shopify.com/videos/c/o/v/…mp4, the os26-hero-* / os26-card-*
-//    uploads), and a hero slide also its phone copy (`videoSmall`, Shopify's …/videos/c/vp/<same id>/… rendition);
+//    uploads), and a hero slide also its phone copy (`videoSmall`, Shopify's …/videos/c/vp/<same id>/… rendition), or
+//    an upright cut of its own made for phones (`videoPhone`, also in Files);
 //  - a hero slide stays as long as its clip (`ms`), so the finished pieces at the end of the clip are seen.
 //  - a card clip fills the whole card (upright 3:4 file, no `band` or other layout switch), as the team asked;
 //  - each card has its own clip, of the model it sells: no two cards share one (Hydra 7 and Hydra 16 are different machines).
@@ -19,21 +20,22 @@ import { fileURLToPath, pathToFileURL } from "url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "node_modules", ".os26-check", "home-media.mjs"); // inside the project, so "react" resolves
 await build({
-  stdin: { contents: 'export { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js";', resolveDir: root, loader: "js" },
+  stdin: { contents: 'export { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js"; export { SHOP_PROMO } from "./src/shopify/shop.js";', resolveDir: root, loader: "js" },
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } = await import(pathToFileURL(out).href);
+const { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms, SHOP_PROMO } = await import(pathToFileURL(out).href);
 
 const OWN = /^https:\/\/cdn\.shopify\.com\/videos\/c\/o\/v\/([0-9a-f]{32})\.mp4$/;
 const bad = [];
-for (const s of heroSlides) {
-  if (s.banner) continue; // a campaign picture, no clip
+for (const s of [SHOP_PROMO.slide, ...heroSlides]) { // the campaign slide leads the banner inside the store
   const name = `hero "${s.eyebrow}"`;
   if ("youtube" in s) bad.push(`${name}: has a YouTube clip`);
   const own = OWN.exec(s.video || "");
   if (!own) { bad.push(`${name}: video is not one of our uploads in Files (${s.video})`); continue; }
-  if (!String(s.videoSmall || "").startsWith(`https://cdn.shopify.com/videos/c/vp/${own[1]}/`)) bad.push(`${name}: videoSmall is not the phone copy of the same file`);
+  // phones play either the store's small copy of the same file, or a cut of its own made for the upright phone frame
+  if (s.videoPhone) { if (!OWN.test(s.videoPhone)) bad.push(`${name}: videoPhone is not one of our uploads in Files (${s.videoPhone})`); }
+  else if (!String(s.videoSmall || "").startsWith(`https://cdn.shopify.com/videos/c/vp/${own[1]}/`)) bad.push(`${name}: videoSmall is not the phone copy of the same file`);
   // the clip ends on what the machine makes: the slide must stay for the whole clip, not the default 10 s
   if (!(s.ms >= 15000)) bad.push(`${name}: ms (how long the slide stays) must be the clip's length, 15000 or more`);
 }

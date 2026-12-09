@@ -2070,4 +2070,8 @@ export default {
   "Why the XRF joined their hat-patch shop": "Por qué la XRF llegó a su taller de parches",
   "David Degraaf": "David Degraaf",
   "Make or Break Shop": "Make or Break Shop",
+  "Christmas & Year-End Sale · Through Dec 31": "Ofertas de Navidad y fin de año · Hasta el 31 de dic.",
+  "Holiday pricing on laser engravers & cutters": "Precios de fiestas en grabadoras y cortadoras láser",
+  "Up to $3,500 off": "Hasta $3,500 de descuento",
+  "Shop the deals": "Ver las ofertas",
 };
