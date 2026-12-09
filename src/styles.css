@@ -1300,7 +1300,8 @@ ul { list-style: none; }
   .ih-btn { height: 40px; padding: 0 20px; font-size: 14px; line-height: 40px; }
   .ih-btn.dark, .ih-btn.dark.wide { padding: 0 20px; }
   .ih-hero { height: 600px; }
-  .ih-slide > img, .ih-slide > picture > img { object-position: 86% 50%; } /* the stills keep the machine right of centre (for the headline on wide screens): a narrow phone frame follows it */
+  .ih-slide > img { object-position: 86% 50%; }
+  .ih-slide > picture > img { object-position: 50% 100%; } /* a still drawn for the upright phone banner */ /* the stills keep the machine right of centre (for the headline on wide screens): a narrow phone frame follows it */
   .ih-slide::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.2) 45%, rgba(0, 0, 0, 0) 70%); }
   .ih-slide-copy { left: 20px; right: 20px; width: auto; max-width: none; top: 68px; bottom: auto; align-items: center; text-align: center; }
   .ih-top { font-size: 16px; line-height: 24px; margin-bottom: 4px; }

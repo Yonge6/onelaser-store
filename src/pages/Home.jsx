@@ -105,7 +105,7 @@ function Hero() {
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
           <>
               {s.imagePhone ? (
-                <picture><source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} /><img src={pic(s.image)} alt="" /></picture>
+                <picture><source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} /><img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} /></picture>
               ) : <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />}
               {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}

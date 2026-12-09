@@ -2071,7 +2071,7 @@ export default {
   "David Degraaf": "David Degraaf",
   "Make or Break Shop": "Make or Break Shop",
   "Christmas & Year-End Sale · Through Dec 31": "圣诞及年终特卖 · 至 12 月 31 日",
-  "Holiday pricing on laser engravers & cutters": "激光雕刻机和切割机节日优惠价",
-  "Up to $3,500 off": "最高立减 $3,500",
+  "Holiday pricing on laser engravers & cutters": "激光雕刻切割机节日优惠价",
+  "Up to $3,500 off": "最高立省 $3,500",
   "Shop the deals": "立即选购优惠",
 };
