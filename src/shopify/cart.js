@@ -10,7 +10,7 @@ const subs = new Set();
 const emit = () => subs.forEach((f) => f());
 const json = { Accept: "application/json", "Content-Type": "application/json" };
 const FAILED = "This item could not be added to the cart.";
-const DOUBLE = "An item that went in twice was taken out again, so your cart holds it once.";
+const DOUBLE = "This item may have gone into your cart twice. Please check the quantity before checkout.";
 const UNSURE = "We couldn't confirm this was added. Check your cart before adding again.";
 /* How many of each option the cart holds (option id → quantity), as last read from the store; null when not known.
    Only used to tell whether an add went through when the store's answer to it never arrived. */
@@ -43,8 +43,10 @@ if (typeof window !== "undefined" && window.addEventListener) {
    cart ("seen") and adds it again knowing what is in there. */
 const unsure = new Map();
 /* An add sent again after the visitor had opened the cart and did not find the item, while the first one of it had no
-   known result: option id → { keep, extra, until }. If that first request still reaches the cart (a late 5xx/time-out),
-   the cart holds "keep + extra"; the extra is taken out again (once, within WATCH), and the page says so. */
+   known result: option id → { keep, extra, until }. "keep" is what the cart holds with the add that was confirmed. If
+   the first request still reaches the cart (a late 5xx/time-out), the cart holds "keep + extra" or more: the visitor is
+   asked once (within WATCH) to check the quantity. Nothing is taken out by the page: the store's cart cannot tell a late
+   copy from one the visitor added on purpose (on the store's own cart page, say), and removing that one is worse. */
 const doubles = new Map();
 const WATCH = 10 * 60 * 1000;
 /* Both are kept for this tab across pages: "View cart" is a page of its own, and the first request may land while the
@@ -57,34 +59,27 @@ const LOOKS = [4000, 12000, 30000, 60000]; // when the cart is read again by its
 const LIMIT = 8000; // a cart read that takes longer counts as "could not be read"
 const within = (p, ms) => Promise.race([p, new Promise((r) => { setTimeout(() => r(null), ms); })]);
 const arrived = (id, entry) => entry.want !== null && !!lines && (lines.get(id) || 0) >= entry.want;
-/* An add of this option is confirmed and the cart was read just after it: if an earlier lost request of it is still
-   pending ("extra"), watch for it to land as a second copy. */
-const afterLanding = (id, extra) => {
+/* An add of this option is confirmed. "keep" is what the cart held before it plus its quantity (null when not known):
+   counted, not read afterwards, so a late first request that lands before the next read is not taken for part of it.
+   If an earlier lost request of this option is still pending ("extra"), watch for it to land as a second copy. */
+const afterLanding = (id, extra, keep) => {
   const d = doubles.get(id);
-  if (extra && lines) doubles.set(id, { keep: lines.get(id) || 0, extra, until: Date.now() + WATCH });
-  else if (d && lines) d.keep = lines.get(id) || 0; // more of it added on purpose: that is not a second copy
-  else if (d) doubles.delete(id); // what the cart holds is not known: no longer safe to take anything out
+  if (extra && keep !== null) doubles.set(id, { keep, extra, until: Date.now() + WATCH });
+  else if (d && keep !== null) d.keep = keep; // more of it added on purpose here: that is not a second copy
+  else if (d) doubles.delete(id); // what the cart holds is not known: a second copy could not be told any more
   save();
 };
-let settling = false;
 let busy = 0; // an add is under way: its own item must not be mistaken for a second copy
-async function settle() {
-  if (settling || busy || !lines || !doubles.size) return;
-  settling = true;
-  try {
-    for (const [id, d] of [...doubles]) {
-      const q = lines.get(id) || 0;
-      if (Date.now() > d.until || q < d.keep) { doubles.delete(id); continue; } // too late to tell, or the visitor took some out
-      if (q !== d.keep + d.extra) continue;
-      doubles.delete(id); save();
-      const r = await fetch("/cart/change.js", { method: "POST", headers: json, body: JSON.stringify({ id, quantity: d.keep }) }).catch(() => null);
-      if (!r || !r.ok) continue;
-      const cart = await r.json().catch(() => null);
-      if (cart) { count = cart.item_count; lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit(); }
-      toast(t(DOUBLE), [t("View cart"), "/cart"]);
-      if (onCartPage()) location.reload(); // the store's own cart page shows the quantities it was drawn with
-    }
-  } finally { settling = false; save(); }
+function settle() {
+  if (busy || !lines || !doubles.size) return;
+  for (const [id, d] of [...doubles]) {
+    const q = lines.get(id) || 0;
+    if (Date.now() > d.until || q < d.keep) { doubles.delete(id); continue; } // too late to tell, or the visitor took some out
+    if (q < d.keep + d.extra) continue;
+    doubles.delete(id);
+    toast(t(DOUBLE), [t("View cart"), "/cart"]); // once; the visitor decides
+  }
+  save();
 }
 const onCartPage = () => typeof location !== "undefined" && /(^|\/)cart\/?$/.test(location.pathname || "");
 const landed = (handle, variantId, qty, cart) => {
@@ -99,7 +94,7 @@ const lookLater = (handle, variantId, qty, entry) => {
   for (const ms of LOOKS) setTimeout(async () => {
     if (unsure.get(id) !== entry || adding) return;
     const cart = await within(refresh(), LIMIT);
-    if (cart && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra); landed(handle, variantId, qty, cart); }
+    if (cart && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); landed(handle, variantId, qty, cart); }
   }, ms);
 };
 /* The visitor opens the cart (the link in the message, the cart in the header): from then on an unconfirmed option may be added again. */
@@ -109,7 +104,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
 }
 /* A new page: the cart it was drawn with may already show a pending add (then it is no longer unsure), a second copy to
    take out, and on the cart page itself the visitor sees what is in the cart. */
-for (const [id, entry] of [...unsure]) if (arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra); }
+for (const [id, entry] of [...unsure]) if (arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
 if (onCartPage()) looked();
 save();
 settle();
@@ -131,7 +126,7 @@ async function put(handle, variantId, qty) {
   if (before) { // an earlier add of this option has no known result yet: look at the cart before anything is sent
     const now = await within(refresh(), LIMIT);
     if (unsure.get(id) !== before) return true; // found in the cart and announced meanwhile (lookLater)
-    if (now && arrived(id, before)) { unsure.delete(id); afterLanding(id, before.extra); return landed(handle, variantId, qty, now); } // that add did arrive: this click is answered by it
+    if (now && arrived(id, before)) { unsure.delete(id); afterLanding(id, before.extra, before.want); return landed(handle, variantId, qty, now); } // that add did arrive: this click is answered by it
     if (!now || !before.seen) return notKnown();
     unsure.delete(id); save(); // the visitor has opened the cart since, it can be read and does not hold the item: this is a new add
   }
@@ -169,7 +164,7 @@ async function put(handle, variantId, qty) {
   }
   if (!cart) cart = await within(refresh(), LIMIT);
   if (!cart) lines = null; // the item is in, but the number read earlier is now too low: never compare against it
-  afterLanding(id, extra);
+  afterLanding(id, extra, had === null ? null : had + qty);
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs

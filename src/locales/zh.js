@@ -1886,7 +1886,7 @@ export default {
   "View cart": "查看购物车",
   "This item could not be added to the cart.": "这件商品没能加入购物车。",
   "We couldn't confirm this was added. Check your cart before adding again.": "没能确认这件商品是否已加入。再次添加前请先看一下购物车。",
-  "An item that went in twice was taken out again, so your cart holds it once.": "有件商品被重复加入了一次，已为你去掉多出的那件，购物车里现在只有一件。",
+  "This item may have gone into your cart twice. Please check the quantity before checkout.": "这件商品可能被加入了两次，结账前请核对一下数量。",
   "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "收货后 30 天内可以申请退货。退货有条件和费用，下单前请先看退款政策里的具体说明。",
   "30-day returns. Conditions and fees apply.": "30 天内可退货，有条件和费用。",
   "30-day returns, with conditions": "30 天退货，有条件",

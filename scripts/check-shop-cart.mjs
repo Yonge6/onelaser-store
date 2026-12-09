@@ -4,7 +4,7 @@
    "failed": the request may still reach the cart, and a visitor told "failed" adds the item a second time. The same
    option is then not sent again, however long the visitor waits, until the cart shows it or the visitor has opened the
    cart and adds it again. This holds across pages of the same tab; and when the first request still lands after the
-   visitor added it again, the second copy is taken out. Run by npm run theme. */
+   visitor added it again, the visitor is asked to check the quantity. Run by npm run theme. */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -104,11 +104,14 @@ expect("click and automatic look at once → result", both[0], true); expect("cl
 expect("click and automatic look at once → told to the page once", events - told, 1); expect("click and automatic look at once → nothing sent", posts - sentBefore, 0);
 
 /* Across pages (the reviewer's case): a 504 add, the visitor opens the store's cart page and does not find it, comes back
-   and adds it again, then the first request lands after all. The cart must end with one, not two. Each page is a fresh
-   copy of the script; what it knows comes from the page's cart and the tab's sessionStorage. */
+   and adds it again, then the first request lands after all. The page never changes the cart by itself (the store's cart
+   cannot tell a late copy from one added on purpose); it asks the visitor once to check the quantity. Each page is a
+   fresh copy of the script; what it knows comes from the page's cart and the tab's sessionStorage. */
+const TWICE = "This item may have gone into your cart twice. Please check the quantity before checkout.";
 const page = async (path, cartLines, n) => { location.pathname = path; window.__OS26__.cart = { count: cartLines.reduce((a, [, q]) => a + q, 0), lines: cartLines }; const m = await import(`${pathToFileURL(out).href}?page=${n}`); await new Promise((r) => { setImmediate(r); }); return m; };
 const on = async (name, m, p, want) => { cases += 1; toasts.length = 0; plan = p; const sent = posts; const ok = await m.addToShopCart("y", 7, 1); expect(`${name} → result`, ok, want.ok); expect(`${name} → message`, toasts[0], want.toast); expect(`${name} → add request sent`, posts - sent, want.sent ?? 1); };
-kept.clear(); timers.length = 0;
+const asked = (name, n) => { cases += 1; expect(`${name} → asked to check`, toasts.filter((x) => x === TWICE).length, n); toasts.length = 0; };
+kept.clear(); timers.length = 0; changes.length = 0;
 let m = await page("/products/y", [], 1);
 await on("504, the cart does not show it", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
 m = await page("/products/y", [], 2);
@@ -116,32 +119,33 @@ await on("next page, same option again before opening the cart: nothing is sent"
 await page("/cart", [], 3); // the store's own cart page: the visitor sees it is empty
 m = await page("/products/y", [], 4);
 await on("back from the cart page, adds again: sent", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(1, 7)] }, { ok: true, toast: ADDED });
-cases += 1; toasts.length = 0; changes.length = 0; plan = { change: cartOf(1, 7) };
+toasts.length = 0;
 await page("/collections/all", [[7, 2]], 5); // the first request landed late: the next page's cart holds two
-expect("late first request → taken out again", changes, [{ id: "7", quantity: 1 }]);
-expect("late first request → said once", toasts.slice(0, 1), ["An item that went in twice was taken out again, so your cart holds it once."]);
-await page("/collections/all", [[7, 1]], 6);
-expect("late first request → only once", changes.length, 1);
-// the same, but the visitor then adds a second one on purpose: that one stays
-kept.clear(); changes.length = 0;
+asked("late first request", 1);
+await page("/collections/all", [[7, 2]], 6);
+asked("late first request, next page", 0);
+// both requests land before the cart is read after the second one: still two where one was wanted
+kept.clear();
 m = await page("/products/y", [], 7);
-await on("504 again, the cart does not show it", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+await on("504, nothing in the cart", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
 await page("/cart", [], 8);
 m = await page("/products/y", [], 9);
-await on("adds again after the cart page: sent", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(1, 7)] }, { ok: true, toast: ADDED });
-await on("adds one more on purpose", m, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED });
+await on("added again, and the cart read after it already holds both", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(2, 7)] }, { ok: true, toast: ADDED });
+asked("both landed before the read: asked right after the add", 1);
 await page("/", [[7, 2]], 10);
-cases += 1; expect("one more on purpose → nothing taken out", changes, []);
-// on the cart page itself the removal reloads it, so its numbers are right
-kept.clear(); changes.length = 0; reloads = 0;
+asked("both landed before the read, next page: not again", 0);
+// the visitor adds one more on purpose through the page: no question
+kept.clear();
 m = await page("/products/y", [], 11);
-await on("504 once more", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+await on("504 again", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
 await page("/cart", [], 12);
 m = await page("/products/y", [], 13);
-await on("added again", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(1, 7)] }, { ok: true, toast: ADDED });
-plan = { change: cartOf(1, 7) };
-await page("/cart", [[7, 2]], 14);
-cases += 1; expect("late copy found on the cart page → taken out and the page reloaded", [changes.length, reloads], [1, 1]);
+await on("adds again after the cart page", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(1, 7)] }, { ok: true, toast: ADDED });
+await on("adds one more on purpose", m, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED });
+toasts.length = 0;
+await page("/", [[7, 2]], 14);
+asked("one more on purpose", 0);
+cases += 1; expect("the page never changes the cart by itself", changes, []);
 location.pathname = "/";
 
 /* A one-click "Add" puts in the option whose price the card shows: the cheapest in stock (lowestOption in
@@ -150,5 +154,5 @@ const { readdirSync, readFileSync, statSync } = await import("node:fs");
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : /\.(jsx?|mjs)$/.test(f) ? [p] : []; });
 for (const f of walk("src")) readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/\badd\([^)]*variants\[0\]/.test(l)) fails.push(`${f}:${i + 1} adds variants[0] to the cart: use lowestOption(product.variants).id`); });
 
-if (fails.length) { console.error(`src/shopify/cart.js: add() must report whether the item is in the store's cart.\n  ${fails.join("\n  ")}\nA clear answer to the add request decides (2xx added, 4xx refused). When none arrives (no answer, 5xx): added if the cart now holds more of the option; otherwise return null with the "check your cart" message (never "failed": the request may still arrive), and do not send the same option again, however much time passes, until the cart shows it or the visitor has opened the cart (cartLookedAt) and adds it again. That state is kept in sessionStorage across pages (opening the cart page counts as opening the cart); when an add sent again after that is followed by the first one landing late, the second copy is taken out with /cart/change.js once. Refreshing the count must never change the result.`); process.exit(1); }
+if (fails.length) { console.error(`src/shopify/cart.js: add() must report whether the item is in the store's cart.\n  ${fails.join("\n  ")}\nA clear answer to the add request decides (2xx added, 4xx refused). When none arrives (no answer, 5xx): added if the cart now holds more of the option; otherwise return null with the "check your cart" message (never "failed": the request may still arrive), and do not send the same option again, however much time passes, until the cart shows it or the visitor has opened the cart (cartLookedAt) and adds it again. That state is kept in sessionStorage across pages (opening the cart page counts as opening the cart); when an add sent again after that is followed by the first one landing late (the cart holds more than counted), the visitor is asked once to check the quantity; the page never changes the cart itself. Refreshing the count must never change the result.`); process.exit(1); }
 console.log(`shop cart: add() reports what the store's cart holds in all ${cases} cases`);
