@@ -59,8 +59,18 @@ for (const l of langs) {
     if (want !== got) slotErrors.push(`${l}: ${JSON.stringify(k)} -> ${JSON.stringify(v)} (needs ${want || "no slots"})`);
   }
 }
+// A key written twice in one language file: the later line silently replaces the earlier translation.
+for (const l of langs) {
+  const seen = new Map();
+  fs.readFileSync(path.join(root, `src/locales/${l}.js`), "utf8").split("\n").forEach((line, n) => {
+    const m = line.match(/^\s*("(?:[^"\\]|\\.)*")\s*:/);
+    if (!m) return;
+    if (seen.has(m[1])) slotErrors.push(`${l}: ${m[1]} is defined twice (lines ${seen.get(m[1])} and ${n + 1}). Keep one line.`);
+    else seen.set(m[1], n + 1);
+  });
+}
 if (slotErrors.length) {
-  console.error("\n[i18n] Translations that lose or add a {slot}. Keep the same {name} slots as the English key:\n  " + slotErrors.join("\n  "));
+  console.error("\n[i18n] Translations to fix (a lost or added {slot}: keep the same {name} slots as the English key; a key written twice: keep one line):\n  " + slotErrors.join("\n  "));
   process.exit(1);
 }
 

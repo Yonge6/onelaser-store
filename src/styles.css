@@ -1192,7 +1192,7 @@ ul { list-style: none; }
 .ih-card:hover { background: #f2f4f9; }
 .ih-card-price { width: 100%; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 4px; font-size: 14px; line-height: 24px; color: #76767f; }
 .ih-card-monthly { margin: 0 0 14px; font-size: 14px; line-height: 21px; color: #76767f; }
-.ih-card-monthly b { font-weight: 600; color: var(--brand); }
+.ih-card-monthly b { font-weight: 600; color: var(--brand-dark); } /* small red text: the darker brand red keeps 4.5:1 on the card, hover included */
 .ih-card-price:has(+ .ih-card-btns) { margin-bottom: 16px; }
 .ih-card-price b { font-size: 20px; line-height: 24px; font-weight: 600; color: var(--brand); }
 .ih-card-price s { font-size: 14px; color: #a1a1aa; }

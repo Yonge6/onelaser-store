@@ -3,7 +3,7 @@ import catalog from "./data/catalog.json";
 
 import { saleOn } from "./data/site.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
-import { SHOP, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
+import { SHOP, cur, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
 const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, compareAt: null } : v);
@@ -44,8 +44,12 @@ const MODEL_FRONT = {
 };
 /** Front view of exactly this model when we have one, then the series front view, otherwise its first product photo. */
 export const frontImg = (p) => (MODEL_FRONT[p?.handle] && asset(`front/${MODEL_FRONT[p.handle]}${MODEL_FRONT[p.handle].includes(".") ? "" : ".webp"}`)) || (p?.kind === "machine" && FRONT[p.series]) || p?.images?.[0];
-export const money = (n) =>
-  `$${Number(n).toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+/* Amounts carry the store's own currency sign (cur(): USD today, the only currency the store sells in), so a sale tag such
+   as "Save $1,000" can never show dollars next to prices in another currency. */
+export const money = (n) => {
+  const digits = { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 };
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: cur(), ...digits }).format(n); // dollars read "$4,499" as before
+};
 export const saving = (p) => (p.compareAt ? p.compareAt - p.price : 0);
 
 /* ---------- tiny hash router: #/path?query ---------- */

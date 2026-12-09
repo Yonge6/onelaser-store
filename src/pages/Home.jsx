@@ -38,13 +38,15 @@ function HeroButtons({ s, tab }) {
 /** Background clip for a hero slide: loads and plays once while its slide is showing (`run`), holds while the visitor
     hovers or the banner is off screen, rewinds when the slide leaves. It tells the banner its length, whether it is
     moving, and when it ends. Phones get the smaller copy (`small`). */
-function HeroVideo({ src, small, poster, active, run, onLength, onMoving, onEnd }) {
+/* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
+function HeroVideo({ src, small, poster, active, soon, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
   useEffect(() => {
     const v = ref.current;
     if (!v || NO_MOTION) return;
+    if (active && v.duration) onLength(Math.round(v.duration * 1000)); // loaded early (soon): its length is known already
     if (active && run) v.play().catch(() => onMoving(false));
     else if (active) v.pause();
     else { v.pause(); try { v.currentTime = 0; } catch { /* not loaded yet */ } }
@@ -52,7 +54,7 @@ function HeroVideo({ src, small, poster, active, run, onLength, onMoving, onEnd 
   if (NO_MOTION) return null;
   const mine = (f) => (e) => { if (active) f(e); };
   return (
-    <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? (phone ? small : src) : undefined} poster={poster} muted playsInline preload="none" aria-hidden="true"
+    <video ref={ref} className={ready ? "ready" : ""} src={active || soon || ready ? (phone ? small : src) : undefined} poster={poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
       onLoadedMetadata={mine((e) => onLength(Math.round(e.currentTarget.duration * 1000)))}
       onPlaying={(e) => { setReady(true); mine(() => onMoving(true))(e); }}
       onWaiting={mine(() => onMoving(false))} onPause={mine(() => onMoving(false))} onEnded={mine(onEnd)} />
@@ -95,10 +97,13 @@ function Hero() {
   const moving = clip.i === i && clip.moving;
   useEffect(() => {
     if (paused || !seen) return undefined;
-    // a clip slide moves on when its clip ends; the timer here is only a guard in case the clip never plays
-    const t = setTimeout(next, withClip ? slideMs(heroSlides[i]) + 8000 : slideMs(heroSlides[i]));
+    // A clip slide moves on when its clip ends. While the clip plays there is no timer at all; the guard only runs while it
+    // has not started (its length plus 8 s) or has stalled (8 s), so a slow start never cuts a playing clip short.
+    if (withClip && moving) return undefined;
+    const started = clip.i === i && clip.len > 0;
+    const t = setTimeout(next, !withClip ? slideMs(heroSlides[i]) : started ? 8000 : slideMs(heroSlides[i]) + 8000);
     return () => clearTimeout(t);
-  }, [i, paused, seen, withClip]);
+  }, [i, paused, seen, withClip, moving]); // eslint-disable-line react-hooks/exhaustive-deps
   // Finger swipe (phones and tablets): a mostly horizontal move of 40px or more changes the slide; vertical moves still scroll the page.
   const touch = useRef(null);
   const n = heroSlides.length;
@@ -116,7 +121,7 @@ function Hero() {
           {s.banner ? <HeroBanner s={s} tab={n === i ? 0 : -1} /> : (
             <>
               <img src={pic(s.image)} alt="" />
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoSmall} poster={pic(s.image)} active={n === i} run={seen && !paused}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoSmall} poster={pic(s.image)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
@@ -555,8 +560,9 @@ function Credibility() {
     };
     read();
     el.addEventListener("scroll", read, { passive: true });
-    const ro = new ResizeObserver(read); ro.observe(el);
-    return () => { el.removeEventListener("scroll", read); ro.disconnect(); };
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(read) : null; // older browsers: read on window resize instead
+    if (ro) ro.observe(el); else window.addEventListener("resize", read);
+    return () => { el.removeEventListener("scroll", read); if (ro) ro.disconnect(); else window.removeEventListener("resize", read); };
   }, []);
   const page = (dir) => {
     const el = list.current; if (!el) return;

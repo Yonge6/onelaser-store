@@ -2040,7 +2040,6 @@ export default {
   "Calendar not loading, or can't find a suitable time? Call us at": "カレンダーが表示されない、または都合の良い時間がない場合はお電話ください：",
   "Loading available dates and times\u2026": "予約可能な日時を読み込んでいます…",
   "Times are shown in your timezone.": "時間はお住まいのタイムゾーンで表示されます。",
-  "Not sure which one fits?": "どれが合うか迷っていますか？",
   "Find the right OneLaser for you.": "あなたに合う OneLaser を見つけよう。",
   "Tell us about your projects, your materials and how much you plan to make. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.": "作りたいもの、使う素材、どれくらい作る予定かを教えてください。OneLaser のスペシャリストが、押し売りなし・義務なしで最適なマシンをおすすめします。",
   "Free 1:1 consultation": "無料の個別相談",

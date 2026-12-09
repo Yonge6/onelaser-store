@@ -2040,7 +2040,6 @@ export default {
   "Calendar not loading, or can't find a suitable time? Call us at": "¿El calendario no carga o no encuentras un horario? Llámanos al",
   "Loading available dates and times\u2026": "Cargando fechas y horarios disponibles…",
   "Times are shown in your timezone.": "Los horarios se muestran en tu zona horaria.",
-  "Not sure which one fits?": "¿No sabes cuál te conviene?",
   "Find the right OneLaser for you.": "Encuentra el OneLaser adecuado para ti.",
   "Tell us about your projects, your materials and how much you plan to make. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.": "Cuéntanos tus proyectos, tus materiales y cuánto piensas producir. Un especialista de OneLaser te recomendará la máquina adecuada, sin presión y sin compromiso.",
   "Free 1:1 consultation": "Asesoría 1:1 gratuita",

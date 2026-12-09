@@ -2040,7 +2040,6 @@ export default {
   "Calendar not loading, or can't find a suitable time? Call us at": "日历打不开，或者找不到合适的时间？请致电",
   "Loading available dates and times\u2026": "正在加载可预约的日期和时间…",
   "Times are shown in your timezone.": "时间按你所在的时区显示。",
-  "Not sure which one fits?": "不确定哪台适合你？",
   "Find the right OneLaser for you.": "找到适合你的 OneLaser。",
   "Tell us about your projects, your materials and how much you plan to make. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.": "告诉我们你的作品、用的材料和打算做多少。OneLaser 专家会为你推荐合适的机器，不推销，没有任何义务。",
   "Free 1:1 consultation": "免费一对一咨询",
