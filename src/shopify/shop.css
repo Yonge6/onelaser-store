@@ -15,10 +15,16 @@
 .ih-slide.os26-xmas { background: #060906; } /* the clip's own left edge */
 .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 50%; }
 .os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(4, 9, 7, 0.6) 0%, rgba(4, 9, 7, 0.3) 34%, rgba(4, 9, 7, 0) 48%); }
-/* 861-1349 px: the upright clip (smallMax in shop.js) stands on the right at full height; the text keeps the left */
-@media (min-width: 861px) and (max-width: 1349px) {
-  .ih-slide.os26-xmas { background: #13110e; }
-  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: 0 0 0 auto; width: auto; height: 100%; aspect-ratio: 750 / 960; object-position: 50% 100%; }
+/* 861-1439 px: the whole wide clip, as wide as the screen; its own dark edges continue into the same colour above and
+   below. The machines start at 52% of the width, so the headline is sized to end before them. */
+@media (min-width: 861px) and (max-width: 1439px) {
+  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-fit: contain; object-position: 50% 50%; }
+}
+@media (min-width: 861px) and (max-width: 1279px) { .os26-xmas .ih-slide-copy h2 { font-size: 40px; line-height: 48px; } }
+@media (min-width: 861px) and (max-width: 1084px) {
+  .os26-xmas .ih-slide-copy h2 { font-size: 32px; line-height: 40px; }
+  .os26-xmas .ih-top { font-size: 16px; line-height: 24px; }
+  .os26-xmas .ih-slogan { font-size: 32px; line-height: 40px; }
 }
 @media (max-width: 860px) {
   .ih-slide.os26-xmas { background: #13110e; } /* the upright clip's own top and sides */

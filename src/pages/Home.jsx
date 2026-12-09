@@ -40,10 +40,10 @@ function HeroButtons({ s, tab }) {
     moving, and when it ends. Phones get the smaller copy (`small`). The page drawn ahead of time names no clip at all
     (it cannot tell a phone from a desktop): the slide's picture shows until the page starts and picks the right one. */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
-function HeroVideo({ src, small, smallMax = 860, poster, posterSmall, active, soon, run, onLength, onMoving, onEnd }) {
+function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
-  const phone = small && typeof window !== "undefined" && window.matchMedia?.(`(max-width: ${smallMax}px)`).matches; // phones; a slide may keep its upright cut on wider screens (smallMax)
+  const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
   useEffect(() => {
     const v = ref.current;
     if (!v || NO_MOTION) return;
@@ -107,12 +107,12 @@ function Hero() {
           <>
               {s.imagePhone || s.imageMid ? (
                 <picture>
-                  {s.imagePhone && <source media={`(max-width: ${s.smallMax || 860}px)`} srcSet={pic(s.imagePhone)} />}
+                  {s.imagePhone && <source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} />}
                   {s.imageMid && <source media="(max-width: 1439px)" srcSet={pic(s.imageMid)} />}
                   <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />
                 </picture>
               ) : <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />}
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} smallMax={s.smallMax} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
