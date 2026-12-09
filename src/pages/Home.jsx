@@ -22,8 +22,6 @@ const pic = (name) => (/^https?:/.test(name) ? name : asset(name));
 const SLIDE_MS = 10000; // a slide with a clip stays as long as its clip (`ms` in heroSlides), so the finished pieces at its end are seen
 const slideMs = (s) => s.ms || SLIDE_MS;
 
-/* Insta360's hero has "Buy now" + "Learn more", both leading to the same page. Here the second button does something else:
-   a product slide adds that product to the cart (first available option, stays on the page); a series slide opens the comparison. */
 /* One button per machine slide, as the team asked: "Learn more", to the product or series page. */
 function HeroButtons({ s, tab }) {
   return (

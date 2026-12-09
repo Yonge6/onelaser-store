@@ -73,7 +73,7 @@ function Card({ product }) {
         {!product.available ? (
           SHOP ? <Link to={to} className="il-pill muted">{t("Full details")}</Link> : <button type="button" className="il-pill muted" disabled>{t("Notify me")}</button>
         ) : machine ? (
-          <Link to={to} className="il-pill">{t("Buy now")}</Link>
+          <Link to={to} className="il-pill">{t("Learn more")}</Link>
         ) : (
           <AddButton product={product} className="il-pill" drop="up" iconSize={15} />
         )}

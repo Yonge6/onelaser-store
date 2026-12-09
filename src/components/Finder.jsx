@@ -174,7 +174,7 @@ export default function FinderCard({ modal = false }) {
           <p className="fx-price"><b>{money(top.price)}</b>{top.compareAt > top.price && <><s>{money(top.compareAt)}</s><em>{t("Save")} {money(top.compareAt - top.price)}</em></>}<span>{t("or")} {monthlyText(top.price)}{t("/mo for 24 months (est. 15% APR)")}</span></p>
           <div className="fx-cta">
             <AddButton product={top} className="ih-btn line" />
-            <Link to={`/products/${top.handle}`} className="ih-btn dark">{t("Buy now")}</Link>
+            <Link to={`/products/${top.handle}`} className="ih-btn dark">{t("Learn more")}</Link>
           </div>
           <a {...popupLink("book", {}, "#/pages/sales-consultation")} className="fx-call-cta">
             <span className="fx-call-ico"><Icon name="calendar" size={20} tone /></span>
