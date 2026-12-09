@@ -4,7 +4,6 @@ import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTr
 import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, shortSlogans } from "../data/site.js";
 import { AddButton, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
-import YouTubeLoop from "../components/YouTubeLoop.jsx";
 import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
 
 /* A page has one main heading. In the preview each slide title is one (only one slide shows at a time); inside the theme
@@ -20,7 +19,8 @@ const pic = (name) => (/^https?:/.test(name) ? name : asset(name));
    → story carousel (864×486) → business band 376 → four support tiles 240. 64px gutters, 64px between blocks.
    Typeface is Poppins, as on Insta360. Only the brand red is OneLaser's own (Insta360 uses yellow). */
 
-const SLIDE_MS = 10000;
+const SLIDE_MS = 10000; // a slide with a clip stays as long as its clip (`ms` in heroSlides), so the finished pieces at its end are seen
+const slideMs = (s) => s.ms || SLIDE_MS;
 
 /* Insta360's hero has "Buy now" + "Learn more", both leading to the same page. Here the second button does something else:
    a product slide adds that product to the cart (first available option, stays on the page); a series slide opens the comparison. */
@@ -33,29 +33,21 @@ function HeroButtons({ s, tab }) {
   );
 }
 
-/** Background clip for a hero slide: loads and plays only while its slide is showing, rewinds when it leaves. With start/end
-    it plays only that passage of the video, over and over. */
-function HeroVideo({ src, poster, active, start = 0, end }) {
+/** Background clip for a hero slide: loads and plays only while its slide is showing, rewinds when it leaves. Phones get
+    the smaller copy (`small`). */
+function HeroVideo({ src, small, poster, active }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
   useEffect(() => {
     const v = ref.current;
     if (!v || still) return;
     if (active) v.play().catch(() => {});
-    else { v.pause(); try { v.currentTime = start; } catch { /* not loaded yet */ } }
+    else { v.pause(); try { v.currentTime = 0; } catch { /* not loaded yet */ } }
   }, [active, still]);
   if (still) return null;
-  const again = (e) => { const v = e.currentTarget; if ((end && v.currentTime >= end) || v.currentTime < start - 0.5) v.currentTime = start; };
-  return <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? (start ? `${src}#t=${start}` : src) : undefined} poster={poster} muted loop playsInline preload="none" onPlaying={() => setReady(true)} onTimeUpdate={start || end ? again : undefined} aria-hidden="true" />;
-}
-
-/** Muted YouTube clip over a hero slide: one passage of the video (start → end) on a loop, shown only once the player
-    reports that it is really playing, so a blocked or sign-in-walled player never shows (YouTubeLoop). */
-function HeroYouTube({ id, start, end, active }) {
-  const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (still || !active) return null;
-  return <YouTubeLoop id={id} start={start} end={end} className="ih-yt" />;
+  return <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? (phone ? small : src) : undefined} poster={poster} muted loop playsInline preload="none" onPlaying={() => setReady(true)} aria-hidden="true" />;
 }
 
 /** A slide that is one finished banner picture with its text in it (the store's campaign banner): shown whole, as one link.
@@ -76,8 +68,7 @@ function HeroBanner({ s, tab }) {
 function Hero() {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  /* Only rotate slides and run the slide videos while the banner is on screen. A YouTube player that starts or loops
-     can make Chrome scroll the page back up to its frame, so off screen the frame is not mounted at all. */
+  /* Only rotate slides and run the slide videos while the banner is on screen. */
   const box = useRef(null);
   const [seen, setSeen] = useState(true);
   useEffect(() => {
@@ -89,7 +80,7 @@ function Hero() {
   }, []);
   useEffect(() => {
     if (paused || !seen) return undefined;
-    const t = setTimeout(() => setI((n) => (n + 1) % heroSlides.length), SLIDE_MS);
+    const t = setTimeout(() => setI((n) => (n + 1) % heroSlides.length), slideMs(heroSlides[i]));
     return () => clearTimeout(t);
   }, [i, paused, seen]);
   // Finger swipe (phones and tablets): a mostly horizontal move of 40px or more changes the slide; vertical moves still scroll the page.
@@ -109,8 +100,7 @@ function Hero() {
           {s.banner ? <HeroBanner s={s} tab={n === i ? 0 : -1} /> : (
             <>
               <img src={pic(s.image)} alt="" />
-              {s.video && <HeroVideo src={pic(s.video)} start={s.videoStart} end={s.videoEnd} poster={pic(s.image)} active={n === i && seen} />}
-              {s.youtube && <HeroYouTube id={s.youtube} start={s.start} end={s.end} active={n === i && seen} />}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoSmall} poster={pic(s.image)} active={n === i && seen} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
                 <SlideTitle>{t(s.title)}</SlideTitle>
@@ -131,7 +121,7 @@ function Hero() {
         {heroSlides.map((s, n) => (
           <button key={s.title} type="button" aria-label={`${n + 1} / ${heroSlides.length}: ${t(s.title)}`} className={n === i ? "on" : ""} onClick={() => setI(n)}>
             <em>{t(s.title)}</em>
-            <i><span style={n === i ? { animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" } : undefined} /></i>
+            <i><span style={n === i ? { animationDuration: `${slideMs(s)}ms`, animationPlayState: paused ? "paused" : "running" } : undefined} /></i>
           </button>
         ))}
       </div>
@@ -148,8 +138,7 @@ function Hero() {
 /* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the card turns dark, the clip
    shows the machine itself, and the card's words and buttons stay on top, in white. A tall clip fills the whole card;
    a wide one runs as a band across it ("band"), so the machine is not cut off at the sides. A clip is a passage of a
-   longer video: it starts at "start", starts over at "end", and may run slower ("rate"). A YouTube clip ("youtube")
-   plays the same way through YouTubeLoop and waits at its start between visits. Only with a mouse: a phone has
+   longer video: it starts at "start", starts over at "end", and may run slower ("rate"). Only with a mouse: a phone has
    no pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who
    asked for less motion or less data. When the pointer leaves, the card is as it was. */
 const canHoverPlay = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
@@ -175,9 +164,7 @@ function useHoverClip(clip) {
   return {
     cls: `${clip.band ? " clip-band" : ""}${playing && over ? " clip-on" : ""}`,
     card: { onMouseEnter: enter, onMouseLeave: leave },
-    clip: !armed ? null : clip.youtube
-      ? <YouTubeLoop id={clip.youtube} start={start} end={clip.end} paused={!over} onReady={setPlaying} className="ih-card-clip ih-card-yt" />
-      : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} />,
+    clip: !armed ? null : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} />,
   };
 }
 

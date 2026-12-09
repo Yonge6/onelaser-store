@@ -1124,16 +1124,12 @@ ul { list-style: none; }
 .ih-link:hover { color: #000; }
 
 .ih-hero { position: relative; height: max(660px, 45.8333vw); background: #111; overflow: hidden; touch-action: pan-y; }
-.ih-slide video, .ih-yt { pointer-events: none; } /* background media must not swallow the swipe */
+.ih-slide video { pointer-events: none; } /* background media must not swallow the swipe */
 .ih-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
 .ih-slide.on { opacity: 1; visibility: visible; }
 .ih-slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.001); }
 .ih-slide > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
 .ih-slide > video.ready { opacity: 1; }
-.ih-yt { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .9s ease; pointer-events: none; container-type: size; }
-.ih-yt.ready { opacity: 1; }
-/* 16:9 frame sized to cover the hero, 18% oversize so YouTube's title and logo fall outside the visible area */
-/* the hero's YouTube passage uses the shared .ytl frame (below): drawn larger than the hero and anchored low, so burnt-in captions stay out of view */
 .ih-slide-copy > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .ih-slide.on .ih-slide-copy > * { opacity: 1; transform: none; }
 .ih-slide.on .ih-slide-copy > :nth-child(2) { transition-delay: .08s; }
@@ -1199,7 +1195,7 @@ ul { list-style: none; }
 .ih-card.clip-on .ih-btn.dark { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
 /* a wide clip: the card goes dark and the clip runs across it as a band where the picture was, its upper and lower
    edge fading into the card, so the machine shows whole instead of being cut to the card's tall shape */
-.ih-card.clip-band .ih-card-clip { inset: 17% 0 auto; height: 56%; border-radius: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
+.ih-card.clip-band .ih-card-clip { inset: 50% 0 auto; height: auto; aspect-ratio: 1280 / 588; transform: translateY(-58%); border-radius: 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%); }
 .ih-card.clip-band:not(.fc)::before { z-index: 0; background: #0b0d11; }
 .ih-card { transition: background .25s; }
 .ih-card:hover { background: #f2f4f9; }
@@ -5454,17 +5450,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .mega-tiles .mega-series-img .mega-tile-product { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: none; }
 .mnav-thumb:has(.mega-tile-product) { background: #fff; }
 
-/* YouTubeLoop (components/YouTubeLoop.jsx): a muted YouTube passage filling its box. The 16:9 frame is drawn at least
-   125% of the box both ways and its bottom 15% hangs below the box, so the captions burnt into our videos (lower
-   tenth of the picture) and YouTube's title bar (top) are never in view. Hidden until the player says it is playing. */
-.ytl { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .6s ease; pointer-events: none; container-type: size; }
-.ytl.ready { opacity: 1; }
-.ytl iframe { position: absolute; left: 50%; bottom: 0; width: max(125cqw, calc(125cqh * 16 / 9)); height: max(125cqh, calc(125cqw * 9 / 16)); transform: translate(-50%, 15%); border: 0; }
-.ih-yt { transition-duration: .9s; }
-/* a card's YouTube clip: a 16:10 band across the card where the picture was (the card's tall shape would cut the machine off) */
-.ih-card .ih-card-yt { width: auto; height: auto; object-fit: initial; }
-.ih-card.clip-band .ih-card-yt { inset: 50% 0 auto; height: auto; aspect-ratio: 16 / 10; transform: translateY(-58%); }
-.ih-card:not(.clip-on) .ih-card-yt { opacity: 0; }
 
 /* ===== Home: owners band (Home.jsx, OwnerReel): full-width dark band, tall cards from owners' videos ===== */
 .iown { background: #0b0d11; color: #fff; padding: 96px 0 104px; }

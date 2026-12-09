@@ -1,0 +1,40 @@
+// Fails the build when the home banner or a machine card plays something other than our own clip in the store's Files.
+// The team asked for banner clips that show the machine, the machine at work and what it makes, and card clips that show
+// only the machine: cut from OneLaser's own footage, never another creator's video, never a YouTube player (it always shows
+// its own pause button, notices and title). So every hero slide and every card clip must:
+//  - have no `youtube` field;
+//  - play a file uploaded to the store's Files (https://cdn.shopify.com/videos/c/o/v/…mp4, the os26-hero-* / os26-card-*
+//    uploads), and a hero slide also its phone copy (`videoSmall`, Shopify's …/videos/c/vp/<same id>/… rendition);
+//  - a hero slide stays as long as its clip (`ms`), so the finished pieces at the end of the clip are seen.
+// Fix: cut the clip from OneLaser's footage, upload it to Files and put its address in heroSlides / CLIPS (src/data/site.js).
+import { build } from "esbuild";
+import path from "path";
+import { fileURLToPath, pathToFileURL } from "url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const out = path.join(root, "node_modules", ".os26-check", "home-media.mjs"); // inside the project, so "react" resolves
+await build({
+  stdin: { contents: 'export { heroSlides, cardVideo } from "./src/data/site.js";', resolveDir: root, loader: "js" },
+  bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
+  external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
+});
+const { heroSlides, cardVideo } = await import(pathToFileURL(out).href);
+
+const OWN = /^https:\/\/cdn\.shopify\.com\/videos\/c\/o\/v\/([0-9a-f]{32})\.mp4$/;
+const bad = [];
+for (const s of heroSlides) {
+  if (s.banner) continue; // a campaign picture, no clip
+  const name = `hero "${s.eyebrow}"`;
+  if ("youtube" in s) bad.push(`${name}: has a YouTube clip`);
+  const own = OWN.exec(s.video || "");
+  if (!own) { bad.push(`${name}: video is not one of our uploads in Files (${s.video})`); continue; }
+  if (!String(s.videoSmall || "").startsWith(`https://cdn.shopify.com/videos/c/vp/${own[1]}/`)) bad.push(`${name}: videoSmall is not the phone copy of the same file`);
+  // the clip ends on what the machine makes: the slide must stay for the whole clip, not the default 10 s
+  if (!(s.ms >= 15000)) bad.push(`${name}: ms (how long the slide stays) must be the clip's length, 15000 or more`);
+}
+for (const [handle, c] of Object.entries(cardVideo)) {
+  if ("youtube" in c) bad.push(`card ${handle}: has a YouTube clip`);
+  if (!OWN.test(c.src || "")) bad.push(`card ${handle}: clip is not one of our uploads in Files (${c.src})`);
+}
+if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads:\n  " + bad.join("\n  ")); process.exit(1); }
+console.log(`home media: ${heroSlides.length} banner slides and ${Object.keys(cardVideo).length} cards play our own clips.`);

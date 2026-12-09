@@ -153,17 +153,16 @@ export const homeStandard = {
 };
 
 // Hero slides. `video` plays muted and looped behind the copy, like the hero on insta360.com; `image` shows first and is the fallback.
-// `video` is either a full URL or a file name in public/assets (e.g. "hero-xrf.mp4": 10-20 s, 1920x1080 or 1280x720, H.264, no audio,
-// under ~4 MB). `youtube` + `start`/`end` plays that passage of a OneLaser YouTube video on a loop on top (the passages show the
-// machine itself); it is revealed only after YouTube reports that it is really playing, because YouTube shows a "sign in to
-// confirm" wall to some visitors. Those visitors keep seeing `video` (its passage `videoStart`–`videoEnd`, from the store's own
-// video library: the XRF on its stand, the Cobra 10 in a workshop) or `image`.
+// Each clip is cut from OneLaser's own footage (machine, the machine at work, a finished piece; no talking heads, no captions,
+// no other creators' videos), 1920x880 H.264 without sound, kept in the store's Files (os26-hero-*.mp4): `video` is the file as
+// uploaded, `videoSmall` Shopify's 480p copy for phones, `ms` the clip's length: the slide stays that long. YouTube is not used here: its player always shows its own buttons and notices.
+// scripts/check-home-media.mjs keeps the banner and the cards on the store's own files.
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
-  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "home-hero-xrf.jpg", youtube: "jNaj50MkKiE", start: 390, end: 399, video: "https://cdn.shopify.com/videos/c/vp/b088962da7e74211a93a31f572f7891a/b088962da7e74211a93a31f572f7891a.HD-720p-1.6Mbps-56265333.mp4", videoStart: 101.5, videoEnd: 114, to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
-  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "home-product-hydra-gen2-scene.webp", youtube: "HdP62cQVzs0", start: 224, end: 238, video: "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4?v=0", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", youtube: "F1ZJvoeANgk", start: 0, end: 9.5, video: "https://cdn.shopify.com/videos/c/vp/07988679186d42fbb901c0a8ded692fb/07988679186d42fbb901c0a8ded692fb.HD-720p-4.5Mbps-78133114.mp4", videoEnd: 8.3, to: "/collections/cobra-series", dark: true },
-  { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "home-product-vertigo-scene.webp", youtube: "CwMCGw1aPTA", start: 7, end: 11.9, to: "/products/vertigo-vertical-laser-engraver", dark: true },
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "home-hero-xrf.jpg", ms: 19000, video: "https://cdn.shopify.com/videos/c/o/v/03ea68f6f84641c19c4c817b075b2029.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/03ea68f6f84641c19c4c817b075b2029/03ea68f6f84641c19c4c817b075b2029.SD-480p-1.0Mbps-104455955.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
+  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "home-product-hydra-gen2-scene.webp", ms: 19600, video: "https://cdn.shopify.com/videos/c/o/v/204cfa452215466c8bab6496b1dca181.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/204cfa452215466c8bab6496b1dca181/204cfa452215466c8bab6496b1dca181.SD-480p-0.9Mbps-104455953.mp4", to: "/collections/hydra-gen2", dark: true },
+  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", ms: 20000, video: "https://cdn.shopify.com/videos/c/o/v/9c15cd96902b4602af2ef2508a832ceb.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/9c15cd96902b4602af2ef2508a832ceb/9c15cd96902b4602af2ef2508a832ceb.SD-480p-0.9Mbps-104455952.mp4", to: "/collections/cobra-series", dark: true },
+  { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "home-product-vertigo-scene.webp", ms: 20000, video: "https://cdn.shopify.com/videos/c/o/v/2fa8356f350b48eeb9f6fe740430c1c6.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/2fa8356f350b48eeb9f6fe740430c1c6/2fa8356f350b48eeb9f6fe740430c1c6.SD-480p-0.9Mbps-104455954.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 
 export const categoryRail = [
@@ -245,18 +244,14 @@ export const homeTabs = [
   { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
-/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Every clip is a
-   passage (start → end, in seconds) of a video on the OneLaser YouTube channel that shows the machine from outside:
-   - XRF: the whole machine from the front, lid down, in a reviewer's shop (jNaj50MkKiE);
-   - Hydra Gen2: the Hydra 9 in an owner's garage, front and side (HhpgAgg2ZCs);
-   - Cobra: the Cobra 10 at our showroom, lid opened, with the logo wall behind (UxN-bVOpAKg);
-   - VertiGo: the machine at a trade show, engraving behind its door (CwMCGw1aPTA).
-   "band" marks a wide clip, shown as a band across the card. The previous models have no clip and keep their picture. */
+/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Each shows only the
+   machine itself, from outside: 8-10 s cut from OneLaser's own footage, 1280x588 without sound, in the store's Files
+   (os26-card-*.mp4). "band" shows it as a band across the card, where the picture was. The previous models have no clip. */
 const CLIPS = {
-  xrf: { youtube: "jNaj50MkKiE", start: 390, end: 399, band: true },
-  hydraGen2: { youtube: "HhpgAgg2ZCs", start: 12, end: 15.8, band: true },
-  cobra: { youtube: "UxN-bVOpAKg", start: 124, end: 136, band: true },
-  vertigo: { youtube: "CwMCGw1aPTA", start: 17, end: 19.9, band: true },
+  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/5fcc82386f7b4b0999c3dbda7e2b9ecd.mp4", band: true },
+  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/c9b395cf18624c3d9e385e3e2427a1ac.mp4", band: true },
+  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/4af2520786194b74bacb4fdc3137d3fa.mp4", band: true },
+  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/b57bed3e2c984cd4ba06196348792a8a.mp4", band: true },
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
