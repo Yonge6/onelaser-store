@@ -25,10 +25,10 @@ function addOnsFor(a, key) {
 }
 
 
-/* Idle state of the finder preview: line drawings traced from the straight front views on the 1laser.com home page
-   (public/assets/finder-front-*.png), blue lines with the brand-red trim where it sits on each machine.
-   Every 3 s a laser head sweeps across and engraves the next machine in, with its name and three key specs from the
-   catalog. Pure CSS, so outline, laser and label share one clock. */
+/* Idle state of the finder preview: one photo of each machine at work (public/assets/finder-scene-*.jpg, cut to 4:3
+   around the machine from the pictures of the Christmas sale page; the VertiGo one keeps its owner in the frame).
+   Every 3 s a laser head sweeps across and brings the next machine in, with its name and three key specs from the
+   catalog. Pure CSS, so photo, laser and label share one clock. */
 const SHAPES = [
   { name: "XRF", art: "xrf", specs: [["Laser", "38W RF"], ["Work area", "23.6 × 11.8 in"], ["Speed", "1,200 mm/s"]] },
   { name: "Cobra", art: "cobra", specs: [["Laser", "90–130W CO₂"], ["Work area", "up to 55 × 35 in"], ["Speed", "1,200 mm/s"]] },
@@ -42,7 +42,7 @@ export function MachineMorph() {
     <div className="fx-morph" aria-hidden="true" style={{ "--dur": `${DUR}s`, "--step": `${DUR / SHAPES.length}s` }}>
       <div className="fx-art">
         {SHAPES.map((x, n) => (
-          <img key={x.art} src={asset(`finder-front-${x.art}.png`)} alt="" className="fv" style={{ animationDelay: `${(n * DUR) / SHAPES.length}s` }} />
+          <img key={x.art} src={asset(`finder-scene-${x.art}.jpg`)} alt="" width="720" height="540" decoding="async" className="fv" style={{ animationDelay: `${(n * DUR) / SHAPES.length}s` }} />
         ))}
         <span className="fx-beam" />
       </div>

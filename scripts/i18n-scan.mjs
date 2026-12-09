@@ -14,7 +14,7 @@ const CODE_KEYS = new Set(["className", "href", "to", "id", "key", "type", "src"
 // Calls whose string arguments are code or lookup keys, never shown as typed.
 const CODE_CALLS = new Set(["querySelector", "querySelectorAll", "addEventListener", "removeEventListener", "getItem", "setItem", "removeItem", "matchMedia", "split", "join", "replace", "includes", "startsWith", "endsWith", "toLocaleString", "toLocaleDateString", "toLocaleTimeString", "DateTimeFormat", "NumberFormat", "require", "fetch", "go", "add", "setQty", "scrollTo", "postMessage", "open", "test", "match", "has", "faq", "indexOf", "get", "set", "getAttribute", "setAttribute", "closest", "dispatchEvent", "Event", "CustomEvent"]);
 // site.js exports holding interface text (see SHOWN in check-i18n.mjs); their fields must be shown through t().
-const SITE_TEXT = new Set(["promo", "homeProof", "homeFaq", "homeStandard", "heroSlides", "homeTabs", "shortSlogans", "faq"]);
+const SITE_TEXT = new Set(["promo", "homeFaq", "homeStandard", "heroSlides", "homeTabs", "shortSlogans", "faq"]);
 const looksLikeCode = (s) =>
   /^\s/.test(s) || // className fragments like " open"
   /^[Mm][\d.\s-]/.test(s) || // SVG paths

@@ -19,7 +19,7 @@ body { margin: 0; background: #fff; font-size: 16px; line-height: 24px; -webkit-
    overscroll-behavior stops a swipe that reaches the end of a card row from dragging the whole page with it (iOS rubber band). */
 html, body { overflow-x: clip; overscroll-behavior-x: none; }
 @supports not (overflow-x: clip) { body { overflow-x: hidden; } }
-.ih-tabs, .ih-scroller, .ih-grid, .iv-list, .ip2-grid, .ist-points, .il-strip > div, .ip-thumbs, .is-pills, .is-videos ul, .im-menu ul, .is-table-scroll, .is-compare-scroll, .compare-scroll { overscroll-behavior-x: contain; }
+.ih-tabs, .ih-scroller, .ih-grid, .iv-list, .ist-points, .il-strip > div, .ip-thumbs, .is-pills, .is-videos ul, .im-menu ul, .is-table-scroll, .is-compare-scroll, .compare-scroll { overscroll-behavior-x: contain; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
@@ -1420,23 +1420,10 @@ ul { list-style: none; }
 }
 
 /* ================= Home proof points + FAQ (content blocks after thunderlaserusa.com, Insta360 type and radii) ================= */
-.ip2-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; }
-.ip2-head h2 { max-width: 720px; }
-.ip2-head p { font-size: 16px; line-height: 24px; color: #76767f; margin-bottom: 6px; }
-.ip2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
-.ip2-grid article { padding: 32px 28px 36px; background: #f8f9fc; border-radius: 24px; transition: background .25s, transform .25s; }
-.ip2-grid article:hover { background: #f1f3f8; transform: translateY(-3px); }
-.ip2-grid b { display: block; font-size: 38px; line-height: 46px; font-weight: 600; color: var(--accent-ink); letter-spacing: -0.01em; white-space: nowrap; }
-.ip2-grid h3 { margin-top: 14px; font-size: 20px; line-height: 26px; font-weight: 600; color: #262629; }
-.ip2-grid p { margin-top: 8px; font-size: 15px; line-height: 23px; color: #76767f; }
 .ifq .iw-faq { margin-top: 32px; }
 .ifq .iw-faq summary span { font-weight: 600; font-size: 18px; line-height: 26px; }
 .ifq .iw-faq p { font-size: 15px; line-height: 24px; max-width: 880px; }
-@media (max-width: 1180px) { .ip2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .ip2-grid article { padding: 28px; } .ip2-grid b { font-size: 36px; line-height: 42px; } }
 @media (max-width: 860px) {
-  .ip2-head p { font-size: 14px; line-height: 20px; margin: 0; }
-  .ip2-grid { display: flex; gap: 12px; margin: 20px -24px 0; padding: 0 24px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 24px; scrollbar-width: none; } .ip2-grid::-webkit-scrollbar { display: none; } .ip2-grid article { flex: none; width: 76%; scroll-snap-align: start; } .ip2-grid article { padding: 24px 20px; border-radius: 16px; }
-  .ip2-grid b { font-size: 32px; line-height: 38px; } .ip2-grid h3 { font-size: 18px; margin-top: 8px; } .ip2-grid p { font-size: 14px; line-height: 21px; }
   .ifq .iw-faq { margin-top: 16px; } .ifq .iw-faq summary span { font-size: 15px; line-height: 22px; }
 }
 
@@ -1492,7 +1479,7 @@ ul { list-style: none; }
 
 /* ================= Home owner videos ("made with OneLaser") ================= */
 /* one full-bleed row that scrolls sideways; the first card lines up with the page content */
-.iu .ist-kicker { margin-top: 0; } .iu .ip2-head { margin-top: 8px; } .iu .ip2-head h2 { max-width: none; flex-basis: 100%; }
+.iu .ist-kicker { margin-top: 0; }
 .iu-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
 /* pill switch as on 1laser.com: grey track, white active pill */
 .iu-seg { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #eaeaec; }
@@ -1524,8 +1511,7 @@ ul { list-style: none; }
 .iu-card small { margin-top: 4px; font-size: 14px; line-height: 19px; color: #76767f; }
 @media (max-width: 1180px) { .iu-card, .iu-intro { width: 340px; } .iu-row { gap: 16px; } }
 @media (max-width: 860px) {
-  .iu-row { gap: 12px; margin-top: 16px; } .iu-card { width: 72%; } .iu-intro { width: 80%; min-height: 300px; } .iu-card b { font-size: 15px; line-height: 21px; }
-  .iu .ip2-head p { text-align: left; flex-basis: 100%; } .iu .ih-arrows { display: none; }
+  .iu-row { gap: 12px; margin-top: 16px; } .iu-card { width: 72%; } .iu-intro { width: 80%; min-height: 300px; } .iu-card b { font-size: 15px; line-height: 21px; } .iu .ih-arrows { display: none; }
   .iu-bar { margin-top: 20px; } .iu-seg { width: 100%; } .iu-seg button { flex: 1; min-width: 0; padding: 0 8px; }
 }
 
@@ -2473,19 +2459,19 @@ ul { list-style: none; }
   .fx-expert { flex-basis: 100%; height: 40px; margin-top: 8px; font-size: 14px; }
 }
 
-/* Finder preview, idle: light blueprint panel; machines traced from the product photos are "engraved" in turn */
+/* Finder preview, idle: light blueprint panel; a photo of each machine at work is swept in by the laser in turn */
 .fx-peek:not(.live) { background-color: #f6f8fb; background-image: linear-gradient(rgba(11, 127, 192, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 127, 192, 0.06) 1px, transparent 1px); background-size: 14px 14px; background-position: -1px -1px; }
 .fx-peek:not(.live) .fx-peek-label { color: var(--accent-ink); }
 .fx-morph { margin-top: 8px; display: grid; }
 .fx-art { position: relative; width: 100%; aspect-ratio: 4 / 3; }
-.fx-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; clip-path: inset(0 100% 0 0); animation: fx-engrave var(--dur) linear infinite; }
+.fx-art .fv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; clip-path: inset(0 100% 0 0 round 14px); animation: fx-engrave var(--dur) linear infinite; }
 @keyframes fx-engrave {
-  0% { opacity: 1; clip-path: inset(0 100% 0 0); }
-  7% { opacity: 1; clip-path: inset(0 0 0 0); }
-  22% { opacity: 1; clip-path: inset(0 0 0 0); }
-  26%, 100% { opacity: 0; clip-path: inset(0 0 0 0); }
+  0% { opacity: 1; clip-path: inset(0 100% 0 0 round 14px); }
+  7% { opacity: 1; clip-path: inset(0 0 0 0 round 14px); }
+  22% { opacity: 1; clip-path: inset(0 0 0 0 round 14px); }
+  26%, 100% { opacity: 0; clip-path: inset(0 0 0 0 round 14px); }
 }
-.fx-beam { position: absolute; top: -6%; bottom: 4%; left: 0; width: 2px; background: linear-gradient(180deg, transparent, rgba(231, 49, 14, 0.85) 18%, rgba(231, 49, 14, 0.85) 82%, transparent); box-shadow: 0 0 10px 2px rgba(231, 49, 14, 0.35); animation: fx-beam var(--step) linear infinite; }
+.fx-beam { position: absolute; top: -5%; bottom: -3%; left: 0; width: 2px; background: linear-gradient(180deg, transparent, rgba(231, 49, 14, 0.85) 18%, rgba(231, 49, 14, 0.85) 82%, transparent); box-shadow: 0 0 10px 2px rgba(231, 49, 14, 0.35); animation: fx-beam var(--step) linear infinite; }
 .fx-beam::before { content: ""; position: absolute; top: 0; left: 50%; width: 14px; height: 8px; border-radius: 2px; background: var(--brand); transform: translate(-50%, 0); }
 @keyframes fx-beam { 0% { left: 0; opacity: 1; } 28% { left: 100%; opacity: 1; } 34%, 100% { left: 100%; opacity: 0; } }
 .fx-ms { position: relative; width: 100%; height: 92px; margin-top: 6px; }
@@ -2498,24 +2484,11 @@ ul { list-style: none; }
 @keyframes fx-name { 0% { opacity: 0; transform: translateY(4px); } 4%, 21% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-4px); } }
 @media (max-width: 1180px) { .fx-ms-item dd { font-size: 12px; } .fx-ms-item dl > div { padding: 6px 4px; } }
 @media (prefers-reduced-motion: reduce) {
-  .fx-art img, .fx-ms-item, .fx-beam { animation: none; }
-  .fx-art img:first-child, .fx-ms-item:first-child { opacity: 1; clip-path: none; }
+  .fx-art .fv, .fx-ms-item, .fx-beam { animation: none; }
+  .fx-art .fv:first-child, .fx-ms-item:first-child { opacity: 1; clip-path: inset(0 round 14px); }
   .fx-beam { display: none; }
 }
 @media (max-width: 860px) { .fx-peek:not(.live) .fx-morph { display: none; } .fx-peek:not(.live) { background: #f6f7fa; } }
-/* code-drawn front views */
-.fx-art { aspect-ratio: 3 / 2; }
-.fx-art .fv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; clip-path: inset(0 100% 0 0); animation: fx-engrave var(--dur) linear infinite; overflow: visible; }
-.fv-lines { fill: #fff; stroke: #0b7fc0; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
-.fv-lines .fv-dark { fill: rgba(11, 127, 192, 0.07); }
-.fv-lines .fv-glass { fill: rgba(11, 127, 192, 0.16); }
-.fv-lines .fv-thin { fill: none; stroke-width: .8; stroke-opacity: .7; }
-.fv-lines .fv-trim { fill: #e7310e; stroke: none; }
-.fv-lines .fv-trim-line { fill: none; stroke: #e7310e; stroke-width: 1.2; }
-.fv-lines text { stroke: none; fill: #0b7fc0; font-family: Poppins, system-ui, sans-serif; letter-spacing: .02em; }
-.fv-lines text .fv-red { fill: #e7310e; }
-.fv-ground { stroke: rgba(11, 127, 192, 0.35); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
-@media (prefers-reduced-motion: reduce) { .fx-art .fv { animation: none; } .fx-art .fv:first-child { opacity: 1; clip-path: none; } }
 /* Phones: the idle animation sits on top of the finder card as a banner; once answered the live strip returns to the bottom */
 @media (max-width: 860px) {
   .fx-peek:not(.live) { order: -1; display: grid; justify-items: stretch; gap: 0; padding: 14px 18px 12px; border-top: 0; border-bottom: 1px solid #e6eaf0; background-color: #f6f8fb; background-image: linear-gradient(rgba(11, 127, 192, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(11, 127, 192, 0.06) 1px, transparent 1px); background-size: 14px 14px; }
@@ -2539,7 +2512,6 @@ ul { list-style: none; }
   .fx-peek-why { margin-top: 10px; }
   .fx-meter { margin-top: 16px; }
   .fx-morph { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; margin-top: 0; }
-  .fx-art { width: 108%; margin: 0 -4%; }
   .fx-ms { margin-top: 10px; }
   .fx-peek:not(.live) .fx-peek-note { margin-top: 12px; }
 }
@@ -2548,8 +2520,6 @@ ul { list-style: none; }
 /* front-view machine photos carry wide transparent margins: show them larger */
 .ih-card:not(.fc) .ih-card-media img.front { transform: scale(1.3); }
 .ih-card:not(.fc):hover .ih-card-media img.front { transform: scale(1.36); }
-.fx-art img.fv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; clip-path: inset(0 100% 0 0); animation: fx-engrave var(--dur) linear infinite; }
-@media (prefers-reduced-motion: reduce) { .fx-art img.fv { animation: none; } .fx-art img.fv:first-child { opacity: 1; clip-path: none; } }
 
 /* ===== Finder result, pass 2: the pick appears once (in the card); the panel below holds details only ===== */
 .fx-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin-top: 14px; }
@@ -3745,8 +3715,6 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 .iowners .fd-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .iu-sub { margin-top: 48px; }
 .iu-subhead { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--title); margin-bottom: 16px; }
-
-.iwhy .icmp { margin-top: 40px; padding: 28px 32px; border-radius: 20px; background: var(--page); }
 .icmp h3 { font-size: 22px; line-height: 30px; font-weight: 700; color: var(--title); }
 .icmp-scroll { margin-top: 16px; overflow-x: auto; }
 .icmp table { width: 100%; min-width: 560px; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #e6e8ec; }
@@ -3788,7 +3756,6 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
   .iowners-quote { padding: 20px 18px; border-radius: 16px; } .iowners-quote p { font-size: 19px; line-height: 27px; }
   .iowners-quote footer { font-size: 14px; }
   .iu-sub { margin-top: 32px; } .iu-subhead { font-size: 20px; line-height: 26px; }
-  .iwhy .icmp { margin-top: 28px; padding: 18px 14px; border-radius: 16px; margin-left: -4px; margin-right: -4px; }
   .icmp h3 { font-size: 18px; line-height: 24px; }
   .icmp table { min-width: 0; }
   .icmp th, .icmp td { padding: 10px 10px; font-size: 14px; line-height: 19px; }
@@ -4123,30 +4090,8 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 @media (prefers-reduced-motion: reduce) { .iowners-q { animation: none; } .iowners-dots button.on i { animation: none; width: 100%; } }
 
 /* Why OneLaser cards with a side-by-side: figure + multiple, OneLaser vs a typical glass-tube laser as two bars, then what it means for you. */
-.ip2-grid article { display: flex; flex-direction: column; }
-.ip2-top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.ip2-grid .ip2-top b { font-size: 34px; line-height: 42px; white-space: nowrap; }
-.ip2-top em { flex: none; font-style: normal; padding: 4px 10px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; }
-.ip2-vs { margin: 16px 0 0; display: grid; gap: 10px; }
-.ip2-vs > div { display: grid; gap: 4px; }
-.ip2-vs dt { font-size: 13px; line-height: 18px; font-weight: 700; color: #6e6e73; }
-.ip2-vs .me dt { color: var(--accent-ink); }
-.ip2-vs dd { margin: 0; display: grid; gap: 4px; }
-.ip2-vs dd i { display: block; height: 8px; border-radius: 8px; background: #d4d6dc; }
-.ip2-vs .me dd i { background: linear-gradient(90deg, var(--accent), var(--accent-ink)); }
-.ip2-vs dd span { font-size: 14px; line-height: 20px; color: #515157; }
-.ip2-vs .me dd span { color: var(--title); font-weight: 600; }
-.ip2-grid article p { margin-top: auto; padding-top: 16px; font-size: 15px; line-height: 23px; color: #515157; }
-.ip2-grid article p strong { color: var(--title); }
-.ip2-note { margin-top: 14px; font-size: 13px; line-height: 19px; color: #6e6e73; }
-@media (max-width: 767px) { .ip2-grid .ip2-top b { font-size: 28px; line-height: 36px; } }
 
 /* Bars on a visible track, the comparison bar in a solid mid grey so it reads at a glance. */
-.ip2-vs dd i { height: 10px; border-radius: 10px; background: #e6e8ec; overflow: hidden; }
-.ip2-vs .me dd i { background: #e6e8ec; }
-.ip2-vs dd i u { display: block; height: 100%; border-radius: 10px; background: #8e8f98; }
-.ip2-vs .me dd i u { background: linear-gradient(90deg, var(--accent), var(--accent-ink)); }
-.ip2-vs dd span { color: #3a3a40; }
 
 /* Finder answers invite a click: they rise in one after another, then (until something is picked or hovered) their
    contents give a small hop, one answer after the next. Picking an answer stops it and pops the tick. */
@@ -4271,13 +4216,6 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 @media (prefers-reduced-motion: reduce) { .icv-play::before { animation: none; } }
 
 /* Proof cards: bars grow and the multiple badge pops once the grid is in view. */
-.ip2-vs dd i u { transform-origin: left center; transform: scaleX(0); transition: transform 1.3s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--n, 0) * 0.12s + .15s); }
-.ip2-vs div:not(.me) dd i u { transition-delay: calc(var(--n, 0) * 0.12s + .45s); }
-.ip2-grid.seen .ip2-vs dd i u { transform: scaleX(1); }
-.ip2-top em { opacity: 0; transform: scale(.6); transition: opacity .3s, transform .45s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(var(--n, 0) * 0.12s + 1.2s); }
-.ip2-grid.seen .ip2-top em { opacity: 1; transform: none; }
-.ip2-top b { font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) { .ip2-vs dd i u, .ip2-top em { transition: none; } }
 
 /* Quote reel motion: the stars pop in one by one, the words rise in sequence, the author slides up, the big mark floats. */
 .iowners-q { animation: none; }
@@ -4301,28 +4239,8 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 @keyframes cd-pulse { 0% { box-shadow: inset 0 0 0 1px rgba(255, 138, 110, 0.7), 0 0 0 0 rgba(231, 49, 14, 0.55); } 100% { box-shadow: inset 0 0 0 1px rgba(255, 138, 110, 0.7), 0 0 0 12px rgba(231, 49, 14, 0); } }
 .ih-banner .countdown .cd-seconds strong { color: #ffb199; }
 @media (prefers-reduced-motion: reduce) { .countdown strong i, .ih-banner .countdown .cd-seconds { animation: none; } }
-.ip2-grid:not(.seen) .ip2-vs dd i u, .ip2-grid:not(.seen) .ip2-top em { transition: none; }
 
 /* Badge celebration: as each multiple badge pops, a ring of confetti bursts out of it and a light sweep crosses it. */
-.ip2-badge { position: relative; display: inline-flex; }
-.ip2-top .ip2-badge em { position: relative; overflow: hidden; }
-.ip2-top .ip2-badge em::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); transform: skewX(-20deg); opacity: 0; }
-.ip2-grid.seen .ip2-top .ip2-badge em::after { animation: ip2-shine .9s ease-out calc(var(--n, 0) * 0.12s + 1.45s) both; }
-@keyframes ip2-shine { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
-.ip2-pop { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 2; }
-.ip2-pop i { position: absolute; left: -4px; top: -3px; width: 8px; height: 6px; border-radius: 2px; background: var(--c); opacity: 0; }
-.ip2-pop i:nth-child(3n) { border-radius: 50%; width: 7px; height: 7px; }
-.ip2-pop i:nth-child(3n + 1) { width: 4px; height: 10px; }
-.ip2-grid.seen .ip2-pop i { animation: ip2-bit .9s cubic-bezier(.15, .75, .3, 1) calc(var(--n, 0) * 0.12s + 1.25s) both; }
-@keyframes ip2-bit {
-  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(.4); }
-  15% { opacity: 1; }
-  70% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); }
-  100% { opacity: 0; transform: translate(calc(var(--x) * 1.1), calc(var(--y) + 18px)) rotate(var(--r)) scale(.8); }
-}
-.ip2-grid.seen .ip2-top em { animation: ip2-badge-pop .6s cubic-bezier(.3, 1.8, .5, 1) calc(var(--n, 0) * 0.12s + 1.2s) both; transition: none; opacity: 1; transform: none; }
-@keyframes ip2-badge-pop { 0% { opacity: 0; transform: scale(.4); } 55% { opacity: 1; transform: scale(1.25); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .ip2-pop { display: none; } .ip2-grid.seen .ip2-top em, .ip2-grid.seen .ip2-top .ip2-badge em::after { animation: none; } }
 /* faster reel: words and author arrive sooner */
 .iowners-q p span { animation-duration: .4s; animation-delay: calc(.15s + var(--w) * 22ms); }
 .iowners-q footer { animation-delay: .45s; } .iowners-avatar { animation-delay: .5s; }
@@ -4499,7 +4417,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 @media (hover: none) {
   .inext li > a:hover, .inext li > button:hover { transform: none; }
   .inext li > :hover .inext-mark { transform: none; }
-  .iprom li > button:hover, .ih-card:hover, .ip2-grid article:hover { transform: none; }
+  .iprom li > button:hover, .ih-card:hover { transform: none; }
 }
 
 /* Feature icon tiles (promises, next steps, dialog heads, finder call card): one look. A soft warm gradient squircle with a
@@ -4523,20 +4441,20 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
    Feature cards read like the technical plate on a machine: a fine engineering grid, four corner crop marks, a monospace
    index and spec figure, a technical line drawing with blue dimension marks and one red point, and a monospace action line. */
 :root { --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --grid-line: rgba(11, 127, 192, 0.07); }
-.plate, .ip2-grid article {
+.plate {
   position: relative; border-radius: 6px; border: 1px solid #e1e4e9; box-shadow: none;
   background-color: #fbfcfd; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 16px 16px; background-position: -1px -1px;
   transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s, border-color .25s;
 }
-.plate::before, .ip2-grid article::before {
+.plate::before {
   content: ""; position: absolute; inset: 8px; border: 1.5px solid var(--title); pointer-events: none; transform: none; height: auto; width: auto; background: none; z-index: 1;
   -webkit-mask: linear-gradient(#000 0 0) 0 0 / 12px 12px no-repeat, linear-gradient(#000 0 0) 100% 0 / 12px 12px no-repeat, linear-gradient(#000 0 0) 0 100% / 12px 12px no-repeat, linear-gradient(#000 0 0) 100% 100% / 12px 12px no-repeat;
           mask: linear-gradient(#000 0 0) 0 0 / 12px 12px no-repeat, linear-gradient(#000 0 0) 100% 0 / 12px 12px no-repeat, linear-gradient(#000 0 0) 0 100% / 12px 12px no-repeat, linear-gradient(#000 0 0) 100% 100% / 12px 12px no-repeat;
   transition: border-color .25s, inset .25s;
 }
-.plate:hover, .ip2-grid article:hover { transform: translateY(-4px); background-color: #fff; border-color: #d3d7de; box-shadow: 0 20px 36px -24px rgba(17, 24, 39, 0.45); }
-.plate:hover::before, .ip2-grid article:hover::before { border-color: var(--brand); inset: 6px; }
+.plate:hover { transform: translateY(-4px); background-color: #fff; border-color: #d3d7de; box-shadow: 0 20px 36px -24px rgba(17, 24, 39, 0.45); }
+.plate:hover::before { border-color: var(--brand); inset: 6px; }
 .spec-idx { position: relative; z-index: 2; width: 100%; display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: #6e6e73; }
 .spec-idx span:last-child { color: var(--brand); font-weight: 700; }
 .spec-ico { display: block; width: 96px; height: 72px; margin: 10px 0 8px; overflow: visible; }
@@ -4565,14 +4483,12 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .inext .inext-mark, .inext .inext-top { display: none; }
 
 /* "Why OneLaser" cards share the plate */
-.ip2-grid article { padding: 28px 24px 26px; }
-.ip2-top em { border-radius: 4px; font-family: var(--mono); letter-spacing: .02em; }
 
 /* dialog heads: a small plate with the drawing */
 .tdlg-head-ico.plate-mini { width: 96px; height: 72px; padding: 0; border-radius: 6px; display: block; background-color: #fbfcfd; background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 12px 12px; box-shadow: inset 0 0 0 1px #e1e4e9; }
 .tdlg-head-ico.plate-mini .spec-ico { margin: 0; }
 
-@media (hover: none) { .plate:hover, .ip2-grid article:hover, .inext li > .plate:hover { transform: none; } }
+@media (hover: none) { .plate:hover, .inext li > .plate:hover { transform: none; } }
 @media (max-width: 767px) {
   .spec-ico { width: 84px; height: 63px; }
   .tdlg-head-ico.plate-mini { width: 84px; height: 63px; }
@@ -4689,7 +4605,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 
 /* Home headings after the copy rewrite: keep each one on a single line on desktop. */
 @media (min-width: 1100px) {
-  .icred .ih-h2, .iprom .ih-h2.narrow, .ip2-head h2 { max-width: none; }
+  .icred .ih-h2, .iprom .ih-h2.narrow { max-width: none; }
 }
 
 /* Financing key figures: break only at spaces, never inside a word ("60 个月" must not split as "60 个 / 月"). */
@@ -4743,22 +4659,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .cs-proof li > button:hover span { color: #fff; }
 
 /* Why OneLaser: link under the four cards, and the "Where these numbers come from" dialog. */
-.ip2-src { margin: 20px auto 0; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-size: 15px; line-height: 20px; font-weight: 600; color: #075f91; transition: background .2s; }
-.ip2-src:hover { background: var(--accent-soft); }
-.ip2-src svg:last-child { transition: transform .2s; }
-.ip2-src:hover svg:last-child { transform: translateX(3px); }
-.tdlg-src { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: src; }
-.tdlg-src > li { padding: 16px 18px; border-radius: 12px; background: #f6f7f9; }
-.tdlg-src-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
-.tdlg-src-head b { font-family: var(--mono); font-size: 18px; line-height: 24px; color: var(--accent-ink); }
-.tdlg-src-head span { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--title); }
-.tdlg-src dl { margin: 10px 0 0; display: grid; gap: 8px; }
-.tdlg-src dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; }
-.tdlg-src dt { font-size: 13px; line-height: 21px; font-weight: 600; color: var(--muted); }
-.tdlg-src dd { margin: 0; font-size: 15px; line-height: 21px; color: var(--title); }
-@media (max-width: 640px) {
-  .tdlg-src dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-}
 /* real-person phone line in the assistant header */
 .ai-call { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 10px; border-radius: 8px; background: #eef8ff; color: #075f91; text-decoration: none; transition: background .2s; }
 .ai-call:hover { background: #dff1fd; }

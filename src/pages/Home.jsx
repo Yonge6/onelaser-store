@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { t, tf, localeTag } from "../i18n.js";
+import { useEffect, useRef, useState } from "react";
+import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { contact, footer, heroSlides, homeFaq, homeProof, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans, homeProofSources } from "../data/site.js";
+import { contact, footer, heroSlides, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans } from "../data/site.js";
 import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
@@ -440,28 +440,6 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
         </div>
       </>
     );
-  } else if (kind === "sources") {
-    body = (
-      <>
-        <Head title={t("Where these numbers come from")} sub={t("All figures come from OneLaser's product pages. The comparison is the side-by-side table on the XRF page, against a typical 55W glass-tube desktop laser. Model figures come from each model's own page.")} />
-        <ol className="tdlg-src">
-          {homeProofSources.map(([fig, title, applies, compared, note]) => (
-            <li key={title}>
-              <p className="tdlg-src-head"><b>{t(fig)}</b><span>{t(title)}</span></p>
-              <dl>
-                <div><dt>{t("Applies to")}</dt><dd>{t(applies)}</dd></div>
-                <div><dt>{t("Compared with")}</dt><dd>{t(compared)}</dd></div>
-                <div><dt>{t("Good to know")}</dt><dd>{t(note)}</dd></div>
-              </dl>
-            </li>
-          ))}
-        </ol>
-        <div className="tdlg-links">
-          <More to="/products/onelaser-xrf-desktop-laser-machine">{t("See the XRF product page")}</More>
-          <More href="https://www.1laser.com/pages/warranty-policy" ghost>{t("Warranty policy")}</More>
-        </div>
-      </>
-    );
   } else if (kind === "call") {
     // Hours and steps are the consultation page's (1laser.com/pages/sales-consultation): 30 minutes, Mon–Fri, Pacific time.
     body = (
@@ -679,43 +657,6 @@ function QuoteReel() {
   );
 }
 
-/* Why OneLaser cards animate when they scroll into view (and again on each later visit): figures count up, bars grow. */
-const SeenCtx = createContext(false);
-// Confetti bits thrown out from each multiple badge as it pops: fixed angles and distances, five brand colours.
-const BADGE_BITS = Array.from({ length: 16 }, (_, k) => {
-  const a = (k / 16) * Math.PI * 2 + (k % 2) * 0.2;
-  const r = 34 + (k % 3) * 16;
-  return { "--x": `${Math.round(Math.cos(a) * r * 1.4)}px`, "--y": `${Math.round(Math.sin(a) * r)}px`, "--c": ["#e7310e", "#38bdf8", "#fbbf24", "#34d399", "#f472b6"][k % 5], "--r": `${(k * 67) % 360}deg` };
-});
-function ProofGrid({ children }) {
-  const ref = useRef(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setSeen(true); return undefined; }
-    // play when a good part of the cards is on screen; reset once they have left the screen, so it plays again next time
-    const io = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= 0.35) setSeen(true); else if (!e.isIntersecting) setSeen(false); }, { threshold: [0, 0.35] });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <SeenCtx.Provider value={seen}><div ref={ref} className={`ip2-grid${seen ? " seen" : ""}`}>{children}</div></SeenCtx.Provider>;
-}
-function CountUp({ text }) {
-  const seen = useContext(SeenCtx);
-  const [, num, unit] = text.match(/^([\d,]+)\s*(.*)$/) || [null, null, text];
-  const target = num ? Number(num.replace(/,/g, "")) : 0;
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    if (!seen || !num) { setV(0); return undefined; }
-    const t0 = performance.now(); let raf;
-    const tick = (now) => { const k = Math.min(1, (now - t0) / 1400); setV(Math.round(target * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [seen]);
-  if (!num) return t(text);
-  return <>{(seen ? v : 0).toLocaleString(localeTag())}{unit && <> {t(unit)}</>}</>;
-}
-
 export default function Home() {
   const [reviewsOpen, setReviewsOpen] = useState(false);
   const [dlg, setDlg] = useState(null); // promise / next-step dialogs, so the visitor stays on the home page
@@ -767,31 +708,6 @@ export default function Home() {
         </div>
         {/* Trustpilot dialog: still reachable from the owner-reviews dialog's Trustpilot button */}
         {reviewsOpen && <ReviewsDialog onClose={() => setReviewsOpen(false)} />}
-      </section>
-
-      {/* Why OneLaser: the numbers, then an honest comparison with the category most buyers weigh us against */}
-      <section className="ih-block ip2 iwhy">
-        <div className="ih-wrap">
-          <p className="ist-kicker">{t("Why OneLaser")}</p>
-          <div className="ip2-head">
-            <h2 className="ih-h2">{t("Built to keep running, year after year.")}</h2>
-            <p>{t("How OneLaser compares with a typical glass-tube laser.")}</p>
-          </div>
-          <ProofGrid>
-            {homeProof.map((x, n) => (
-              <article key={x.figure} style={{ "--n": n }}>
-                <div className="ip2-top"><span className="ip2-badge"><em>{t(x.times)}</em><span className="ip2-pop" aria-hidden="true">{BADGE_BITS.map((s, k) => <i key={k} style={s} />)}</span></span><b><CountUp text={x.figure} /></b></div>
-                <h3>{t(x.title)}</h3>
-                <dl className="ip2-vs">
-                  <div className="me"><dt>OneLaser</dt><dd><i><u style={{ width: `${x.us}%` }} /></i><span>{t(x.usLabel)}</span></dd></div>
-                  <div><dt>{t("Typical glass-tube laser")}</dt><dd>{x.them ? <i><u style={{ width: `${x.them}%` }} /></i> : null}<span>{t(x.themLabel)}</span></dd></div>
-                </dl>
-                <p>{t(x.meaning)}</p>
-              </article>
-            ))}
-          </ProofGrid>
-          <button type="button" className="ip2-src" onClick={() => setDlg("sources")} aria-haspopup="dialog"><Icon name="search" size={16} />{t("Where these numbers come from")}<Icon name="arrow" size={14} /></button>
-        </div>
       </section>
 
       {/* Ownership: five promises, each one opens the policy or service behind it */}
