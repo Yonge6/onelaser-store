@@ -16,3 +16,13 @@
 /* Slide titles are sub-headings inside the theme (the page has one main heading): same look as in the preview. */
 .ih-slide-copy h2 { font-size: 48px; line-height: 56px; font-weight: 600; margin: 0; }
 @media (max-width: 860px) { .ih-slide-copy h2 { font-size: 26px; line-height: 36px; } }
+
+/* Bottom-right corner in the store: the store's own chat bubble (Tidio, 56px, 24px from the right, 52px from the bottom)
+   stays where it is; the assistant pill sits right above it and "back to top" above that, one column with the same right
+   edge, so none of the three hides another. Only while the chat is on the page; without it the usual places apply. */
+html:has(#tidio-chat) .ai-pill { right: 24px; bottom: 120px; }
+html:has(#tidio-chat) .to-top { right: 24px; bottom: 188px; width: 56px; height: 56px; }
+@media (max-width: 860px) {
+  html:has(#tidio-chat) .ai-pill { right: 24px; bottom: calc(120px + env(safe-area-inset-bottom)); }
+  html:has(#tidio-chat) .to-top { bottom: calc(182px + env(safe-area-inset-bottom)); }
+}

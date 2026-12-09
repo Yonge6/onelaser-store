@@ -81,7 +81,9 @@ function start() {
   /* "/" tells the menu it floats over the new home page's banner. The old home page (old page, same address) gets the plain bar. */
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
   mount("os26-header", () => <><Header path={path} /><Popup /></>);
-  mount("os26-page", () => (home ? <Home /> : d.page === "consult" ? <Consult /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
+  /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
+  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null;
+  if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel), while people are choosing: the new home and listing pages.
      Not drawn ahead of time: its place (layout/os26.liquid) stays empty until the page script runs. */
