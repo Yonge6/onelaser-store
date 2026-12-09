@@ -18,6 +18,7 @@ import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
 import { OLD_PAGE, collectionKey, keepPart, shopData } from "./shop.js";
 import { previewView } from "./view.js";
+import { alignOldType } from "./oldtype.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine), "financing" (payment estimate) and "book" (the store's own booking
@@ -96,6 +97,7 @@ function start() {
      Not drawn ahead of time: its place (layout/os26.liquid) stays empty until the page script runs. */
   if (home || d.collection) mount("os26-assistant", () => <Assistant />);
   document.documentElement.classList.add("os26-on");
+  if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
 }
 start(); // the page works at once, in English
 langReady(); // a visitor who chose another language gets it as soon as its dictionary has arrived

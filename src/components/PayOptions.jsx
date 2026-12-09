@@ -176,7 +176,7 @@ export function QuoteDialog({ lines, subtotal, cartQuote, onClose }) {
     if (!w) return;
     const rows = lines.map((i) => `<tr><td>${esc(lineName(i))}</td><td class="n">${i.qty}</td><td class="n">${esc(money(i.variant.price))}</td><td class="n">${esc(money(i.total))}</td></tr>`).join("");
     w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>OneLaser quote ${no}</title><style>
-      body{font:14px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;margin:40px}h1{font-size:22px;margin:0}
+      body{font:14px/1.5 Poppins,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;margin:40px}h1{font-size:24px;margin:0}
       .top{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #e7310e;padding-bottom:14px;margin-bottom:18px}
       table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:8px 6px;border-bottom:1px solid #e5e5ea;text-align:left}.n{text-align:right}
       .tot td{font-weight:700;border-bottom:0}small{color:#6e6e73}p{margin:4px 0}</style></head><body>

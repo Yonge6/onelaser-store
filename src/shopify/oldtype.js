@@ -1,0 +1,73 @@
+import { FONT, SIZES, nearest, weight } from "../typeScale.js";
+
+/* The pages of the old theme (product, cart, campaign pages: only menu and footer are new) follow the store's type too
+   (docs/ui-spec.md): one font, Poppins, and the sizes and weights of the scale. Their content comes from many sections
+   and apps, each with sizes of its own, so the text is aligned where it is drawn: every element that holds text gets
+   the nearest size of the scale (its line height in the same proportion), the nearest weight, and Poppins. Icon fonts
+   (stars of the reviews app and the like) are left alone. Done again when the window width changes (the theme has its
+   own sizes per width) and for content the page adds later (variant change, cart drawer, apps). */
+const OURS = "#os26-header, #os26-footer, #os26-layer, #os26-root, svg";
+const ICON = /icon|star|jdgm|awesome|glyph|material|swiper|slick|dashicons/i;
+const FIELDS = "input, select, textarea, button";
+const PROPS = ["font-size", "line-height", "font-weight", "font-family"];
+const touched = new Set();
+
+const holdsText = (el) => el.matches(FIELDS) || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+
+function align(root) {
+  const els = [root, ...root.querySelectorAll("*")].filter((el) => el.nodeType === 1 && !el.closest(OURS) && holdsText(el));
+  // read everything first, then write: a change to one element must not shift what is read for the next
+  const plan = [];
+  for (const el of els) {
+    const cs = getComputedStyle(el);
+    if (cs.display === "none") continue;
+    const size = parseFloat(cs.fontSize);
+    if (!size) continue;
+    const icon = ICON.test(cs.fontFamily) || ICON.test(el.className?.baseVal ?? el.className ?? "");
+    if (icon) continue;
+    const to = nearest(size);
+    const lh = parseFloat(cs.lineHeight); // NaN for "normal"
+    const w = Number(cs.fontWeight) || 400;
+    const family = /poppins/i.test(cs.fontFamily.split(",")[0]);
+    plan.push([el, {
+      "font-size": to !== size ? `${to}px` : null,
+      "line-height": to !== size && lh ? `${Math.round((lh * to) / size)}px` : null,
+      "font-weight": weight(w) !== w ? String(weight(w)) : null,
+      "font-family": family ? null : FONT,
+    }]);
+  }
+  for (const [el, set] of plan) {
+    let any = false;
+    for (const p of PROPS) if (set[p]) { el.style.setProperty(p, set[p], "important"); any = true; }
+    if (any) touched.add(el);
+  }
+}
+function undo() {
+  for (const el of touched) for (const p of PROPS) el.style.removeProperty(p);
+  touched.clear();
+}
+
+export function alignOldType() {
+  if (typeof document === "undefined") return;
+  const all = () => align(document.body);
+  all();
+  let width = window.innerWidth;
+  let timer = 0;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(() => { undo(); all(); }, 200);
+  });
+  // web fonts and late sections can change what is drawn after the first pass
+  window.addEventListener("load", () => { undo(); all(); }, { once: true });
+  const added = new Set();
+  let soon = 0;
+  new MutationObserver((list) => {
+    for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && !n.closest(OURS)) added.add(n);
+    if (!added.size) return;
+    clearTimeout(soon);
+    soon = setTimeout(() => { for (const n of added) if (n.isConnected) align(n); added.clear(); }, 80);
+  }).observe(document.body, { childList: true, subtree: true });
+}
+export { SIZES };

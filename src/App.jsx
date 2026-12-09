@@ -29,7 +29,7 @@ class PageBoundary extends Component {
     if (!this.state.failed) return this.props.children;
     return (
       <section className="container page-failed" style={{ padding: "96px 24px", display: "grid", gap: 12, justifyItems: "start" }}>
-        <h1 style={{ fontSize: 28, lineHeight: "36px", fontWeight: 700 }}>{t("This page didn't load.")}</h1>
+        <h1 style={{ fontSize: 32, lineHeight: "40px", fontWeight: 700 }}>{t("This page didn't load.")}</h1>
         <p className="muted">{t("Refresh to load the latest version of the store.")}</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <button type="button" className="btn-primary" onClick={() => window.location.reload()}>{t("Refresh")}</button>
