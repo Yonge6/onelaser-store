@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { cardVideo, contact, footer, heroSlides, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans } from "../data/site.js";
-import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
+import { cardVideo, contact, footer, heroSlides, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, shortSlogans } from "../data/site.js";
+import { AddButton, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
 
@@ -167,43 +167,47 @@ function Hero() {
 // Monthly figure = price ÷ 24, the same "24-month payment" 1laser.com shows on its product pages ($4,399 → $183.29/mo.).
 // It is an illustration, not an offer: the real rate and term depend on the lender's approval.
 
-/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js). Only with a mouse: a phone has no
-   pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who asked
-   for less motion or less data. The picture stays underneath and shows again when the pointer leaves. */
+/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the clip fills the whole card
+   and the card's words and buttons stay on top of it, in white. Only with a mouse: a phone has no pointer to rest.
+   The clip is not loaded before the first visit of the pointer, and not at all for visitors who asked for less motion
+   or less data. When the pointer leaves, the card is as it was. */
 const canHoverPlay = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
   && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
-function useHoverClip(src) {
+function useHoverClip(clip) {
   const ref = useRef(null);
   const timer = useRef(0);
   const [armed, setArmed] = useState(false); // the pointer has been here: the clip is in the page
   const [over, setOver] = useState(false);
-  const [playing, setPlaying] = useState(false); // frames are coming: the clip may cover the picture
+  const [playing, setPlaying] = useState(false); // frames are coming: the clip may cover the card
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (over) v.play().catch(() => {}); // refused or interrupted: the picture stays
+    if (over) v.play().catch(() => {}); // refused or interrupted: the card stays as it is
     else { v.pause(); v.currentTime = 0; setPlaying(false); }
   }, [over, armed]);
   useEffect(() => () => clearTimeout(timer.current), []);
-  if (!src) return { card: {}, clip: null };
+  if (!clip) return { on: false, card: {}, clip: null };
   const enter = () => { if (!canHoverPlay()) return; clearTimeout(timer.current); timer.current = setTimeout(() => { setArmed(true); setOver(true); }, 140); }; // not for a pointer just passing by
   const leave = () => { clearTimeout(timer.current); setOver(false); };
+  const again = (e) => { if (clip.end && e.currentTarget.currentTime >= clip.end) e.currentTarget.currentTime = 0; }; // a clip may be shown up to a point only
   return {
+    on: playing && over,
     card: { onMouseEnter: enter, onMouseLeave: leave },
-    clip: armed ? <video ref={ref} className={`ih-card-clip${playing && over ? " on" : ""}`} src={src} muted loop playsInline preload="auto" tabIndex={-1} onPlaying={() => setPlaying(true)} /> : null,
+    clip: armed ? <video ref={ref} className="ih-card-clip" src={clip.src} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} /> : null,
   };
 }
 
 function HomeCard({ p }) {
   const hover = useHoverClip(p.kind === "machine" ? cardVideo[p.handle] : null);
   return (
-    <article className="ih-card" {...hover.card}>
+    <article className={`ih-card${hover.on ? " clip-on" : ""}`} {...hover.card}>
+      {hover.clip}
       {newHandles.includes(p.handle) && <span className="ih-new">{t("NEW")}</span>}
       <div className="ih-card-info">
         <h3><Link to={`/products/${p.handle}`}>{p.name}</Link></h3>
         <p>{t(shortSlogans[p.handle] || p.tagline)}</p>
       </div>
-      <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} />{hover.clip}</Link>
+      <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} /></Link>
       {/* drawn ahead of time by the theme build: the theme prints today's price here (snippets/os26-card-price.liquid) */}
       {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={p.kind} /> : <><p className="ih-card-price">
         {p.priceVaries && <span>{t("From")}</span>}
@@ -751,20 +755,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-
-      {saleOn && <section className="ih-block">
-        <div className="ih-wrap">
-          <Link to={promo.link} className="ih-banner">
-            <img src={promo.lineup || asset("home-bf-lineup.jpg")} alt="" loading="lazy" />
-            <span className="ih-banner-copy">
-              <small>{t(promo.label)}</small>
-              <b>{t(promo.headline)}</b>
-              <Countdown endsAt={promo.endsAt} />
-              <span className="ih-btn light">{promo.cta || t("Learn more")}</span>
-            </span>
-          </Link>
-        </div>
-      </section>}
 
       {/* Next step: three ways forward, side by side */}
       <section className="ih-block inext">

@@ -238,16 +238,19 @@ export const homeTabs = [
 ];
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). 480p copies of
    videos in the store's own library, each showing that machine: XRF engraving a glass, the Hydra Gen2 product film,
-   the Cobra's touch screen and autofocus. Machines without a clip of their own (VertiGo, the previous models) keep
-   their picture. */
-const CLIP = (id, file) => `https://cdn.shopify.com/videos/c/vp/${id}/${id}.${file}.mp4`;
+   the Cobra's touch screen and autofocus, and a tumbler fresh out of a VertiGo at a trade show. "end" (seconds) is
+   where a clip starts over: the VertiGo one is shown up to the point where it turns from the tumbler to the visitors
+   around the stand. The previous models have no clip and keep their picture. */
+const CLIP = (id, file, end) => ({ src: `https://cdn.shopify.com/videos/c/vp/${id}/${id}.${file}.mp4`, end });
 const CLIPS = {
   xrf: CLIP("27e22c29ca0c4306874e33c2286e4355", "SD-480p-0.9Mbps-93061389"),
   hydraGen2: CLIP("3977d55943864ca0a399b0baf55908c6", "SD-480p-1.2Mbps-97794816"),
   cobra: CLIP("3c358b3af0db43979541e8293ed489ce", "SD-480p-1.5Mbps-81776550"),
+  vertigo: CLIP("47577251bbf64628ac6a201275a160ab", "SD-480p-0.9Mbps-51777820", 19),
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
+  "vertigo-vertical-laser-engraver": CLIPS.vertigo,
   "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
   "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
   "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,

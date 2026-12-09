@@ -93,8 +93,8 @@ export function mergeLive(list) {
 
 /* The campaign running on 1laser.com: Christmas & Year-End 2026. Wording follows the live store's own promo bar
    (read 2026-12-08); "/collections/deals" leads to the campaign page /pages/xmas26 (COLLECTION_URL above).
-   No prices in this copy: prices are always printed from the store's data. After endsAt the bar, the menu item,
-   the slide and the banner disappear by themselves. */
+   No prices in this copy: prices are always printed from the store's data. After endsAt the bar, the menu item
+   and the slide disappear by themselves. */
 const FILES = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/";
 const LINEUP = `${FILES}xmas26-hd-hero.jpg?v=1796291476`; // machines on dark green, no text
 export const SHOP_PROMO = {
@@ -105,7 +105,6 @@ export const SHOP_PROMO = {
   link: "/collections/deals",
   nav: "Christmas Sale",
   lineup: LINEUP,
-  cta: "Shop the sale",
   navMark: "\u{1F384}", // the tree in front of the menu item, as in the live store's menu
   /* First slide of the home banner: the live Christmas theme's own banner pictures (home page slideshow, read
      2026-12-08), wide for desktop and tall for phones. The offer is written in the picture, so the slide shows the
