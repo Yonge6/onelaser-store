@@ -10,7 +10,8 @@ const OURS = "#os26-header, #os26-footer, #os26-layer, #os26-root, svg";
 const ICON = /icon|star|jdgm|awesome|glyph|material|swiper|slick|dashicons/i;
 const FIELDS = "input, select, textarea, button";
 const PROPS = ["font-size", "line-height", "font-weight", "font-family"];
-const touched = new Set();
+// element → what its own inline style held for each property before we set it, so a fresh pass can put that back
+const touched = new Map();
 
 const holdsText = (el) => el.matches(FIELDS) || [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
 
@@ -35,13 +36,19 @@ function align(root) {
     }]);
   }
   for (const [el, set] of plan) {
-    let any = false;
-    for (const p of PROPS) if (set[p]) { el.style.setProperty(p, set[p], "important"); any = true; }
-    if (any) touched.add(el);
+    for (const p of PROPS) {
+      if (!set[p]) continue;
+      const before = touched.get(el) || {};
+      if (!(p in before)) before[p] = [el.style.getPropertyValue(p), el.style.getPropertyPriority(p)];
+      touched.set(el, before);
+      el.style.setProperty(p, set[p], "important");
+    }
   }
 }
 function undo() {
-  for (const el of touched) for (const p of PROPS) el.style.removeProperty(p);
+  for (const [el, before] of touched) for (const [p, [value, priority]] of Object.entries(before)) {
+    if (value) el.style.setProperty(p, value, priority); else el.style.removeProperty(p);
+  }
   touched.clear();
 }
 
@@ -61,14 +68,25 @@ export function alignOldType() {
   window.addEventListener("load", () => { undo(); all(); }, { once: true });
   const added = new Set();
   let soon = 0;
+  let removed = false;
+  const take = (n) => {
+    const el = n.nodeType === 1 ? n : n.nodeType === 3 ? n.parentElement : null; // text put into an element, or changed in place
+    if (el && !el.closest(OURS)) added.add(el);
+  };
   new MutationObserver((list) => {
-    for (const m of list) for (const n of m.addedNodes) {
-      const el = n.nodeType === 1 ? n : n.nodeType === 3 ? n.parentElement : null; // text put into an element that was empty
-      if (el && !el.closest(OURS)) added.add(el);
+    for (const m of list) {
+      if (m.type === "characterData") take(m.target);
+      for (const n of m.addedNodes) take(n);
+      if (m.removedNodes.length) removed = true;
     }
-    if (!added.size || soon) return;
+    if ((!added.size && !removed) || soon) return;
     // at most every 80 ms, never "once it has gone quiet": a page that keeps adding (falling snow, timers) never goes quiet
-    soon = setTimeout(() => { soon = 0; const now = [...added]; added.clear(); for (const n of now) if (n.isConnected) align(n); }, 80);
-  }).observe(document.body, { childList: true, subtree: true });
+    soon = setTimeout(() => {
+      soon = 0;
+      if (removed) { removed = false; for (const el of touched.keys()) if (!el.isConnected) touched.delete(el); } // a redrawn cart drawer: forget the old one
+      const now = [...added]; added.clear();
+      for (const n of now) if (n.isConnected) align(n);
+    }, 80);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 export { SIZES };

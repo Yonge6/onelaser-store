@@ -15,4 +15,5 @@ export const nearest = (px) => {
     return d < b || (d === b && (up ? s > best : s < best)) ? s : best;
   }, steps[0]);
 };
-export const weight = (w) => (w <= 400 ? 400 : w >= 700 ? 700 : w);
+/** The nearest of the four weights (450 → 500, 650 → 700; halfway goes up, bolder reads as meant). */
+export const weight = (w) => WEIGHTS.reduce((best, s) => (Math.abs(s - w) < Math.abs(best - w) || (Math.abs(s - w) === Math.abs(best - w) && s > best) ? s : best), WEIGHTS[0]);
