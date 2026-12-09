@@ -23,8 +23,7 @@ function align(root) {
     if (cs.display === "none") continue;
     const size = parseFloat(cs.fontSize);
     if (!size) continue;
-    const icon = ICON.test(cs.fontFamily) || ICON.test(el.className?.baseVal ?? el.className ?? "");
-    if (icon) continue;
+    if (ICON.test(cs.fontFamily)) continue; // an icon font: its glyphs are pictures
     const to = nearest(size);
     const lh = parseFloat(cs.lineHeight); // NaN for "normal"
     const w = Number(cs.fontWeight) || 400;
@@ -64,7 +63,10 @@ export function alignOldType() {
   const added = new Set();
   let soon = 0;
   new MutationObserver((list) => {
-    for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && !n.closest(OURS)) added.add(n);
+    for (const m of list) for (const n of m.addedNodes) {
+      const el = n.nodeType === 1 ? n : n.nodeType === 3 ? n.parentElement : null; // text put into an element that was empty
+      if (el && !el.closest(OURS)) added.add(el);
+    }
     if (!added.size) return;
     clearTimeout(soon);
     soon = setTimeout(() => { for (const n of added) if (n.isConnected) align(n); added.clear(); }, 80);
