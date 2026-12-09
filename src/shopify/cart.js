@@ -173,10 +173,13 @@ async function put(handle, variantId, qty) {
     answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) }), POST_LIMIT); // no answer in time: as if none came
   } catch { /* no answer: handled below */ }
   adding -= 1;
-  sending.delete(token); save(); // from here on this page decides what became of it
+  /* The record stays until what became of the add is known and written down in the same save (refused, added, or
+     "unsure"): a reload while the cart is read back below must still find it. */
+  const done = () => { sending.delete(token); };
   if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)
     const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();
+    done(); save();
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     refresh();
     return false;
@@ -187,14 +190,15 @@ async function put(handle, variantId, qty) {
     if (!cart) lines = null; // what the cart holds is not known any more
     if (!cart || had === null || (lines.get(id) || 0) < had + qty) {
       const entry = { want: had === null ? null : had + qty, seen: false, qty, extra };
-      unsure.set(id, entry); doubles.delete(id); save(); // a second copy could no longer be told from this add
+      unsure.set(id, entry); doubles.delete(id); done(); save(); // a second copy could no longer be told from this add
       lookLater(handle, variantId, qty, entry);
       return notKnown();
     }
   }
   if (!cart) cart = await within(refresh(), LIMIT);
   if (!cart) lines = null; // the item is in, but the number read earlier is now too low: never compare against it
-  afterLanding(id, extra, had === null ? null : had + qty);
+  done();
+  afterLanding(id, extra, had === null ? null : had + qty); // saves
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs

@@ -204,6 +204,15 @@ await on("reloaded, cart opened and empty, adds again: sent", m, { add: answer(t
 toasts.length = 0;
 await page("/", [[7, 2]], 40); // the add from before the reload landed late
 asked("reloaded mid-add, sent again, the first landed late", 1);
+// the reviewer's next case: the add answers 504 and the page is reloaded while the cart is being read back
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 41);
+cases += 1; plan = { add: timeout, cart: new Promise(() => {}) };
+m.addToShopCart("y", 7, 1); // 504, then the read-back never finishes on this page
+await new Promise((r) => { setImmediate(r); });
+timers.length = 0;
+m = await page("/products/y", [], 42);
+await on("504, reloaded while the cart was read back, adds again: nothing is sent", m, { add: answer(true, {}), cart: cartOf(0, 7) }, { ok: null, toast: UNSURE, sent: 0 });
 cases += 1; expect("the page never changes the cart by itself", changes, []);
 location.pathname = "/";
 

@@ -4,6 +4,9 @@
      node scripts/check-launch.mjs --theme <id>    another theme
      node scripts/check-launch.mjs --live          the published theme (no preview_theme_id)
      node scripts/check-launch.mjs --launched      fail unless every page is switched on (run after the launch step)
+     node scripts/check-launch.mjs --self-test     the judging below on made-up answers, offline (run by npm run theme)
+   Each address must end where it was asked (a redirect elsewhere, to the home page say, is a failure) and be the kind
+   of page it should be (the store's own pageType: index, collection, page, product, cart).
    New page = drawn by the redesign (#os26-root). Old page = the old theme's page with the new menu and footer
    (#os26-header and #os26-layer, from snippets/os26-chrome.liquid wired into layout/theme.liquid and layout/xmas2026.liquid). */
 import { COLLECTION_URL } from "../src/shopify/shop.js";
@@ -16,13 +19,56 @@ const ORIGIN = "https://www.1laser.com";
 
 const collections = [...new Set(Object.values(COLLECTION_URL).filter((u) => u.startsWith("/collections/")))];
 const pages = [
-  ["/", "new"],
-  ...collections.map((u) => [u, "new"]),
-  ["/pages/sales-consultation", "new"],
-  ["/products/vertigo-vertical-laser-engraver", "old"],
-  ["/cart", "old"],
-  ["/pages/xmas26", "old"],
+  ["/", "new", "index"],
+  ...collections.map((u) => [u, "new", "collection"]),
+  ["/pages/sales-consultation", "new", "page"],
+  ["/products/vertigo-vertical-laser-engraver", "old", "product"],
+  ["/cart", "old", "cart"],
+  ["/pages/xmas26", "old", "page"],
 ];
+/* What one address shows. Returns { mark, state, fail } (fail null when fine). */
+export function judge({ path, want, kind, status, html, finalPath, theme, launched }) {
+  const servedTheme = (html.match(/Shopify\.theme = \{[^}]*"id":(\d+)/) || [])[1];
+  if (theme && servedTheme !== theme) return { mark: "✗", state: "other theme", fail: `served by theme ${servedTheme || "?"}, not ${theme} (preview not applied)` };
+  if (status !== 200) return { mark: "✗", state: `HTTP ${status}`, fail: `HTTP ${status}` };
+  if (finalPath !== path) return { mark: "✗", state: `ended at ${finalPath}`, fail: `redirected to ${finalPath} instead of showing ${path}` };
+  const pageType = (html.match(/"pageType":"([a-z_]+)"/) || [])[1];
+  if (pageType !== kind) return { mark: "✗", state: `a ${pageType || "?"} page`, fail: `shows a ${pageType || "?"} page, not a ${kind} page` };
+  const isNew = html.includes('id="os26-root"');
+  const chrome = html.includes('id="os26-header"') && (isNew || html.includes('id="os26-layer"'));
+  const state = isNew ? "new page" : chrome ? "old page, new menu" : "old page, OLD menu";
+  if (!chrome) return { mark: "✗", state, fail: "the new menu and footer are missing (layout not wired to snippets/os26-chrome.liquid)" };
+  if (want === "new" && !isNew) return { mark: "·", state, fail: launched ? "still the old page at its plain address" : null };
+  if (want === "old" && isNew) return { mark: "✗", state, fail: "drawn as a new page, which the redesign does not have for it" };
+  return { mark: "✓", state, fail: null };
+}
+if (process.argv.includes("--self-test")) {
+  const T = "194680389666";
+  const html = (pageType, extra = "") => `Shopify.theme = {"name":"x","id":${T}} "pageType":"${pageType}" ${extra}`;
+  const NEW = 'id="os26-root" id="os26-header"';
+  const OLD = 'id="os26-header" id="os26-layer"';
+  const cases = [
+    ["new home in place", { path: "/", want: "new", kind: "index", status: 200, html: html("index", NEW), finalPath: "/" }, "✓"],
+    ["collection redirected to the home page", { path: "/collections/x", want: "new", kind: "collection", status: 200, html: html("index", NEW), finalPath: "/" }, "✗"],
+    ["product redirected to the home page", { path: "/products/y", want: "old", kind: "product", status: 200, html: html("index", NEW), finalPath: "/" }, "✗"],
+    ["cart answers with the home page at its own address", { path: "/cart", want: "old", kind: "cart", status: 200, html: html("index", NEW), finalPath: "/cart" }, "✗"],
+    ["old product page with the new menu", { path: "/products/y", want: "old", kind: "product", status: 200, html: html("product", OLD), finalPath: "/products/y" }, "✓"],
+    ["old page with the old menu", { path: "/cart", want: "old", kind: "cart", status: 200, html: html("cart"), finalPath: "/cart" }, "✗"],
+    ["collection not switched yet, before launch", { path: "/collections/x", want: "new", kind: "collection", status: 200, html: html("collection", OLD), finalPath: "/collections/x" }, "·"],
+    ["collection not switched yet, after launch", { path: "/collections/x", want: "new", kind: "collection", status: 200, html: html("collection", OLD), finalPath: "/collections/x", launched: true }, "✗!"],
+    ["404", { path: "/collections/x", want: "new", kind: "collection", status: 404, html: html("404", OLD), finalPath: "/collections/x" }, "✗"],
+    ["published theme answered instead of the preview", { path: "/", want: "new", kind: "index", status: 200, html: html("index", NEW).replace(T, "1"), finalPath: "/" }, "✗"],
+  ];
+  const bad = [];
+  for (const [name, c, want] of cases) {
+    const r = judge({ theme: T, launched: false, ...c });
+    const got = want === "✗!" ? (r.fail ? "✗!" : r.mark) : r.mark;
+    if (got !== want || (want === "✗" && !r.fail) || (want !== "✗" && want !== "✗!" && r.fail)) bad.push(`${name}: got ${r.mark} (${r.fail || "no failure"}), expected ${want}`);
+  }
+  if (bad.length) { console.error(`scripts/check-launch.mjs judge():\n  ${bad.join("\n  ")}\nEvery address must end where it was asked and be the kind of page it should be.`); process.exit(1); }
+  console.log(`launch check: judging right in ${cases.length} made-up cases`);
+  process.exit(0);
+}
 /* The store answers a preview address with a redirect that sets the preview cookie: redirects are followed by hand so
    the cookie goes along (fetch would drop it and land on the published theme). */
 const jar = new Map();
@@ -32,26 +78,19 @@ async function open(url) {
     for (const c of r.headers.getSetCookie?.() || []) { const [kv] = c.split(";"); const i = kv.indexOf("="); jar.set(kv.slice(0, i).trim(), kv.slice(i + 1)); }
     const to = r.headers.get("location");
     if (r.status >= 300 && r.status < 400 && to) { url = new URL(to, url).href; continue; }
-    return { status: r.status, html: await r.text() };
+    return { status: r.status, html: await r.text(), finalPath: new URL(url).pathname.replace(/(.)\/$/, "$1") };
   }
-  return { status: "too many redirects", html: "" };
+  return { status: "too many redirects", html: "", finalPath: "" };
 }
 const fails = [];
 const rows = [];
-for (const [path, want] of pages) {
+for (const [path, want, kind] of pages) {
   const url = `${ORIGIN}${path}${theme ? `?preview_theme_id=${theme}` : ""}`;
-  let html = "";
-  let status = 0;
-  try { ({ status, html } = await open(url)); } catch (e) { status = String(e.message || e); }
-  const servedTheme = (html.match(/Shopify\.theme = \{[^}]*"id":(\d+)/) || [])[1];
-  if (theme && servedTheme !== theme) { fails.push(`${path}: served by theme ${servedTheme || "?"}, not ${theme} (preview not applied)`); continue; }
-  const isNew = html.includes('id="os26-root"');
-  const chrome = html.includes('id="os26-header"') && (isNew || html.includes('id="os26-layer"'));
-  const state = status !== 200 ? `HTTP ${status}` : isNew ? "new page" : chrome ? "old page, new menu" : "old page, OLD menu";
-  rows.push(`${want === "new" ? (isNew ? "✓" : "·") : chrome ? "✓" : "✗"} ${path.padEnd(58)} ${state}`);
-  if (status !== 200) fails.push(`${path}: HTTP ${status}`);
-  else if (!chrome) fails.push(`${path}: the new menu and footer are missing (layout not wired to snippets/os26-chrome.liquid)`);
-  else if (want === "new" && !isNew && launched) fails.push(`${path}: still the old page at its plain address`);
+  let answer = { status: 0, html: "", finalPath: "" };
+  try { answer = await open(url); } catch (e) { answer.status = String(e.message || e); }
+  const r = judge({ path, want, kind, theme, launched, ...answer });
+  rows.push(`${r.mark} ${path.padEnd(58)} ${r.state}`);
+  if (r.fail) fails.push(`${path}: ${r.fail}`);
 }
 console.log(`${live ? "published theme" : `theme ${theme}`}, plain addresses:\n  ${rows.join("\n  ")}`);
 if (fails.length) { console.error(`\nLaunch check failed:\n  ${fails.join("\n  ")}`); process.exit(1); }
