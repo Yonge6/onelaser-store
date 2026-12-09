@@ -6,7 +6,8 @@
 //  - play a file uploaded to the store's Files (https://cdn.shopify.com/videos/c/o/v/…mp4, the os26-hero-* / os26-card-*
 //    uploads), and a hero slide also its phone copy (`videoSmall`, Shopify's …/videos/c/vp/<same id>/… rendition);
 //  - a hero slide stays as long as its clip (`ms`), so the finished pieces at the end of the clip are seen.
-//  - a card clip fills the whole card (upright 3:4 file, no `band` or other layout switch), as the team asked.
+//  - a card clip fills the whole card (upright 3:4 file, no `band` or other layout switch), as the team asked;
+//  - each card has its own clip, of the model it sells: no two cards share one (Hydra 7 and Hydra 16 are different machines).
 // Fix: cut the clip from OneLaser's footage, upload it to Files and put its address in heroSlides / CLIPS (src/data/site.js).
 // Also: every video the team sent (homeVideos in site.js) is on the home page, in the owners' band (ownerVideos), the
 // video wall (wallMoreFilms) or the brand / TV / news / show films written in Home.jsx. Fix: add a missing one to wallMoreFilms.
@@ -41,6 +42,11 @@ for (const [handle, c] of Object.entries(cardVideo)) {
   if (!OWN.test(c.src || "")) bad.push(`card ${handle}: clip is not one of our uploads in Files (${c.src})`);
   // the team asked for the clip to fill the whole card: an upright clip, no band or other layout switch
   for (const k of Object.keys(c)) if (!["src", "start", "end", "rate", "pos"].includes(k)) bad.push(`card ${handle}: "${k}" is not allowed, a card clip fills the whole card (cut it upright, 3:4)`);
+}
+const seen = new Map();
+for (const [handle, c] of Object.entries(cardVideo)) {
+  if (seen.has(c.src)) bad.push(`cards ${seen.get(c.src)} and ${handle} play the same clip: each card shows its own model, cut one from that model's photos`);
+  else seen.set(c.src, handle);
 }
 const homeSrc = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8");
 const shown = new Set([...ownerVideos.map((v) => v.id), ...wallMoreFilms.map(([id]) => id)]);

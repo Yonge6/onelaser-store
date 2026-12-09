@@ -247,26 +247,22 @@ export const homeTabs = [
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). The team asked to
    see the whole machine from several sides: each clip runs through the white-background photos of that machine in the
    team's image library (yonge6.github.io/onelaser-product-images): front, both three-quarter sides, the back, and the
-   lid or door open or the feeder on, each easing in and passing to the next through white, looping without a seam.
-   The photos must be the exact model the card sells (XRF 38W: first-generation XRF, never an XRF Gen2 render; Hydra:
-   Hydra 9 Gen2; Cobra: Cobra 10; VertiGo). Upright 660x880 (the card's 3:4), no sound, in the store's Files
-   (os26-card-*-v5.mp4); the card blends the white into its own colour. The previous models have no clip. */
-const CLIPS = {
-  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/1e2a2a81a32742a4be7af292c97534ac.mp4" },
-  hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/904253ad553a4731a9383f7903436c91.mp4" },
-  cobra: { src: "https://cdn.shopify.com/videos/c/o/v/9254119dffad4b23adf7623abee82252.mp4" },
-  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/507e0d3a64274b39b6b6dbe497e13225.mp4" },
-};
+   lid or door open or the feeder on. Each angle holds still and passes to the next through white (no zoom or pan: it
+   shimmered), every angle standing on the same floor line. One clip per card, of the exact model the card sells
+   (XRF 38W: first-generation XRF, never an XRF Gen2 render; Hydra 7/9/13/16 Gen2 and Cobra 8/10/14 each their own);
+   scripts/check-home-media.mjs fails the build if two cards share a clip. Upright 660x880 (the card's 3:4), no sound,
+   in the store's Files (os26-card-<model>-v6.mp4); the card blends the white into its own colour. The previous models
+   have no clip. */
 export const cardVideo = {
-  "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
-  "vertigo-vertical-laser-engraver": CLIPS.vertigo,
-  "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
-  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
-  "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
-  "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
-  "cobra-8-90w-co2-laser-engraver-cutter": CLIPS.cobra,
-  "cobra-10-100w-co2-laser-engraver-cutter": CLIPS.cobra,
-  "cobra-14-130w-co2-laser-engraver-cutter": CLIPS.cobra,
+  "onelaser-xrf-desktop-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/fd4cc71a9fa644c3aa32171087309859.mp4" },
+  "vertigo-vertical-laser-engraver": { src: "https://cdn.shopify.com/videos/c/o/v/184574fe16434d4c8d278c8a369e48fe.mp4" },
+  "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/9c207b05bff24e7fa326ca1b405b82e2.mp4" },
+  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/667e7b5715e44eb78bc098109ad76405.mp4" },
+  "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/80e2232e178a43d79c91b58e11a496f0.mp4" },
+  "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/d2a8df5db6d3451fa4c71bc6e3a999cc.mp4" },
+  "cobra-8-90w-co2-laser-engraver-cutter": { src: "https://cdn.shopify.com/videos/c/o/v/3f6b022e6aff42de8f053da0f31c7cac.mp4" },
+  "cobra-10-100w-co2-laser-engraver-cutter": { src: "https://cdn.shopify.com/videos/c/o/v/7f617ccf306846a7984952b47ce8fef4.mp4" },
+  "cobra-14-130w-co2-laser-engraver-cutter": { src: "https://cdn.shopify.com/videos/c/o/v/22c2b41fd4b144ae8a00ebfa7315663b.mp4" },
 };
 export const homeFeature = { title: "Hydra 9 Gen2", text: ["70W RF, or RF + glass-tube hybrid.", SHOP ? "Holiday pricing through Dec 31." : "Save up to $3,000 this Black Friday."], image: "promo-hydra9.jpg", to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
 export const interests = [
