@@ -2615,6 +2615,18 @@ ul { list-style: none; }
 .cs-meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; line-height: 20px; color: #c8c8cf; }
 .cs-meta span { display: inline-flex; align-items: center; gap: 6px; } .cs-meta svg { color: #fff; }
 .cs-book-body { padding: 20px 28px 24px; display: grid; gap: 0; }
+/* The store's booking card: Appointo's own calendar (StoreBooking in Consult.jsx), with the live page's notes under it. */
+.cs-book-shop { position: static; }
+.cs-book-shop .cs-book-body { gap: 12px; }
+.cs-book-shop .appointo-custom-btn { min-height: 0; }
+.cs-book-shop .appointo-custom-btn:empty { display: none; }
+.cs-appt-wait { padding: 40px 0; text-align: center; color: var(--muted); font-size: 15px; }
+.cs-appt-note { font-size: 12px; line-height: 18px; color: var(--muted); }
+.cs-appt-help { font-size: 14px; line-height: 20px; color: var(--ink); }
+.cs-appt-help a { font-weight: 700; color: inherit; white-space: nowrap; }
+/* What the consultation page shows before the page script has started (sections/os26-consult.liquid). */
+.cs-pre { max-width: 900px; margin: 0 auto; padding: 120px 24px 64px; display: grid; gap: 16px; }
+.cs-pre h1 { font-size: 40px; line-height: 46px; font-weight: 800; }
 .cs-zone { position: relative; display: flex; align-items: center; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--tile); color: var(--muted); }
 .cs-zone > svg:first-child { position: absolute; left: 14px; pointer-events: none; }
 .cs-zone > svg:last-child { position: absolute; right: 14px; transform: rotate(90deg); pointer-events: none; }

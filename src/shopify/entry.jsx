@@ -14,11 +14,13 @@ import { flushSync } from "react-dom";
 import { Footer, Header } from "../components/Chrome.jsx";
 import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
+import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
-import { CONSULT_URL, OLD_PAGE, collectionKey, shopData } from "./shop.js";
+import { OLD_PAGE, collectionKey, shopData } from "./shop.js";
 import { langReady, useLang } from "../i18n.js";
 
-/* Popups over the page: "finder" (Find my machine) and "financing" (payment estimate). Booking is the store's own page. */
+/* Popups over the page: "finder" (Find my machine), "financing" (payment estimate) and "book" (the store's own booking
+   calendar, as on the booking page). */
 function Popup() {
   const [p, setP] = useState(null);
   useEffect(() => {
@@ -29,7 +31,7 @@ function Popup() {
     return () => { window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); };
   }, []);
   if (!p) return null;
-  return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onBook={() => window.location.assign(CONSULT_URL)} />;
+  return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <div className="tdlg-book"><Booking /></div> : null}</TrustDialog>;
 }
 
 /* While the new pages are alternate templates ("?view=os26"), links between them keep that view, so the whole new
@@ -45,7 +47,7 @@ if (view) {
     const a = e.target.closest?.("a[href]");
     if (!a || a.target === "_blank") return;
     const u = new URL(a.href, window.location.href);
-    if (u.origin !== window.location.origin || !(u.pathname === "/" || u.pathname.startsWith("/collections/")) || u.searchParams.has("view")) return;
+    if (u.origin !== window.location.origin || !(u.pathname === "/" || u.pathname.startsWith("/collections/") || u.pathname === "/pages/sales-consultation") || u.searchParams.has("view")) return;
     u.searchParams.set("view", view);
     a.href = u.pathname + u.search + u.hash;
   }, true);
@@ -79,7 +81,7 @@ function start() {
   /* "/" tells the menu it floats over the new home page's banner. The old home page (old page, same address) gets the plain bar. */
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
   mount("os26-header", () => <><Header path={path} /><Popup /></>);
-  mount("os26-page", () => (home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
+  mount("os26-page", () => (home ? <Home /> : d.page === "consult" ? <Consult /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel), while people are choosing: the new home and listing pages.
      Not drawn ahead of time: its place (layout/os26.liquid) stays empty until the page script runs. */

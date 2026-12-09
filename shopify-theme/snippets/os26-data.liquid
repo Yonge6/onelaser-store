@@ -10,6 +10,8 @@
     assign os26_page = 'home'
   elsif request.page_type == 'collection'
     assign os26_page = 'collection'
+  elsif request.page_type == 'page' and template.suffix == 'os26' and page.handle == 'sales-consultation'
+    assign os26_page = 'consult'
   endif
 -%}
 <script>

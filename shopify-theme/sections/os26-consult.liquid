@@ -1,0 +1,22 @@
+{% comment %}
+  Free sales consultation page of the 2026 redesign (pages/sales-consultation with "?view=os26"); assets/os26-app.js
+  draws it (src/pages/Consult.jsx). Before the script starts, and if it never does, the page already has the store's own
+  booking calendar (Appointo, the same booking product as the live page) and the phone number. Any other page opened
+  with this view shows its own text.
+{% endcomment %}
+<div id="os26-page">
+  {%- if page.handle == 'sales-consultation' -%}
+    <section class="cs-pre">
+      <p class="cs-kicker">Free 30-minute phone call</p>
+      <h1>Not sure which laser is right for you?</h1>
+      <p>Tell us what you want to make. We'll help you pick the right machine.</p>
+      <div class="appointo-custom-btn" data-appointo-product-handle="sales-consultation-call" type="embed"></div>
+      <p>Calendar not loading, or can't find a suitable time? Call us at <a href="tel:+16268004130">626 800 4130</a></p>
+    </section>
+  {%- else -%}
+    <section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "OS26 consultation", "settings": [] }
+{% endschema %}

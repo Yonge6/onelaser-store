@@ -4,11 +4,13 @@ import { img } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
+import { SHOP } from "../shopify/shop.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
    10:00–11:30 AM and 2:00–4:30 PM Pacific time, in 30-minute slots.
-   The live page books through Appointo; here the booking is a design draft and nothing is sent. */
+   The store books through Appointo (StoreBooking: its own calendar, same booking product as the live page);
+   the design preview has a draft form that sends nothing (DraftBooking). */
 
 const CDN = "https://www.1laser.com/cdn/shop/files/";
 const TEAM = [
@@ -97,7 +99,7 @@ const draft = { fields: {} };
 // a remembered time must still be bookable (at least an hour away); otherwise the visitor picks again, keeping the form
 const stillOpen = (at) => at && at > new Date(Date.now() + 60 * 60000);
 if (typeof window !== "undefined") window.addEventListener("focus", () => { if (draft.slot && !stillOpen(draft.slot) && draft.step !== "done") { draft.slot = null; draft.step = "time"; } });
-export function Booking() {
+function DraftBooking() {
   const days = useMemo(businessDays, []);
   const [zone, setZone] = useState(() => draft.zone || guessZone());
   const [day, setDay] = useState(draft.day || 0);
@@ -302,6 +304,43 @@ export function Booking() {
   );
 }
 
+/* Appointo draws its calendar into this element (the app's script is on every page of the store); told to look again
+   whenever the card appears, as in the booking popup. Product and wording below are the live booking page's. */
+const APPOINTO_PRODUCT = "sales-consultation-call";
+function StoreBooking() {
+  const spot = useRef(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const el = spot.current;
+    if (!el) return undefined;
+    const seen = new MutationObserver(() => { if (el.childElementCount) { setReady(true); seen.disconnect(); } });
+    seen.observe(el, { childList: true });
+    const draw = () => { try { window.onRefreshAppointoWidget?.(); } catch { /* the calendar then stays on its loading line; the help line has the phone */ } };
+    draw();
+    const again = setTimeout(draw, 1500); // the app's script may still be arriving when the card first shows
+    return () => { seen.disconnect(); clearTimeout(again); };
+  }, []);
+  return (
+    <div className="cs-book cs-book-shop" id="book">
+      <div className="cs-book-head">
+        <span className="cs-live"><i />{t("Live availability")}</span>
+        <h2>{t("Talk with a OneLaser expert")}</h2>
+        <p className="cs-meta"><span><Icon name="clock" size={16} />{t("30 minutes")}</span><span><Icon name="phone" size={16} />{t("Phone call")}</span><span><Icon name="check" size={16} />{t("Free")}</span></p>
+      </div>
+      <div className="cs-book-body">
+        {!ready && <p className="cs-appt-wait" role="status">{t("Loading available dates and times…")}</p>}
+        <div ref={spot} className="appointo-custom-btn" data-appointo-product-handle={APPOINTO_PRODUCT} type="embed" />
+        <p className="cs-appt-note">{t("Times are shown in your timezone.")} {t("By submitting, you agree to receive follow-ups from the OneLaser team (human or AI) by email, phone, or text regarding your inquiry.")}</p>
+        <p className="cs-appt-help">{t("Calendar not loading, or can't find a suitable time? Call us at")} <a href={`tel:${contact.tel}`}>{contact.phone}</a></p>
+      </div>
+    </div>
+  );
+}
+/** The booking card: the store's own calendar inside the theme, the draft form in the design preview. */
+export function Booking() {
+  return SHOP ? <StoreBooking /> : <DraftBooking />;
+}
+
 const FOR_ICONS = {
   search: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></>,
   compare: <><path d="M4 7h11M11 3l4 4-4 4M20 17H9M13 13l-4 4 4 4" /></>,
@@ -335,7 +374,8 @@ function Fact({ kind, onOpen, children }) {
 }
 
 export default function Consult() {
-  useEffect(() => { document.title = "Free Sales Consultation | OneLaser"; return () => { document.title = "OneLaser Store — Redesign Draft"; }; }, []);
+  // the store's page has its own title (the theme prints it)
+  useEffect(() => { if (SHOP) return undefined; document.title = "Free Sales Consultation | OneLaser"; return () => { document.title = "OneLaser Store — Redesign Draft"; }; }, []);
   const [bookInView, setBookInView] = useState(true);
   useEffect(() => {
     const check = () => {

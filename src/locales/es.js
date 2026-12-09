@@ -2036,4 +2036,8 @@ export default {
   "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "Las ofertas de Navidad terminaron y todos los precios vuelven a ser los habituales. Estas son nuestras máquinas láser a precios de hoy:",
   "The Christmas sale has ended. Prices earlier in this chat may have changed.": "Las ofertas de Navidad terminaron. Los precios de antes en este chat pueden haber cambiado.",
   "Instant answers from our catalog and store info. For anything else, talk to a person.": "Respuestas al instante a partir de nuestro catálogo y la información de la tienda. Para todo lo demás, habla con una persona.",
+  "None of our machines in stock right now fits all of that. Try a smaller size, or talk it through with our team.": "Ninguna de nuestras máquinas en stock cumple todo eso ahora mismo. Prueba con un tamaño menor o habla con nuestro equipo.",
+  "Calendar not loading, or can't find a suitable time? Call us at": "¿El calendario no carga o no encuentras un horario? Llámanos al",
+  "Loading available dates and times\u2026": "Cargando fechas y horarios disponibles…",
+  "Times are shown in your timezone.": "Los horarios se muestran en tu zona horaria.",
 };

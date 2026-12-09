@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { getLang, t, tf, tx as txNodes } from "../i18n.js";
-import { lockScroll, byHandle, frontImg, img, money, openPopup, products, useFocusTrap, isTopDialog, dialogOpen, go } from "../lib.js";
-import { SHOP, SHOP_COPY } from "../shopify/shop.js";
+import { lockScroll, byHandle, frontImg, img, money as usdText, openPopup, products, useFocusTrap, isTopDialog, dialogOpen, go } from "../lib.js";
+import { SHOP, SHOP_COPY, cur } from "../shopify/shop.js";
+/* In the store every price carries the visitor's currency label, as on the cards and in the finder ("$4,499 USD"). */
+const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
+/* Pages the store does not have yet: their links are left out of replies inside the theme. */
+const NOT_IN_STORE = /^\/compare\b/;
 import { useCart } from "../cart.jsx";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { M, STEPS, rank } from "./finderRules.js";
@@ -183,6 +187,8 @@ function reviewsReply(p) {
 const ROWS = ["Laser source", "Work area", "Max engraving speed", "Max resolution"];
 const table = (list) => ({ cols: list.map((x) => x.handle), rows: [...ROWS.filter((k) => list.some((x) => x.specs?.[k])).map((k) => [k, ...list.map((x) => x.specs?.[k] || "—")]), ["Price", ...list.map((x) => (x.priceVaries ? tx("From {price}", { price: money(x.price) }) : money(x.price)))]] });
 
+/* No machine in today's line-up fits every answer (one sold out, say): say so and offer a person, never an empty pick. */
+const NO_MATCH = { text: "None of our machines in stock right now fits all of that. Try a smaller size, or talk it through with our team.", src: ["Our machine finder"], links: [["Book a free call", "/pages/sales-consultation"]], next: ["Which laser fits me?", "Talk to a person"] };
 /* Guided match in the chat: the finder's three required questions as tap-to-answer buttons. */
 const GUIDE = ["material", "work", "size"];
 function guide(ans, intro = "") {
@@ -192,6 +198,7 @@ function guide(ans, intro = "") {
     return { text: [intro, st.title], quick: { id, step: GUIDE.indexOf(id) + 1, options: st.options.map((o) => [o[0], o[1]]) } };
   }
   const top = rank({ ...ans, material: [ans.material] }, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0).slice(0, 3);
+  if (!top.length) return NO_MATCH;
   return {
     text: tx("Best match for you: {name}. Why each one fits is under its card.", { name: byHandle[M[top[0].key].handle].name }),
     cards: top.map((r) => M[r.key].handle), why: Object.fromEntries(top.map((r) => [M[r.key].handle, r.reasons.slice(0, 2)])),
@@ -277,12 +284,13 @@ function reply(raw, product) {
   const a = parse(s);
   const question = /\?|^(can|does|do|is|are|how|what|why|where|when)\b/.test(s.trim());
   if (asksForPick || (Object.keys(a).length >= 2 && !question)) {
-    const top = rank(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0).slice(0, 3).map((r) => ({ p: byHandle[M[r.key].handle], why: r.reasons }));
+    const top = rank(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0).slice(0, 3).map((r) => ({ p: byHandle[M[r.key].handle], why: r.reasons })).filter((x) => x.p);
     const MAT = { wood: "wood and acrylic", leather: "leather and fabric", drinkware: "tumblers", stone: "glass and stone", coated: "coated metal", photo: "photos" };
     const WORK = { engrave: "mostly engraving", cut: "mostly cutting", both: "cutting and engraving" };
     const USE = { side: "just starting out", full: "a full-time shop", high: "high-volume production" };
     const heard = [a.material && { list: a.material.map((m) => MAT[m]), sep: ", " }, WORK[a.work], a.size && (a.size === "s" ? "small pieces" : "large pieces"), USE[a.shop]].filter(Boolean);
     if (!heard.length) return guide({}, "Let's find your match in 3 quick taps.");
+    if (!top.length) return NO_MATCH;
     return { text: tx("Got it: {heard}. Best match for you: {name}. Why each one fits is under its card.", { heard: { list: heard, sep: "; " }, name: top[0].p.name }), cards: top.map((x) => x.p), why: Object.fromEntries(top.map((x) => [x.p.handle, x.why.slice(0, 2)])), finder: true, src: ["Our machine finder", "Product specs and prices"], next: ["What do owners say?", "Can I pay monthly?", "Talk to a person"] };
   }
   return { text: tx("Sorry, I didn't catch that. Tap a topic below, or call a real person at {phone}.", { phone }), src: [], links: [[tx("Call {phone}", { phone }), `tel:${contact.tel}`]], next: ["Which laser fits me?", SALE.ask, "Can I pay monthly?", "Talk to a person"] };
@@ -335,12 +343,15 @@ function Typed({ text, live, onDone }) {
 }
 
 function Table({ data }) {
-  const list = data.cols.map((h) => byHandle[h]).filter(Boolean);
+  // a saved chat may name a machine that is no longer sold: drop its column from the header and every row alike
+  const keep = data.cols.map((h, i) => [byHandle[h], i]).filter(([p]) => p);
+  const list = keep.map(([p]) => p);
+  const rows = data.rows.map(([k, ...v]) => [k, ...keep.map(([p, i]) => (k === "Price" ? (p.priceVaries ? tx("From {price}", { price: money(p.price) }) : money(p.price)) : v[i]))]);
   return (
     <div className="ai-table-wrap">
       <table className="ai-table">
         <thead><tr><th />{list.map((p, i) => <th key={p.handle} className={i === 0 ? "me" : ""}><Link to={`/products/${p.handle}`}><img src={img(frontImg(p), 160)} alt="" />{short(p).replace(" Gen2", "")}</Link></th>)}</tr></thead>
-        <tbody>{data.rows.map(([k, ...v]) => <tr key={k}><th>{t(k)}</th>{v.map((x, i) => <td key={i} className={i === 0 ? "me" : ""}>{typeof x === "string" && /^\$/.test(x) ? x : say(x)}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map(([k, ...v]) => <tr key={k}><th>{t(k)}</th>{v.map((x, i) => <td key={i} className={i === 0 ? "me" : ""}>{typeof x === "string" && /^\$/.test(x) ? x : say(x)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
@@ -569,7 +580,7 @@ export default function Assistant({ product, guides }) {
                       {(m.links || m.finder) && (
                         <div className="ai-links">
                           {m.finder && <button type="button" onClick={toFinder}>{t("Open the full machine finder")} →</button>}
-                          {m.links?.map(([l, u]) => (/^(https?:|tel:)/.test(u) ? <Link key={u} href={u}>{say(l)} →</Link> : /^\/pages\/financing/.test(u) ? <button key={u} type="button" onClick={() => { if (!wide()) setOpen(false); openPopup("financing", { h: (u.match(/[?&]p=([^&]+)/) || [])[1] }); }}>{say(l)} →</button> : <Link key={u} to={u} onClick={() => !wide() && setOpen(false)}>{say(l)} →</Link>))}
+                          {m.links?.filter(([, u]) => !(SHOP && NOT_IN_STORE.test(u))).map(([l, u]) => (/^(https?:|tel:)/.test(u) ? <Link key={u} href={u}>{say(l)} →</Link> : /^\/pages\/financing/.test(u) ? <button key={u} type="button" onClick={() => { if (!wide()) setOpen(false); openPopup("financing", { h: (u.match(/[?&]p=([^&]+)/) || [])[1] }); }}>{say(l)} →</button> : <Link key={u} to={u} onClick={() => !wide() && setOpen(false)}>{say(l)} →</Link>))}
                         </div>
                       )}
                       {!m.quick && <div className="ai-meta">

@@ -3,7 +3,7 @@ import catalog from "./data/catalog.json";
 
 import { saleOn } from "./data/site.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
-import { SHOP, CONSULT_URL, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
+import { SHOP, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
 const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, compareAt: null } : v);
@@ -222,11 +222,11 @@ export function useFocusTrap(ref, on = true) {
 }
 
 /** Open a popup over the current page (Popup in App.jsx): "finder", "financing" ({ h, amount }) or "book" (the free-call picker). */
-export const openPopup = (kind, detail = {}) => (SHOP && kind === "book" ? window.location.assign(CONSULT_URL) : window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind, ...detail } })));
+export const openPopup = (kind, detail = {}) => window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind, ...detail } }));
 /** Props for a link that opens a popup instead of leaving the page. Keeps the page's address as href, so a new tab or
     no-JS still reaches the full page. Marked data-popup so an open popup does not treat it as "leaving". */
-/* In the store, booking is the real booking page (a plain link); other popups keep a real address as their fallback. */
-export const popupLink = (kind, detail, href) => (SHOP && kind === "book" ? { href: CONSULT_URL } : { href: SHOP && href?.startsWith("#/") ? shopUrl(href.slice(1)) : href, "data-popup": "", onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPopup(kind, detail); } });
+/* In the store the fallback address is the store's own page (booking: the booking page, whose calendar the popup also shows). */
+export const popupLink = (kind, detail, href) => ({ href: SHOP && href?.startsWith("#/") ? shopUrl(href.slice(1)) : href, "data-popup": "", onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); openPopup(kind, detail); } });
 
 /* The one monthly-payment estimate shown anywhere on the site (product cards, finder, cart, payment popup):
    a standard loan payment at 15% APR. Pages never divide a price themselves (scripts/check-monthly.mjs). */

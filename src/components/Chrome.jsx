@@ -19,7 +19,7 @@ const fromPrice = (key) => { const c = collections[key]; const list = c ? produc
 function MenuAction({ action: [label, to], onDone, soft }) {
   const cls = soft ? "mnav-soft" : "mega-help";
   // on the booking page itself, go to its own form (one booking draft, never two forms at once); elsewhere the popup
-  if (to === "book") return <button type="button" className={cls} onClick={() => { onDone(); if (/sales-consultation/.test(window.location.hash)) document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" }); else openPopup("book"); }}>{t(label)}</button>;
+  if (to === "book") return <button type="button" className={cls} onClick={() => { onDone(); if (/sales-consultation/.test(window.location.hash + window.location.pathname)) document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" }); else openPopup("book"); }}>{t(label)}</button>;
   return <Go url={to} className={cls} onClick={onDone}>{t(label)}</Go>;
 }
 /** The picture of a menu tile: a product's photo, a store image or an icon (one style per menu). */

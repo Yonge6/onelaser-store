@@ -2036,4 +2036,8 @@ export default {
   "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "クリスマスセールは終了し、すべて通常価格に戻りました。本日の価格のレーザー機はこちらです：",
   "The Christmas sale has ended. Prices earlier in this chat may have changed.": "クリスマスセールは終了しました。このチャットの前の価格は変わっている可能性があります。",
   "Instant answers from our catalog and store info. For anything else, talk to a person.": "商品カタログとストア情報からすぐにお答えします。それ以外のご質問はスタッフにどうぞ。",
+  "None of our machines in stock right now fits all of that. Try a smaller size, or talk it through with our team.": "現在在庫のある機種には、すべての条件に合うものがありません。サイズを小さくするか、スタッフにご相談ください。",
+  "Calendar not loading, or can't find a suitable time? Call us at": "カレンダーが表示されない、または都合の良い時間がない場合はお電話ください：",
+  "Loading available dates and times\u2026": "予約可能な日時を読み込んでいます…",
+  "Times are shown in your timezone.": "時間はお住まいのタイムゾーンで表示されます。",
 };
