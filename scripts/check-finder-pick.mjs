@@ -37,6 +37,7 @@ for (const size of opts("size")) for (const work of opts("work")) for (const sho
     }
     if (/24 × 12 in\. bed/.test(p.lead)) bad.add(`${key}: lead writes the bed as 24 × 12 in.; take it from the catalog`);
     const upKey = p.up && keyOf[p.up.handle];
+    if (key === "vertigo" && upKey === "xrf" && !fitsExactly(M.xrf, SIZES[size])) bad.add(`vertigo / size ${size}: offers the XRF for flat pieces that are larger than its bed`);
     if (upKey && !M[upKey].vertical && !fits(M[upKey], SIZES[size])) bad.add(`${key} / size ${size}: suggests ${upKey}, whose bed cannot hold the piece`);
     if (upKey && byHandle[p.up.handle].priceVaries && !/from \$/.test(p.up.text)) bad.add(`${key}: upgrade to ${upKey} quotes one version's price without "from"`);
     const fume = p.notes.find((n) => /smoke indoors|filters the smoke/.test(n));
@@ -46,7 +47,9 @@ for (const size of opts("size")) for (const work of opts("work")) for (const sho
       for (const box of ["Micro", "Compact X", "Expand X-2", "Expand X-3"]) if (fume?.includes(`FiltraBox ${box}`) && box !== want?.[0]) bad.add(`${key}: names the FiltraBox ${box}, which the catalog does not match to it`);
       if (want && fume) {
         const set = byHandle[want[1]]?.variants?.find((v) => v.title === "3-Stage Filter Pack");
-        if (set && !fume.includes(`$${set.price.toLocaleString("en-US")}`)) bad.add(`${key}: fume note does not quote the 3-stage set ($${set.price})`);
+        const quoted = new RegExp(`set is \\$${set?.price.toLocaleString("en-US")}(?![\\d,])`);
+        if (set && !quoted.test(fume)) bad.add(`${key}: fume note does not quote the 3-stage set ($${set.price})`);
+        if (!fume.includes(`FiltraBox ${want[0]}`)) bad.add(`${key}: fume note does not name the FiltraBox ${want[0]}`);
       }
     }
   }

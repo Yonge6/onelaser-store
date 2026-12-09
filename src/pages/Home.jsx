@@ -24,16 +24,11 @@ const SLIDE_MS = 10000;
 
 /* Insta360's hero has "Buy now" + "Learn more", both leading to the same page. Here the second button does something else:
    a product slide adds that product to the cart (first available option, stays on the page); a series slide opens the comparison. */
+/* One button per machine slide, as the team asked: "Learn more", to the product or series page. */
 function HeroButtons({ s, tab }) {
-  const product = s.to.startsWith("/products/") ? byHandle[s.to.slice(10)] : null;
   return (
     <div className="ih-btns">
-      <Link to={s.to} className="ih-btn light" tabIndex={tab}>{s.cta ? t(s.cta) : product ? t("Buy now") : t("Shop now")}</Link>
-      {product && product.available ? (
-        <AddButton product={product} className="ih-btn ghost" drop="down" iconSize={18} />
-      ) : SHOP ? null : ( // the comparison page is not in the theme yet
-        <Link to="/compare" className="ih-btn ghost" tabIndex={tab}>{t("Compare models")}</Link>
-      )}
+      <Link to={s.to} className="ih-btn light" tabIndex={tab}>{t("Learn more")}</Link>
     </div>
   );
 }
@@ -134,7 +129,7 @@ function Hero() {
       </button>
       <div className="ih-pages">
         {heroSlides.map((s, n) => (
-          <button key={s.title} type="button" aria-label={`Slide ${n + 1}: ${s.title}`} className={n === i ? "on" : ""} onClick={() => setI(n)}>
+          <button key={s.title} type="button" aria-label={`${n + 1} / ${heroSlides.length}: ${t(s.title)}`} className={n === i ? "on" : ""} onClick={() => setI(n)}>
             <em>{t(s.title)}</em>
             <i><span style={n === i ? { animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" } : undefined} /></i>
           </button>

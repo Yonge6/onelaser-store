@@ -13,6 +13,7 @@ export default function YouTubeLoop({ id, start = 0, end, className = "", onRead
   const [hold, setHold] = useState(false); // briefly hidden again when a card is revisited, while YouTube flashes its icon
   const pausedNow = useRef(paused); // read by the message handler, which outlives renders
   const shown = useRef(false);
+  const reveal = useRef(0);
   pausedNow.current = paused;
   useEffect(() => {
     const send = (func, args = []) => ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
@@ -25,7 +26,7 @@ export default function YouTubeLoop({ id, start = 0, end, className = "", onRead
       // autoplay may start the player after the pointer has already left the card: pause it again at once
       if (info.playerState === 1 && pausedNow.current) { send("pauseVideo"); send("seekTo", [start, true]); return; }
       // shown a moment after it starts: YouTube flashes its own play icon over the first frames
-      if (info.playerState === 1 && !shown.current) { shown.current = true; setTimeout(() => { setReady(true); onReady?.(true); }, 900); }
+      if (info.playerState === 1 && !shown.current) { shown.current = true; reveal.current = setTimeout(() => { if (!pausedNow.current) { setReady(true); onReady?.(true); } else setReady(true); }, 900); }
       // the passage only: back to its start at its end, and after the video's own end
       // loop the passage, unless the card has been left meanwhile (a late message must not restart a hidden clip)
       if (!pausedNow.current && ((end && info.currentTime >= end) || info.playerState === 0)) {
@@ -34,7 +35,7 @@ export default function YouTubeLoop({ id, start = 0, end, className = "", onRead
       }
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    return () => { window.removeEventListener("message", onMessage); clearTimeout(reveal.current); };
   }, [id, start, end]);
   useEffect(() => () => onReady?.(false), []);
   // a card's clip stays loaded after the pointer leaves: it waits at the passage's start for the next visit
@@ -44,7 +45,8 @@ export default function YouTubeLoop({ id, start = 0, end, className = "", onRead
     send("playVideo");
     if (!shown.current) return undefined;
     setHold(true);
-    const timer = setTimeout(() => setHold(false), 900);
+    onReady?.(false); // the card's own "clip on" look follows onReady
+    const timer = setTimeout(() => { setHold(false); onReady?.(true); }, 900);
     return () => clearTimeout(timer);
   }, [paused]);
   const origin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
