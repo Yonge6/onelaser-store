@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { t } from "../i18n.js";
-import { asset, byHandle, frontImg, img, lockScroll, money, monthlyText, popupLink, products, useFocusTrap, isTopDialog } from "../lib.js";
+import { asset, byHandle, lockScroll, money, monthlyText, popupLink, useFocusTrap, isTopDialog } from "../lib.js";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { contact, promo, saleOn } from "../data/site.js";
 import { SHOP, CONSULT_URL, SHOP_COPY, layer } from "../shopify/shop.js";
-import { M, STEPS, rank as rankAll, roundFocus, hasRound, ready } from "./finderRules.js";
+import { M, STEPS, rank as rankAll, ready } from "./finderRules.js";
+import { pickFor } from "./finderPick.js";
 
 const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0);
 
@@ -15,15 +16,6 @@ const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price |
    current best match is named while you answer, and the card ends as a shoppable product card (reasons, price, 24-month figure,
    add to cart, buy now) instead of sending you to another page.
    The matching rules live in finderRules.js. */
-
-/** Accessories the answers call for: a rotary for round items (not for VertiGo, which has one built in) and an indoor fume filter. */
-function addOnsFor(a, key) {
-  const out = [];
-  if (hasRound(a) && key !== "vertigo") out.push(["Rotary attachment", M[key].tier === 1 ? "multi-function-rotary-axis-57-motor" : "piburn-omni-for-onelaser"]);
-  if (a.vent === "in") out.push(["Indoor fume filter", M[key].tier === 1 ? "filtrabox-micro" : "filtrabox-compact-x"]);
-  return out.filter(([, h]) => byHandle[h]);
-}
-
 
 /* Idle state of the finder preview: one photo of each machine at work (public/assets/finder-scene-*.jpg, cut to 4:3
    around the machine from the pictures of the Christmas sale page; the VertiGo one keeps its owner in the frame).
@@ -77,13 +69,13 @@ const CONFETTI = Array.from({ length: 64 }, (_, i) => {
   };
 });
 
-/* Warm the browser cache with every machine's front picture (preview and result sizes) once the finder is on the page,
-   so the "best match" picture swaps instantly while the visitor answers instead of popping in late. */
+/* Warm the browser cache with the four scene photos the result stage uses once the finder is on the page,
+   so the pick appears at once instead of popping in late. */
 let warmed = false;
 const warmFronts = () => {
   if (warmed || typeof Image === "undefined") return;
   warmed = true;
-  const go = () => products.filter((p) => p.kind === "machine").forEach((p) => [600, 900].forEach((w) => { const i = new Image(); i.decoding = "async"; i.src = img(frontImg(p), w); }));
+  const go = () => Object.values(SCENE).forEach((f) => { const i = new Image(); i.decoding = "async"; i.src = asset(f); });
   (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(go);
 };
 
@@ -92,6 +84,9 @@ const warmFronts = () => {
 export function goToFinder() {
   window.dispatchEvent(new Event("onelaser:finder-open"));
 }
+
+/* The pick is shown in its scene photo (the same pictures as the home product cards), not as a cut-out. */
+const SCENE = { xrf: "home-product-xrf-scene.webp", cobra: "home-product-cobra-scene.webp", hydra: "home-product-hydra-gen2-scene.webp", vertigo: "home-product-vertigo-scene.webp" };
 
 export default function FinderCard({ modal = false }) {
   useEffect(warmFronts, []);
@@ -186,7 +181,7 @@ export default function FinderCard({ modal = false }) {
           <p className="fx-foot">
             <button type="button" onClick={() => edit(STEPS.length - 1)}>← {t("Change answers")}</button>
             <button type="button" onClick={reset}>↺ {t("Start over")}</button>
-            <button type="button" onClick={reveal}>{t("Specs and good to know")} ↓</button>
+            <button type="button" onClick={reveal}>{t("Why it fits and good to know")} ↓</button>
           </p>
         </div>
         {/* the reveal: the picked machine rises onto the stage, a laser line sweeps it once and a few sparks burst out */}
@@ -194,7 +189,7 @@ export default function FinderCard({ modal = false }) {
           <span className="fx-pick-chip"><Icon name="sparkle" size={14} />{t("Picked for you")}</span>
           <span className="fx-burst"><b className="fx-flash" />{CONFETTI.map((c, i) => <i key={i} className={c.k} style={c.v} />)}</span>
           <span className="fx-scan" />
-          <img src={img(frontImg(top), 900)} alt="" />
+          <img src={asset(SCENE[ranked[0].key.replace(/\d+$/, "")])} alt="" className={`fx-scene ${ranked[0].key.replace(/\d+$/, "")}`} />
         </Link>
         {slot && createPortal(<FinderResult answers={answers} ranked={ranked} />, slot)}
         {leadDialog}
@@ -249,9 +244,7 @@ export default function FinderCard({ modal = false }) {
   );
 }
 
-const SIZE_TEXT = { s: "12 × 12 in.", m: "24 × 12 in.", l: "36 × 24 in.", xl: "51 × 35 in.", xxl: "63 × 39 in." };
 const fill = (str, vars) => Object.entries(vars).reduce((out, [k, v]) => out.replace(`{${k}}`, v), str);
-const RF_WARRANTY = ["xrf", "hydra7", "hydra9", "hydra13", "hydra16"];
 
 /** What the visitor told the finder, as question → answer lines (shown on the result and sent with a lead). */
 function summary(answers) {
@@ -261,30 +254,6 @@ function summary(answers) {
     if (!ids.length) return null;
     return { n, q: s.title, label: s.label, a: ids.map((id) => s.options.find((o) => o[0] === id)?.[1]).filter(Boolean) };
   }).filter(Boolean);
-}
-
-/** "Good to know": plain notes built only from catalog facts (work areas, prices, accessories) and the published warranty. */
-function notesFor(answers, key, product) {
-  const out = [];
-  const mats = answers.material || [];
-  const round = mats.includes("drinkware") || answers.round === "some" || answers.round === "most";
-  const area = product.specs?.["Work area"];
-  if (answers.size && key !== "vertigo" && area) out.push(fill(t("Your largest piece (up to {size}) fits inside its {area} work area."), { size: SIZE_TEXT[answers.size], area }));
-  if (round && key === "vertigo") out.push(fill(t("The rotary is built in: {range}."), { range: product.specs?.["Key capability"] || "" }));
-  if (key === "vertigo" && byHandle[M.xrf.handle]) out.push(fill(t("VertiGo only engraves round items. For flat pieces like signs or coasters, pair it with a flatbed such as the {name} ({price})."), { name: byHandle[M.xrf.handle].name, price: money(byHandle[M.xrf.handle].price) }));
-  addOnsFor(answers, key).forEach(([label, h]) => {
-    const a = { ...byHandle[h], name: byHandle[h].name.split(/ [–-] /)[0] };
-    if (label === "Rotary attachment") out.push(fill(t("Round items need a rotary, sold separately: {name} ({price})."), { name: a.name, price: money(a.price) }));
-    else out.push(fill(t("No outside vent? The {name} ({price}) is the indoor fume filter we pair with it."), { name: a.name, price: money(a.price) }));
-  });
-  if (roundFocus(answers) && key !== "vertigo" && byHandle[M.vertigo.handle]) {
-    const v = byHandle[M.vertigo.handle];
-    out.push(fill(t("Mostly tumblers? {name} ({price}) has a vertical rotary built in."), { name: v.name, price: money(v.price) }));
-  }
-  const family = Object.entries(M).filter(([k, m]) => k.replace(/\d+$/, "") === key.replace(/\d+$/, "") && m.w > M[key].w).sort((x, y) => x[1].w - y[1].w)[0];
-  const bigger = family && byHandle[family[1].handle];
-  if (bigger) out.push(fill(t("Room to grow: the {name} ({area}) is {price}."), { name: bigger.name, area: bigger.specs?.["Work area"] || "", price: money(bigger.price) }));
-  return out;
 }
 
 const BUDGETS = ["Under $3k", "$3k–$5k", "$5k–$10k", "$10k+"];
@@ -375,44 +344,37 @@ export function LeadDialog({ mode = "quote", product, lines = [], onClose }) {
   );
 }
 
-/** Full-width result under the product grid, after the result panel of the thunderlaserusa.com finder:
-    our pick with why it fits, key specs, good-to-know notes, warranty, then buy and lead buttons. */
+/** Full-width result under the product grid, after the "Our pick for you" panel of the thunderlaserusa.com finder:
+    what the pick is, the line written for these answers, a detailed "Good to know" list, one "what else" box and the
+    warranty. No spec table (the product page has it). The texts are built in finderPick.js. */
 function FinderResult({ answers, ranked }) {
   const [lead, setLead] = useState(null);
-  // Details under the result card: the pick itself (photo, price, buttons) is shown once, in the card above.
   const key = ranked[0].key;
   const top = byHandle[M[key].handle];
   const alt = ranked[1] && byHandle[M[ranked[1].key].handle];
   const lines = summary(answers);
-  const notes = notesFor(answers, key, top);
-  const specs = ["Laser source", "Work area", "Max engraving speed", "Acceleration"].filter((k) => top.specs?.[k]);
+  const pick = pickFor(answers, key, alt);
   return (
-    <section className="fr" aria-label={t("Specs and good to know")}>
-      <div className="fr-card">
-        <div className="fr-col">
-          <h3>{fill(t("{name} at a glance"), { name: top.name })}</h3>
-          <dl className="fr-specs">{specs.map((k) => <div key={k}><dt>{t(k)}</dt><dd>{top.specs[k]}</dd></div>)}</dl>
-          <p className="fr-warranty">
-            <Icon name="shield" size={16} />
-            {RF_WARRANTY.includes(key) ? t("3-2-1 warranty: 3-year mechanical, 2-year electrical and 1-year optics.") : t("Covered by the official OneLaser warranty policy.")} {t("U.S.-based support from laser engineers.")}
-          </p>
-          <Link to={`/products/${top.handle}`} className="fr-link">{t("See full specs and reviews")} ›</Link>
-        </div>
-        <div className="fr-col">
-          {notes.length > 0 && (
-            <>
-              <h3>{t("Good to know")}</h3>
-              <ul className="fr-notes">{notes.map((n) => <li key={n}>{n}</li>)}</ul>
-            </>
-          )}
-          {alt && (
-            <Link to={`/products/${alt.handle}`} className="fr-alt">
-              <img src={img(frontImg(alt), 300)} alt="" loading="lazy" />
-              <span><em>{t("Also worth a look")}</em><b>{alt.name}</b><i>{money(alt.price)}</i></span>
-              <Icon name="chevron" size={16} />
-            </Link>
-          )}
-        </div>
+    <section className="fr" aria-label={t("Why it fits and good to know")}>
+      <div className="fr-pick">
+        <p className="fr-kicker">{t("Our pick for you")}</p>
+        <h3 className="fr-title"><Link to={`/products/${top.handle}`}>{pick.title}</Link></h3>
+        <p className="fr-from">{pick.from}</p>
+        <p className="fr-lede">{pick.lead}</p>
+        {pick.fit && <p className="fr-fit">{pick.fit}</p>}
+        {pick.notes.length > 0 && (
+          <div className="fr-know">
+            <h4>{t("Good to know")}</h4>
+            <ul>{pick.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+          </div>
+        )}
+        {pick.up && (
+          <Link to={`/products/${pick.up.handle}`} className="fr-up">
+            <span><b>{pick.up.head}</b> {pick.up.text}</span>
+            <Icon name="chevron" size={16} />
+          </Link>
+        )}
+        <p className="fr-fine">{pick.fine}</p>
       </div>
       <div className="fr-lead">
         <div>

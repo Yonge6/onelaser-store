@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { cardVideo, contact, footer, heroSlides, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, shortSlogans } from "../data/site.js";
+import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, shortSlogans } from "../data/site.js";
 import { AddButton, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
+import YouTubeLoop from "../components/YouTubeLoop.jsx";
 import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
 
 /* A page has one main heading. In the preview each slide title is one (only one slide shows at a time); inside the theme
@@ -37,8 +38,9 @@ function HeroButtons({ s, tab }) {
   );
 }
 
-/** Background clip for a hero slide: loads and plays only while its slide is showing, rewinds when it leaves. */
-function HeroVideo({ src, poster, active }) {
+/** Background clip for a hero slide: loads and plays only while its slide is showing, rewinds when it leaves. With start/end
+    it plays only that passage of the video, over and over. */
+function HeroVideo({ src, poster, active, start = 0, end }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -46,38 +48,19 @@ function HeroVideo({ src, poster, active }) {
     const v = ref.current;
     if (!v || still) return;
     if (active) v.play().catch(() => {});
-    else { v.pause(); try { v.currentTime = 0; } catch { /* not loaded yet */ } }
+    else { v.pause(); try { v.currentTime = start; } catch { /* not loaded yet */ } }
   }, [active, still]);
   if (still) return null;
-  return <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? src : undefined} poster={poster} muted loop playsInline preload="none" onPlaying={() => setReady(true)} aria-hidden="true" />;
+  const again = (e) => { const v = e.currentTarget; if ((end && v.currentTime >= end) || v.currentTime < start - 0.5) v.currentTime = start; };
+  return <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? (start ? `${src}#t=${start}` : src) : undefined} poster={poster} muted loop playsInline preload="none" onPlaying={() => setReady(true)} onTimeUpdate={start || end ? again : undefined} aria-hidden="true" />;
 }
 
-/** Muted YouTube clip over a hero slide. The frame stays invisible until the player itself reports "playing" (state 1) through the
-    IFrame API messages, so a blocked or sign-in-walled player never shows; the slide's own video or image stays in view instead. */
-function HeroYouTube({ id, start = 0, active }) {
-  const ref = useRef(null);
-  const [playing, setPlaying] = useState(false);
+/** Muted YouTube clip over a hero slide: one passage of the video (start → end) on a loop, shown only once the player
+    reports that it is really playing, so a blocked or sign-in-walled player never shows (YouTubeLoop). */
+function HeroYouTube({ id, start, end, active }) {
   const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  useEffect(() => {
-    if (!active) { setPlaying(false); return undefined; }
-    const onMessage = (e) => {
-      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname) || e.source !== ref.current?.contentWindow) return;
-      let data;
-      try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
-      const state = data?.info?.playerState;
-      if (state === 1) setPlaying(true);
-    };
-    window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
-  }, [active]);
   if (still || !active) return null;
-  const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&start=${start}&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
-  const listen = () => ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
-  return (
-    <div className={`ih-yt${playing ? " ready" : ""}`} aria-hidden="true">
-      <iframe ref={ref} src={src} title="" tabIndex={-1} allow="autoplay; encrypted-media" onLoad={() => { listen(); setTimeout(listen, 600); setTimeout(listen, 1500); }} />
-    </div>
-  );
+  return <YouTubeLoop id={id} start={start} end={end} className="ih-yt" />;
 }
 
 /** A slide that is one finished banner picture with its text in it (the store's campaign banner): shown whole, as one link.
@@ -131,8 +114,8 @@ function Hero() {
           {s.banner ? <HeroBanner s={s} tab={n === i ? 0 : -1} /> : (
             <>
               <img src={pic(s.image)} alt="" />
-              {s.video && <HeroVideo src={pic(s.video)} poster={pic(s.image)} active={n === i && seen} />}
-              {s.youtube && <HeroYouTube id={s.youtube} start={s.start} active={n === i && seen} />}
+              {s.video && <HeroVideo src={pic(s.video)} start={s.videoStart} end={s.videoEnd} poster={pic(s.image)} active={n === i && seen} />}
+              {s.youtube && <HeroYouTube id={s.youtube} start={s.start} end={s.end} active={n === i && seen} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
                 <SlideTitle>{t(s.title)}</SlideTitle>
@@ -170,7 +153,8 @@ function Hero() {
 /* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the card turns dark, the clip
    shows the machine itself, and the card's words and buttons stay on top, in white. A tall clip fills the whole card;
    a wide one runs as a band across it ("band"), so the machine is not cut off at the sides. A clip is a passage of a
-   longer video: it starts at "start", starts over at "end", and may run slower ("rate"). Only with a mouse: a phone has
+   longer video: it starts at "start", starts over at "end", and may run slower ("rate"). A YouTube clip ("youtube")
+   plays the same way through YouTubeLoop and waits at its start between visits. Only with a mouse: a phone has
    no pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who
    asked for less motion or less data. When the pointer leaves, the card is as it was. */
 const canHoverPlay = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
@@ -196,7 +180,9 @@ function useHoverClip(clip) {
   return {
     cls: `${clip.band ? " clip-band" : ""}${playing && over ? " clip-on" : ""}`,
     card: { onMouseEnter: enter, onMouseLeave: leave },
-    clip: armed ? <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} /> : null,
+    clip: !armed ? null : clip.youtube
+      ? <YouTubeLoop id={clip.youtube} start={start} end={clip.end} paused={!over} onReady={setPlaying} className="ih-card-clip ih-card-yt" />
+      : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} />,
   };
 }
 
@@ -516,7 +502,7 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
   } else {
     body = (
       <>
-        <div className="tdlg-video"><iframe key={clip[0]} src={`https://www.youtube-nocookie.com/embed/${clip[0]}?autoplay=1&rel=0`} title={clip[2]} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /></div>
+        <div className="tdlg-video"><iframe key={clip[0]} src={`https://www.youtube-nocookie.com/embed/${clip[0]}?autoplay=1&rel=0${CLIP_START[clip[0]] ? `&start=${CLIP_START[clip[0]]}` : ""}`} title={clip[2]} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /></div>
         <Head title={t(clip[2])} />
         <ul className="tdlg-clips">
           {PRESS.map((c) => (
@@ -548,7 +534,9 @@ const PRESS = [
   ["waBw5gDMPIM", "Conference", "Hands-on at the Next Level Maker Conference"],
 ];
 const BRAND_FILM = ["_dv0xXmHSiA", "Engineered in the USA: What Makes OneLaser Different"];
-const embed = (id, title) => <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />;
+// where a clip starts when it plays: past the intro of the TV feature, at OneLaser's booth in the trade-show video
+const CLIP_START = { seseyuxIZt4: 3, KAtO7_wkmMk: 353 };
+const embed = (id, title) => <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${CLIP_START[id] ? `&start=${CLIP_START[id]}` : ""}`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />;
 /* Video wall: one large player and a list of OneLaser's own clips (brand film, TV, news, trade show, conference).
    Picking a clip loads it into the player and plays it there; nothing leaves the page. */
 const CLIPS = [[BRAND_FILM[0], "Brand film", "What makes OneLaser different"], ...PRESS];
@@ -591,6 +579,84 @@ function Credibility() {
 }
 
 /** "Read all reviews": the Trustpilot profile figures and a selection of reviews in a dialog, so the visitor stays on the page. */
+/* Owners band: a full-width dark band of owners' videos, one tall card each (a frame from inside the video, the owner,
+   the machine, what they make). A card plays its video in a dialog; arrows and drag scroll the row (ownerVideos). */
+function OwnerReel() {
+  const row = useDragScroll();
+  const slide = (dir) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.8, behavior: "smooth" });
+  const [video, setVideo] = useState(null);
+  const box = useRef(null);
+  useFocusTrap(box, !!video);
+  useEffect(() => {
+    if (!video) return undefined;
+    const unlock = lockScroll();
+    const close = (e) => e.key === "Escape" && isTopDialog(box.current) && setVideo(null);
+    window.addEventListener("keydown", close);
+    return () => { unlock(); window.removeEventListener("keydown", close); };
+  }, [video]);
+  return (
+    <section className="ih-block iown">
+      <div className="ih-wrap iown-head">
+        <div>
+          <p className="ist-kicker">{t("Straight from owners")}</p>
+          <h2 className="ih-h2">{t("Watch owners put OneLaser to work.")}</h2>
+          <p className="iown-sub">{t("Car interiors, wooden maps, pottery and hat patches. Owners show what they make and how the machine fits in.")}</p>
+        </div>
+        <div className="ih-arrows iown-arrows">
+          <button type="button" aria-label={t("Previous")} onClick={() => slide(-1)}><Icon name="chevron" size={16} /></button>
+          <button type="button" aria-label={t("Next")} onClick={() => slide(1)}><Icon name="chevron" size={16} /></button>
+        </div>
+      </div>
+      <ul className="ih-scroller iown-row" ref={row}>
+        {ownerVideos.map((v) => (
+          <li key={v.id}>
+            <button type="button" className="iown-card" onClick={() => setVideo(v)} aria-label={`${t("Play video")}: ${t(v.who)}, ${t(v.what)}`}>
+              <img src={`https://i.ytimg.com/vi/${v.id}/${v.frame}.jpg`} onError={(e) => thumbFallback(e, v.id)} alt="" loading="lazy" style={{ objectPosition: `${v.pos} 0` }} />
+              <span className="iown-tag">{t(v.machine)}</span>
+              <span className="iown-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+              <span className="iown-text"><b>{t(v.who)}</b>{v.where && <small>{v.where}</small>}<em>{t(v.what)}</em></span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {video && (
+        <div ref={box} className="is-modal" role="dialog" aria-modal="true" aria-label={t(video.who)} onClick={() => setVideo(null)}>
+          <button type="button" aria-label={t("Close video")}>×</button>
+          <div onClick={(e) => e.stopPropagation()}>
+            <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0${video.start ? `&start=${video.start}` : ""}`} title={t(video.who)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* Built to last: what keeps a OneLaser running for years. A big machine picture, four points, then three close-ups
+   with captions (buildQuality). */
+function BuildQuality() {
+  const { machine, points, details } = buildQuality;
+  return (
+    <section className="ih-block ibq">
+      <div className="ih-wrap">
+        <p className="ist-kicker">{t("Built to last")}</p>
+        <h2 className="ih-h2 ibq-h">{t("Built for the long haul.")}<br /><span>{t("Year one and every year after.")}</span></h2>
+        <p className="ibq-sub">{t("Every OneLaser is built around a long-life laser source, a rigid frame and safety sensors, so it keeps working through your busiest seasons.")}</p>
+        <div className="ibq-machine"><img src={asset(machine)} alt={t("OneLaser Hydra 16 Gen2")} loading="lazy" /></div>
+        <ul className="ibq-points">
+          {points.map(([icon, head, text]) => (
+            <li key={head}><Icon name={icon} size={26} /><b>{t(head)}</b><p>{t(text)}</p></li>
+          ))}
+        </ul>
+        <ul className="ibq-details">
+          {details.map(([src, head, text]) => (
+            <li key={head}><figure><img src={img(src, 900)} alt="" loading="lazy" /><figcaption><b>{t(head)}</b>{t(text)}</figcaption></figure></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function ReviewsDialog({ onClose }) {
   const box = useRef(null);
   useFocusTrap(box);
@@ -709,7 +775,11 @@ export default function Home() {
       <ProductBlock />
 
 
+      <BuildQuality />
+
       <Credibility />
+
+      <OwnerReel />
 
       {/* Owners: real words on top, what they make below */}
       <section className="ih-block irv iowners">

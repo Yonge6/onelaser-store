@@ -1,0 +1,43 @@
+import { useEffect, useRef, useState } from "react";
+
+/* A muted, chrome-less YouTube player that plays one passage of a video (start → end, in seconds) over and over, for
+   the home hero and the product cards. It tells its parent when frames are really coming (onReady): YouTube shows a
+   "sign in to confirm" wall or an error to some visitors, and those visitors keep the picture underneath.
+   Our videos have captions burnt into their lower part, so the frame is drawn larger than its box and lifted (CSS
+   .ytl), which keeps the captions and YouTube's own title bar out of sight. */
+const YT_HOST = /(^|\.)youtube(-nocookie)?\.com$/;
+
+export default function YouTubeLoop({ id, start = 0, end, className = "", onReady, paused = false }) {
+  const ref = useRef(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const send = (func, args = []) => ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    const onMessage = (e) => {
+      if (e.source !== ref.current?.contentWindow) return;
+      try { if (!YT_HOST.test(new URL(e.origin).hostname)) return; } catch { return; }
+      let data;
+      try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+      const info = data?.info || {};
+      if (info.playerState === 1) { setReady(true); onReady?.(true); }
+      // the passage only: back to its start at its end, and after the video's own end
+      if ((end && info.currentTime >= end) || info.playerState === 0) { send("seekTo", [start, true]); send("playVideo"); }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [id, start, end]);
+  useEffect(() => () => onReady?.(false), []);
+  // a card's clip stays loaded after the pointer leaves: it waits at the passage's start for the next visit
+  useEffect(() => {
+    const send = (func, args = []) => ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    if (paused) { send("pauseVideo"); send("seekTo", [start, true]); } else send("playVideo");
+  }, [paused]);
+  const origin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
+  const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&start=${Math.floor(start)}&playsinline=1&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&enablejsapi=1&origin=${origin}`;
+  // ask the player to report its state and time; it only starts talking after this, so ask again while it loads
+  const listen = () => ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+  return (
+    <div className={`ytl${ready ? " ready" : ""}${className ? ` ${className}` : ""}`} aria-hidden="true">
+      <iframe ref={ref} src={src} title="" tabIndex={-1} allow="autoplay; encrypted-media" onLoad={() => { listen(); setTimeout(listen, 600); setTimeout(listen, 1500); }} />
+    </div>
+  );
+}

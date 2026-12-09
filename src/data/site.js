@@ -146,15 +146,16 @@ export const homeStandard = {
 
 // Hero slides. `video` plays muted and looped behind the copy, like the hero on insta360.com; `image` shows first and is the fallback.
 // `video` is either a full URL or a file name in public/assets (e.g. "hero-xrf.mp4": 10-20 s, 1920x1080 or 1280x720, H.264, no audio,
-// under ~4 MB). `youtube` + `start` (optional) adds a muted YouTube embed on top; it is revealed only after YouTube reports that it
-// is really playing, because YouTube shows a "sign in to confirm" wall to some visitors. Those visitors keep seeing `video`/`image`.
-// TODO(team): supply source files for Hydra Gen2 and VertiGo so these two do not depend on YouTube.
+// under ~4 MB). `youtube` + `start`/`end` plays that passage of a OneLaser YouTube video on a loop on top (the passages show the
+// machine itself); it is revealed only after YouTube reports that it is really playing, because YouTube shows a "sign in to
+// confirm" wall to some visitors. Those visitors keep seeing `video` (its passage `videoStart`–`videoEnd`, from the store's own
+// video library: the XRF on its stand, the Cobra 10 in a workshop) or `image`.
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
-  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "Fine detail, desktop size", title: "XRF 38W", text: bf ? "Desktop RF laser, now $1,000 off." : "All-in-one RF desktop laser for fast, detailed engraving.", image: "home-hero-xrf.jpg", video: "https://cdn.shopify.com/videos/c/vp/83a53061dc8c49e1a386ab106791b6a7/83a53061dc8c49e1a386ab106791b6a7.HD-720p-1.6Mbps-100665744.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
-  { eyebrow: "Built for daily production", title: "Hydra Gen2", text: "70W RF or RF + glass-tube hybrid, built to run every day.", image: "home-product-hydra-gen2-scene.webp", youtube: "HdP62cQVzs0", start: 8, video: "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4?v=0", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cutting on a budget", title: "Cobra Series", text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", video: "https://www.1laser.com/cdn/shop/videos/c/vp/3c358b3af0db43979541e8293ed489ce/3c358b3af0db43979541e8293ed489ce.HD-1080p-7.2Mbps-81776550.mp4?v=0", to: "/collections/cobra-series", dark: true },
-  { eyebrow: "Built for drinkware", title: "VertiGo", text: "Tumblers stand upright. The rotary is built in.", image: "home-product-vertigo-scene.webp", youtube: "CwMCGw1aPTA", start: 15, to: "/products/vertigo-vertical-laser-engraver", dark: true },
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "Fine detail, desktop size", title: "XRF 38W", text: bf ? "Desktop RF laser, now $1,000 off." : "All-in-one RF desktop laser for fast, detailed engraving.", image: "home-hero-xrf.jpg", youtube: "jNaj50MkKiE", start: 390, end: 399, video: "https://cdn.shopify.com/videos/c/vp/b088962da7e74211a93a31f572f7891a/b088962da7e74211a93a31f572f7891a.HD-720p-1.6Mbps-56265333.mp4", videoStart: 101.5, videoEnd: 114, to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
+  { eyebrow: "Built for daily production", title: "Hydra Gen2", text: "70W RF or RF + glass-tube hybrid, built to run every day.", image: "home-product-hydra-gen2-scene.webp", youtube: "HdP62cQVzs0", start: 224, end: 238, video: "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4?v=0", to: "/collections/hydra-gen2", dark: true },
+  { eyebrow: "Cutting on a budget", title: "Cobra Series", text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", youtube: "F1ZJvoeANgk", start: 0, end: 9.5, video: "https://cdn.shopify.com/videos/c/vp/07988679186d42fbb901c0a8ded692fb/07988679186d42fbb901c0a8ded692fb.HD-720p-4.5Mbps-78133114.mp4", videoEnd: 8.3, to: "/collections/cobra-series", dark: true },
+  { eyebrow: "Built for drinkware", title: "VertiGo", text: "Tumblers stand upright. The rotary is built in.", image: "home-product-vertigo-scene.webp", youtube: "CwMCGw1aPTA", start: 7, end: 11.9, to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 
 export const categoryRail = [
@@ -236,23 +237,18 @@ export const homeTabs = [
   { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
-/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Every clip shows
-   the machine from outside. They are passages of 480p videos in the store's own library (start and end in seconds):
-   - XRF: the machine on its stand, lid opened and drawer pulled out ("OneLaser XRF Full Overview", 101.5-114 s);
-   - Hydra Gen2: the opening of the product film, the whole machine seen from its rear corner and turning see-through,
-     at half speed (0-2.5 s); the library has no front view of it on film, and the film's own caption stays in view;
-   - Cobra: the Cobra 10 in a workshop, from the TV spot (0-8.3 s);
-   - VertiGo: the machine on a trade-show table with a tumbler inside, its name on the door ("Vertigo Test 41",
-     14.2-23.1 s: the passage between the shots that show visitors).
-   "band" marks a wide clip, shown as a band across the card with "pos" as its object-position; a tall clip fills the
-   card. An end leaves a quarter second before the cut, because the player reports its time only that often.
-   The previous models have no clip and keep their picture. */
-const CLIP = (id, file, more) => ({ src: `https://cdn.shopify.com/videos/c/vp/${id}/${id}.${file}.mp4`, ...more });
+/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Every clip is a
+   passage (start → end, in seconds) of a video on the OneLaser YouTube channel that shows the machine from outside:
+   - XRF: the whole machine from the front, lid down, in a reviewer's shop (jNaj50MkKiE);
+   - Hydra Gen2: the Hydra 9 in an owner's garage, front and side (HhpgAgg2ZCs);
+   - Cobra: the Cobra 10 at our showroom, lid opened, with the logo wall behind (UxN-bVOpAKg);
+   - VertiGo: the machine at a trade show, engraving behind its door (CwMCGw1aPTA).
+   "band" marks a wide clip, shown as a band across the card. The previous models have no clip and keep their picture. */
 const CLIPS = {
-  xrf: CLIP("b088962da7e74211a93a31f572f7891a", "SD-480p-0.9Mbps-56265333", { start: 101.5, end: 114, band: true, pos: "0% 50%" }),
-  hydraGen2: CLIP("3977d55943864ca0a399b0baf55908c6", "SD-480p-1.2Mbps-97794816", { end: 2.5, rate: 0.5, band: true, pos: "100% 50%" }),
-  cobra: CLIP("07988679186d42fbb901c0a8ded692fb", "SD-480p-1.5Mbps-78133114", { end: 8.3, band: true, pos: "25% 50%" }),
-  vertigo: CLIP("b6b75ea0313742c3ad5ead0cff66d302", "SD-480p-0.9Mbps-51780707", { start: 14.2, end: 23.1 }),
+  xrf: { youtube: "jNaj50MkKiE", start: 390, end: 399, band: true },
+  hydraGen2: { youtube: "HhpgAgg2ZCs", start: 12, end: 15.8, band: true },
+  cobra: { youtube: "UxN-bVOpAKg", start: 124, end: 136, band: true },
+  vertigo: { youtube: "CwMCGw1aPTA", start: 17, end: 19.9, band: true },
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
@@ -436,5 +432,38 @@ export const homeAmbition = {
         ["-Xmny42Ubmo", "What's Inside the ONELASER XRF?", "OneLaser", "How it works", "XRF"],
       ],
     },
+  ],
+};
+
+/* Home "owners" band (Home.jsx, OwnerReel): owners' own videos on the OneLaser channel and owners' channels. Each card
+   shows a frame from inside the video (`frame`: YouTube's automatic stills maxres1–3, which carry no title text), the
+   owner, the machine and what they make; a click plays the video in a dialog from `start`. `pos` places the frame in
+   the tall card. Names, places and machines are the ones the videos themselves give. */
+export const ownerVideos = [
+  { id: "vf5KO_kGgmU", start: 25, frame: "maxres2", pos: "62%", who: "Stitchcraft Interiors", where: "Corona, CA", machine: "Hydra Gen2", what: "Custom car interiors, from the Fast & Furious Supra to today's builds" },
+  { id: "HdP62cQVzs0", frame: "maxres3", pos: "55%", who: "Nate Dittmar", where: "Minneapolis, MN", machine: "Hydra 16", what: "Layered wooden maps for his retail partners" },
+  { id: "RxgWwJg5kAk", frame: "maxres3", pos: "68%", who: "Holly Whiteside", where: "Oceano, CA", machine: "OneLaser", what: "Crafts and gifts, made alongside her nursing job" },
+  { id: "Fqtlsk_NsKM", frame: "maxres1", pos: "55%", who: "A pottery studio", where: "", machine: "Hydra 13", what: "An honest review from a pottery studio owner" },
+  { id: "HhpgAgg2ZCs", frame: "maxres1", pos: "50%", who: "D Miller Designs", where: "Temecula, CA", machine: "Hydra", what: "A year of daily jobs after moving up from diode lasers" },
+  { id: "UxN-bVOpAKg", frame: "maxres2", pos: "30%", who: "A Navy veteran and laser tester", where: "", machine: "Cobra 10", what: "Why he chose the Cobra after 10 years of testing lasers" },
+  { id: "fdmr7l_crhI", frame: "maxres2", pos: "40%", who: "ESENTL LASERHYDE", where: "", machine: "Cobra 10 and XRF", what: "Leatherette hat patches, from design to finished cap" },
+  { id: "mUyYcwdeC1g", frame: "maxres3", pos: "50%", who: "Ash & Ember Woodshop", where: "", machine: "Hydra 9", what: "One year of woodshop work on the Hydra 9" },
+  { id: "sJx0-QZcXWo", frame: "maxres3", pos: "42%", who: "Rise N Grind Workshop", where: "", machine: "Hydra 9", what: "Setting up a Hydra 9, start to finish" },
+];
+
+/* Home "built to last" block (Home.jsx, BuildQuality): what keeps a OneLaser running, from the product pages' own facts. */
+const SHOP_FILE = (name) => `https://cdn.shopify.com/s/files/1/0747/8748/7778/files/${name}`;
+export const buildQuality = {
+  machine: "front/hydra-16-gen2-front.webp",
+  points: [
+    ["clock", "RF source rated for up to 30,000 hours", "The air-cooled RF tube in XRF, Hydra Gen2 and VertiGo needs no chiller or water lines, and lasts far longer than a glass tube."],
+    ["target", "A frame that holds its precision", "Cobra's gantry is extruded aerospace-grade aluminum, and its ball-screw Z axis returns to the same height within ±0.01 mm."],
+    ["shield", "Sensors that protect the machine", "Hydra Gen2 watches lens and rail temperature, warns you early and cuts the laser output to help prevent damage."],
+    ["headset", "Warranty and U.S. support", "Up to 3 years on mechanical parts, and U.S.-based laser engineers when you need help."],
+  ],
+  details: [
+    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp"), "Hydra Gen2 autofocus and red dot", "Autofocus and a red-dot pointer take the guesswork out of every setup."],
+    [SHOP_FILE("lQLPKdCDvZGk4knNArzNBJywNPs0LLukb2EJpQlShJ3ZAA_1180_700.png"), "Cobra ball-screw Z axis", "The Z axis rides on a precision ball screw, so the focus height stays true on every layer."],
+    [SHOP_FILE("lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png"), "Cobra aluminum gantry", "One extruded aerospace-grade piece, tested for noise and vibration and steady even at high speeds."],
   ],
 };

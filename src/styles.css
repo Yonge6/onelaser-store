@@ -1133,7 +1133,7 @@ ul { list-style: none; }
 .ih-yt { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .9s ease; pointer-events: none; container-type: size; }
 .ih-yt.ready { opacity: 1; }
 /* 16:9 frame sized to cover the hero, 18% oversize so YouTube's title and logo fall outside the visible area */
-.ih-yt iframe { position: absolute; left: 50%; top: 50%; width: max(118cqw, calc(118cqh * 16 / 9)); height: max(118cqh, calc(118cqw * 9 / 16)); transform: translate(-50%, -50%); border: 0; }
+/* the hero's YouTube passage uses the shared .ytl frame (below): drawn larger than the hero and anchored low, so burnt-in captions stay out of view */
 .ih-slide-copy > * { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .ih-slide.on .ih-slide-copy > * { opacity: 1; transform: none; }
 .ih-slide.on .ih-slide-copy > :nth-child(2) { transition-delay: .08s; }
@@ -5398,3 +5398,127 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 @media (max-width: 860px) { .ih-pic-slide { padding-top: 49px; } }
 /* the action button of a menu's last column may need two lines (long labels, other languages) */
 .mega-more .mega-help { height: auto; min-height: 48px; padding: 12px 14px; line-height: 22px; display: grid; place-items: center; text-align: center; }
+
+/* ===== Finder pick: scene photo on the stage (same pictures as the home product cards) ===== */
+.fx-done .fx-stage { padding: 0; min-height: 360px; background: #e9edf2; }
+.fx-done .fx-stage::after { display: none; }
+.fx-done .fx-stage img.fx-scene { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; filter: none; transform: none; animation: fx-scene-in .9s cubic-bezier(.2, .8, .2, 1) .05s both; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.fx-done .fx-stage:hover img.fx-scene { transform: scale(1.03); }
+.fx-stage img.fx-scene.xrf { object-position: 72% 50%; }
+.fx-stage img.fx-scene.cobra { object-position: 64% 50%; }
+.fx-stage img.fx-scene.hydra { object-position: 74% 50%; }
+.fx-stage img.fx-scene.vertigo { object-position: 80% 50%; }
+@keyframes fx-scene-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .fx-done .fx-stage { min-height: 0; height: 240px; padding: 0; }
+  .fx-done .fx-stage img.fx-scene { width: 100%; max-height: none; }
+  .fx-stage img.fx-scene { object-position: 60% 45% !important; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-done .fx-stage img.fx-scene { animation: none; } }
+
+/* ===== Finder result: "Our pick for you" (after the result panel on thunderlaserusa.com) ===== */
+.fr-pick { padding: 36px 40px 30px; border-radius: 24px; background: #12161d; color: #d7dbe2; box-shadow: 0 24px 60px -36px rgba(15, 23, 42, .55); }
+.fr-pick .fr-kicker { font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb48f; }
+.fr-title { margin-top: 10px; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+.fr-title a:hover { color: #ffd3bf; }
+.fr-from { margin-top: 6px; font-size: 20px; line-height: 28px; font-weight: 700; color: #ffb48f; }
+.fr-pick .fr-lede { margin-top: 14px; max-width: 820px; font-size: 16px; line-height: 26px; color: #c3c8d1; }
+.fr-fit { margin-top: 12px; max-width: 820px; font-size: 16px; line-height: 26px; font-weight: 600; color: #fff; }
+.fr-know { margin-top: 22px; padding: 20px 24px; border-radius: 16px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.fr-know h4 { font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #ffb48f; }
+.fr-know ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 36px; }
+.fr-know li { position: relative; padding-left: 16px; font-size: 15px; line-height: 23px; color: #dfe3e9; }
+.fr-know li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #ffb48f; }
+.fr-up { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); font-size: 15px; line-height: 23px; color: #dfe3e9; transition: background .2s ease; }
+.fr-up b { color: #fff; font-weight: 700; }
+.fr-up svg { flex: none; color: #8f97a3; }
+.fr-up:hover { background: rgba(255, 255, 255, .1); }
+.fr-fine { margin-top: 16px; font-size: 13px; line-height: 20px; color: #8f97a3; }
+@media (max-width: 960px) { .fr-know ul { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .fr-pick { padding: 24px 20px 20px; border-radius: 18px; }
+  .fr-title { font-size: 26px; line-height: 32px; }
+  .fr-from { font-size: 18px; line-height: 26px; }
+  .fr-pick .fr-lede, .fr-fit { font-size: 15px; line-height: 24px; }
+  .fr-know { padding: 16px 16px; }
+  .fr-know li { font-size: 14px; line-height: 22px; }
+}
+
+/* Menu tiles with a product photo (Accessories): the photos are square, white-background shots, so the picture box is
+   square and white too and the photo fills it edge to edge; no empty bands left and right of the picture. */
+.mega-tiles .mega-series-img:has(.mega-tile-product) { aspect-ratio: 1 / 1; background: #fff; }
+.mega-tiles .mega-series-img .mega-tile-product { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: none; }
+.mnav-thumb:has(.mega-tile-product) { background: #fff; }
+
+/* YouTubeLoop (components/YouTubeLoop.jsx): a muted YouTube passage filling its box. The 16:9 frame is drawn at least
+   125% of the box both ways and its bottom 15% hangs below the box, so the captions burnt into our videos (lower
+   tenth of the picture) and YouTube's title bar (top) are never in view. Hidden until the player says it is playing. */
+.ytl { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .6s ease; pointer-events: none; container-type: size; }
+.ytl.ready { opacity: 1; }
+.ytl iframe { position: absolute; left: 50%; bottom: 0; width: max(125cqw, calc(125cqh * 16 / 9)); height: max(125cqh, calc(125cqw * 9 / 16)); transform: translate(-50%, 15%); border: 0; }
+.ih-yt { transition-duration: .9s; }
+/* a card's YouTube clip: a 16:10 band across the card where the picture was (the card's tall shape would cut the machine off) */
+.ih-card .ih-card-yt { width: auto; height: auto; object-fit: initial; }
+.ih-card.clip-band .ih-card-yt { inset: 50% 0 auto; height: auto; aspect-ratio: 16 / 10; transform: translateY(-58%); }
+.ih-card:not(.clip-on) .ih-card-yt { opacity: 0; }
+
+/* ===== Home: owners band (Home.jsx, OwnerReel): full-width dark band, tall cards from owners' videos ===== */
+.iown { background: #0b0d11; color: #fff; padding: 96px 0 104px; }
+.iown .ist-kicker { color: #ffb48f; }
+.iown .ih-h2 { color: #fff; }
+.iown-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.iown-sub { margin-top: 14px; max-width: 620px; font-size: 18px; line-height: 28px; color: rgba(255, 255, 255, 0.72); }
+.iown-arrows button { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.iown-arrows button:hover { background: rgba(255, 255, 255, 0.22); }
+.iown-row { list-style: none; margin: 40px 0 0; gap: 16px; }
+.iown-row li { flex: none; width: 292px; scroll-snap-align: start; }
+.iown-card { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4.2; border-radius: 18px; overflow: hidden; background: #1a1e26; text-align: left; color: #fff; cursor: pointer; }
+/* the still is drawn taller than the card and pinned to its top, so the captions burnt into the videos' lower edge stay out of view */
+.iown-card img { position: absolute; left: 0; top: 0; width: 100%; height: 118%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.iown-card:hover img { transform: scale(1.05); }
+.iown-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.88) 100%); }
+.iown-tag { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 13px; font-weight: 600; }
+.iown-play { position: absolute; z-index: 1; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.92); color: #111; transition: transform .25s; }
+.iown-card:hover .iown-play { transform: scale(1.08); }
+.iown-text { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; }
+.iown-text b { font-size: 19px; line-height: 24px; }
+.iown-text small { font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+.iown-text em { font-style: normal; font-size: 15px; line-height: 21px; color: rgba(255, 255, 255, 0.86); margin-top: 4px; }
+.iown-card:focus-visible { outline: 3px solid #ffb48f; outline-offset: 3px; }
+@media (max-width: 860px) {
+  .iown { padding: 64px 0 72px; }
+  .iown-arrows { display: none; }
+  .iown-sub { font-size: 16px; line-height: 24px; }
+  .iown-row { margin-top: 28px; gap: 12px; }
+  .iown-row li { width: 72vw; max-width: 300px; }
+}
+
+/* ===== Home: built to last (Home.jsx, BuildQuality) ===== */
+.ibq { background: #f5f6f8; padding: 104px 0 112px; text-align: center; }
+.ibq-h { margin: 0 auto; }
+.ibq-h span { color: #8a909b; }
+.ibq-sub { max-width: 680px; margin: 18px auto 0; font-size: 18px; line-height: 28px; color: #5b616b; }
+/* the catalog photo sits on white: multiply blends that white into the section's grey */
+.ibq-machine { margin: 40px auto 0; max-width: 820px; }
+.ibq-machine img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.ibq-points { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; text-align: left; }
+.ibq-points li { border-top: 1px solid #dfe2e7; padding-top: 22px; }
+.ibq-points svg { color: var(--brand); }
+.ibq-points b { display: block; margin-top: 14px; font-size: 18px; line-height: 24px; color: #15171b; }
+.ibq-points p { margin-top: 8px; font-size: 15px; line-height: 23px; color: #5b616b; }
+.ibq-details { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: left; }
+.ibq-details figure { margin: 0; }
+.ibq-details img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: #e8eaee; }
+.ibq-details figcaption { margin-top: 14px; font-size: 15px; line-height: 22px; color: #5b616b; }
+.ibq-details figcaption b { display: block; margin-bottom: 4px; font-size: 17px; color: #15171b; }
+@media (max-width: 960px) {
+  .ibq-points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+}
+@media (max-width: 640px) {
+  .ibq { padding: 64px 0 72px; }
+  .ibq-sub { font-size: 16px; line-height: 24px; }
+  .ibq-machine { margin-top: 28px; }
+  .ibq-points { grid-template-columns: 1fr; gap: 20px; margin-top: 32px; }
+  .ibq-details { grid-template-columns: 1fr; gap: 24px; margin-top: 36px; }
+  .ibq-details img { aspect-ratio: 16 / 10; }
+}
