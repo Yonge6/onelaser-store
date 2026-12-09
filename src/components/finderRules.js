@@ -72,7 +72,10 @@ export const roundFocus = (a) => {
   return a.round === "most" || (mats.length > 0 && mats.every((x) => x === "drinkware") && a.round !== "flat");
 };
 export const hasRound = (a) => (a.material || []).includes("drinkware") || a.round === "some" || a.round === "most";
-const fits = (m, [w, h]) => (m.w >= w - TOL && m.h >= h - TOL) || (m.w >= h - TOL && m.h >= w - TOL);
+/** The piece fits the bed, allowing the rounding of the "up to" sizes (TOL). */
+export const fits = (m, [w, h]) => (m.w >= w - TOL && m.h >= h - TOL) || (m.w >= h - TOL && m.h >= w - TOL);
+/** The piece fits the bed with no rounding at all: when only fits() holds, the bed is a little under the size given. */
+export const fitsExactly = (m, [w, h]) => (m.w >= w && m.h >= h) || (m.w >= h && m.h >= w);
 
 /** Score every machine against the answers. Returns [{ key, score, reasons }] best first; machines that cannot do the job are left out. */
 export function rank(a, available = () => true, price = () => 0) {
@@ -104,7 +107,8 @@ export function rank(a, available = () => true, price = () => 0) {
         if (!fits(m, SIZES[a.size])) out = true;
         else {
           const ratio = (m.w * m.h) / (SIZES[a.size][0] * SIZES[a.size][1]);
-          if (ratio < 2.3) add(3, "Work area fits your largest piece");
+          if (!fitsExactly(m, SIZES[a.size])) add(3, "Work area is at the limit for your largest piece");
+          else if (ratio < 2.3) add(3, "Work area fits your largest piece");
           else if (ratio < 4.2) add(1.5, "Work area with room to grow");
           else add(0.3);
         }

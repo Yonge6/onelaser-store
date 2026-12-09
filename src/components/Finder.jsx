@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { t } from "../i18n.js";
-import { asset, byHandle, lockScroll, money, monthlyText, popupLink, useFocusTrap, isTopDialog } from "../lib.js";
+import { asset, byHandle, lockScroll, money as usdText, monthlyText, popupLink, useFocusTrap, isTopDialog } from "../lib.js";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { contact, promo, saleOn } from "../data/site.js";
-import { SHOP, CONSULT_URL, SHOP_COPY, layer } from "../shopify/shop.js";
+import { SHOP, CONSULT_URL, SHOP_COPY, cur, layer } from "../shopify/shop.js";
+
+/* In the store every price carries the visitor's currency label, as on the cards ("$4,499 USD"). */
+const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
 import { M, STEPS, rank as rankAll, ready } from "./finderRules.js";
 import { pickFor } from "./finderPick.js";
 

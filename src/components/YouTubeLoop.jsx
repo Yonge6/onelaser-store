@@ -10,6 +10,8 @@ const YT_HOST = /(^|\.)youtube(-nocookie)?\.com$/;
 export default function YouTubeLoop({ id, start = 0, end, className = "", onReady, paused = false }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
+  const pausedNow = useRef(paused); // read by the message handler, which outlives renders
+  pausedNow.current = paused;
   useEffect(() => {
     const send = (func, args = []) => ref.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
     const onMessage = (e) => {
@@ -18,6 +20,8 @@ export default function YouTubeLoop({ id, start = 0, end, className = "", onRead
       let data;
       try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
       const info = data?.info || {};
+      // autoplay may start the player after the pointer has already left the card: pause it again at once
+      if (info.playerState === 1 && pausedNow.current) { send("pauseVideo"); send("seekTo", [start, true]); return; }
       if (info.playerState === 1) { setReady(true); onReady?.(true); }
       // the passage only: back to its start at its end, and after the video's own end
       if ((end && info.currentTime >= end) || info.playerState === 0) { send("seekTo", [start, true]); send("playVideo"); }

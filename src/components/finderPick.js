@@ -8,15 +8,24 @@
    - Hydra Gen2: 70W RF Pro (air-cooled) or 38W RF + 100/130/150W glass Hybrid; 20 mm pass-through; Hydra 9 is
      1,500 (Pro) or 1,900 (Hybrid) × 1,045 × 1,035 mm; 110V 60Hz / 220V 50Hz; fiber upgrade on 70W only.
    - Shipping Policy: Hydra 13 and 16 need a loading dock or a forklift with extended forks (no residential curbside);
-     most deliveries are LTL freight with a liftgate; orders are prepared in 3–5 business days.
+     most deliveries are LTL freight with a liftgate; orders are processed in 3–5 business days after payment.
    - Warranty Policy: X & Hydra 3/2/1 years; Cobra 1 year (lenses not covered); VertiGo 1 year, 6 months on the laser
      source, 1 month on lens and mirrors. */
 import { t } from "../i18n.js";
-import { byHandle, money } from "../lib.js";
-import { M, SIZES, hasRound, roundFocus } from "./finderRules.js";
+import { byHandle, money as usdText } from "../lib.js";
+import { SHOP, cur } from "../shopify/shop.js";
+import { M, SIZES, fits, fitsExactly, hasRound, roundFocus } from "./finderRules.js";
+
+/* In the store every price carries the visitor's currency label, as on the cards ("$4,499 USD"). */
+const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
 
 const fill = (str, vars) => Object.entries(vars).reduce((out, [k, v]) => out.split(`{${k}}`).join(v), str);
 const price = (h) => (byHandle[h] ? money(byHandle[h].price) : "");
+/** One option's price, by its variant id (a product whose lowest price is a single part, e.g. the 3-stage filter set);
+    "" when the option is missing. */
+const optionPrice = (h, id) => { const v = byHandle[h]?.variants?.find((x) => String(x.id) === id); return v ? money(v.price) : ""; };
+/* the "3-Stage Filter Pack" option of each FiltraBox filter product */
+const FILTER_SET = { "micro-filtrabox-replacement-filters": "44489189163042", "compact-x-filtrabox-replacement-filters": "44489195552802" };
 const short = (h) => (byHandle[h]?.name || "").split(/ [–-] /)[0];
 const area = (p) => (p?.specs?.["Work area"] || "").replace(/\s*\(.*\)$/, "");
 const SIZE_TEXT = { s: "12 × 12 in.", m: "24 × 12 in.", l: "36 × 24 in.", xl: "51 × 35 in.", xxl: "63 × 39 in." };
@@ -50,7 +59,8 @@ export function pickFor(a, key, alt) {
     const [w, h] = SIZES[a.size];
     const ratio = (M[key].w * M[key].h) / (w * h);
     const size = SIZE_TEXT[a.size];
-    fit = ratio < 1.3 ? fill(t("Your largest piece (up to {size}) fits, but only just. If your pieces may get bigger, size up instead."), { size })
+    fit = !fitsExactly(M[key], [w, h]) ? fill(t("Your largest piece (up to {size}) is right at the limit of the {area} bed. Measure it before you order, or size up."), { size, area: area(top) })
+      : ratio < 1.3 ? fill(t("Your largest piece (up to {size}) fits, but only just. If your pieces may get bigger, size up instead."), { size })
       : ratio >= 2.3 ? fill(t("Your largest piece (up to {size}) fits with room to spare, so you can lay out several at once."), { size })
       : fill(t("Your largest piece (up to {size}) fits inside the {area} bed."), { size, area: area(top) });
   }
@@ -76,7 +86,10 @@ export function pickFor(a, key, alt) {
   // fumes
   if (a.vent === "in") {
     const [box, packs] = M[key].tier === 1 ? ["filtrabox-micro", "micro-filtrabox-replacement-filters"] : ["filtrabox-compact-x", "compact-x-filtrabox-replacement-filters"];
-    add(fill(t("No outside vent? The {name} ({price}) filters the smoke indoors. Its filter packs ({filters}) need replacing as they fill."), { name: short(box), price: price(box), filters: price(packs) }));
+    // the full 3-stage set: the product's lowest price is the pre-filter alone
+    const set = optionPrice(packs, FILTER_SET[packs]);
+    add(set ? fill(t("No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill; a full 3-stage set is {filters}."), { name: short(box), price: price(box), filters: set })
+      : fill(t("No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill."), { name: short(box), price: price(box) }));
   } else if (fam === "vertigo") add(t("VertiGo comes with a 4-inch exhaust hose. Run it to a window or wall vent."));
   else if (a.vent === "out") add(t("Keep the duct to the window or wall short, with few bends, so it pulls the smoke out well."));
   // cooling
@@ -101,20 +114,23 @@ export function pickFor(a, key, alt) {
 
   // one "what else" box, like "Engrave a lot?" on thunderlaserusa.com
   const link = (h, head, text) => (byHandle[h] ? { handle: h, head, text } : null);
+  // a machine is suggested only if the visitor's largest piece fits on it too
+  const holds = (k) => !a.size || fits(M[k], SIZES[a.size]);
+  const hydraUp = ["hydra9", "hydra13", "hydra16"].find(holds);
   const family = Object.entries(M).filter(([k, m]) => k.replace(/\d+$/, "") === fam && m.w > M[key].w).sort((x, y) => x[1].w - y[1].w)[0];
   const up =
-    (fam === "cobra" && (a.work === "engrave" || mats.includes("photo") || a.shop === "high") && link(M.hydra9.handle, t("Engrave a lot?"), fill(t("The {name} ({price}) engraves at 2,000 mm/s vs 1,200 and 2,000 DPI vs 1,000, and its Hybrid keeps a glass tube for cutting."), { name: byHandle[M.hydra9.handle]?.name, price: price(M.hydra9.handle) })))
-    || (fam === "xrf" && a.work === "cut" && link(M.cobra8.handle, t("Cut a lot?"), fill(t("The {name} ({price}) has a 90W glass tube and a 31.5 × 19.7 in. bed."), { name: byHandle[M.cobra8.handle]?.name, price: price(M.cobra8.handle) })))
-    || (fam === "xrf" && a.shop === "high" && link(M.hydra7.handle, t("Running it all day?"), fill(t("The {name} ({price}) has air-cooled 70W RF, 2,000 mm/s and 4G acceleration on a 27.6 × 19.7 in. bed."), { name: byHandle[M.hydra7.handle]?.name, price: price(M.hydra7.handle) })))
+    (fam === "cobra" && hydraUp && (a.work === "engrave" || mats.includes("photo") || a.shop === "high") && link(M[hydraUp].handle, t("Engrave a lot?"), fill(t("The {name} ({price}) engraves at 2,000 mm/s vs 1,200 and 2,000 DPI vs 1,000, and its Hybrid keeps a glass tube for cutting."), { name: byHandle[M[hydraUp].handle]?.name, price: price(M[hydraUp].handle) })))
+    || (fam === "xrf" && a.work === "cut" && holds("cobra8") && link(M.cobra8.handle, t("Cut a lot?"), fill(t("The {name} ({price}) has a 90W glass tube and a 31.5 × 19.7 in. bed."), { name: byHandle[M.cobra8.handle]?.name, price: price(M.cobra8.handle) })))
+    || (fam === "xrf" && a.shop === "high" && holds("hydra7") && link(M.hydra7.handle, t("Running it all day?"), fill(t("The {name} ({price}) has air-cooled 70W RF, 2,000 mm/s and 4G acceleration on a 27.6 × 19.7 in. bed."), { name: byHandle[M.hydra7.handle]?.name, price: price(M.hydra7.handle) })))
     || (fam === "vertigo" && link(M.xrf.handle, t("Flat pieces too?"), fill(t("VertiGo engraves round items only. The {name} ({price}) covers signs, coasters and cutting boards."), { name: byHandle[M.xrf.handle]?.name, price: price(M.xrf.handle) })))
     || (family && link(family[1].handle, t("Room to grow?"), fill(t("The {name} ({area}) is {price}."), { name: byHandle[family[1].handle]?.name, area: area(byHandle[family[1].handle]), price: price(family[1].handle) })))
-    || (alt && link(alt.handle, t("Also worth a look"), fill(t("The {name} is {price}."), { name: alt.name, price: money(alt.price) })));
+    || (alt && (!alt.key || holds(alt.key)) && link(alt.handle, t("Also worth a look"), fill(t("The {name} is {price}."), { name: alt.name, price: money(alt.price) })));
 
   const warranty =
     fam === "cobra" ? t("Warranty: 1 year on mechanical and electrical parts; lenses are not covered.")
     : fam === "vertigo" ? t("Warranty: 1 year on mechanical and electrical parts, 6 months on the laser source and 1 month on the lens and mirrors.")
     : t("Warranty: 3 years on mechanical parts, 2 years on electrical parts and 1 year on optics and the laser source.");
-  const fine = [warranty, t("Orders ship within 3–5 business days; delivery takes extra time."), t("U.S.-based support from laser engineers.")].join(" ");
+  const fine = [warranty, t("Orders are processed within 3–5 business days after payment; shipping takes extra time."), t("U.S.-based support from laser engineers.")].join(" ");
 
   return { title, from, lead, fit, notes, up, fine };
 }

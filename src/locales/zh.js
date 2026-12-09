@@ -1992,4 +1992,9 @@ export default {
   "Watch owners put OneLaser to work.": "看用户怎么用 OneLaser 干活。",
   "Why he chose the Cobra after 10 years of testing lasers": "测评激光机 10 年，他为什么选了 Cobra",
   "Year one and every year after.": "第一年好用，往后每一年也好用。",
+  "No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill.": "没法往外排风？{name}（{price}）可以在室内过滤烟气。滤芯用满了要更换。",
+  "No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill; a full 3-stage set is {filters}.": "没法往外排风？{name}（{price}）可以在室内过滤烟气。滤芯用满了要更换，一整套三级滤芯是 {filters}。",
+  "Orders are processed within 3–5 business days after payment; shipping takes extra time.": "付款后 3–5 个工作日内处理订单，运输时间另算。",
+  "Work area is at the limit for your largest piece": "工作台刚好卡在你最大工件的尺寸",
+  "Your largest piece (up to {size}) is right at the limit of the {area} bed. Measure it before you order, or size up.": "你最大的工件（最大 {size}）刚好卡在 {area} 台面的极限。下单前先量一下，或者选大一号。",
 };

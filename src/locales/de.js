@@ -1992,4 +1992,9 @@ export default {
   "Watch owners put OneLaser to work.": "Sieh zu, wie Besitzer mit ihrer OneLaser arbeiten.",
   "Why he chose the Cobra after 10 years of testing lasers": "Warum er nach 10 Jahren Lasertests die Cobra gewählt hat",
   "Year one and every year after.": "Im ersten Jahr und in jedem danach.",
+  "No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill.": "Keine Abluft nach draußen? Der {name} ({price}) filtert den Rauch im Raum. Seine Filter müssen ersetzt werden, wenn sie voll sind.",
+  "No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill; a full 3-stage set is {filters}.": "Keine Abluft nach draußen? Der {name} ({price}) filtert den Rauch im Raum. Seine Filter müssen ersetzt werden, wenn sie voll sind; ein kompletter 3-Stufen-Satz kostet {filters}.",
+  "Orders are processed within 3–5 business days after payment; shipping takes extra time.": "Bestellungen werden innerhalb von 3–5 Werktagen nach Zahlung bearbeitet; der Versand dauert zusätzlich.",
+  "Work area is at the limit for your largest piece": "Die Arbeitsfläche ist für dein größtes Werkstück an der Grenze",
+  "Your largest piece (up to {size}) is right at the limit of the {area} bed. Measure it before you order, or size up.": "Dein größtes Werkstück (bis {size}) liegt genau an der Grenze der {area} Arbeitsfläche. Miss es vor der Bestellung nach oder nimm eine Nummer größer.",
 };

@@ -1992,4 +1992,9 @@ export default {
   "Watch owners put OneLaser to work.": "オーナーが OneLaser を使いこなす様子をご覧ください。",
   "Why he chose the Cobra after 10 years of testing lasers": "10年レーザーを検証してきた彼が Cobra を選んだ理由",
   "Year one and every year after.": "1年目も、その先もずっと。",
+  "No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill.": "屋外に排気できない？{name}（{price}）で煙を室内でろ過できます。フィルターは詰まったら交換が必要です。",
+  "No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill; a full 3-stage set is {filters}.": "屋外に排気できない？{name}（{price}）で煙を室内でろ過できます。フィルターは詰まったら交換が必要で、3段フィルター一式は {filters} です。",
+  "Orders are processed within 3–5 business days after payment; shipping takes extra time.": "ご入金後 3–5 営業日以内に注文を処理します。配送日数は別にかかります。",
+  "Work area is at the limit for your largest piece": "加工エリアはいちばん大きいワークのぎりぎり",
+  "Your largest piece (up to {size}) is right at the limit of the {area} bed. Measure it before you order, or size up.": "いちばん大きいワーク（最大 {size}）は {area} の加工エリアのぎりぎりです。注文前に測るか、一回り大きい機種を選んでください。",
 };
