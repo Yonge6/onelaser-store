@@ -15,7 +15,7 @@ import { Footer, Header } from "../components/Chrome.jsx";
 import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Assistant from "../components/Assistant.jsx";
-import { CONSULT_URL, OLD_PAGE, collectionKey, layer, shopData } from "./shop.js";
+import { CONSULT_URL, OLD_PAGE, collectionKey, shopData } from "./shop.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine) and "financing" (payment estimate). Booking is the store's own page. */
@@ -82,13 +82,8 @@ function start() {
   mount("os26-page", () => (home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel), while people are choosing: the new home and listing pages.
-     Not drawn ahead of time: it is a place of its own, added once the page script runs. */
-  if (home || d.collection) {
-    const el = document.createElement("div");
-    el.id = "os26-assistant";
-    layer().append(el);
-    mount("os26-assistant", () => <Assistant />);
-  }
+     Not drawn ahead of time: its place (layout/os26.liquid) stays empty until the page script runs. */
+  if (home || d.collection) mount("os26-assistant", () => <Assistant />);
   document.documentElement.classList.add("os26-on");
 }
 start(); // the page works at once, in English

@@ -81,6 +81,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {{ content_for_layout }}
       </main>
       <div id="os26-footer">{%- render 'os26-pre-footer' -%}</div>
+      {%- comment -%} the shopping assistant (pill and chat panel), filled by assets/os26-app.js on the home and listing pages {%- endcomment -%}
+      <div id="os26-assistant"></div>
     </div>
 
     <script>
