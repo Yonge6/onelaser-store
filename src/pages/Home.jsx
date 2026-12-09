@@ -119,7 +119,7 @@ function Hero() {
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
                 <SlideTitle>{t(s.title)}</SlideTitle>
-                <p className="ih-slogan">{t(s.text)}</p>
+                <p className={`ih-slogan${s.long ? " long" : ""}`}>{t(s.text)}</p>
                 <HeroButtons s={s} tab={n === i ? 0 : -1} />
               </div>
             </>
@@ -643,13 +643,13 @@ function BuildQuality() {
         <p className="ibq-sub">{t("Every OneLaser is built around a long-life laser source, a rigid frame and safety sensors, so it keeps working through your busiest seasons.")}</p>
         <div className="ibq-machine"><img src={asset(machine)} alt={t("OneLaser Hydra 16 Gen2")} loading="lazy" /></div>
         <ul className="ibq-points">
-          {points.map(([icon, head, text]) => (
-            <li key={head}><Icon name={icon} size={26} /><b>{t(head)}</b><p>{t(text)}</p></li>
+          {points.map(([head, text]) => (
+            <li key={head}><b>{t(head)}</b><p>{t(text)}</p></li>
           ))}
         </ul>
         <ul className="ibq-details">
           {details.map(([src, head, text]) => (
-            <li key={head}><figure><img src={img(src, 900)} alt="" loading="lazy" /><figcaption><b>{t(head)}</b>{t(text)}</figcaption></figure></li>
+            <li key={head}><figure><img src={img(src, 900)} alt="" loading="lazy" /><figcaption><b>{t(head)}</b> {t(text)}</figcaption></figure></li>
           ))}
         </ul>
       </div>
@@ -698,17 +698,6 @@ export function ReviewsDialog({ onClose }) {
     </div>
   );
 }
-
-
-/* Ownership promises, each one a door to the policy or service behind it. Copy speaks to the buyer's worry first. */
-/* spec-plate labels per promise: [section code, figure] */
-const PROMISE_SPEC = { returns: ["Returns", "30 days"], warranty: ["Warranty", "3·2·1"], support: ["Support", "U.S."], training: ["Training", "1:1"] };
-const PROMISES = [ // [icon, worry, promise, link label, dialog]
-  ["refresh", "Picked the wrong one?", SHOP ? SHOP_COPY.returnsPromise : "30-day returns. Try it on real jobs first.", "Refund policy", "returns"],
-  ["shield", "Something breaks?", "3-2-1 warranty on X Series and Hydra: 3 years mechanical, 2 electrical, 1 optics and laser source.", "Warranty policy", "warranty"],
-  ["headset", "Stuck on a job?", "Talk directly with U.S.-based support engineers.", "Contact support", "support"],
-  ["user", "First laser?", "Book a 1-hour, one-on-one video session with an engineer.", "1-on-1 training", "training"],
-];
 
 
 /* Featured owner quotes: seven lines picked from the real reviews in site.js (Judge.me homeReviews and Trustpilot), word for word. They rotate every
@@ -814,19 +803,6 @@ export default function Home() {
         </div>
         {/* Trustpilot dialog: still reachable from the owner-reviews dialog's Trustpilot button */}
         {reviewsOpen && <ReviewsDialog onClose={() => setReviewsOpen(false)} />}
-      </section>
-
-      {/* Ownership: five promises, each one opens the policy or service behind it */}
-      <section className="ih-block iprom">
-        <div className="ih-wrap">
-          <p className="ist-kicker">{t("After you buy")}</p>
-          <h2 className="ih-h2 narrow">{t("Help from U.S. engineers, long after you buy.")}</h2>
-          <ul>
-            {PROMISES.map(([icon, worry, promise, label, kind], n) => (
-              <li key={worry}><button type="button" className="plate" onClick={() => setDlg(kind)} aria-haspopup="dialog"><span className="spec-idx"><span>{String(n + 1).padStart(2, "0")} / {t(PROMISE_SPEC[kind][0])}</span><span>{t(PROMISE_SPEC[kind][1])}</span></span><SpecIcon name={icon} /><b>{t(worry)}</b><p>{t(promise)}</p><em className="spec-cta">{t(label)}<span aria-hidden="true">↗</span></em></button></li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       {/* Next step: three ways forward, side by side */}

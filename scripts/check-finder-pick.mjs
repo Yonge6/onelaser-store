@@ -2,7 +2,10 @@
 // catalog does not back, for any set of answers:
 //  - "fits" for a piece that is larger than the bed (the "up to" sizes are rounded: a 23.6 × 11.8 in. bed is not 24 × 12);
 //  - an upgrade or "also worth a look" machine whose bed cannot hold the visitor's largest piece;
-//  - a fume-filter price that is the single pre-filter instead of the full 3-stage set.
+//  - a fume-filter price that is the single pre-filter instead of the full 3-stage set, or a filter box named for a machine
+//    the catalog does not match it to (Compact X: XRF; Expand X-2: Hydra);
+//  - an upgrade price for a machine with several versions (Pro / Hybrid) that does not say "from";
+//  - a bed size written by hand that differs from the catalog (XRF is 23.6 × 11.8 in., not 24 × 12).
 // Fix: build the line from fitsExactly() / fits() in finderRules.js and the variant prices in the catalog.
 import { build } from "esbuild";
 import fs from "fs";
@@ -25,15 +28,26 @@ const mats = [["wood"], ["wood", "photo"], ["drinkware"], ["wood", "coated", "st
 for (const size of opts("size")) for (const work of opts("work")) for (const shop of opts("shop")) for (const vent of opts("vent")) for (const material of mats) for (const round of opts("round")) {
   const a = { size, work, shop, vent, material, round };
   for (const key of Object.keys(M)) {
-    if (M[key].vertical || !fits(M[key], SIZES[size])) continue; // the finder never picks a flatbed the piece does not fit
+    if (!M[key].vertical && !fits(M[key], SIZES[size])) continue; // the finder never picks a flatbed the piece does not fit
     const p = pickFor(a, key, null);
-    const exact = fitsExactly(M[key], SIZES[size]);
-    if (!exact && p.fit && !/at the limit/.test(p.fit)) bad.add(`${key} / size ${size}: says the piece fits, but the bed is ${M[key].w} × ${M[key].h} in.`);
+    const fam = key.replace(/\d+$/, "");
+    if (!M[key].vertical) {
+      const exact = fitsExactly(M[key], SIZES[size]);
+      if (!exact && p.fit && !/at the limit/.test(p.fit)) bad.add(`${key} / size ${size}: says the piece fits, but the bed is ${M[key].w} × ${M[key].h} in.`);
+    }
+    if (/24 × 12 in\. bed/.test(p.lead)) bad.add(`${key}: lead writes the bed as 24 × 12 in.; take it from the catalog`);
     const upKey = p.up && keyOf[p.up.handle];
     if (upKey && !M[upKey].vertical && !fits(M[upKey], SIZES[size])) bad.add(`${key} / size ${size}: suggests ${upKey}, whose bed cannot hold the piece`);
-    for (const n of p.notes) {
-      const singles = ["micro-filtrabox-replacement-filters", "compact-x-filtrabox-replacement-filters"].map((h) => byHandle[h] && `$${byHandle[h].price}`).filter(Boolean);
-      if (/filters the smoke indoors/.test(n) && singles.some((s) => n.includes(`set is ${s}`) || n.includes(`(${s})`) && /filter packs/.test(n))) bad.add(`${key}: fume note quotes the single pre-filter price as the filter set`);
+    if (upKey && byHandle[p.up.handle].priceVaries && !/from \$/.test(p.up.text)) bad.add(`${key}: upgrade to ${upKey} quotes one version's price without "from"`);
+    const fume = p.notes.find((n) => /smoke indoors|filters the smoke/.test(n));
+    if (vent === "in") {
+      if (!fume) bad.add(`${key}: no fume note for an indoor shop`);
+      const want = { xrf: ["Compact X", "compact-x-filtrabox-replacement-filters"], hydra: ["Expand X-2", "expand-x-2-filtrabox-replacement-filters"] }[fam];
+      for (const box of ["Micro", "Compact X", "Expand X-2", "Expand X-3"]) if (fume?.includes(`FiltraBox ${box}`) && box !== want?.[0]) bad.add(`${key}: names the FiltraBox ${box}, which the catalog does not match to it`);
+      if (want && fume) {
+        const set = byHandle[want[1]]?.variants?.find((v) => v.title === "3-Stage Filter Pack");
+        if (set && !fume.includes(`$${set.price.toLocaleString("en-US")}`)) bad.add(`${key}: fume note does not quote the 3-stage set ($${set.price})`);
+      }
     }
   }
 }

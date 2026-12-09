@@ -21,11 +21,17 @@ const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
 
 const fill = (str, vars) => Object.entries(vars).reduce((out, [k, v]) => out.split(`{${k}}`).join(v), str);
 const price = (h) => (byHandle[h] ? money(byHandle[h].price) : "");
+/** A machine's price for an upgrade line: "From $12,999" when its versions differ (Pro / Hybrid), so it is never read as the
+    price of the version the panel recommends. "" when the product is missing. */
+const priceFrom = (h) => (!byHandle[h] ? "" : byHandle[h].priceVaries ? fill(t("from {price}"), { price: price(h) }) : price(h));
 /** One option's price, by its variant id (a product whose lowest price is a single part, e.g. the 3-stage filter set);
     "" when the option is missing. */
 const optionPrice = (h, id) => { const v = byHandle[h]?.variants?.find((x) => String(x.id) === id); return v ? money(v.price) : ""; };
 /* the "3-Stage Filter Pack" option of each FiltraBox filter product */
-const FILTER_SET = { "micro-filtrabox-replacement-filters": "44489189163042", "compact-x-filtrabox-replacement-filters": "44489195552802" };
+const FILTER_SET = { "compact-x-filtrabox-replacement-filters": "44489195552802", "expand-x-2-filtrabox-replacement-filters": "44489199026210" };
+/* The FiltraBox each machine is matched to in the catalog: Compact X lists the XRF; Expand X-2 is described as made for
+   the Hydra series. Cobra and VertiGo have no confirmed match, so the panel sends those visitors to a laser expert. */
+const FUME = { xrf: ["filtrabox-compact-x", "compact-x-filtrabox-replacement-filters"], hydra: ["filtrabox-expand-x-2", "expand-x-2-filtrabox-replacement-filters"] };
 const short = (h) => (byHandle[h]?.name || "").split(/ [–-] /)[0];
 const area = (p) => (p?.specs?.["Work area"] || "").replace(/\s*\(.*\)$/, "");
 const SIZE_TEXT = { s: "12 × 12 in.", m: "24 × 12 in.", l: "36 × 24 in.", xl: "51 × 35 in.", xxl: "63 × 39 in." };
@@ -46,7 +52,7 @@ export function pickFor(a, key, alt) {
   const from = fill(t("Starting at {price}"), { price: money(top.price) });
 
   const lead =
-    fam === "xrf" ? t("A desktop RF laser with a 24 × 12 in. bed. It is air-cooled, so there is no chiller, and it runs on a regular outlet.")
+    fam === "xrf" ? fill(t("A desktop RF laser with a {area} bed. It is air-cooled, so there is no chiller, and it runs on a regular outlet."), { area: area(top) })
     : fam === "vertigo" ? t("An upright RF engraver. Tumblers and bottles stand up on a built-in rotary, from 0.6 to 9 in. in diameter.")
     : fam === "cobra" ? fill(t("A glass-tube CO₂ machine made for cutting: {power} on a {area} bed, at a starter price."), { power: (top.specs?.["Laser source"] || "").split(" ")[0], area: area(top) })
     : key === "hydra7" ? fill(t("Hydra Gen2 in its most compact size: air-cooled 70W RF, 2,000 mm/s and 4G acceleration on a {area} bed."), { area: area(top) })
@@ -85,10 +91,11 @@ export function pickFor(a, key, alt) {
   }
   // fumes
   if (a.vent === "in") {
-    const [box, packs] = M[key].tier === 1 ? ["filtrabox-micro", "micro-filtrabox-replacement-filters"] : ["filtrabox-compact-x", "compact-x-filtrabox-replacement-filters"];
+    const [box, packs] = FUME[fam] || [];
     // the full 3-stage set: the product's lowest price is the pre-filter alone
     const set = optionPrice(packs, FILTER_SET[packs]);
-    add(set ? fill(t("No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill; a full 3-stage set is {filters}."), { name: short(box), price: price(box), filters: set })
+    add(!box || !byHandle[box] ? t("No outside vent? An indoor FiltraBox filters the smoke. Ask a laser expert which size suits your machine and how much you run it.")
+      : set ? fill(t("No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill; a full 3-stage set is {filters}."), { name: short(box), price: price(box), filters: set })
       : fill(t("No outside vent? The {name} ({price}) filters the smoke indoors. Its filters need replacing as they fill."), { name: short(box), price: price(box) }));
   } else if (fam === "vertigo") add(t("VertiGo comes with a 4-inch exhaust hose. Run it to a window or wall vent."));
   else if (a.vent === "out") add(t("Keep the duct to the window or wall short, with few bends, so it pulls the smoke out well."));
@@ -113,18 +120,18 @@ export function pickFor(a, key, alt) {
   if (fam === "hydra") add(t("It comes in 110V and 220V versions. Check that your circuit can carry it, or ask us."));
 
   // one "what else" box, like "Engrave a lot?" on thunderlaserusa.com
-  const link = (h, head, text) => (byHandle[h] ? { handle: h, head, text } : null);
+  const link = (h, head, text) => (byHandle[h] && byHandle[h].price ? { handle: h, head, text } : null);
   // a machine is suggested only if the visitor's largest piece fits on it too
   const holds = (k) => !a.size || fits(M[k], SIZES[a.size]);
   const hydraUp = ["hydra9", "hydra13", "hydra16"].find(holds);
   const family = Object.entries(M).filter(([k, m]) => k.replace(/\d+$/, "") === fam && m.w > M[key].w).sort((x, y) => x[1].w - y[1].w)[0];
   const up =
-    (fam === "cobra" && hydraUp && (a.work === "engrave" || mats.includes("photo") || a.shop === "high") && link(M[hydraUp].handle, t("Engrave a lot?"), fill(t("The {name} ({price}) engraves at 2,000 mm/s vs 1,200 and 2,000 DPI vs 1,000, and its Hybrid keeps a glass tube for cutting."), { name: byHandle[M[hydraUp].handle]?.name, price: price(M[hydraUp].handle) })))
-    || (fam === "xrf" && a.work === "cut" && holds("cobra8") && link(M.cobra8.handle, t("Cut a lot?"), fill(t("The {name} ({price}) has a 90W glass tube and a 31.5 × 19.7 in. bed."), { name: byHandle[M.cobra8.handle]?.name, price: price(M.cobra8.handle) })))
-    || (fam === "xrf" && a.shop === "high" && holds("hydra7") && link(M.hydra7.handle, t("Running it all day?"), fill(t("The {name} ({price}) has air-cooled 70W RF, 2,000 mm/s and 4G acceleration on a 27.6 × 19.7 in. bed."), { name: byHandle[M.hydra7.handle]?.name, price: price(M.hydra7.handle) })))
-    || (fam === "vertigo" && link(M.xrf.handle, t("Flat pieces too?"), fill(t("VertiGo engraves round items only. The {name} ({price}) covers signs, coasters and cutting boards."), { name: byHandle[M.xrf.handle]?.name, price: price(M.xrf.handle) })))
-    || (family && link(family[1].handle, t("Room to grow?"), fill(t("The {name} ({area}) is {price}."), { name: byHandle[family[1].handle]?.name, area: area(byHandle[family[1].handle]), price: price(family[1].handle) })))
-    || (alt && (!alt.key || holds(alt.key)) && link(alt.handle, t("Also worth a look"), fill(t("The {name} is {price}."), { name: alt.name, price: money(alt.price) })));
+    (fam === "cobra" && hydraUp && (a.work === "engrave" || mats.includes("photo") || a.shop === "high") && link(M[hydraUp].handle, t("Engrave a lot?"), fill(t("The {name} ({price}) engraves at 2,000 mm/s vs 1,200 and 2,000 DPI vs 1,000, and its Hybrid keeps a glass tube for cutting."), { name: byHandle[M[hydraUp].handle]?.name, price: priceFrom(M[hydraUp].handle) })))
+    || (fam === "xrf" && a.work === "cut" && holds("cobra8") && link(M.cobra8.handle, t("Cut a lot?"), fill(t("The {name} ({price}) has a 90W glass tube and a 31.5 × 19.7 in. bed."), { name: byHandle[M.cobra8.handle]?.name, price: priceFrom(M.cobra8.handle) })))
+    || (fam === "xrf" && a.shop === "high" && holds("hydra7") && link(M.hydra7.handle, t("Running it all day?"), fill(t("The {name} ({price}) has air-cooled 70W RF, 2,000 mm/s and 4G acceleration on a 27.6 × 19.7 in. bed."), { name: byHandle[M.hydra7.handle]?.name, price: priceFrom(M.hydra7.handle) })))
+    || (fam === "vertigo" && holds("xrf") && link(M.xrf.handle, t("Flat pieces too?"), fill(t("VertiGo engraves round items only. The {name} ({price}) covers signs, coasters and cutting boards."), { name: byHandle[M.xrf.handle]?.name, price: priceFrom(M.xrf.handle) })))
+    || (family && link(family[1].handle, t("Room to grow?"), fill(t("The {name} ({area}): {price}."), { name: byHandle[family[1].handle]?.name, area: area(byHandle[family[1].handle]), price: priceFrom(family[1].handle) })))
+    || (alt && (!alt.key || holds(alt.key)) && link(alt.handle, t("Also worth a look"), fill(t("The {name}: {price}."), { name: alt.name, price: priceFrom(alt.handle) })));
 
   const warranty =
     fam === "cobra" ? t("Warranty: 1 year on mechanical and electrical parts; lenses are not covered.")

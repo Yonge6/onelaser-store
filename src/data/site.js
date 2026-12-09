@@ -21,6 +21,14 @@ export const saleOn = now() < Date.parse(promo.endsAt);
 /** Black Friday wording only (never inside the 1laser.com theme). */
 const bf = saleOn && !SHOP;
 
+/* Official series copy, supplied by the team: use it word for word wherever a series is introduced. */
+export const SERIES_COPY = {
+  xrf: { slogan: "The King of RF Desktop Lasers.", line: "Exceptional efficiency and category-leading capability — all in a desktop size, built for profitable businesses and passionate makers alike." },
+  vertigo: { slogan: "World’s First Rotary Laser for Drinkware.", line: "A space-saving vertical design that turns tumblers and bottles into finished products in minutes — engineered for retail spaces and high-volume, high ROI personalization." },
+  cobra: { slogan: "Peak Glass Laser Within Reach." },
+  hydra: { slogan: "The Endgame of Industrial CO₂ Lasers.", sub: "Two lasers. One investment. Zero compromise.", line: "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else." },
+};
+
 export const collections = {
   machines: { title: "Laser Machines", intro: "Engraving, cutting and marking machines for makers, workshops and production floors.", filter: (p) => p.kind === "machine" },
   "xrf-series": { title: "XRF Series", intro: "All-in-one RF desktop lasers.", filter: (p) => p.series === "xrf" },
@@ -53,10 +61,10 @@ export const nav = [
     // crop = where the machine sits inside its front-view photo (frontImg): [left, top, right, bottom] as fractions, then the photo's width ÷ height.
     // The menu tile uses it to show every machine at the same visual size (the photos have very different margins).
     series: [
-      { title: "X Series", crop: [0.083, 0.405, 0.917, 0.611, 1], to: "/products/onelaser-xrf-desktop-laser-machine", desc: "Compact 38W RF desktop engraving", items: ["onelaser-xrf-desktop-laser-machine"] },
-      { title: "Cobra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.724], to: "/products/cobra-10-100w-co2-laser-engraver-cutter", desc: "90W–130W CO₂ glass laser cutters", items: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
-      { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: "RF and hybrid lasers for larger projects", items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
-      { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: "Vertical 38W RF engraving for drinkware", items: ["vertigo-vertical-laser-engraver"] },
+      { title: "X Series", crop: [0.083, 0.405, 0.917, 0.611, 1], to: "/products/onelaser-xrf-desktop-laser-machine", desc: SERIES_COPY.xrf.slogan, items: ["onelaser-xrf-desktop-laser-machine"] },
+      { title: "Cobra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.724], to: "/products/cobra-10-100w-co2-laser-engraver-cutter", desc: SERIES_COPY.cobra.slogan, items: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
+      { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
+      { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],
     more: [["All laser machines", "/collections/machines"], ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
@@ -152,10 +160,10 @@ export const homeStandard = {
 // video library: the XRF on its stand, the Cobra 10 in a workshop) or `image`.
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
-  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "Fine detail, desktop size", title: "XRF 38W", text: bf ? "Desktop RF laser, now $1,000 off." : "All-in-one RF desktop laser for fast, detailed engraving.", image: "home-hero-xrf.jpg", youtube: "jNaj50MkKiE", start: 390, end: 399, video: "https://cdn.shopify.com/videos/c/vp/b088962da7e74211a93a31f572f7891a/b088962da7e74211a93a31f572f7891a.HD-720p-1.6Mbps-56265333.mp4", videoStart: 101.5, videoEnd: 114, to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
-  { eyebrow: "Built for daily production", title: "Hydra Gen2", text: "70W RF or RF + glass-tube hybrid, built to run every day.", image: "home-product-hydra-gen2-scene.webp", youtube: "HdP62cQVzs0", start: 224, end: 238, video: "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4?v=0", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cutting on a budget", title: "Cobra Series", text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", youtube: "F1ZJvoeANgk", start: 0, end: 9.5, video: "https://cdn.shopify.com/videos/c/vp/07988679186d42fbb901c0a8ded692fb/07988679186d42fbb901c0a8ded692fb.HD-720p-4.5Mbps-78133114.mp4", videoEnd: 8.3, to: "/collections/cobra-series", dark: true },
-  { eyebrow: "Built for drinkware", title: "VertiGo", text: "Tumblers stand upright. The rotary is built in.", image: "home-product-vertigo-scene.webp", youtube: "CwMCGw1aPTA", start: 7, end: 11.9, to: "/products/vertigo-vertical-laser-engraver", dark: true },
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "home-hero-xrf.jpg", youtube: "jNaj50MkKiE", start: 390, end: 399, video: "https://cdn.shopify.com/videos/c/vp/b088962da7e74211a93a31f572f7891a/b088962da7e74211a93a31f572f7891a.HD-720p-1.6Mbps-56265333.mp4", videoStart: 101.5, videoEnd: 114, to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
+  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "home-product-hydra-gen2-scene.webp", youtube: "HdP62cQVzs0", start: 224, end: 238, video: "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4?v=0", to: "/collections/hydra-gen2", dark: true },
+  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", youtube: "F1ZJvoeANgk", start: 0, end: 9.5, video: "https://cdn.shopify.com/videos/c/vp/07988679186d42fbb901c0a8ded692fb/07988679186d42fbb901c0a8ded692fb.HD-720p-4.5Mbps-78133114.mp4", videoEnd: 8.3, to: "/collections/cobra-series", dark: true },
+  { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "home-product-vertigo-scene.webp", youtube: "CwMCGw1aPTA", start: 7, end: 11.9, to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 
 export const categoryRail = [
@@ -233,8 +241,8 @@ export const addOns = {
 export const homeTabs = [
   { label: "Most popular", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter", "vertigo-vertical-laser-engraver", "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "cobra-8-90w-co2-laser-engraver-cutter"] },
   { label: "Desktop", note: "XRF and VertiGo: 38W RF lasers for a home studio or a first business.", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"] },
-  { label: "Best for cutting", note: "Cobra Series: 90–130W glass-tube CO₂ for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
-  { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
+  { label: "Best for cutting", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
+  { label: "All-day production", note: "Hydra Gen2: Two lasers. One investment. Zero compromise.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Every clip is a
@@ -283,13 +291,13 @@ export const homeStories = [
 
 // One-line card slogans (Insta360 cards carry a single short line). Facts come from the product names and specs.
 export const shortSlogans = {
-  "onelaser-xrf-desktop-laser-machine": "38W RF desktop laser for crisp detail.",
-  "vertigo-vertical-laser-engraver": "Engraves tumblers standing up.",
+  "onelaser-xrf-desktop-laser-machine": SERIES_COPY.xrf.slogan,
+  "vertigo-vertical-laser-engraver": SERIES_COPY.vertigo.slogan,
   "cobra-8-90w-co2-laser-engraver-cutter": "90W CO₂, the entry Cobra.",
-  "cobra-10-100w-co2-laser-engraver-cutter": "100W CO₂ for more cutting power.",
+  "cobra-10-100w-co2-laser-engraver-cutter": SERIES_COPY.cobra.slogan,
   "cobra-14-130w-co2-laser-engraver-cutter": "130W CO₂ with a large bed.",
   "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": "The smallest Hydra, with a 70W RF laser.",
-  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "70W RF, or RF + glass-tube hybrid.",
+  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": SERIES_COPY.hydra.slogan,
   "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": "A bigger bed for bigger jobs.",
   "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": "The largest Hydra.",
 };
@@ -456,14 +464,14 @@ const SHOP_FILE = (name) => `https://cdn.shopify.com/s/files/1/0747/8748/7778/fi
 export const buildQuality = {
   machine: "front/hydra-16-gen2-front.webp",
   points: [
-    ["clock", "RF source rated for up to 30,000 hours", "The air-cooled RF tube in XRF, Hydra Gen2 and VertiGo needs no chiller or water lines, and lasts far longer than a glass tube."],
-    ["target", "A frame that holds its precision", "Cobra's gantry is extruded aerospace-grade aluminum, and its ball-screw Z axis returns to the same height within ±0.01 mm."],
-    ["shield", "Sensors that protect the machine", "Hydra Gen2 watches lens and rail temperature, warns you early and cuts the laser output to help prevent damage."],
-    ["headset", "Warranty and U.S. support", "Up to 3 years on mechanical parts, and U.S.-based laser engineers when you need help."],
+    ["RF tubes that outlast glass.", "XRF, Hydra Gen2 and VertiGo use air-cooled RF tubes rated for up to 30,000 hours, with no chiller or water lines."],
+    ["Precision that stays put.", "Cobra's gantry is one piece of extruded aerospace-grade aluminum, and its ball-screw Z axis repeats to ±0.01 mm."],
+    ["Early heat warnings.", "Hydra Gen2 sensors watch lens and rail temperature, warn you early and cut the laser output to help prevent damage."],
+    ["Warranty and U.S. engineers.", "X Series and Hydra get up to 3 years on mechanical parts, and U.S.-based laser engineers answer when you need help."],
   ],
   details: [
-    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp"), "Hydra Gen2 autofocus and red dot", "Autofocus and a red-dot pointer take the guesswork out of every setup."],
-    [SHOP_FILE("lQLPKdCDvZGk4knNArzNBJywNPs0LLukb2EJpQlShJ3ZAA_1180_700.png"), "Cobra ball-screw Z axis", "The Z axis rides on a precision ball screw, so the focus height stays true on every layer."],
-    [SHOP_FILE("lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png"), "Cobra aluminum gantry", "One extruded aerospace-grade piece, tested for noise and vibration and steady even at high speeds."],
+    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp"), "Autofocus and red dot.", "Hydra Gen2 sets its focus automatically, and a red-dot pointer shows where the laser will fire."],
+    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-rf-precision-detail-v2.webp?v=1791800869"), "Sealed, air-cooled RF tube.", "Hydra Gen2 runs it with no chiller and no water lines to fill, drain or maintain."],
+    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp?v=1791863102"), "Lens temperature sensor.", "Hydra Gen2 watches the lens temperature and warns you early."],
   ],
 };
