@@ -57,6 +57,11 @@ const save = () => { try { box?.setItem(KEY, JSON.stringify({ u: [...unsure], d:
 try { const kept = JSON.parse(box?.getItem(KEY) || "null"); for (const [id, e] of kept?.u || []) unsure.set(id, e); for (const [id, d] of kept?.d || []) doubles.set(id, d); } catch { /* nothing kept */ }
 const LOOKS = [4000, 12000, 30000, 60000]; // when the cart is read again by itself after such an add
 const LIMIT = 8000; // a cart read that takes longer counts as "could not be read"
+const POST_LIMIT = 20000; // an add with no answer by then is handled as "no answer" (it may still arrive)
+/* While a late first request may still land, the cart is read again by itself, so the question comes even if the visitor
+   stays on this page and goes straight on (the store's cart page, where checkout starts, also asks on arrival). */
+const WATCH_LOOKS = [4000, 12000, 30000, 60000, 120000, 300000];
+const watchLater = (id) => { for (const ms of WATCH_LOOKS) setTimeout(() => { if (doubles.has(id) && !busy) within(refresh(), LIMIT); }, ms); };
 const within = (p, ms) => Promise.race([p, new Promise((r) => { setTimeout(() => r(null), ms); })]);
 const arrived = (id, entry) => entry.want !== null && !!lines && (lines.get(id) || 0) >= entry.want;
 /* An add of this option is confirmed. "keep" is what the cart held before it plus its quantity (null when not known):
@@ -64,7 +69,7 @@ const arrived = (id, entry) => entry.want !== null && !!lines && (lines.get(id) 
    If an earlier lost request of this option is still pending ("extra"), watch for it to land as a second copy. */
 const afterLanding = (id, extra, keep) => {
   const d = doubles.get(id);
-  if (extra && keep !== null) doubles.set(id, { keep, extra, until: Date.now() + WATCH });
+  if (extra && keep !== null) { doubles.set(id, { keep, extra, until: Date.now() + WATCH }); watchLater(id); }
   else if (d && keep !== null) d.keep = keep; // more of it added on purpose here: that is not a second copy
   else if (d) doubles.delete(id); // what the cart holds is not known: a second copy could not be told any more
   save();
@@ -141,7 +146,7 @@ async function put(handle, variantId, qty) {
     /* The theme's gift script (onelaser-bfcm-gift.js) offers "mutate": the same request, after which it puts the free
        gifts that belong to a machine into the cart. Without it (script not loaded yet) the store adds them on the next page. */
     const send = window.OneLaserGiftCart?.mutate || ((url, options) => fetch(url, options));
-    answer = await send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) });
+    answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) }), POST_LIMIT); // no answer in time: as if none came
   } catch { /* no answer: handled below */ }
   adding -= 1;
   if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)

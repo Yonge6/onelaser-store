@@ -124,6 +124,27 @@ await page("/collections/all", [[7, 2]], 5); // the first request landed late: t
 asked("late first request", 1);
 await page("/collections/all", [[7, 2]], 6);
 asked("late first request, next page", 0);
+// the same, but the visitor stays on the page: the page reads the cart again by itself and asks
+kept.clear();
+m = await page("/products/y", [], 21);
+await on("504, the cart does not show it (stays on the page)", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+await page("/cart", [], 22);
+m = await page("/products/y", [], 23);
+timers.length = 0;
+await on("adds again, stays on this page", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(1, 7)] }, { ok: true, toast: ADDED });
+toasts.length = 0; plan = { cart: cartOf(2, 7) };
+for (const f of timers.splice(0)) await f();
+await new Promise((r) => { setImmediate(r); });
+asked("late first request, found by the page's own look", 1);
+// an add whose request never answers: after the time limit it is "not known" (the button is free again), never stuck
+kept.clear(); timers.length = 0; toasts.length = 0;
+m = await page("/products/y", [], 24);
+cases += 1; plan = { add: new Promise(() => {}), cart: cartOf(0, 8) };
+const hanging = m.addToShopCart("z", 8, 1);
+await new Promise((r) => { setImmediate(r); });
+for (const f of timers.splice(0)) f(); // the time limit passes
+const stuck = new Promise((r) => { let n = 0; const tick = () => (++n > 200 ? r("still waiting: the add has no time limit") : setImmediate(tick)); tick(); });
+expect("request never answers → result", await Promise.race([hanging, stuck]), null); expect("request never answers → message", toasts[0], UNSURE);
 // both requests land before the cart is read after the second one: still two where one was wanted
 kept.clear();
 m = await page("/products/y", [], 7);
@@ -154,5 +175,5 @@ const { readdirSync, readFileSync, statSync } = await import("node:fs");
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : /\.(jsx?|mjs)$/.test(f) ? [p] : []; });
 for (const f of walk("src")) readFileSync(f, "utf8").split("\n").forEach((l, i) => { if (/\badd\([^)]*variants\[0\]/.test(l)) fails.push(`${f}:${i + 1} adds variants[0] to the cart: use lowestOption(product.variants).id`); });
 
-if (fails.length) { console.error(`src/shopify/cart.js: add() must report whether the item is in the store's cart.\n  ${fails.join("\n  ")}\nA clear answer to the add request decides (2xx added, 4xx refused). When none arrives (no answer, 5xx): added if the cart now holds more of the option; otherwise return null with the "check your cart" message (never "failed": the request may still arrive), and do not send the same option again, however much time passes, until the cart shows it or the visitor has opened the cart (cartLookedAt) and adds it again. That state is kept in sessionStorage across pages (opening the cart page counts as opening the cart); when an add sent again after that is followed by the first one landing late (the cart holds more than counted), the visitor is asked once to check the quantity; the page never changes the cart itself. Refreshing the count must never change the result.`); process.exit(1); }
+if (fails.length) { console.error(`src/shopify/cart.js: add() must report whether the item is in the store's cart.\n  ${fails.join("\n  ")}\nA clear answer to the add request decides (2xx added, 4xx refused). When none arrives (no answer, 5xx): added if the cart now holds more of the option; otherwise return null with the "check your cart" message (never "failed": the request may still arrive), and do not send the same option again, however much time passes, until the cart shows it or the visitor has opened the cart (cartLookedAt) and adds it again. That state is kept in sessionStorage across pages (opening the cart page counts as opening the cart); when an add sent again after that is followed by the first one landing late (the cart holds more than counted), the visitor is asked once to check the quantity; the page never changes the cart itself. An add request with no answer within its time limit counts as no answer. Refreshing the count must never change the result.`); process.exit(1); }
 console.log(`shop cart: add() reports what the store's cart holds in all ${cases} cases`);
