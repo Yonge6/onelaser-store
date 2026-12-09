@@ -1,0 +1,71 @@
+/* Old pages with the new menu (src/shopify/oldtheme.js): after an add from the new menu the old theme's cart drawer is
+   filled with the store's answer. Two adds in a row ask the store twice and the answers may come back in the other
+   order; the drawer must end up showing the newest cart, never an older answer on top of a newer one. Run by npm run theme. */
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+// oldtheme.js is browser code: bundle it for Node, together with the list of open popups it asks (one shared copy).
+const dir = mkdtempSync(join(tmpdir(), "os26-drawer-"));
+const entry = join(dir, "entry.mjs");
+const out = join(dir, "oldtheme.mjs");
+writeFileSync(entry, `export * from ${JSON.stringify(resolve("src/shopify/oldtheme.js"))};\nexport { dialogs } from ${JSON.stringify(resolve("src/dialogs.js"))};\n`);
+execFileSync("npx", ["esbuild", entry, "--bundle", "--format=esm", "--platform=node", "--define:__OS26_SHOP__=true", "--log-level=warning", `--outfile=${out}`], { stdio: ["ignore", "ignore", "inherit"] });
+writeFileSync(join(dir, "package.json"), "{}");
+
+// A page of the old theme: the layer of the new menu is there, the redesign's own page root is not.
+const shows = []; // what the drawer was told to show, in order ("open" = slid in by the theme, "quiet" = filled without opening)
+const subs = []; // the old theme's "cart-update" listeners
+let publishWhileDrawing = false;
+const inner = { set innerHTML(v) { shows.push(["quiet", v]); } };
+const drawer = {
+  classList: { remove() {} },
+  querySelector: () => null,
+  renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
+  getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
+  getSectionInnerHTML: (html) => html,
+};
+let onAdded = null;
+globalThis.window = { __OS26__: {}, subscribe: (name, f) => { if (name === "cart-update") subs.push(f); }, location: { reload() {} } };
+globalThis.document = {
+  getElementById: (id) => (id === "os26-layer" ? {} : null),
+  querySelector: (sel) => (sel === "cart-drawer" ? drawer : sel === "#CartDrawer" ? inner : null),
+  addEventListener: (type, f) => { if (type === "os26:cart-added") onAdded = f; },
+};
+const waiting = []; // drawer refreshes asked of the store and not answered yet, oldest first
+globalThis.fetch = () => new Promise((res) => { waiting.push(res); });
+const cartWith = (n) => ({ ok: true, json: async () => ({ "cart-drawer": `${n} in the cart`, "cart-icon-bubble": "" }) });
+const settle = () => new Promise((r) => { setImmediate(r); });
+
+const { bridgeOldTheme, dialogs } = await import(pathToFileURL(out).href);
+bridgeOldTheme(() => {});
+
+const fails = [];
+let cases = 0;
+/* steps: "add" = an add from the new menu told to the page; ["answer", i, n] = the store answers the i-th open refresh
+   with a cart of n (n = null: an error page); "theme" = the old theme changed the cart itself and redrew its drawer. */
+const run = async (name, steps, want, { popup = false, publish = false } = {}) => {
+  cases += 1; shows.length = 0; waiting.length = 0; publishWhileDrawing = publish;
+  if (popup) dialogs.push({});
+  for (const step of steps) {
+    if (step === "add") onAdded({ detail: { variantId: 1 } });
+    else if (step === "theme") subs.forEach((f) => f());
+    else { const [, i, n] = step; waiting.splice(i, 1)[0](n === null ? { ok: false, json: async () => ({}) } : cartWith(n)); }
+    await settle();
+  }
+  if (popup) dialogs.pop();
+  if (JSON.stringify(shows) !== JSON.stringify(want)) fails.push(`${name}: the drawer was shown ${JSON.stringify(shows)}, expected ${JSON.stringify(want)}`);
+};
+
+await run("two adds, answers in order", ["add", "add", ["answer", 0, 1], ["answer", 0, 2]], [["open", "1 in the cart"], ["open", "2 in the cart"]]);
+await run("two adds, the newer answer first: the older one is dropped", ["add", "add", ["answer", 1, 2], ["answer", 0, 1]], [["open", "2 in the cart"]]);
+await run("two adds, the newer refresh fails: the older answer is still shown", ["add", "add", ["answer", 1, null], ["answer", 0, 1]], [["open", "1 in the cart"]]);
+await run("the old theme changed the cart meanwhile: the answer on its way is dropped", ["add", "theme", ["answer", 0, 1]], []);
+await run("an add after that is shown again", ["add", ["answer", 0, 3]], [["open", "3 in the cart"]]);
+await run("the theme announces a change while we fill the drawer: the newer answer still gets in", ["add", "add", ["answer", 0, 1], ["answer", 0, 2]], [["open", "1 in the cart"], ["open", "2 in the cart"]], { publish: true });
+await run("a popup of ours is open, the newer answer first: filled once, not opened", ["add", "add", ["answer", 1, 2], ["answer", 0, 1]], [["quiet", "2 in the cart"]], { popup: true });
+
+if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
+console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

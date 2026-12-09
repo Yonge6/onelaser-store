@@ -43,21 +43,36 @@ export function bridgeOldTheme(refresh) {
   const soon = () => { clearTimeout(timer); timer = setTimeout(refresh, 150); };
   const icon = oldIcon();
   if (icon) new MutationObserver(soon).observe(icon, { childList: true, subtree: true, characterData: true });
-  if (typeof window.subscribe === "function") window.subscribe("cart-update", soon); // assets/pubsub.js of the old theme
+  /* Each drawer refresh asked of the store gets a number, and an answer is put in the drawer only when it is newer than
+     what the drawer already shows. Two adds in a row ask twice, and the answers may come back in the other order: the
+     older one would otherwise put the drawer back to one item fewer than the cart holds. A change made by the old theme
+     itself (it redraws the drawer with its own, newer answer) makes every answer still on its way too old as well;
+     not when that change is announced while we are filling the drawer ourselves ("drawing"), which is no news.
+     Kept by scripts/check-old-drawer.mjs. */
+  let asked = 0;
+  let shown = 0;
+  let drawing = false;
+  if (typeof window.subscribe === "function") window.subscribe("cart-update", () => { if (!drawing) shown = asked; soon(); }); // assets/pubsub.js of the old theme
   // The new menu changed the cart (an "Add to cart" in the menu) → the old theme's drawer, or the cart page itself.
   document.addEventListener("os26:cart-added", async (e) => {
     if (document.querySelector("cart-items:not(cart-drawer-items)")) { window.location.reload(); return; } // the cart page lists the cart itself
     const d = drawer();
     if (typeof d?.renderContents !== "function") return;
     const quiet = dialogOpen(); // decided now, as the message was (oldDrawerAnswers): the popup may be closed by the time the store answers
+    const mine = (asked += 1);
     try {
       const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });
       if (!r.ok) return;
       const sections = await r.json();
       if (typeof sections?.["cart-drawer"] !== "string") return;
+      if (mine <= shown) return; // the drawer already shows a newer cart than this answer holds
+      shown = mine;
       d.classList.remove("is-empty");
-      if (quiet) fillQuietly(d, sections);
-      else d.renderContents({ id: e.detail?.variantId, sections }); // the theme's own way of showing what was added
+      drawing = true;
+      try {
+        if (quiet) fillQuietly(d, sections);
+        else d.renderContents({ id: e.detail?.variantId, sections }); // the theme's own way of showing what was added
+      } finally { drawing = false; }
     } catch { /* the drawer shows the cart the next time the page loads */ }
   });
 }
