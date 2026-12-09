@@ -3278,6 +3278,9 @@ ul { list-style: none; }
 }
 
 /* ===== Home shopping assistant (after poolinstore.com "Shop with AI"): bottom-centre pill → dark chat panel ===== */
+/* inside the 1laser.com theme: while the assistant's panel is open, the store's own chat bubble (Tidio) and rewards button
+   step aside, so they do not sit on the panel's message box (Assistant.jsx toggles .os26-ai-open) */
+.os26-ai-open #tidio-chat, .os26-ai-open #bon-loyalty-btn, .os26-ai-open #bon-area-container { visibility: hidden !important; }
 .ai-pill { position: fixed; left: 50%; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 12px; height: 56px; padding: 6px 22px 6px 6px; border-radius: 999px; background: #0b0b0c; color: #fff; box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(56, 189, 248, 0.25); transform: translateX(-50%); transition: transform .3s ease, opacity .3s ease, box-shadow .3s; }
 .ai-pill:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(56, 189, 248, 0.5); }
 .ai-pill.hide { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(20px); }

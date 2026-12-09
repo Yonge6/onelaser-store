@@ -113,6 +113,12 @@ const BANNED = ["Design draft", "Email me a written quote", "Try it on real jobs
 const shipped = [during, after].flatMap((d) => [d.home, d.header, d.headerHome, d.footer]).join("");
 const leaked = BANNED.filter((w) => shipped.includes(w));
 if (leaked.length) throw new Error(`theme build: the drawn pages still contain preview-only wording: ${leaked.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
+/* The page script too: what the assistant, popups and the finder say in the store (they are not drawn ahead of time).
+   The preview's demo notice and its return and Black Friday promises must not reach it. */
+const SCRIPT_BANNED = ["Design draft", "not a live AI", "easy returns", "Easy Returns", "Cyber Monday"];
+const script = readFileSync(join(out, "os26-app.js"), "utf8");
+const inScript = SCRIPT_BANNED.filter((w) => script.includes(w));
+if (inScript.length) throw new Error(`theme build: assets/os26-app.js still contains preview-only wording: ${inScript.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
 /* Return fees: the store's own pages disagree (Refund Policy: 25% restocking fee; XRF product page: 3% payment processing
    fee plus round-trip shipping, both read 2026-12-08), so the new pages name no fee at all and send the reader to the
    Refund Policy. Take this check out only when the store states one figure everywhere. */

@@ -2035,4 +2035,5 @@ export default {
   "Holiday pricing ends Dec 31.": "Los precios de fiestas terminan el 31 de diciembre.",
   "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "Las ofertas de Navidad terminaron y todos los precios vuelven a ser los habituales. Estas son nuestras máquinas láser a precios de hoy:",
   "The Christmas sale has ended. Prices earlier in this chat may have changed.": "Las ofertas de Navidad terminaron. Los precios de antes en este chat pueden haber cambiado.",
+  "Instant answers from our catalog and store info. For anything else, talk to a person.": "Respuestas al instante a partir de nuestro catálogo y la información de la tienda. Para todo lo demás, habla con una persona.",
 };

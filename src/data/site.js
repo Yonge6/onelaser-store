@@ -218,7 +218,7 @@ export const benefits = [
 ];
 
 export const faq = [
-  ["What is the return policy?", "OneLaser offers 30-day easy returns. See the Refund Policy on 1laser.com for conditions."],
+  ["What is the return policy?", SHOP ? SHOP_COPY.returnsAnswer : "OneLaser offers 30-day easy returns. See the Refund Policy on 1laser.com for conditions."],
   ["What warranty is included?", "X Series (XRF, XT) and Hydra: 3-year mechanical parts, 2-year electrical components, 1-year optics and laser source. Cobra: 1-year mechanical and electrical (optical lenses not covered). VertiGo: 1-year mechanical and electrical, 6-month laser source, 1-month lens and mirror."],
   ["Where can I get help choosing?", "Book a free sales consultation call or contact U.S.-based support from the Support page."],
 ];

@@ -2035,4 +2035,5 @@ export default {
   "Holiday pricing ends Dec 31.": "ホリデー特別価格は12月31日までです。",
   "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "クリスマスセールは終了し、すべて通常価格に戻りました。本日の価格のレーザー機はこちらです：",
   "The Christmas sale has ended. Prices earlier in this chat may have changed.": "クリスマスセールは終了しました。このチャットの前の価格は変わっている可能性があります。",
+  "Instant answers from our catalog and store info. For anything else, talk to a person.": "商品カタログとストア情報からすぐにお答えします。それ以外のご質問はスタッフにどうぞ。",
 };

@@ -2035,4 +2035,5 @@ export default {
   "Holiday pricing ends Dec 31.": "节日特价到 12 月 31 日结束。",
   "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "圣诞促销已经结束，所有价格恢复原价。这是我们的激光机和今天的价格：",
   "The Christmas sale has ended. Prices earlier in this chat may have changed.": "圣诞促销已结束，这段对话里之前的价格可能已经变了。",
+  "Instant answers from our catalog and store info. For anything else, talk to a person.": "即时回答来自我们的商品目录和店铺信息。其他问题，欢迎和真人聊聊。",
 };

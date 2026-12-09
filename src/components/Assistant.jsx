@@ -366,6 +366,8 @@ export default function Assistant({ product, guides }) {
   const ctx = guides ? "wiki" : product?.handle || "site";
   const saved = useRef(load()).current;
   const [open, setOpen] = useState(() => !!saved.open && wide()); // a desktop chat stays open from page to page
+  // in the store: while the panel is open, the store's own chat bubble and rewards button step aside (styles.css, .os26-ai-open)
+  useEffect(() => { document.documentElement.classList.toggle("os26-ai-open", open); return () => document.documentElement.classList.remove("os26-ai-open"); }, [open]);
   const [label, setLabel] = useState(0);
   const [msgs, setMsgs] = useState(() => {
     const m = saved.msgs || [];
@@ -594,7 +596,7 @@ export default function Assistant({ product, guides }) {
             <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("Ask me anything…")} aria-label={t("Message")} />
             <button type="submit" disabled={!text.trim() || typing} aria-label={t("Send")}><Icon name="arrow" size={18} /></button>
           </form>
-          <p className="ai-fine">{t("Design draft: replies come from preset rules over the real catalog, not a live AI.")}</p>
+          <p className="ai-fine">{SHOP ? t("Instant answers from our catalog and store info. For anything else, talk to a person.") : t("Design draft: replies come from preset rules over the real catalog, not a live AI.")}</p>
         </div>
       )}
     </>
