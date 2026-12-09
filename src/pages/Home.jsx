@@ -19,8 +19,12 @@ const pic = (name) => (/^https?:/.test(name) ? name : asset(name));
    → story carousel (864×486) → business band 376 → four support tiles 240. 64px gutters, 64px between blocks.
    Typeface is Poppins, as on Insta360. Only the brand red is OneLaser's own (Insta360 uses yellow). */
 
-const SLIDE_MS = 10000; // a slide with a clip stays as long as its clip (`ms` in heroSlides), so the finished pieces at its end are seen
+/* A slide with a clip lasts exactly as long as its clip, as the team asked: the clip plays once (no loop), the slide changes
+   when it ends, and the progress bar runs on the clip's own length and stops whenever the clip stops. `ms` in heroSlides
+   is only the fallback for visitors who turn motion off (no clip) and a guard if a clip never loads. */
+const SLIDE_MS = 10000;
 const slideMs = (s) => s.ms || SLIDE_MS;
+const NO_MOTION = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* One button per machine slide, as the team asked: "Learn more", to the product or series page. */
 function HeroButtons({ s, tab }) {
@@ -31,21 +35,28 @@ function HeroButtons({ s, tab }) {
   );
 }
 
-/** Background clip for a hero slide: loads and plays only while its slide is showing, rewinds when it leaves. Phones get
-    the smaller copy (`small`). */
-function HeroVideo({ src, small, poster, active }) {
+/** Background clip for a hero slide: loads and plays once while its slide is showing (`run`), holds while the visitor
+    hovers or the banner is off screen, rewinds when the slide leaves. It tells the banner its length, whether it is
+    moving, and when it ends. Phones get the smaller copy (`small`). */
+function HeroVideo({ src, small, poster, active, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
-  const still = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
   useEffect(() => {
     const v = ref.current;
-    if (!v || still) return;
-    if (active) v.play().catch(() => {});
+    if (!v || NO_MOTION) return;
+    if (active && run) v.play().catch(() => onMoving(false));
+    else if (active) v.pause();
     else { v.pause(); try { v.currentTime = 0; } catch { /* not loaded yet */ } }
-  }, [active, still]);
-  if (still) return null;
-  return <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? (phone ? small : src) : undefined} poster={poster} muted loop playsInline preload="none" onPlaying={() => setReady(true)} aria-hidden="true" />;
+  }, [active, run]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (NO_MOTION) return null;
+  const mine = (f) => (e) => { if (active) f(e); };
+  return (
+    <video ref={ref} className={ready ? "ready" : ""} src={active || ready ? (phone ? small : src) : undefined} poster={poster} muted playsInline preload="none" aria-hidden="true"
+      onLoadedMetadata={mine((e) => onLength(Math.round(e.currentTarget.duration * 1000)))}
+      onPlaying={(e) => { setReady(true); mine(() => onMoving(true))(e); }}
+      onWaiting={mine(() => onMoving(false))} onPause={mine(() => onMoving(false))} onEnded={mine(onEnd)} />
+  );
 }
 
 /** A slide that is one finished banner picture with its text in it (the store's campaign banner): shown whole, as one link.
@@ -76,11 +87,18 @@ function Hero() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
+  const next = () => setI((n) => (n + 1) % heroSlides.length);
+  // the showing slide's clip: its real length and whether it is moving right now (drives the progress bar)
+  const [clip, setClip] = useState({ i: -1, len: 0, moving: false });
+  const withClip = !!heroSlides[i].video && !NO_MOTION;
+  const len = clip.i === i && clip.len ? clip.len : slideMs(heroSlides[i]);
+  const moving = clip.i === i && clip.moving;
   useEffect(() => {
     if (paused || !seen) return undefined;
-    const t = setTimeout(() => setI((n) => (n + 1) % heroSlides.length), slideMs(heroSlides[i]));
+    // a clip slide moves on when its clip ends; the timer here is only a guard in case the clip never plays
+    const t = setTimeout(next, withClip ? slideMs(heroSlides[i]) + 8000 : slideMs(heroSlides[i]));
     return () => clearTimeout(t);
-  }, [i, paused, seen]);
+  }, [i, paused, seen, withClip]);
   // Finger swipe (phones and tablets): a mostly horizontal move of 40px or more changes the slide; vertical moves still scroll the page.
   const touch = useRef(null);
   const n = heroSlides.length;
@@ -98,7 +116,8 @@ function Hero() {
           {s.banner ? <HeroBanner s={s} tab={n === i ? 0 : -1} /> : (
             <>
               <img src={pic(s.image)} alt="" />
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoSmall} poster={pic(s.image)} active={n === i && seen} />}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoSmall} poster={pic(s.image)} active={n === i} run={seen && !paused}
+                onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
                 <SlideTitle>{t(s.title)}</SlideTitle>
@@ -119,7 +138,7 @@ function Hero() {
         {heroSlides.map((s, n) => (
           <button key={s.title} type="button" aria-label={`${n + 1} / ${heroSlides.length}: ${t(s.title)}`} className={n === i ? "on" : ""} onClick={() => setI(n)}>
             <em>{t(s.title)}</em>
-            <i><span style={n === i ? { animationDuration: `${slideMs(s)}ms`, animationPlayState: paused ? "paused" : "running" } : undefined} /></i>
+            <i><span style={n === i ? { animationDuration: `${len}ms`, animationPlayState: paused || !seen || (withClip && !moving) ? "paused" : "running" } : undefined} /></i>
           </button>
         ))}
       </div>
@@ -523,6 +542,27 @@ function Credibility() {
   const [playing, setPlaying] = useState(false);
   const [id, tag, title] = CLIPS[cur];
   const pick = (n) => { setCur(n); setPlaying(true); };
+  /* The list holds more clips than fit beside the player: up/down buttons under it say so and page through it (on a
+     phone the list is a sideways swipe row, and the same buttons page it left and right). They hide when everything fits. */
+  const list = useRef(null);
+  const [nav, setNav] = useState({ axis: "", start: true, end: false });
+  useEffect(() => {
+    const el = list.current; if (!el) return;
+    const read = () => {
+      const axis = el.scrollHeight > el.clientHeight + 2 ? "y" : el.scrollWidth > el.clientWidth + 2 ? "x" : "";
+      const pos = axis === "y" ? el.scrollTop : el.scrollLeft, max = axis === "y" ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
+      setNav({ axis, start: pos <= 2, end: pos >= max - 2 });
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = new ResizeObserver(read); ro.observe(el);
+    return () => { el.removeEventListener("scroll", read); ro.disconnect(); };
+  }, []);
+  const page = (dir) => {
+    const el = list.current; if (!el) return;
+    if (nav.axis === "y") el.scrollBy({ top: dir * el.clientHeight * 0.8, behavior: "smooth" });
+    else el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
   return (
     <section className="ih-block icred">
       <div className="ih-wrap">
@@ -540,7 +580,8 @@ function Credibility() {
             </div>
             <p className="icv-meta"><small>{t(tag)}</small><b>{t(title)}</b></p>
           </div>
-          <ol className="icv-list">
+          <div className="icv-side">
+          <ol className={`icv-list${nav.axis && !nav.end ? " more" : ""}`} ref={list}>
             {CLIPS.map(([cid, ctag, ctitle], n) => (
               <li key={cid}>
                 <button type="button" className={n === cur ? "on" : ""} aria-current={n === cur ? "true" : undefined} onClick={() => pick(n)}>
@@ -550,6 +591,14 @@ function Credibility() {
               </li>
             ))}
           </ol>
+          {nav.axis && (
+            <div className={`icv-nav icv-nav-${nav.axis}`}>
+              <span>{tf("{n} videos", { n: CLIPS.length })}</span>
+              <button type="button" aria-label={t("Previous videos")} disabled={nav.start} onClick={() => page(-1)}><Icon name="chevron" size={18} /></button>
+              <button type="button" aria-label={t("More videos")} disabled={nav.end} onClick={() => page(1)}><Icon name="chevron" size={18} /></button>
+            </div>
+          )}
+          </div>
         </div>
       </div>
     </section>
