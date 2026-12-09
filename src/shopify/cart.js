@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { shopData, toast } from "./shop.js";
-import { t } from "../i18n.js";
+import { langReady, t } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
@@ -107,7 +107,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
 for (const [id, entry] of [...unsure]) if (arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
 if (onCartPage()) looked();
 save();
-settle();
+langReady().then(settle); // a question asked on arrival is asked in the visitor's language
 
 /** Adds to the store's cart. Resolves true once the item is in the cart, false when the store refused it, and null when
     it could not be found out (the message then asks to look at the cart first).

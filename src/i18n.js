@@ -37,12 +37,14 @@ const tag = (code) => (code === "zh" ? "zh-CN" : code);
 let lang = THEME ? "en" : read();
 if (typeof document !== "undefined" && !THEME) document.documentElement.lang = tag(lang);
 /** Theme only: switches to the visitor's saved language once its dictionary has arrived (if it cannot be fetched, English stays).
-    The page is taken over in English first, so it works at once however long the dictionary takes. */
-export const langReady = () => {
+    The page is taken over in English first, so it works at once however long the dictionary takes. One fetch, shared:
+    a message the page shows by itself on arrival (cart.js) waits for it, so it is not said in English. */
+let switching = null;
+export const langReady = () => switching || (switching = (() => {
   const code = read();
   if (!THEME || code === "en") return Promise.resolve();
   return loadDict(code).then((d) => { DICT[code] = d; lang = code; document.documentElement.lang = tag(code); listeners.forEach((fn) => fn()); }, () => {});
-};
+})());
 
 export const getLang = () => lang;
 export function setLang(code) {
