@@ -20,7 +20,6 @@ function align(root) {
   const plan = [];
   for (const el of els) {
     const cs = getComputedStyle(el);
-    if (cs.display === "none") continue;
     const size = parseFloat(cs.fontSize);
     if (!size) continue;
     if (ICON.test(cs.fontFamily)) continue; // an icon font: its glyphs are pictures

@@ -2616,6 +2616,7 @@ ul { list-style: none; }
 .cs-book-shop { position: static; }
 .cs-book-shop .cs-book-body { gap: 12px; }
 .cs-appt { min-width: 0; }
+.cs-appt .vanilla-calendar-header__label { font-size: 18px !important; } /* the booking app's month title (17px) on the type scale */
 .cs-appt-wait { padding: 40px 0; text-align: center; color: var(--muted); font-size: 16px; }
 .cs-appt-note { font-size: 12px; line-height: 16px; color: var(--muted); }
 .cs-appt-help { font-size: 14px; line-height: 20px; color: var(--ink); }
