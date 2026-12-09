@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-i18n.mjs && node scripts/check-inner-components.mjs && node scripts/check-monthly.mjs && node scripts/check-shipping.mjs && node scripts/check-finder-pick.mjs && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && vite build",
+    "build": "node scripts/check-i18n.mjs && node scripts/check-dialog-height.mjs && node scripts/check-inner-components.mjs && node scripts/check-monthly.mjs && node scripts/check-shipping.mjs && node scripts/check-finder-pick.mjs && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && vite build",
     "preview": "vite preview",
     "catalog": "node scripts/build-catalog.mjs",
     "stories": "node scripts/build-stories.mjs",
@@ -22,6 +22,7 @@
     "check:cart": "node scripts/check-shop-cart.mjs",
     "check:drawer": "node scripts/check-old-drawer.mjs",
     "check:view": "node scripts/check-view-links.mjs",
+    "check:dialogs": "node scripts/check-dialog-height.mjs",
     "check:launch": "node scripts/check-launch.mjs",
     "theme": "node scripts/check-theme-layout.mjs && node scripts/check-view-links.mjs && node scripts/check-launch.mjs --self-test && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
   },
