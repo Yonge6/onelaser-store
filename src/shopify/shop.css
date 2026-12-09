@@ -7,23 +7,21 @@
 /* Our three places in the layout make no box of their own: the menu stays sticky against the whole page. */
 #os26-header, #os26-page, #os26-footer { display: contents; }
 
-/* The Christmas slide: a clip like the other slides (photos of the campaign on the right, or under the text on phones,
-   evergreen behind the text), with the offer in gold. Clip and stills: scratchpad render.py, see SHOP_PROMO in shop.js. */
+/* The Christmas slide (direction A, chosen 12-09): the campaign's three-machine lineup as one full-width scene with
+   light snow, offer in gold. The clip (2.32:1, the shape of a 1440 px wide banner) holds the machines in its right half
+   and its own dark backdrop on the left, so wider screens scale it by width and the text always sits on empty
+   background; phones get an upright clip with the lineup at the bottom. Made with scratchpad xv/renderA.py. */
 .os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
-/* The clip is never cropped: on desktop it is as tall as the banner and sits against the right edge (wider screens show
-   more of the same green on the left, the clip's own left edge colour); on phones it is as wide as the screen and sits
-   at the bottom (taller banners show more green on top). Narrower desktops slide the clip's left part under the text,
-   so a green wash behind the text keeps it readable there; where the clip leaves room it falls on plain green. */
-.ih-slide.os26-xmas { background: #092517; }
-.ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { left: auto; right: 0; width: auto; height: 100%; aspect-ratio: 1920 / 880; object-fit: cover; }
-.os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(9, 37, 23, 0.88) 0%, rgba(9, 37, 23, 0.6) 36%, rgba(9, 37, 23, 0) 52%); }
+.ih-slide.os26-xmas { background: #060906; } /* the clip's own left edge */
+.ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 45%; }
+.os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(4, 9, 7, 0.6) 0%, rgba(4, 9, 7, 0.3) 34%, rgba(4, 9, 7, 0) 48%); }
 @media (max-width: 860px) {
-  .ih-slide.os26-xmas { background: #0a2618; }
-  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: auto 0 0 0; width: 100%; height: auto; aspect-ratio: 750 / 960; }
-  .os26-xmas.ih-slide::after { background: linear-gradient(180deg, rgba(10, 38, 24, 0.85) 0%, rgba(10, 38, 24, 0.6) 40%, rgba(10, 38, 24, 0) 52%); }
+  .ih-slide.os26-xmas { background: #13110e; } /* the upright clip's own top and sides */
+  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 50% 100%; }
+  /* wider than the upright clip (tablets): as tall as the banner and centred, so the lineup stays under the text */
+  @media (min-width: 480px) { .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: 0 auto 0 50%; translate: -50% 0; width: auto; height: 100%; aspect-ratio: 750 / 960; } }
+  .os26-xmas.ih-slide::after { background: linear-gradient(180deg, rgba(4, 9, 7, 0.5) 0%, rgba(4, 9, 7, 0) 50%); }
   .os26-xmas .ih-slogan { font-size: 24px; line-height: 32px; margin-top: 4px; }
-  /* wider than the clip's upright frame (tablets): as tall as the banner, centred, green on both sides */
-  @media (min-width: 480px) { .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: 0 auto 0 50%; translate: -50% 0; width: auto; height: 100%; } }
   .os26-xmas .ih-top { font-size: 12px; line-height: 16px; }
 }
 
