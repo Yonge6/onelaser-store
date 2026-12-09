@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { contact, footer, heroSlides, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans } from "../data/site.js";
+import { cardVideo, contact, footer, heroSlides, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, promo, saleOn, shortSlogans } from "../data/site.js";
 import { AddButton, Countdown, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CONSULT_URL, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
@@ -162,19 +162,48 @@ function Hero() {
 }
 
 /* Insta360's card has "Learn more" + "Buy now", both leading to the product page. Here the left control adds to the cart instead:
-   it adds the first available option (the one the product page preselects), stays on the page and confirms for a moment. */
+   it adds the first available option (the one the product page preselects), stays on the page and confirms for a moment.
+   The right one leads to the product page and says so ("Learn more"): nothing is bought by clicking it. */
 // Monthly figure = price ÷ 24, the same "24-month payment" 1laser.com shows on its product pages ($4,399 → $183.29/mo.).
 // It is an illustration, not an offer: the real rate and term depend on the lender's approval.
 
+/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js). Only with a mouse: a phone has no
+   pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who asked
+   for less motion or less data. The picture stays underneath and shows again when the pointer leaves. */
+const canHoverPlay = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
+  && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+function useHoverClip(src) {
+  const ref = useRef(null);
+  const timer = useRef(0);
+  const [armed, setArmed] = useState(false); // the pointer has been here: the clip is in the page
+  const [over, setOver] = useState(false);
+  const [playing, setPlaying] = useState(false); // frames are coming: the clip may cover the picture
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (over) v.play().catch(() => {}); // refused or interrupted: the picture stays
+    else { v.pause(); v.currentTime = 0; setPlaying(false); }
+  }, [over, armed]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  if (!src) return { card: {}, clip: null };
+  const enter = () => { if (!canHoverPlay()) return; clearTimeout(timer.current); timer.current = setTimeout(() => { setArmed(true); setOver(true); }, 140); }; // not for a pointer just passing by
+  const leave = () => { clearTimeout(timer.current); setOver(false); };
+  return {
+    card: { onMouseEnter: enter, onMouseLeave: leave },
+    clip: armed ? <video ref={ref} className={`ih-card-clip${playing && over ? " on" : ""}`} src={src} muted loop playsInline preload="auto" tabIndex={-1} onPlaying={() => setPlaying(true)} /> : null,
+  };
+}
+
 function HomeCard({ p }) {
+  const hover = useHoverClip(p.kind === "machine" ? cardVideo[p.handle] : null);
   return (
-    <article className="ih-card">
+    <article className="ih-card" {...hover.card}>
       {newHandles.includes(p.handle) && <span className="ih-new">{t("NEW")}</span>}
       <div className="ih-card-info">
         <h3><Link to={`/products/${p.handle}`}>{p.name}</Link></h3>
         <p>{t(shortSlogans[p.handle] || p.tagline)}</p>
       </div>
-      <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} /></Link>
+      <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} />{hover.clip}</Link>
       {/* drawn ahead of time by the theme build: the theme prints today's price here (snippets/os26-card-price.liquid) */}
       {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={p.kind} /> : <><p className="ih-card-price">
         {p.priceVaries && <span>{t("From")}</span>}
@@ -187,7 +216,7 @@ function HomeCard({ p }) {
       )}</>}
       <div className="ih-card-btns">
         <AddButton product={p} className="ih-btn line sm" />
-        <Link to={`/products/${p.handle}`} className="ih-btn dark sm">{t("Buy now")}</Link>
+        <Link to={`/products/${p.handle}`} className="ih-btn dark sm">{t("Learn more")}</Link>
       </div>
     </article>
   );
@@ -524,8 +553,8 @@ function Credibility() {
   return (
     <section className="ih-block icred">
       <div className="ih-wrap">
-        <p className="icred-kicker">{t("Who we are")}</p>
-        <h2 className="ih-h2 narrow">{t("A California company, featured on FOX and Discovery.")}</h2>
+        <p className="icred-kicker">{t("California HQ · U.S. support")}</p>
+        <h2 className="ih-h2 narrow">{t("See why OneLaser leads the way in CO₂ lasers.")}</h2>
         <div className="icv">
           <div className="icv-main">
             <div className="icv-player">

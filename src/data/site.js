@@ -236,6 +236,26 @@ export const homeTabs = [
   { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
+/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). 480p copies of
+   videos in the store's own library, each showing that machine: XRF engraving a glass, the Hydra Gen2 product film,
+   the Cobra's touch screen and autofocus. Machines without a clip of their own (VertiGo, the previous models) keep
+   their picture. */
+const CLIP = (id, file) => `https://cdn.shopify.com/videos/c/vp/${id}/${id}.${file}.mp4`;
+const CLIPS = {
+  xrf: CLIP("27e22c29ca0c4306874e33c2286e4355", "SD-480p-0.9Mbps-93061389"),
+  hydraGen2: CLIP("3977d55943864ca0a399b0baf55908c6", "SD-480p-1.2Mbps-97794816"),
+  cobra: CLIP("3c358b3af0db43979541e8293ed489ce", "SD-480p-1.5Mbps-81776550"),
+};
+export const cardVideo = {
+  "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
+  "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
+  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
+  "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
+  "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": CLIPS.hydraGen2,
+  "cobra-8-90w-co2-laser-engraver-cutter": CLIPS.cobra,
+  "cobra-10-100w-co2-laser-engraver-cutter": CLIPS.cobra,
+  "cobra-14-130w-co2-laser-engraver-cutter": CLIPS.cobra,
+};
 export const newHandles = ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"];
 export const homeFeature = { title: "Hydra 9 Gen2", text: ["70W RF, or RF + glass-tube hybrid.", SHOP ? "Holiday pricing through Dec 31." : "Save up to $3,000 this Black Friday."], image: "promo-hydra9.jpg", to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
 export const interests = [
