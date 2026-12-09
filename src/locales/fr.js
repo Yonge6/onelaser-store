@@ -2040,4 +2040,13 @@ export default {
   "Calendar not loading, or can't find a suitable time? Call us at": "Le calendrier ne s'affiche pas ou aucun créneau ne vous convient ? Appelez-nous au",
   "Loading available dates and times\u2026": "Chargement des dates et horaires disponibles…",
   "Times are shown in your timezone.": "Les horaires sont affichés dans votre fuseau horaire.",
+  "Ready when you are": "Quand vous êtes prêt",
+  "Find the OneLaser built for you.": "Trouvez le OneLaser fait pour vous.",
+  "Tell us what you make, the materials you use and the volume you need. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.": "Dites-nous ce que vous fabriquez, les matériaux que vous utilisez et le volume dont vous avez besoin. Un spécialiste OneLaser vous recommandera la bonne machine, sans pression et sans engagement.",
+  "Free 1:1 consultation": "Conseil individuel gratuit",
+  "Lifetime technical support": "Assistance technique à vie",
+  "Talk to a laser specialist": "Parlez à un spécialiste laser",
+  "Pick a time that works for you.": "Choisissez un créneau qui vous convient.",
+  "We call you. It's free and takes about 30 minutes.": "Nous vous appelons. C'est gratuit et dure environ 30 minutes.",
+  "Get a machine recommendation for your work.": "Recevez une recommandation de machine adaptée à votre travail.",
 };

@@ -2040,4 +2040,13 @@ export default {
   "Calendar not loading, or can't find a suitable time? Call us at": "カレンダーが表示されない、または都合の良い時間がない場合はお電話ください：",
   "Loading available dates and times\u2026": "予約可能な日時を読み込んでいます…",
   "Times are shown in your timezone.": "時間はお住まいのタイムゾーンで表示されます。",
+  "Ready when you are": "準備ができたら、いつでも",
+  "Find the OneLaser built for you.": "あなたに合う OneLaser を見つけよう。",
+  "Tell us what you make, the materials you use and the volume you need. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.": "作りたいもの、使う素材、必要な生産量を教えてください。OneLaser のスペシャリストが、押し売りなし・義務なしで最適なマシンをおすすめします。",
+  "Free 1:1 consultation": "無料の個別相談",
+  "Lifetime technical support": "生涯テクニカルサポート",
+  "Talk to a laser specialist": "レーザーのスペシャリストに相談",
+  "Pick a time that works for you.": "都合のよい時間を選びます。",
+  "We call you. It's free and takes about 30 minutes.": "こちらからお電話します。無料で約 30 分です。",
+  "Get a machine recommendation for your work.": "あなたの仕事に合うマシンの提案を受け取ります。",
 };

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { asset, byHandle, img, lockScroll, money, openPopup, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
+import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
 import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, newHandles, shortSlogans } from "../data/site.js";
-import { AddButton, Icon, Link, SpecIcon, useDragScroll } from "../components/ui.jsx";
+import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
 
@@ -784,15 +784,32 @@ export default function Home() {
         {reviewsOpen && <ReviewsDialog onClose={() => setReviewsOpen(false)} />}
       </section>
 
-      {/* Next step: three ways forward, side by side */}
-      <section className="ih-block inext">
+      {/* Next step: talk to a specialist. The live store's closing block, redrawn: why on the left, how on the right.
+          Booking opens the time picker over the page (popupLink); the phone number is the other way in. */}
+      <section className="ih-block ibook">
         <div className="ih-wrap">
-          <h2 className="ih-h2">{t("Three easy ways to start.")}</h2>
-          <ul>
-            <li><button type="button" className="plate" onClick={() => setDlg("finder")} aria-haspopup="dialog"><span className="spec-idx"><span>01 / {t("Finder")}</span><span>{t("6 questions")}</span></span><SpecIcon name="search" /><small>{t("Do it yourself")}</small><b>{t("Find my machine in 30 seconds")}</b><p>{t("Answer six quick questions about what you make, and we'll suggest a machine.")}</p><em>{t("Start the finder")}<Icon name="chevron" size={16} /></em></button></li>
-            <li><button type="button" className="plate" onClick={() => setDlg("call")} aria-haspopup="dialog"><span className="spec-idx"><span>02 / {t("Call")}</span><span>{t("Free")}</span></span><SpecIcon name="calendar" /><small>{t("Ask an expert")}</small><b>{t("Free 30-minute call with a laser expert")}</b><p>{t("Talk through your materials, space and budget before you choose.")}</p><em>{t("Pick a time")}<Icon name="chevron" size={16} /></em></button></li>
-            <li><button type="button" className="plate" onClick={() => setDlg("financing")} aria-haspopup="dialog"><span className="spec-idx"><span>03 / {t("Finance")}</span><span>{t("Estimate")}</span></span><SpecIcon name="card" /><small>{t("Check the cost")}</small><b>{t("Estimate your monthly payment")}</b><p>{t("Pick a machine and a term to see an estimated monthly payment.")}</p><em>{t("Estimate my payment")}<Icon name="chevron" size={16} /></em></button></li>
-          </ul>
+          <div className="ibook-panel">
+            <div className="ibook-copy">
+              <p className="ist-kicker">{t("Ready when you are")}</p>
+              <h2 className="ih-h2">{t("Find the OneLaser built for you.")}</h2>
+              <p className="ibook-sub">{t("Tell us what you make, the materials you use and the volume you need. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.")}</p>
+              <ul className="ibook-facts">
+                <li><Icon name="headset" size={18} />{t("Free 1:1 consultation")}</li>
+                <li><Icon name="flag" size={18} />{t("U.S.-based engineers")}</li>
+                <li><Icon name="shield" size={18} />{t("Lifetime technical support")}</li>
+              </ul>
+            </div>
+            <div className="ibook-card">
+              <p className="ibook-card-head"><span className="ibook-dot" aria-hidden="true" />{t("Talk to a laser specialist")}</p>
+              <ol className="ibook-steps">
+                <li><span>1</span>{t("Pick a time that works for you.")}</li>
+                <li><span>2</span>{t("We call you. It's free and takes about 30 minutes.")}</li>
+                <li><span>3</span>{t("Get a machine recommendation for your work.")}</li>
+              </ol>
+              <a {...popupLink("book", {}, contact.call)} className="ibook-cta" aria-haspopup="dialog"><Icon name="calendar" size={18} />{t("Book a free call")}</a>
+              <a href={`tel:${contact.tel}`} className="ibook-tel"><Icon name="phone" size={16} />{t("Or call")} {contact.phone}</a>
+            </div>
+          </div>
         </div>
       </section>
 

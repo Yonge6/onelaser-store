@@ -159,7 +159,7 @@ export const homeStandard = {
 // scripts/check-home-media.mjs keeps the banner and the cards on the store's own files.
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
-  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "home-hero-xrf.jpg", ms: 19000, video: "https://cdn.shopify.com/videos/c/o/v/03ea68f6f84641c19c4c817b075b2029.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/03ea68f6f84641c19c4c817b075b2029/03ea68f6f84641c19c4c817b075b2029.SD-480p-1.0Mbps-104455955.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "home-hero-xrf.jpg", ms: 19000, video: "https://cdn.shopify.com/videos/c/o/v/ee72e4ddacc240e58b7ea09071414f98.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/ee72e4ddacc240e58b7ea09071414f98/ee72e4ddacc240e58b7ea09071414f98.SD-480p-1.0Mbps-104472739.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
   { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "home-product-hydra-gen2-scene.webp", ms: 19600, video: "https://cdn.shopify.com/videos/c/o/v/204cfa452215466c8bab6496b1dca181.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/204cfa452215466c8bab6496b1dca181/204cfa452215466c8bab6496b1dca181.SD-480p-0.9Mbps-104455953.mp4", to: "/collections/hydra-gen2", dark: true },
   { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "home-product-cobra-scene.webp", ms: 20000, video: "https://cdn.shopify.com/videos/c/o/v/9c15cd96902b4602af2ef2508a832ceb.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/9c15cd96902b4602af2ef2508a832ceb/9c15cd96902b4602af2ef2508a832ceb.SD-480p-0.9Mbps-104455952.mp4", to: "/collections/cobra-series", dark: true },
   { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "home-product-vertigo-scene.webp", ms: 20000, video: "https://cdn.shopify.com/videos/c/o/v/2fa8356f350b48eeb9f6fe740430c1c6.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/2fa8356f350b48eeb9f6fe740430c1c6/2fa8356f350b48eeb9f6fe740430c1c6.SD-480p-0.9Mbps-104455954.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
@@ -246,13 +246,13 @@ export const homeTabs = [
 ];
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Each shows only the
    machine itself, from outside: 7-9 s cut from OneLaser's own footage, upright 660x880 (the card's 3:4) without sound,
-   the frame sliding slowly across the machine, in the store's Files (os26-card-*-v2.mp4). It fills the whole card, as
+   the frame sliding slowly across the machine, in the store's Files (os26-card-*-v2.mp4; XRF and VertiGo are -v3: regular XRF, no Gen2 badge, and the VertiGo outside). It fills the whole card, as
    the team asked. The previous models have no clip. */
 const CLIPS = {
-  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/be8dcddfa5ae46208bc8d7d07f52bdab.mp4" },
+  xrf: { src: "https://cdn.shopify.com/videos/c/o/v/5859ecd11cdd4f8aac9e7c40474435d4.mp4" },
   hydraGen2: { src: "https://cdn.shopify.com/videos/c/o/v/b7fac57e05894eddb62045ba4ff5e6e4.mp4" },
   cobra: { src: "https://cdn.shopify.com/videos/c/o/v/1cee2dc657274700b40393c26a1b98a4.mp4" },
-  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/cde548fca7444fde93ba2d5e73707ec8.mp4" },
+  vertigo: { src: "https://cdn.shopify.com/videos/c/o/v/646c3b197ac04cacb66b0a6c0286ac5b.mp4" },
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,

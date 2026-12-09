@@ -2040,4 +2040,13 @@ export default {
   "Calendar not loading, or can't find a suitable time? Call us at": "日历打不开，或者找不到合适的时间？请致电",
   "Loading available dates and times\u2026": "正在加载可预约的日期和时间…",
   "Times are shown in your timezone.": "时间按你所在的时区显示。",
+  "Ready when you are": "随时为你服务",
+  "Find the OneLaser built for you.": "找到最适合你的 OneLaser。",
+  "Tell us what you make, the materials you use and the volume you need. A OneLaser specialist will recommend the right machine, with no pressure and no obligation.": "告诉我们你做什么、用什么材料、需要多大产量。OneLaser 专家会为你推荐合适的机器，不推销，没有任何义务。",
+  "Free 1:1 consultation": "免费一对一咨询",
+  "Lifetime technical support": "终身技术支持",
+  "Talk to a laser specialist": "和激光专家聊聊",
+  "Pick a time that works for you.": "选一个你方便的时间。",
+  "We call you. It's free and takes about 30 minutes.": "我们打给你，免费，大约 30 分钟。",
+  "Get a machine recommendation for your work.": "拿到适合你工作的机器推荐。",
 };
