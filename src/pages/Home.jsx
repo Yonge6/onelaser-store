@@ -167,10 +167,12 @@ function Hero() {
 // Monthly figure = price ÷ 24, the same "24-month payment" 1laser.com shows on its product pages ($4,399 → $183.29/mo.).
 // It is an illustration, not an offer: the real rate and term depend on the lender's approval.
 
-/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the clip fills the whole card
-   and the card's words and buttons stay on top of it, in white. Only with a mouse: a phone has no pointer to rest.
-   The clip is not loaded before the first visit of the pointer, and not at all for visitors who asked for less motion
-   or less data. When the pointer leaves, the card is as it was. */
+/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the card turns dark, the clip
+   shows the machine itself, and the card's words and buttons stay on top, in white. A tall clip fills the whole card;
+   a wide one runs as a band across it ("band"), so the machine is not cut off at the sides. A clip is a passage of a
+   longer video: it starts at "start", starts over at "end", and may run slower ("rate"). Only with a mouse: a phone has
+   no pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who
+   asked for less motion or less data. When the pointer leaves, the card is as it was. */
 const canHoverPlay = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
   && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
 function useHoverClip(clip) {
@@ -179,28 +181,29 @@ function useHoverClip(clip) {
   const [armed, setArmed] = useState(false); // the pointer has been here: the clip is in the page
   const [over, setOver] = useState(false);
   const [playing, setPlaying] = useState(false); // frames are coming: the clip may cover the card
+  const start = clip?.start || 0;
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (over) v.play().catch(() => {}); // refused or interrupted: the card stays as it is
-    else { v.pause(); v.currentTime = 0; setPlaying(false); }
+    if (over) { v.playbackRate = clip?.rate || 1; v.play().catch(() => {}); } // refused or interrupted: the card stays as it is
+    else { v.pause(); v.currentTime = start; setPlaying(false); }
   }, [over, armed]);
   useEffect(() => () => clearTimeout(timer.current), []);
-  if (!clip) return { on: false, card: {}, clip: null };
+  if (!clip) return { cls: "", card: {}, clip: null };
   const enter = () => { if (!canHoverPlay()) return; clearTimeout(timer.current); timer.current = setTimeout(() => { setArmed(true); setOver(true); }, 140); }; // not for a pointer just passing by
   const leave = () => { clearTimeout(timer.current); setOver(false); };
-  const again = (e) => { if (clip.end && e.currentTarget.currentTime >= clip.end) e.currentTarget.currentTime = 0; }; // a clip may be shown up to a point only
+  const again = (e) => { const v = e.currentTarget; if ((clip.end && v.currentTime >= clip.end) || v.currentTime < start - 0.5) v.currentTime = start; }; // the passage only, also after the video's own end
   return {
-    on: playing && over,
+    cls: `${clip.band ? " clip-band" : ""}${playing && over ? " clip-on" : ""}`,
     card: { onMouseEnter: enter, onMouseLeave: leave },
-    clip: armed ? <video ref={ref} className="ih-card-clip" src={clip.src} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} /> : null,
+    clip: armed ? <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} /> : null,
   };
 }
 
 function HomeCard({ p }) {
   const hover = useHoverClip(p.kind === "machine" ? cardVideo[p.handle] : null);
   return (
-    <article className={`ih-card${hover.on ? " clip-on" : ""}`} {...hover.card}>
+    <article className={`ih-card${hover.cls}`} {...hover.card}>
       {hover.clip}
       {newHandles.includes(p.handle) && <span className="ih-new">{t("NEW")}</span>}
       <div className="ih-card-info">
@@ -768,17 +771,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="ih-block ifq">
-        <div className="ih-wrap">
-          <h2 className="ih-h2">{t("Common questions")}</h2>
-          <ul className="iw-faq">
-            {homeFaq.map(([q, ans], n) => (
-              <li key={q}><details open={n === 0}><summary><span>{t(q)}</span><Icon name="chevron" size={16} /></summary><p>{t(ans)}</p></details></li>
-            ))}
-          </ul>
-          {dlg && <TrustDialog kind={dlg} onClose={() => setDlg(null)} onTrustpilot={() => { setDlg(null); setReviewsOpen(true); }} />}
-        </div>
-      </section>
+      {dlg && <TrustDialog kind={dlg} onClose={() => setDlg(null)} onTrustpilot={() => { setDlg(null); setReviewsOpen(true); }} />}
     </div>
   );
 }

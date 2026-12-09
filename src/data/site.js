@@ -236,17 +236,23 @@ export const homeTabs = [
   { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
   { label: "Previous models", note: "Previous generation, lower price. Limited stock.", all: "/collections/previous-generation", picks: ["onelaser-xt-desktop-laser-machine", "onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
 ];
-/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). 480p copies of
-   videos in the store's own library, each showing that machine: XRF engraving a glass, the Hydra Gen2 product film,
-   the Cobra's touch screen and autofocus, and a tumbler fresh out of a VertiGo at a trade show. "end" (seconds) is
-   where a clip starts over: the VertiGo one is shown up to the point where it turns from the tumbler to the visitors
-   around the stand. The previous models have no clip and keep their picture. */
-const CLIP = (id, file, end) => ({ src: `https://cdn.shopify.com/videos/c/vp/${id}/${id}.${file}.mp4`, end });
+/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Every clip shows
+   the machine from outside. They are passages of 480p videos in the store's own library (start and end in seconds):
+   - XRF: the machine on its stand, lid opened and drawer pulled out ("OneLaser XRF Full Overview", 101.5-114 s);
+   - Hydra Gen2: the opening of the product film, the whole machine seen from its rear corner and turning see-through,
+     at half speed (0-2.5 s); the library has no front view of it on film, and the film's own caption stays in view;
+   - Cobra: the Cobra 10 in a workshop, from the TV spot (0-8.3 s);
+   - VertiGo: the machine on a trade-show table with a tumbler inside, its name on the door ("Vertigo Test 41",
+     14.2-23.1 s: the passage between the shots that show visitors).
+   "band" marks a wide clip, shown as a band across the card with "pos" as its object-position; a tall clip fills the
+   card. An end leaves a quarter second before the cut, because the player reports its time only that often.
+   The previous models have no clip and keep their picture. */
+const CLIP = (id, file, more) => ({ src: `https://cdn.shopify.com/videos/c/vp/${id}/${id}.${file}.mp4`, ...more });
 const CLIPS = {
-  xrf: CLIP("27e22c29ca0c4306874e33c2286e4355", "SD-480p-0.9Mbps-93061389"),
-  hydraGen2: CLIP("3977d55943864ca0a399b0baf55908c6", "SD-480p-1.2Mbps-97794816"),
-  cobra: CLIP("3c358b3af0db43979541e8293ed489ce", "SD-480p-1.5Mbps-81776550"),
-  vertigo: CLIP("47577251bbf64628ac6a201275a160ab", "SD-480p-0.9Mbps-51777820", 19),
+  xrf: CLIP("b088962da7e74211a93a31f572f7891a", "SD-480p-0.9Mbps-56265333", { start: 101.5, end: 114, band: true, pos: "0% 50%" }),
+  hydraGen2: CLIP("3977d55943864ca0a399b0baf55908c6", "SD-480p-1.2Mbps-97794816", { end: 2.5, rate: 0.5, band: true, pos: "100% 50%" }),
+  cobra: CLIP("07988679186d42fbb901c0a8ded692fb", "SD-480p-1.5Mbps-78133114", { end: 8.3, band: true, pos: "25% 50%" }),
+  vertigo: CLIP("b6b75ea0313742c3ad5ead0cff66d302", "SD-480p-0.9Mbps-51780707", { start: 14.2, end: 23.1 }),
 };
 export const cardVideo = {
   "onelaser-xrf-desktop-laser-machine": CLIPS.xrf,
