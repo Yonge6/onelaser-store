@@ -21,7 +21,9 @@
     "check:theme": "node scripts/check-theme-layout.mjs",
     "check:cart": "node scripts/check-shop-cart.mjs",
     "check:drawer": "node scripts/check-old-drawer.mjs",
-    "theme": "node scripts/check-theme-layout.mjs && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
+    "check:view": "node scripts/check-view-links.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "theme": "node scripts/check-theme-layout.mjs && node scripts/check-view-links.mjs && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

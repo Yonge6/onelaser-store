@@ -109,6 +109,13 @@ if (anyStock.length) { console.error(`These theme files take the cheapest option
 const bare = readdirSync("shopify-theme/sections").filter((f) => f.startsWith("os26-")).flatMap((f) => readFileSync(`shopify-theme/sections/${f}`, "utf8").split("\n").map((l, i) => [f, i + 1, l]))
   .filter(([, , l]) => /class="appointo-/.test(l) && !/data-os26-keep=/.test(l));
 if (bare.length) { console.error(`A booking calendar is drawn ahead of time outside data-os26-keep, so the page script would throw away a time already picked:\n  ${bare.map(([f, n]) => `shopify-theme/sections/${f}:${n}`).join("\n  ")}\nWrap it: <div class="cs-appt" data-os26-keep="booking">…</div> (see sections/os26-consult.liquid).`); process.exit(1); }
+/* The booking popup can be closed by a tap outside it while a time is picked and details are typed: StoreBooking must
+   hand its live calendar to keepPart("booking") when it closes, so the next booking card on the page takes it back. */
+{
+  const consult = readFileSync("src/pages/Consult.jsx", "utf8");
+  const sb = consult.slice(consult.indexOf("function StoreBooking"), consult.indexOf("export function Booking"));
+  if (!/keepPart\("booking"/.test(sb) || !/return \(\) => \{[^}]*keepIt\(\)/.test(sb) || !/return keepIt;/.test(sb)) { console.error("src/pages/Consult.jsx StoreBooking: when the card closes (every return of its effect), move the calendar's nodes into a detached element and keepPart(\"booking\", it), so a popup closed by mistake opens again with the time and details kept."); process.exit(1); }
+}
 
 /* Messages from frames reach Google Tag Manager only from the store's own custom pixels (Shopify's sandbox frames on this
    site), never from any frame on the page: a made-up event could set off conversion tags. */

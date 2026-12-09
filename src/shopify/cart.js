@@ -53,8 +53,24 @@ const WATCH = 10 * 60 * 1000;
    visitor is on it or after coming back. */
 const KEY = "os26-cart-unsure";
 const box = (() => { try { return typeof sessionStorage === "undefined" ? null : sessionStorage; } catch { return null; } })();
-const save = () => { try { box?.setItem(KEY, JSON.stringify({ u: [...unsure], d: [...doubles] })); } catch { /* storage full or blocked */ } };
-try { const kept = JSON.parse(box?.getItem(KEY) || "null"); for (const [id, e] of kept?.u || []) unsure.set(id, e); for (const [id, d] of kept?.d || []) doubles.set(id, d); } catch { /* nothing kept */ }
+/* Adds sent from this page whose answer has not come yet: token → { id, want, qty, extra }. Written before the request
+   goes out, so when the visitor reloads or leaves the page while it is on its way, the next page knows an add of that
+   option may still land: it starts as "unsure" there (the drawn cart may not show it yet, and sending it again could put
+   in two). */
+const sending = new Map();
+let sent = 0;
+const save = () => { try { box?.setItem(KEY, JSON.stringify({ u: [...unsure], d: [...doubles], s: [...sending] })); } catch { /* storage full or blocked */ } };
+try {
+  const kept = JSON.parse(box?.getItem(KEY) || "null");
+  for (const [id, e] of kept?.u || []) unsure.set(id, e);
+  for (const [id, d] of kept?.d || []) doubles.set(id, d);
+  for (const [, s] of kept?.s || []) { // the page was left while these were on their way
+    const e = unsure.get(s.id);
+    if (e) { e.extra = (e.extra || 0) + s.qty; e.seen = false; } // two of it may now land; the visitor must look again
+    else unsure.set(s.id, { want: s.want, seen: false, qty: s.qty, extra: s.extra || 0 });
+    doubles.delete(s.id); // a second copy could no longer be told from this add
+  }
+} catch { /* nothing kept */ }
 const LOOKS = [4000, 12000, 30000, 60000]; // when the cart is read again by itself after such an add
 const LIMIT = 8000; // a cart read that takes longer counts as "could not be read"
 const POST_LIMIT = 20000; // an add with no answer by then is handled as "no answer" (it may still arrive)
@@ -112,6 +128,12 @@ if (typeof document !== "undefined" && document.addEventListener) {
 for (const [id, entry] of [...unsure]) if (arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
 if (onCartPage()) looked();
 save();
+/* Adds still unsure from an earlier page are looked for again here too (quietly: the number in the menu goes up when
+   one lands, and the option can be added straight away again). */
+for (const [id, entry] of unsure) for (const ms of LOOKS) setTimeout(async () => {
+  if (unsure.get(id) !== entry || adding || busy) return;
+  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
+}, ms);
 langReady().then(settle); // a question asked on arrival is asked in the visitor's language
 
 /** Adds to the store's cart. Resolves true once the item is in the cart, false when the store refused it, and null when
@@ -140,6 +162,8 @@ async function put(handle, variantId, qty) {
   const had = lines ? lines.get(id) || 0 : null;
   count += qty; emit(); // show it at once
   adding += 1;
+  const token = `${Date.now()}-${(sent += 1)}`;
+  sending.set(token, { id, want: had === null ? null : had + qty, qty, extra }); save(); // before it goes out (see "sending")
   let answer = null;
   let cart = null;
   try {
@@ -149,6 +173,7 @@ async function put(handle, variantId, qty) {
     answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) }), POST_LIMIT); // no answer in time: as if none came
   } catch { /* no answer: handled below */ }
   adding -= 1;
+  sending.delete(token); save(); // from here on this page decides what became of it
   if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)
     const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();

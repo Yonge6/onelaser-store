@@ -17,6 +17,7 @@ import Collection from "../pages/Collection.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
 import { OLD_PAGE, collectionKey, keepPart, shopData } from "./shop.js";
+import { previewView } from "./view.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine), "financing" (payment estimate) and "book" (the store's own booking
@@ -34,14 +35,11 @@ function Popup() {
   return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <div className="tdlg-book"><Booking /></div> : null}</TrustDialog>;
 }
 
-/* While the new pages are alternate templates ("?view=os26"), links between them keep that view, so the whole new
-   flow can be clicked through in a theme preview. Once they are the store's default templates this does nothing. */
-/* A page of the old theme with only the new menu and footer has a template name of its own, which says nothing about the
-   new pages: there the view is kept only for a visitor who came from one of the new alternate pages in this visit. */
+/* Links between the new pages keep "?view=os26" during a theme preview, and only then (src/shopify/view.js). */
 const VIEW_KEY = "os26-view";
 const remembered = () => { try { return sessionStorage.getItem(VIEW_KEY) || ""; } catch { return ""; } };
-const view = OLD_PAGE() ? remembered() : shopData().view;
-if (view && !OLD_PAGE()) { try { sessionStorage.setItem(VIEW_KEY, view); } catch { /* links from old pages then lead to the default pages */ } }
+const { view, keep } = previewView({ search: window.location.search, suffix: shopData().view, oldPage: OLD_PAGE(), remembered: remembered() });
+try { if (keep) sessionStorage.setItem(VIEW_KEY, keep); else sessionStorage.removeItem(VIEW_KEY); } catch { /* links from old pages then lead to the default pages */ }
 if (view) {
   document.addEventListener("click", (e) => {
     const a = e.target.closest?.("a[href]");

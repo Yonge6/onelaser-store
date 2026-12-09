@@ -4,7 +4,7 @@ import { img } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
-import { SHOP, takePart } from "../shopify/shop.js";
+import { SHOP, keepPart, takePart } from "../shopify/shop.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
@@ -314,18 +314,21 @@ function StoreBooking() {
     const el = host.current;
     if (!el) return undefined;
     // Appointo replaces this placeholder with its calendar, so it lives in an element React never redraws.
-    // On the booking page the calendar drawn ahead of time is moved in as it is: a time picked there stays picked.
+    // A calendar drawn before is moved in as it is, so a time picked and details typed there stay: the one drawn ahead of
+    // time on the booking page, or the one of a booking popup that was closed (by a tap outside it, say) and opened again.
     const pre = takePart("booking");
     if (pre) el.append(...pre.childNodes);
     else el.innerHTML = `<div class="appointo-custom-btn" data-appointo-product-handle="${APPOINTO_PRODUCT}" type="embed"></div>`;
+    /* Closing the card (the popup) keeps its calendar, still alive, for the next time a booking card opens on this page. */
+    const keepIt = () => { const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking", held); };
     const drawn = () => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
-    if (pre && drawn()) { setReady(true); return undefined; } // already showing (and maybe in use): never drawn again
+    if (pre && drawn()) { setReady(true); return keepIt; } // already showing (and maybe in use): never drawn again
     const seen = new MutationObserver(() => { if (drawn()) { setReady(true); seen.disconnect(); } });
     seen.observe(el, { childList: true, subtree: true });
     const draw = () => { try { window.onRefreshAppointoWidget?.(); } catch { /* the calendar then stays on its loading line; the help line has the phone */ } };
     draw();
     const again = setTimeout(() => { if (!drawn()) draw(); }, 1500); // the app's script may still be arriving when the card first shows
-    return () => { seen.disconnect(); clearTimeout(again); };
+    return () => { seen.disconnect(); clearTimeout(again); keepIt(); };
   }, []);
   return (
     <div className="cs-book cs-book-shop" id="book">
