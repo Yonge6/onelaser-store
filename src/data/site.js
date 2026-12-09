@@ -468,6 +468,9 @@ export const ownerVideos = [
 ];
 
 /* Home "built to last" block (Home.jsx, BuildQuality): what keeps a OneLaser running, from the product pages' own facts. */
+/* The three close-ups are real frames from OneLaser's own videos, as the team asked (no renders): the Hydra touchscreen
+   tutorial (dYYZXY_FHXc, 2:11, the head focusing), the brand film (_dv0xXmHSiA, 0:06, an RF tube and its fans) and the
+   Hydra lens tutorial (zvYxv-hkKz0, 1:00, a focusing lens), cropped 4:3 clear of subtitles and corner marks. */
 const SHOP_FILE = (name) => `https://cdn.shopify.com/s/files/1/0747/8748/7778/files/${name}`;
 export const buildQuality = {
   machine: "front/hydra-16-gen2-front.webp",
@@ -478,8 +481,8 @@ export const buildQuality = {
     ["Warranty and U.S. engineers.", "X Series and Hydra get up to 3 years on mechanical parts, and U.S.-based laser engineers answer when you need help."],
   ],
   details: [
-    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp"), "Autofocus and red dot.", "Hydra Gen2 sets its focus automatically, and a red-dot pointer shows where the laser will fire."],
-    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-rf-precision-detail-v2.webp?v=1791800869"), "Sealed, air-cooled RF tube.", "Hydra Gen2 runs it with no chiller and no water lines to fill, drain or maintain."],
-    [SHOP_FILE("OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp?v=1791863102"), "Lens temperature sensor.", "Hydra Gen2 watches the lens temperature and warns you early."],
+    [SHOP_FILE("os26-hydra-gen2-autofocus-real.webp?v=1796800707"), "Autofocus and red dot.", "Hydra Gen2 sets its focus automatically, and a red-dot pointer shows where the laser will fire."],
+    [SHOP_FILE("os26-hydra-gen2-rf-tube-real.webp?v=1796800707"), "Sealed, air-cooled RF tube.", "Hydra Gen2 runs it with no chiller and no water lines to fill, drain or maintain."],
+    [SHOP_FILE("os26-hydra-gen2-lens-real.webp?v=1796800707"), "Lens temperature sensor.", "Hydra Gen2 watches the lens temperature and warns you early."],
   ],
 };
