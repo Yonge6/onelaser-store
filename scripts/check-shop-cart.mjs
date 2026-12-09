@@ -204,6 +204,21 @@ await on("reloaded, cart opened and empty, adds again: sent", m, { add: answer(t
 toasts.length = 0;
 await page("/", [[7, 2]], 40); // the add from before the reload landed late
 asked("reloaded mid-add, sent again, the first landed late", 1);
+// added again after the cart page, then the visitor goes on to another page; the first request lands only after that
+// page was drawn (its cart shows one): that page reads the cart again by itself and asks
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 51);
+await on("504, the cart does not show it (then moves on)", m, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+await page("/cart", [], 52);
+m = await page("/products/y", [], 53);
+await on("adds again, then goes to another page", m, { add: answer(true, {}), cart: [cartOf(0, 7), cartOf(1, 7)] }, { ok: true, toast: ADDED });
+timers.length = 0; toasts.length = 0;
+await page("/collections/all", [[7, 1]], 54); // drawn before the first request landed
+asked("next page drawn with one", 0);
+plan = { cart: cartOf(2, 7) }; // now it has landed
+for (const f of timers.splice(0)) await f();
+await new Promise((r) => { setImmediate(r); });
+asked("late first request, found by the next page's own look", 1);
 // the reviewer's next case: the add answers 504 and the page is reloaded while the cart is being read back
 kept.clear(); timers.length = 0;
 m = await page("/products/y", [], 41);

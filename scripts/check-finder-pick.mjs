@@ -19,7 +19,7 @@ await build({
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { pickFor, M, SIZES, STEPS, fits, fitsExactly, byHandle } = await import(pathToFileURL(out).href);
+const { pickFor, pickedOption, pickedVersion, M, SIZES, STEPS, fits, fitsExactly, byHandle } = await import(pathToFileURL(out).href);
 
 const opts = (id) => STEPS.find((s) => s.id === id).options.map(([v]) => v);
 const keyOf = Object.fromEntries(Object.entries(M).map(([k, m]) => [m.handle, k]));
@@ -53,6 +53,23 @@ for (const size of opts("size")) for (const work of opts("work")) for (const sho
       }
     }
   }
+}
+/* The result card shows, finances and adds the version the panel recommends: Hybrid for cutting, Pro for engraving
+   (a Hydra 16 Hybrid recommendation must not show the cheaper Pro's price). */
+for (const key of ["hydra9", "hydra13", "hydra16"]) {
+  const p = byHandle[M[key].handle];
+  for (const [work, re] of [["cut", /hybrid/i], ["both", /hybrid/i], ["engrave", /\bpro\b/i]]) {
+    const o = pickedOption(p, pickedVersion({ work }, key));
+    const want = p.variants.filter((v) => re.test(v.title)).sort((x, y) => x.price - y.price)[0];
+    if (!o || o.id !== want.id) bad.add(`${key} / work ${work}: the result card's option is ${o ? `"${o.title}" ${o.price}` : "none"}, expected "${want.title}" ${want.price}`);
+  }
+  if (pickedOption(p, pickedVersion({}, key))) bad.add(`${key} / no work answer: a version is picked although either fits (show "From" the lowest price instead)`);
+}
+{
+  const card = fs.readFileSync(path.join(root, "src/components/Finder.jsx"), "utf8");
+  const done = card.slice(card.indexOf("if (done && top)"), card.indexOf('className="fx-call-cta"'));
+  if (/monthlyText\(top\.price\)|money\(top\.price\)|money\(top\.compareAt\)/.test(done)) bad.add("src/components/Finder.jsx result card prints top.price / top.compareAt: use the price of pickedOption(...) (the recommended version)");
+  if (!/<AddButton product=\{top\} option=\{option\}/.test(done)) bad.add("src/components/Finder.jsx result card: <AddButton product={top} option={option} …> so the recommended version is the one added");
 }
 if (bad.size) { console.error("[finder-pick] The pick panel says something the catalog does not back:\n  " + [...bad].slice(0, 20).join("\n  ")); process.exit(1); }
 console.log("finder-pick: fit lines, upgrades and filter prices match the catalog for every set of answers.");

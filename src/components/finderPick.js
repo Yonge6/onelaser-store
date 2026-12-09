@@ -13,7 +13,7 @@
      source, 1 month on lens and mirrors. */
 import { t } from "../i18n.js";
 import { byHandle, money as usdText } from "../lib.js";
-import { SHOP, cur } from "../shopify/shop.js";
+import { SHOP, cur, lowestOption } from "../shopify/shop.js";
 import { M, SIZES, fits, fitsExactly, hasRound, roundFocus } from "./finderRules.js";
 
 /* In the store every price carries the visitor's currency label, as on the cards ("$4,499 USD"). */
@@ -37,6 +37,18 @@ const area = (p) => (p?.specs?.["Work area"] || "").replace(/\s*\(.*\)$/, "");
 const SIZE_TEXT = { s: "12 × 12 in.", m: "24 × 12 in.", l: "36 × 24 in.", xl: "51 × 35 in.", xxl: "63 × 39 in." };
 const GLASS = { hydra9: "100W", hydra13: "130W", hydra16: "150W" };
 const CHILLER = "onelaser-industrial-chiller-for-hydra-laser-engraver";
+
+/** The version of a Hydra the panel recommends for these answers (see the Hybrid / Pro lines in pickFor): "hybrid" when
+    the visitor cuts, "pro" when the visitor mostly engraves, null when either fits or the machine has one version. */
+export const pickedVersion = (a, key) => (!GLASS[key] ? null : a.work === "cut" || a.work === "both" ? "hybrid" : a.work === "engrave" ? "pro" : null);
+/** The product's option of that version (the cheapest in stock of the options whose name says Hybrid / Pro), so the
+    result card shows, finances and adds the version it recommends; null when there is no such option. */
+export function pickedOption(product, version) {
+  if (!product?.variants || !version) return null;
+  const re = version === "hybrid" ? /\bhybrid\b/i : /\bpro\b/i;
+  const list = product.variants.filter((v) => re.test(v.title || ""));
+  return list.length ? lowestOption(list) : null;
+}
 
 /** Everything the "Our pick for you" panel says, built from the answers. */
 export function pickFor(a, key, alt) {

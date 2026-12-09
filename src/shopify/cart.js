@@ -128,6 +128,9 @@ if (typeof document !== "undefined" && document.addEventListener) {
 for (const [id, entry] of [...unsure]) if (arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
 if (onCartPage()) looked();
 save();
+/* A first request that may still land as a second copy is watched on every page of the tab until its time is up, not
+   only on the page where the item was added again: it can land after the visitor has gone on to the next page. */
+for (const [id, d] of doubles) if (Date.now() <= d.until) for (const ms of WATCH_LOOKS) if (Date.now() + ms <= d.until + WATCH_LOOKS[0]) setTimeout(() => { if (doubles.get(id) === d && !busy && !adding) within(refresh(), LIMIT); }, ms);
 /* Adds still unsure from an earlier page are looked for again here too (quietly: the number in the menu goes up when
    one lands, and the option can be added straight away again). */
 for (const [id, entry] of unsure) for (const ms of LOOKS) setTimeout(async () => {

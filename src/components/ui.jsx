@@ -232,7 +232,8 @@ export function Rail({ children, label, className = "" }) {
     small list above (or below) the button so the shopper picks one first; on phones the list is a sheet from the bottom of the
     screen, so a card in a swipe row or at the screen edge can't cut it off. Confirms with "Added" for a moment. */
 const PHONE = "(max-width: 860px)";
-export function AddButton({ product, className = "", drop = "up", iconSize = 16 }) {
+/* option: add this one option straight away (the version a recommendation is for), without the list of options. */
+export function AddButton({ product, option = null, className = "", drop = "up", iconSize = 16 }) {
   const { add } = useCart();
   const [open, setOpen] = useState(false);
   const [added, setAdded] = useState(false);
@@ -240,7 +241,7 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
   const box = useRef(null);
   const menu = useRef(null);
   const sheetRef = useRef(null);
-  const many = product.variants.length > 1;
+  const many = !option && product.variants.length > 1;
   const sheet = open && typeof window !== "undefined" && window.matchMedia(PHONE).matches;
   useEffect(() => {
     if (!open) return undefined;
@@ -272,7 +273,7 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
-  const click = () => (many ? setOpen((o) => !o) : put(product.variants.find((v) => v.available) || product.variants[0]));
+  const click = () => (option ? put(option) : many ? setOpen((o) => !o) : put(product.variants.find((v) => v.available) || product.variants[0]));
   const list = (
     <span className="addbtn-menu" role="listbox" aria-label={t("Choose an option")} ref={menu}>
       <b>{sheet ? product.name : t("Choose an option")}</b>
@@ -287,8 +288,8 @@ export function AddButton({ product, className = "", drop = "up", iconSize = 16 
   );
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
-      <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available || busy} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
-        {added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
+      <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
+        {added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
       {open && !sheet && list}
       {sheet && createPortal(

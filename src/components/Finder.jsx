@@ -4,12 +4,12 @@ import { t } from "../i18n.js";
 import { asset, byHandle, lockScroll, money as usdText, monthlyText, popupLink, useFocusTrap, isTopDialog } from "../lib.js";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { contact, promo, saleOn } from "../data/site.js";
-import { SHOP, CONSULT_URL, SHOP_COPY, cur, layer } from "../shopify/shop.js";
+import { SHOP, CONSULT_URL, SHOP_COPY, cur, layer, lowestOption } from "../shopify/shop.js";
 
 /* In the store every price carries the visitor's currency label, as on the cards ("$4,499 USD"). */
 const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
 import { M, STEPS, rank as rankAll, ready } from "./finderRules.js";
-import { pickFor } from "./finderPick.js";
+import { pickFor, pickedOption, pickedVersion } from "./finderPick.js";
 
 const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0);
 
@@ -163,6 +163,13 @@ export default function FinderCard({ modal = false }) {
 
   if (done && top) {
     const reasons = answered ? ranked[0].reasons : [];
+    /* Price, saving and monthly payment are those of the version recommended for these answers (Hybrid for cutting, Pro
+       for engraving), and "Add to cart" adds that version. When either fits, the lowest price is shown as "from", and
+       the line under it names the option that price belongs to. */
+    const option = pickedOption(top, pickedVersion(answers, ranked[0].key));
+    const shown = option || (top.priceVaries ? lowestOption(top.variants) : null);
+    const price = option ? option.price : top.price;
+    const was = option ? option.compareAt : top.compareAt;
     return (
       <article className="fx fx-done" aria-live="polite">
         <div className="fx-main">
@@ -171,9 +178,10 @@ export default function FinderCard({ modal = false }) {
           <h3 className="fx-name"><Link to={`/products/${top.handle}`}>{top.name}</Link></h3>
           <p className="fx-tag">{t(top.tagline)}</p>
           {reasons.length > 0 && <ul className="fx-why">{reasons.map((r) => <li key={r}><Icon name="check" size={14} />{t(r)}</li>)}</ul>}
-          <p className="fx-price"><b>{money(top.price)}</b>{top.compareAt > top.price && <><s>{money(top.compareAt)}</s><em>{t("Save")} {money(top.compareAt - top.price)}</em></>}<span>{t("or")} {monthlyText(top.price)}{t("/mo for 24 months (est. 15% APR)")}</span></p>
+          <p className="fx-price"><b>{!option && top.priceVaries ? fill(t("From {price}"), { price: money(price) }) : money(price)}</b>{was > price && <><s>{money(was)}</s><em>{t("Save")} {money(was - price)}</em></>}<span>{t("or")} {monthlyText(price)}{t("/mo for 24 months (est. 15% APR)")}</span></p>
+          {shown?.title && <p className="fx-config">{shown.title}</p>}
           <div className="fx-cta">
-            <AddButton product={top} className="ih-btn line" />
+            <AddButton product={top} option={option} className="ih-btn line" />
             <Link to={`/products/${top.handle}`} className="ih-btn dark">{t("Learn more")}</Link>
           </div>
           <a {...popupLink("book", {}, "#/pages/sales-consultation")} className="fx-call-cta">
