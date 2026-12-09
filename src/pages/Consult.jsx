@@ -308,16 +308,19 @@ function DraftBooking() {
    whenever the card appears, as in the booking popup. Product and wording below are the live booking page's. */
 const APPOINTO_PRODUCT = "sales-consultation-call";
 function StoreBooking() {
-  const spot = useRef(null);
+  const host = useRef(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const el = spot.current;
+    const el = host.current;
     if (!el) return undefined;
-    const seen = new MutationObserver(() => { if (el.childElementCount) { setReady(true); seen.disconnect(); } });
-    seen.observe(el, { childList: true });
+    // Appointo replaces this placeholder with its calendar, so it lives in an element React never redraws
+    el.innerHTML = `<div class="appointo-custom-btn" data-appointo-product-handle="${APPOINTO_PRODUCT}" type="embed"></div>`;
+    const drawn = () => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
+    const seen = new MutationObserver(() => { if (drawn()) { setReady(true); seen.disconnect(); } });
+    seen.observe(el, { childList: true, subtree: true });
     const draw = () => { try { window.onRefreshAppointoWidget?.(); } catch { /* the calendar then stays on its loading line; the help line has the phone */ } };
     draw();
-    const again = setTimeout(draw, 1500); // the app's script may still be arriving when the card first shows
+    const again = setTimeout(() => { if (!drawn()) draw(); }, 1500); // the app's script may still be arriving when the card first shows
     return () => { seen.disconnect(); clearTimeout(again); };
   }, []);
   return (
@@ -329,7 +332,7 @@ function StoreBooking() {
       </div>
       <div className="cs-book-body">
         {!ready && <p className="cs-appt-wait" role="status">{t("Loading available dates and times…")}</p>}
-        <div ref={spot} className="appointo-custom-btn" data-appointo-product-handle={APPOINTO_PRODUCT} type="embed" />
+        <div ref={host} className="cs-appt" />
         <p className="cs-appt-note">{t("Times are shown in your timezone.")} {t("By submitting, you agree to receive follow-ups from the OneLaser team (human or AI) by email, phone, or text regarding your inquiry.")}</p>
         <p className="cs-appt-help">{t("Calendar not loading, or can't find a suitable time? Call us at")} <a href={`tel:${contact.tel}`}>{contact.phone}</a></p>
       </div>

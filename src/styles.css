@@ -2618,8 +2618,7 @@ ul { list-style: none; }
 /* The store's booking card: Appointo's own calendar (StoreBooking in Consult.jsx), with the live page's notes under it. */
 .cs-book-shop { position: static; }
 .cs-book-shop .cs-book-body { gap: 12px; }
-.cs-book-shop .appointo-custom-btn { min-height: 0; }
-.cs-book-shop .appointo-custom-btn:empty { display: none; }
+.cs-appt { min-width: 0; }
 .cs-appt-wait { padding: 40px 0; text-align: center; color: var(--muted); font-size: 15px; }
 .cs-appt-note { font-size: 12px; line-height: 18px; color: var(--muted); }
 .cs-appt-help { font-size: 14px; line-height: 20px; color: var(--ink); }

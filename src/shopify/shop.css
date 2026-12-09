@@ -26,3 +26,43 @@ html:has(#tidio-chat) .to-top { right: 24px; bottom: 188px; width: 56px; height:
   html:has(#tidio-chat) .ai-pill { right: 24px; bottom: calc(120px + env(safe-area-inset-bottom)); }
   html:has(#tidio-chat) .to-top { bottom: calc(182px + env(safe-area-inset-bottom)); }
 }
+
+/* The store's booking calendar (Appointo) inside the redesign's booking card and popup (StoreBooking in Consult.jsx).
+   Taken over from the live booking page's own styles (pages/sales-consultation, read 2026-12-08), with the dates and
+   the times stacked, as that page does on phones: the card is narrower than the live page's. */
+.cs-book-shop #appointo-modal-content { position: relative; inset: auto; transform: none; width: 100%; max-width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; z-index: auto; font-family: inherit; --vanilla-calendar-selected-bg-color: var(--brand); height: auto !important; max-height: none !important; }
+.cs-book-shop #appointo-modal-content * { box-sizing: border-box; letter-spacing: normal; }
+.cs-book-shop #appointo-body-calendar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; min-height: 0; height: auto !important; }
+.cs-book-shop #appointo-body-calendar > .appointo-left { display: contents !important; }
+.cs-book-shop #appointo-body-calendar .appointo-left-header { display: none !important; }
+.cs-book-shop #appointo-body-calendar > .appointo-left > .appointo-calendar-container { grid-area: 1 / 1; min-width: 0; width: 100%; overflow: visible; }
+.cs-book-shop #appointo-body-calendar > .appointo-right { grid-area: 2 / 1; flex-direction: column; gap: 16px; width: auto; min-width: 0; padding: 0; background: #fff; overflow: visible; height: auto; max-height: none; display: flex !important; }
+.cs-book-shop .appointo-calendar-container, .cs-book-shop .appointo-calendar-day-events { width: 100%; min-width: 0; overflow: visible; gap: 12px; }
+.cs-book-shop #appointo-body-calendar .appointo-calendar-container { margin: 0; align-self: start; min-height: 0; height: auto; }
+.cs-book-shop #appointo-calendar { width: 100%; min-width: 0; min-height: 0; box-shadow: none; border: 1px solid #e1e1e6; border-radius: 12px; background: #fff; overflow: hidden; }
+.cs-book-shop .vanilla-calendar-header { padding: 12px 8px; min-height: 48px; gap: 4px; }
+.cs-book-shop .vanilla-calendar-header__label { font-family: inherit; font-size: 14px; line-height: 1.4; }
+.cs-book-shop .vanilla-calendar-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex-wrap: nowrap; }
+.cs-book-shop .vanilla-calendar-week span { display: block; min-width: 0; max-width: none; padding: 10px 0; font-family: inherit; font-size: 12px; line-height: 1.5; font-weight: 600; color: #666; text-align: center; white-space: nowrap; }
+.cs-book-shop .vanilla-calendar-body { display: flex; flex-wrap: wrap; padding: 0 0 8px; gap: 0; }
+.cs-book-shop .vanilla-calendar-date { border: 3px solid #fff; border-radius: 12px; flex: 0 0 14.2857%; width: 14.2857%; max-width: 14.2857%; min-width: 0; min-height: 40px; padding: 10px 0; font-family: inherit; font-size: 14px; line-height: 16px; text-align: center; }
+.cs-book-shop .vanilla-calendar-date--active:not(.vanilla-calendar-date--selected) { background: #fff3ef; border-radius: 8px; }
+.cs-book-shop .appointo-calendar-time-header { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.cs-book-shop .appointo-date-selected { font-family: inherit; font-size: 12px; line-height: 1.5; white-space: nowrap; color: #555; }
+.cs-book-shop .appointo-timezone-select { width: 100%; max-width: 100%; min-height: 44px; padding: 8px; border: 1px solid #e1e1e6; border-radius: 8px; background: #fff; color: #333 !important; font-family: inherit; font-size: 16px; }
+.cs-book-shop .appointo-calendar-slots { width: 100%; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #b8b8bd #f5f5f7; overscroll-behavior: contain; gap: 10px; padding-right: 6px; max-height: 276px !important; overflow-y: auto !important; height: auto !important; flex: 0 0 auto !important; }
+.cs-book-shop .appointo-time-div { flex: 0 0 auto; min-height: 44px; width: 100%; }
+.cs-book-shop .appointo-slot { min-height: 44px; padding: 8px 4px; font-family: inherit; font-size: 14px; line-height: 1.5; border-radius: 9px; white-space: normal; text-align: center; }
+.cs-book-shop .appointo-slot:focus-visible, .cs-book-shop button:focus-visible, .cs-book-shop select:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.cs-book-shop .appointo-footer { width: 100%; height: auto; min-height: 0; padding: 16px 0 0; gap: 12px; flex-wrap: wrap; border-radius: 0; background: transparent !important; }
+.cs-book-shop .appointo-footer:not(:has(.appointo-footer-buttons > .appointo-confirm:not([style*="display: none"]):not([style*="display:none"]))) { display: none !important; }
+.cs-book-shop .appointo-footer-buttons { max-width: 100%; flex-wrap: wrap; gap: 10px; }
+.cs-book-shop .appointo-confirm, .cs-book-shop .appointo-footer-back { font-family: inherit; font-size: 14px; min-height: 44px; border-radius: 22px; padding: 10px 20px; }
+.cs-book-shop .appointo-footer .appointo-confirm { background: var(--brand); color: #fff; }
+.cs-book-shop #appointo-body-custom { min-height: 0; max-height: none; overflow: visible; height: auto !important; flex-direction: column; }
+.cs-book-shop #appointo-body-custom > .appointo-body-container { min-width: 0; padding: 14px 0; overflow: visible; height: auto; }
+.cs-book-shop #appointo-body-custom > .appointo-left { border: 1px solid #e1e1e6; border-radius: 12px; background: #f5f5f7; }
+.cs-book-shop .appointo-body { align-content: start; }
+.cs-book-shop .appointo-phone-container, .cs-book-shop .appointo-phone-input { min-width: 0; }
+.cs-book-shop .appointo-phone-number { flex: 0 0 132px; width: 132px; max-width: 44%; font-size: 12px; padding: 8px; }
+.cs-book-shop .appointo-phone-input { margin-left: 8px; font-size: 16px; }
