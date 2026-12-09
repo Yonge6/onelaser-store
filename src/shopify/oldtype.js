@@ -66,9 +66,9 @@ export function alignOldType() {
       const el = n.nodeType === 1 ? n : n.nodeType === 3 ? n.parentElement : null; // text put into an element that was empty
       if (el && !el.closest(OURS)) added.add(el);
     }
-    if (!added.size) return;
-    clearTimeout(soon);
-    soon = setTimeout(() => { for (const n of added) if (n.isConnected) align(n); added.clear(); }, 80);
+    if (!added.size || soon) return;
+    // at most every 80 ms, never "once it has gone quiet": a page that keeps adding (falling snow, timers) never goes quiet
+    soon = setTimeout(() => { soon = 0; const now = [...added]; added.clear(); for (const n of now) if (n.isConnected) align(n); }, 80);
   }).observe(document.body, { childList: true, subtree: true });
 }
 export { SIZES };
