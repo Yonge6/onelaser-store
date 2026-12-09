@@ -22,6 +22,8 @@
   .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: auto 0 0 0; width: 100%; height: auto; aspect-ratio: 750 / 960; }
   .os26-xmas.ih-slide::after { background: linear-gradient(180deg, rgba(10, 38, 24, 0.85) 0%, rgba(10, 38, 24, 0.6) 40%, rgba(10, 38, 24, 0) 52%); }
   .os26-xmas .ih-slogan { font-size: 24px; line-height: 32px; margin-top: 4px; }
+  /* wider than the clip's upright frame (tablets): as tall as the banner, centred, green on both sides */
+  @media (min-width: 480px) { .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: 0 auto 0 50%; translate: -50% 0; width: auto; height: 100%; } }
   .os26-xmas .ih-top { font-size: 12px; line-height: 16px; }
 }
 

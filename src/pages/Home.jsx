@@ -37,7 +37,8 @@ function HeroButtons({ s, tab }) {
 
 /** Background clip for a hero slide: loads and plays once while its slide is showing (`run`), holds while the visitor
     hovers or the banner is off screen, rewinds when the slide leaves. It tells the banner its length, whether it is
-    moving, and when it ends. Phones get the smaller copy (`small`). */
+    moving, and when it ends. Phones get the smaller copy (`small`). The page drawn ahead of time names no clip at all
+    (it cannot tell a phone from a desktop): the slide's picture shows until the page starts and picks the right one. */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
 function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
@@ -54,7 +55,7 @@ function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLengt
   if (NO_MOTION) return null;
   const mine = (f) => (e) => { if (active) f(e); };
   return (
-    <video ref={ref} className={ready ? "ready" : ""} src={active || soon || ready ? (phone ? small : src) : undefined} poster={phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
+    <video ref={ref} className={ready ? "ready" : ""} src={typeof window !== "undefined" && (active || soon || ready) ? (phone ? small : src) : undefined} poster={typeof window === "undefined" ? undefined : phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
       onLoadedMetadata={mine((e) => onLength(Math.round(e.currentTarget.duration * 1000)))}
       onPlaying={(e) => { setReady(true); mine(() => onMoving(true))(e); }}
       onWaiting={mine(() => onMoving(false))} onPause={mine(() => onMoving(false))} onEnded={mine(onEnd)} />
