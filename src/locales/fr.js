@@ -1886,6 +1886,7 @@ export default {
   "View cart": "Voir le panier",
   "This item could not be added to the cart.": "Cet article n’a pas pu être ajouté au panier.",
   "We couldn't confirm this was added. Check your cart before adding again.": "Nous n’avons pas pu confirmer l’ajout de cet article. Vérifiez votre panier avant de l’ajouter à nouveau.",
+  "An item that went in twice was taken out again, so your cart holds it once.": "Un article a été ajouté deux fois ; nous avons retiré le doublon, votre panier ne le contient plus qu’une fois.",
   "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "Vous pouvez demander le retour d’une machine dans les 30 jours suivant la livraison. Des conditions et des frais s’appliquent : consultez notre Politique de remboursement avant de commander.",
   "30-day returns. Conditions and fees apply.": "Retours sous 30 jours. Des conditions et des frais s’appliquent.",
   "30-day returns, with conditions": "Retours sous 30 jours, sous conditions",

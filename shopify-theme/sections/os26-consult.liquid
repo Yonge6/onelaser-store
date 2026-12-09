@@ -10,7 +10,9 @@
       <p class="cs-kicker">Free 30-minute phone call</p>
       <h1>Not sure which laser is right for you?</h1>
       <p>Tell us what you want to make. We'll help you pick the right machine.</p>
-      <div class="appointo-custom-btn" data-appointo-product-handle="sales-consultation-call" type="embed"></div>
+      {%- comment -%} data-os26-keep: when the page script takes over, this calendar is moved into the new page as it is
+        (src/shopify/entry.jsx), so a time already picked or details already typed stay. {%- endcomment -%}
+      <div class="cs-appt" data-os26-keep="booking"><div class="appointo-custom-btn" data-appointo-product-handle="sales-consultation-call" type="embed"></div></div>
       <p>Calendar not loading, or can't find a suitable time? Call us at <a href="tel:+16268004130">626 800 4130</a></p>
     </section>
   {%- else -%}

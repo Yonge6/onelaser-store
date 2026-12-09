@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { SHOP, cur, layer, ownPath, shopUrl } from "../shopify/shop.js";
+import { SHOP, cur, layer, lowestOption, ownPath, shopUrl } from "../shopify/shop.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
 const ShopLink = ({ to, href, children, ...rest }) => {
@@ -156,7 +156,7 @@ export function CollectionCard({ product }) {
   const quick = product.kind !== "machine";
   const single = product.variants.length === 1;
   const addNow = () => {
-    add(product.handle, product.variants[0].id, 1);
+    add(product.handle, lowestOption(product.variants).id, 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };

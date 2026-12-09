@@ -92,8 +92,8 @@ snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os
 if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
 snip("os26-pre-footer", liquid(during.footer));
 
-/* Today's price on a card, printed by the theme. Same figures as the page script shows: the cheapest option's price and
-   compare-at price, and the monthly estimate from the one formula in src/lib.js (perMonth), passed here as a factor. */
+/* Today's price on a card, printed by the theme. Same figures as the page script shows: the cheapest option in stock (price and
+   compare-at price), and the monthly estimate from the one formula in src/lib.js (perMonth), passed here as a factor. */
 const m = during.monthly;
 writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
@@ -102,7 +102,7 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   @param {boolean} [machine] - machines also show the monthly estimate
 {% enddoc %}
 {%- if p.variants.size > 0 -%}
-  {%- assign v = p.variants | sort: 'price' | first -%}
+  {%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}
   <p class="ih-card-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><span class="ih-card-break" aria-hidden="true"></span><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{% endif %}</p>
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}

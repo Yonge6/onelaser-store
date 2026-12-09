@@ -1886,6 +1886,7 @@ export default {
   "View cart": "Warenkorb ansehen",
   "This item could not be added to the cart.": "Dieser Artikel konnte nicht in den Warenkorb gelegt werden.",
   "We couldn't confirm this was added. Check your cart before adding again.": "Wir konnten nicht bestätigen, dass der Artikel hinzugefügt wurde. Prüfen Sie Ihren Warenkorb, bevor Sie ihn erneut hinzufügen.",
+  "An item that went in twice was taken out again, so your cart holds it once.": "Ein Artikel wurde doppelt hinzugefügt; wir haben das Duplikat entfernt, er ist jetzt nur einmal im Warenkorb.",
   "You can request a return within 30 days of delivery. Conditions and fees apply. See our Refund Policy before you order.": "Sie können innerhalb von 30 Tagen nach Lieferung die Rückgabe einer Maschine beantragen. Es gelten Bedingungen und Gebühren: Lesen Sie vor der Bestellung unsere Rückerstattungsrichtlinie.",
   "30-day returns. Conditions and fees apply.": "30 Tage Rückgabe. Es gelten Bedingungen und Gebühren.",
   "30-day returns, with conditions": "30 Tage Rückgabe, mit Bedingungen",

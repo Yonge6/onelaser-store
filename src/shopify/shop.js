@@ -57,10 +57,23 @@ export const ownPath = (href) => (href && href.startsWith(OWN) ? href.slice(OWN.
 
 /* Theme assets live in one flat folder, so "front/cobra-8-front.webp" is stored as "os26-front-cobra-8-front.webp".
    While pre-rendering (no window) the name is left as a marker that the build turns into the theme's asset_url. */
+/* Parts of the page drawn ahead of time that a third-party script may already be using (the booking calendar): the page
+   script takes them out before it draws the page (entry.jsx) and the component that shows them puts them back in. */
+const keptParts = new Map();
+export const keepPart = (name, node) => { keptParts.set(name, node); };
+export const takePart = (name) => { const n = keptParts.get(name) || null; keptParts.delete(name); return n; };
+
 export const shopAssetName = (name) => `os26-${name.replace(/\//g, "-")}`;
 /* shopData().files gives each asset's address with its version (snippets/os26-assets.liquid, written by the build), so a
    replaced picture is never served from an old cached copy. */
 export const shopAsset = (name) => { const n = shopAssetName(name); return W ? shopData().files?.[n] || `${shopData().assets || ""}${n}` : `@@ASSET:${n}@@`; };
+
+/* The option a "from" price is about, and the one a one-click "Add" puts in the cart: the cheapest that can be bought.
+   A sold-out option is skipped (its lower price is not on offer); when every option is sold out the cheapest is shown. */
+export const lowestOption = (variants) => {
+  const open = variants.filter((v) => v.available !== false);
+  return (open.length ? open : variants).reduce((a, b) => (b.price < a.price ? b : a));
+};
 
 /* Prices, stock and options always come from the store. The bundled catalog only adds what the store does not hold
    (short names, one-line slogans, spec tables, series). live[handle] = { t, a, k, i, v: [[id, title, cents, compareCents, available]] }. */
@@ -74,7 +87,7 @@ export function mergeLive(list) {
       const was = old?.variants.find((v) => v.id === String(id));
       return { ...was, id: String(id), title: title === "Default Title" ? "" : title, price: price / 100, compareAt: compare > price ? compare / 100 : null, available: !!available, image: was?.image || null };
     });
-    const cheapest = variants.reduce((a, b) => (b.price < a.price ? b : a));
+    const cheapest = lowestOption(variants);
     return { variants, price: cheapest.price, compareAt: cheapest.compareAt, priceVaries: new Set(variants.map((v) => v.price)).size > 1, available: !!L.a };
   };
   for (const p of list) {

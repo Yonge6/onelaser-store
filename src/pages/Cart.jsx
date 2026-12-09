@@ -6,6 +6,7 @@ import PayOptions, { QuoteDialog } from "../components/PayOptions.jsx";
 import { t, tf } from "../i18n.js";
 import { useCart } from "../cart.jsx";
 import { saleOn } from "../data/site.js";
+import { lowestOption } from "../shopify/shop.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 
 /* Cart after the Insta360 Store cart (store.insta360.com/cart, checked again 2026-11-19 at 1440):
@@ -86,7 +87,7 @@ function Offer({ list, onClose }) {
     return () => { unlock(); window.removeEventListener("keydown", esc); };
   }, []);
   const flip = (h) => setSel((s) => { const n = new Set(s); n.has(h) ? n.delete(h) : n.add(h); return n; });
-  const confirm = () => { list.forEach((a) => sel.has(a.handle) && add(a.handle, a.variants[0].id, 1)); onClose(); };
+  const confirm = () => { list.forEach((a) => sel.has(a.handle) && add(a.handle, lowestOption(a.variants).id, 1)); onClose(); };
   return (
     <div className="ic-offer-scrim" onClick={onClose}>
       <div ref={box} className="ic-offer" role="dialog" aria-modal="true" aria-labelledby="ic-offer-h" onClick={(e) => e.stopPropagation()}>
@@ -234,7 +235,7 @@ export default function Cart() {
                             <span><b>{a.name}</b>{OFFER[a.handle] && <small>{t(OFFER[a.handle][0])}</small>}<Link to={`/products/${a.handle}`}>{t("Learn more")}</Link></span>
                             <i className="ic-addons-x">× 1</i>
                             <em>{money(a.price)}{a.compareAt > a.price && <s>{money(a.compareAt)}</s>}</em>
-                            <button type="button" onClick={() => add(a.handle, a.variants[0].id)}>{t("Add")}</button>
+                            <button type="button" onClick={() => add(a.handle, lowestOption(a.variants).id)}>{t("Add")}</button>
                           </li>
                         ))}
                       </ul>

@@ -34,11 +34,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {% render 'meta-tags', page_title: page_title, page_description: page_description %}
     <script>
       window.dataLayer = window.dataLayer || [];
+      /* The store's custom pixels (Settings > Customer events) run in Shopify's sandbox frames on this site and post their
+         events here for Google Tag Manager. Only those frames are listened to: any other frame on the page (an embed,
+         an ad) could otherwise post made-up events that set off conversion tags. GTM's own "gtm." events are never taken. */
       window.addEventListener('message', function (event) {
-        if (event.data && event.data.event) {
-          window.dataLayer.push(event.data);
-          window.dataLayer.push({ ecommerce: null }); // Clear ecommerce object
-        }
+        var data = event.data;
+        if (!data || typeof data !== 'object' || typeof data.event !== 'string' || data.event.indexOf('gtm.') === 0) return;
+        var pixel = Array.prototype.some.call(document.querySelectorAll('iframe[name^="web-pixel-sandbox-CUSTOM-"]'), function (frame) {
+          return frame.contentWindow === event.source && frame.src.indexOf(location.origin + '/web-pixels') === 0;
+        });
+        if (!pixel) return;
+        window.dataLayer.push(data);
+        window.dataLayer.push({ ecommerce: null }); // Clear ecommerce object
       });
     </script>
     {% comment %} Apps installed on the store may expect the theme's jQuery, as on every other page. {% endcomment %}

@@ -16,7 +16,7 @@ import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
-import { OLD_PAGE, collectionKey, shopData } from "./shop.js";
+import { OLD_PAGE, collectionKey, keepPart, shopData } from "./shop.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine), "financing" (payment estimate) and "book" (the store's own booking
@@ -70,6 +70,7 @@ function mount(id, draw) {
   const typed = [...el.querySelectorAll("input[name]:not([type=hidden]), textarea[name], select[name]")].filter((f) => f.value).map((f) => [f.name, f.value]);
   const active = document.activeElement;
   const focus = active && el.contains(active) && active.name ? [active.name, active.selectionStart, active.selectionEnd] : null;
+  for (const part of el.querySelectorAll("[data-os26-keep]")) { part.remove(); keepPart(part.dataset.os26Keep, part); } // still alive, only out of the way
   flushSync(() => createRoot(el).render(<Place draw={draw} />)); // in one go, so the pre-rendered part is swapped without a blank frame
   for (const [name, value] of typed) { const f = el.querySelector(`[name="${CSS.escape(name)}"]`); if (f && !f.value) f.value = value; }
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }

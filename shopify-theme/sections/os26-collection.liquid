@@ -20,7 +20,7 @@
       <article class="il-card">
         <a href="{{ p.url }}" class="il-card-media" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="{{ 500 | divided_by: p.featured_image.aspect_ratio | round }}">{% endif %}</a>
         <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
-        <div class="il-card-foot">{%- comment -%} price and compare-at price of the same (cheapest) option, as the page script shows them {%- endcomment -%}{%- assign v = p.variants | sort: 'price' | first -%}<span class="il-price">{% if p.price_varies %}From {% endif %}{{ v.price | money_without_trailing_zeros }}{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span></div>
+        <div class="il-card-foot">{%- comment -%} price and compare-at price of the same option: the cheapest one in stock, as the page script shows them {%- endcomment -%}{%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}<span class="il-price">{% if p.price_varies %}From {% endif %}{{ v.price | money_without_trailing_zeros }}{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span></div>
       </article>
     {%- endfor -%}
   </div></div></div>

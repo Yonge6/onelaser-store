@@ -4,7 +4,7 @@ import { img } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
-import { SHOP } from "../shopify/shop.js";
+import { SHOP, takePart } from "../shopify/shop.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
@@ -313,9 +313,13 @@ function StoreBooking() {
   useEffect(() => {
     const el = host.current;
     if (!el) return undefined;
-    // Appointo replaces this placeholder with its calendar, so it lives in an element React never redraws
-    el.innerHTML = `<div class="appointo-custom-btn" data-appointo-product-handle="${APPOINTO_PRODUCT}" type="embed"></div>`;
+    // Appointo replaces this placeholder with its calendar, so it lives in an element React never redraws.
+    // On the booking page the calendar drawn ahead of time is moved in as it is: a time picked there stays picked.
+    const pre = takePart("booking");
+    if (pre) el.append(...pre.childNodes);
+    else el.innerHTML = `<div class="appointo-custom-btn" data-appointo-product-handle="${APPOINTO_PRODUCT}" type="embed"></div>`;
     const drawn = () => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
+    if (pre && drawn()) { setReady(true); return undefined; } // already showing (and maybe in use): never drawn again
     const seen = new MutationObserver(() => { if (drawn()) { setReady(true); seen.disconnect(); } });
     seen.observe(el, { childList: true, subtree: true });
     const draw = () => { try { window.onRefreshAppointoWidget?.(); } catch { /* the calendar then stays on its loading line; the help line has the phone */ } };

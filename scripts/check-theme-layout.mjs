@@ -97,4 +97,24 @@ if (!readFileSync("shopify-theme/snippets/os26-data.liquid", "utf8").includes("c
 const paired = ["sections", "snippets", "layout"].flatMap((d) => readdirSync(`shopify-theme/${d}`).map((f) => `shopify-theme/${d}/${f}`))
   .filter((f) => /\bp\.compare_at_price\b/.test(readFileSync(f, "utf8")));
 if (paired.length) { console.error(`These theme files use p.compare_at_price:\n  ${paired.join("\n  ")}\nUse the cheapest option instead: {%- assign v = p.variants | sort: 'price' | first -%}, then v.price and v.compare_at_price (see snippets/os26-card-price.liquid).`); process.exit(1); }
+/* A "from" price is the cheapest option that can be bought: a sold-out option's lower price is not on offer (and the
+   monthly estimate is worked out from it). Only when every option is sold out is the cheapest of all shown. */
+const FALLBACK = "{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}";
+const anyStock = ["sections", "snippets", "layout"].flatMap((d) => readdirSync(`shopify-theme/${d}`).map((f) => `shopify-theme/${d}/${f}`))
+  .filter((f) => /p\.variants\s*\|\s*sort:\s*'price'/.test(readFileSync(f, "utf8").split(FALLBACK).join("")));
+if (anyStock.length) { console.error(`These theme files take the cheapest option without asking whether it is in stock:\n  ${anyStock.join("\n  ")}\nUse {%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}${FALLBACK} (see snippets/os26-card-price.liquid).`); process.exit(1); }
+
+/* The booking calendar drawn ahead of time may already be in use when the page script takes over: it must sit inside an
+   element with data-os26-keep, which entry.jsx moves into the new page as it is (StoreBooking in Consult.jsx). */
+const bare = readdirSync("shopify-theme/sections").filter((f) => f.startsWith("os26-")).flatMap((f) => readFileSync(`shopify-theme/sections/${f}`, "utf8").split("\n").map((l, i) => [f, i + 1, l]))
+  .filter(([, , l]) => /class="appointo-/.test(l) && !/data-os26-keep=/.test(l));
+if (bare.length) { console.error(`A booking calendar is drawn ahead of time outside data-os26-keep, so the page script would throw away a time already picked:\n  ${bare.map(([f, n]) => `shopify-theme/sections/${f}:${n}`).join("\n  ")}\nWrap it: <div class="cs-appt" data-os26-keep="booking">…</div> (see sections/os26-consult.liquid).`); process.exit(1); }
+
+/* Messages from frames reach Google Tag Manager only from the store's own custom pixels (Shopify's sandbox frames on this
+   site), never from any frame on the page: a made-up event could set off conversion tags. */
+const os26Layout = readFileSync("shopify-theme/layout/os26.liquid", "utf8");
+if (/dataLayer\.push\(event\.data\)/.test(os26Layout) || !os26Layout.includes('iframe[name^="web-pixel-sandbox-CUSTOM-"]') || !os26Layout.includes("frame.contentWindow === event.source")) {
+  console.error("layout/os26.liquid: the message listener must push to window.dataLayer only what a custom pixel frame sent (iframe[name^=\"web-pixel-sandbox-CUSTOM-\"] whose contentWindow === event.source and whose src is on this site's /web-pixels path), and never event.data unchecked.");
+  process.exit(1);
+}
 console.log(`theme layout: ${LIVE.length - Object.keys(DROPPED).length} live hooks carried over, ${Object.keys(DROPPED).length} left out with a reason`);
