@@ -13,7 +13,7 @@
    background; phones get an upright clip with the lineup at the bottom. Made with scratchpad xv/renderA.py. */
 .os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
 .ih-slide.os26-xmas { background: #060906; } /* the clip's own left edge */
-.ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 45%; }
+.ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 50%; }
 .os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(4, 9, 7, 0.6) 0%, rgba(4, 9, 7, 0.3) 34%, rgba(4, 9, 7, 0) 48%); }
 @media (max-width: 860px) {
   .ih-slide.os26-xmas { background: #13110e; } /* the upright clip's own top and sides */

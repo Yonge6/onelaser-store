@@ -122,11 +122,11 @@ export const SHOP_PROMO = {
   /* First slide of the home banner: the campaign's three-machine lineup photo (Hydra 9, XRF, Hydra 7 Gen2) as one
      full-width scene, held still, with light snow (direction A, chosen 12-09); offer in gold (shop.css, .os26-xmas).
      Wording as on the live store's banner pictures. Phones get an upright clip of their own (lineup under the text).
-     Clips made with scratchpad xv/renderA.py, in Files as xmas26-hero-a-desktop.mp4 / xmas26-hero-a-phone-2.mp4. */
+     Clips made with scratchpad xv/renderA.py, in Files as xmas26-hero-a-desktop-2.mp4 / xmas26-hero-a-phone-2.mp4. */
   slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
     cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, ms: 15000,
     image: "hero-xmas-desktop.webp", imagePhone: "hero-xmas-phone.webp",
-    video: "https://cdn.shopify.com/videos/c/o/v/a45be6ad4b05436a80028eb2ec8e6403.mp4",
+    video: "https://cdn.shopify.com/videos/c/o/v/0e6b5d281bbf4ebd9d43e5f4c8284dd1.mp4",
     videoPhone: "https://cdn.shopify.com/videos/c/o/v/47d64d9374374df59312eb7473c06ba9.mp4" },
 };
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
