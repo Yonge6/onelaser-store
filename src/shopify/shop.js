@@ -127,6 +127,13 @@ export const SHOP_COPY = {
   returnsOrder: "Check our Refund Policy first: conditions and fees apply.",
   // the finder's result: there is no written-quote form in the store, so it offers the real booking page instead
   finderLead: "Talk it through with a laser expert before you decide.",
+  // the shopping assistant's sale wording: the store's own campaign (SHOP_PROMO above), never Black Friday
+  sale: {
+    deals: "Christmas Sale", ask: "Show me Christmas deals", line: "Holiday pricing: save up to $3,500 through Dec 31.",
+    ends: "Holiday pricing ends Dec 31.", offer: "Christmas Sale",
+    ended: "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:",
+    endedNote: "The Christmas sale has ended. Prices earlier in this chat may have changed.",
+  },
 };
 /** Added to the payment estimate inside the theme. */
 export const CREDIT_NOTE = " Subject to credit approval.";

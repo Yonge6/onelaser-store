@@ -1,4 +1,5 @@
-/* Entry of the redesign inside the 1laser.com theme (layout "os26"). Menu, page and footer as in App.jsx, each in its own place of the theme's layout, minus what the theme does not carry yet (product, cart, comparison, booking, knowledge base, assistant). */
+/* Entry of the redesign inside the 1laser.com theme (layout "os26"). Menu, page and footer as in App.jsx, each in its own place of the theme's layout, minus what the theme does not carry yet (product, cart, comparison, booking, knowledge base). The shopping assistant
+   comes on the new home and listing pages, as in App.jsx; the old pages keep the store's own chat. */
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
@@ -13,7 +14,8 @@ import { flushSync } from "react-dom";
 import { Footer, Header } from "../components/Chrome.jsx";
 import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
-import { CONSULT_URL, OLD_PAGE, collectionKey, shopData } from "./shop.js";
+import Assistant from "../components/Assistant.jsx";
+import { CONSULT_URL, OLD_PAGE, collectionKey, layer, shopData } from "./shop.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine) and "financing" (payment estimate). Booking is the store's own page. */
@@ -79,6 +81,14 @@ function start() {
   mount("os26-header", () => <><Header path={path} /><Popup /></>);
   mount("os26-page", () => (home ? <Home /> : d.collection ? <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null));
   mount("os26-footer", () => <Footer />);
+  /* The shopping assistant (pill at the bottom, chat panel), while people are choosing: the new home and listing pages.
+     Not drawn ahead of time: it is a place of its own, added once the page script runs. */
+  if (home || d.collection) {
+    const el = document.createElement("div");
+    el.id = "os26-assistant";
+    layer().append(el);
+    mount("os26-assistant", () => <Assistant />);
+  }
   document.documentElement.classList.add("os26-on");
 }
 start(); // the page works at once, in English

@@ -2030,4 +2030,9 @@ export default {
   "Hydra Gen2 runs it with no chiller and no water lines to fill, drain or maintain.": "Hydra Gen2 用它不需要冷水机，也没有要加水、放水、保养的水管。",
   "Lens temperature sensor.": "镜片温度传感器。",
   "Hydra Gen2 watches the lens temperature and warns you early.": "Hydra Gen2 监测镜片温度，提前提醒你。",
+  "Show me Christmas deals": "看看圣诞优惠",
+  "Holiday pricing: save up to $3,500 through Dec 31.": "节日特价：最高省 $3,500，到 12 月 31 日为止。",
+  "Holiday pricing ends Dec 31.": "节日特价到 12 月 31 日结束。",
+  "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "圣诞促销已经结束，所有价格恢复原价。这是我们的激光机和今天的价格：",
+  "The Christmas sale has ended. Prices earlier in this chat may have changed.": "圣诞促销已结束，这段对话里之前的价格可能已经变了。",
 };

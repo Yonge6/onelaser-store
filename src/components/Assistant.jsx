@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getLang, t, tf, tx as txNodes } from "../i18n.js";
-import { lockScroll, byHandle, frontImg, img, money, openPopup, products, useFocusTrap, isTopDialog, dialogOpen } from "../lib.js";
+import { lockScroll, byHandle, frontImg, img, money, openPopup, products, useFocusTrap, isTopDialog, dialogOpen, go } from "../lib.js";
+import { SHOP, SHOP_COPY } from "../shopify/shop.js";
 import { useCart } from "../cart.jsx";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { M, STEPS, rank } from "./finderRules.js";
@@ -14,18 +15,25 @@ import { goToFinder } from "./Finder.jsx";
    Design draft: this static preview has no AI behind it. Replies come from preset rules over the real catalog,
    the machine finder's matching rules, and the site's own deal, warranty, return, financing and support text. */
 
+/* The sale's wording: Black Friday in the preview, the store's own campaign inside the 1laser.com theme (SHOP_COPY.sale). */
+const SALE = SHOP ? SHOP_COPY.sale : {
+  deals: "Black Friday deals", ask: "Show me Black Friday deals", line: "Black Friday: save up to $3,000 through Cyber Monday, Nov 30.",
+  ends: "Black Friday pricing ends Cyber Monday, Nov 30.", offer: "Black Friday offer",
+  ended: "Black Friday has ended, so every price is back to regular. Here are our laser machines at today's prices:",
+  endedNote: "Black Friday has ended. Prices earlier in this chat may have changed.",
+};
 const LABELS = ["Need help choosing?", saleOn ? "See today's deals" : "Talk to a person", "Find my machine"];
 const CATS = [
   ["xrf", "XRF desktop", "onelaser-xrf-desktop-laser-machine"],
   ["cobra", "Cobra", "cobra-10-100w-co2-laser-engraver-cutter"],
   ["hydra", "Hydra Gen2", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"],
   ["vertigo", "VertiGo", "vertigo-vertical-laser-engraver"],
-  ...(saleOn ? [["deals", "Black Friday deals", null]] : []),
+  ...(saleOn ? [["deals", SALE.deals, null]] : []),
   ["rotary", "Rotary attachments", "piburn-v-for-onelaser"],
 ];
-/** Suggestions that lead to Black Friday are dropped once the sale is over. */
-const liveChips = (list) => (saleOn ? list : list.filter((c) => c !== "Show me Black Friday deals"));
-const CHIPS = liveChips(["Which laser fits me?", "Show me Black Friday deals", "Cobra or Hydra?", "What do owners say?", "Can I pay monthly?", "Talk to a person"]);
+/** Suggestions that lead to the sale are dropped once it is over. */
+const liveChips = (list) => (saleOn ? list : list.filter((c) => c !== SALE.ask));
+const CHIPS = liveChips(["Which laser fits me?", SALE.ask, "Cobra or Hydra?", "What do owners say?", "Can I pay monthly?", "Talk to a person"]);
 /* On the Knowledge Base (#/wiki) the same assistant helps owners instead of shoppers: it is given `guides(question)`,
    which ranks the 236 guides, and answers with links to the best ones, or the support team. */
 const GUIDE_LABELS = ["Stuck on something?", "Find the right guide", "Contact support"];
@@ -208,8 +216,8 @@ function productReply(s, p) {
     return { text: tx("{name} key specs:", { name: short(p) }), specs: Object.entries(p.specs).filter(([k]) => k !== "Product line").slice(0, 7), links: [["Compare every spec", "/compare"]], src: ["Product specs"], next: [siblings(p).length > 1 ? "Compare the other sizes" : "What do owners say?", "Is it on sale?", "Which accessories fit?"] };
   if (has(s, ["sale", "price", "deal", "discount", "cost", "how much", "cheaper"]))
     return { text: save
-      ? [tx(p.priceVaries ? "Yes. The {name} is on sale today, from {price}. Each version's price is below." : "Yes. The {name} is {price} today. You save {save} off the regular {was}.", { name: short(p), price: money(p.price), save: money(save), was: money(p.compareAt) }), saleOn && "Black Friday pricing ends Cyber Monday, Nov 30."]
-      : [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) })], options: p.variants.length > 1 ? p.variants.map((v) => [v.title, v.price, v.compareAt]) : null, src: save ? ["Today's prices", "Black Friday offer"] : ["Today's prices"], next: p.kind === "machine" ? ["Monthly payments for this machine", "Which accessories fit?", "What do owners say?"] : ["Which machines work with it?", "Show me laser machines", "Talk to a person"] };
+      ? [tx(p.priceVaries ? "Yes. The {name} is on sale today, from {price}. Each version's price is below." : "Yes. The {name} is {price} today. You save {save} off the regular {was}.", { name: short(p), price: money(p.price), save: money(save), was: money(p.compareAt) }), saleOn && SALE.ends]
+      : [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) })], options: p.variants.length > 1 ? p.variants.map((v) => [v.title, v.price, v.compareAt]) : null, src: save ? ["Today's prices", SALE.offer] : ["Today's prices"], next: p.kind === "machine" ? ["Monthly payments for this machine", "Which accessories fit?", "What do owners say?"] : ["Which machines work with it?", "Show me laser machines", "Talk to a person"] };
   if (has(s, ["option", "version", "config", "variant", "hybrid", "pro "])) return p.variants.length > 1 ? { text: tx("{name} comes in {n} configurations:", { name: short(p), n: p.variants.length }), options: p.variants.map((v) => [v.title, v.price, v.compareAt]) } : null;
   if (has(s, ["accessor", "fit", "add-on", "addon", "rotary", "chiller", "work with", "compatible", "need with"]))
     return p.kind === "machine" ? { text: tx("These fit the {name}:", { name: short(p) }), cards: fitsWith(p), src: ["Product compatibility notes"], next: ["Do I need a chiller?", "Is it on sale?", "Talk to a person"] } : { text: "Compatibility is listed in the product description. If you're unsure which machine it fits, an expert can check for you.", links: [["Book a free call", "/pages/sales-consultation"]] };
@@ -231,16 +239,16 @@ function reply(raw, product) {
   const list = (hs) => hs.map((h) => byHandle[h]).filter(Boolean);
   if (has(s, ["person", "human", "call", "phone", "talk", "expert", "sales", "agent"]))
     return { src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: [["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]] };
-  if (has(s, ["deal", "black friday", "sale", "discount", "cheap", "save", "offer", "coupon"])) {
+  if (has(s, ["deal", "black friday", "christmas", "holiday", "sale", "discount", "cheap", "save", "offer", "coupon"])) {
     const deals = products.filter((p) => p.compareAt > p.price).sort((x, y) => (y.compareAt - y.price) - (x.compareAt - x.price)).slice(0, 6);
-    if (!saleOn) return { text: "Black Friday has ended, so every price is back to regular. Here are our laser machines at today's prices:", cards: products.filter((p) => p.kind === "machine" && p.series !== "legacy").slice(0, 6), links: [["See all machines", "/collections/machines"]], src: ["Today's prices"], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };
-    return { text: ["Black Friday: save up to $3,000 through Cyber Monday, Nov 30.", "Here are the biggest savings right now:"], cards: deals, links: [["See all deals", promo.link]], src: ["Today's prices", "Black Friday offer"], next: ["Which laser fits me?", "Can I pay monthly?", "What do owners say?"] };
+    if (!saleOn) return { text: SALE.ended, cards: products.filter((p) => p.kind === "machine" && p.series !== "legacy").slice(0, 6), links: [["See all machines", "/collections/machines"]], src: ["Today's prices"], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };
+    return { text: [SALE.line, "Here are the biggest savings right now:"], cards: deals, links: [["See all deals", promo.link]], src: ["Today's prices", SALE.offer], next: ["Which laser fits me?", "Can I pay monthly?", "What do owners say?"] };
   }
   if (has(s, ["financ", "monthly", "per month", "pay over", "installment", "loan", "lease", "afford"]))
-    return { text: ["Yes. You can pay over time with Shop Pay Installments, Affirm or ClickLease, subject to approval.", "Buying for a business? Loans can start at $0 down, with terms up to 60 months."], links: [["Estimate my monthly payment", "/pages/financing"]], src: ["OneLaser financing page"], next: ["Which laser fits me?", "Show me Black Friday deals"] };
+    return { text: ["Yes. You can pay over time with Shop Pay Installments, Affirm or ClickLease, subject to approval.", "Buying for a business? Loans can start at $0 down, with terms up to 60 months."], links: [["Estimate my monthly payment", "/pages/financing"]], src: ["OneLaser financing page"], next: ["Which laser fits me?", SALE.ask] };
   if (has(s, ["ship", "deliver", "return", "refund", "warranty", "guarantee"]))
     return { text: ((x) => (has(s, ["ship", "deliver"]) ? [x[2], x[1], x[0]] : has(s, ["return", "refund"]) ? [x[1], x[0], x[2]] : x))([faq("What warranty"), faq("Can I return"), "Machines ship by freight: the rate and delivery date are confirmed after we review your address. For other items, shipping is calculated at checkout."]), links: [["Read the warranty policy", "https://www.1laser.com/pages/warranty-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
-  if (has(s, ["review", "owners say", "customers say", "rating", "reliable", "worth it"])) return { ...reviewsReply(null), next: ["Which laser fits me?", "Show me Black Friday deals"] };
+  if (has(s, ["review", "owners say", "customers say", "rating", "reliable", "worth it"])) return { ...reviewsReply(null), next: ["Which laser fits me?", SALE.ask] };
   if (has(s, ["software", "lightburn", "mac", "windows"]))
     return { text: faq("Which software"), cards: list(["lightburn-software-pro-license-key"]) };
   if (has(s, ["support", "help after", "broken", "repair", "service"]))
@@ -277,7 +285,7 @@ function reply(raw, product) {
     if (!heard.length) return guide({}, "Let's find your match in 3 quick taps.");
     return { text: tx("Got it: {heard}. Best match for you: {name}. Why each one fits is under its card.", { heard: { list: heard, sep: "; " }, name: top[0].p.name }), cards: top.map((x) => x.p), why: Object.fromEntries(top.map((x) => [x.p.handle, x.why.slice(0, 2)])), finder: true, src: ["Our machine finder", "Product specs and prices"], next: ["What do owners say?", "Can I pay monthly?", "Talk to a person"] };
   }
-  return { text: tx("Sorry, I didn't catch that. Tap a topic below, or call a real person at {phone}.", { phone }), src: [], links: [[tx("Call {phone}", { phone }), `tel:${contact.tel}`]], next: ["Which laser fits me?", "Show me Black Friday deals", "Can I pay monthly?", "Talk to a person"] };
+  return { text: tx("Sorry, I didn't catch that. Tap a topic below, or call a real person at {phone}.", { phone }), src: [], links: [[tx("Call {phone}", { phone }), `tel:${contact.tel}`]], next: ["Which laser fits me?", SALE.ask, "Can I pay monthly?", "Talk to a person"] };
 }
 
 /** Knowledge Base replies: support on request, store questions as usual, otherwise the best matching guides. */
@@ -339,13 +347,13 @@ function Table({ data }) {
 }
 
 const STORE = "onelaser-ai-v1";
-// A chat saved during Black Friday is kept after the sale with a note that earlier prices may have changed.
+// A chat saved during the sale is kept after it with a note that earlier prices may have changed.
 // Chats saved before this check existed carry no `sale` flag; they date from the sale.
 const load = () => {
   try {
     const v = JSON.parse(sessionStorage.getItem(STORE)) || {};
     if ((v.sale ?? true) === saleOn || !v.msgs?.length) return v;
-    return { ...v, msgs: [...v.msgs, { divider: "Black Friday has ended. Prices earlier in this chat may have changed." }] };
+    return { ...v, msgs: [...v.msgs, { divider: SALE.endedNote }] };
   } catch { return {}; }
 };
 const keep = (v) => { try { sessionStorage.setItem(STORE, JSON.stringify(v)); } catch { /* private mode: this page only */ } };
@@ -462,8 +470,8 @@ export default function Assistant({ product, guides }) {
   const openWith = (q) => { closeNudge(); setOpen(true); if (q) setTimeout(() => ask(q), 250); };
   // A machine card in Knowledge Base mode: on phones the drawer's own history entry is replaced by the target page
   // (going back first would undo the jump); on desktop the panel stays open beside the page.
-  const goTo = (to) => { if (pushed.current) { pushed.current = false; setOpen(false); window.location.replace(`#${to}`); } else { if (!wide()) setOpen(false); window.location.hash = `#${to}`; } };
-  const cat = ([k, name, h, model, to]) => (to ? goTo(to) : model ? (window.location.hash = `#/products/${h}`) : ask(k === "deals" ? "Show me Black Friday deals" : k === "rotary" ? "Rotary attachments" : tx("Show me the {name}", { name: { tpl: name } })));
+  const goTo = (to) => { if (SHOP) { go(to); return; } if (pushed.current) { pushed.current = false; setOpen(false); window.location.replace(`#${to}`); } else { if (!wide()) setOpen(false); window.location.hash = `#${to}`; } };
+  const cat = ([k, name, h, model, to]) => (to ? goTo(to) : model ? go(`/products/${h}`) : ask(k === "deals" ? SALE.ask : k === "rotary" ? "Rotary attachments" : tx("Show me the {name}", { name: { tpl: name } })));
   const toFinder = () => { setOpen(false); goToFinder(); }; // the machine finder popup
 
   return (

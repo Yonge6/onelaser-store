@@ -2030,4 +2030,9 @@ export default {
   "Hydra Gen2 runs it with no chiller and no water lines to fill, drain or maintain.": "Die Hydra Gen2 betreibt sie ohne Kühler und ohne Wasserleitungen zum Befüllen, Ablassen oder Warten.",
   "Lens temperature sensor.": "Linsentemperatursensor.",
   "Hydra Gen2 watches the lens temperature and warns you early.": "Die Hydra Gen2 überwacht die Linsentemperatur und warnt dich früh.",
+  "Show me Christmas deals": "Zeig mir die Weihnachtsangebote",
+  "Holiday pricing: save up to $3,500 through Dec 31.": "Feiertagspreise: bis zu 3.500 $ sparen, bis 31. Dezember.",
+  "Holiday pricing ends Dec 31.": "Die Feiertagspreise enden am 31. Dezember.",
+  "The Christmas sale has ended, so every price is back to regular. Here are our laser machines at today's prices:": "Die Weihnachtsangebote sind vorbei, alle Preise sind wieder regulär. Hier sind unsere Lasermaschinen zu heutigen Preisen:",
+  "The Christmas sale has ended. Prices earlier in this chat may have changed.": "Die Weihnachtsangebote sind vorbei. Frühere Preise in diesem Chat können sich geändert haben.",
 };
