@@ -688,7 +688,7 @@ export default {
   "Monthly payments for this machine": "このマシンの月額",
   "Contact support": "サポートに連絡",
   "Want to talk it through first?": "まずは相談してみませんか？",
-  "from": "〜",
+  "from": "最安",
   "Picked for you": "あなたへのおすすめ",
   "U.S. company": "米国企業",
   "Local team for sales and support": "販売とサポートは現地チーム",

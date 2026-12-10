@@ -685,7 +685,7 @@ export default {
   "Support from laser engineers": "本地激光工程师支持",
   "From OneLaser owners": "来自 OneLaser 用户",
   "Help that keeps going after you buy.": "购买之后，支持也一直都在。",
-  "from": "来自",
+  "from": "起价",
   "Before you book": "预约前",
   "Quick answers.": "快速解答。",
   "Is the call really free?": "通话真的免费吗？",
