@@ -25,6 +25,11 @@ for (const [name, input, want] of cases) {
 const entry = readFileSync("src/shopify/entry.jsx", "utf8");
 if (!/previewView\(\{[^}]*search:\s*window\.location\.search/.test(entry)) fails.push("src/shopify/entry.jsx must decide the view with previewView({ search: window.location.search, ... })");
 if (/=\s*[^;\n]*shopData\(\)\.view\s*[;:\n]/.test(entry.replace(/suffix:\s*shopData\(\)\.view/, ""))) fails.push("src/shopify/entry.jsx uses shopData().view (the page's template name) directly as the view to carry: an admin-assigned template is not a preview");
+/* ob_q comes from a snippet that prints line breaks around it: every capture of it is followed by "| strip". */
+for (const f of ["sections/os26-blog.liquid", "sections/os26-topic.liquid", "snippets/os26-blog-card.liquid"]) {
+  const src = readFileSync(`shopify-theme/${f}`, "utf8");
+  if (/mode: 'q'/.test(src) && !/assign ob_q = ob_q \| strip/.test(src)) fails.push(`${f}: add {%- assign ob_q = ob_q | strip -%} after capturing it, or a line break ends up inside the blog links`);
+}
 /* Blog links on the new blog pages: every link to the blog's own lists (/blogs/topic, its tag lists, its page numbers)
    ends with the "?view=os26" the topics snippet gives while the blog is still on its old template, or the "All" button,
    breadcrumbs and tags lead from the new pages to the old design in the draft. */

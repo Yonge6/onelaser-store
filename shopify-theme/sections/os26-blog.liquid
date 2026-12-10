@@ -10,6 +10,7 @@
 {% endcomment %}
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
 {%- capture ob_q -%}{%- render 'os26-blog-topics', mode: 'q' -%}{%- endcapture -%}
+{%- assign ob_q = ob_q | strip -%}
 {%- assign ob_topics = ob_topics | strip -%}
 {%- assign ob_urls = '' -%}
 <div class="ob">

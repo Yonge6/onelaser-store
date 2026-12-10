@@ -29,6 +29,7 @@
     capture ob_q
       render 'os26-blog-topics', mode: 'q'
     endcapture
+    assign ob_q = ob_q | strip
     assign ob_lhref = blogs.topic.url | append: '/tagged/' | append: ob_lh | append: ob_q
   endif
 
