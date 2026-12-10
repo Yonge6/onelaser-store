@@ -1,0 +1,23 @@
+{% doc %}
+  Newsletter sign-up of the blog pages: the store's own customer form (as in the footer), tagged "newsletter" and "blog"
+  so the team can see who signed up from the blog.
+
+  @param {string} id - id of the form, unique on the page
+{% enddoc %}
+<section class="ob-news container" aria-labelledby="{{ id }}-h">
+  <div>
+    <h2 id="{{ id }}-h">Get new laser guides &amp; ideas first</h2>
+    <p>Project ideas, how-to guides and machine tips from the OneLaser blog. Unsubscribe anytime.</p>
+  </div>
+  {%- form 'customer', id: id, class: 'ob-news-form' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter,blog">
+    {%- if form.posted_successfully? -%}
+      <p class="ob-news-done" role="status">Thanks for subscribing.</p>
+    {%- else -%}
+      <label class="ob-sr" for="{{ id }}-email">Email address</label>
+      <input id="{{ id }}-email" type="email" name="contact[email]" required autocomplete="email" placeholder="Email address">
+      <button type="submit" class="ob-btn ob-btn-red">Subscribe</button>
+      {%- if form.errors -%}<p class="ob-news-err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</section>

@@ -18,7 +18,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
-    <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%}
+      Blog tag lists (/blogs/topic/tagged/…): a blog topic's own tag points search engines to the topic's page
+      (/pages/<topic>, snippets/os26-blog-topics.liquid); lists of several tags, and of tags with fewer than three
+      articles, stay out of search results but their links are still followed.
+    {%- endcomment -%}
+    {%- assign os26_canonical = canonical_url -%}
+    {%- if request.page_type == 'blog' and current_tags -%}
+      {%- capture os26_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
+      {%- assign os26_tag = current_tags.first | handleize -%}
+      {%- assign os26_key = ',' | append: os26_tag | append: ',' -%}
+      {%- paginate blog.articles by 3 -%}{%- assign os26_tagged = paginate.items -%}{%- endpaginate -%}
+      {%- if current_tags.size == 1 and os26_topics contains os26_key and pages[os26_tag].id -%}
+        {%- assign os26_canonical = request.origin | append: pages[os26_tag].url -%}
+      {%- elsif current_tags.size > 1 or os26_tagged < 3 -%}
+        <meta name="robots" content="noindex,follow">
+      {%- endif -%}
+    {%- endif %}
+    <link rel="canonical" href="{{ os26_canonical }}">
     <link rel="icon" type="image/svg+xml" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_2.svg?v=1757909105">
     <link rel="icon" type="image/x-icon" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_3.ico?v=1757909558">
 

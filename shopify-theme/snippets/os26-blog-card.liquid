@@ -1,0 +1,75 @@
+{% doc %}
+  One article card of the blog pages (sections/os26-blog.liquid, sections/os26-topic.liquid).
+
+  The red label is the article's main topic: the article field custom.main_tag when it is filled in, otherwise the
+  first of its tags that is one of the blog's topics (snippets/os26-blog-topics.liquid). A topic label links to the
+  topic's page, any other label to the tag's list.
+
+  @param {object} article - the article
+  @param {string} topics - ",a,b,…," from os26-blog-topics with mode 'list'
+  @param {string} [kind] - 'lead' (large, with summary), 'side' (small picture beside the title) or the default grid card
+  @param {boolean} [eager] - the first picture on the page: loaded at once and first
+{% enddoc %}
+{%- liquid
+  assign ob_label = article.metafields.custom.main_tag.value | default: ''
+  if ob_label == blank
+    for ob_tag in article.tags
+      assign ob_key = ob_tag | handleize | prepend: ',' | append: ','
+      if topics contains ob_key
+        assign ob_label = ob_tag
+        break
+      endif
+    endfor
+  endif
+  assign ob_lh = ob_label | handleize
+  assign ob_key = ob_lh | prepend: ',' | append: ','
+  if topics contains ob_key
+    assign ob_lhref = '/pages/' | append: ob_lh
+  else
+    assign ob_lhref = blogs.topic.url | append: '/tagged/' | append: ob_lh
+  endif
+
+  case kind
+    when 'lead'
+      assign ob_sizes = '(min-width: 861px) 760px, 100vw'
+    when 'side'
+      assign ob_sizes = '(min-width: 861px) 160px, 120px'
+    else
+      assign ob_sizes = '(min-width: 861px) 400px, 85vw'
+  endcase
+  if eager
+    assign ob_loading = 'eager'
+    assign ob_fp = 'high'
+  else
+    assign ob_loading = 'lazy'
+    assign ob_fp = 'auto'
+  endif
+  assign ob_alt = article.image.alt | default: article.title
+-%}
+<article class="ob-card{% if kind %} ob-{{ kind }}{% endif %}">
+  <a class="ob-th" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+    {%- if article.image -%}
+      {{- article.image | image_url: width: 1200 | image_tag: widths: '240, 400, 600, 800, 1200', sizes: ob_sizes, loading: ob_loading, fetchpriority: ob_fp, alt: ob_alt -}}
+    {%- endif -%}
+  </a>
+  <div class="ob-body">
+    {%- if ob_label != blank -%}<a class="ob-lbl" href="{{ ob_lhref }}">{{ ob_label }}</a>{%- endif -%}
+    <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+    {%- if kind == 'lead' -%}
+      {%- liquid
+        comment
+          The summary is the article's own excerpt. Without one, the first sentence of the article, never cut halfway.
+        endcomment
+        assign ob_ex = article.excerpt | strip_html | strip
+        if ob_ex == blank
+          assign ob_first = article.content | strip_html | replace: '&nbsp;', ' ' | strip_newlines | strip | split: '. ' | first
+          if ob_first.size > 40 and ob_first.size < 240
+            assign ob_ex = ob_first | append: '.'
+          endif
+        endif
+      -%}
+      {%- if ob_ex != blank -%}<p class="ob-ex">{{ ob_ex }}</p>{%- endif -%}
+    {%- endif -%}
+    <p class="ob-meta">{{ article.author }} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%b %-d, %Y' }}</time></p>
+  </div>
+</article>

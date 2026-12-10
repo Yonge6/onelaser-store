@@ -1,0 +1,94 @@
+{
+  "layout": "os26",
+  "sections": {
+    "main": {
+      "type": "os26-blog",
+      "settings": {
+        "heading": "Laser Engraving Guides & Ideas",
+        "intro": "How-tos, buyer guides, project ideas and customer stories for CO₂, RF and fiber lasers."
+      },
+      "blocks": {
+        "buyer": {
+          "type": "topic",
+          "settings": {
+            "page": "buyer-guide",
+            "heading": "Buyer Guide",
+            "more": "All laser buyer guides"
+          }
+        },
+        "business": {
+          "type": "topic",
+          "settings": {
+            "page": "business-ideas",
+            "heading": "Business Ideas",
+            "more": "More laser business ideas"
+          }
+        },
+        "help": {
+          "type": "help",
+          "settings": {
+            "heading": "Not sure which laser fits your work?",
+            "text": "Answer a few questions for a machine match, or talk it through with a OneLaser expert."
+          }
+        },
+        "story": {
+          "type": "topic",
+          "settings": {
+            "page": "user-story",
+            "heading": "User Story",
+            "more": "All customer stories"
+          }
+        },
+        "inspiration": {
+          "type": "topic",
+          "settings": {
+            "page": "inspiration",
+            "heading": "Inspiration",
+            "more": "More laser project ideas"
+          }
+        },
+        "news_signup": {
+          "type": "newsletter",
+          "settings": {}
+        },
+        "howto": {
+          "type": "topic",
+          "settings": {
+            "page": "how-to",
+            "heading": "How-to",
+            "more": "All laser how-to guides"
+          }
+        },
+        "news": {
+          "type": "topic",
+          "settings": {
+            "page": "news",
+            "heading": "News",
+            "more": "All OneLaser news"
+          }
+        },
+        "materials": {
+          "type": "materials",
+          "settings": {
+            "heading": "Guides by material",
+            "tags": "Wood, Acrylic, Leather, MDF, Glass, Ceramic, Stainless steel, Tumblers, Paper, Slate, Cutting boards, Knives"
+          }
+        }
+      },
+      "block_order": [
+        "buyer",
+        "business",
+        "help",
+        "story",
+        "inspiration",
+        "news_signup",
+        "howto",
+        "news",
+        "materials"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

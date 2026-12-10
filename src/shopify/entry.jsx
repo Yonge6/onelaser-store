@@ -8,6 +8,7 @@ import "@fontsource/poppins/latin-800.css";
 import "@fontsource/poppins/latin-900.css";
 import "../styles.css";
 import "./shop.css";
+import "./blog.css";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";

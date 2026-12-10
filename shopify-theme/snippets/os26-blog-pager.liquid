@@ -1,0 +1,33 @@
+{% doc %}
+  Page links of the blog pages: real links to ?page=N (page 1 is the address without it), so every page can be found
+  and each one is its own canonical address. Nothing is printed when there is only one page.
+
+  @param {number} current - the page shown
+  @param {number} pages - how many pages there are
+  @param {string} base - the address without ?page
+  @param {string} [older] - text of the "next page" link (default "Older articles")
+{% enddoc %}
+{%- if pages > 1 -%}
+  {%- assign ob_older = older | default: 'Older articles' -%}
+  <nav class="ob-pager" aria-label="Pages">
+    {%- if current > 1 -%}
+      {%- assign ob_prev = current | minus: 1 -%}
+      <a href="{{ base }}{% if ob_prev > 1 %}?page={{ ob_prev }}{% endif %}" rel="prev">← Newer</a>
+    {%- endif -%}
+    {%- for ob_n in (1..pages) -%}
+      {%- assign ob_far = current | minus: ob_n | abs -%}
+      {%- if ob_n == 1 or ob_n == pages or ob_far < 3 -%}
+        {%- if ob_n == current -%}
+          <span aria-current="page">{{ ob_n }}</span>
+        {%- else -%}
+          <a href="{{ base }}{% if ob_n > 1 %}?page={{ ob_n }}{% endif %}">{{ ob_n }}</a>
+        {%- endif -%}
+      {%- elsif ob_far == 3 -%}
+        <span class="ob-gap" aria-hidden="true">…</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if current < pages -%}
+      <a href="{{ base }}?page={{ current | plus: 1 }}" rel="next">{{ ob_older }} →</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
