@@ -242,13 +242,14 @@ export const addOns = {
 
 /* ---------- Home, Insta360-style (2026-11-17) ---------- */
 // Tabs of the product block. Each tab shows up to six cards; "all" is the View all link.
-/* Home product tabs: machines grouped by what the buyer needs (desktop → cutting → production; previous models stay on their collection page, not here), not by series name;
-   the series name stays in each tab's note line. */
+/* Home product tabs: one per series group, named series + a plain hint, in price order (desktop → value CO₂ → industrial), so
+   the tab matches the menu and the banners; previous models stay on their collection page. Each note: the official slogan
+   word for word (machine-slogans) + one fact. Not "Best for cutting": the Hydra Hybrid cuts too. */
 export const homeTabs = [
   { label: "Most popular", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter", "vertigo-vertical-laser-engraver", "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "cobra-8-90w-co2-laser-engraver-cutter"] },
-  { label: "Desktop", note: "XRF and VertiGo: 38W RF lasers for a home studio or a first business.", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"] },
-  { label: "Best for cutting", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
-  { label: "All-day production", note: "Hydra Gen2: 70W RF, or RF + glass-tube hybrid, for daily production.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
+  { label: "XRF & VertiGo · Desktop", note: "X Series: The King of RF Desktop Lasers. VertiGo: World’s First Rotary Laser for Drinkware. Both 38W RF.", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"] },
+  { label: "Cobra · Value CO₂", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
+  { label: "Hydra · Industrial", note: "Hydra Gen2: The Endgame of Industrial CO₂ Lasers. 70W RF floor machines; Hydra 9 and up also come as an RF + glass-tube Hybrid that cuts.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
 ];
 /* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). The team asked to
    see the whole machine from several sides: each clip runs through the white-background photos of that machine in the
