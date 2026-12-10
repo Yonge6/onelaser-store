@@ -98,23 +98,25 @@ export const nav = [
   {
     label: "Support", to: "/pages/sales-consultation",
     /* One menu for everything the live store keeps under Support, Community and Contact (www.1laser.com, read 2026-12-08):
-       titles, one-line descriptions, pictures and addresses are the live store's own. Nothing of those three menus may be
+       titles, one-line descriptions and addresses are the live store's own. Pictures: 1-on-1 Support, Submit a Ticket and
+       Testimonials keep the live store's; the other seven were made for this menu (ChatGPT, from the XRF / Hydra 9 photos;
+       originals in references/incoming/support-menu), files megamenu-support-*.webp. Nothing of those three menus may be
        missing here (the theme build checks the addresses: LIVE_MENU in scripts/shopify-theme.mjs).
        kind "rows" = small picture with title and one line; kind "cards" = picture card with the title on it. */
     groups: [
       { title: "Support", kind: "rows", tiles: [
-        { title: "Financing", to: "/pages/financing", desc: "Flexible monthly payment plans", photo: `${FILES}laser_engraver_financing_desktop.jpg?v=1734316009` },
-        { title: "Tech Blog", to: `${SITE}/blogs/topic`, desc: "Laser tips, project ideas and how-tos", photo: `${FILES}Ridgeline_Metal_Business_Card_in_Workshop.jpg?v=1789373211` },
-        { title: "Knowledge Center", to: "/wiki", desc: "Guides, fixes and manuals", photo: `${FILES}One_Laser_Guides_Manuals_1.jpg?v=1737971455` },
-        { title: "Policy", to: `${SITE}/pages/policies`, desc: "Shipping, returns and warranty terms", photo: `${FILES}OneLaser_Policy.jpg?v=1735270603` },
+        { title: "Financing", to: "/pages/financing", desc: "Flexible monthly payment plans", photo: `${FILES}megamenu-support-financing.webp?v=1796867688` },
+        { title: "Tech Blog", to: `${SITE}/blogs/topic`, desc: "Laser tips, project ideas and how-tos", photo: `${FILES}megamenu-support-blog.webp?v=1796867688` },
+        { title: "Knowledge Center", to: "/wiki", desc: "Guides, fixes and manuals", photo: `${FILES}megamenu-support-knowledge.webp?v=1796867688` },
+        { title: "Policy", to: `${SITE}/pages/policies`, desc: "Shipping, returns and warranty terms", photo: `${FILES}megamenu-support-policy.webp?v=1796867688` },
         { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "Live training with a OneLaser engineer", photo: `${FILES}1-on-1_training.png?v=1764920272` },
         { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our US support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
       ] },
       { title: "Community", kind: "cards", tiles: [
-        { title: "Join Community", to: `${SITE}/pages/laser-engraving-community`, photo: `${FILES}One_Laser_Community.jpg?v=1738838751` },
+        { title: "Join Community", to: `${SITE}/pages/laser-engraving-community`, photo: `${FILES}megamenu-support-community.webp?v=1796867688` },
         { title: "Testimonials", to: `${SITE}/pages/testimonials`, photo: `${FILES}Vertigo_machine_customer_2.jpg?v=1753286697` },
-        { title: "Purchase Rewards", to: `${SITE}/pages/onelaser-rewards`, photo: `${FILES}megamenu-community-rewards.png?v=1796067939` },
-        { title: "Become Affiliate", to: `${SITE}/pages/partners`, photo: `${FILES}home-industry-business-v3.webp?v=1788447362` },
+        { title: "Purchase Rewards", to: `${SITE}/pages/onelaser-rewards`, photo: `${FILES}megamenu-support-rewards.webp?v=1796867688` },
+        { title: "Become Affiliate", to: `${SITE}/pages/partners`, photo: `${FILES}megamenu-support-affiliate.webp?v=1796867688` },
       ] },
     ],
     // the third column, "Contact": the contact page, then the phone number and the booking button (drawn by the menu itself)
