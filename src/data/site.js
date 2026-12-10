@@ -168,6 +168,13 @@ export const homeStandard = {
 // subtitles are cropped off. Desktop 2048x882 and an upright phone cut (`videoPhone`), both in Files as
 // os26-hero-xrf-v2-*.mp4; its stills are the clip's first frame.
 // Made with scratchpad xrf/cut.py.
+// Hydra Gen2 (12-10, the user's order for every machine banner: the machine first, then making it, then only beautiful
+// finished work): opens on the Hydra 9 Gen2's studio shot (Gen2 badge) from OneLaser's Stitchcraft film (vf5KO_kGgmU), then
+// close-ups and finished pieces from OneLaser's own Hydra 16 testimonial (HdP62cQVzs0, Nate Dittmar's layered lake maps): the
+// head cutting an eagle, a fish and an owl in hand, a layered map, his clock, the Lake Minnetonka map, a wall of ornaments.
+// The user asked for no whole first-generation machine after the opening and not the car-shop scenes. Subtitles cropped off.
+// Desktop 2048x882 and upright phone cut in Files as os26-hero-hydra-v3-*.mp4; stills are the clip's first frame.
+// Made with scratchpad hydra/cut.py.
 // `image` (hero-still-*.webp) is the still shown until the clip plays, and on its own for visitors who turn motion off: made in
 // ChatGPT from the team's white-background photos of exactly that model (style "real workshop", chosen 12-09), machine on the
 // right, left side calm for the headline, no people. Checked against the reference photo for logo, lettering and panels.
@@ -177,7 +184,7 @@ export const homeStandard = {
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
   { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf-maker.webp", imagePhone: "hero-still-xrf-maker-phone.webp", ms: 15050, video: "https://cdn.shopify.com/videos/c/o/v/ba963473cc20428b87b5e23bfed33466.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/db39bbd3cc424feb80dff0162a375aba.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
-  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra9-gen2.webp", ms: 19500, video: "https://cdn.shopify.com/videos/c/o/v/204cfa452215466c8bab6496b1dca181.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/204cfa452215466c8bab6496b1dca181/204cfa452215466c8bab6496b1dca181.SD-480p-0.9Mbps-104455953.mp4", to: "/collections/hydra-gen2", dark: true },
+  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra-gen2-work.webp", imagePhone: "hero-still-hydra-gen2-work-phone.webp", ms: 15100, video: "https://cdn.shopify.com/videos/c/o/v/6c99fb57ef844297a2603699213da03c.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/9169d92ec9bb4db18756c341c807096a.mp4", to: "/collections/hydra-gen2", dark: true },
   { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10.webp", ms: 19870, video: "https://cdn.shopify.com/videos/c/o/v/9c15cd96902b4602af2ef2508a832ceb.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/9c15cd96902b4602af2ef2508a832ceb/9c15cd96902b4602af2ef2508a832ceb.SD-480p-0.9Mbps-104455952.mp4", to: "/collections/cobra-series", dark: true },
   { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "hero-still-vertigo.webp", imagePhone: "hero-still-vertigo-phone.webp", imageMid: "hero-still-vertigo-mid.webp", stillPos: "100% 50%", ms: 17830, video: "https://cdn.shopify.com/videos/c/o/v/c1c9c5d805904212a514359402753af6.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/c1c9c5d805904212a514359402753af6/c1c9c5d805904212a514359402753af6.SD-480p-1.0Mbps-104477076.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
