@@ -61,14 +61,14 @@
 - [ ] **开放其他国家或币种之前再处理：** 购物车请求要走对应市场的地址；月供、规格菜单和导航里的价格，要按当前币种显示。现在店里只用美元，碰不到。
   位置：`src/shopify/cart.js`、`src/lib.js`、`src/components/ui.jsx`。
 
-- [ ] **博客分类页的内容要 Trung 团队在后台补。**（页面代码已在草稿店：博客首页 `/blogs/topic?view=os26`，6 个分类页 `/pages/buyer-guide` 等） 分类页只列打了同名标签的文章（如标签 "Inspiration" 进 `/pages/inspiration`），现在大多数文章还是旧标签，所以生意点子、用户故事、灵感三个分类是空的，首页这几行也不显示。要 Trung 团队做的：
-  1. 287 篇文章按 6 个分类打标签：Buyer Guide、Business Ideas、User Story、Inspiration、How-to、News。
-  2. 想指定卡片上的红色分类字，就新建文章字段 `custom.main_tag` 并填写；不填就自动取第一个分类标签。
-  3. 每篇写一两句摘要，用后台的"摘要"栏；没写的，首页大卡片会自动取正文开头的整句。
-  4. 博客本身的搜索标题和描述，在后台博客设置里改成他稿子里写的那版。
-  5. 材料标签（Wood、Acrylic 等）有文章用了才会出现在首页"按材料找"里。
-  6. StoreSEO 插件在博客页也会输出一份简单的面包屑和文章列表数据，和新页面自带的重复了，可以在插件设置里关掉博客页的这两项。
-  位置：`shopify-theme/snippets/os26-blog-topics.liquid`（6 个分类在这里定）。
+- [x] **博客分类页的内容（原定 Trung 团队在后台补，已由我们做完，12-10）。**
+  1. 287 篇文章都加了分类标签（只加不删，旧标签保留），并填了主分类字段 `custom.main_tag`（卡片上的红色分类字）：Buyer Guide 96、How-to 89、Inspiration 59、News 17、User Story 14、Business Ideas 12。
+  2. 加了他稿子里的小标签（CO2 Lasers、Wood、Tumblers、Holiday、Deals 等），分类页的"Popular tags"按他稿子的顺序显示。
+  3. 285 篇空摘要都写了一两句摘要（按文章搜索描述和开头改写，没加新数字）。原有摘要的 2 篇没动。
+  4. 6 个分类的标题、简介、搜索标题、搜索描述、常用标签放在后台"元对象 → Blog category"里，页面直接读它；改文字在那里改。
+  5. 博客本身的搜索标题和描述改成了他稿子那版（线上已生效）。原来是 "OneLaser Blogs: Laser Tips, News & Ideas [2026]" / "Explore OneLaser Blog: All laser engraving cutting topics with expert tips, creative ideas, machine advice. Stay ahead with the latest news in laser engraving!"，要退回就在博客设置里填回。
+- [ ] **StoreSEO 插件在博客页另外输出一份面包屑和文章列表数据**，和新页面自带的重复。改插件设置会影响线上所有博客页，留给你决定：发布时在插件里关掉博客页的这两项。
+- [ ] **主题里留着一个试验用的区块 `sections/os26-probe.liquid`**（当初测博客能读多少篇文章用的，没被任何页面用到）。工具不让删主题文件，要在后台主题代码里手动删：https://admin.shopify.com/store/8cdd52-e4/themes
 - [ ] **博客分类页的翻页方式和 Trung 稿子不同。** 普通页面一次最多只能读博客的 250 篇文章，所以分类页第 1 页是最新 250 篇里属于这个分类的全部文章（先显示 12 篇，点"Show more"展开，搜索引擎能看到全部），第 2 页是再往前 250 篇里的。每篇文章都在某一页上，每页都有自己的网址。代价是第 2 页可能很少甚至是空的。要不要接受，等 Trung 看过。
   位置：`shopify-theme/sections/os26-topic.liquid`。
 
