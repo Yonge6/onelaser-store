@@ -7,10 +7,10 @@
 /* Our three places in the layout make no box of their own: the menu stays sticky against the whole page. */
 #os26-header, #os26-page, #os26-footer { display: contents; }
 
-/* The Christmas slide (style B, chosen 12-10): the team's real Christmas shoot, opening on the campaign's three-machine
-   lineup with light snow; offer in gold. Clip and still are 2.32:1, the shape of a 1440 px wide banner; the still (shown
+/* The Christmas slide (style B, chosen 12-10): opens on its still (the Christmas page's current top
+   picture) with light snow, then the team's real Christmas shoot; offer in gold. Clip and still are 2.32:1, the shape of a 1440 px wide banner; the still (shown
    until the clip plays) is the Christmas page's current top picture, machines starting past the middle. Phones get an
-   upright clip and still. Cut with scratchpad gv/cut.py; still made with xr2/still.py. */
+   upright clip and still. Still, opener and cut: scratchpad xr2/still.py, opener.py, cut.py. */
 .os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
 .ih-slide.os26-xmas { background: #060906; } /* the clip's own left edge */
 .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 50%; }

@@ -119,10 +119,11 @@ export const SHOP_PROMO = {
   nav: "Christmas Sale",
   lineup: LINEUP,
   navMark: "\u{1F384}", // the tree in front of the menu item, as in the live store's menu
-  /* First slide of the home banner: the team's own Christmas shoot (warm documentary style B, chosen 12-10): opens on the
-     campaign's three-machine lineup with light snow, then XRF + rotary engraving a tumbler, XRF engraving a family-photo
-     heart, Hydra Gen2 cutting acrylic snowflakes, and the pieces under and on the tree. Cut with scratchpad gv/cut.py, in
-     Files as xmas26-hero-real-desktop-1.mp4 / xmas26-hero-real-phone-1.mp4; 17.6 s, so the slide holds 17600 ms.
+  /* First slide of the home banner: opens on its still (below) with a slow push-in and light snow drawn in code, then the
+     team's own Christmas shoot (warm documentary style B, chosen 12-10): XRF + rotary engraving a tumbler, XRF engraving a
+     family-photo heart, Hydra Gen2 cutting acrylic snowflakes, and the pieces under and on the tree. Opener made with
+     scratchpad xr2/opener.py from the still, cut with xr2/cut.py; in Files as xmas26-hero-real-desktop-2.mp4 /
+     xmas26-hero-real-phone-2.mp4; 17.6 s, so the slide holds 17600 ms.
      Its still (shown until the clip plays) is the Christmas page's current top picture (onelaser-xmas26-qa-lineup-desktop
      / -mobile.webp: Hydra 9, XRF, Hydra 7 Gen2 under the garland), as the user asked 12-10, the page's newest, not the
      earlier xmas26-hd-hero.jpg. Desktop (2048x882): the picture bottom-right so the machines start past the middle; phones
@@ -132,8 +133,8 @@ export const SHOP_PROMO = {
   slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
     cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, ms: 17600,
     image: "hero-xmas-lineup-desktop.webp", imagePhone: "hero-xmas-lineup-phone.webp",
-    video: "https://cdn.shopify.com/videos/c/o/v/9553165c57bb4619ae58adcbe8bae0e9.mp4",
-    videoPhone: "https://cdn.shopify.com/videos/c/o/v/2184937ac1a94a6d811d180cc6fd5c1f.mp4" },
+    video: "https://cdn.shopify.com/videos/c/o/v/f93838a91d724e3fb2f544d4adc6d11f.mp4",
+    videoPhone: "https://cdn.shopify.com/videos/c/o/v/1fd284cb6b4645818edffb00346ebe2d.mp4" },
 };
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
 export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";
