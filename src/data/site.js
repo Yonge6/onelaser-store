@@ -162,9 +162,11 @@ export const homeStandard = {
 // (qAn4HhGjRDs): the machine opening, the logo, an engraved green tumbler, a design engraving, the finished tumbler. YouTube is not used here: its player always shows its own buttons and notices.
 // XRF (style B "warm documentary", chosen 12-10): cut from OneLaser's own film "Behind The Maker Ep. 001 | Holly Whiteside"
 // (RxgWwJg5kAk; her machine checked against the XRF photos: white body, black lid window, red stripe, "1" emblem on the side,
-// black block head): she opens her XRF in her garage, the head engraves wood, she lifts out a cut letter, then a cutting
-// board, a layered birthday box and a unicorn box. The film's burned-in subtitles are cropped off. Desktop 2048x882 and an
-// upright phone cut (`videoPhone`), both in Files as os26-hero-xrf-maker-*-1.mp4; its stills are the clip's first frame.
+// black block head): she opens her XRF in her garage, the head engraves wood, then the team's own XRF shoot (head
+// "XRF Powered by RF Laser" engraving a family portrait on a wooden heart), her star-cut box, a layered birthday box and a
+// unicorn box (v2, 12-10: the cut letter and the cutting board were dropped as not good-looking). The film's burned-in
+// subtitles are cropped off. Desktop 2048x882 and an upright phone cut (`videoPhone`), both in Files as
+// os26-hero-xrf-v2-*.mp4; its stills are the clip's first frame.
 // Made with scratchpad xrf/cut.py.
 // `image` (hero-still-*.webp) is the still shown until the clip plays, and on its own for visitors who turn motion off: made in
 // ChatGPT from the team's white-background photos of exactly that model (style "real workshop", chosen 12-09), machine on the
@@ -174,7 +176,7 @@ export const homeStandard = {
 // scripts/check-home-media.mjs keeps the banner and the cards on the store's own files.
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
-  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf-maker.webp", imagePhone: "hero-still-xrf-maker-phone.webp", ms: 15100, video: "https://cdn.shopify.com/videos/c/o/v/0b3349552d4e4ae9b9520e0a6735a9e7.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/de8159f765ca4ec8bd4c02f61299537c.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf-maker.webp", imagePhone: "hero-still-xrf-maker-phone.webp", ms: 15050, video: "https://cdn.shopify.com/videos/c/o/v/ba963473cc20428b87b5e23bfed33466.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/db39bbd3cc424feb80dff0162a375aba.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
   { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra9-gen2.webp", ms: 19500, video: "https://cdn.shopify.com/videos/c/o/v/204cfa452215466c8bab6496b1dca181.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/204cfa452215466c8bab6496b1dca181/204cfa452215466c8bab6496b1dca181.SD-480p-0.9Mbps-104455953.mp4", to: "/collections/hydra-gen2", dark: true },
   { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10.webp", ms: 19870, video: "https://cdn.shopify.com/videos/c/o/v/9c15cd96902b4602af2ef2508a832ceb.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/9c15cd96902b4602af2ef2508a832ceb/9c15cd96902b4602af2ef2508a832ceb.SD-480p-0.9Mbps-104455952.mp4", to: "/collections/cobra-series", dark: true },
   { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "hero-still-vertigo.webp", imagePhone: "hero-still-vertigo-phone.webp", imageMid: "hero-still-vertigo-mid.webp", stillPos: "100% 50%", ms: 17830, video: "https://cdn.shopify.com/videos/c/o/v/c1c9c5d805904212a514359402753af6.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/c1c9c5d805904212a514359402753af6/c1c9c5d805904212a514359402753af6.SD-480p-1.0Mbps-104477076.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
