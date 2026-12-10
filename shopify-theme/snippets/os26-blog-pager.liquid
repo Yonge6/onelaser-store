@@ -46,19 +46,30 @@
         function show() { btn.hidden = !phone.matches || !btn.dataset.next; pager.classList.toggle('ob-pager-js', phone.matches && !!btn.dataset.next); }
         show();
         if (phone.addEventListener) phone.addEventListener('change', show);
+        /* In an explicit theme preview (?view=… in this address) the next page is asked for with the same view, as the
+           page links are (src/shopify/view.js); a plain visit adds nothing. */
+        function address(next) {
+          var u = new URL(next, window.location.href);
+          var view = new URLSearchParams(window.location.search).get('view');
+          if (view && !u.searchParams.has('view')) u.searchParams.set('view', view);
+          return u.href;
+        }
         btn.addEventListener('click', function () {
+          var url = address(btn.dataset.next);
           btn.disabled = true;
           btn.textContent = 'Loading…';
-          fetch(btn.dataset.next, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (html) {
+          fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
             var doc = new DOMParser().parseFromString(html, 'text/html');
             var got = doc.querySelector('[data-ob-list]');
-            if (got) Array.prototype.slice.call(got.children).forEach(function (el) { list.appendChild(document.importNode(el, true)); });
+            /* No cards came back: open the next page itself rather than leave the reader with nothing to tap. */
+            if (!got || !got.children.length) return Promise.reject();
+            Array.prototype.slice.call(got.children).forEach(function (el) { list.appendChild(document.importNode(el, true)); });
             var next = doc.querySelector('.ob-loadmore');
             btn.dataset.next = next ? next.dataset.next : '';
             btn.disabled = false;
             btn.textContent = 'Load more';
             show();
-          }).catch(function () { window.location.href = btn.dataset.next; });
+          }).catch(function () { window.location.href = url; });
         });
       })();
     </script>
