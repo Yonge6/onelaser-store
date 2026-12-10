@@ -224,7 +224,7 @@ function ProductBlock() {
       <div className="ih-sticky">
         <div className="ih-wrap">
           <div className="ih-tabs" role="tablist" ref={tabsRef}>
-            {homeTabs.map((x, n) => <button key={x.label} type="button" role="tab" aria-selected={n === ti} className={n === ti ? "on" : ""} onClick={() => setTi(n)}>{t(x.label)}</button>)}
+            {homeTabs.map((x, n) => <button key={x.label} type="button" role="tab" aria-selected={n === ti} className={n === ti ? "on" : ""} onClick={(e) => { setTi(n); const b = e.currentTarget.getBoundingClientRect(), r = e.currentTarget.parentElement; r.scrollTo({ left: r.scrollLeft + b.left - r.getBoundingClientRect().left - (r.clientWidth - b.width) / 2, behavior: "smooth" }); /* phones: bring the tapped tab fully into view */ }}>{t(x.label)}</button>)}
           </div>
         </div>
       </div>
