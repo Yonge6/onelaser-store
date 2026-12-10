@@ -65,14 +65,15 @@
         if ob_ex == blank
           assign ob_sents = article.content | strip_html | replace: '&nbsp;', ' ' | strip_newlines | strip | split: '. '
           for ob_s in ob_sents limit: 3
-            assign ob_end = ob_s | slice: -1
+            assign ob_piece = ob_s | strip
+            assign ob_end = ob_piece | slice: -1
             unless ob_end == '.' or ob_end == '?' or ob_end == '!'
-              assign ob_s = ob_s | append: '.'
+              assign ob_piece = ob_piece | append: '.'
             endunless
             if ob_ex == blank
-              assign ob_ex = ob_s
+              assign ob_ex = ob_piece
             else
-              assign ob_ex = ob_ex | append: ' ' | append: ob_s
+              assign ob_ex = ob_ex | append: ' ' | append: ob_piece
             endif
             if ob_ex.size >= 90
               break
