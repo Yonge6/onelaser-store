@@ -30,8 +30,15 @@
     - 点开预约弹窗。
     - 地址栏里不能出现 `view=os26`。
 
+## 博客（发布后做）
+
+12. 博客首页：在后台把博客 "Blogs"（topic）的模板改成 `blog.os26`，不带参数打开 `/blogs/topic` 确认是新版。
+13. 6 个分类页（buyer-guide、business-ideas、user-story、inspiration、how-to、news）：模板已经设成 `page.os26-topic`，发布后自动生效。逐个去掉"不让搜索引擎收录"：后台页面里取消"隐藏此页面"（字段 `seo.hidden`），然后打开 `/pages/inspiration` 看源代码，确认没有 `noindex`。
+14. 打开 `/blogs/topic/tagged/inspiration`，源代码里的 canonical 要指向 `/pages/inspiration`。
+
 ## 回退
 
 - 首页：把 `index.legacy.json` 的内容写回 `index.json`。
 - 分类页和咨询页：把模板改回第 6 步记下的原值。
+- 博客：把博客模板改回默认；分类页重新勾上"隐藏此页面"。
 - 整个主题：在后台重新发布上一个正式主题（194429550626）。
