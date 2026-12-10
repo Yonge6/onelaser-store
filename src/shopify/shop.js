@@ -123,14 +123,15 @@ export const SHOP_PROMO = {
      campaign's three-machine lineup with light snow, then XRF + rotary engraving a tumbler, XRF engraving a family-photo
      heart, Hydra Gen2 cutting acrylic snowflakes, and the pieces under and on the tree. Cut with scratchpad gv/cut.py, in
      Files as xmas26-hero-real-desktop-1.mp4 / xmas26-hero-real-phone-1.mp4; 17.6 s, so the slide holds 17600 ms.
-     Its still (shown until the clip plays) is the Christmas page's own top picture (xmas26-hd-hero.jpg: Hydra 9, XRF,
-     Hydra 7 Gen2 on the pine-green stage), as the user asked 12-10; the clip stays (the user: the banner needs its video).
-     On desktop (2048x882) the picture sits bottom-right so the machines start past the middle (scratchpad xr/still_desk.py);
-     phones (750x960) get the machines' part under the text, its top edge continued upward (xr/still.py).
+     Its still (shown until the clip plays) is the Christmas page's current top picture (onelaser-xmas26-qa-lineup-desktop
+     / -mobile.webp: Hydra 9, XRF, Hydra 7 Gen2 under the garland), as the user asked 12-10, the page's newest, not the
+     earlier xmas26-hd-hero.jpg. Desktop (2048x882): the picture bottom-right so the machines start past the middle; phones
+     (750x960): the page's phone picture at the bottom. Made with scratchpad xr2/still.py; remake it when the page's top
+     picture changes. The clip stays (the user: the banner needs its video).
      Offer in gold (shop.css, .os26-xmas). Wording as on the live store's banner pictures. */
   slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
     cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, ms: 17600,
-    image: "hero-xmas-page-desktop.webp", imagePhone: "hero-xmas-page-phone.webp",
+    image: "hero-xmas-lineup-desktop.webp", imagePhone: "hero-xmas-lineup-phone.webp",
     video: "https://cdn.shopify.com/videos/c/o/v/9553165c57bb4619ae58adcbe8bae0e9.mp4",
     videoPhone: "https://cdn.shopify.com/videos/c/o/v/2184937ac1a94a6d811d180cc6fd5c1f.mp4" },
 };

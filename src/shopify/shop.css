@@ -9,13 +9,13 @@
 
 /* The Christmas slide (style B, chosen 12-10): the team's real Christmas shoot, opening on the campaign's three-machine
    lineup with light snow; offer in gold. Clip and still are 2.32:1, the shape of a 1440 px wide banner; the still (shown
-   until the clip plays) is the Christmas page's own top picture, machines starting past the middle. Phones get an upright
-   clip and still. Cut with scratchpad gv/cut.py; still made with xr/still.py. */
+   until the clip plays) is the Christmas page's current top picture, machines starting past the middle. Phones get an
+   upright clip and still. Cut with scratchpad gv/cut.py; still made with xr2/still.py. */
 .os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
 .ih-slide.os26-xmas { background: #060906; } /* the clip's own left edge */
 .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 50%; }
 .os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(4, 9, 7, 0.8) 0%, rgba(4, 9, 7, 0.56) 32%, rgba(4, 9, 7, 0) 60%); }
-/* the real shots (pale wood, white acrylic) and the still's lit tree pass behind the text: keep the offer and headline readable */
+/* the real shots (pale wood, white acrylic) pass behind the text: keep the offer and headline readable */
 .os26-xmas .ih-slide-copy { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
 /* 861-1439 px: the whole wide clip, as wide as the screen; its own dark edges continue into the same colour above and
    below. The machines start at 52% of the width, so the headline is sized to end before them. */
