@@ -119,17 +119,14 @@ export const SHOP_PROMO = {
   nav: "Christmas Sale",
   lineup: LINEUP,
   navMark: "\u{1F384}", // the tree in front of the menu item, as in the live store's menu
-  /* First slide of the home banner (warm documentary style B, chosen 12-10): opens on the campaign's three-machine
-     lineup (Hydra 9, XRF, Hydra 7 Gen2) with light snow, then the team's own Christmas shoot: XRF + rotary engraving a
-     tumbler, XRF engraving a family-photo heart, Hydra Gen2 cutting acrylic snowflakes, and the pieces under and on
-     the tree. Offer in gold (shop.css, .os26-xmas). Wording as on the live store's banner pictures. Phones get the
-     same story cut from the upright takes. Cut with scratchpad gv/cut.py, in Files as xmas26-hero-real-desktop-1.mp4 /
-     xmas26-hero-real-phone-1.mp4; 17.6 s, so the slide holds 17600 ms. */
+  /* First slide of the home banner: a still, the Christmas page's own top picture (xmas26-hd-hero.jpg: Hydra 9, XRF,
+     Hydra 7 Gen2 on the pine-green stage), as the user asked 12-10. Offer in gold (shop.css, .os26-xmas). Wording as on
+     the live store's banner pictures. The picture is used whole, with its own top edge continued above it for the text
+     (desktop 2048x882; phones the machines' part under the text, 750x960), made with scratchpad xr/still.py. `still`
+     tells scripts/check-home-media.mjs that this slide has no clip on purpose. */
   slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
-    cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, ms: 17600,
-    image: "hero-xmas-desktop.webp", imagePhone: "hero-xmas-phone.webp",
-    video: "https://cdn.shopify.com/videos/c/o/v/9553165c57bb4619ae58adcbe8bae0e9.mp4",
-    videoPhone: "https://cdn.shopify.com/videos/c/o/v/2184937ac1a94a6d811d180cc6fd5c1f.mp4" },
+    cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, still: true, ms: 8000,
+    image: "hero-xmas-page-desktop.webp", imagePhone: "hero-xmas-page-phone.webp" },
 };
 /** The home page's one main heading inside the theme (read by search engines and screen readers; the slides are sub-headings there). */
 export const HOME_H1 = "OneLaser Laser Engravers & Laser Cutting Machines";
