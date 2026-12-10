@@ -7,16 +7,17 @@
 /* Our three places in the layout make no box of their own: the menu stays sticky against the whole page. */
 #os26-header, #os26-page, #os26-footer { display: contents; }
 
-/* The Christmas slide: a still, the Christmas page's own top picture (2.32:1, the shape of a 1440 px wide banner),
-   machines starting past the middle, its own dark green on the left and above for the text; phones get the machines' part
-   under the text. Offer in gold. Made with scratchpad xr/still.py. */
+/* The Christmas slide (style B, chosen 12-10): the team's real Christmas shoot, opening on the campaign's three-machine
+   lineup with light snow; offer in gold. Clip and still are 2.32:1, the shape of a 1440 px wide banner; the still (shown
+   until the clip plays) is the Christmas page's own top picture, machines starting past the middle. Phones get an upright
+   clip and still. Cut with scratchpad gv/cut.py; still made with xr/still.py. */
 .os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
-.ih-slide.os26-xmas { background: #06120c; } /* the picture's own dark green edge */
+.ih-slide.os26-xmas { background: #060906; } /* the clip's own left edge */
 .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 100% 50%; }
 .os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(4, 9, 7, 0.8) 0%, rgba(4, 9, 7, 0.56) 32%, rgba(4, 9, 7, 0) 60%); }
-/* the lit tree at the picture's left edge sits behind the text: keep the gold offer and white headline readable */
+/* the real shots (pale wood, white acrylic) and the still's lit tree pass behind the text: keep the offer and headline readable */
 .os26-xmas .ih-slide-copy { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
-/* 861-1439 px: the whole wide picture, as wide as the screen; its own dark edges continue into the same colour above and
+/* 861-1439 px: the whole wide clip, as wide as the screen; its own dark edges continue into the same colour above and
    below. The machines start at 52% of the width, so the headline is sized to end before them. */
 @media (min-width: 861px) and (max-width: 1439px) {
   .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-fit: contain; object-position: 50% 50%; }
@@ -28,9 +29,9 @@
   .os26-xmas .ih-slogan { font-size: 32px; line-height: 40px; }
 }
 @media (max-width: 860px) {
-  .ih-slide.os26-xmas { background: #06120c; } /* the upright picture's own top */
+  .ih-slide.os26-xmas { background: #130e0c; } /* the upright clip's own top and sides */
   .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-position: 50% 100%; }
-  /* wider than the upright picture (tablets): as tall as the banner and centred, so the lineup stays under the text */
+  /* wider than the upright clip (tablets): as tall as the banner and centred, so the lineup stays under the text */
   @media (min-width: 480px) { .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { inset: 0 auto 0 50%; translate: -50% 0; width: auto; height: 100%; aspect-ratio: 750 / 960;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); } }
   .os26-xmas.ih-slide::after { background: linear-gradient(180deg, rgba(4, 9, 7, 0.78) 0%, rgba(4, 9, 7, 0.45) 34%, rgba(4, 9, 7, 0) 62%); }

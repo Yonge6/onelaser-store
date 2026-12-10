@@ -165,40 +165,41 @@ export const homeStandard = {
 // "XRF Powered by RF Laser" engraving a family portrait on a wooden heart), her star-cut box, a layered birthday box and a
 // unicorn box (v2, 12-10: the cut letter and the cutting board were dropped as not good-looking). The film's burned-in
 // subtitles are cropped off. Desktop 2048x882 and an upright phone cut (`videoPhone`), both in Files as
-// os26-hero-xrf-v3-*.mp4; its stills are the clip's first frame.
+// os26-hero-xrf-v3-*.mp4.
 // Made with scratchpad xrf/cut.py.
 // Hydra Gen2 (12-10, the user's order for every machine banner: the machine first, then making it, then only beautiful
 // finished work): opens on the Hydra 9 Gen2's studio shot (Gen2 badge) from OneLaser's Stitchcraft film (vf5KO_kGgmU), then
 // close-ups and finished pieces from OneLaser's own Hydra 16 testimonial (HdP62cQVzs0, Nate Dittmar's layered lake maps): the
 // head cutting an eagle, a fish and an owl in hand, a layered map, his clock, the Lake Minnetonka map, a wall of ornaments.
 // The user asked for no whole first-generation machine after the opening and not the car-shop scenes. Subtitles cropped off.
-// Desktop 2048x882 and upright phone cut in Files as os26-hero-hydra-v4-*.mp4; stills are the clip's first frame.
+// Desktop 2048x882 and upright phone cut in Files as os26-hero-hydra-v4-*.mp4.
 // Made with scratchpad hydra/cut.py.
 // Cobra (12-10, same order): opens on the whole Cobra 10 ("COBRA 10" on its side) in OneLaser's own "Meet the COBRA" product
 // tour (F1ZJvoeANgk), then from OneLaser's "Why I Chose the Cobra" (UxN-bVOpAKg, Joe Braga's Cobra 10): its side and bed, the
 // head over a pizza peel, engraving a tile, the engraved cobra tile in hand; ends on the tour's leatherette national-park
-// patches. Subtitles cropped off. Desktop 2048x882 and upright phone cut in Files as os26-hero-cobra-v1-*.mp4; stills are the
-// clip's first frame. Made with scratchpad cobra/cut.py.
+// patches. Subtitles cropped off. Desktop 2048x882 and upright phone cut in Files as os26-hero-cobra-v1-*.mp4.
+// Made with scratchpad cobra/cut.py.
 // VertiGo (12-10, same order): opens on the whole VertiGo in OneLaser's setup guide (qAn4HhGjRDs), its door opening, then the
 // trade-show film "Vertigo is the World's BEST Tumbler Machine" (CwMCGw1aPTA, OneLaser x LensDigital): the VertiGo at the
 // booth, loading a tumbler, engraving a black tumbler, the finished sunglasses and VERTIGO tumblers; then the "B BROOKLYN"
 // bottle from a phone clip at the booth (vt1) and, last, the VERTIGO-logo tumbler in hand. The user turned down the setup
 // guide's green mountain tumbler as the ending. Subtitles cropped off. Desktop 2048x882 and upright phone cut in Files as
-// os26-hero-vertigo-v3-*.mp4; stills are the clip's first frame. Made with scratchpad vertigo/cut.py.
+// os26-hero-vertigo-v3-*.mp4. Made with scratchpad vertigo/cut.py.
 // All four cut scripts run scratchpad cutcheck.py first: no shot may start or end on frames of the neighbouring source shot
 // (Hydra's first cut opened on two frames of the car-shop interview, and those frames became its poster).
 // `image` (hero-still-*.webp) is the still shown until the clip plays, and on its own for visitors who turn motion off: made in
 // ChatGPT from the team's white-background photos of exactly that model (style "real workshop", chosen 12-09), machine on the
 // right, left side calm for the headline, no people. Checked against the reference photo for logo, lettering and panels.
 // Optional `imagePhone` (upright, for phones) and `imageMid` (for 861-1439 px screens, where the big still would put its
-// props under the text); `stillPos` is where the still is anchored.
+// props under the text); `stillPos` is where the still is anchored. VertiGo: drinkware at true size next to an empty rotary.
+// The user wants these workshop stills kept under the clips (12-10), not the clips' first frames.
 // scripts/check-home-media.mjs keeps the banner and the cards on the store's own files.
 export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
-  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf-maker.webp", imagePhone: "hero-still-xrf-maker-phone.webp", ms: 15050, video: "https://cdn.shopify.com/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a56d026578e1404ebd7761ba30252dae.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
-  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra-gen2-work.webp", imagePhone: "hero-still-hydra-gen2-work-phone.webp", ms: 15200, video: "https://cdn.shopify.com/videos/c/o/v/f8965ac041144494b735dc1ecd2562ff.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/daabfee619c0438693be3b078eca2caf.mp4", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10-work.webp", imagePhone: "hero-still-cobra10-work-phone.webp", ms: 16000, video: "https://cdn.shopify.com/videos/c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a0d541a40b3a4a33813e2793b1d94f8d.mp4", to: "/collections/cobra-series", dark: true },
-  { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "hero-still-vertigo-work.webp", imagePhone: "hero-still-vertigo-work-phone.webp", ms: 15250, video: "https://cdn.shopify.com/videos/c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/7298191b377f4a4b8eacd80d4dfe9b0d.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
+  { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf.webp", ms: 15050, video: "https://cdn.shopify.com/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a56d026578e1404ebd7761ba30252dae.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
+  { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra9-gen2.webp", ms: 15200, video: "https://cdn.shopify.com/videos/c/o/v/f8965ac041144494b735dc1ecd2562ff.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/daabfee619c0438693be3b078eca2caf.mp4", to: "/collections/hydra-gen2", dark: true },
+  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10.webp", ms: 16000, video: "https://cdn.shopify.com/videos/c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a0d541a40b3a4a33813e2793b1d94f8d.mp4", to: "/collections/cobra-series", dark: true },
+  { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "hero-still-vertigo.webp", imagePhone: "hero-still-vertigo-phone.webp", imageMid: "hero-still-vertigo-mid.webp", stillPos: "100% 50%", ms: 15250, video: "https://cdn.shopify.com/videos/c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/7298191b377f4a4b8eacd80d4dfe9b0d.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 
 export const categoryRail = [

@@ -31,13 +31,9 @@ const bad = [];
 for (const s of [SHOP_PROMO.slide, ...heroSlides]) { // the campaign slide leads the banner inside the store
   const name = `hero "${s.eyebrow}"`;
   if ("youtube" in s) bad.push(`${name}: has a YouTube clip`);
-  // the campaign's own slide may be a still (the campaign page's top picture, the user's choice 12-10): no clip at all then
-  if (s === SHOP_PROMO.slide && s.still) {
-    for (const k of ["video", "videoPhone", "videoSmall"]) if (k in s) bad.push(`${name}: marked \`still\` but has ${k}; drop it or drop \`still\``);
-    if (!s.image || !s.imagePhone) bad.push(`${name}: a still slide needs image and imagePhone`);
-    continue;
-  }
-  if (s.still) bad.push(`${name}: only the campaign slide may be a still; machine slides play their clip`);
+  // every banner slide plays a clip, the campaign's too (the user, 12-10: a picture alone is not enough); `image` is only
+  // the still shown until the clip plays
+  if (!s.video) { bad.push(`${name}: no clip; every banner slide needs \`video\` (its picture goes in \`image\`, shown until the clip plays)`); continue; }
   const own = OWN.exec(s.video || "");
   if (!own) { bad.push(`${name}: video is not one of our uploads in Files (${s.video})`); continue; }
   // phones play either the store's small copy of the same file, or a cut of its own made for the upright phone frame
