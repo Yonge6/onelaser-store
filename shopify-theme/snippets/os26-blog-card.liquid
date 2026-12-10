@@ -58,13 +58,28 @@
     {%- if kind == 'lead' -%}
       {%- liquid
         comment
-          The summary is the article's own excerpt. Without one, the first sentence of the article, never cut halfway.
+          The summary is the article's own excerpt. Without one, the article's first whole sentences (up to three, until
+          there are 90 characters), never cut halfway; nothing when that would run past 260.
         endcomment
         assign ob_ex = article.excerpt | strip_html | strip
         if ob_ex == blank
-          assign ob_first = article.content | strip_html | replace: '&nbsp;', ' ' | strip_newlines | strip | split: '. ' | first
-          if ob_first.size > 40 and ob_first.size < 240
-            assign ob_ex = ob_first | append: '.'
+          assign ob_sents = article.content | strip_html | replace: '&nbsp;', ' ' | strip_newlines | strip | split: '. '
+          for ob_s in ob_sents limit: 3
+            assign ob_end = ob_s | slice: -1
+            unless ob_end == '.' or ob_end == '?' or ob_end == '!'
+              assign ob_s = ob_s | append: '.'
+            endunless
+            if ob_ex == blank
+              assign ob_ex = ob_s
+            else
+              assign ob_ex = ob_ex | append: ' ' | append: ob_s
+            endif
+            if ob_ex.size >= 90
+              break
+            endif
+          endfor
+          if ob_ex.size > 260 or ob_ex.size < 40
+            assign ob_ex = ''
           endif
         endif
       -%}
