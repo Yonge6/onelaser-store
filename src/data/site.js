@@ -175,7 +175,12 @@ export const homeStandard = {
 // The user asked for no whole first-generation machine after the opening and not the car-shop scenes. Subtitles cropped off.
 // Desktop 2048x882 and upright phone cut in Files as os26-hero-hydra-v4-*.mp4; stills are the clip's first frame.
 // Made with scratchpad hydra/cut.py.
-// Both cut scripts run scratchpad cutcheck.py first: no shot may start or end on frames of the neighbouring source shot
+// Cobra (12-10, same order): opens on the whole Cobra 10 ("COBRA 10" on its side) in OneLaser's own "Meet the COBRA" product
+// tour (F1ZJvoeANgk), then from OneLaser's "Why I Chose the Cobra" (UxN-bVOpAKg, Joe Braga's Cobra 10): its side and bed, the
+// head over a pizza peel, engraving a tile, the engraved cobra tile in hand; ends on the tour's leatherette national-park
+// patches. Subtitles cropped off. Desktop 2048x882 and upright phone cut in Files as os26-hero-cobra-v1-*.mp4; stills are the
+// clip's first frame. Made with scratchpad cobra/cut.py.
+// All three cut scripts run scratchpad cutcheck.py first: no shot may start or end on frames of the neighbouring source shot
 // (Hydra's first cut opened on two frames of the car-shop interview, and those frames became its poster).
 // `image` (hero-still-*.webp) is the still shown until the clip plays, and on its own for visitors who turn motion off: made in
 // ChatGPT from the team's white-background photos of exactly that model (style "real workshop", chosen 12-09), machine on the
@@ -187,7 +192,7 @@ export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
   { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf-maker.webp", imagePhone: "hero-still-xrf-maker-phone.webp", ms: 15050, video: "https://cdn.shopify.com/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a56d026578e1404ebd7761ba30252dae.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
   { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra-gen2-work.webp", imagePhone: "hero-still-hydra-gen2-work-phone.webp", ms: 15200, video: "https://cdn.shopify.com/videos/c/o/v/f8965ac041144494b735dc1ecd2562ff.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/daabfee619c0438693be3b078eca2caf.mp4", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10.webp", ms: 19870, video: "https://cdn.shopify.com/videos/c/o/v/9c15cd96902b4602af2ef2508a832ceb.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/9c15cd96902b4602af2ef2508a832ceb/9c15cd96902b4602af2ef2508a832ceb.SD-480p-0.9Mbps-104455952.mp4", to: "/collections/cobra-series", dark: true },
+  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10-work.webp", imagePhone: "hero-still-cobra10-work-phone.webp", ms: 16000, video: "https://cdn.shopify.com/videos/c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a0d541a40b3a4a33813e2793b1d94f8d.mp4", to: "/collections/cobra-series", dark: true },
   { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "hero-still-vertigo.webp", imagePhone: "hero-still-vertigo-phone.webp", imageMid: "hero-still-vertigo-mid.webp", stillPos: "100% 50%", ms: 17830, video: "https://cdn.shopify.com/videos/c/o/v/c1c9c5d805904212a514359402753af6.mp4", videoSmall: "https://cdn.shopify.com/videos/c/vp/c1c9c5d805904212a514359402753af6/c1c9c5d805904212a514359402753af6.SD-480p-1.0Mbps-104477076.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 
