@@ -8,7 +8,7 @@
 #os26-header, #os26-page, #os26-footer { display: contents; }
 
 /* The Christmas slide: a still, the Christmas page's own top picture (2.32:1, the shape of a 1440 px wide banner),
-   machines in its right half, its own pine-green room on the left and above for the text; phones get the machines' part
+   machines starting past the middle, its own dark green on the left and above for the text; phones get the machines' part
    under the text. Offer in gold. Made with scratchpad xr/still.py. */
 .os26-xmas .ih-slogan { color: #f5c451; font-size: 40px; line-height: 48px; font-weight: 700; }
 .ih-slide.os26-xmas { background: #06120c; } /* the picture's own dark green edge */

@@ -121,8 +121,9 @@ export const SHOP_PROMO = {
   navMark: "\u{1F384}", // the tree in front of the menu item, as in the live store's menu
   /* First slide of the home banner: a still, the Christmas page's own top picture (xmas26-hd-hero.jpg: Hydra 9, XRF,
      Hydra 7 Gen2 on the pine-green stage), as the user asked 12-10. Offer in gold (shop.css, .os26-xmas). Wording as on
-     the live store's banner pictures. The picture is used whole, with its own top edge continued above it for the text
-     (desktop 2048x882; phones the machines' part under the text, 750x960), made with scratchpad xr/still.py. `still`
+     the live store's banner pictures. The picture is used whole and sharp: on desktop (2048x882) set bottom-right so the machines start past
+     the middle, on the picture's own dark green (scratchpad xr/still_desk.py); phones (750x960) get the machines' part
+     under the text, its top edge continued upward (xr/still.py). `still`
      tells scripts/check-home-media.mjs that this slide has no clip on purpose. */
   slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
     cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, still: true, ms: 8000,
