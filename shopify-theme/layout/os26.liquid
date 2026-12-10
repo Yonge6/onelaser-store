@@ -36,6 +36,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {%- endif -%}
     {%- endif %}
     <link rel="canonical" href="{{ os26_canonical }}">
+    {%- comment -%}
+      Blog topic pages (/pages/<topic>): search title and description from the topic's "Blog category" entry
+      (sections/os26-topic.liquid); the page's own SEO fields are the fallback.
+    {%- endcomment -%}
+    {%- if request.page_type == 'page' and template.suffix == 'os26-topic' -%}
+      {%- assign os26_cat = metaobjects.blog_category[page.handle] -%}
+      {%- if os26_cat.title_tag.value != blank -%}{%- assign page_title = os26_cat.title_tag.value -%}{%- endif -%}
+      {%- if os26_cat.meta_description.value != blank -%}{%- assign page_description = os26_cat.meta_description.value -%}{%- endif -%}
+    {%- endif %}
     <link rel="icon" type="image/svg+xml" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_2.svg?v=1757909105">
     <link rel="icon" type="image/x-icon" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_3.ico?v=1757909558">
 

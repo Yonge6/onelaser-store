@@ -131,7 +131,7 @@
       {%- else -%}
         <h2 id="ob-h-all" class="ob-sr">Articles</h2>
       {%- endif -%}
-      <div class="ob-grid">
+      <div class="ob-grid" data-ob-list>
         {%- for a in blog.articles -%}
           {%- if current_page == 1 and current_tags == blank and forloop.index < 5 -%}{%- continue -%}{%- endif -%}
           {%- assign ob_first = false -%}{%- if forloop.first and current_page > 1 -%}{%- assign ob_first = true -%}{%- endif -%}
@@ -143,7 +143,7 @@
       </div>
       {%- assign ob_base = blog.url -%}
       {%- if current_tags -%}{%- assign ob_base = request.path -%}{%- endif -%}
-      {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: ob_base -%}
+      {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: ob_base, more: true -%}
     </section>
   {%- endpaginate -%}
 </div>

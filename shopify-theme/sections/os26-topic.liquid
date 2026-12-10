@@ -1,7 +1,9 @@
 {% comment %}
   A blog topic's own page (/pages/<topic>, template page.os26-topic): the articles of the blog that carry a tag of the
-  same name as the page ("Inspiration" → /pages/inspiration), newest first. Title, intro (the page's text), title tag
-  and description are the page's own fields in the store admin. Layout from the SEO team's draft (Trung, 12-2026).
+  same name as the page ("Inspiration" → /pages/inspiration), newest first. Heading, intro, popular tags, title tag and
+  description come from the topic's "Blog category" entry (Content > Metaobjects, handle = the page's handle; the title
+  tag and description are read in layout/os26.liquid); without an entry the page's own title and text are used and the
+  popular tags are the ones the topic's articles share most. Layout from the SEO team's draft (Trung, 12-2026).
 
   A page cannot ask the store for "articles with tag X", so this goes through the blog's articles 250 at a time (the
   most the store hands out at once) and keeps the topic's. Page 1 holds the topic's articles among the blog's newest
@@ -12,6 +14,9 @@
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
 {%- assign ob_topics = ob_topics | strip -%}
 {%- assign ob_blog = blogs.topic -%}
+{%- assign ob_cat = metaobjects.blog_category[page.handle] -%}
+{%- assign ob_name = ob_cat.name.value | default: page.title -%}
+{%- assign ob_h1 = ob_cat.h1.value | default: page.title -%}
 {%- assign ob_urls = '' -%}
 {%- assign ob_seen = '' -%}
 <div class="ob">
@@ -19,11 +24,14 @@
     <div class="ob-head-text">
       <nav class="ob-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> › <a href="{{ ob_blog.url }}">Blog</a> ›
-        {%- if current_page > 1 %} <a href="{{ page.url }}">{{ page.title }}</a> › <span aria-current="page">Page {{ current_page }}</span>
-        {%- else %} <span aria-current="page">{{ page.title }}</span>{%- endif -%}
+        {%- if current_page > 1 %} <a href="{{ page.url }}">{{ ob_name }}</a> › <span aria-current="page">Page {{ current_page }}</span>
+        {%- else %} <span aria-current="page">{{ ob_name }}</span>{%- endif -%}
       </nav>
-      <h1>{{ page.title }}{% if current_page > 1 %}<span class="ob-sr">, page {{ current_page }}</span>{% endif %}</h1>
-      {%- if current_page == 1 and page.content != blank -%}<div class="ob-intro">{{ page.content }}</div>{%- endif -%}
+      <h1>{{ ob_h1 }}{% if current_page > 1 %}<span class="ob-sr">, page {{ current_page }}</span>{% endif %}</h1>
+      {%- if current_page == 1 -%}
+        {%- if ob_cat.intro.value != blank -%}<p class="ob-intro">{{ ob_cat.intro.value | escape }}</p>
+        {%- elsif page.content != blank -%}<div class="ob-intro">{{ page.content }}</div>{%- endif -%}
+      {%- endif -%}
     </div>
   </section>
   {%- render 'os26-blog-topics', current: page.handle -%}
@@ -91,17 +99,27 @@
       endfor
       assign ob_pop = ob_counts | split: ',' | sort | reverse
     -%}
-    {%- if ob_pop.size > 0 and current_page == 1 -%}
-      <div class="ob-popular container">
-        <span class="ob-meta">Popular tags:</span>
+    {%- capture ob_chips -%}
+      {%- if ob_cat.popular_tags.value.size > 0 -%}
+        {%- for t in ob_cat.popular_tags.value -%}
+          {%- assign th = t | handleize -%}
+          {%- for at in ob_blog.all_tags -%}{%- assign tt = at | handleize -%}{%- if tt == th -%}<a class="ob-chip" href="{{ ob_blog.url }}/tagged/{{ th }}">{{ t }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- endfor -%}
+      {%- else -%}
         {%- for p in ob_pop limit: 6 -%}
           {%- assign th = p | split: ':' | last -%}
           {%- for t in ob_blog.all_tags -%}{%- assign tt = t | handleize -%}{%- if tt == th -%}<a class="ob-chip" href="{{ ob_blog.url }}/tagged/{{ th }}">{{ t }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
         {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- if ob_chips != blank and current_page == 1 -%}
+      <div class="ob-popular container">
+        <span class="ob-meta">Popular tags:</span>
+        {{- ob_chips -}}
       </div>
     {%- endif -%}
 
-    <section class="ob-topic container" aria-label="{{ page.title | escape }}">
+    <section class="ob-topic container" aria-label="{{ ob_h1 | escape }}">
       {%- if ob_n == 0 -%}
         <p class="ob-empty">{% if current_page > 1 %}No older articles in this topic. <a href="{{ page.url }}">Back to the newest</a>{% else %}No articles in this topic yet. <a href="{{ ob_blog.url }}">See all articles</a>{% endif %}</p>
       {%- endif -%}
@@ -146,13 +164,13 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ request.origin | append: '/' | json }} },
         { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ request.origin | append: ob_blog.url | json }} },
-        { "@type": "ListItem", "position": 3, "name": {{ page.title | json }}, "item": {{ request.origin | append: page.url | json }} }
+        { "@type": "ListItem", "position": 3, "name": {{ ob_name | json }}, "item": {{ request.origin | append: page.url | json }} }
       ]
     },
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      "name": {{ page.title | json }},
+      "name": {{ ob_h1 | json }},
       "url": {{ canonical_url | json }},
       "isPartOf": { "@type": "Blog", "name": {{ ob_blog.title | json }}, "url": {{ request.origin | append: ob_blog.url | json }} },
       "mainEntity": {

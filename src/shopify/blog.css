@@ -31,7 +31,7 @@
 
 /* cards */
 .ob-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.ob-th { display: block; aspect-ratio: 8 / 5; border-radius: var(--radius); overflow: hidden; background: var(--tile); }
+.ob-th { display: block; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--tile); }
 .ob-th img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
 .ob-card:hover .ob-th img { transform: scale(1.03); }
 .ob-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -60,7 +60,8 @@
 .ob-cards, .ob-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
 .ob-cell { display: flex; min-width: 0; }
 .ob-folded .ob-later { display: none; }
-.ob-showmore { display: flex; margin: 40px auto 0; }
+.ob-showmore, .ob-loadmore { display: flex; margin: 40px auto 0; }
+.ob-loadmore[hidden] { display: none; }
 .ob-empty { padding: 48px 0; font-size: 16px; line-height: 24px; color: var(--muted); }
 .ob-empty a { color: var(--brand); font-weight: 600; }
 
@@ -132,4 +133,6 @@
   .ob-news-form .ob-btn { padding: 0 20px; }
   .ob-topic-lead .ob-lead { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .ob-pager { margin-top: 32px; }
+  .ob-pager-js { display: none; }
+  .ob-loadmore { margin-top: 32px; width: 100%; justify-content: center; }
 }
