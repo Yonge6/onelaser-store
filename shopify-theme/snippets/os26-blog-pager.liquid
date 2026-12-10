@@ -4,7 +4,7 @@
 
   @param {number} current - the page shown
   @param {number} pages - how many pages there are
-  @param {string} base - the address without ?page
+  @param {string} base - the address without the page number (it may already carry a query, e.g. "?view=os26")
   @param {string} [older] - text of the "next page" link (default "Older articles")
   @param {boolean} [more] - on phones, a "Load more" button adds the next page's cards to the list marked
     data-ob-list instead of opening the next page (the SEO team's draft); the page links stay for search engines and
@@ -12,10 +12,11 @@
 {% enddoc %}
 {%- if pages > 1 -%}
   {%- assign ob_older = older | default: 'Older articles' -%}
+  {%- assign ob_and = '?' -%}{%- if base contains '?' -%}{%- assign ob_and = '&' -%}{%- endif -%}
   <nav class="ob-pager" aria-label="Pages">
     {%- if current > 1 -%}
       {%- assign ob_prev = current | minus: 1 -%}
-      <a href="{{ base }}{% if ob_prev > 1 %}?page={{ ob_prev }}{% endif %}" rel="prev">← Newer</a>
+      <a href="{{ base }}{% if ob_prev > 1 %}{{ ob_and }}page={{ ob_prev }}{% endif %}" rel="prev">← Newer</a>
     {%- endif -%}
     {%- for ob_n in (1..pages) -%}
       {%- assign ob_far = current | minus: ob_n | abs -%}
@@ -23,18 +24,18 @@
         {%- if ob_n == current -%}
           <span aria-current="page">{{ ob_n }}</span>
         {%- else -%}
-          <a href="{{ base }}{% if ob_n > 1 %}?page={{ ob_n }}{% endif %}">{{ ob_n }}</a>
+          <a href="{{ base }}{% if ob_n > 1 %}{{ ob_and }}page={{ ob_n }}{% endif %}">{{ ob_n }}</a>
         {%- endif -%}
       {%- elsif ob_far == 3 -%}
         <span class="ob-gap" aria-hidden="true">…</span>
       {%- endif -%}
     {%- endfor -%}
     {%- if current < pages -%}
-      <a href="{{ base }}?page={{ current | plus: 1 }}" rel="next">{{ ob_older }} →</a>
+      <a href="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" rel="next">{{ ob_older }} →</a>
     {%- endif -%}
   </nav>
   {%- if more and current < pages -%}
-    <button type="button" class="ob-btn ob-btn-line ob-loadmore" data-next="{{ base }}?page={{ current | plus: 1 }}" hidden>Load more</button>
+    <button type="button" class="ob-btn ob-btn-line ob-loadmore" data-next="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" hidden>Load more</button>
     <script>
       /* Phones: "Load more" fetches the next page and adds its cards here; the page links above stay in the HTML. */
       (function () {

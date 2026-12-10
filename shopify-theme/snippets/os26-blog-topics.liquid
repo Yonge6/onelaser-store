@@ -3,15 +3,24 @@
   lists every article that carries a tag of the same name ("How-to" → how-to). To add or rename a topic, change the list
   below and create the page with that handle.
 
-  @param {string} [mode] - 'list': print only the handles as ",a,b,…," (for "contains" checks); otherwise the topic links
+  @param {string} [mode] - 'list': print only the handles as ",a,b,…," (for "contains" checks); 'q': print what every
+    link to the blog's lists (/blogs/topic, its tag lists, its pages) ends with; otherwise the topic links
+
+  'q' is "?view=os26" while the blog itself is still on the old template (the shared draft before the launch step that
+  assigns blog.os26), so the new pages lead to the new blog lists and not to the old design; once the blog has the
+  template it is empty and the links are plain. Checked by scripts/check-view-links.mjs.
   @param {string} [current] - handle of the topic being shown, or 'all' on the blog's own pages
 {% enddoc %}
 {%- assign os26_topics = 'buyer-guide:Buyer Guide,business-ideas:Business Ideas,user-story:User Story,inspiration:Inspiration,how-to:How-to,news:News' | split: ',' -%}
-{%- if mode == 'list' -%}
+{%- assign os26_q = '' -%}
+{%- if blogs.topic.template_suffix != 'os26' -%}{%- assign os26_q = '?view=os26' -%}{%- endif -%}
+{%- if mode == 'q' -%}
+  {{- os26_q -}}
+{%- elsif mode == 'list' -%}
   ,{%- for os26_t in os26_topics -%}{{ os26_t | split: ':' | first }},{%- endfor -%}
 {%- else -%}
   <nav class="ob-pills container" aria-label="Blog topics">
-    <a class="ob-pill" href="{{ blogs.topic.url }}"{% if current == 'all' %} aria-current="page"{% endif %}>All</a>
+    <a class="ob-pill" href="{{ blogs.topic.url | append: os26_q }}"{% if current == 'all' %} aria-current="page"{% endif %}>All</a>
     {%- for os26_t in os26_topics -%}
       {%- assign os26_pair = os26_t | split: ':' -%}
       <a class="ob-pill" href="/pages/{{ os26_pair[0] }}"{% if current == os26_pair[0] %} aria-current="page"{% endif %}>{{ os26_pair[1] }}</a>

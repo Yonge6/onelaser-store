@@ -3,9 +3,16 @@
    it. A page that has the new template as its own (assigned in the admin, or the default after launch) is a normal
    visit: it carries nothing and ends a preview remembered earlier in this tab, so links never put "?view=" over the
    template the admin chose for the next page. A page of the old theme (only the new menu and footer) keeps the view
-   for a visitor who is in a preview in this tab. Kept by scripts/check-view-links.mjs. */
-export function previewView({ search, suffix, oldPage, remembered }) {
+   for a visitor who is in a preview in this tab. A page that exists only in the new design ("os26-…" template assigned
+   in the admin, e.g. the blog's topic pages) is never asked for with "?view=": it keeps a preview remembered in this tab,
+   and in a draft theme's preview (draft: the theme shown is not the published one) it starts one, so its menu leads to
+   the new home and listings and not to the draft's old pages. Kept by scripts/check-view-links.mjs. */
+export function previewView({ search, suffix, oldPage, remembered, draft }) {
   if (oldPage) return { view: remembered || "", keep: remembered || "" };
+  if (String(suffix || "").startsWith("os26-")) {
+    const view = remembered || (draft ? "os26" : "");
+    return { view, keep: view };
+  }
   const asked = new URLSearchParams(search || "").get("view") || "";
   const view = asked && asked === suffix ? asked : "";
   return { view, keep: view };

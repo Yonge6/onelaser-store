@@ -12,6 +12,7 @@
   them) and open with "Show more".
 {% endcomment %}
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
+{%- capture ob_q -%}{%- render 'os26-blog-topics', mode: 'q' -%}{%- endcapture -%}
 {%- assign ob_topics = ob_topics | strip -%}
 {%- assign ob_blog = blogs.topic -%}
 {%- assign ob_cat = metaobjects.blog_category[page.handle] -%}
@@ -23,7 +24,7 @@
   <section class="ob-head container">
     <div class="ob-head-text">
       <nav class="ob-crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> › <a href="{{ ob_blog.url }}">Blog</a> ›
+        <a href="/">Home</a> › <a href="{{ ob_blog.url | append: ob_q }}">Blog</a> ›
         {%- if current_page > 1 %} <a href="{{ page.url }}">{{ ob_name }}</a> › <span aria-current="page">Page {{ current_page }}</span>
         {%- else %} <span aria-current="page">{{ ob_name }}</span>{%- endif -%}
       </nav>
@@ -103,12 +104,12 @@
       {%- if ob_cat.popular_tags.value.size > 0 -%}
         {%- for t in ob_cat.popular_tags.value -%}
           {%- assign th = t | handleize -%}
-          {%- for at in ob_blog.all_tags -%}{%- assign tt = at | handleize -%}{%- if tt == th -%}<a class="ob-chip" href="{{ ob_blog.url }}/tagged/{{ th }}">{{ t }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- for at in ob_blog.all_tags -%}{%- assign tt = at | handleize -%}{%- if tt == th -%}<a class="ob-chip" href="{{ ob_blog.url | append: '/tagged/' | append: th | append: ob_q }}">{{ t }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
         {%- endfor -%}
       {%- else -%}
         {%- for p in ob_pop limit: 6 -%}
           {%- assign th = p | split: ':' | last -%}
-          {%- for t in ob_blog.all_tags -%}{%- assign tt = t | handleize -%}{%- if tt == th -%}<a class="ob-chip" href="{{ ob_blog.url }}/tagged/{{ th }}">{{ t }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- for t in ob_blog.all_tags -%}{%- assign tt = t | handleize -%}{%- if tt == th -%}<a class="ob-chip" href="{{ ob_blog.url | append: '/tagged/' | append: th | append: ob_q }}">{{ t }}</a>{%- break -%}{%- endif -%}{%- endfor -%}
         {%- endfor -%}
       {%- endif -%}
     {%- endcapture -%}
@@ -121,7 +122,7 @@
 
     <section class="ob-topic container" aria-label="{{ ob_h1 | escape }}">
       {%- if ob_n == 0 -%}
-        <p class="ob-empty">{% if current_page > 1 %}No older articles in this topic. <a href="{{ page.url }}">Back to the newest</a>{% else %}No articles in this topic yet. <a href="{{ ob_blog.url }}">See all articles</a>{% endif %}</p>
+        <p class="ob-empty">{% if current_page > 1 %}No older articles in this topic. <a href="{{ page.url }}">Back to the newest</a>{% else %}No articles in this topic yet. <a href="{{ ob_blog.url | append: ob_q }}">See all articles</a>{% endif %}</p>
       {%- endif -%}
       {%- if ob_lead != blank -%}
         <div class="ob-topic-lead"><h2 class="ob-kicker">Latest</h2>{{ ob_lead }}</div>

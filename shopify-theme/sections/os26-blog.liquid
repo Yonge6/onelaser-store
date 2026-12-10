@@ -9,6 +9,7 @@
   topic's tag list to the topic's own page, and keeps lists of several tags out of search results).
 {% endcomment %}
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
+{%- capture ob_q -%}{%- render 'os26-blog-topics', mode: 'q' -%}{%- endcapture -%}
 {%- assign ob_topics = ob_topics | strip -%}
 {%- assign ob_urls = '' -%}
 <div class="ob">
@@ -16,7 +17,7 @@
     <div class="ob-head-text">
       <nav class="ob-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> ›
-        {%- if current_tags or current_page > 1 %} <a href="{{ blog.url }}">Blog</a> ›
+        {%- if current_tags or current_page > 1 %} <a href="{{ blog.url | append: ob_q }}">Blog</a> ›
           <span aria-current="page">{% if current_tags %}{{ current_tags | join: ' + ' }}{% else %}Page {{ current_page }}{% endif %}</span>
         {%- else %} <span aria-current="page">Blog</span>{%- endif -%}
       </nav>
@@ -109,7 +110,7 @@
                 {%- assign mh = m | strip | handleize -%}
                 {%- for t in blog.all_tags -%}
                   {%- assign th = t | handleize -%}
-                  {%- if th == mh -%}<li><a class="ob-chip" href="{{ blog.url }}/tagged/{{ th }}">{{ m | strip }}</a></li>{%- break -%}{%- endif -%}
+                  {%- if th == mh -%}<li><a class="ob-chip" href="{{ blog.url | append: '/tagged/' | append: th | append: ob_q }}">{{ m | strip }}</a></li>{%- break -%}{%- endif -%}
                 {%- endfor -%}
               {%- endfor -%}
             {%- endcapture -%}
@@ -138,11 +139,11 @@
           {%- render 'os26-blog-card', article: a, topics: ob_topics, eager: ob_first -%}
           {%- assign ob_urls = ob_urls | append: a.url | append: '|' -%}
         {%- else -%}
-          <p class="ob-empty">No articles here yet. <a href="{{ blog.url }}">See all articles</a></p>
+          <p class="ob-empty">No articles here yet. <a href="{{ blog.url | append: ob_q }}">See all articles</a></p>
         {%- endfor -%}
       </div>
-      {%- assign ob_base = blog.url -%}
-      {%- if current_tags -%}{%- assign ob_base = request.path -%}{%- endif -%}
+      {%- assign ob_base = blog.url | append: ob_q -%}
+      {%- if current_tags -%}{%- assign ob_base = request.path | append: ob_q -%}{%- endif -%}
       {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: ob_base, more: true -%}
     </section>
   {%- endpaginate -%}

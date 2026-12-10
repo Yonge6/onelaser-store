@@ -26,7 +26,10 @@
   if topics contains ob_key
     assign ob_lhref = '/pages/' | append: ob_lh
   else
-    assign ob_lhref = blogs.topic.url | append: '/tagged/' | append: ob_lh
+    capture ob_q
+      render 'os26-blog-topics', mode: 'q'
+    endcapture
+    assign ob_lhref = blogs.topic.url | append: '/tagged/' | append: ob_lh | append: ob_q
   endif
 
   case kind
