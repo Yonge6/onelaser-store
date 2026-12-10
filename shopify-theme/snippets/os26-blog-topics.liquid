@@ -17,4 +17,8 @@
       <a class="ob-pill" href="/pages/{{ os26_pair[0] }}"{% if current == os26_pair[0] %} aria-current="page"{% endif %}>{{ os26_pair[1] }}</a>
     {%- endfor -%}
   </nav>
+  <script>
+    /* phones: the row scrolls sideways, so the topic being shown is brought into view */
+    (function (nav) { var on = nav && nav.querySelector('[aria-current]'); if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = on.offsetLeft - nav.offsetLeft - 16; })(document.currentScript.previousElementSibling);
+  </script>
 {%- endif -%}
