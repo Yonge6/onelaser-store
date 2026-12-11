@@ -1,6 +1,7 @@
-/* Where an order can ship and how, from the 1laser.com Shipping Policy (src/data/policies.json, read 2026-11-25):
+/* Where an order can ship and how, from the 1laser.com Shipping Policy (src/data/policies.json, read 2026-11-25; days
+   re-read from the live policy 2026-12-11):
    - Lower 48 states: fixed-rate shipping, pre-calculated from the item's size, weight and location; delivery on average
-     3–14 business days after the order ships; orders are processed in 3–5 business days.
+     3–12 business days; orders are processed in 2–4 business days (SHIP_DAYS).
    - Alaska and Hawaii: rate is not fixed, collected before dispatch; about 14 business days.
    - U.S. territories (Puerto Rico, Guam, U.S. Virgin Islands, American Samoa…): no direct shipping; the team can arrange
      third-party shipping.
@@ -10,6 +11,12 @@
    and VertiGo could be put in a cart then (Cobra, Hydra Gen2 and the materials showed as sold out there; accessories hit the
    store's request limit), so every other item shows the rule, not a price, until its rate is added here.
    DAYS are the store's delivery estimate in business days. */
+/* Processing and delivery days from the live Shipping Policy ("Order processing 2–4 business days", "Lower 48 delivery
+   3–12 business days", read 2026-12-11). Every page and the cart drawer take the days from here; check-ship-days fails the
+   build when a "N–M business days" elsewhere does not match. When the policy changes, change these two lines. */
+export const SHIP_DAYS = { process: [2, 4], deliver: [3, 12] };
+/** The slots the translated sentences use: tf("…{p1}–{p2} business days…", SHIP_VARS). */
+export const SHIP_VARS = { p1: SHIP_DAYS.process[0], p2: SHIP_DAYS.process[1], d1: SHIP_DAYS.deliver[0], d2: SHIP_DAYS.deliver[1] };
 export const RATES = {
   "onelaser-xrf-desktop-laser-machine": { lower48: 0, AK: 900, HI: 800 },
   "onelaser-xt-desktop-laser-machine": { lower48: 0, AK: 900, HI: 800 },
@@ -82,7 +89,7 @@ export function shipRegion(zip) {
 
 /** What the buyer sees for a region: [headline, detail]. */
 export const SHIP_TEXT = {
-  lower48: ["Fixed-rate shipping", "Orders are processed in 3–5 business days, then arrive in about 3–14 business days."],
+  lower48: ["Fixed-rate shipping", "Orders are processed in {p1}–{p2} business days, then arrive in about {d1}–{d2} business days."],
   akhi: ["Custom shipping quote for Alaska and Hawaii", "We'll email you the shipping rate to confirm before your order ships. Delivery takes about 14 business days."],
   territory: ["No direct shipping to U.S. territories", "Email cs@1laser.com and we'll help set up third-party shipping."],
   military: ["We can't ship to APO/FPO addresses or P.O. Boxes", "Please enter a street address in the 50 states."],

@@ -8,10 +8,11 @@
    - Hydra Gen2: 70W RF Pro (air-cooled) or 38W RF + 100/130/150W glass Hybrid; 20 mm pass-through; Hydra 9 is
      1,500 (Pro) or 1,900 (Hybrid) × 1,045 × 1,035 mm; 110V 60Hz / 220V 50Hz; fiber upgrade on 70W only.
    - Shipping Policy: Hydra 13 and 16 need a loading dock or a forklift with extended forks (no residential curbside);
-     most deliveries are LTL freight with a liftgate; orders are processed in 3–5 business days after payment.
+     most deliveries are LTL freight with a liftgate; orders are processed in 2–4 business days after payment (SHIP_DAYS).
    - Warranty Policy: X & Hydra 3/2/1 years; Cobra 1 year (lenses not covered); VertiGo 1 year, 6 months on the laser
      source, 1 month on lens and mirrors. */
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
+import { SHIP_VARS } from "../data/shipping.js";
 import { byHandle, money as usdText } from "../lib.js";
 import { SHOP, cur, lowestOption } from "../shopify/shop.js";
 import { M, SIZES, fits, fitsExactly, hasRound, roundFocus } from "./finderRules.js";
@@ -149,7 +150,7 @@ export function pickFor(a, key, alt) {
     fam === "cobra" ? t("Warranty: 1 year on mechanical and electrical parts; lenses are not covered.")
     : fam === "vertigo" ? t("Warranty: 1 year on mechanical and electrical parts, 6 months on the laser source and 1 month on the lens and mirrors.")
     : t("Warranty: 3 years on mechanical parts, 2 years on electrical parts and 1 year on optics and the laser source.");
-  const fine = [warranty, t("Orders are processed within 3–5 business days after payment; shipping takes extra time."), t("U.S.-based support from laser engineers.")].join(" ");
+  const fine = [warranty, tf("Orders are processed within {p1}–{p2} business days after payment; shipping takes extra time.", SHIP_VARS), t("U.S.-based support from laser engineers.")].join(" ");
 
   return { title, from, lead, fit, notes, up, fine };
 }

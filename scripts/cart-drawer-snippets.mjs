@@ -12,7 +12,7 @@ const ICON = {
 
 /** { snippet name: Liquid } for the drawer. drawer = draw().drawer (src/shopify/ssr.jsx); machines = the catalog's machines. */
 export function cartSnippets(drawer, machines) {
-  const { addOns, first, returns } = drawer;
+  const { addOns, first, returns, process } = drawer;
   // each family's list: the rotary, LightBurn and training first (when the family has them), then the rest in order
   const lists = Object.fromEntries(Object.entries(addOns).map(([fam, hs]) => [fam, [...first.filter((h) => hs.includes(h)), ...hs.filter((h) => !first.includes(h))]]));
   const byFamily = {};
@@ -73,7 +73,7 @@ ${when}
 -%}
 {%- if cart != empty -%}
 <div class="os26-cd-notes">
-  <p>${ICON.truck}<span><span>Shipping is calculated from your address at checkout. Orders are processed in 3–5 business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %}</span></p>
+  <p>${ICON.truck}<span><span>Shipping is calculated from your address at checkout. Orders are processed in ${process[0]}–${process[1]} business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %}</span></p>
   <p>${ICON.back}<span>${returns} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
 </div>
 {%- endif -%}

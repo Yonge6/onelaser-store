@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
 import { asset, frontImg, img, money } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { footer } from "../data/site.js";
@@ -7,7 +7,7 @@ import { Icon, Link } from "../components/ui.jsx";
 import { OfferGate, quoteCell, quoteText } from "./Cart.jsx";
 import { TermsBox, useTerms } from "../components/Terms.jsx";
 import AddressSuggest from "../components/AddressSuggest.jsx";
-import { SHIP_TEXT, isPoBox, shipQuote, shipRegion, zipMatchesState } from "../data/shipping.js";
+import { SHIP_TEXT, SHIP_VARS, isPoBox, shipQuote, shipRegion, zipMatchesState } from "../data/shipping.js";
 
 /* Checkout after xTool's (Shopify one-page checkout, xtool.com/checkout, read 2026-11-26): header with the logo and
    "Data encrypted"; left: express buttons, Contact, Delivery (city · state · ZIP on one line), Shipping method (appears
@@ -205,7 +205,7 @@ export default function Checkout() {
             {quote ? (
               <label className="kx-choice on"><input type="radio" name="ship" defaultChecked aria-label={t(machines ? "Freight delivery" : "Standard shipping")} /><span><b>{t(machines ? "Freight delivery" : "Standard shipping")}</b><small>{quoteText(quote)[1]}</small></span><strong>{quoteCell(quote)}</strong></label>
             ) : region ? (
-              <p className={`ik-ship-live${shipBlocked ? " stop" : ""}`} role="status"><Icon name="truck" size={18} /><span><b>{t(SHIP_TEXT[region][0])}</b>{t(SHIP_TEXT[region][1])}</span></p>
+              <p className={`ik-ship-live${shipBlocked ? " stop" : ""}`} role="status"><Icon name="truck" size={18} /><span><b>{t(SHIP_TEXT[region][0])}</b>{tf(SHIP_TEXT[region][1], SHIP_VARS)}</span></p>
             ) : (
               <p className="kx-empty">{t("Enter your shipping address to see shipping options.")}</p>
             )}

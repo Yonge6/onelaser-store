@@ -41,3 +41,6 @@ them again without re-reading the draft theme first, since someone may have chan
   Check out stays in view; nothing the drawer had was removed (quantities, savings, gift labels, discounts, tax line, Affirm).
   On phones Shopify stacks the quick-pay buttons, so the whole drawer scrolls and a bottom bar (`os26-cart-bar`) keeps the
   total and Check out in view.
+- 2026-12-11 `product.demo-host-detail.json` (XRF Gen2): the shipping FAQ answer now gives the live Shipping Policy's days,
+  2–4 business days to process and 3–12 to deliver (it said 3–5 and 3–14). One sentence changed; `check-ship-days`
+  compares it with SHIP_DAYS in src/data/shipping.js.
