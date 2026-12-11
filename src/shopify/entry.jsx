@@ -17,7 +17,8 @@ import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
-import { OLD_PAGE, collectionKey, keepPart, shopData } from "./shop.js";
+import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
+import { byHandle } from "../lib.js";
 import { previewView } from "./view.js";
 import { alignOldType } from "./oldtype.js";
 import { langReady, useLang } from "../i18n.js";
@@ -96,9 +97,18 @@ function start() {
   const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null;
   if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
-  /* The shopping assistant (pill at the bottom, chat panel), while people are choosing: the new home and listing pages.
-     Not drawn ahead of time: its place (layout/os26.liquid) stays empty until the page script runs. */
-  if (home || d.collection) mount("os26-assistant", () => <Assistant />);
+  /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product
+     page it answers about that product first. Not drawn ahead of time: its place stays empty until this script runs.
+     The redesign's layout has the place (layout/os26.liquid); a page of the old design gets one inside "#os26-layer",
+     the only part of such a page our styles reach (snippets/os26-chrome.liquid). */
+  if (!document.getElementById("os26-assistant")) {
+    const spot = document.createElement("div");
+    spot.id = "os26-assistant";
+    layer().append(spot);
+  }
+  const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
+  const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
+  mount("os26-assistant", () => <Assistant product={product} />);
   document.documentElement.classList.add("os26-on");
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
 }

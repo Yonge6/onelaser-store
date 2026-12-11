@@ -418,6 +418,7 @@ const QUOTES = [
 function QuoteTurns() {
   const [i, setI] = useState(0);
   const [hold, setHold] = useState(false);
+  const touch = useRef(null); // phones: swipe left / right for the next / previous review
   useEffect(() => {
     if (hold || QUOTES.length < 2 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
     const id = setTimeout(() => setI((n) => (n + 1) % QUOTES.length), 6000);
@@ -425,7 +426,14 @@ function QuoteTurns() {
   }, [i, hold]);
   if (!QUOTES.length) return null;
   return (
-    <blockquote className="cs-quote" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+    <blockquote className="cs-quote" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
+      onTouchStart={(e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
+      onTouchEnd={(e) => {
+        const s = touch.current; touch.current = null;
+        if (!s) return;
+        const dx = e.changedTouches[0].clientX - s[0], dy = e.changedTouches[0].clientY - s[1];
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setI((n) => (n + (dx < 0 ? 1 : QUOTES.length - 1)) % QUOTES.length);
+      }}>
       <div className="cs-quote-stack">
         {QUOTES.map((q, n) => (
           <div key={q.name} className={n === i ? "on" : undefined} aria-hidden={n !== i}>
