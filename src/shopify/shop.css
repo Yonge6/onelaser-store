@@ -125,6 +125,8 @@ html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; h
 .cs-bsteps li.on i { background: var(--brand); color: #fff; animation: cs-step-in .5s cubic-bezier(.2, .9, .25, 1.3), cs-ring 1.8s ease-out .5s infinite; }
 .cs-bsteps li.done { color: var(--title); }
 .cs-bsteps li.done i { background: #ffe9e2; color: var(--brand); }
+/* phones scroll the times into view after a day is picked: they stop below the sticky menu bar, not under it */
+.cs-appt .appointo-calendar-time-header { scroll-margin-top: 84px; }
 /* phones: only the step the visitor is on keeps its words; the others are their number (or tick) */
 @media (max-width: 480px) {
   .cs-bsteps li:not(.on) { flex: 0 0 auto; }
