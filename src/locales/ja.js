@@ -2441,4 +2441,9 @@ export default {
   "XRF motion for crisp slate detail.": "XRF の駆動で、スレートの細部までくっきり。",
   "XRF speed for acrylic work.": "XRF でアクリル加工をスピーディーに。",
   "XRF speed for personalized leather.": "XRF でレザーのカスタム加工をスピーディーに。",
+  "Claim up to $500 off your first OneLaser machine.": "初めての OneLaser マシンが最大 $500 オフ。",
+  "Leave your email and we'll send your exclusive offer, plus early access to new machines and member-only deals before anyone else.": "メールアドレスを登録すると、限定クーポンをお届けします。新製品や会員限定セールもいち早くお知らせします。",
+  "Thanks for subscribing.": "ご登録ありがとうございます。",
+  "No spam. Unsubscribe anytime. Offer applies to laser machines only.": "迷惑メールは送りません。いつでも配信停止できます。特典はレーザーマシンのみ対象です。",
+  "Talk it through with a laser expert before you decide.": "決める前に、レーザーの専門家に相談してみましょう。",
 };

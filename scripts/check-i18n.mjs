@@ -24,7 +24,7 @@ const same = new Set([...sameFile.text, ...(sameFile.ids || [])]);
 // Read the code structure too: strings in t(a ? "x" : "y"), text kept in data and shown through t(variable),
 // and English written straight into the markup (which never gets translated).
 const { scan } = await import(pathToFileURL(path.join(root, "scripts/i18n-scan.mjs")).href);
-const sources = ["src/pages", "src/components"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.jsx?$/.test(f)).map((f) => path.join(root, d, f))).concat([path.join(root, "src/App.jsx")]);
+const sources = ["src/pages", "src/components", "src/shopify"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.jsx?$/.test(f)).map((f) => path.join(root, d, f))).concat([path.join(root, "src/App.jsx")]);
 const found = scan(sources);
 found.needed.forEach((k) => keys.add(k));
 // site.js data the pages show through t(variable). Exports not listed here are either not shown or quoted

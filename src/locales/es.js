@@ -2441,4 +2441,9 @@ export default {
   "XRF motion for crisp slate detail.": "Movimiento de la XRF para detalles nítidos en pizarra.",
   "XRF speed for acrylic work.": "La velocidad de la XRF para trabajar el acrílico.",
   "XRF speed for personalized leather.": "La velocidad de la XRF para personalizar cuero.",
+  "Claim up to $500 off your first OneLaser machine.": "Consigue hasta $500 de descuento en tu primera máquina OneLaser.",
+  "Leave your email and we'll send your exclusive offer, plus early access to new machines and member-only deals before anyone else.": "Déjanos tu correo y te enviaremos tu oferta exclusiva, además de acceso anticipado a nuevas máquinas y ofertas solo para miembros.",
+  "Thanks for subscribing.": "Gracias por suscribirte.",
+  "No spam. Unsubscribe anytime. Offer applies to laser machines only.": "Sin spam. Cancela cuando quieras. La oferta solo aplica a máquinas láser.",
+  "Talk it through with a laser expert before you decide.": "Habla con un experto en láser antes de decidir.",
 };

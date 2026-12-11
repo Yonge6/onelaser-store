@@ -2441,4 +2441,9 @@ export default {
   "XRF motion for crisp slate detail.": "XRF 运动控制，让板岩细节更清晰。",
   "XRF speed for acrylic work.": "XRF 快速加工亚克力。",
   "XRF speed for personalized leather.": "XRF 快速定制皮具。",
+  "Claim up to $500 off your first OneLaser machine.": "首台 OneLaser 激光机最高立减 $500。",
+  "Leave your email and we'll send your exclusive offer, plus early access to new machines and member-only deals before anyone else.": "留下邮箱，我们会把专属优惠发给你，你还能抢先了解新机和会员专享优惠。",
+  "Thanks for subscribing.": "感谢订阅。",
+  "No spam. Unsubscribe anytime. Offer applies to laser machines only.": "不发垃圾邮件，随时可退订。优惠仅适用于激光机。",
+  "Talk it through with a laser expert before you decide.": "做决定前，先和激光专家聊聊。",
 };

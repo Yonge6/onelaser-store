@@ -390,7 +390,7 @@ function FinderResult({ answers, ranked }) {
       <div className="fr-lead">
         <div>
           <h3>{t("Not ready to order yet?")}</h3>
-          <p>{SHOP ? SHOP_COPY.finderLead : fill(t("Get a written quote for the {name} with your answers attached, or talk it through with a laser expert."), { name: top.name })}</p>
+          <p>{SHOP ? t(SHOP_COPY.finderLead) : fill(t("Get a written quote for the {name} with your answers attached, or talk it through with a laser expert."), { name: top.name })}</p>
         </div>
         <div className="fr-lead-btns">
           {SHOP ? <a {...popupLink("book", {}, CONSULT_URL)} className="fx-quote"><Icon name="calendar" size={16} />{t("Book a free call")}</a> : <button type="button" className="fx-quote" onClick={() => setLead("quote")}><Icon name="mail" size={16} />{t("Email me a written quote")}</button>}
