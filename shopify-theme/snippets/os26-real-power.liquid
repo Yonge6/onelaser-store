@@ -6,96 +6,100 @@
   The team's figures (2026-12-10): real power at the work surface is 88–90% of the rated RF power (10–12% lost in the
   beam expander, combiner and mirrors); the comparable glass-tube power is the middle of that range × 1.40–1.67.
   The 1.40–1.67 factor is not shown on the page. scripts/check-real-power.mjs runs realPower() below and fails the
-  build if 38 W stops giving 33.4–34.2 W and 47.3–56.4 W. Type follows the XRF templates' own sections (Poppins,
-  Certia ExtraBold headings, red eyebrow).
+  build if 38 W stops giving 33.4–34.2 W and 47.3–56.4 W. Looks like the power section it sits under (white card, 32 px corners, pill switch
+  on a #ebebeb track) and uses only the store's type scale (src/typeScale.js): other sizes are rewritten on these pages.
 {%- endcomment -%}
 {%- liquid
   assign presets = presets | default: '38,70' | split: ','
   assign start = start | default: 38
 -%}
 <div id="real-power" class="os26rp{% if inside %} os26rp--inside{% endif %}" data-os26rp="{{ uid }}">
-  <div class="os26rp__wrap">
-    <header class="os26rp__head">
-      <span class="os26rp__eyebrow">RF laser source</span>
-      {%- if inside -%}<h3>Real power calculator</h3>{%- else -%}<h2>Real power calculator</h2>{%- endif -%}
-      {%- if intro != blank -%}<p>{{ intro }}</p>{%- endif -%}
-    </header>
-    <div class="os26rp__body">
-      <div class="os26rp__card" aria-live="polite">
-        <div class="os26rp__row">
-          <div><b>Rated RF power</b><small>Guaranteed minimum, measured at factory acceptance testing</small></div>
-          <strong data-out="rated">—</strong>
-          <i><span data-bar="rated"></span></i>
-        </div>
-        <div class="os26rp__row">
-          <div><b>Real power at the work surface</b><small>88–90% of rated power: 10–12% is lost in the beam expander, combiner and mirrors</small></div>
-          <strong data-out="real">—</strong>
-          <i><span data-bar="real"></span></i>
-        </div>
-        <div class="os26rp__row is-hot">
-          <div><b>Comparable glass-tube power</b><small>Glass-tube power needed to match this real output</small></div>
-          <strong data-out="glass">—</strong>
-          <i><span data-bar="glass"></span></i>
-        </div>
+  <div class="os26rp__card">
+    <div class="os26rp__top">
+      <div class="os26rp__head">
+        <span class="os26rp__eyebrow">RF laser source</span>
+        {%- if inside -%}<h3>Real power calculator</h3>{%- else -%}<h2>Real power calculator</h2>{%- endif -%}
+        {%- if intro != blank -%}<p>{{ intro }}</p>{%- endif -%}
       </div>
-      <div class="os26rp__input">
-        <label for="os26rp-{{ uid }}">Rated RF power</label>
-        <div class="os26rp__field">
-          <input id="os26rp-{{ uid }}" type="number" inputmode="decimal" min="1" max="500" step="1" value="{{ start }}">
+      <div class="os26rp__switch" role="group" aria-label="Rated RF power">
+        {%- for p in presets -%}
+          {%- assign w = p | strip -%}
+          <button type="button" data-w="{{ w }}">{{ w }}W RF</button>
+        {%- endfor -%}
+        <label class="os26rp__own" for="os26rp-{{ uid }}">
+          <span>Other</span>
+          <input id="os26rp-{{ uid }}" type="number" inputmode="decimal" min="1" max="500" step="1" value="{{ start }}" aria-label="Rated RF power in watts">
           <span>W</span>
-        </div>
-        <div class="os26rp__chips" role="group" aria-label="Rated RF power">
-          {%- for p in presets -%}
-            {%- assign w = p | strip -%}
-            <button type="button" data-w="{{ w }}">{{ w }} W</button>
-          {%- endfor -%}
-        </div>
-        <p class="os26rp__note">Every RF laser source exceeds its rated output at acceptance testing. Expect roughly 10–12% loss through the beam expander, combiner and mirrors.</p>
+        </label>
       </div>
     </div>
+    <ol class="os26rp__flow" aria-live="polite">
+      <li>
+        <span class="os26rp__label">Rated RF power</span>
+        <strong data-out="rated">—</strong>
+        <span class="os26rp__sub">Guaranteed minimum at factory acceptance testing</span>
+      </li>
+      <li>
+        <span class="os26rp__label">Real power at the work surface</span>
+        <strong data-out="real">—</strong>
+        <span class="os26rp__sub">88–90% of rated power</span>
+      </li>
+      <li class="is-hot">
+        <span class="os26rp__label">Comparable glass-tube power</span>
+        <strong data-out="glass">—</strong>
+        <span class="os26rp__sub">Glass-tube power needed to match it</span>
+      </li>
+    </ol>
+    <p class="os26rp__note">Every RF laser source exceeds its rated output at acceptance testing. Expect roughly 10–12% loss through the beam expander, combiner and mirrors.</p>
   </div>
 </div>
 
 <style>
-  .os26rp { scroll-margin-top: 200px; }
-  .os26rp__wrap { width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
-  .os26rp--inside { width: 100%; padding: 0; margin-top: 64px; background: none; }
-  .os26rp--inside .os26rp__wrap { width: 100%; }
-  .os26rp--inside .os26rp__head h3 { font-size: 32px; }
-  .os26rp__head { margin-bottom: 40px; max-width: 880px; }
-  .os26rp__eyebrow { display: block; font-family: Poppins, Roboto, system-ui, sans-serif; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #e7310e; margin-bottom: 8px; }
-  .os26rp__head h2, .os26rp__head h3 { font-family: Certia-ExtraBold, Poppins, sans-serif; font-size: 48px; line-height: 1.02; font-weight: 700; letter-spacing: -.04em; color: #000; margin: 0; }
-  .os26rp__head p { font-family: Poppins, Roboto, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #6b6b70; margin: 16px 0 0; }
-  .os26rp__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: stretch; font-family: Poppins, Roboto, system-ui, sans-serif; }
-  .os26rp__card { background: #0f172a; color: #fff; border-radius: 20px; padding: 12px 32px; }
-  .os26rp__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: end; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .os26rp__row:last-child { border-bottom: 0; }
-  .os26rp__row b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; }
-  .os26rp__row small { display: block; font-size: 13px; line-height: 20px; color: rgba(255,255,255,.62); }
-  .os26rp__row strong { font-size: 28px; line-height: 36px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .os26rp__row i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 10px; overflow: hidden; }
-  .os26rp__row i span { display: block; height: 100%; width: 0; border-radius: 3px; background: #64748b; transition: width .4s ease; }
-  .os26rp__row.is-hot strong { color: #ff5a36; }
-  .os26rp__row.is-hot i span { background: #e7310e; }
-  .os26rp__input { background: #f4f4f5; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-  .os26rp__input label { font-size: 16px; line-height: 24px; font-weight: 600; color: #000; }
-  .os26rp__field { display: flex; align-items: center; gap: 12px; }
-  .os26rp__field input { width: 160px; font: 600 28px/36px Poppins, Roboto, system-ui, sans-serif; padding: 10px 16px; border: 1px solid #d4d4d8; border-radius: 12px; background: #fff; color: #000; }
-  .os26rp__field input:focus { outline: 2px solid #e7310e; outline-offset: 1px; }
-  .os26rp__field span { font-size: 20px; font-weight: 600; color: #3f3f46; }
-  .os26rp__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .os26rp__chips button { font: 600 14px/20px Poppins, Roboto, system-ui, sans-serif; padding: 8px 20px; border-radius: 999px; border: 1px solid #d4d4d8; background: #fff; color: #3f3f46; cursor: pointer; }
-  .os26rp__chips button.is-on { background: #e7310e; border-color: #e7310e; color: #fff; }
-  .os26rp__note { font-size: 14px; line-height: 22px; color: #52525b; margin: auto 0 0; }
-  @media (max-width: 989px) {
-    .os26rp__body { grid-template-columns: minmax(0, 1fr); }
-    .os26rp__head h2, .os26rp__head h3 { font-size: 32px; }
+  .os26rp { scroll-margin-top: 200px; font-family: Poppins, Roboto, system-ui, sans-serif; }
+  .os26rp__card { width: min(1280px, calc(100% - 40px)); margin: 0 auto; box-sizing: border-box; background: #fff; border-radius: 32px; padding: 48px; }
+  .os26rp--inside { width: 100%; margin-top: 24px; }
+  .os26rp--inside .os26rp__card { width: 100%; }
+  .os26rp__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+  .os26rp__head { max-width: 560px; }
+  .os26rp__eyebrow { display: block; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #e7310e; margin-bottom: 12px; }
+  .os26rp__head h2, .os26rp__head h3 { font-family: Poppins, Roboto, system-ui, sans-serif; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; color: #000; margin: 0; }
+  .os26rp__head p { font-size: 16px; line-height: 24px; font-weight: 400; color: #666; margin: 8px 0 0; }
+  .os26rp__switch { display: flex; align-items: center; gap: 0; padding: 5px; border-radius: 999px; background: #ebebeb; }
+  .os26rp__switch button, .os26rp__own { display: flex; align-items: center; height: 46px; padding: 0 20px; border: 0; border-radius: 30px; background: transparent; color: #666; font: 700 14px/20px Poppins, Roboto, system-ui, sans-serif; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s, box-shadow .2s; }
+  .os26rp__switch button.is-on, .os26rp__own.is-on { background: #fff; color: #000; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .os26rp__own { gap: 6px; cursor: text; }
+  .os26rp__own input { width: 52px; height: 32px; padding: 0 6px; border: 1px solid #d4d4d8; border-radius: 8px; background: #fff; color: #000; font: 700 14px/20px Poppins, Roboto, system-ui, sans-serif; text-align: center; -moz-appearance: textfield; }
+  .os26rp__own input::-webkit-outer-spin-button, .os26rp__own input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .os26rp__own input:focus { outline: 2px solid #e7310e; outline-offset: 0; border-color: transparent; }
+  .os26rp__flow { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .os26rp__flow li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0 40px; border-left: 1px solid #ebebeb; }
+  .os26rp__flow li:first-child { padding-left: 0; border-left: 0; }
+  .os26rp__flow li + li::before { content: ""; position: absolute; left: -16px; top: 52px; width: 32px; height: 32px; border-radius: 50%; background: #f5f5f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .os26rp__label { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #666; }
+  .os26rp__flow strong { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -.02em; color: #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .os26rp__flow .is-hot strong { color: #e7310e; }
+  .os26rp__sub { font-size: 14px; line-height: 20px; color: #666; }
+  .os26rp__note { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid #ebebeb; font-size: 14px; line-height: 20px; color: #666; }
+  @media (max-width: 1199px) {
+    .os26rp__flow li { padding: 0 28px; }
+    .os26rp__flow strong { font-size: 32px; line-height: 40px; }
+    .os26rp__flow li + li::before { top: 44px; }
   }
-  @media (max-width: 640px) {
-    .os26rp__card { padding: 4px 20px; }
-    .os26rp__input { padding: 24px 20px; }
-    .os26rp__row { grid-template-columns: minmax(0, 1fr); }
-    .os26rp__row strong { font-size: 24px; line-height: 32px; }
+  @media (max-width: 749px) {
+    .os26rp--inside { margin-top: 16px; }
+    .os26rp__card { padding: 24px 20px; border-radius: 24px; }
+    .os26rp__top { gap: 20px; }
+    .os26rp__head h2, .os26rp__head h3 { font-size: 24px; line-height: 32px; }
+    .os26rp__switch { width: 100%; box-sizing: border-box; }
+    .os26rp__switch button, .os26rp__own { flex: 1 1 0; justify-content: center; padding: 0 8px; height: 42px; }
+    .os26rp__own { flex: 1.4 1 0; }
+    .os26rp__flow { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+    .os26rp__flow li { padding: 20px 0; border-left: 0; border-top: 1px solid #ebebeb; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
+    .os26rp__flow li:first-child { border-top: 0; padding-top: 4px; }
+    .os26rp__flow li + li::before { display: none; }
+    .os26rp__flow strong { font-size: 24px; line-height: 32px; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+    .os26rp__label { font-size: 12px; }
+    .os26rp__note { margin-top: 8px; padding-top: 20px; }
   }
 </style>
 
@@ -112,21 +116,17 @@
     var root = document.querySelector('[data-os26rp="{{ uid }}"]');
     if (!root) return;
     var input = root.querySelector('input');
-    var chips = root.querySelectorAll('.os26rp__chips button');
+    var chips = root.querySelectorAll('.os26rp__switch button');
+    var own = root.querySelector('.os26rp__own');
     function w(n) { return n.toFixed(1) + ' W'; }
     function show() {
       var r = realPower(parseFloat(input.value));
-      chips.forEach(function (b) { b.classList.toggle('is-on', parseFloat(b.dataset.w) === parseFloat(input.value)); });
-      var out = { rated: '—', real: '—', glass: '—' }, bars = { rated: 0, real: 0, glass: 0 };
-      if (r) {
-        out = { rated: w(r.rated), real: r.real[0].toFixed(1) + '–' + w(r.real[1]), glass: r.glass[0].toFixed(1) + '–' + w(r.glass[1]) };
-        var top = r.glass[1];
-        bars = { rated: r.rated / top * 100, real: r.real[1] / top * 100, glass: 100 };
-      }
-      ['rated', 'real', 'glass'].forEach(function (k) {
-        root.querySelector('[data-out="' + k + '"]').textContent = out[k];
-        root.querySelector('[data-bar="' + k + '"]').style.width = bars[k] + '%';
-      });
+      var hit = false;
+      chips.forEach(function (b) { var on = parseFloat(b.dataset.w) === parseFloat(input.value); hit = hit || on; b.classList.toggle('is-on', on); });
+      own.classList.toggle('is-on', !hit);
+      var out = { rated: '—', real: '—', glass: '—' };
+      if (r) out = { rated: (r.rated % 1 ? r.rated.toFixed(1) : r.rated) + ' W', real: r.real[0].toFixed(1) + '–' + w(r.real[1]), glass: r.glass[0].toFixed(1) + '–' + w(r.glass[1]) };
+      ['rated', 'real', 'glass'].forEach(function (k) { root.querySelector('[data-out="' + k + '"]').textContent = out[k]; });
     }
     input.addEventListener('input', show);
     chips.forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.w; show(); }); });
