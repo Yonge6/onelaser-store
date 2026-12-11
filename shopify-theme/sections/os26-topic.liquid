@@ -9,7 +9,7 @@
   most the store hands out at once) and keeps the topic's. Page 1 holds the topic's articles among the blog's newest
   250, page 2 those among the next 250, and so on: every article is on exactly one page, each page is a real
   ?page=N address. Twelve show at first; the rest of the page's articles are already there (a search engine sees
-  them) and open with "Show more".
+  them) and open with "Load more articles".
 {% endcomment %}
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
 {%- capture ob_q -%}{%- render 'os26-blog-topics', mode: 'q' -%}{%- endcapture -%}
@@ -136,7 +136,7 @@
             <h2 class="ob-sr">Articles</h2>
           {%- endif -%}
           <div class="ob-grid" data-ob-more>{{ ob_cards }}</div>
-          {%- if ob_i > 12 -%}<button type="button" class="ob-btn ob-btn-line ob-showmore" hidden>Show more ({{ ob_i | minus: 12 }})</button>{%- endif -%}
+          {%- if ob_i > 12 -%}<button type="button" class="ob-btn ob-btn-line ob-showmore" hidden>Load more articles</button>{%- endif -%}
         </div>
       {%- endif -%}
       {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: page.url -%}
@@ -146,7 +146,7 @@
   {%- render 'os26-blog-news', id: 'ob-news-topic' -%}
 </div>
 <script>
-  /* "Show more": the articles past the first twelve are on the page already; without this script they all show. */
+  /* "Load more articles": the articles past the first twelve are on the page already; without this script they all show. */
   (function () {
     var btn = document.querySelector('.ob-showmore');
     var grid = document.querySelector('[data-ob-more]');

@@ -35,7 +35,7 @@
     {%- endif -%}
   </nav>
   {%- if more and current < pages -%}
-    <button type="button" class="ob-btn ob-btn-line ob-loadmore" data-next="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" hidden>Load more</button>
+    <button type="button" class="ob-btn ob-btn-line ob-loadmore" data-next="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" hidden>Load more articles</button>
     <script>
       /* Phones: "Load more" fetches the next page and adds its cards here; the page links above stay in the HTML. */
       (function () {
@@ -68,7 +68,7 @@
             var next = doc.querySelector('.ob-loadmore');
             btn.dataset.next = next ? next.dataset.next : '';
             btn.disabled = false;
-            btn.textContent = 'Load more';
+            btn.textContent = 'Load more articles';
             show();
           }).catch(function () { window.location.href = url; });
         });
