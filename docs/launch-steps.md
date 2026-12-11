@@ -32,10 +32,12 @@
 
 ## XRF Gen2 商品页（发布后做，要你确认）
 
-上线前预览（草稿主题，商品还是草稿状态时）：`/products/onelaser-xrf-desktop-laser-machine?view=os26&os26_product=xrf-gen2-desktop-laser-38w-70w-rf-metal-tube&preview_theme_id=194680389666`。这时页面用的是随页面带的一份价格，加购会失败，因为商品还没上架。
+页面用的是团队按设计稿做好的商品模板 `product.demo-host-detail`，Gen2 草稿商品已经设成这个模板，不用改。真实功率计算器和 RF 光源说明已加进这个模板（也加进了 Gen1 的 `product.xrf-model`），改动记录见 `theme-patches/README.md`。
 
-1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）的模板改成 `product.os26`（草稿主题发布后下拉框里才有），状态改成"上架"，并加进 X 系列和激光机分类。
-2. 不带参数打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格。
+上线前预览（借 Gen1 的商品数据看 Gen2 的模板，价格和规格是 Gen1 的）：`/products/onelaser-xrf-desktop-laser-machine?view=demo-host-detail&preview_theme_id=194680389666`。
+
+1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）状态改成"上架"，并加进 X 系列和激光机分类；模板保持 `product.demo-host-detail`。
+2. 打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格；点购买区的 "See real power" 要跳到计算器，38W 显示 33.4–34.2 W 和 47.3–56.4 W。
 
 ## 博客（发布后做）
 

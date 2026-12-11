@@ -9,23 +9,7 @@ import Story, { Look } from "../components/Story.jsx";
 import Glance from "../components/Glance.jsx";
 import { quickAnswers } from "../components/answers.js";
 import { contact } from "../data/site.js";
-import { SHOP, SHOP_COPY, mergeLive } from "../shopify/shop.js";
-import { XRF_GEN2, XRF_GEN2_HANDLE, XRF_GEN2_PRODUCT, powerOf } from "../data/xrfGen2.js";
-import { XRF_GEN1, XRF_GEN1_HANDLE } from "../data/xrfGen1.js";
-import ProductStory from "../components/ProductStory.jsx";
-
-/* Products with a page of their own design under the buy box (words in src/data/<page>.js). Such a product may be new
-   to the bundled catalog: the store's own data (window.__OS26__.live) gives its prices and options. Until the store
-   sells it, only a draft theme shows the page, from the copy kept with the page. */
-const PAGES = { [XRF_GEN2_HANDLE]: { copy: XRF_GEN2, product: XRF_GEN2_PRODUCT }, [XRF_GEN1_HANDLE]: { copy: XRF_GEN1 } };
-const draftTheme = () => typeof window !== "undefined" && window.Shopify?.theme?.role !== "main";
-function findProduct(handle) {
-  if (byHandle[handle]) return byHandle[handle];
-  const own = PAGES[handle]?.product;
-  if (!own) return null;
-  if (!SHOP) return own;
-  return mergeLive([own]).find((p) => p.handle === handle) || (draftTheme() ? own : null);
-}
+import { SHOP, SHOP_COPY } from "../shopify/shop.js";
 
 /* The whole page follows the Insta360 Store product page (store.insta360.com/product/x5, measured 2026-11-17 at 1440 and 390):
    full-bleed gray stage on the left (sticky) | 464px column: 32px title, option summary line, promo card, info card with icon rows,
@@ -79,8 +63,7 @@ function compareSet(product) {
 }
 
 export default function Product({ handle }) {
-  const product = useMemo(() => findProduct(handle), [handle]);
-  const page = PAGES[handle]?.copy || null;
+  const product = byHandle[handle];
   const { add } = useCart();
   const [variantId, setVariantId] = useState(null);
   const [photo, setPhoto] = useState(0);
@@ -127,8 +110,8 @@ export default function Product({ handle }) {
   const many = product.variants.length > 6;
   const models = isMachine && product.series !== "legacy" ? machines.filter((m) => m.series === product.series).sort((x, y) => x.price - y.price) : [];
   const compare = isMachine ? compareSet(product) : [];
-  const questions = [...(page?.faq || []), ...story.qa, ...faq];
-  const specGroups = page?.specs || story.specs || (product.specs ? [{ group: "Key specifications", rows: [["Best for", product.bestFor], ...Object.entries(product.specs)] }] : null);
+  const questions = [...story.qa, ...faq];
+  const specGroups = story.specs || (product.specs ? [{ group: "Key specifications", rows: [["Best for", product.bestFor], ...Object.entries(product.specs)] }] : null);
   const bullets = story.bullets || (product.specs ? Object.entries(product.specs).slice(0, 6).map(([k, v]) => `${k}: ${v}`) : [product.tagline]);
   const closer = story.highlights.slice(0, story.highlights.length >= 8 ? 8 : 4).map(({ title, text, img: src, video }) => ({ title, text, img: src, video }));
   const stats = isMachine && product.specs ? ["Max engraving speed", "Positioning accuracy", "Max resolution"].filter((k) => product.specs[k]).map((k) => [k, product.specs[k]]) : [];
@@ -213,15 +196,11 @@ export default function Product({ handle }) {
                     <img src={img(v.image || product.images[0], 200)} alt="" />
                     <span><b>{v.title || product.name}{!v.available && " (Sold out)"}</b><i>{usd(v.price)}{v.compareAt && <s>{usd(v.compareAt)}</s>}</i></span>
                   </span>
-                  {v.id === variant.id && (page?.powers?.[powerOf(v.title)]
-                    ? <span className="ip-option-body"><span>{t(page.powers[powerOf(v.title)].title)}</span><span>{t(page.powers[powerOf(v.title)].text)}</span></span>
-                    : <span className="ip-option-body"><span>{t(product.tagline)}</span>{product.bestFor && <span>{t("Best for")}: {t(product.bestFor)}</span>}</span>)}
+                  {v.id === variant.id && <span className="ip-option-body"><span>{t(product.tagline)}</span>{product.bestFor && <span>{t("Best for")}: {t(product.bestFor)}</span>}</span>}
                 </button>
               ))}
             </div>
           )}
-
-          {page?.rfNote && <p className="ip-rf-note"><span>{t(page.rfNote)}</span> <a href="#real-power">{t(page.calc.jump)}</a></p>}
 
           <div className="ip-summary">
             <h2>{product.name}</h2>
@@ -288,7 +267,7 @@ export default function Product({ handle }) {
           </section>
         )}
         <div id="pdp-overview">
-        {page ? <ProductStory page={page} /> : story.blocks.length > 0 ? (
+        {story.blocks.length > 0 ? (
           <>
             <Story key={`${handle}-a`} blocks={story.blocks.slice(0, 1)} />
             {closer.length >= 4 && <Look title={t("Take a closer look")} items={closer} />}

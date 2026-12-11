@@ -822,7 +822,10 @@
         "columns_mb": 1,
         "extra_row_gap_pc": 36,
         "extra_row_gap_tablet": 36,
-        "extra_row_gap_mobile": 32
+        "extra_row_gap_mobile": 32,
+        "os26_real_power": true,
+        "os26_rp_intro": "Enter your RF laser's rated power to see how much reaches your material and the glass-tube power it matches.",
+        "os26_rp_presets": "38"
       }
     },
     "one_banner_column_rcTPLH": {
@@ -2862,16 +2865,6 @@
         "padding_top": 0,
         "padding_bottom": 60
       }
-    },
-    "os26_real_power": {
-      "type": "os26-real-power",
-      "settings": {
-        "eyebrow": "RF laser source",
-        "title": "Real power calculator",
-        "intro": "Enter your RF laser's rated power to see how much reaches your material and the glass-tube power it matches.",
-        "presets": "38",
-        "start": 38
-      }
     }
   },
   "order": [
@@ -2883,7 +2876,6 @@
     "slide_introduction_imgs_FfiPiE",
     "one_tab_feature_tkerVA",
     "one_tab_feature_Yr7Mkq",
-    "os26_real_power",
     "one_banner_column_rcTPLH",
     "one_tab_feature_66ePpd",
     "product_tech_features_grLwkz",

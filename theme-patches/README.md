@@ -4,6 +4,9 @@ These are full copies of shared Shopify templates with one small change each, ma
 current version (checksum checked) and uploaded once by URL. They are not part of the os26 build: never upload
 them again without re-reading the draft theme first, since someone may have changed the template since.
 
-- 2026-12-11 `product.demo-host-detail.json` (XRF Gen2) and `product.xrf-model.json` (XRF Gen1): added the
-  real power calculator section (`os26_real_power`, after the power tab section) and the RF note block
-  (`os26_rf_note`, under the variant picker in the buy box).
+- 2026-12-11 `product.demo-host-detail.json` (XRF Gen2) and `product.xrf-model.json` (XRF Gen1): the power tab
+  section turns on its real power calculator (`os26_real_power`), and the buy box gets the RF note block
+  (`os26_rf_note`, under the variant picker). A template holds at most 25 sections and the Gen2 one is full, so the
+  calculator lives inside the power section rather than as a section of its own.
+- 2026-12-11 `one-tab-feature.liquid` (the templates' tab section, used by many product templates): an opt-in option,
+  off by default, that renders `snippets/os26-real-power.liquid` under the tabs. Other templates are unchanged.

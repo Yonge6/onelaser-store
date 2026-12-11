@@ -16,7 +16,6 @@ import { Footer, Header } from "../components/Chrome.jsx";
 import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
-import Product from "../pages/Product.jsx";
 import Assistant from "../components/Assistant.jsx";
 import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
@@ -95,11 +94,7 @@ function start() {
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
   mount("os26-header", () => <><Header path={path} /><Popup /></>);
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
-  /* A product page in the redesign (templates/product.os26.json). A draft theme may show the page of a product the store
-     does not sell yet with ?os26_product=<handle> on any product address (preview only; the live theme ignores it). */
-  const draft = window.Shopify?.theme?.role !== "main";
-  const shown = (draft && new URLSearchParams(window.location.search).get("os26_product")) || d.product;
-  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "product" && shown ? () => <Product handle={shown} /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null;
+  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : null;
   if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product
@@ -111,7 +106,7 @@ function start() {
     spot.id = "os26-assistant";
     layer().append(spot);
   }
-  const handle = d.page === "product" ? shown : (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
+  const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
   const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
   mount("os26-assistant", () => <Assistant product={product} />);
   document.documentElement.classList.add("os26-on");
