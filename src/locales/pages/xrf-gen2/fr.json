@@ -620,6 +620,7 @@
  "Shipping is calculated from your address at checkout. Orders are processed in {0}–{1} business days.": "La livraison est calculée selon votre adresse au paiement. Les commandes sont traitées sous {0} à {1} jours ouvrés.",
  "Someone must be there to receive and inspect the delivery.": "Quelqu’un doit être présent pour réceptionner et inspecter la livraison.",
  "{0}-day returns. Conditions and fees apply.": "Retours sous {0} jours. Conditions et frais applicables.",
+ "Software and services are final sale.": "Les logiciels et services ne sont ni repris ni remboursés.",
  "Return policy": "Politique de retour",
  "View cart": "Voir le panier",
  "Subtotal": "Sous-total",

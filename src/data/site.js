@@ -324,6 +324,10 @@ export const addOns = {
    cart drawer design the user chose 2026-12-11): for each machine in the cart, its family's add-ons above, the rotary,
    LightBurn and training first, then the rest; up to three that are in stock and not in the cart yet. Machines the
    catalog does not list yet are named here with their family. Any other product of type "Laser" gets LightBurn and training. */
+/* Sold as final sale (Refund Policy: "Software and other related services purchases are final and non-refundable"):
+   the cart drawer leaves them out of its 30-day returns line. Products of type "Consultation" (training, demo hosts,
+   calls) count as services too. */
+export const DRAWER_FINAL_SALE = ["lightburn-software-pro-license-key", "onelaser-online-machine-guidance", "laser-training-courses"];
 export const DRAWER_FIRST = ["multi-function-rotary-axis-57-motor", "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];
 export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf" };
 

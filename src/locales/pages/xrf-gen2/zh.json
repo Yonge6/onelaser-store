@@ -620,6 +620,7 @@
  "Shipping is calculated from your address at checkout. Orders are processed in {0}–{1} business days.": "运费在结算时按你的地址计算。订单在 {0}–{1} 个工作日内处理完毕。",
  "Someone must be there to receive and inspect the delivery.": "送货时需要有人在场签收并检查货物。",
  "{0}-day returns. Conditions and fees apply.": "{0} 天内可退货，需满足条件并可能收取费用。",
+ "Software and services are final sale.": "软件和服务类商品一经售出不退不换。",
  "Return policy": "退货政策",
  "View cart": "查看购物车",
  "Subtotal": "小计",

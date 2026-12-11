@@ -5,7 +5,7 @@
 import "@shopify/ui-extensions/preact";
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";
-import { plan, TRAINING_HANDLE, SITE } from "./content.js";
+import { plan, stockOf, machineOf, TRAINING_HANDLE, SITE } from "./content.js";
 
 export default async () => {
   render(<Extension />, document.body);
@@ -28,8 +28,28 @@ function useTrainingPrice(wanted) {
   return price;
 }
 
+/* What is left of each machine now (see stockOf). undefined while asking; null when the store does not say. */
+function useLeft(lines) {
+  const ids = lines.filter((l) => machineOf(l)).map((l) => l.merchandise.id);
+  const key = ids.join(",");
+  const [left, setLeft] = useState(ids.length ? undefined : {});
+  useEffect(() => {
+    if (!ids.length) return;
+    const give = (v) => setLeft((now) => (now === undefined ? v : now));
+    const timer = setTimeout(() => give(null), 6000);
+    shopify
+      .query(`query ($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id quantityAvailable } } }`, { variables: { ids } })
+      .then(({ data }) => give(Object.fromEntries((data?.nodes || []).filter(Boolean).map((n) => [n.id, n.quantityAvailable]))))
+      .catch(() => give(null))
+      .finally(() => clearTimeout(timer));
+  }, [key]);
+  return left;
+}
+
 function Extension() {
-  const p = plan(shopify.lines.value, shopify.shippingAddress?.value);
+  const lines = shopify.lines.value;
+  const left = useLeft(lines);
+  const p = left === undefined ? null : plan(lines, shopify.shippingAddress?.value, stockOf(lines, left));
   const price = useTrainingPrice(Boolean(p?.help.training));
   if (!p) return null;
   return (
@@ -55,7 +75,7 @@ function Timeline({ p }) {
         <s-text color="subdued">{p.lead}</s-text>
         {p.policy ? (
           <s-text color="subdued">
-            Delivery times depend on where it ships: see our <s-link href={p.policy[0]}>{p.policy[1]}</s-link>.
+            For timing, see your order confirmation email and our <s-link href={p.policy[0]}>{p.policy[1]}</s-link>.
           </s-text>
         ) : null}
         {p.steps.map((s) => (

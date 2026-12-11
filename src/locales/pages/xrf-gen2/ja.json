@@ -620,6 +620,7 @@
  "Shipping is calculated from your address at checkout. Orders are processed in {0}–{1} business days.": "送料はチェックアウト時にお届け先住所から計算されます。ご注文は {0}〜{1} 営業日以内に処理されます。",
  "Someone must be there to receive and inspect the delivery.": "配達時には、受け取りと検品のためにどなたかの立ち会いが必要です。",
  "{0}-day returns. Conditions and fees apply.": "{0} 日間返品可能。条件と手数料が適用されます。",
+ "Software and services are final sale.": "ソフトウェアとサービスは返品・返金できません。",
  "Return policy": "返品ポリシー",
  "View cart": "カートを見る",
  "Subtotal": "小計",

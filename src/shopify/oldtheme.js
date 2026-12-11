@@ -55,7 +55,8 @@ export function bridgeOldTheme(refresh, addToCart) {
   let drawing = false;
   if (typeof window.subscribe === "function") window.subscribe("cart-update", () => { if (!drawing) shown = asked; soon(); }); // assets/pubsub.js of the old theme
   // The new menu changed the cart (an "Add to cart" in the menu) → the old theme's drawer, or the cart page itself.
-  document.addEventListener("os26:cart-added", async (e) => {
+  document.addEventListener("os26:cart-added", (e) => { redrawn = redraw(e); });
+  async function redraw(e) {
     if (document.querySelector("cart-items:not(cart-drawer-items)")) { window.location.reload(); return; } // the cart page lists the cart itself
     const d = drawer();
     if (typeof d?.renderContents !== "function") return;
@@ -85,10 +86,12 @@ export function bridgeOldTheme(refresh, addToCart) {
         else d.renderContents({ id: e.detail?.variantId, sections }); // the theme's own way of showing what was added
       } finally { drawing = false; }
     } catch { /* the drawer shows the cart the next time the page loads */ }
-  });
+  }
   drawerExtras(addToCart);
 }
 
+/** The drawer's redraw after the latest add (done when the drawer shows the new cart, or was marked stale). */
+let redrawn = Promise.resolve();
 const CART_URL = () => window.Shopify?.routes?.cart_url || window.routes?.cart_url || "/cart";
 /* The drawer could not be redrawn after an add: it would show the old items and total. */
 function staleDrawer(d) {
@@ -121,12 +124,33 @@ function drawerExtras(addToShopCart) {
   /* "Add" goes through the same add as the rest of the redesign (cart.js): an add whose answer is lost is looked up in
      the cart before anything is sent again, so a second press never puts the item in twice. Added → "os26:cart-added"
      redraws the drawer; refused or not known → cart.js says so and the button can be pressed again. */
+  /* While such an add runs, Check out, the quick-pay buttons and View cart are held ("os26-adding"): checking out then
+     could leave the item out, or charge a total the drawer does not show yet. Released once the store has answered and
+     the drawer shows the new cart (or the add is refused / not known). Kept by scripts/check-old-drawer.mjs. */
+  let adding = 0;
+  const HELD = '[name="checkout"], .os26-cd-wallets, .cart__dynamic-checkout-buttons, .os26-cd-view';
+  const hold = (e) => {
+    if (!adding || !e.target.closest?.(HELD) && !(e.type === "submit" && e.target.id === "CartDrawer-Form")) return;
+    e.preventDefault(); e.stopPropagation();
+  };
+  for (const type of ["click", "submit"]) d.addEventListener(type, hold, true);
   d.addEventListener("click", async (e) => {
     const b = e.target.closest?.("[data-os26-pair]");
     if (!b || b.getAttribute("aria-busy") === "true") return;
     b.setAttribute("aria-busy", "true");
-    const ok = typeof addToShopCart === "function" ? await addToShopCart(b.dataset.os26Handle || "", Number(b.dataset.os26Pair), 1).catch(() => null) : null;
-    if (ok !== true && b.isConnected) b.removeAttribute("aria-busy");
+    adding += 1;
+    d.classList.add("os26-adding");
+    try {
+      const ok = typeof addToShopCart === "function" ? await addToShopCart(b.dataset.os26Handle || "", Number(b.dataset.os26Pair), 1).catch(() => null) : null;
+      if (ok === true) { // wait for the redraw the "os26:cart-added" of this add started; a store that never answers sends the cart page instead
+        const late = await Promise.race([redrawn.then(() => false), new Promise((r) => setTimeout(() => r(true), 10000))]);
+        if (late) staleDrawer(d);
+      }
+      else if (b.isConnected) b.removeAttribute("aria-busy");
+    } finally {
+      adding -= 1;
+      if (!adding) d.classList.remove("os26-adding");
+    }
   });
   /* The phone bar's total is drawn with the drawer; some of the theme's own redraws replace only the items and the
      footer, so it takes the footer's total whenever the drawer changes. */

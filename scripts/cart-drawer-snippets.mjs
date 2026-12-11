@@ -12,7 +12,8 @@ const ICON = {
 
 /** { snippet name: Liquid } for the drawer. drawer = draw().drawer (src/shopify/ssr.jsx); machines = the catalog's machines. */
 export function cartSnippets(drawer, machines) {
-  const { addOns, first, returns, process } = drawer;
+  const { addOns, first, returns, process, finalSale } = drawer;
+  const finalList = finalSale.join(",");
   // each family's list: the rotary, LightBurn and training first (when the family has them), then the rest in order
   // Not offered as a one-tap add next to a lone machine: the conveyor feeder needs the Base Boost riser installed first
   // (its product page), so it is chosen on its page, not in the drawer.
@@ -69,18 +70,31 @@ ${when}
 {%- endif -%}
 `;
 
+  /* Returns: the Refund Policy's "Software and other related services purchases are final and non-refundable", so the
+     30-day line is shown only when something returnable is in the cart, and final-sale items are named as such. */
   const notes = `{%- liquid
   assign os26_machine = false
+  assign os26_back = false
+  assign os26_final = false
+  assign os26_final_list = ',${finalList},'
   for item in cart.items
     if item.product.type == 'Laser'
       assign os26_machine = true
+    endif
+    assign os26_key = ',' | append: item.product.handle | append: ','
+    if os26_final_list contains os26_key or item.product.type == 'Consultation'
+      assign os26_final = true
+    elsif item.product.gift_card? == false
+      assign os26_back = true
     endif
   endfor
 -%}
 {%- if cart != empty -%}
 <div class="os26-cd-notes">
   <p>${ICON.truck}<span><span>Shipping is calculated from your address at checkout. Orders are processed in ${process[0]}–${process[1]} business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %}</span></p>
-  <p>${ICON.back}<span>${returns} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
+  {%- if os26_back or os26_final -%}
+  <p>${ICON.back}<span>{% if os26_back %}<span>${returns}</span>{% endif %}{% if os26_final %} <span>Software and services are final sale.</span>{% endif %} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
+  {%- endif -%}
 </div>
 {%- endif -%}
 `;
@@ -95,6 +109,7 @@ ${when}
 
   const style = `<style>
   cart-drawer .drawer__heading{display:flex;align-items:center;gap:10px;font-weight:700}
+  cart-drawer.os26-adding :is([name="checkout"],.os26-cd-wallets,.cart__dynamic-checkout-buttons,.os26-cd-view){pointer-events:none;opacity:.45}
   cart-drawer .os26-cd-added{display:none;align-items:center;gap:10px}
   cart-drawer.os26-added .os26-cd-added{display:inline-flex}
   cart-drawer.os26-added .os26-cd-title{display:none}

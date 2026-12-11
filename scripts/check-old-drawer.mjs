@@ -22,9 +22,9 @@ let publishWhileDrawing = false;
 const inner = { set innerHTML(v) { shows.push(["quiet", v]); } };
 const marks = []; // the drawer's heading: true = "Added to your cart", false = "Your cart" (oldtheme.js, drawerExtras)
 const drawer = {
-  classList: { remove() {}, contains: () => false, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
+  classList: { held: false, add(n) { if (n === "os26-adding") this.held = true; }, remove(n) { if (n === "os26-adding") this.held = false; }, contains: () => false, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
   dataset: {},
-  addEventListener(type, f) { if (type === "click") onDrawerClick = f; },
+  addEventListener(type, f, capture) { if (type === "click" && capture) onHold = f; else if (type === "click") onDrawerClick = f; },
   querySelector: () => null,
   renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
   getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
@@ -32,6 +32,8 @@ const drawer = {
 };
 let onAdded = null;
 let onDrawerClick = null;
+let onHold = null;
+let nextAdd = null; // when set, the next drawer Add waits for this promise
 const adds = []; // what the drawer's own "Add" buttons asked cart.js to add
 globalThis.window = { __OS26__: {}, subscribe: (name, f) => { if (name === "cart-update") subs.push(f); }, location: { reload() {} } };
 globalThis.document = {
@@ -45,7 +47,7 @@ const cartWith = (n) => ({ ok: true, json: async () => ({ "cart-drawer": `${n} i
 const settle = () => new Promise((r) => { setImmediate(r); });
 
 const { bridgeOldTheme, dialogs } = await import(pathToFileURL(out).href);
-bridgeOldTheme(() => {}, async (handle, id, qty) => { adds.push([handle, id, qty]); return null; });
+bridgeOldTheme(() => {}, async (handle, id, qty) => { adds.push([handle, id, qty]); return nextAdd ? nextAdd : null; });
 
 const fails = [];
 let cases = 0;
@@ -88,5 +90,18 @@ await onDrawerClick({ target: { closest: (sel) => (sel === "[data-os26-pair]" ? 
 await settle();
 if (JSON.stringify(adds) !== JSON.stringify([["lightburn-software-pro-license-key", 42, 1]])) fails.push(`the drawer's Add must call cart.js's add(handle, id, 1); it called ${JSON.stringify(adds)}`);
 if (button.attrs["aria-busy"]) fails.push("after an add whose result is not known, the Add button must be free again");
+
+/* Check out is held while a drawer Add runs, and until the drawer shows the cart with the item. */
+const tryCheckout = () => { let stopped = false; onHold({ type: "click", target: { id: "", closest: (sel) => (sel.includes('[name="checkout"]') ? {} : null) }, preventDefault() { stopped = true; }, stopPropagation() {} }); return stopped; };
+let finish; nextAdd = new Promise((r) => { finish = r; });
+waiting.length = 0; shows.length = 0;
+const pressed = onDrawerClick({ target: { closest: (sel) => (sel === "[data-os26-pair]" ? button : null) } });
+await settle();
+if (!tryCheckout() || !drawer.classList.held) fails.push("while a drawer Add waits for the store, Check out must be held (class os26-adding, clicks stopped)");
+onAdded({ detail: { variantId: 42 } }); finish(true); await settle(); // the add landed; its redraw is on its way
+if (!tryCheckout()) fails.push("after the add landed, Check out must stay held until the drawer shows the new cart");
+waiting.shift()(cartWith(5)); await pressed; await settle();
+if (tryCheckout() || drawer.classList.held) fails.push("once the drawer shows the new cart, Check out must be free again");
+nextAdd = null;
 if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
 console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

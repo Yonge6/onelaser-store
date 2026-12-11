@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Footer, Header } from "../components/Chrome.jsx";
 import Home from "../pages/Home.jsx";
 import { FIN_APR, FIN_MONTHS, perMonth } from "../lib.js";
-import { addOns, DRAWER_FIRST, DRAWER_MACHINES, nav, promo, saleOn } from "../data/site.js";
+import { addOns, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, nav, promo, saleOn } from "../data/site.js";
 import { ownPath, SHOP_COPY, shopUrl } from "./shop.js";
 import { SHIP_DAYS } from "../data/shipping.js";
 
@@ -22,5 +22,5 @@ export const draw = () => ({
   home: renderToStaticMarkup(<Home />),
   footer: renderToStaticMarkup(<Footer />),
   // the cart drawer's additions (scripts/shopify-theme.mjs writes snippets/os26-cart-*.liquid from these)
-  drawer: { addOns, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: SHOP_COPY.returnsPromise, process: SHIP_DAYS.process },
+  drawer: { addOns, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: SHOP_COPY.returnsPromise, process: SHIP_DAYS.process, finalSale: DRAWER_FINAL_SALE },
 });
