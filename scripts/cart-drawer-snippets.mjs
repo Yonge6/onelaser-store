@@ -111,7 +111,28 @@ ${when}
   cart-drawer .os26-cd-notes a{color:inherit;text-decoration:underline}
   cart-drawer .os26-cd-wallets{margin-top:10px;--shopify-accelerated-checkout-button-border-radius:999px;--shopify-accelerated-checkout-row-gap:8px}
   cart-drawer .os26-cd-view{display:block;margin:12px auto 0;text-align:center;font-size:14px;font-weight:600;color:#121212;text-decoration:underline}
+  cart-drawer .os26-cd-bar{display:none}
+  /* Phones: Shopify stacks the quick-pay buttons one per row, so the footer would leave the items almost no room. The
+     whole drawer scrolls instead, and a bar with the total and Check out stays at the bottom (the footer's own button is
+     the same submit, hidden here). */
+  @media screen and (max-width:749px){
+    cart-drawer .drawer__inner{overflow-y:auto;overscroll-behavior:contain}
+    cart-drawer cart-drawer-items{overflow:visible!important;flex:none!important}
+    cart-drawer .drawer__header{position:sticky;top:0;z-index:3;background:rgb(var(--color-background))}
+    cart-drawer .drawer__footer{flex:none;padding-bottom:12px}
+    cart-drawer .drawer__footer .cart__ctas{display:none}
+    cart-drawer .os26-cd-bar{display:flex;align-items:center;gap:12px;position:sticky;bottom:0;z-index:3;margin-top:auto;padding:12px 1.5rem calc(12px + env(safe-area-inset-bottom));background:rgb(var(--color-background));border-top:1px solid rgba(18,18,18,.1)}
+    cart-drawer .os26-cd-bar-total{display:grid;line-height:1.2}
+    cart-drawer .os26-cd-bar-total small{font-size:12px;color:rgba(18,18,18,.7)}
+    cart-drawer .os26-cd-bar-total b{font-size:16px}
+    cart-drawer .os26-cd-bar .button{flex:1;min-height:46px;margin:0}
+  }
 </style>
 `;
-  return { "os26-cart-pairs": pairs, "os26-cart-notes": notes, "os26-cart-heading": heading, "os26-cart-pay": pay, "os26-cart-style": style };
+  // the phones' bottom bar (see the style): the same Check out as the footer's, a submit of the drawer's form
+  const bar = `{%- if cart != empty -%}
+<div class="os26-cd-bar"><span class="os26-cd-bar-total"><small>Total</small><b>{{ cart.total_price | money }}</b></span><button type="submit" name="checkout" form="CartDrawer-Form" class="cart__checkout-button button">{{ 'sections.cart.checkout' | t }}</button></div>
+{%- endif -%}
+`;
+  return { "os26-cart-bar": bar, "os26-cart-pairs": pairs, "os26-cart-notes": notes, "os26-cart-heading": heading, "os26-cart-pay": pay, "os26-cart-style": style };
 }

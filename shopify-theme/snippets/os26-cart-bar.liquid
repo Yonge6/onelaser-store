@@ -1,0 +1,7 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- if cart != empty -%}
+<div class="os26-cd-bar"><span class="os26-cd-bar-total"><small>Total</small><b>{{ cart.total_price | money }}</b></span><button type="submit" name="checkout" form="CartDrawer-Form" class="cart__checkout-button button">{{ 'sections.cart.checkout' | t }}</button></div>
+{%- endif -%}

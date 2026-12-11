@@ -33,9 +33,11 @@ them again without re-reading the draft theme first, since someone may have chan
   - Video cards (`slide_introduction_imgs_*`): the picture keeps rounded top corners only and the text box under it
     rounded bottom corners only, so picture and text read as one card (asked 2026-12-11).
 - 2026-12-11 `cart-drawer.liquid` (snippets/, the cart drawer on every old-theme page): laid out after the cart drawer
-  design the user chose ("他有的我们都要有，我们有的保留"). Five render lines, all `os26-cart-*` snippets written by
+  design the user chose ("他有的我们都要有，我们有的保留"). Six render lines, all `os26-cart-*` snippets written by
   scripts/cart-drawer-snippets.mjs: the style, the heading ("Added to your cart" after an add, "Your cart" from the cart
   icon; switched by src/shopify/oldtheme.js), "Pairs well with your machine" (up to three add-ons for the machine in the
   cart, one-tap Add), the shipping and returns notes under the total, and the quick-pay buttons plus "View cart" under
   Check out. The order note and the "Why choose OneLaser" trust box moved from the footer into the scrolling list so
   Check out stays in view; nothing the drawer had was removed (quantities, savings, gift labels, discounts, tax line, Affirm).
+  On phones Shopify stacks the quick-pay buttons, so the whole drawer scrolls and a bottom bar (`os26-cart-bar`) keeps the
+  total and Check out in view.
