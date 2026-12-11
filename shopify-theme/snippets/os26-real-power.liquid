@@ -80,6 +80,11 @@
   .os26rp__flow .is-hot strong { color: #e7310e; }
   .os26rp__sub { font-size: 14px; line-height: 20px; color: #666; }
   .os26rp__note { margin: 40px 0 0; padding-top: 24px; border-top: 1px solid #ebebeb; font-size: 14px; line-height: 20px; color: #666; }
+  /* the XRF templates' left side menu (sticky-anchor-features) sits over the card's first column on wide screens: it fades
+     out while the calculator is on screen and comes back after (class set by the script below) */
+  @media (min-width: 990px) {
+    .os26rp-over .pdp-anchor-navigation { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .25s, visibility .25s; }
+  }
   @media (max-width: 1199px) {
     .os26rp__flow li { padding: 0 28px; }
     .os26rp__flow strong { font-size: 32px; line-height: 40px; }
@@ -127,6 +132,9 @@
       var out = { rated: '—', real: '—', glass: '—' };
       if (r) out = { rated: (r.rated % 1 ? r.rated.toFixed(1) : r.rated) + ' W', real: r.real[0].toFixed(1) + '–' + w(r.real[1]), glass: r.glass[0].toFixed(1) + '–' + w(r.glass[1]) };
       ['rated', 'real', 'glass'].forEach(function (k) { root.querySelector('[data-out="' + k + '"]').textContent = out[k]; });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { document.documentElement.classList.toggle('os26rp-over', es[0].isIntersecting); }, { rootMargin: '-15% 0px -15% 0px' }).observe(root.querySelector('.os26rp__card'));
     }
     input.addEventListener('input', show);
     chips.forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.w; show(); }); });
