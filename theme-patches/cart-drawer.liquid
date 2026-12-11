@@ -445,7 +445,8 @@
         {% render 'os26-cart-pairs' %}
         {%- comment -%} os26: order note and trust badges moved here from the footer, so the footer stays short {%- endcomment -%}
         {%- if settings.show_cart_note -%}
-          <details id="Details-CartDrawer">
+          {%- comment -%} os26: inside cart-drawer-items now, whose quantity check listens to every "change" in it; the note's own save listens to "input" {%- endcomment -%}
+          <details id="Details-CartDrawer" onchange="event.stopPropagation()">
             <summary>
               <span class="summary__title">
                 {{ 'sections.cart.note' | t }}

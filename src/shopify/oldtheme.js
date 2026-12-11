@@ -36,7 +36,8 @@ export function openOldCart(e) {
 }
 
 /** Keeps both sides up to date. "refresh" reads the store's cart again for the new menu's count. */
-export function bridgeOldTheme(refresh) {
+/** refresh: re-read the cart; addToCart: cart.js's add (passed in, as cart.js loads this file). */
+export function bridgeOldTheme(refresh, addToCart) {
   if (!OLD_PAGE()) return;
   // The old theme changed the cart (product page, drawer, cart page) → the count in the new menu.
   let timer = 0;
@@ -60,11 +61,21 @@ export function bridgeOldTheme(refresh) {
     if (typeof d?.renderContents !== "function") return;
     const quiet = dialogOpen(); // decided now, as the message was (oldDrawerAnswers): the popup may be closed by the time the store answers
     const mine = (asked += 1);
+    /* The item is in the cart; a drawer that cannot be redrawn would show the old items and total next to Check out.
+       One more try at once, then the drawer is marked stale: open, the cart page takes over; closed, the cart symbol goes
+       there. Kept by scripts/check-old-drawer.mjs. */
+    const ask = async () => {
+      try {
+        const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });
+        const sections = r.ok ? await r.json() : null;
+        return typeof sections?.["cart-drawer"] === "string" ? sections : null;
+      } catch { return null; }
+    };
     try {
-      const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });
-      if (!r.ok) return;
-      const sections = await r.json();
-      if (typeof sections?.["cart-drawer"] !== "string") return;
+      let sections = await ask();
+      if (!sections) sections = await ask();
+      if (!sections) { if (mine > shown) staleDrawer(d); return; }
+      delete d.dataset.os26Stale;
       if (mine <= shown) return; // the drawer already shows a newer cart than this answer holds
       shown = mine;
       d.classList.remove("is-empty");
@@ -75,14 +86,21 @@ export function bridgeOldTheme(refresh) {
       } finally { drawing = false; }
     } catch { /* the drawer shows the cart the next time the page loads */ }
   });
-  drawerExtras();
+  drawerExtras(addToCart);
+}
+
+const CART_URL = () => window.Shopify?.routes?.cart_url || window.routes?.cart_url || "/cart";
+/* The drawer could not be redrawn after an add: it would show the old items and total. */
+function staleDrawer(d) {
+  d.dataset.os26Stale = "1";
+  if (d.classList.contains("active")) window.location.assign(CART_URL());
 }
 
 /* The drawer's own additions (snippets/os26-cart-*.liquid, scripts/cart-drawer-snippets.mjs).
    - Its heading says "Added to your cart" when it opens after an add (it is then filled by renderContents, whoever added:
      the product page, the new menu, its own Add buttons) and "Your cart" when opened from the cart symbol.
    - "Add" in its "Pairs well with it" list adds that item, and the drawer is redrawn as after any add from the new menu. */
-function drawerExtras() {
+function drawerExtras(addToShopCart) {
   const d = drawer();
   if (!d) return;
   const mark = (on) => d.classList.toggle("os26-added", on);
@@ -95,18 +113,27 @@ function drawerExtras() {
   };
   wrap();
   window.customElements?.whenDefined?.("cart-drawer").then(wrap);
-  document.addEventListener("click", (e) => { if (e.target.closest?.("#cart-icon-bubble")) mark(false); }, true);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest?.("#cart-icon-bubble")) return;
+    if (d.dataset.os26Stale) { e.preventDefault(); e.stopPropagation(); window.location.assign(CART_URL()); return; } // its items are out of date
+    mark(false);
+  }, true);
+  /* "Add" goes through the same add as the rest of the redesign (cart.js): an add whose answer is lost is looked up in
+     the cart before anything is sent again, so a second press never puts the item in twice. Added → "os26:cart-added"
+     redraws the drawer; refused or not known → cart.js says so and the button can be pressed again. */
   d.addEventListener("click", async (e) => {
     const b = e.target.closest?.("[data-os26-pair]");
     if (!b || b.getAttribute("aria-busy") === "true") return;
-    const id = Number(b.dataset.os26Pair);
     b.setAttribute("aria-busy", "true");
-    try {
-      const r = await fetch(`${window.Shopify?.routes?.root || "/"}cart/add.js`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: [{ id, quantity: 1 }] }) });
-      if (!r.ok) throw new Error(String(r.status));
-      document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { variantId: id } }));
-    } catch {
-      b.removeAttribute("aria-busy"); // the button can be pressed again; the store said no (sold out, limit)
-    }
+    const ok = typeof addToShopCart === "function" ? await addToShopCart(b.dataset.os26Handle || "", Number(b.dataset.os26Pair), 1).catch(() => null) : null;
+    if (ok !== true && b.isConnected) b.removeAttribute("aria-busy");
   });
+  /* The phone bar's total is drawn with the drawer; some of the theme's own redraws replace only the items and the
+     footer, so it takes the footer's total whenever the drawer changes. */
+  const sync = () => {
+    const from = d.querySelector(".drawer__footer .totals__total-value");
+    const to = d.querySelector(".os26-cd-bar-total b");
+    if (from && to && to.textContent !== from.textContent.trim()) to.textContent = from.textContent.trim();
+  };
+  if (typeof MutationObserver === "function") new MutationObserver(sync).observe(d, { childList: true, subtree: true, characterData: true });
 }

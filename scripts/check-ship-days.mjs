@@ -33,9 +33,15 @@ for (const f of files) {
   // "3–5 business days", "3-5 business days", "3 to 5 business days", "3 à 5 jours ouvrés", "3〜5営業日", "3–5 Werktagen"
   const re = /(\d+)\s*(?:–|-|〜|~| to | à | a | bis )\s*(\d+)\s*(?:business days|jours ouvrés|días hábiles|Werktage|営業日|个工作日|個工作日)/g;
   for (const m of text.matchAll(re)) {
-    if (ok.has(`${m[1]}-${m[2]}`)) continue;
+    // which of the two it is, from the words just before it: processing (2–4) or delivery (3–12)
+    const before = text.slice(Math.max(0, m.index - 90), m.index);
+    const last = (re) => Math.max(-1, ...[...before.matchAll(re)].map((x) => x.index));
+    const d = last(/deliver|arriv|送达|livr|lleg|ankommen|お届け|transit/gi), p = last(/process|处理|trait|procesa|bearbeit|処理|ship within|ships in/gi);
+    const kind = d < 0 && p < 0 ? null : d > p ? "deliver" : "process"; // the nearer word decides
+    const got = `${m[1]}-${m[2]}`;
+    if (kind ? got === SHIP_DAYS[kind].join("-") : ok.has(got)) continue;
     const line = text.slice(0, m.index).split("\n").length;
-    bad.push(`${f}:${line}  "${m[0]}"`);
+    bad.push(`${f}:${line}  "${m[0]}"${kind ? ` (${kind === "process" ? "processing" : "delivery"} days should be ${SHIP_DAYS[kind].join("–")})` : ""}`);
   }
 }
 if (bad.length) {

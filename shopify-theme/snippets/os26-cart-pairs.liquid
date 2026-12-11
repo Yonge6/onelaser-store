@@ -9,7 +9,7 @@
     assign os26_have = os26_have | append: item.product.handle | append: ','
     case item.product.handle
     when 'onelaser-xrf-desktop-laser-machine', 'onelaser-xt-desktop-laser-machine', 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
-      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,onelaser-automatic-conveyor-feeder,filtrabox-micro'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,filtrabox-micro'
     when 'cobra-8-90w-co2-laser-engraver-cutter', 'cobra-10-100w-co2-laser-engraver-cutter', 'cobra-14-130w-co2-laser-engraver-cutter'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-industrial-chiller-for-hydra-laser-engraver,piburn-omni-for-onelaser,filtrabox-compact-x'
     when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine', 'onelaser-hydra-9-laser-engraving-machine', 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
@@ -39,7 +39,7 @@
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       <li class="os26-cd-pair">
         <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
-        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}">Add</button>
+        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
       </li>
     {%- endfor -%}
   {%- endcapture -%}

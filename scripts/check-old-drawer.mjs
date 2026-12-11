@@ -22,14 +22,17 @@ let publishWhileDrawing = false;
 const inner = { set innerHTML(v) { shows.push(["quiet", v]); } };
 const marks = []; // the drawer's heading: true = "Added to your cart", false = "Your cart" (oldtheme.js, drawerExtras)
 const drawer = {
-  classList: { remove() {}, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
-  addEventListener() {},
+  classList: { remove() {}, contains: () => false, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
+  dataset: {},
+  addEventListener(type, f) { if (type === "click") onDrawerClick = f; },
   querySelector: () => null,
   renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
   getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
   getSectionInnerHTML: (html) => html,
 };
 let onAdded = null;
+let onDrawerClick = null;
+const adds = []; // what the drawer's own "Add" buttons asked cart.js to add
 globalThis.window = { __OS26__: {}, subscribe: (name, f) => { if (name === "cart-update") subs.push(f); }, location: { reload() {} } };
 globalThis.document = {
   getElementById: (id) => (id === "os26-layer" ? {} : null),
@@ -42,7 +45,7 @@ const cartWith = (n) => ({ ok: true, json: async () => ({ "cart-drawer": `${n} i
 const settle = () => new Promise((r) => { setImmediate(r); });
 
 const { bridgeOldTheme, dialogs } = await import(pathToFileURL(out).href);
-bridgeOldTheme(() => {});
+bridgeOldTheme(() => {}, async (handle, id, qty) => { adds.push([handle, id, qty]); return null; });
 
 const fails = [];
 let cases = 0;
@@ -64,6 +67,10 @@ const run = async (name, steps, want, { popup = false, publish = false } = {}) =
 await run("two adds, answers in order", ["add", "add", ["answer", 0, 1], ["answer", 0, 2]], [["open", "1 in the cart"], ["open", "2 in the cart"]]);
 await run("two adds, the newer answer first: the older one is dropped", ["add", "add", ["answer", 1, 2], ["answer", 0, 1]], [["open", "2 in the cart"]]);
 await run("two adds, the newer refresh fails: the older answer is still shown", ["add", "add", ["answer", 1, null], ["answer", 0, 1]], [["open", "1 in the cart"]]);
+await run("a refresh fails and its second try fails: nothing old is shown", ["add", ["answer", 0, null], ["answer", 0, null]], []);
+if (drawer.dataset.os26Stale !== "1") fails.push("a drawer that could not be redrawn after an add must be marked stale (dataset.os26Stale), so the cart symbol opens the cart page instead");
+await run("a refresh fails once: the second try is shown", ["add", ["answer", 0, null], ["answer", 0, 4]], [["open", "4 in the cart"]]);
+if (drawer.dataset.os26Stale) fails.push("a drawer redrawn after all must not stay marked stale");
 await run("the old theme changed the cart meanwhile: the answer on its way is dropped", ["add", "theme", ["answer", 0, 1]], []);
 await run("an add after that is shown again", ["add", ["answer", 0, 3]], [["open", "3 in the cart"]]);
 await run("the theme announces a change while we fill the drawer: the newer answer still gets in", ["add", "add", ["answer", 0, 1], ["answer", 0, 2]], [["open", "1 in the cart"], ["open", "2 in the cart"]], { publish: true });
@@ -73,5 +80,13 @@ await run("a popup of ours is open, the newer answer first: filled once, not ope
 marks.length = 0; shows.length = 0; waiting.length = 0; publishWhileDrawing = false;
 onAdded({ detail: { variantId: 1 } }); await settle(); waiting.shift()(cartWith(1)); await settle();
 if (marks.at(-1) !== true) { console.error(`src/shopify/oldtheme.js: after an add the cart drawer must open with "Added to your cart" (marks ${JSON.stringify(marks)}). drawerExtras wraps the drawer's renderContents to set the class os26-added; keep that wrapper.`); process.exit(1); }
+/* "Add" in the drawer's list goes through cart.js's add (an add whose answer is lost is looked up before it is sent
+   again), never a request of its own; a result that is not known frees the button. */
+const button = { dataset: { os26Pair: "42", os26Handle: "lightburn-software-pro-license-key" }, isConnected: true, attrs: {},
+  getAttribute(n) { return this.attrs[n] ?? null; }, setAttribute(n, v) { this.attrs[n] = v; }, removeAttribute(n) { delete this.attrs[n]; } };
+await onDrawerClick({ target: { closest: (sel) => (sel === "[data-os26-pair]" ? button : null) } });
+await settle();
+if (JSON.stringify(adds) !== JSON.stringify([["lightburn-software-pro-license-key", 42, 1]])) fails.push(`the drawer's Add must call cart.js's add(handle, id, 1); it called ${JSON.stringify(adds)}`);
+if (button.attrs["aria-busy"]) fails.push("after an add whose result is not known, the Add button must be free again");
 if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
 console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

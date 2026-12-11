@@ -205,7 +205,7 @@ async function put(handle, variantId, qty) {
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
-bridgeOldTheme(() => { if (!adding) refresh(); });
+bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too
 const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };
 const sub = (f) => { subs.add(f); return () => subs.delete(f); };

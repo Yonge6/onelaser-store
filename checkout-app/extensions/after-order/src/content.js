@@ -40,36 +40,60 @@ const FAMILIES = {
   },
 };
 
-/** Which machine a line is, from its product type ("Laser" for every machine in the store) and its title. */
+/* Every machine in the store, by product id (admin, 2026-12-11). The thank-you page only gets each line's product id,
+   product type and the *option* title ("38W / XRF Standalone"), not the product title, so the id is what says which
+   machine it is. A machine added to the store later (product type "Laser") still gets the page, with the general guide
+   link and no warranty line, until it is added here. */
+const P = (n) => `gid://shopify/Product/${n}`;
+export const MACHINES = {
+  [P(7830641672226)]: { family: "x", name: "XRF", airCooled: true },
+  [P(7957963440162)]: { family: "x", name: "XRF Gen2", airCooled: true },
+  [P(7917092405282)]: { family: "x", name: "XT" },
+  [P(8116767490082)]: { family: "vertigo", name: "VertiGo", airCooled: true },
+  [P(8213191688226)]: { family: "cobra", name: "Cobra 8" },
+  [P(8346224099362)]: { family: "cobra", name: "Cobra 10" },
+  [P(8346224328738)]: { family: "cobra", name: "Cobra 14" },
+  [P(7910668075042)]: { family: "hydra", name: "Hydra 7" },
+  [P(7821428719650)]: { family: "hydra", name: "Hydra 9" },
+  [P(7910720405538)]: { family: "hydra", name: "Hydra 13", big: true },
+  [P(7917043286050)]: { family: "hydra", name: "Hydra 16", big: true },
+  [P(8179133710370)]: { family: "hydra", name: "Hydra 7 Gen2", airCooled: true }, // 70W RF only
+  [P(8129456963618)]: { family: "hydra", name: "Hydra 9 Gen2" },
+  [P(8179134070818)]: { family: "hydra", name: "Hydra 13 Gen2", big: true },
+  [P(8179134103586)]: { family: "hydra", name: "Hydra 16 Gen2", big: true },
+};
+export const LIGHTBURN_ID = P(7822287863842);
+export const TRAINING_ID = P(8000283639842);
+
+/** Which machine a line is, or null for anything that is not a machine. */
 export function machineOf(line) {
   const m = line?.merchandise;
-  if (!m || m.type !== "variant" || !/^laser$/i.test(m.product?.productType || "")) return null;
-  const title = (m.title || "").replace(/[™®]/g, "");
-  const family = /vertigo/i.test(title) ? "vertigo" : /cobra/i.test(title) ? "cobra" : /hydra/i.test(title) ? "hydra" : /\bX(RF|T)\b|"X" Series/i.test(title) ? "x" : null;
-  if (!family) return null;
-  const name =
-    (title.match(/XRF Gen2|Hydra \d+ Gen2|Hydra \d+|Cobra \d+|VertiGo|XRF|XT/i) || [family])[0];
-  const variant = m.subtitle || "";
-  return {
-    family,
-    name,
-    // Hydra 13 / 16 (Gen1 or Gen2): no residential curbside delivery
-    big: family === "hydra" && /Hydra (13|16)\b/i.test(title),
-    // only these machines are RF alone, air-cooled with no chiller: XRF (both), VertiGo, Hydra 7 Gen2
-    airCooled: /XRF|VertiGo|Hydra 7 Gen2/i.test(title),
-    cobra: family === "cobra",
-    variant,
-  };
+  const id = m?.product?.id;
+  if (!m || m.type !== "variant") return null;
+  if (MACHINES[id]) return { big: false, airCooled: false, ...MACHINES[id] };
+  return /^laser$/i.test(m.product?.productType || "") ? { family: null, name: "machine", big: false, airCooled: false } : null;
+}
+
+/* Where it ships, from the order's shipping address (needs protected-customer-data access; without it the address is
+   unknown). The Shipping Policy's days are for the lower 48 states; Alaska and Hawaii are quoted and take about 14
+   business days; anywhere else is arranged with the team. */
+export function regionOf(address) {
+  if (!address?.countryCode) return "unknown";
+  if (address.countryCode !== "US") return "other";
+  if (address.provinceCode === "AK" || address.provinceCode === "HI") return "akhi";
+  if (["PR", "GU", "VI", "AS", "MP", "UM", "AA", "AE", "AP"].includes(address.provinceCode)) return "other";
+  return "lower48";
 }
 
 const span = ([a, b]) => `${a}–${b}`;
 
 /** Everything the page shows, or null when the order has no machine (parcel orders keep Shopify's own page). */
-export function plan(lines = []) {
+export function plan(lines = [], address) {
   const machines = lines.map(machineOf).filter(Boolean);
-  const titles = lines.map((l) => l?.merchandise?.title || "");
-  const hasLightBurn = titles.some((t) => /lightburn/i.test(t));
-  const hasTraining = titles.some((t) => /1-on-1 Training/i.test(t));
+  const ids = lines.map((l) => l?.merchandise?.product?.id);
+  const hasLightBurn = ids.includes(LIGHTBURN_ID);
+  const hasTraining = ids.includes(TRAINING_ID);
+  const region = regionOf(address);
   if (!machines.length) return null;
 
   const one = machines.length === 1 || machines.every((m) => m.name === machines[0].name);
@@ -77,15 +101,25 @@ export function plan(lines = []) {
   const your = one ? `your ${name}` : "your machines";
   const big = machines.some((m) => m.big);
   const families = [...new Set(machines.map((m) => m.family))];
+  const known = families.filter(Boolean);
 
   const steps = [
     { icon: "check", title: "Order confirmed", when: "Today", text: "Your receipt is on its way to your inbox.", done: true },
-    { icon: "order", title: "Preparing and crating", when: `${span(PROCESS)} business days`, text: `We process your order and crate ${your} for freight.` },
-    { icon: "delivery", title: "On its way", when: "Usually within 48 hours after that", text: "We email you the tracking number." },
+    region === "akhi"
+      ? { icon: "order", title: "Your shipping quote", when: "Before it ships", text: `Shipping to Alaska and Hawaii is quoted separately. We email you the rate; ${your} ships once it's paid.` }
+      : region === "other"
+        ? { icon: "order", title: "Shipping arranged with you", when: "", text: `We contact you by email to arrange shipping for ${your} to your address.` }
+        : { icon: "order", title: "Preparing and crating", when: `${span(PROCESS)} business days`, text: `We process your order and crate ${your} for freight.` },
+    { icon: "delivery", title: "On its way", when: region === "lower48" || region === "unknown" ? "Usually within 48 hours after that" : "", text: "We email you the tracking number." },
     big
       ? { icon: "mobile", title: "Plan the unloading", when: "Before dispatch", text: "Hydra 13 and 16 can't be delivered curbside. Have a loading dock or a forklift with extended forks ready; we'll email you before it ships to arrange it." }
       : { icon: "mobile", title: "The carrier contacts you", when: "", text: "Most deliveries come by freight truck with a liftgate. Answer the carrier's calls and messages so you can agree on a delivery time." },
-    { icon: "delivered", title: "Delivery day", when: `${span(DELIVER)} business days on average`, text: "Someone must be there to receive and inspect the crate. Check it before you sign, using the list below." },
+    {
+      icon: "delivered",
+      title: "Delivery day",
+      when: region === "lower48" ? `${span(DELIVER)} business days on average` : region === "akhi" ? "About 14 business days" : region === "unknown" ? `${span(DELIVER)} business days on average in the lower 48` : "",
+      text: "Someone must be there to receive and inspect the crate. Check it before you sign, using the list below.",
+    },
   ];
 
   const inspect = [
@@ -97,10 +131,11 @@ export function plan(lines = []) {
 
   const cooling = machines.every((m) => m.airCooled)
     ? " Its RF tube is air-cooled, so there's no chiller to set up."
-    : machines.some((m) => m.cobra)
+    : machines.some((m) => m.family === "cobra")
       ? " Cobra needs a water chiller (sold separately) on its own circuit."
       : "";
-  const guides = families.map((f) => FAMILIES[f].guide);
+  const guides = known.length ? known.map((f) => FAMILIES[f].guide) : [[`${SITE}/blogs/knowledge`, "OneLaser knowledge base"]];
+  if (known.length && families.includes(null)) guides.push([`${SITE}/blogs/knowledge`, "OneLaser knowledge base"]);
   const ready = [
     { icon: "location", title: "Prep your space", text: `Use a stable, level surface in a dry, well-ventilated room near a grounded 3-prong outlet that matches the machine's voltage.${cooling}` },
     { icon: "info", title: "Plan for the smoke", text: "Every OneLaser needs venting: run the exhaust hose outside, or use a fume extractor.", link: [`${SITE}/collections/fume-extractors`, "See fume extractors"] },
@@ -114,7 +149,7 @@ export function plan(lines = []) {
     { icon: "list-bulleted", title: "Read the setup guide", text: "From unboxing to your first project, step by step.", links: guides },
   ];
 
-  const warranty = families.length === 1 ? FAMILIES[families[0]].warranty : null;
+  const warranty = families.length === 1 && families[0] ? FAMILIES[families[0]].warranty : null;
   const help = {
     title: "Get help from a support engineer",
     text: "Questions about setup, focus or your first settings? Reach OneLaser's U.S.-based support engineers.",
@@ -125,5 +160,6 @@ export function plan(lines = []) {
     training: !hasTraining,
   };
 
-  return { title: "What happens next", lead: `${one ? `Your ${name} ships` : "Your machines ship"} by freight truck, not as a regular package. Here's what to expect.`, steps, inspect, ready, help };
+  const policy = region === "lower48" ? null : [`${SITE}/policies/shipping-policy`, "Shipping Policy"];
+  return { title: "What happens next", policy, lead: `${one ? `Your ${name} ships` : "Your machines ship"} by freight truck, not as a regular package. Here's what to expect.`, steps, inspect, ready, help };
 }

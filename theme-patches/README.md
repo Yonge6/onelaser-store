@@ -44,3 +44,6 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-11 `product.demo-host-detail.json` (XRF Gen2): the shipping FAQ answer now gives the live Shipping Policy's days,
   2–4 business days to process and 3–12 to deliver (it said 3–5 and 3–14). One sentence changed; `check-ship-days`
   compares it with SHIP_DAYS in src/data/shipping.js.
+- 2026-12-11 `cart-drawer.liquid`: the moved order note's `<details>` stops its "change" events
+  (`onchange="event.stopPropagation()"`), since inside `cart-drawer-items` the theme's quantity check read every change as
+  a quantity change and threw; the note itself saves on "input", which still reaches it.

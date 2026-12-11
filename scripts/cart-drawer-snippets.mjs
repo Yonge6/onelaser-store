@@ -14,7 +14,13 @@ const ICON = {
 export function cartSnippets(drawer, machines) {
   const { addOns, first, returns, process } = drawer;
   // each family's list: the rotary, LightBurn and training first (when the family has them), then the rest in order
-  const lists = Object.fromEntries(Object.entries(addOns).map(([fam, hs]) => [fam, [...first.filter((h) => hs.includes(h)), ...hs.filter((h) => !first.includes(h))]]));
+  // Not offered as a one-tap add next to a lone machine: the conveyor feeder needs the Base Boost riser installed first
+  // (its product page), so it is chosen on its page, not in the drawer.
+  const NEEDS_MORE = ["onelaser-automatic-conveyor-feeder"];
+  const lists = Object.fromEntries(Object.entries(addOns).map(([fam, all]) => {
+    const hs = all.filter((h) => !NEEDS_MORE.includes(h));
+    return [fam, [...first.filter((h) => hs.includes(h)), ...hs.filter((h) => !first.includes(h))]];
+  }));
   const byFamily = {};
   for (const [h, fam] of [...machines.map((m) => [m.handle, m.family]), ...Object.entries(drawer.machines)]) {
     if (!lists[fam]) throw new Error(`theme build: machine "${h}" is in family "${fam}", which has no add-on list in addOns (src/data/site.js).`);
@@ -53,7 +59,7 @@ ${when}
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       <li class="os26-cd-pair">
         <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
-        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}">Add</button>
+        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
       </li>
     {%- endfor -%}
   {%- endcapture -%}

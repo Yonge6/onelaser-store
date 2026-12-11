@@ -29,7 +29,7 @@ function useTrainingPrice(wanted) {
 }
 
 function Extension() {
-  const p = plan(shopify.lines.value);
+  const p = plan(shopify.lines.value, shopify.shippingAddress?.value);
   const price = useTrainingPrice(Boolean(p?.help.training));
   if (!p) return null;
   return (
@@ -53,6 +53,11 @@ function Timeline({ p }) {
     <s-section heading={p.title}>
       <s-stack gap="base">
         <s-text color="subdued">{p.lead}</s-text>
+        {p.policy ? (
+          <s-text color="subdued">
+            Delivery times depend on where it ships: see our <s-link href={p.policy[0]}>{p.policy[1]}</s-link>.
+          </s-text>
+        ) : null}
         {p.steps.map((s) => (
           <s-grid gridTemplateColumns="auto 1fr" columnGap="base" alignItems="start" key={s.title}>
             <Dot icon={s.icon} strong={s.done} />
