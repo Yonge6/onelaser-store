@@ -66,6 +66,8 @@ html:has(#tidio-chat):not(.os26-chat-in-assistant) .to-top { right: 24px; bottom
 /* Once the assistant has taken the chat over, the assistant pill takes the bubble's place in the corner (24px from the
    right, 52px from the bottom; on phones against the right edge, 12px up) and "back to top" sits right above it. */
 html.os26-chat-in-assistant .ai-pill { right: 24px; bottom: 52px; }
+/* while the chat window is open its own close button takes that corner: the pill and "back to top" step aside */
+html.os26-chat-showing .ai-pill, html.os26-chat-showing .to-top { visibility: hidden; }
 html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; height: 56px; }
 @media (max-width: 860px) {
   html.os26-chat-in-assistant .ai-pill { right: 3px; bottom: 12px; }

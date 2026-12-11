@@ -11,7 +11,7 @@ function setup() {
   ready = true;
   api.hide();
   document.documentElement.classList.add("os26-chat-in-assistant");
-  api.on("close", () => api.hide());
+  api.on("close", () => { api.hide(); document.documentElement.classList.remove("os26-chat-showing"); });
   api.on("messageFromOperator", () => showAndOpen(api));
 }
 /* Tidio's script may arrive before or after ours, and may be on the page before it is ready for commands. */
@@ -28,6 +28,7 @@ function isOpen() {
   return !!b && /\bchat-open\b/.test(b.className);
 }
 function showAndOpen(api) {
+  document.documentElement.classList.add("os26-chat-showing"); // the assistant pill steps aside meanwhile (shop.css)
   api.show();
   let tries = 0;
   const step = () => { if (isOpen() || tries++ > 20) return; api.open(); setTimeout(step, 150); };

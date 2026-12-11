@@ -10,7 +10,7 @@ import fs from "fs";
 const bad = [];
 const chat = fs.readFileSync("src/shopify/livechat.js", "utf8");
 if (!/api\.hide\(\)/.test(chat)) bad.push("src/shopify/livechat.js: Tidio's own bubble is no longer hidden (api.hide())");
-if (!/on\("close",\s*\(\)\s*=>\s*api\.hide\(\)\)/.test(chat)) bad.push('src/shopify/livechat.js: closing the chat no longer hides it again (api.on("close", () => api.hide()))');
+if (!/on\("close",\s*\(\)\s*=>\s*\{?\s*api\.hide\(\)/.test(chat)) bad.push('src/shopify/livechat.js: closing the chat no longer hides it again (api.on("close", () => api.hide()))');
 const file = process.argv[2] || "src/components/Assistant.jsx";
 const as = fs.readFileSync(file, "utf8");
 const askFn = (as.match(/const ask = \(q, typed = false\) => \{[\s\S]*?\n  \};/) || [""])[0];
