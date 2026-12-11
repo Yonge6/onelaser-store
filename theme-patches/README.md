@@ -13,3 +13,6 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-11 `product.demo-host-detail.json` (XRF Gen2): the review app's star badge under the title and its
   review widget under the FAQ are switched off (`"disabled": true`), as asked, and the review app's pop-up cards
   (an app embed on for the whole store) are hidden on this page only (block `os26_hide_review_popup`). Owner story videos stay.
+- Corners (asked: "圆角保持统一"): block `os26_gen2_corners` sets every big picture and card on this page to one size,
+  32px on computers and 24px on phones. The team sections each bring their own size, so a section added to this page later
+  must be added to that block's list. Not a build check: the sizes come from the team's sections on the store, not from this repo.
