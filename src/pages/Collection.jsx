@@ -142,8 +142,6 @@ export default function Collection({ handle, search, shop }) {
   const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
   const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
   const [sort, setSort] = useState("Recommended");
-  const [onlySale, setOnlySale] = useState(false);
-  const [onlyStock, setOnlyStock] = useState(false);
   const [pick, setPick] = useState({ job: [], size: [], budget: [], price: [], thick: [] });
   // "Largest piece" is one answer (tap again to clear); the other groups allow several
   const flip = (k, id) => setPick((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : k === "size" ? [id] : [...s[k], id] }));
@@ -156,16 +154,14 @@ export default function Collection({ handle, search, shop }) {
     if (!col) return [];
     let l = [...base];
     if (order) l.sort((a, b) => order.get(a.handle) - order.get(b.handle));
-    if (onlySale) l = l.filter((p) => p.compareAt);
-    if (onlyStock) l = l.filter((p) => p.available);
     // within a group: any of the ticked options; across groups: all of them
     const any = (opts, ids) => (p) => !ids.length || opts.some(([id, , f]) => ids.includes(id) && f(p));
     l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick));
     return SORTS[sort] ? [...l].sort(SORTS[sort]) : l;
-  }, [base, sort, onlySale, onlyStock, pick]);
+  }, [base, sort, pick]);
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
-  const reset = () => { setOnlySale(false); setOnlyStock(false); setPick({ job: [], size: [], budget: [], price: [], thick: [] }); };
-  const count = Number(onlySale) + Number(onlyStock) + Object.values(pick).reduce((n, ids) => n + ids.length, 0);
+  const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [] }); };
+  const count = Object.values(pick).reduce((n, ids) => n + ids.length, 0);
   const machinesHere = group[1] === "machines";
   const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
   // price and thickness: only the options that have products here, each with how many (in the collection, before other filters)
@@ -203,13 +199,7 @@ export default function Collection({ handle, search, shop }) {
           )}
           {priceOpts.length > 1 && <Group title={t("Price")}>{priceOpts}</Group>}
           {thickOpts.length > 0 && <Group title={t("Leather thickness")}>{thickOpts}</Group>}
-          <Group title={t("Offers")}>
-            <label><input type="checkbox" checked={onlySale} onChange={(e) => setOnlySale(e.target.checked)} /><span>{t("Sale")}</span></label>
-            <label><input type="checkbox" checked={onlyStock} onChange={(e) => setOnlyStock(e.target.checked)} /><span>{t("In stock")}</span></label>
-          </Group>
-          <Group title={t("Category")}>
-            {TREE.map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === group[1] ? "on" : ""}>{t(label)}</Link>)}
-          </Group>
+          {/* no "Offers" (sale, in stock) or "Category" (machines / accessories / materials) groups: the team took them out */}
           <Group title={group[0]}>
             {group[2].filter(real).map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>{t(label)}</Link>)}
           </Group>
