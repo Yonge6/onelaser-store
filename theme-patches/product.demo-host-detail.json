@@ -161,7 +161,7 @@
         "os26_gen2_corners": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<style>/* XRF Gen2: one corner size for every big picture and card (the team sections each use their own: 4, 8, 12, 16, 20, 24, 28, 32px) */ main{--os26-r:32px} @media (max-width:749px){main{--os26-r:24px}} main .product__media img,main .product-media-container,main [class*=\"__one_banner_column\"] .zoom-image,main [class*=\"__one_banner_column\"] .main-content-grid,main .main-content-grid,main .zoom-image,main .featured-media-video__card,main .Slide-introduction-auto .video-popup-trigger img,main .tech-showcase__banner-media,main .tech-showcase__card,main .tech-showcase__card-img,main .feature-block__image,main .product-card,main .detail-panel-left,main .detail-panel-right,main [class*=\"__one_material_showcase\"] .main-container-content,main .cmp-table-scroll,main .cmp-container,main .decision-card,main .one-block-inner{border-radius:var(--os26-r)!important} main .tech-showcase__card-media{border-radius:var(--os26-r) var(--os26-r) 0 0!important}</style>"
+            "custom_liquid": "<style>/* XRF Gen2: one corner size for every big picture and card (the team sections each use their own: 4, 8, 12, 16, 20, 24, 28, 32px) */ main{--os26-r:32px} @media (max-width:749px){main{--os26-r:24px}} main .product__media img,main .product-media-container,main [class*=\"__one_banner_column\"] .zoom-image,main [class*=\"__one_banner_column\"] .main-content-grid,main .main-content-grid,main .zoom-image,main .featured-media-video__card,main .Slide-introduction-auto .video-popup-trigger img,main .tech-showcase__banner-media,main .tech-showcase__card,main .tech-showcase__card-img,main .feature-block__image,main .product-card,main .detail-panel-left,main .detail-panel-right,main [class*=\"__one_material_showcase\"] .main-container-content,main .cmp-table-scroll,main .cmp-container,main .decision-card,main .one-block-inner{border-radius:var(--os26-r)!important} main .tech-showcase__card-media{border-radius:var(--os26-r) var(--os26-r) 0 0!important} main [class*=\"__one_grid_video_images\"] .zoom-image{border-radius:0!important}</style>"
           }
         }
       },
@@ -476,7 +476,8 @@
         "description_color": "#6b6b70",
         "note_color": "",
         "img_video_radius": "12px"
-      }
+      },
+      "disabled": true
     },
     "featured_media_video_tBRP8t": {
       "type": "featured-media-video",
@@ -541,7 +542,7 @@
             "subtitle": "PERFORMANCE TEST",
             "content": "<p>We tested a hobby laser against the OneLaser XRF</p>",
             "author": "OneLaser",
-            "video_tags": "01 / 05"
+            "video_tags": "02 / 06"
           }
         },
         "slide_introduction_imgs_bEidPR": {
@@ -552,7 +553,7 @@
             "subtitle": "LONG-TERM PERSPECTIVE",
             "content": "<p>\"I was wrong about OneLaser.\"</p>",
             "author": "Make or Break Shop",
-            "video_tags": "02 / 05"
+            "video_tags": "03 / 06"
           }
         },
         "slide_introduction_imgs_bRQgp7": {
@@ -563,7 +564,7 @@
             "subtitle": "INDEPENDENT HANDS-ON REVIEW",
             "content": "<p>Full XRF review</p>",
             "author": "The Louisiana Hobby Guy",
-            "video_tags": "03 / 05"
+            "video_tags": "04 / 06"
           }
         },
         "slide_introduction_imgs_EJaaRQ": {
@@ -574,7 +575,7 @@
             "subtitle": "COMPLETE BUYER OVERVIEW",
             "content": "<p>Before you buy the XRF</p>",
             "author": "Velf Creations",
-            "video_tags": "04 / 05"
+            "video_tags": "05 / 06"
           }
         },
         "slide_introduction_imgs_m4ijM3": {
@@ -585,11 +586,23 @@
             "subtitle": "CREATOR REVIEW",
             "content": "<p>Pro desktop laser at a budget price</p>",
             "author": "Make or Break Shop",
-            "video_tags": "05 / 05"
+            "video_tags": "06 / 06"
+          }
+        },
+        "slide_introduction_imgs_os26Film": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "",
+            "video_url": "shopify://files/videos/XRF Gen 2 Product Walkthrough v10_compressed.mp4",
+            "subtitle": "OFFICIAL XRF GEN2 FILM",
+            "content": "<p>Tour the XRF Gen2 desktop laser</p>",
+            "author": "OneLaser",
+            "video_tags": "01 / 06"
           }
         }
       },
       "block_order": [
+        "slide_introduction_imgs_os26Film",
         "slide_introduction_imgs_mwbQKE",
         "slide_introduction_imgs_bEidPR",
         "slide_introduction_imgs_bRQgp7",
@@ -794,7 +807,7 @@
           "type": "Banner-text",
           "settings": {
             "tab_title": "70W RF",
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power70WResult_EN_v2.webp",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_CapabilityPrecisionMain_EN_v2.webp",
             "svg_title": "",
             "subtitle": "70W RF · NEW POWERMAX",
             "title": "More headroom for demanding work.",
@@ -978,7 +991,8 @@
         "show_bottom_border": false,
         "border_radius_pc": 8,
         "border_radius_phone": 8
-      }
+      },
+      "disabled": true
     },
     "one_tab_feature_CVRTer": {
       "type": "one-tab-feature",
@@ -989,9 +1003,9 @@
             "tab_title": "Wood",
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SpeedMotionWood_EN_v3.webp",
             "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>",
-            "subtitle": "XRF Gen2 speed · Leadshine Motors",
-            "title": "XRF Gen2 control for detailed woodwork.",
-            "description": "Leadshine Motors and all-steel, Hydra-derived axes keep XRF Gen2 acrylic engraving and cutting fast and controlled.",
+            "subtitle": "Speed · Wood",
+            "title": "Finish detailed wood engraving sooner.",
+            "description": "Leadshine Motors and all-steel, Hydra-derived axes keep fast wood jobs under position control.",
             "stat_1_val": "1,200",
             "stat_1_label": "mm/s working speed",
             "stat_2_val": "True 3.5G",
@@ -1005,9 +1019,9 @@
             "tab_title": "Acrylic",
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SpeedMotionAcrylic_EN_v3.webp",
             "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
-            "subtitle": "FASTER RESPONSE",
-            "title": "Move faster without leaving quality behind.",
-            "description": "RF energy switches on and off quickly, helping XRF hold clean edges and consistent contrast through real engraving work at up to 1,200 mm/s.",
+            "subtitle": "Speed · Acrylic",
+            "title": "Speed through acrylic sign engraving.",
+            "description": "Fast moves stay under position control, so quick-turn acrylic sign jobs finish sooner.",
             "stat_1_val": "1,200",
             "stat_1_label": "mm/s working speed",
             "stat_2_val": "True 3.5G",
@@ -1021,9 +1035,9 @@
             "tab_title": "Slate",
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SpeedMotionSlate_EN_v3.webp",
             "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.26,90.4a108,108,0,0,1-177.63,114A108,108,0,0,1,195.41,43.63l20.1-20.11a12,12,0,0,1,17,17l-96,96a12,12,0,1,1-17-17l24-24a36,36,0,1,0,19.76,39.65,12,12,0,0,1,23.53,4.74,60,60,0,1,1-25.73-62L178.3,60.74a84,84,0,1,0,28.46,38,12,12,0,1,1,22.5-8.35Z\"></path></svg>",
-            "subtitle": "LONGER LIFESPAN",
-            "title": "Make more before the source needs attention.",
-            "description": "An air-cooled RF source rated for up to 30,000 hours keeps daily production simpler, with no water chiller and more time for the work makers want to ship.",
+            "subtitle": "Speed · Slate",
+            "title": "Save time on slate photos and text.",
+            "description": "Quick, controlled moves get slate photo and text engraving done sooner.",
             "stat_1_val": "1,200",
             "stat_1_label": "mm/s working speed",
             "stat_2_val": "True 3.5G",
@@ -1037,9 +1051,9 @@
             "tab_title": "Leather",
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SpeedMotionLeather_EN_v3.webp",
             "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M243.86,197.65l-14.25-120A20.06,20.06,0,0,0,209.67,60H179.83A52,52,0,0,0,76.17,60H46.33A20.06,20.06,0,0,0,26.39,77.65l-14.25,120A20,20,0,0,0,32.08,220H223.92a20,20,0,0,0,19.94-22.35ZM128,36a28,28,0,0,1,27.71,24H100.29A28,28,0,0,1,128,36ZM36.5,196,49.81,84H76v20a12,12,0,0,0,24,0V84h56v20a12,12,0,0,0,24,0V84h26.19L219.5,196Z\"></path></svg>",
-            "subtitle": "LONGER LIFESPAN",
-            "title": "Make more before the source needs attention.",
-            "description": "An air-cooled RF source rated for up to 30,000 hours keeps daily production simpler, with no water chiller and more time for the work makers want to ship.",
+            "subtitle": "Speed · Leather",
+            "title": "Keep leather batches moving.",
+            "description": "Fast acceleration between short marks keeps runs of patches, wallets and keychains on pace through the day.",
             "stat_1_val": "1,200",
             "stat_1_label": "mm/s working speed",
             "stat_2_val": "True 3.5G",
@@ -2242,6 +2256,27 @@
             "label": "Rotary / Fume Extractor / 2 in lens",
             "value": "Optional"
           }
+        },
+        "row_os26MgSw": {
+          "type": "row",
+          "settings": {
+            "label": "Lens swaps",
+            "value": "MagSwitch™ tool-free lens swaps"
+          }
+        },
+        "row_os26Path": {
+          "type": "row",
+          "settings": {
+            "label": "Optical path",
+            "value": "Three-mirror optical path"
+          }
+        },
+        "row_os26Expd": {
+          "type": "row",
+          "settings": {
+            "label": "Beam expander",
+            "value": "3× beam expander"
+          }
         }
       },
       "block_order": [
@@ -2273,6 +2308,9 @@
         "row_LUfjJJ",
         "group_8wXzaF",
         "row_ghNEJX",
+        "row_os26MgSw",
+        "row_os26Path",
+        "row_os26Expd",
         "row_jDARww",
         "row_cfNzCJ",
         "row_6LLdec",
