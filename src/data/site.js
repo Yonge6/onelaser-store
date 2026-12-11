@@ -320,6 +320,12 @@ export const addOns = {
   cobra: ["onelaser-industrial-chiller-for-hydra-laser-engraver", "multi-function-rotary-axis-57-motor", "piburn-omni-for-onelaser", "filtrabox-compact-x", ...common],
   hydra: ["multi-function-rotary-axis-57-motor", "piburn-omni-for-onelaser", "filtrabox-compact-x", "2-inch-focal-lens-laser-engraver", ...common],
 };
+/* The cart drawer's "Pairs well with it" (snippets/os26-cart-pairs.liquid, written by scripts/shopify-theme.mjs; after the
+   cart drawer design the user chose 2026-12-11): for each machine in the cart, its family's add-ons above, the rotary,
+   LightBurn and training first, then the rest; up to three that are in stock and not in the cart yet. Machines the
+   catalog does not list yet are named here with their family. Any other product of type "Laser" gets LightBurn and training. */
+export const DRAWER_FIRST = ["multi-function-rotary-axis-57-motor", "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];
+export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf" };
 
 
 /* ---------- Home, Insta360-style (2026-11-17) ---------- */

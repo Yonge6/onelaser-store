@@ -1,0 +1,8 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- if cart != empty -%}
+  {%- if additional_checkout_buttons -%}<div class="os26-cd-wallets additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+  <a class="os26-cd-view" href="{{ routes.cart_url }}">View cart</a>
+{%- endif -%}

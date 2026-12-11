@@ -1,0 +1,49 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- liquid
+  assign os26_want = ''
+  assign os26_have = ','
+  for item in cart.items
+    assign os26_have = os26_have | append: item.product.handle | append: ','
+    case item.product.handle
+    when 'onelaser-xrf-desktop-laser-machine', 'onelaser-xt-desktop-laser-machine', 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,onelaser-automatic-conveyor-feeder,filtrabox-micro'
+    when 'cobra-8-90w-co2-laser-engraver-cutter', 'cobra-10-100w-co2-laser-engraver-cutter', 'cobra-14-130w-co2-laser-engraver-cutter'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-industrial-chiller-for-hydra-laser-engraver,piburn-omni-for-onelaser,filtrabox-compact-x'
+    when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine', 'onelaser-hydra-9-laser-engraving-machine', 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,piburn-omni-for-onelaser,filtrabox-compact-x,2-inch-focal-lens-laser-engraver'
+    when 'vertigo-vertical-laser-engraver'
+      assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support,filtrabox-micro'
+    else
+      if item.product.type == 'Laser'
+        assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support'
+      endif
+    endcase
+  endfor
+  assign os26_list = os26_want | remove_first: ',' | split: ','
+  assign os26_seen = ','
+  assign os26_shown = 0
+-%}
+{%- if os26_want != blank -%}
+  {%- capture os26_items -%}
+    {%- for h in os26_list -%}
+      {%- if os26_shown >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign os26_key = h | prepend: ',' | append: ',' -%}
+      {%- if os26_have contains os26_key or os26_seen contains os26_key -%}{%- continue -%}{%- endif -%}
+      {%- assign os26_seen = os26_seen | append: h | append: ',' -%}
+      {%- assign p = all_products[h] -%}
+      {%- if p.id == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- assign os26_shown = os26_shown | plus: 1 -%}
+      <li class="os26-cd-pair">
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}">Add</button>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if os26_shown > 0 -%}
+    <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with it</p><ul role="list">{{ os26_items }}</ul></div>
+  {%- endif -%}
+{%- endif -%}

@@ -75,4 +75,38 @@ export function bridgeOldTheme(refresh) {
       } finally { drawing = false; }
     } catch { /* the drawer shows the cart the next time the page loads */ }
   });
+  drawerExtras();
+}
+
+/* The drawer's own additions (snippets/os26-cart-*.liquid, scripts/cart-drawer-snippets.mjs).
+   - Its heading says "Added to your cart" when it opens after an add (it is then filled by renderContents, whoever added:
+     the product page, the new menu, its own Add buttons) and "Your cart" when opened from the cart symbol.
+   - "Add" in its "Pairs well with it" list adds that item, and the drawer is redrawn as after any add from the new menu. */
+function drawerExtras() {
+  const d = drawer();
+  if (!d) return;
+  const mark = (on) => d.classList.toggle("os26-added", on);
+  const wrap = () => {
+    const own = d.renderContents;
+    if (typeof own !== "function" || own.os26) return;
+    const wrapped = function (state) { mark(true); return own.call(this, state); };
+    wrapped.os26 = true;
+    d.renderContents = wrapped;
+  };
+  wrap();
+  window.customElements?.whenDefined?.("cart-drawer").then(wrap);
+  document.addEventListener("click", (e) => { if (e.target.closest?.("#cart-icon-bubble")) mark(false); }, true);
+  d.addEventListener("click", async (e) => {
+    const b = e.target.closest?.("[data-os26-pair]");
+    if (!b || b.getAttribute("aria-busy") === "true") return;
+    const id = Number(b.dataset.os26Pair);
+    b.setAttribute("aria-busy", "true");
+    try {
+      const r = await fetch(`${window.Shopify?.routes?.root || "/"}cart/add.js`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: [{ id, quantity: 1 }] }) });
+      if (!r.ok) throw new Error(String(r.status));
+      document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { variantId: id } }));
+    } catch {
+      b.removeAttribute("aria-busy"); // the button can be pressed again; the store said no (sold out, limit)
+    }
+  });
 }

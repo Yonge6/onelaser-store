@@ -20,8 +20,10 @@ const shows = []; // what the drawer was told to show, in order ("open" = slid i
 const subs = []; // the old theme's "cart-update" listeners
 let publishWhileDrawing = false;
 const inner = { set innerHTML(v) { shows.push(["quiet", v]); } };
+const marks = []; // the drawer's heading: true = "Added to your cart", false = "Your cart" (oldtheme.js, drawerExtras)
 const drawer = {
-  classList: { remove() {} },
+  classList: { remove() {}, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
+  addEventListener() {},
   querySelector: () => null,
   renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
   getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
@@ -67,5 +69,9 @@ await run("an add after that is shown again", ["add", ["answer", 0, 3]], [["open
 await run("the theme announces a change while we fill the drawer: the newer answer still gets in", ["add", "add", ["answer", 0, 1], ["answer", 0, 2]], [["open", "1 in the cart"], ["open", "2 in the cart"]], { publish: true });
 await run("a popup of ours is open, the newer answer first: filled once, not opened", ["add", "add", ["answer", 1, 2], ["answer", 0, 1]], [["quiet", "2 in the cart"]], { popup: true });
 
+/* After an add the drawer opens with "Added to your cart" (its renderContents is wrapped to say so). */
+marks.length = 0; shows.length = 0; waiting.length = 0; publishWhileDrawing = false;
+onAdded({ detail: { variantId: 1 } }); await settle(); waiting.shift()(cartWith(1)); await settle();
+if (marks.at(-1) !== true) { console.error(`src/shopify/oldtheme.js: after an add the cart drawer must open with "Added to your cart" (marks ${JSON.stringify(marks)}). drawerExtras wraps the drawer's renderContents to set the class os26-added; keep that wrapper.`); process.exit(1); }
 if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
 console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

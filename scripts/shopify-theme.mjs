@@ -6,6 +6,7 @@ import postcss from "postcss";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
+import { cartSnippets } from "./cart-drawer-snippets.mjs";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -99,6 +100,10 @@ snip("os26-pre-home-regular", liquid(after.home));
 snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
 if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
 snip("os26-pre-footer", liquid(during.footer));
+/* The old theme's cart drawer gets the redesign's additions (scripts/cart-drawer-snippets.mjs; rendered from
+   snippets/cart-drawer.liquid, theme-patches/README.md). */
+const cartSnips = cartSnippets(during.drawer, JSON.parse(readFileSync("src/data/catalog.json", "utf8")).products.filter((p) => p.kind === "machine"));
+for (const [name, body] of Object.entries(cartSnips)) snip(name, body);
 
 /* Today's price on a card, printed by the theme. Same figures as the page script shows: the cheapest option in stock (price and
    compare-at price), and the monthly estimate from the one formula in src/lib.js (perMonth), passed here as a factor. */
@@ -118,7 +123,7 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
 /* Wording of the design preview that must not reach the store: demo notices, the written-quote form that the store does not
    have, and return promises the Refund Policy does not make. Checked in what the build produced (drawn pages and page script). */
 const BANNED = ["Design draft", "Email me a written quote", "Try it on real jobs first", "easy returns", "Easy Returns"];
-const shipped = [during, after].flatMap((d) => [d.home, d.header, d.headerHome, d.footer]).join("");
+const shipped = [during, after].flatMap((d) => [d.home, d.header, d.headerHome, d.footer]).join("") + Object.values(cartSnips).join("");
 const leaked = BANNED.filter((w) => shipped.includes(w));
 if (leaked.length) throw new Error(`theme build: the drawn pages still contain preview-only wording: ${leaked.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
 /* The page script too: what the assistant, popups and the finder say in the store (they are not drawn ahead of time).
