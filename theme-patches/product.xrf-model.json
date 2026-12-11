@@ -1,0 +1,2904 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "bfcm_super_deal": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% render 'bfcm-product-badge', product: product %}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_UPrL3a": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "bfcm_variant_offer": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% render 'xrf-bfcm-pdp', product: product, mode: 'offer', section_id: section.id %}"
+          }
+        },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "enabled": true,
+            "heading": "Shipping & delivery",
+            "mode": "auto",
+            "dispatch_hours": 24,
+            "dispatch_text": "Ships within [hours] hours.",
+            "transit_min": 5,
+            "transit_max": 7,
+            "transit_text": "Estimated transit: [min]–[max] business days after dispatch.",
+            "preorder_label": "Pre-order",
+            "preorder_date": "December 10, 2026",
+            "preorder_text": "Expected dispatch: [date].",
+            "preorder_pending": "Dispatch timing to be confirmed.",
+            "unavailable_text": "Currently unavailable. Dispatch timing will be confirmed when back in stock.",
+            "show_peak": true,
+            "peak_text": "Transit times are estimates. Peak-season delays may occur.",
+            "background": "#f8f9fd",
+            "border_color": "#e3e7ed",
+            "text_color": "#242424",
+            "accent_color": "#23804a"
+          }
+        },
+        "shipping_cost": {
+          "type": "shipping_cost",
+          "settings": {
+            "shipping_message": "",
+            "rate_mode": "fixed",
+            "rate_usd": 0
+          }
+        },
+        "inventory_xLhcf3": {
+          "type": "inventory",
+          "disabled": true,
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 10,
+            "show_inventory_quantity": true
+          }
+        },
+        "affirm_pay_over_time_messaging_product_block_DFxidK": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p class=\"affirm-as-low-as\" data-page-type=\"product\" data-amount=\"{{ product.selected_or_first_available_variant.price }}\" data-affirm-type=\"logo\" data-affirm-color=\"blue\"></p>"
+          }
+        },
+        "custom_text_iqzF89": {
+          "type": "custom_text",
+          "disabled": true,
+          "settings": {
+            "content": "",
+            "text_color": "#fb4616",
+            "text_size": 14,
+            "block_mt": 0,
+            "block_mb": 0
+          }
+        },
+        "custom_liquid_ErCUXw": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p id=\"financing-price\" class=\"fin__a\">\n    Financing For As Low As <span id=\"financing-price-value\">$83.86</span> /Mo.\n    <a href=\"https://www.clicklease.com/partner/onelaser\" target=\"_blank\">Apply Now</a>\n</p>"
+          }
+        },
+        "activities_top_ebiWiA": {
+          "type": "activities_top",
+          "disabled": true,
+          "settings": {
+            "activities_top": "<p>⚡ Fast, precise, built to perform.<br/>💰 Black Friday:  The best deal of 2025.<br/>🎁 Limited-time: Free Air Assist included!</p>",
+            "show_view_more_btn": false,
+            "limit_text": 5,
+            "block_background": "",
+            "block_color": ""
+          }
+        },
+        "countdown_nMJbjE": {
+          "type": "countdown",
+          "disabled": true,
+          "settings": {
+            "title": "Sale Ends Soon",
+            "count_down_end_date": "20250818",
+            "count_down_end_time": "15:00:00",
+            "section_background": "#bbe3f0",
+            "section_time_content_bg": "#ffffff",
+            "section_text_color": "#ffffff",
+            "section_time_content_color": "#bbe3f0",
+            "time_zones": "cn"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_custom_btns": true,
+            "cus_bts_background": "",
+            "cus_bts_color": "",
+            "padding_top": 10,
+            "padding_left": 15,
+            "border_radius": 15,
+            "cus_text": "",
+            "cus_link": "shopify://pages/sales-consultation",
+            "activities": "",
+            "show_international_inquiry": false,
+            "international_link": "https://docs.google.com/forms/d/1UotEghfMnTtU7YgVLRO6twHxFOZDHIkqDHPRZsqLPfY/edit"
+          }
+        },
+        "selleasy_lb_upsell_addon_block_XYBJKb": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-addon-block/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "activities_top_wjD4wb": {
+          "type": "activities_top",
+          "settings": {
+            "activities_top": "<ul><li><strong>$2 Daily Cost, 6-Year Durability</strong>: Outlasts competitors by 3x (6+ years with 12h/day use). Daily cost? Under $2. Built for long-term savings, not short-term replacement.</li><li><strong>38W RF Metal Tube</strong>: Provides cutting power equivalent to a 60W glass tube, ensuring efficient cutting and engraving. With a lifespan of 30,000 hours (10 times longer than CO₂ tubes), it reduces replacement costs and downtime, maximizing your investment.</li><li><strong>1200mm/s Speed & 3G Acceleration</strong>:   Significantly boosts work efficiency, completing tasks up to 10 times faster than competitors. Ideal for high-volume production, helping you meet tight deadlines and increase output.</li><li><strong>Air-Cooled System</strong>: No more concerns about water leakage or freezing, ensuring hassle-free use.</li><li><strong>Laser Class 1</strong>: Ensures a safe operating environment, minimizing risks during operation. Suitable for various workspaces, including studios, workshops, and educational institutions.</li></ul>",
+            "show_view_more_btn": true,
+            "limit_text": 5,
+            "block_background": "",
+            "block_color": ""
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_text_y4VULL": {
+          "type": "variant_text",
+          "settings": {}
+        },
+        "custom_liquid_bJXF4D": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<div class=\"pro_footer__payment\">\n          <p>Safe & Secure Checkout</p>\n            <ul class=\"list list-payment\" role=\"list\">\n              {%- for type in shop.enabled_payment_types -%}\n                <li class=\"list-payment__item\">\n                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}\n                </li>\n              {%- endfor -%}\n            </ul>\n          </div>"
+          }
+        },
+        "checkout_list_eUkMi4": {
+          "type": "checkout_list",
+          "settings": {}
+        },
+        "activities_HJCL8U": {
+          "type": "activities",
+          "disabled": true,
+          "settings": {
+            "activities": "<p><a href=\"https://www.1laser.com/products/onelaser-online-machine-guidance\" target=\"_blank\" title=\"https://www.1laser.com/products/onelaser-online-machine-guidance\"><strong>Unlock FREE ONELASER Online Technical Support & Training</strong></a></p>"
+          }
+        },
+        "complementary_aVhrRF": {
+          "type": "complementary",
+          "disabled": true,
+          "settings": {
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": false,
+            "icon": "none",
+            "product_list_limit": 10,
+            "products_per_page": 3,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
+        "os26_rf_note": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'os26-rf-note' %}"
+          }
+        }
+      },
+      "block_order": [
+        "bfcm_super_deal",
+        "title",
+        "judge_me_reviews_preview_badge_UPrL3a",
+        "price",
+        "bfcm_variant_offer",
+        "delivery_estimate",
+        "shipping_cost",
+        "inventory_xLhcf3",
+        "affirm_pay_over_time_messaging_product_block_DFxidK",
+        "custom_text_iqzF89",
+        "custom_liquid_ErCUXw",
+        "activities_top_ebiWiA",
+        "countdown_nMJbjE",
+        "variant_picker",
+        "os26_rf_note",
+        "buy_buttons",
+        "selleasy_lb_upsell_addon_block_XYBJKb",
+        "quantity_selector",
+        "activities_top_wjD4wb",
+        "description",
+        "variant_text_y4VULL",
+        "custom_liquid_bJXF4D",
+        "checkout_list_eUkMi4",
+        "activities_HJCL8U",
+        "complementary_aVhrRF"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-2",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "cus_text_1": "📞Book A Free Call →",
+        "cus_link_1": "shopify://pages/sales-consultation",
+        "cus_link_background": "#fff0ec",
+        "cus_text_color": "#e7310e",
+        "cus_text_2": "Join Facebook Group →",
+        "cus_link_2": "https://www.facebook.com/groups/onelaserofficial",
+        "cus_link2_background": "#ecf7ff",
+        "cus_text2_color": "#2ea9f8",
+        "show_lins_icont": false,
+        "icon1": "shopify://shop_images/1_fafcdbc6-6f27-4489-ab1a-ae100646b1cb.png",
+        "tcvx1": "<p><a href=\"https://www.1laser.com/pages/laser-engraving-community\" target=\"_blank\" title=\"https://www.1laser.com/pages/laser-engraving-community\">Join Our Maker Community</a></p>",
+        "icon2": "shopify://shop_images/support.png",
+        "tcvx2": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\">100% U.S.-Based Engineers &nbsp;with Lifetime Support</a></p>",
+        "tcvx3": "",
+        "icon4": "shopify://shop_images/warranty.png",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.\">3/2/1-Year Limited Warranty</a></p>",
+        "tcvx5": "",
+        "icon6": "shopify://shop_images/engineered_in_USA.png",
+        "tcvx6": "<p>Designed, Engineered, and Perfected in the USA!</p>",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_tag": false,
+        "customer_text_show_tags": "Summer Mega Sale",
+        "show_extra_tag": false,
+        "show_financing": true,
+        "show_origin_size": false,
+        "product_name_tag": "",
+        "event_main_title": "March Madness ONELASER Deals – Save up to $4,000!",
+        "event_sub_title": "",
+        "event_text": "",
+        "shop_url": "",
+        "terms_text": "<p>Upgrade to smarter laser solutions with savings up to $4,000+!</p>",
+        "change_add_btn_name": "",
+        "just_show_shoppay": false,
+        "more_loan_text": "More Financing Options",
+        "more_loan_btn_text": "Click here",
+        "more_loan_btn_url": "shopify://pages/financing",
+        "switch_section": false,
+        "switch_section_id": ""
+      }
+    },
+    "sticky_tab_nav_cc3hXD": {
+      "type": "sticky-tab-nav",
+      "blocks": {
+        "tab_xcVfxK": {
+          "type": "tab",
+          "settings": {
+            "title": "Why XRF",
+            "target_id": "lasers"
+          }
+        },
+        "tab_8piqFg": {
+          "type": "tab",
+          "settings": {
+            "title": "Features",
+            "target_id": "Features"
+          }
+        },
+        "tab_t44yCj": {
+          "type": "tab",
+          "settings": {
+            "title": "ROI & Materials",
+            "target_id": "ROI & Materials"
+          }
+        },
+        "tab_RapErT": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
+          }
+        },
+        "tab_cC3pmw": {
+          "type": "tab",
+          "settings": {
+            "title": "Compare",
+            "target_id": "Compare"
+          }
+        },
+        "tab_HHFReJ": {
+          "type": "tab",
+          "settings": {
+            "title": "Reviews",
+            "target_id": "Reviews"
+          }
+        },
+        "tab_fHYEnw": {
+          "type": "tab",
+          "settings": {
+            "title": "FAQ & Support",
+            "target_id": "FAQS"
+          }
+        }
+      },
+      "block_order": [
+        "tab_xcVfxK",
+        "tab_8piqFg",
+        "tab_t44yCj",
+        "tab_RapErT",
+        "tab_cC3pmw",
+        "tab_HHFReJ",
+        "tab_fHYEnw"
+      ],
+      "name": "Sticky Tab Nav",
+      "settings": {
+        "trigger_target_id": "lasers",
+        "header_offset": 72,
+        "header_offset_phone": 60,
+        "bg_color": "#f3f3f3",
+        "text_color": "#7d7d7d",
+        "active_color": "#ff3b00"
+      }
+    },
+    "sticky_anchor_features_g8KiXL": {
+      "type": "sticky-anchor-features",
+      "blocks": {
+        "tab_YHJNQm": {
+          "type": "tab",
+          "settings": {
+            "title": "RF Precision",
+            "target_id": "RF Precision"
+          }
+        },
+        "tab_YCxHTe": {
+          "type": "tab",
+          "settings": {
+            "title": "Speed & Motion",
+            "target_id": "Speed & Motion"
+          }
+        },
+        "tab_KVriiC": {
+          "type": "tab",
+          "settings": {
+            "title": "Smart Workflow",
+            "target_id": "Smart Workflow"
+          }
+        },
+        "tab_beebTX": {
+          "type": "tab",
+          "settings": {
+            "title": "Business Expansion",
+            "target_id": "Business"
+          }
+        },
+        "tab_EDrjVf": {
+          "type": "tab",
+          "disabled": true,
+          "settings": {
+            "title": "Reliability & Safety",
+            "target_id": "Reliability & Safety"
+          }
+        },
+        "tab_hEE8Dc": {
+          "type": "tab",
+          "settings": {
+            "title": "Software",
+            "target_id": "Software"
+          }
+        }
+      },
+      "block_order": [
+        "tab_YHJNQm",
+        "tab_YCxHTe",
+        "tab_KVriiC",
+        "tab_beebTX",
+        "tab_EDrjVf",
+        "tab_hEE8Dc"
+      ],
+      "name": "sticky-anchor-features",
+      "settings": {
+        "left_offset": 40,
+        "sidebar_width": 200,
+        "header_offset": 300,
+        "mobile_offset_top": 105,
+        "bg_color": "rgba(0,0,0,0)",
+        "bg_color_phone": "#ffffff",
+        "line_color": "#e0e0e0",
+        "text_color": "#000000",
+        "active_color": "#e7310e"
+      }
+    },
+    "one_grid_video_images_eWxBfz": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "lasers",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/1_ab685384-33fe-4710-ba29-be8fa527777f.webp",
+        "image_phone": "shopify://shop_images/1_ab685384-33fe-4710-ba29-be8fa527777f.webp",
+        "section_width": "overall-width",
+        "max_width": 1280,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 30,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "",
+        "subcolor_heading": "",
+        "color_heading": "",
+        "color_heading_bold": "",
+        "color_descript": "",
+        "block_color_heading": "",
+        "block_color_descript": "",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "featured_media_video_UfHUVk": {
+      "type": "featured-media-video",
+      "blocks": {
+        "badge_E6YfJL": {
+          "type": "badge",
+          "settings": {
+            "label": "As Seen on TV"
+          }
+        },
+        "badge_agNJyC": {
+          "type": "badge",
+          "settings": {
+            "label": "FOX & Friends Weekend"
+          }
+        }
+      },
+      "block_order": [
+        "badge_E6YfJL",
+        "badge_agNJyC"
+      ],
+      "name": "Featured Media Video",
+      "settings": {
+        "section_id": "Features",
+        "subheading": "AS SEEN ON TV",
+        "heading": "Featured on FOX & Friends Weekend.",
+        "description": "Discover why OneLaser was featured as a standout tool for makers, creators and small businesses.",
+        "cover_image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_FoxFriendsOneLaserHD_EN_v3.webp",
+        "video_url": "https://www.youtube.com/watch?v=8tn7O69iCnQ",
+        "video_tag_label": "FOX & FRIENDS WEEKEND · VIDEO",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left": 30,
+        "padding_right": 30,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 10,
+        "padding_right_m": 10,
+        "background": "",
+        "subtitle_color": "#E7310E",
+        "title_color": "#000000",
+        "desc_color": "#6b6b70",
+        "btns_background": "#f5f5f7",
+        "btns_color": "#000000",
+        "subtitle_size": 12,
+        "ph_subtitle_size": 12,
+        "title_size": 48,
+        "ph_title_size": 32,
+        "desc_size": 16,
+        "ph_desc_size": 14
+      }
+    },
+    "slide_introduction_imgs_FfiPiE": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "slide_introduction_imgs_FiBWJt": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
+            "video_imgs": "shopify://shop_images/02-performance-test-r5m8As2oOJ4.jpg",
+            "subtitle": "PERFORMANCE TEST",
+            "content": "<p>We tested a hobby laser against the OneLaser XRF</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "01 / 05"
+          }
+        },
+        "slide_introduction_imgs_NycU9f": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=jNaj50MkKiE",
+            "video_imgs": "shopify://shop_images/03-long-term-perspective-jNaj50MkKiE.jpg",
+            "subtitle": "LONG-TERM PERSPECTIVE",
+            "content": "<p>\"I was wrong about OneLaser.\"</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "02 / 05"
+          }
+        },
+        "slide_introduction_imgs_prEcBm": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=87PrP4Vigzo&t=1s",
+            "video_imgs": "shopify://shop_images/05-before-you-buy-87PrP4Vigzo.jpg",
+            "subtitle": "COMPLETE BUYER OVERVIEW",
+            "content": "<p>Before you buy the XRF</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Velf Creations",
+            "video_tags": "03 / 05"
+          }
+        },
+        "slide_introduction_imgs_kzmwJ4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
+            "video_imgs": "shopify://shop_images/04-full-xrf-review-hwtVOBUCGxw.jpg",
+            "subtitle": "INDEPENDENT HANDS-ON REVIEW",
+            "content": "<p>Full XRF review</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Louisiana Hobby Guy",
+            "video_tags": "04 / 05"
+          }
+        },
+        "slide_introduction_imgs_dTXTtC": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=zHtW_nGm19U",
+            "video_imgs": "shopify://shop_images/06-creator-review-zHtW_nGm19U.jpg",
+            "subtitle": "XRF FULL OVERVIEW",
+            "content": "<p>What You Need to Know Before Buying!</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "05 / 05"
+          }
+        }
+      },
+      "block_order": [
+        "slide_introduction_imgs_FiBWJt",
+        "slide_introduction_imgs_NycU9f",
+        "slide_introduction_imgs_prEcBm",
+        "slide_introduction_imgs_kzmwJ4",
+        "slide_introduction_imgs_dTXTtC"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p>INDUSTRY & MEDIA VALIDATION</p>",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "Why professionals take XRF seriously.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Start with independent hands-on evaluations and performance testing from experienced laser reviewers.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": false,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
+      }
+    },
+    "one_tab_feature_tkerVA": {
+      "type": "one-tab-feature",
+      "blocks": {
+        "banner_text_6mKac4": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Cleaner Detail",
+            "tab_note": "",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFDetailProof_EN_v3.webp",
+            "svg_title": "",
+            "subtitle": "CLEANER DETAIL",
+            "title": "Keep small details sharp—not scorched.",
+            "description": "Fine RF pulse control reduces overburn around small text, logos, photos and linework, so every finished piece looks closer to the design on screen.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "Up to 30,000 hours · Air-cooled"
+          }
+        },
+        "banner_text_KREt8D": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Faster Response",
+            "tab_note": "",
+            "image": "shopify://shop_images/ChatGPT_Image_2026_8_4_17_53_03_1_1.jpg",
+            "svg_title": "",
+            "subtitle": "FASTER RESPONSE",
+            "title": "Move faster without leaving quality behind.",
+            "description": "RF energy switches on and off quickly, helping XRF hold clean edges and consistent contrast through real engraving work at up to 1,200 mm/s.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "1,200 mm/s · True 3G"
+          }
+        },
+        "banner_text_pLnTde": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Longer Lifespan",
+            "tab_note": "",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_RFLongerLifespan_EN_v3.webp",
+            "svg_title": "",
+            "subtitle": "LONGER LIFESPAN",
+            "title": "Make more before the source needs attention.",
+            "description": "An air-cooled RF source rated for up to 30,000 hours keeps daily production simpler, with no water chiller and more time for the work makers want to ship.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "Up to 30,000 hours · Air-cooled"
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_6mKac4",
+        "banner_text_KREt8D",
+        "banner_text_pLnTde"
+      ],
+      "name": "one-tab-feature",
+      "settings": {
+        "section_id": "RF Precision",
+        "subtitle": "WHY RF TUBE",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "<p>Why makers choose RF tube.</p>",
+        "description": "Cleaner detail, faster response, and up to 30,000 hours of source life—built for products worth making and selling.",
+        "text_row": "left",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "section_background": "#f5f5f7",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#e7310e",
+        "color_descript": "#666666",
+        "tab_bg_color": "#ebebeb",
+        "tab_text_color": "#666666",
+        "tab_active_bg": "#ffffff",
+        "tab_active_text": "#000000",
+        "card_background": "#ffffff",
+        "ft_card_background": "#ffffff",
+        "block_color_subtitle": "#e7310e",
+        "block_color_heading": "#000000",
+        "block_color_descript": "#666666",
+        "svg_title_1": "",
+        "feature_1_title": "",
+        "feature_1_desc": "",
+        "svg_title_2": "",
+        "feature_2_title": "",
+        "feature_2_desc": "",
+        "show_padding": false,
+        "max_width_header": 600,
+        "columns_pc": 3,
+        "columns_mb": 3,
+        "extra_row_gap_pc": 36,
+        "extra_row_gap_tablet": 36,
+        "extra_row_gap_mobile": 32
+      }
+    },
+    "one_tab_feature_Yr7Mkq": {
+      "type": "one-tab-feature",
+      "blocks": {
+        "banner_text_Ubex7a": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "38W RF",
+            "tab_note": "",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power38WResult_EN_v2.webp",
+            "svg_title": "",
+            "subtitle": "38W RF · FINE DETAIL",
+            "title": "Fine detail for everyday production.",
+            "description": "A precise RF source for photography, fine text, personalization and balanced daily output.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "2,000 DPI detail · Air-cooled · Up to 30,000 hours"
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_Ubex7a"
+      ],
+      "name": "one-tab-feature",
+      "settings": {
+        "section_id": "",
+        "subtitle": "38W RF METAL TUBE",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "<p>Professional RF Precision in a Desktop-Class Laser</p>",
+        "description": "The XRF delivers the precision and consistency of RF laser technology through a 38W metal tube. Its finely focused beam produces crisp details, smooth grayscale transitions, and highly detailed engraving with consistent performance from project to project.",
+        "text_row": "left",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "section_background": "#f5f5f7",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#e7310e",
+        "color_descript": "#666666",
+        "tab_bg_color": "#ebebeb",
+        "tab_text_color": "#666666",
+        "tab_active_bg": "#ffffff",
+        "tab_active_text": "#000000",
+        "card_background": "#ffffff",
+        "ft_card_background": "#ffffff",
+        "block_color_subtitle": "#e7310e",
+        "block_color_heading": "#000000",
+        "block_color_descript": "#666666",
+        "svg_title_1": "",
+        "feature_1_title": "",
+        "feature_1_desc": "",
+        "svg_title_2": "",
+        "feature_2_title": "",
+        "feature_2_desc": "",
+        "show_padding": false,
+        "max_width_header": 360,
+        "columns_pc": 1,
+        "columns_mb": 1,
+        "extra_row_gap_pc": 36,
+        "extra_row_gap_tablet": 36,
+        "extra_row_gap_mobile": 32
+      }
+    },
+    "one_banner_column_rcTPLH": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_pfdngc": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_CapabilityPrecisionMain_EN_v2.webp",
+            "image_phone": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_CapabilityPrecisionMain_EN_v2.webp",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        },
+        "spec_item_YwfGRB": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M212,56a28,28,0,1,0,28,28A28,28,0,0,0,212,56Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,96Zm-84,57V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,120,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,96,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,120,232Z\"></path></svg>",
+            "title": "Air-cooled",
+            "subtitle": "No water chiller"
+          }
+        },
+        "spec_item_JNVfUj": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z\"></path></svg>",
+            "title": "≤ 0.01 mm",
+            "subtitle": "Repeat positioning"
+          }
+        },
+        "spec_item_LazL7F": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM188,167l-56,32a8,8,0,0,1-7.94,0L68,167A8,8,0,0,1,64,160V96a8,8,0,0,1,4-7l56-32a8,8,0,0,1,7.94,0l56,32a8,8,0,0,1,4,7v64A8,8,0,0,1,188,167ZM88.12,96,128,118.79,167.88,96,128,73.21ZM80,155.36l40,22.85V132.64L80,109.79Zm96,0V109.79l-40,22.85v45.57Z\"></path></svg>",
+            "title": "2.5 in",
+            "subtitle": "Standard focal lens"
+          }
+        },
+        "spec_item_tfcHWQ": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"></path></svg>",
+            "title": "38W",
+            "subtitle": "RF laser source"
+          }
+        },
+        "builtin_item_XnbmGr": {
+          "type": "builtin_item",
+          "settings": {
+            "text": "MagSwitch™ tool-free lens swaps"
+          }
+        },
+        "builtin_item_LCGwR4": {
+          "type": "builtin_item",
+          "settings": {
+            "text": "Optional 2 in lens"
+          }
+        },
+        "builtin_item_jNfXHT": {
+          "type": "builtin_item",
+          "settings": {
+            "text": "Three-mirror optical path"
+          }
+        },
+        "builtin_item_FNaX66": {
+          "type": "builtin_item",
+          "settings": {
+            "text": "3× beam expander"
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_pfdngc",
+        "spec_item_YwfGRB",
+        "spec_item_JNVfUj",
+        "spec_item_LazL7F",
+        "spec_item_tfcHWQ",
+        "builtin_item_XnbmGr",
+        "builtin_item_LCGwR4",
+        "builtin_item_jNfXHT",
+        "builtin_item_FNaX66"
+      ],
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p>RF PRECISION</p>",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "<p>More detail. More precision. More possibilities.</p>",
+        "title_size": 48,
+        "title_phone_size": 32,
+        "description": "The XRF delivers professional-grade performance with a 38W RF tube engineered for precision and consistency. Its finely focused beam produces ultra-high-DPI engraving, sharper grayscale, crisp fine details, and stunning 3D relief—bringing your most intricate designs to life without sacrificing speed.",
+        "description_text": "",
+        "descript_size": 16,
+        "descript_phone_size": 15,
+        "footnote": "",
+        "text_row": "left",
+        "section_width": "maximum-width",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 40,
+        "padding_textm": 12,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#e7310e",
+        "section_background": "#ffffff",
+        "subcolor_heading": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "#ececef",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 32,
+        "border_radius_phone": 24
+      }
+    },
+    "one_tab_feature_66ePpd": {
+      "type": "one-tab-feature",
+      "blocks": {
+        "banner_text_bDfCU8": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Wood",
+            "tab_note": "",
+            "image": "shopify://shop_images/Speed_Motion-wood.webp",
+            "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>",
+            "subtitle": "XRF speed · Leadshine Motors",
+            "title": "XRF control for  detailed woodwork.",
+            "description": "Leadshine motors keep the XRF toolpath on course through detailed engraving and repeatable passes on wood.",
+            "stat_1_val": "1,200",
+            "stat_1_label": "mm/s working speed",
+            "stat_2_val": "True 3G",
+            "stat_2_label": "Working acceleration",
+            "footer_note": ""
+          }
+        },
+        "banner_text_P9YYwy": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Acrylic",
+            "tab_note": "",
+            "image": "shopify://shop_images/Speed_Motion-acrylic.webp",
+            "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "subtitle": "XRF speed · Leadshine Motors",
+            "title": "XRF speed for acrylic work.",
+            "description": "Leadshine Motors and all-steel, Hydra-derived axes keep XRF acrylic engraving and cutting fast and controlled.",
+            "stat_1_val": "1,200",
+            "stat_1_label": "mm/s working speed",
+            "stat_2_val": "True 3G",
+            "stat_2_label": "Working acceleration",
+            "footer_note": ""
+          }
+        },
+        "banner_text_YeDgLm": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Slate",
+            "tab_note": "",
+            "image": "shopify://shop_images/Speed_Motion-slate.webp",
+            "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.26,90.4a108,108,0,0,1-177.63,114A108,108,0,0,1,195.41,43.63l20.1-20.11a12,12,0,0,1,17,17l-96,96a12,12,0,1,1-17-17l24-24a36,36,0,1,0,19.76,39.65,12,12,0,0,1,23.53,4.74,60,60,0,1,1-25.73-62L178.3,60.74a84,84,0,1,0,28.46,38,12,12,0,1,1,22.5-8.35Z\"></path></svg>",
+            "subtitle": "XRF speed · Leadshine Motors",
+            "title": "XRF motion for crisp slate detail.",
+            "description": "Leadshine motors keep the XRF path on course while the RF source marks detailed slate surfaces.",
+            "stat_1_val": "1,200",
+            "stat_1_label": "mm/s working speed",
+            "stat_2_val": "True 3G",
+            "stat_2_label": "Working acceleration",
+            "footer_note": ""
+          }
+        },
+        "banner_text_PqXt4N": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Leather",
+            "tab_note": "",
+            "image": "shopify://shop_images/Speed_Motion-leather.webp",
+            "svg_title": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M243.86,197.65l-14.25-120A20.06,20.06,0,0,0,209.67,60H179.83A52,52,0,0,0,76.17,60H46.33A20.06,20.06,0,0,0,26.39,77.65l-14.25,120A20,20,0,0,0,32.08,220H223.92a20,20,0,0,0,19.94-22.35ZM128,36a28,28,0,0,1,27.71,24H100.29A28,28,0,0,1,128,36ZM36.5,196,49.81,84H76v20a12,12,0,0,0,24,0V84h56v20a12,12,0,0,0,24,0V84h26.19L219.5,196Z\"></path></svg>",
+            "subtitle": "XRF speed · Leadshine Motors",
+            "title": "XRF speed for personalized leather.",
+            "description": "Leadshine Motors and a 20% lighter laser head keep XRF leather engraving and cutting responsive across personalized runs.",
+            "stat_1_val": "1,200",
+            "stat_1_label": "mm/s working speed",
+            "stat_2_val": "True 3G",
+            "stat_2_label": "Working acceleration",
+            "footer_note": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_bDfCU8",
+        "banner_text_P9YYwy",
+        "banner_text_YeDgLm",
+        "banner_text_PqXt4N"
+      ],
+      "name": "one-tab-feature",
+      "settings": {
+        "section_id": "Speed & Motion",
+        "subtitle": "Speed & Motion",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "<p>Turn speed into finished output.</p>",
+        "description": "High-speed Leadshine Motors and all-steel, Hydra-derived axes keep the XRF fast, precise, and under control.",
+        "text_row": "left",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "section_background": "#ffffff",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#e7310e",
+        "color_descript": "#666666",
+        "tab_bg_color": "#e2e2e7",
+        "tab_text_color": "#666666",
+        "tab_active_bg": "#ffffff",
+        "tab_active_text": "#000000",
+        "card_background": "#ffffff",
+        "ft_card_background": "#f5f5f7",
+        "block_color_subtitle": "#e7310e",
+        "block_color_heading": "#000000",
+        "block_color_descript": "#666666",
+        "svg_title_1": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" fill=\"#e7310e\" viewbox=\"0 0 256 256\"><path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"></path></svg>",
+        "feature_1_title": "High speed with its own feedback loop",
+        "feature_1_desc": "Leadshine motors monitor position while all-steel, Hydra-derived axes carry the toolpath.",
+        "svg_title_2": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"28\" height=\"28\" fill=\"#e7310e\" viewbox=\"0 0 256 256\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+        "feature_2_title": "20% lighter laser head",
+        "feature_2_desc": "The lighter head reduces moving mass across the XRF motion platform for smoother, more stable motion.",
+        "show_padding": true,
+        "max_width_header": 600,
+        "columns_pc": 4,
+        "columns_mb": 4,
+        "extra_row_gap_pc": 36,
+        "extra_row_gap_tablet": 36,
+        "extra_row_gap_mobile": 32
+      }
+    },
+    "product_tech_features_grLwkz": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_QHtUjf": {
+          "type": "badge",
+          "settings": {
+            "label": "Sub-1 mW RedDot™ alignment"
+          }
+        },
+        "badge_gRkr9V": {
+          "type": "badge",
+          "settings": {
+            "label": "Real-time status and alerts"
+          }
+        },
+        "badge_ybEzPi": {
+          "type": "badge",
+          "settings": {
+            "label": "Remote operation and monitoring"
+          }
+        },
+        "banner_tag_q3QPFe": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "5MP Camera"
+          }
+        },
+        "banner_tag_AbHQNt": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Precise Alignment"
+          }
+        },
+        "banner_tag_QNrwwt": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Less Guesswork"
+          }
+        },
+        "feature_card_8UNmtt": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.jpg",
+            "title": "Precision in every position.",
+            "text": "The 12MP high-precision camera gives you a clear view of your material, making it easier to position artwork accurately and get the placement right before engraving."
+          }
+        },
+        "feature_card_dmQbHT": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowControlMachine_EN_v2.webp",
+            "title": "\"One\" Touch of Innovation.",
+            "text": "More than just a control panel — the intuitive OneLaser touchscreen puts machine controls, parameter adjustments, and real-time status information right at your fingertips."
+          }
+        },
+        "spec_item_hEryXF": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z\"></path></svg>",
+            "value": "12MP",
+            "label": "Top-cover camera · XFocus™ autofocus"
+          }
+        },
+        "spec_item_bncBCf": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z\"></path></svg>",
+            "value": "Touchscreen",
+            "label": "Direct machine control"
+          }
+        },
+        "spec_item_34KtHn": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M140,204a12,12,0,1,1-12-12A12,12,0,0,1,140,204ZM237.08,87A172,172,0,0,0,18.92,87,8,8,0,0,0,29.08,99.37a156,156,0,0,1,197.84,0A8,8,0,0,0,237.08,87ZM205,122.77a124,124,0,0,0-153.94,0A8,8,0,0,0,61,135.31a108,108,0,0,1,134.06,0,8,8,0,0,0,11.24-1.3A8,8,0,0,0,205,122.77Zm-32.26,35.76a76.05,76.05,0,0,0-89.42,0,8,8,0,0,0,9.42,12.94,60,60,0,0,1,70.58,0,8,8,0,1,0,9.42-12.94Z\"></path></svg>",
+            "value": "3 ways",
+            "label": "Wi-Fi / USB / Ethernet"
+          }
+        },
+        "spec_item_F3a6L3": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"></path></svg>",
+            "value": "Resume",
+            "label": "After power returns"
+          }
+        }
+      },
+      "block_order": [
+        "badge_QHtUjf",
+        "badge_gRkr9V",
+        "badge_ybEzPi",
+        "banner_tag_q3QPFe",
+        "banner_tag_AbHQNt",
+        "banner_tag_QNrwwt",
+        "feature_card_8UNmtt",
+        "feature_card_dmQbHT",
+        "spec_item_hEryXF",
+        "spec_item_bncBCf",
+        "spec_item_34KtHn",
+        "spec_item_F3a6L3"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Smart Workflow",
+        "subheading": "Smart Workflow",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Make every setup decision clearer.",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "Vision, autofocus and direct machine control reduce the guesswork between an idea and a finished job.",
+        "banner_title": "See it. Position it. Engrave it.",
+        "banner_desc": "The XRF Gen1's high-precision 5MP camera gives you a clear view of your work area, making it easier to position designs accurately and engrave with confidence.",
+        "mobile_card_layout": "vertical",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#ffffff",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": true
+      }
+    },
+    "product_tech_features_GNQcfr": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_3jbidJ": {
+          "type": "badge",
+          "settings": {
+            "label": "Optional Riser Base"
+          }
+        },
+        "badge_9xRQdx": {
+          "type": "badge",
+          "settings": {
+            "label": "Optional Rotary"
+          }
+        },
+        "badge_bwLtim": {
+          "type": "badge",
+          "settings": {
+            "label": "Optional Conveyor"
+          }
+        },
+        "badge_LUxViP": {
+          "type": "badge",
+          "settings": {
+            "label": "Optional Fume Extractor"
+          }
+        },
+        "banner_tag_3WMgLz": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Optional Conveyor"
+          }
+        },
+        "banner_tag_9iaREX": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Automatic feed"
+          }
+        },
+        "banner_tag_FapgMD": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Unlimited project length"
+          }
+        },
+        "feature_card_xTLret": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp",
+            "title": "One size fits most materials.",
+            "text": "The 25.59\" × 13.78\" (650 × 350 mm) honeycomb table gives you a true 24\" × 12\" (610 × 305 mm) engraving area — the most universal material size there is, so full sheets load and run without trimming."
+          }
+        },
+        "feature_card_944KBJ": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionOptionalHeightVariant2_EN_v2.webp",
+            "title": "One size fits most materials.",
+            "text": "Any object within 24 × 12 × 8.5 inches — paired with the rotary attachment — can be engraved on the XRF: a class-leading working envelope for a desktop machine. The optional Base Boost™ add-on unlocks the full 8.5 inches of height for tall workpieces, 40 oz tumblers and rotary jobs, and opens straight-through access for stock up to 8.5 inches thick — long boards and oversized sheets simply slide through, with no length limit. All while improving airflow, debris management, visibility and access."
+          }
+        },
+        "spec_item_887U43": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z\"></path></svg>",
+            "value": "24 × 12 in",
+            "label": "True work area"
+          }
+        },
+        "spec_item_kEGFtL": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM188,167l-56,32a8,8,0,0,1-7.94,0L68,167A8,8,0,0,1,64,160V96a8,8,0,0,1,4-7l56-32a8,8,0,0,1,7.94,0l56,32a8,8,0,0,1,4,7v64A8,8,0,0,1,188,167ZM88.12,96,128,118.79,167.88,96,128,73.21ZM80,155.36l40,22.85V132.64L80,109.79Zm96,0V109.79l-40,22.85v45.57Z\"></path></svg>",
+            "value": "8.5 in",
+            "label": "With optional Riser"
+          }
+        },
+        "spec_item_frh7hX": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"></path></svg>",
+            "value": "Unlimited",
+            "label": "Pass-through length"
+          }
+        },
+        "spec_item_Vyn4bk": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M216,136a8,8,0,0,0-8,8c0,24.69-13.77,29.64-38.1,36.28-11.36,3.1-24.12,6.6-33.9,14.34V128h32a8,8,0,0,0,0-16H136V87a32,32,0,1,0-16,0v25H88a8,8,0,0,0,0,16h32v66.62c-9.78-7.74-22.54-11.24-33.9-14.34C61.77,173.64,48,168.69,48,144a8,8,0,0,0-16,0c0,38.11,27.67,45.66,49.9,51.72C106.23,202.36,120,207.31,120,232a8,8,0,0,0,16,0c0-24.69,13.77-29.64,38.1-36.28C196.33,189.66,224,182.11,224,144A8,8,0,0,0,216,136ZM112,56a16,16,0,1,1,16,16A16,16,0,0,1,112,56Z\"></path></svg>",
+            "value": "Optional",
+            "label": "Rotary workflow"
+          }
+        }
+      },
+      "block_order": [
+        "badge_3jbidJ",
+        "badge_9xRQdx",
+        "badge_bwLtim",
+        "badge_LUxViP",
+        "banner_tag_3WMgLz",
+        "banner_tag_9iaREX",
+        "banner_tag_FapgMD",
+        "feature_card_xTLret",
+        "feature_card_944KBJ",
+        "spec_item_887U43",
+        "spec_item_kEGFtL",
+        "spec_item_frh7hX",
+        "spec_item_Vyn4bk"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Business",
+        "subheading": "BUSINESS EXPANSION",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "A desktop built to grow with your business.",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "A universal bed, optional height and automatic material handling let the same platform follow a wider product catalog.",
+        "banner_image": "shopify://shop_images/38B27E42-A9F1-4939-A9C1-29590E0826CB.jpg",
+        "banner_title": "Turn long-format work into one continuous job.",
+        "banner_desc": "The optional automatic conveyor feeds material in sync with the job, stitching sections into one continuous result for signs, boards and repeating patterns.",
+        "mobile_card_layout": "vertical",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#ffffff",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": true
+      }
+    },
+    "product_tech_features_gFab4z": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_Hkrr3c": {
+          "type": "badge",
+          "settings": {
+            "label": "Isolated electronics"
+          }
+        },
+        "badge_NMQrQq": {
+          "type": "badge",
+          "settings": {
+            "label": "Protected focus path"
+          }
+        },
+        "badge_nPX9fV": {
+          "type": "badge",
+          "settings": {
+            "label": "Debris drawer"
+          }
+        },
+        "badge_EJRcDy": {
+          "type": "badge",
+          "settings": {
+            "label": "Dual-anchor laser mount"
+          }
+        },
+        "badge_X3aUKQ": {
+          "type": "badge",
+          "settings": {
+            "label": "Zero field alignment"
+          }
+        },
+        "banner_tag_FA68Rw": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Optional accessory"
+          }
+        },
+        "banner_tag_NgNM7N": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Cut / engrave modes"
+          }
+        },
+        "banner_tag_GK7DMF": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Automatic switching"
+          }
+        },
+        "feature_card_cmCxQW": {
+          "type": "feature_card",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyArchitecture_EN_v2.webp",
+            "title": "Protection isn't a feature. It's the architecture.",
+            "text": "Cables stay clear of the head's full motion path, while the focus system sits outside the processing zone in a thermally isolated, semi-enclosed shield."
+          }
+        },
+        "feature_card_cQUGT7": {
+          "type": "feature_card",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyFireProtection_EN_v2.webp",
+            "title": "Fire protection that acts before you can.",
+            "text": "Thermal-sensing suppression responds to flame or 338°F (170°C) heat. Dual nozzles flood the electronics bay to stop fire at the source."
+          }
+        },
+        "feature_card_Dq7mYL": {
+          "type": "feature_card",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp",
+            "title": "FDA Class 1: top-tier performance, zero exposure.",
+            "text": "A fully shielded FDA Class 1 laser design prevents exposure to harmful radiation, supporting use in homes, studios and classrooms."
+          }
+        },
+        "spec_item_ddCcm8": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"></path></svg>",
+            "value": "3×",
+            "label": "Extraction architecture"
+          }
+        },
+        "spec_item_fTjet7": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z\"></path></svg>",
+            "value": "Class 1",
+            "label": "Enclosed operation"
+          }
+        },
+        "spec_item_fpTjad": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M212,56a28,28,0,1,0,28,28A28,28,0,0,0,212,56Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,96Zm-84,57V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,120,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,96,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,120,232Z\"></path></svg>",
+            "value": "< 65 dB",
+            "label": "Load-following cooling"
+          }
+        },
+        "spec_item_zDnPAx": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"></path></svg>",
+            "value": "Auto stop",
+            "label": "Thermal response"
+          }
+        }
+      },
+      "block_order": [
+        "badge_Hkrr3c",
+        "badge_NMQrQq",
+        "badge_nPX9fV",
+        "badge_EJRcDy",
+        "badge_X3aUKQ",
+        "banner_tag_FA68Rw",
+        "banner_tag_NgNM7N",
+        "banner_tag_GK7DMF",
+        "feature_card_cmCxQW",
+        "feature_card_cQUGT7",
+        "feature_card_Dq7mYL",
+        "spec_item_ddCcm8",
+        "spec_item_fTjet7",
+        "spec_item_fpTjad",
+        "spec_item_zDnPAx"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Reliability & Safety",
+        "subheading": "Reliability & Safety",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Run cleaner. Stay protected.",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "Airflow, containment and protected critical systems work together to reduce residue, maintenance and production risk.",
+        "banner_image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ReliabilitySafetyRunCleanerVariant2_EN_v2.jpg",
+        "banner_title": "Smart Air Assist™: Right pressure. Every mode. Automatically.",
+        "banner_desc": "The optional Smart Air Assist automatically switches between high-pressure cutting and low-pressure engraving. It delivers clean, char-free cuts on thick stock and crisp, high-contrast engravings on delicate surfaces—including leather, wood and acrylic—with no manual adjustment needed.",
+        "mobile_card_layout": "horizontal",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#f5f5f7",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": false
+      }
+    },
+    "product_feature_image_7Q4Uqj": {
+      "type": "product-feature-image",
+      "blocks": {
+        "feature_block_H8wVAw": {
+          "type": "feature_block",
+          "settings": {
+            "subtitle": "MAKERBOOST AI SOFTWARE",
+            "title": "Out of the box, into creation.",
+            "description": "<p>MakerBoost AI is deeply integrated with the XRF platform — one-click AI vector generation and a material-matched parameter library take first-time users from unboxing to finished work in minutes.</p>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp",
+            "max_width": 1280,
+            "content_image_gap": 32,
+            "image_radius": 32,
+            "subtitle_size": 12,
+            "subtitle_color": "#e7310e",
+            "subtitle_margin_bottom": 8,
+            "title_size": 48,
+            "title_size_mobile": 32,
+            "title_color": "#000000",
+            "description_size": 16,
+            "description_phone_size": 15,
+            "description_color": "#6b6b70"
+          }
+        },
+        "feature_block_iYGgiU": {
+          "type": "feature_block",
+          "settings": {
+            "subtitle": "SOFTWARE",
+            "title": "Your software. Your way.",
+            "description": "<p>Works with LightBurn, RDWorks, and MakerBoost AI — supporting formats including AI, PDF, DXF, HPGL, PLT, RD, SVG, LBRN, BMP, JPG, PNG, GIF, TIFF and more.</p>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "max_width": 1280,
+            "content_image_gap": 32,
+            "image_radius": 32,
+            "subtitle_size": 12,
+            "subtitle_color": "#e7310e",
+            "subtitle_margin_bottom": 8,
+            "title_size": 48,
+            "title_size_mobile": 32,
+            "title_color": "#000000",
+            "description_size": 16,
+            "description_phone_size": 15,
+            "description_color": "#6b6b70"
+          }
+        }
+      },
+      "block_order": [
+        "feature_block_H8wVAw",
+        "feature_block_iYGgiU"
+      ],
+      "name": "product-feature-image",
+      "settings": {
+        "section_id": "Software",
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "blocks_gap": 20
+      }
+    },
+    "one_grid_video_images_3NLdAK": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "ROI & Materials",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFProfitProductsVariant2_EN_v3.1.webp",
+        "image_phone": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFProfitProductsVariant2_EN_v3.1.webp",
+        "section_width": "overall-width",
+        "max_width": 1280,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 0,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "",
+        "subcolor_heading": "",
+        "color_heading": "",
+        "color_heading_bold": "",
+        "color_descript": "",
+        "block_color_heading": "",
+        "block_color_descript": "",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "product_opportunities_6GMftq": {
+      "type": "Product-opportunities",
+      "blocks": {
+        "category_4nW7dm": {
+          "type": "category",
+          "settings": {
+            "title": "Personalized Gifts",
+            "intro": "Personalized products for gifting, celebrations and repeat seasonal orders."
+          }
+        },
+        "category_a9r6C4": {
+          "type": "category",
+          "settings": {
+            "title": "Home & Outdoor Décor",
+            "intro": "Large-format décor with strong visual impact and premium pricing potential."
+          }
+        },
+        "category_UFYrTx": {
+          "type": "category",
+          "settings": {
+            "title": "Drinkware & Events",
+            "intro": "Personalized drinkware for gifts, events and coordinated batch orders."
+          }
+        },
+        "category_CL8DRF": {
+          "type": "category",
+          "settings": {
+            "title": "Branded Goods",
+            "intro": "Retail-ready products for local businesses, teams and creator brands."
+          }
+        },
+        "product_card_L88dh6": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Personalized Gifts",
+            "title": "Engraved Jewelry Box",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductEngravedJewelryBox_EN_v3.webp",
+            "price": "$59",
+            "margin": "76%",
+            "hourly_output": "$118/hr",
+            "material": "Laser-safe leatherette patch",
+            "process": "Precision engraving",
+            "tags": "Local brands, Batch production, Retail ready",
+            "detail_description": "A gift-ready keepsake product with room for names, artwork and premium personalization.",
+            "guidance": "Use flat wood stock with tested grayscale settings and complete finishing as a separate step.",
+            "profit": "$1,076",
+            "payback": "4.1 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $59 selling price × 76% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_QmpzBW": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Personalized Gifts",
+            "title": "Leather Wallet",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductLeatherWallet_EN_v3.webp",
+            "price": "$39",
+            "margin": "80%",
+            "hourly_output": "$156/hr",
+            "material": "Leather or laser-safe leatherette",
+            "process": "Detailed engraving",
+            "tags": "Premium personalization, Low material cost, Gift ready",
+            "detail_description": "Compact premium personalization with gift-ready presentation.",
+            "guidance": "Confirm the leather or leatherette is laser-safe and test the finish before production.",
+            "profit": "$749",
+            "payback": "5.9 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $39 selling price × 80% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_DHeYGP": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Personalized Gifts",
+            "title": "Custom Keychains",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductCustomKeychains_EN_v3.webp",
+            "price": "$16 each",
+            "margin": "74%",
+            "hourly_output": "$384/hr",
+            "material": "Wood, acrylic or coated metal",
+            "process": "Cut and engrave",
+            "tags": "Fast production, easy to bundle, High order quantity",
+            "detail_description": "Small-format products that are easy to batch, bundle and refresh as collections.",
+            "guidance": "Use laser-compatible acrylic or coated metal blanks and material-matched settings.",
+            "profit": "$284",
+            "payback": "15.5 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $59 selling price × 76% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_NBXn9T": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Home & Outdoor Décor",
+            "title": "Photo Wall Panel",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductPhotoWallPanel_EN_v3.webp",
+            "price": "$119",
+            "margin": "82%",
+            "hourly_output": "$238/hr",
+            "material": "Wood",
+            "process": "High-detail photo engraving",
+            "tags": "Photo personallzation, Premium décor, Made to order",
+            "detail_description": "A personalized display piece designed for portraits, memorials and premium home décor.",
+            "guidance": "Use flat wood stock with tested grayscale settings and complete finishing as a separate step.",
+            "profit": "$2,342",
+            "payback": "1.9 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $59 selling price × 76% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_a3aEBr": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Home & Outdoor Décor",
+            "title": "Custom Estate Sign",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductOutdoorEstateSign_EN_v3.webp",
+            "price": "$299",
+            "margin": "64%",
+            "hourly_output": "$299/Project",
+            "material": "Laser-compatible wood",
+            "process": "Detailed engraving",
+            "tags": "Premium local order, Property branding, Made to order",
+            "detail_description": "Premium outdoor identity signage for estates, vacation rentals, venues and local businesses.",
+            "guidance": "Engrave a laser-compatible wood panel; framing, posts, exterior sealing and installation are separate finishing steps.",
+            "profit": "$765",
+            "payback": "5.7 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $59 selling price × 76% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_RbTqay": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Home & Outdoor Décor",
+            "title": "Walnut Serving Board",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductWalnutServingBoard_EN_v3.webp",
+            "price": "$69",
+            "margin": "72%",
+            "hourly_output": "$207/hr",
+            "material": "Wood",
+            "process": "Personalized engraving",
+            "tags": "Wedding market, Housewarming gifts, Local retail",
+            "detail_description": "A familiar premium blank suited to weddings, gifting and local retail.",
+            "guidance": "Use a flat engraving setup; material finishing and food-contact treatment are separate workflows.",
+            "profit": "$1,192",
+            "payback": "3.7 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $69 selling price × 72% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_8kTpyB": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Drinkware & Events",
+            "title": "Custom Tumbler",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductCustomTumbler_EN_v3.webp",
+            "price": "$39",
+            "margin": "72%",
+            "hourly_output": "$156/hr",
+            "material": "Powder-coated metal",
+            "process": "Rotary engraving",
+            "tags": "Popular gift, Repeat orders, Batch friendly",
+            "detail_description": "Personalized drinkware for gifts, teams, events and repeat seasonal designs.",
+            "guidance": "Rotary attachment required for cylindrical products.",
+            "profit": "$674",
+            "payback": "6.5 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $59 selling price × 76% net margin. Payback uses current $4399 \nconfiguration.</p>"
+          }
+        },
+        "product_card_7G3kDt": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Drinkware & Events",
+            "title": "Rocks Glass",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductRocksGlass_EN_v3.webp",
+            "price": "$24",
+            "margin": "75%",
+            "hourly_output": "$96/hr",
+            "material": "Laser-compatible glass",
+            "process": "Surface engraving",
+            "tags": "Wedding orders, Gift sets, Premium presentation",
+            "detail_description": "Coordinated glassware for celebrations, gift sets and hospitality orders.",
+            "guidance": "Rotary attachment required for cylindrical products.",
+            "profit": "$432",
+            "payback": "10.2 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $24 selling price × 75% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_V4jDpb": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Drinkware & Events",
+            "title": "Wine Bottle",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductWineBottle_EN_v3.webp",
+            "price": "$59",
+            "margin": "79%",
+            "hourly_output": "$118/hr",
+            "material": "Coated or laser-compatible bottle surface",
+            "process": "Rotary engraving",
+            "tags": "Corporate gifting, Events, Limited editions",
+            "detail_description": "Limited-edition and event-ready presentation for gifting and branded occasions.",
+            "guidance": "Rotary attachment required for cylindrical products.",
+            "profit": "$1,119",
+            "payback": "3.9 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $59 selling price × 79% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_VjcFLL": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Branded Goods",
+            "title": "Leather Patch Cap",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductLeatherPatchCap_EN_v3.webp",
+            "price": "$39",
+            "margin": "63%",
+            "hourly_output": "$234/hr",
+            "material": "Laser-safe leatherette patch",
+            "process": "Engrave and cut",
+            "tags": "Local brands, Batch production, Retail ready",
+            "detail_description": "Retail-ready branded headwear built from repeatable patch production.",
+            "guidance": "Engrave and cut a laser-safe patch, then attach it to the cap in a separate finishing step.",
+            "profit": "$590",
+            "payback": "7.5 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $39 selling price × 63% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_TfTA3K": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Branded Goods",
+            "title": "Coated Metal Tags",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductCoatedMetalTags_EN_v3.webp",
+            "price": "$19",
+            "margin": "80%",
+            "hourly_output": "$114/hr",
+            "material": "Anodized or coated metal",
+            "process": "Surface engraving",
+            "tags": "Fast turnaround, Durable marking, Bulk orders",
+            "detail_description": "Durable branded tags and markers for fast-turnaround bulk orders.",
+            "guidance": "Use anodized or coated metal blanks; this example does not imply deep engraving on bare metal.",
+            "profit": "$365",
+            "payback": "12.1 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $19 selling price × 80% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        },
+        "product_card_DHWDhC": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Branded Goods",
+            "title": "Acrylic Counter Sign",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductAcrylicCounterSign_EN_v3.webp",
+            "price": "$49",
+            "margin": "76%",
+            "hourly_output": "$147/hr",
+            "material": "Laser-compatible acrylic",
+            "process": "Precision cut and engrave",
+            "tags": "Local retail, Custom branding, Counter ready",
+            "detail_description": "Counter-ready branding for retail, hospitality and local business displays.",
+            "guidance": "Use laser-compatible acrylic; stands, assembly and printed inserts are separate finishing steps.",
+            "profit": "$894",
+            "payback": "4.9 months",
+            "monthly_payment": "$183.29",
+            "formula": "<p>24 products/mo. × $49 selling price × 76% net margin. Payback uses current $4399 configuration.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_4nW7dm",
+        "category_a9r6C4",
+        "category_UFYrTx",
+        "category_CL8DRF",
+        "product_card_L88dh6",
+        "product_card_QmpzBW",
+        "product_card_DHeYGP",
+        "product_card_NBXn9T",
+        "product_card_a3aEBr",
+        "product_card_RbTqay",
+        "product_card_8kTpyB",
+        "product_card_7G3kDt",
+        "product_card_V4jDpb",
+        "product_card_VjcFLL",
+        "product_card_TfTA3K",
+        "product_card_DHWDhC"
+      ],
+      "name": "Product Opportunities",
+      "settings": {
+        "section_id": "",
+        "subtitle": "PRODUCT OPPORTUNITIES",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "What could you sell with XRF?",
+        "description": "Explore product categories designed for one-offs, repeat orders and small-batch production.",
+        "text_row": "left",
+        "section_background": "#f9fafb",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#111827",
+        "color_descript": "#6b7280",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left_pc": 20,
+        "padding_left_m": 16
+      }
+    },
+    "one_material_showcase_tabs_bLB6kd": {
+      "type": "one-material-showcase-tabs",
+      "blocks": {
+        "material_XpC6Ky": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Acrylic",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialAcrylic_EN_v3.webp",
+            "subtitle": "ACRYLIC",
+            "title": "Polished edges. Dimensional color.",
+            "description": "Build layered signage, displays, organizers and decorative objects with clean contours and premium edge quality.",
+            "application_note": "",
+            "application_types": ""
+          }
+        },
+        "material_wnAqA4": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Wood",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialWood_EN_v3.webp",
+            "subtitle": "WOOD",
+            "title": "From photo detail to repeatable batches.",
+            "description": "Turn natural wood into photo-real engraving, deep relief, architectural parts and products made to sell again and again.",
+            "application_note": "",
+            "application_types": ""
+          }
+        },
+        "material_AVQtNr": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Leather",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M239.89,198.12l-14.26-120a16,16,0,0,0-16-14.12H176a48,48,0,0,0-96,0H46.33a16,16,0,0,0-16,14.12l-14.26,120A16,16,0,0,0,20,210.6a16.13,16.13,0,0,0,12,5.4H223.92A16.13,16.13,0,0,0,236,210.6,16,16,0,0,0,239.89,198.12ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32ZM32,200,46.33,80H80v24a8,8,0,0,0,16,0V80h64v24a8,8,0,0,0,16,0V80h33.75l14.17,120Z\"></path></svg>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialLeather_EN_v3.webp",
+            "subtitle": "LEATHER",
+            "title": "Personalization that feels permanent.",
+            "description": "Create refined wallets, notebooks, straps and tags with consistent tonal contrast and precise cut edges.",
+            "application_note": "",
+            "application_types": ""
+          }
+        },
+        "material_CHRtXA": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Glass & Stone",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z\"></path></svg>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialGlassStone_EN_v3.webp",
+            "subtitle": "Glass & Stone",
+            "title": "Fine marks on hard, high-value surfaces.",
+            "description": "Add crisp frosted artwork and detailed personalization to awards, slate, glassware, coasters and polished stone.",
+            "application_note": "",
+            "application_types": ""
+          }
+        },
+        "material_cQM3Gp": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Coated Metal",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z\"></path></svg>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialCoatedMetal_EN_v3.webp",
+            "subtitle": "Coated Metal",
+            "title": "High contrast for everyday production.",
+            "description": "Produce detailed tumblers, anodized cards, tags and identification plates with clean, repeatable contrast.",
+            "application_note": "",
+            "application_types": ""
+          }
+        }
+      },
+      "block_order": [
+        "material_XpC6Ky",
+        "material_wnAqA4",
+        "material_AVQtNr",
+        "material_CHRtXA",
+        "material_cQM3Gp"
+      ],
+      "name": "one-material-showcase-tabs",
+      "settings": {
+        "section_id": "",
+        "subtitle": "MATERIALS THAT BECOME BUSINESSES",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "From material choice to sellable work.",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "Explore material-led product categories through the orders, pricing potential and repeatable workflows they can support.",
+        "text_row": "left",
+        "section_background": "#ffffff",
+        "card_background": "#fafafa",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#e7310e",
+        "color_descript": "#666666",
+        "block_color_subtitle": "#e7310e",
+        "block_color_heading": "#000000",
+        "block_color_descript": "#555555",
+        "tab_text_color": "#333333",
+        "tab_active_text": "#e7310e",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left_pc": 20,
+        "padding_left_m": 16
+      }
+    },
+    "product_specs_accordion_pVjKKr": {
+      "type": "Product-specs-accordion",
+      "blocks": {
+        "group_QCKqwD": {
+          "type": "group",
+          "settings": {
+            "group_title": "Laser source"
+          }
+        },
+        "row_AWihkJ": {
+          "type": "row",
+          "settings": {
+            "label": "RF metal tube",
+            "value": "38W",
+            "value_note": ""
+          }
+        },
+        "row_cDxKHQ": {
+          "type": "row",
+          "settings": {
+            "label": "Cooling",
+            "value": "Air-cooled",
+            "value_note": ""
+          }
+        },
+        "row_NB367C": {
+          "type": "row",
+          "settings": {
+            "label": "Rated lifespan",
+            "value": "Up to 30,000 hours",
+            "value_note": ""
+          }
+        },
+        "row_Yh6BCb": {
+          "type": "row",
+          "settings": {
+            "label": "Laser type",
+            "value": "Sealed CO₂ RF metal tube, 10.6 µm",
+            "value_note": ""
+          }
+        },
+        "group_mNdFEK": {
+          "type": "group",
+          "settings": {
+            "group_title": "Performance"
+          }
+        },
+        "row_MYizHg": {
+          "type": "row",
+          "settings": {
+            "label": "Real working speed",
+            "value": "1,200 mm/s",
+            "value_note": ""
+          }
+        },
+        "row_p7AXQG": {
+          "type": "row",
+          "settings": {
+            "label": "Real working acceleration",
+            "value": "3G",
+            "value_note": ""
+          }
+        },
+        "row_iktRmm": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning accuracy",
+            "value": "≤ 0.01 mm",
+            "value_note": ""
+          }
+        },
+        "row_E3Lbke": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum scanning precision",
+            "value": "2,000 DPI",
+            "value_note": ""
+          }
+        },
+        "group_tbTqcA": {
+          "type": "group",
+          "settings": {
+            "group_title": "Workspace"
+          }
+        },
+        "row_t7M3Xm": {
+          "type": "row",
+          "settings": {
+            "label": "True engraving area",
+            "value": "24 × 12 in (610mm × 305mm)",
+            "value_note": ""
+          }
+        },
+        "row_D3pfPa": {
+          "type": "row",
+          "settings": {
+            "label": "Honeycomb table",
+            "value": "25.6 × 13.7 in (650 × 350 mm)",
+            "value_note": ""
+          }
+        },
+        "row_YKyKim": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum work height",
+            "value": "8.5 in with optional Riser Base",
+            "value_note": ""
+          }
+        },
+        "row_TKcCNE": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum length",
+            "value": "Unlimited with pass-through workflow",
+            "value_note": ""
+          }
+        },
+        "group_XE4x6V": {
+          "type": "group",
+          "settings": {
+            "group_title": "Control & software"
+          }
+        },
+        "row_paPR4C": {
+          "type": "row",
+          "settings": {
+            "label": "Connectivity",
+            "value": "Wi-Fi / USB / Ethernet",
+            "value_note": ""
+          }
+        },
+        "row_49d3x4": {
+          "type": "row",
+          "settings": {
+            "label": "Software",
+            "value": "LightBurn / MakerBoost AI / RDWorks",
+            "value_note": ""
+          }
+        },
+        "row_RFyDph": {
+          "type": "row",
+          "settings": {
+            "label": "Operating systems",
+            "value": "Windows / macOS",
+            "value_note": ""
+          }
+        },
+        "row_V3Rqr9": {
+          "type": "row",
+          "settings": {
+            "label": "Control panel",
+            "value": "Integrated full touchscreen",
+            "value_note": ""
+          }
+        },
+        "row_eLnC8y": {
+          "type": "row",
+          "settings": {
+            "label": "Autofocus",
+            "value": "Integrated XFocus™ motorized autofocus",
+            "value_note": ""
+          }
+        },
+        "group_8MeEFw": {
+          "type": "group",
+          "settings": {
+            "group_title": "Machine & electrical"
+          }
+        },
+        "row_Mjbhdc": {
+          "type": "row",
+          "settings": {
+            "label": "Standalone size",
+            "value": "1085 × 725 × 268 mm",
+            "value_note": ""
+          }
+        },
+        "row_brqHta": {
+          "type": "row",
+          "settings": {
+            "label": "Standalone weight",
+            "value": "127 lb",
+            "value_note": ""
+          }
+        },
+        "row_AwD8fP": {
+          "type": "row",
+          "settings": {
+            "label": "Voltage / frequency",
+            "value": "110–240V AC, 50/60Hz",
+            "value_note": ""
+          }
+        },
+        "row_zBtcwR": {
+          "type": "row",
+          "settings": {
+            "label": "Rated power draw",
+            "value": "672.9W at 115V / 653.5W at 225V",
+            "value_note": ""
+          }
+        },
+        "group_fxJUqh": {
+          "type": "group",
+          "settings": {
+            "group_title": "Optics & safety"
+          }
+        },
+        "row_bhVWnj": {
+          "type": "row",
+          "settings": {
+            "label": "Standard focal lens",
+            "value": "2.5 in",
+            "value_note": ""
+          }
+        },
+        "row_jjMNRQ": {
+          "type": "row",
+          "settings": {
+            "label": "Laser safety",
+            "value": "Class 1 design",
+            "value_note": ""
+          }
+        },
+        "row_HhbDiY": {
+          "type": "row",
+          "settings": {
+            "label": "Protection",
+            "value": "Lid interlock / thermal alarm / electrical-bay suppression",
+            "value_note": ""
+          }
+        },
+        "row_KLQbTY": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning",
+            "value": "Top-cover camera / IVS camera / RedDot™",
+            "value_note": ""
+          }
+        },
+        "group_EGfRWq": {
+          "type": "group",
+          "settings": {
+            "group_title": "Optional expansion"
+          }
+        },
+        "row_qRc7At": {
+          "type": "row",
+          "settings": {
+            "label": "Smart Air Control",
+            "value": "Optional",
+            "value_note": ""
+          }
+        },
+        "row_6Lc6rf": {
+          "type": "row",
+          "settings": {
+            "label": "Riser Base",
+            "value": "Optional · up to 8.5 in work height",
+            "value_note": ""
+          }
+        },
+        "row_f3GU6X": {
+          "type": "row",
+          "settings": {
+            "label": "Automatic Conveyor",
+            "value": "Optional · unlimited-length workflow",
+            "value_note": ""
+          }
+        },
+        "row_DKemEB": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary / Fume Extractor / 2 in lens",
+            "value": "Optional",
+            "value_note": ""
+          }
+        }
+      },
+      "block_order": [
+        "group_QCKqwD",
+        "row_AWihkJ",
+        "row_cDxKHQ",
+        "row_NB367C",
+        "row_Yh6BCb",
+        "group_mNdFEK",
+        "row_MYizHg",
+        "row_p7AXQG",
+        "row_iktRmm",
+        "row_E3Lbke",
+        "group_tbTqcA",
+        "row_t7M3Xm",
+        "row_D3pfPa",
+        "row_YKyKim",
+        "row_TKcCNE",
+        "group_XE4x6V",
+        "row_paPR4C",
+        "row_49d3x4",
+        "row_RFyDph",
+        "row_V3Rqr9",
+        "row_eLnC8y",
+        "group_8MeEFw",
+        "row_Mjbhdc",
+        "row_brqHta",
+        "row_AwD8fP",
+        "row_zBtcwR",
+        "group_fxJUqh",
+        "row_bhVWnj",
+        "row_jjMNRQ",
+        "row_HhbDiY",
+        "row_KLQbTY",
+        "group_EGfRWq",
+        "row_qRc7At",
+        "row_6Lc6rf",
+        "row_f3GU6X",
+        "row_DKemEB"
+      ],
+      "name": "Product-specs-accordion",
+      "settings": {
+        "section_id": "Specs",
+        "open_first": true,
+        "subheading": "COMPLETE DETAILS",
+        "heading": "Specifications.",
+        "description": "Core published specifications for the XRF platform. Final bundle content and electrical requirements should be confirmed at checkout.",
+        "btn_text": "Download Brochure",
+        "btn_link": "https://webforms.pipedrive.com/f/6b3sr0VikjgNp46sfPtXwJnkbsDaS87ioNpFZUVHpchjEVa2A5OgkjuryXaLFIWpz5",
+        "btn_file": "",
+        "open_new_tab": true,
+        "bg_color": "#ffffff",
+        "accent_color": "#e7310e",
+        "text_color": "#000000",
+        "muted_text_color": "#666666",
+        "border_color": "#d2d2d7",
+        "light_border_color": "#eeeeea",
+        "btn_bg_color": "#e7310e",
+        "btn_text_color": "#ffffff",
+        "subheading_size_pc": 12,
+        "heading_size_pc": 48,
+        "desc_size_pc": 16,
+        "btn_size_pc": 14,
+        "group_title_size_pc": 18,
+        "item_text_size_pc": 12,
+        "subheading_size_m": 12,
+        "heading_size_m": 32,
+        "desc_size_m": 14,
+        "btn_size_m": 13,
+        "group_title_size_m": 18,
+        "item_text_size_m": 12,
+        "max_width": 1280,
+        "btn_border_radius": 24,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 40,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 20
+      }
+    },
+    "product_comparison_table_qmTHYU": {
+      "type": "product-comparison-table",
+      "blocks": {
+        "has_video_block_j8faAi": {
+          "type": "has_video_block",
+          "settings": {
+            "section_id": "Compare",
+            "video_url": "https://youtu.be/C2FDjGpLEDA",
+            "video_embed": "",
+            "video_border_radius": 16,
+            "subheading": "A FAIR SIDE-BY-SIDE",
+            "heading": "Considering a CO2 Laser? Watch this first.",
+            "description": "Compare published specifications directly — source, speed, acceleration, detail, warranty and price",
+            "col_1_title": "Published specification",
+            "col_2_title": "OneLaser XRF",
+            "col_3_title": "Typical 55W Glass-tube Desktop Laser",
+            "footer_text": "Source basis: official OneLaser and Other Laser product/support pages. Published figures may use different test conditions; confirm current configurations and source pages before relying on a comparison.",
+            "row1_feature": "Laser source",
+            "row1_val1": "38W RF metal tube",
+            "row1_val2": "55W CO₂ glass tube",
+            "row2_feature": "Max engraving speed",
+            "row2_val1": "1,200 mm/s",
+            "row2_val2": "600 mm/s",
+            "row3_feature": "Acceleration",
+            "row3_val1": "True 3G",
+            "row3_val2": "Not published on the P2 spec page",
+            "row4_feature": "Detail",
+            "row4_val1": "Up to 2,000 DPI · 0.07 mm laser dot",
+            "row4_val2": "0.01 mm processing precision",
+            "row5_feature": "Cooling & source life",
+            "row5_val1": "Air-cooled · up to 30,000 hours",
+            "row5_val2": "Water-cooled · 6,000–8,000 hours",
+            "row6_feature": "Warranty",
+            "row6_val1": "3-year mechanical parts · 2-year electrical components · 1-year optical & power-source-related parts",
+            "row6_val2": "12-month coverage on main components · 6-month coverage on the laser tube",
+            "row7_feature": "",
+            "row7_val1": "",
+            "row7_val2": "",
+            "row8_feature": "",
+            "row8_val1": "",
+            "row8_val2": "",
+            "row9_feature": "",
+            "row9_val1": "",
+            "row9_val2": "",
+            "row10_feature": "",
+            "row10_val1": "",
+            "row10_val2": "",
+            "row11_feature": "",
+            "row11_val1": "",
+            "row11_val2": "",
+            "row12_feature": "",
+            "row12_val1": "",
+            "row12_val2": "",
+            "bg_color": "#ffffff",
+            "card_bg_color": "#f5f5f7",
+            "table_bg_color": "#ffffff",
+            "subtitle_color": "#e54d26",
+            "accent_color": "#000000",
+            "highlight_bg_color": "#fff2f0",
+            "highlight_text_color": "#000000",
+            "text_color": "#000000",
+            "desc_color": "#000000",
+            "muted_text_color": "#000000",
+            "footer_text_title": "#6b6b70",
+            "border_color": "#d2d2d7",
+            "subheading_size_pc": 12,
+            "heading_size_pc": 48,
+            "desc_size_pc": 16,
+            "header_size_pc": 12,
+            "feature_size_pc": 12,
+            "body_size_pc": 12,
+            "footer_size_pc": 12,
+            "subheading_size_m": 12,
+            "heading_size_m": 28,
+            "desc_size_m": 16,
+            "header_size_m": 12,
+            "feature_size_m": 12,
+            "body_size_m": 12,
+            "footer_size_m": 12,
+            "max_width": 1280,
+            "card_border_radius": 32,
+            "card_padding_pc": 32,
+            "card_padding_m": 16,
+            "table_border_radius": 18,
+            "col_feature_width_pc": 30,
+            "col_feature_width_m": 35,
+            "mobile_min_width": 540,
+            "cell_padding_pc": 18,
+            "cell_padding_m": 12
+          }
+        }
+      },
+      "block_order": [
+        "has_video_block_j8faAi"
+      ],
+      "name": "product-comparison-table",
+      "settings": {
+        "padding_top": 60,
+        "padding_left_pc": 40,
+        "padding_bottom": 30,
+        "padding_left_m": 15
+      }
+    },
+    "slide_introduction_imgs_dzBTCw": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "slide_introduction_imgs_kxhETy": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=WD5has9K3IY",
+            "video_imgs": "shopify://shop_images/08-customer-success-WD5has9K3IY.jpg",
+            "subtitle": "CUSTOMER SUCCESS",
+            "content": "<p>From side project to six-figure business</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser Demo Host Program",
+            "video_tags": "01 / 05"
+          }
+        },
+        "slide_introduction_imgs_aEWfCD": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HOh6qitWLqI",
+            "video_imgs": "shopify://shop_images/09-business-fit-HOh6qitWLqI.jpg",
+            "subtitle": "SMALL BUSINESS",
+            "content": "<p>Is the XRF right for your business?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Bearded Builds Co",
+            "video_tags": "02 / 05"
+          }
+        },
+        "slide_introduction_imgs_xYHd8g": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=5q2-Iy9Nhdc",
+            "video_imgs": "shopify://shop_images/10-owner-setup-5q2-Iy9Nhdc.jpg",
+            "subtitle": "OWNER SETUP",
+            "content": "<p>OneLaser XRF unboxing and first tests</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Bearded Builds Co · YouTube",
+            "video_tags": "03 / 05"
+          }
+        },
+        "slide_introduction_imgs_VPCfMU": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=f2cJ7G0t_cw",
+            "video_imgs": "shopify://shop_images/11-riser-base-f2cJ7G0t_cw.jpg",
+            "subtitle": "WORKSHOP EXPANSION",
+            "content": "<p>Expand XRF with the Riser Base</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Edmonds Woodshop · YouTube",
+            "video_tags": "04 / 05"
+          }
+        },
+        "slide_introduction_imgs_hAmwHj": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=arBKtqSz21o",
+            "video_imgs": "shopify://shop_images/12-maker-test-run-arBKtqSz21o.jpg",
+            "subtitle": "MAKER TEST RUN",
+            "content": "<p>XRF 38W unboxing and test cutting</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Peachy Creations · YouTube",
+            "video_tags": "05 / 05"
+          }
+        }
+      },
+      "block_order": [
+        "slide_introduction_imgs_kxhETy",
+        "slide_introduction_imgs_aEWfCD",
+        "slide_introduction_imgs_xYHd8g",
+        "slide_introduction_imgs_VPCfMU",
+        "slide_introduction_imgs_hAmwHj"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Reviews",
+        "subtitle": "<p><strong>CUSTOMER SUCCESS · OWNER STORIES</strong></p>",
+        "subtitle_size": 10,
+        "subtitle_phone_size": 10,
+        "title": "Real businesses. Real results.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>See how business owners use XRF in their workflow, then hear directly from customers who bought and built with it.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": false,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
+      }
+    },
+    "feature_card_product_94KGpU": {
+      "type": "feature-card-product",
+      "blocks": {
+        "link_card_fMLERR": {
+          "type": "link_card",
+          "settings": {
+            "icon_shape": "circle",
+            "icon_style": "play",
+            "title": "Book a FREE Demo",
+            "description": "<p>See XRF in action and ask questions about the work you want to make.</p>",
+            "link_text": "Find a demo host",
+            "link_url": "shopify://pages/find-demo-host"
+          }
+        },
+        "link_card_pGJpwD": {
+          "type": "link_card",
+          "settings": {
+            "icon_shape": "circle",
+            "icon_style": "phone",
+            "title": "Talk to an engineer",
+            "description": "<p>Get a free 30-minute consultation focused on your products, workflow and setup.</p>",
+            "link_text": "Schedule a consultation",
+            "link_url": "shopify://pages/sales-consultation"
+          }
+        },
+        "newsletter_card_K6Kgc9": {
+          "type": "newsletter_card",
+          "settings": {
+            "icon_shape": "square",
+            "icon_style": "mail",
+            "title": "Unlock Exclusive Updates & Savings!",
+            "description": "<p>Receive tips, promotions, and project inspiration.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "link_card_fMLERR",
+        "link_card_pGJpwD",
+        "newsletter_card_K6Kgc9"
+      ],
+      "name": "feature-card-product",
+      "settings": {
+        "max_width": 1280,
+        "magrin_top": 45,
+        "magrin_bottom": 40,
+        "magrin_top_ip": 30,
+        "magrin_bottom_ip": 12,
+        "subtitle": "NOT READY TO CHECK OUT?",
+        "title": "Choose the next step that helps you decide.",
+        "description": "<p>See the machine live, speak with an experienced engineer, or get the information you need to evaluate it on your own time.</p>",
+        "section_bg_color": "#f5f5f7",
+        "card_bg_color": "#ffffff",
+        "card_border_color": "#e5e5e5",
+        "card_radius": 28,
+        "card_padding": 28
+      }
+    },
+    "one_combination_blocks_EmpKJR": {
+      "type": "one-combination-blocks",
+      "blocks": {
+        "trade_up_card_ELxKxW": {
+          "type": "trade_up_card",
+          "settings": {
+            "margin_top": 20,
+            "width_pc": 100,
+            "card_padding_pc": 36,
+            "card_padding_m": 24,
+            "subheading": "TRADE UP TO XRF",
+            "heading": "Have an old laser? Get up to $300 in XRF trade-up credit.",
+            "description": "Tell OneLaser what you own today and get a trade-up response by email—usually within 24 hours.",
+            "button_text": "Check my trade-up value",
+            "button_link": "https://www.1laser.com/pages/trade-up?utm_source=xrf-gen2-listing&utm_medium=product-page&utm_campaign=xrf-gen2-trade-up",
+            "show_arrow": true,
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "subheading_color": "#e7310e",
+            "heading_color": "#000000",
+            "desc_color": "#777777",
+            "btn_bg_color": "#e7310e",
+            "btn_text_color": "#ffffff"
+          }
+        },
+        "feature_card_waFzTY": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "correct",
+            "number_text": "01",
+            "title": "30-Day Money-Back Guarantee.",
+            "description": "Take a full 30 days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_mqUWFm": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "safety",
+            "number_text": "02",
+            "title": "3/2/1-Year Limited Warranty",
+            "description": "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_U66KqK": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 100,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "star",
+            "number_text": "03",
+            "title": "One Support. Real engineers. Real experience.",
+            "description": "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        }
+      },
+      "block_order": [
+        "trade_up_card_ELxKxW",
+        "feature_card_waFzTY",
+        "feature_card_mqUWFm",
+        "feature_card_U66KqK"
+      ],
+      "name": "One Combination Blocks",
+      "settings": {
+        "section_id": "FAQS",
+        "heading": "",
+        "subheading": "",
+        "header_align": "left",
+        "bg_color": "#f4f4f4",
+        "main_title_color": "#000000",
+        "main_sub_color": "#666666",
+        "gap_pc": 20,
+        "gap_m": 16,
+        "card_border_radius": 20,
+        "max_width": 1280,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 20,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 12
+      }
+    },
+    "product_feature_faq_RjWAgE": {
+      "type": "product-feature-faq",
+      "blocks": {
+        "faq_item_wD88jV": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What type of laser is the XRF?",
+            "answer": "<p>The XRF is a CO₂ laser system using an air-cooled metal RF laser source. Unlike a traditional glass CO₂ tube that requires a water chiller, the RF source is air cooled and designed for fast, precise engraving and cutting.</p>"
+          }
+        },
+        "faq_item_9nBrU9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does the XRF need a water chiller?",
+            "answer": "<p>No. The RF laser source is air cooled, so a traditional water chiller is not required.</p>"
+          }
+        },
+        "faq_item_QmRNTX": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What happens if the RF tube gets too hot?",
+            "answer": "<p>The laser system has thermal protection. If the RF source becomes too hot, protection may reduce or interrupt operation until temperatures return to an acceptable range. This helps protect the RF source from thermal damage.</p>"
+          }
+        },
+        "faq_item_Ec7AP3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is the recommended operating environment?",
+            "answer": "<p>The machine should be operated in a clean, well-ventilated, temperature-controlled environment within the specified operating range. For demanding production use, keeping the room comfortably below the upper temperature limit gives the cooling system more thermal headroom.</p>"
+          }
+        },
+        "faq_item_EizFmt": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What materials can the XRF engrave?",
+            "answer": "<p>Common materials include wood, acrylic, leather, rubber, coated metals, anodized aluminum, plastics that are laser-safe, paper, cardboard, fabric, and many other CO₂-compatible materials.</p>"
+          }
+        },
+        "faq_item_9qMP8c": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can it engrave metal?",
+            "answer": "<p>It can directly mark certain coated or anodized metals, such as anodized aluminum. Bare-metal marking generally requires a suitable laser-marking compound. It is not a fiber laser and should not be sold as a replacement for a fiber laser for deep engraving or direct marking of most bare metals.</p>"
+          }
+        },
+        "faq_item_AiG4gy": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast is the XRF?",
+            "answer": "<p>The XRF is designed for high-speed engraving and motion up to 1200 mm/s with 3G acceleration. Actual usable speed depends on the artwork, engraving size, acceleration, overscan space, DPI, material, and desired quality. Maximum machine speed should not be confused with the ideal processing speed for every job.</p>"
+          }
+        },
+        "faq_item_HLKyRw": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I connect the XRF through USB or Ethernet?",
+            "answer": "<p>Yes. Depending on the setup, the Ruida controller can communicate through USB or Ethernet. For a stationary shop setup, Ethernet is often a good choice because it provides a stable network connection between the computer and controller.</p>"
+          }
+        },
+        "judge_me_reviews_review_widget_jcXpMP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_wD88jV",
+        "faq_item_9nBrU9",
+        "faq_item_QmRNTX",
+        "faq_item_Ec7AP3",
+        "faq_item_EizFmt",
+        "faq_item_9qMP8c",
+        "faq_item_AiG4gy",
+        "faq_item_HLKyRw",
+        "judge_me_reviews_review_widget_jcXpMP"
+      ],
+      "name": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "BUYING QUESTIONS",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#000000",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "os26_real_power": {
+      "type": "os26-real-power",
+      "settings": {
+        "eyebrow": "RF laser source",
+        "title": "Real power calculator",
+        "intro": "Enter your RF laser's rated power to see how much reaches your material and the glass-tube power it matches.",
+        "presets": "38",
+        "start": 38
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sticky_tab_nav_cc3hXD",
+    "sticky_anchor_features_g8KiXL",
+    "one_grid_video_images_eWxBfz",
+    "featured_media_video_UfHUVk",
+    "slide_introduction_imgs_FfiPiE",
+    "one_tab_feature_tkerVA",
+    "one_tab_feature_Yr7Mkq",
+    "os26_real_power",
+    "one_banner_column_rcTPLH",
+    "one_tab_feature_66ePpd",
+    "product_tech_features_grLwkz",
+    "product_tech_features_GNQcfr",
+    "product_tech_features_gFab4z",
+    "product_feature_image_7Q4Uqj",
+    "one_grid_video_images_3NLdAK",
+    "product_opportunities_6GMftq",
+    "one_material_showcase_tabs_bLB6kd",
+    "product_specs_accordion_pVjKKr",
+    "product_comparison_table_qmTHYU",
+    "slide_introduction_imgs_dzBTCw",
+    "feature_card_product_94KGpU",
+    "one_combination_blocks_EmpKJR",
+    "product_feature_faq_RjWAgE",
+    "related-products"
+  ]
+}
