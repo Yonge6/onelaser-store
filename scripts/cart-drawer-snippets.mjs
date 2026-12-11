@@ -58,7 +58,9 @@ ${when}
       {%- if p.id == blank or p.available == false -%}{%- continue -%}{%- endif -%}
       {%- assign v = p.selected_or_first_available_variant -%}
       {%- assign os26_shown = os26_shown | plus: 1 -%}
+      {%- assign os26_img = v.featured_image | default: p.featured_image -%}
       <li class="os26-cd-pair">
+        <a class="os26-cd-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
         <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
       </li>
@@ -119,6 +121,8 @@ ${when}
   cart-drawer .os26-cd-pairs-h{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(18,18,18,.7)}
   cart-drawer .os26-cd-pairs ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
   cart-drawer .os26-cd-pair{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(18,18,18,.1);border-radius:12px;background:#fff}
+  cart-drawer .os26-cd-pair-img{flex:none;width:56px;height:56px;border-radius:8px;background:#f4f4f4;overflow:hidden;display:block}
+  cart-drawer .os26-cd-pair-img img{width:100%;height:100%;object-fit:contain;display:block}
   cart-drawer .os26-cd-pair-text{flex:1;min-width:0;display:grid;gap:2px}
   cart-drawer .os26-cd-pair-text a{color:#121212;font-size:14px;font-weight:600;line-height:1.3;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   cart-drawer .os26-cd-pair-text a:hover{text-decoration:underline}
