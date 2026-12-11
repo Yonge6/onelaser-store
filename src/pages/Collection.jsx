@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
 import { collections, saleOn } from "../data/site.js";
@@ -74,12 +74,35 @@ const TREE = [
 ];
 const thumb = (h) => products.find(collections[h]?.filter || (() => false))?.images[0];
 
+/* While the pointer is on a card its photos take turns (up to 5, one a second); leaving shows the first again.
+   The others are loaded only once someone points at the card. Not on touch screens (no pointer resting on a card),
+   and not with reduced motion. */
+const CARD_PICS = 5;
+function usePicTurns(count) {
+  const [at, setAt] = useState(0);
+  const [armed, setArmed] = useState(false); // the other photos are in the page from the first hover on
+  const timer = useRef(null);
+  const stop = () => { clearInterval(timer.current); timer.current = null; setAt(0); };
+  const start = () => {
+    if (count < 2 || timer.current || !window.matchMedia?.("(hover: hover)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setArmed(true);
+    timer.current = setInterval(() => setAt((n) => (n + 1) % count), 1000);
+  };
+  useEffect(() => () => clearInterval(timer.current), []);
+  return { at, armed, on: { onMouseEnter: start, onMouseLeave: stop } };
+}
+
 function Card({ product }) {
   const machine = product.kind === "machine";
   const to = `/products/${product.handle}`;
+  const pics = useMemo(() => [...new Set([machine ? frontImg(product) : product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine]);
+  const { at, armed, on } = usePicTurns(pics.length);
   return (
-    <article className="il-card">
-      <Link to={to} className={`il-card-media${machine ? " front" : ""}`} tabIndex={-1} aria-hidden="true"><img src={img(machine ? frontImg(product) : product.images[0], 500)} alt="" loading="lazy" /></Link>
+    <article className="il-card" {...on}>
+      <Link to={to} className={`il-card-media${machine ? " front" : ""}`} tabIndex={-1} aria-hidden="true">
+        {pics.map((u, n) => (n === 0 || armed) && <img key={u} src={img(u, 500)} alt="" loading={n ? undefined : "lazy"} className={n === at ? "on" : undefined} />)}
+        {armed && <span className="il-card-dots">{pics.map((u, n) => <i key={u} className={n === at ? "on" : undefined} />)}</span>}
+      </Link>
       <p className="il-card-tag">
         {!product.available ? <span>{t("Out of stock")}</span> : product.compareAt ? <b>{t("Save")} {money(product.compareAt - product.price)}</b> : null}
       </p>
@@ -90,15 +113,14 @@ function Card({ product }) {
           {product.bestFor && <li><Icon name="target" size={15} /><span><b>{t("Best for")}:</b> {t(product.bestFor)}</span></li>}
         </ul>
       )}
+      {/* every card: the home page's pair of buttons (Home.jsx, product cards), same look and order:
+          "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">
         <span className="il-price">{product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money(product.price)}{product.compareAt && <s>{money(product.compareAt)}</s>}</span>
-        {!product.available ? (
-          SHOP ? <Link to={to} className="il-pill muted">{t("Full details")}</Link> : <button type="button" className="il-pill muted" disabled>{t("Notify me")}</button>
-        ) : machine ? (
-          <Link to={to} className="il-pill">{t("Learn more")}</Link>
-        ) : (
-          <AddButton product={product} className="il-pill" drop="up" iconSize={15} />
-        )}
+        <div className="ih-card-btns">
+          <AddButton product={product} className="ih-btn line sm" drop="up" />
+          <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
+        </div>
       </div>
     </article>
   );
