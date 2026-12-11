@@ -17,10 +17,12 @@
 .os26-xmas.ih-slide::after { background: linear-gradient(90deg, rgba(4, 9, 7, 0.8) 0%, rgba(4, 9, 7, 0.56) 32%, rgba(4, 9, 7, 0) 60%); }
 /* the real shots (pale wood, white acrylic) pass behind the text: keep the offer and headline readable */
 .os26-xmas .ih-slide-copy { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
-/* 861-1439 px: the whole wide clip, as wide as the screen; its own dark edges continue into the same colour above and
-   below. The machines start at 52% of the width, so the headline is sized to end before them. */
+/* 861-1439 px: the whole wide clip, as wide as the screen and standing on the banner's bottom edge, so the floor under
+   the machines runs to the edge (centred, it left a black strip below). Its top fades into the same dark colour, which
+   fills the space above. The machines start at 52% of the width, so the headline is sized to end before them. */
 @media (min-width: 861px) and (max-width: 1439px) {
-  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-fit: contain; object-position: 50% 50%; }
+  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-fit: contain; inset: auto 0 0 0; width: 100%; height: auto; aspect-ratio: 2048 / 882;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%); mask-image: linear-gradient(180deg, transparent, #000 16%); }
 }
 /* 1440 px and wider: the banner stays 620 px tall, so a wider window would enlarge the picture and cut off the bottom,
    where the machines stand. The whole picture is shown at the banner's height on the right; its left edge fades into

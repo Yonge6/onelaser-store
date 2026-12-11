@@ -12,7 +12,7 @@ function setup() {
   api.hide();
   document.documentElement.classList.add("os26-chat-in-assistant");
   api.on("close", () => api.hide());
-  api.on("messageFromOperator", () => { api.show(); api.open(); });
+  api.on("messageFromOperator", () => showAndOpen(api));
 }
 /* Tidio's script may arrive before or after ours, and may be on the page before it is ready for commands. */
 if (W) {
@@ -21,13 +21,24 @@ if (W) {
   else if (api && api.on) api.on("ready", setup);
   document.addEventListener("tidioChat-ready", setup);
 }
+/* Tidio ignores open() until the widget it was asked to show is on screen, so open() is repeated (every 150 ms, for up
+   to 3 s) until its chat window reports itself open. */
+function isOpen() {
+  const b = document.getElementById("tidio-chat")?.shadowRoot?.getElementById("button");
+  return !!b && /\bchat-open\b/.test(b.className);
+}
+function showAndOpen(api) {
+  api.show();
+  let tries = 0;
+  const step = () => { if (isOpen() || tries++ > 20) return; api.open(); setTimeout(step, 150); };
+  setTimeout(step, 50);
+}
 /** True once the store's live chat is on the page and ready to open. */
 export const liveChatOn = () => ready;
 /** Opens the live chat window; false when there is none. */
 export function openLiveChat() {
   const api = W && window.tidioChatApi;
   if (!ready || !api) return false;
-  api.show();
-  api.open();
+  showAndOpen(api);
   return true;
 }

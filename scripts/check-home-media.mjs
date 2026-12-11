@@ -62,6 +62,8 @@ for (const g of homeVideos) for (const [id, title] of g.items)
 {
   const css = fs.readFileSync("src/shopify/shop.css", "utf8");
   const wide = (css.match(/@media \(min-width: 1440px\) \{[^}]*\.ih-slide\.os26-xmas[^}]*\}/) || [""])[0];
+  const mid = (css.match(/@media \(min-width: 861px\) and \(max-width: 1439px\) \{[^}]*\.ih-slide\.os26-xmas[^}]*\}/) || [""])[0];
+  if (!/inset:\s*auto 0 0 0/.test(mid)) bad.push("src/shopify/shop.css: at 861-1439 px the Christmas slide must stand on the banner's bottom edge (inset: auto 0 0 0), or a black strip shows under the floor");
   if (!/object-fit:\s*contain/.test(wide)) bad.push("src/shopify/shop.css: from 1440 px the Christmas slide (.ih-slide.os26-xmas > video, > picture > img) must use object-fit: contain, or a wide window cuts the machines off at the bottom");
 }
 // The banner keeps playing while the mouse rests on it or a finger touches it (the team asked): nothing in Hero() pauses it.
