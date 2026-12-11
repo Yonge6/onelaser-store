@@ -24,7 +24,7 @@
       </nav>
       {%- if current_tags -%}
         <h1>Articles tagged “{{ current_tags | join: '” and “' }}”{% if current_page > 1 %}, page {{ current_page }}{% endif %}</h1>
-        {%- if current_page == 1 -%}<p class="ob-intro">OneLaser how-to guides, project ideas and customer stories about {{ current_tags | join: ' and ' }}, newest first.</p>{%- endif -%}
+        {%- if current_page == 1 -%}<p class="ob-intro">OneLaser how-to guides, project ideas and customer stories about {{ current_tags | join: ' & ' }}, newest first.</p>{%- endif -%}
       {%- else -%}
         <h1>{{ section.settings.heading }}{% if current_page > 1 %}<span class="ob-sr">, page {{ current_page }}</span>{% endif %}</h1>
         {%- if current_page == 1 and section.settings.intro != blank -%}<p class="ob-intro">{{ section.settings.intro }}</p>{%- endif -%}

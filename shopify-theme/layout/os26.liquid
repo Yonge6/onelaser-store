@@ -40,6 +40,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       Blog topic pages (/pages/<topic>): search title and description from the topic's "Blog category" entry
       (sections/os26-topic.liquid); the page's own SEO fields are the fallback.
     {%- endcomment -%}
+    {%- comment -%} A blog tag list gets a title and description of its own instead of the blog's with the tag added, so
+      no two tag lists share them; the same sentence is the list's intro (sections/os26-blog.liquid). {%- endcomment -%}
+    {%- if request.page_type == 'blog' and current_tags -%}
+      {%- assign os26_tags = current_tags | join: ' & ' -%}
+      {%- assign page_title = os26_tags | append: ': Laser Engraving Guides & Ideas | ' | append: shop.name -%}
+      {%- assign page_description = 'OneLaser how-to guides, project ideas and customer stories about ' | append: os26_tags | append: ', newest first.' -%}
+    {%- endif -%}
     {%- if request.page_type == 'page' and template.suffix == 'os26-topic' -%}
       {%- assign os26_cat = metaobjects.blog_category[page.handle] -%}
       {%- if os26_cat.title_tag.value != blank -%}{%- assign page_title = os26_cat.title_tag.value -%}{%- endif -%}
@@ -50,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <title>
       {{ page_title }}
-      {%- if current_tags %} &ndash; "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_tags and request.page_type != 'blog' %} &ndash; "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
