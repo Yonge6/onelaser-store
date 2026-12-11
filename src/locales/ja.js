@@ -2089,4 +2089,5 @@ export default {
   "Under $40": "$40未満",
   "$40 – $60": "$40 – $60",
   "Over $60": "$60 以上",
+  "Questions about this item?": "この商品について質問がありますか？",
 };

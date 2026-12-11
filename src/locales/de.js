@@ -2089,4 +2089,5 @@ export default {
   "Under $40": "Unter $40",
   "$40 – $60": "$40 – $60",
   "Over $60": "Über $60",
+  "Questions about this item?": "Fragen zu diesem Artikel?",
 };

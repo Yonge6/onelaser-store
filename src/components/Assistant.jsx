@@ -376,7 +376,9 @@ const keep = (v) => { try { sessionStorage.setItem(STORE, JSON.stringify(v)); } 
 const wide = () => typeof window !== "undefined" && !window.matchMedia("(max-width: 860px)").matches;
 
 export default function Assistant({ product, guides }) {
-  const labels = guides ? GUIDE_LABELS : product ? [tx("Questions about the {name}?", { name: short(product) }), "Need help choosing?", product.compareAt > product.price ? "See today's deal" : "Find my machine"] : LABELS;
+  // a machine's name is short ("Hydra 9 Gen2"); an accessory's or material's is a whole line, so the button says "this item"
+  const about = product && (short(product).length <= 16 ? tx("Questions about the {name}?", { name: short(product) }) : "Questions about this item?");
+  const labels = guides ? GUIDE_LABELS : product ? [about, "Need help choosing?", product.compareAt > product.price ? "See today's deal" : "Find my machine"] : LABELS;
   const chips = guides ? GUIDE_CHIPS : product ? productChips(product) : CHIPS;
   const cats = guides ? GUIDE_CATS : product?.kind === "machine" && siblings(product).length > 1 ? siblings(product).map((p) => [p.handle, short(p), p.handle, true]) : CATS;
   const ctx = guides ? "wiki" : product?.handle || "site";
