@@ -1,0 +1,11 @@
+# Filled in by `shopify app config link` once the app exists in the Dev Dashboard (needs the store owner's sign-in).
+name = "OneLaser checkout blocks"
+client_id = ""
+application_url = "https://www.1laser.com"
+embedded = false
+
+[access_scopes]
+scopes = ""
+
+[build]
+include_config_on_deploy = true

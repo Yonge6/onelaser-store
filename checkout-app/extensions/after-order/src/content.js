@@ -1,0 +1,129 @@
+/* What the thank-you page says after an order, worked out from the order's lines alone (no network, no page), so it can be
+   tested in Node. Every promise here comes from a store page, read 2026-12-11:
+   - Shipping Policy (1laser.com/policies/shipping-policy): orders processed in 2–4 business days; dispatch typically within
+     48 hours after processing; lower-48 delivery 3–12 business days on average; LTL freight, most with a liftgate; someone
+     must be available to receive and inspect; keep all packaging and contact us when it arrives damaged; Hydra 13 / 16 need
+     a loading dock or a forklift with extended forks, and Customer Service emails before dispatch.
+   - Refund Policy: report damage immediately, with photos or video.
+   - Warranty: the FAQ in src/data/site.js ("What warranty is included?").
+   - Installation manuals in the knowledge base: an adequate exhaust is required; grounded outlet with matching voltage;
+     Cobra needs a water chiller (not included) on its own circuit.
+   - Contact: 626-800-4130, cs@1laser.com (orders), ts@1laser.com (tech support).
+   Keep PROCESS / DELIVER in step with SHIP_DAYS in src/data/shipping.js (check-ship-days reads this file too). */
+
+export const PROCESS = [2, 4];
+export const DELIVER = [3, 12];
+
+export const SITE = "https://www.1laser.com";
+export const PHONE = { label: "626-800-4130", href: "tel:+16268004130" };
+export const CS_EMAIL = "cs@1laser.com";
+export const TS_EMAIL = "ts@1laser.com";
+export const LIGHTBURN_DOWNLOAD = "https://lightburnsoftware.com/pages/download-trial";
+export const TRAINING_HANDLE = "engineer-1-on-1-training-support";
+
+const FAMILIES = {
+  x: {
+    guide: [`${SITE}/blogs/knowledge/x-series`, "X Series setup guides"],
+    warranty: "3 years on mechanical parts, 2 years on electrical parts, 1 year on optics and the laser source",
+  },
+  hydra: {
+    guide: [`${SITE}/blogs/knowledge/hydra-series`, "Hydra setup guides"],
+    warranty: "3 years on mechanical parts, 2 years on electrical parts, 1 year on optics and the laser source",
+  },
+  cobra: {
+    guide: [`${SITE}/blogs/knowledge/onelaser-cobra-user-manual`, "Cobra user manual"],
+    warranty: "1 year on mechanical and electrical parts; optical lenses are not covered",
+  },
+  vertigo: {
+    guide: [`${SITE}/blogs/knowledge/first-time-setup-guide`, "VertiGo setup guide"],
+    warranty: "1 year on mechanical and electrical parts, 6 months on the laser source, 1 month on the lens and mirrors",
+  },
+};
+
+/** Which machine a line is, from its product type ("Laser" for every machine in the store) and its title. */
+export function machineOf(line) {
+  const m = line?.merchandise;
+  if (!m || m.type !== "variant" || !/^laser$/i.test(m.product?.productType || "")) return null;
+  const title = (m.title || "").replace(/[™®]/g, "");
+  const family = /vertigo/i.test(title) ? "vertigo" : /cobra/i.test(title) ? "cobra" : /hydra/i.test(title) ? "hydra" : /\bX(RF|T)\b|"X" Series/i.test(title) ? "x" : null;
+  if (!family) return null;
+  const name =
+    (title.match(/XRF Gen2|Hydra \d+ Gen2|Hydra \d+|Cobra \d+|VertiGo|XRF|XT/i) || [family])[0];
+  const variant = m.subtitle || "";
+  return {
+    family,
+    name,
+    // Hydra 13 / 16 (Gen1 or Gen2): no residential curbside delivery
+    big: family === "hydra" && /Hydra (13|16)\b/i.test(title),
+    // only these machines are RF alone, air-cooled with no chiller: XRF (both), VertiGo, Hydra 7 Gen2
+    airCooled: /XRF|VertiGo|Hydra 7 Gen2/i.test(title),
+    cobra: family === "cobra",
+    variant,
+  };
+}
+
+const span = ([a, b]) => `${a}–${b}`;
+
+/** Everything the page shows, or null when the order has no machine (parcel orders keep Shopify's own page). */
+export function plan(lines = []) {
+  const machines = lines.map(machineOf).filter(Boolean);
+  const titles = lines.map((l) => l?.merchandise?.title || "");
+  const hasLightBurn = titles.some((t) => /lightburn/i.test(t));
+  const hasTraining = titles.some((t) => /1-on-1 Training/i.test(t));
+  if (!machines.length) return null;
+
+  const one = machines.length === 1 || machines.every((m) => m.name === machines[0].name);
+  const name = one ? machines[0].name : "machines";
+  const your = one ? `your ${name}` : "your machines";
+  const big = machines.some((m) => m.big);
+  const families = [...new Set(machines.map((m) => m.family))];
+
+  const steps = [
+    { icon: "check", title: "Order confirmed", when: "Today", text: "Your receipt is on its way to your inbox.", done: true },
+    { icon: "order", title: "Preparing and crating", when: `${span(PROCESS)} business days`, text: `We process your order and crate ${your} for freight.` },
+    { icon: "delivery", title: "On its way", when: "Usually within 48 hours after that", text: "We email you the tracking number." },
+    big
+      ? { icon: "mobile", title: "Plan the unloading", when: "Before dispatch", text: "Hydra 13 and 16 can't be delivered curbside. Have a loading dock or a forklift with extended forks ready; we'll email you before it ships to arrange it." }
+      : { icon: "mobile", title: "The carrier contacts you", when: "", text: "Most deliveries come by freight truck with a liftgate. Answer the carrier's calls and messages so you can agree on a delivery time." },
+    { icon: "delivered", title: "Delivery day", when: `${span(DELIVER)} business days on average`, text: "Someone must be there to receive and inspect the crate. Check it before you sign, using the list below." },
+  ];
+
+  const inspect = [
+    { icon: "search", title: "Walk around the crate", text: "Look for dents, holes, broken boards or wet spots while the driver is still there." },
+    { icon: "clipboard", title: "Count the pieces", text: "Match the number of boxes to the delivery receipt." },
+    { icon: "alert-triangle", title: "Write damage on the receipt", text: "Note any damage before you sign, for example “crate damaged.”" },
+    { icon: "camera", title: "Take photos and tell us", text: `Send photos or video of the crate and the signed receipt to ${CS_EMAIL} right away. Keep all packaging.` },
+  ];
+
+  const cooling = machines.every((m) => m.airCooled)
+    ? " Its RF tube is air-cooled, so there's no chiller to set up."
+    : machines.some((m) => m.cobra)
+      ? " Cobra needs a water chiller (sold separately) on its own circuit."
+      : "";
+  const guides = families.map((f) => FAMILIES[f].guide);
+  const ready = [
+    { icon: "location", title: "Prep your space", text: `Use a stable, level surface in a dry, well-ventilated room near a grounded 3-prong outlet that matches the machine's voltage.${cooling}` },
+    { icon: "info", title: "Plan for the smoke", text: "Every OneLaser needs venting: run the exhaust hose outside, or use a fume extractor.", link: [`${SITE}/collections/fume-extractors`, "See fume extractors"] },
+    {
+      icon: "settings",
+      title: "Install your software",
+      text: `Works with LightBurn, MakerBoost AI and RDWorks. LightBurn runs on Windows and macOS.${hasLightBurn ? " Your LightBurn Pro license is on this order." : ""}`,
+      link: [LIGHTBURN_DOWNLOAD, "Download LightBurn"],
+      external: true,
+    },
+    { icon: "list-bulleted", title: "Read the setup guide", text: "From unboxing to your first project, step by step.", links: guides },
+  ];
+
+  const warranty = families.length === 1 ? FAMILIES[families[0]].warranty : null;
+  const help = {
+    title: "Get help from a support engineer",
+    text: "Questions about setup, focus or your first settings? Reach OneLaser's U.S.-based support engineers.",
+    phone: PHONE,
+    email: TS_EMAIL,
+    contact: `${SITE}/pages/contact-us`,
+    warranty: warranty && `Warranty on ${one ? `your ${name}` : "your machines"}: ${warranty}.`,
+    training: !hasTraining,
+  };
+
+  return { title: "What happens next", lead: `${one ? `Your ${name} ships` : "Your machines ship"} by freight truck, not as a regular package. Here's what to expect.`, steps, inspect, ready, help };
+}

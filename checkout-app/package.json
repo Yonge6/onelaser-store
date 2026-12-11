@@ -1,0 +1,13 @@
+{
+  "name": "onelaser-checkout-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test extensions/after-order/test/*.test.js",
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy"
+  },
+  "workspaces": [
+    "extensions/*"
+  ]
+}

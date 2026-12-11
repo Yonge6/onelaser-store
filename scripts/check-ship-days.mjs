@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { SHIP_DAYS } from "../src/data/shipping.js";
+import { PROCESS, DELIVER } from "../checkout-app/extensions/after-order/src/content.js";
 
 // Sources always; with --out also the theme files scripts/shopify-theme.mjs writes (npm run theme checks them after writing).
 const ROOTS = ["src", "scripts/cart-drawer-snippets.mjs", "theme-patches"];
@@ -24,6 +25,9 @@ const walk = (p) => {
 ROOTS.forEach(walk);
 
 const bad = [];
+// the thank-you page (checkout-app) keeps its own copy of the days, since an extension can't import the site's code
+if (PROCESS.join("-") !== SHIP_DAYS.process.join("-") || DELIVER.join("-") !== SHIP_DAYS.deliver.join("-"))
+  bad.push(`checkout-app/extensions/after-order/src/content.js  PROCESS ${PROCESS.join("–")} / DELIVER ${DELIVER.join("–")}`);
 for (const f of files) {
   const text = readFileSync(f, "utf8");
   // "3–5 business days", "3-5 business days", "3 to 5 business days", "3 à 5 jours ouvrés", "3〜5営業日", "3–5 Werktagen"

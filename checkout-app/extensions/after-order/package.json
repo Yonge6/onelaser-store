@@ -1,0 +1,11 @@
+{
+  "name": "after-order",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@shopify/ui-extensions": "2026.10.3",
+    "preact": "^10.27.0",
+    "@preact/signals": "^2.3.0"
+  }
+}
