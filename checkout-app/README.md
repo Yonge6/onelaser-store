@@ -7,10 +7,10 @@ A small Shopify app with one checkout UI extension: OneLaser's blocks on the **t
   `SHIP_DAYS` in `src/data/shipping.js`, checked by `scripts/check-ship-days.mjs`).
 - Layout: `extensions/after-order/src/ThankYou.jsx` (Polaris web components; checkout branding sets the colours).
 - Tests: `npm test` (content for each machine family, and that every icon is one checkout allows).
-- Day ranges are shown only when both are known: the shipping state (lower 48) and that every machine was in stock
-  (what is left of it after the order, read with `unauthenticated_read_product_inventory`). Otherwise the page points to
-  the order confirmation email and the Shipping or Pre-order & Backorder Policy. The address needs protected customer
-  data access (shipping address), requested in the Dev Dashboard.
+- The page never gives an order a date: checkout extensions can't read stock (and the page may show before the order
+  exists), so it states the policies' usual times with their conditions (in stock or backorder; lower 48, Alaska and
+  Hawaii, elsewhere) and links the Shipping and Pre-order & Backorder policies. The shipping state needs protected
+  customer data access (shipping address), requested in the Dev Dashboard; without it no delivery days are shown.
 
 Going live (each step needs the store owner's OK):
 1. `shopify app config link` creates the app in the Dev Dashboard and fills `client_id` (sign-in in the browser).

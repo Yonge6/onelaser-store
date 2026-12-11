@@ -5,8 +5,7 @@ application_url = "https://www.1laser.com"
 embedded = false
 
 [access_scopes]
-# unauthenticated_read_product_inventory: the thank-you page reads what is left of each machine (in stock or backorder)
-scopes = "unauthenticated_read_product_inventory"
+scopes = ""
 
 [build]
 include_config_on_deploy = true

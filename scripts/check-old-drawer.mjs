@@ -25,12 +25,14 @@ const drawer = {
   classList: { held: false, add(n) { if (n === "os26-adding") this.held = true; }, remove(n) { if (n === "os26-adding") this.held = false; }, contains: () => false, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
   dataset: {},
   addEventListener(type, f, capture) { if (type === "click" && capture) onHold = f; else if (type === "click") onDrawerClick = f; },
-  querySelector: () => null,
+  querySelector: (sel) => (sel === ".drawer__footer .totals__total-value" && footerTotal !== null ? { textContent: footerTotal } : null),
   renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
   getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
   getSectionInnerHTML: (html) => html,
 };
 let onAdded = null;
+let footerTotal = null; // the drawer footer's total as shown (null: no footer)
+let storeTotal = 0; // /cart.js total_price, cents
 let onDrawerClick = null;
 let onHold = null;
 let nextAdd = null; // when set, the next drawer Add waits for this promise
@@ -42,7 +44,7 @@ globalThis.document = {
   addEventListener: (type, f) => { if (type === "os26:cart-added") onAdded = f; },
 };
 const waiting = []; // drawer refreshes asked of the store and not answered yet, oldest first
-globalThis.fetch = () => new Promise((res) => { waiting.push(res); });
+globalThis.fetch = (url) => (String(url).endsWith("cart.js") ? Promise.resolve({ ok: true, json: async () => ({ total_price: storeTotal }) }) : new Promise((res) => { waiting.push(res); }));
 const cartWith = (n) => ({ ok: true, json: async () => ({ "cart-drawer": `${n} in the cart`, "cart-icon-bubble": "" }) });
 const settle = () => new Promise((r) => { setImmediate(r); });
 
@@ -103,5 +105,21 @@ if (!tryCheckout()) fails.push("after the add landed, Check out must stay held u
 waiting.shift()(cartWith(5)); await pressed; await settle();
 if (tryCheckout() || drawer.classList.held) fails.push("once the drawer shows the new cart, Check out must be free again");
 nextAdd = null;
+
+/* A quantity change of the theme crossed the add: the drawer's total is not the store's. The drawer is filled again
+   before Check out is released. */
+button.attrs = {}; footerTotal = "$100.00 USD"; storeTotal = 30000; waiting.length = 0; shows.length = 0;
+const quietly = [];
+const was = Object.getOwnPropertyDescriptor(inner, "innerHTML");
+Object.defineProperty(inner, "innerHTML", { set(v) { quietly.push(v); footerTotal = "$300.00 USD"; }, configurable: true });
+let finish2; nextAdd = new Promise((r) => { finish2 = r; });
+const pressed2 = onDrawerClick({ target: { closest: (sel) => (sel === "[data-os26-pair]" ? button : null) } });
+await settle(); onAdded({ detail: { variantId: 42 } }); finish2(true); await settle(); // as cart.js does: "added" is told before add() returns
+waiting.shift()(cartWith(6)); await settle(); await settle();
+if (!tryCheckout()) fails.push("while the drawer's total differs from the store's cart, Check out must stay held");
+waiting.shift()?.(cartWith(7)); await pressed2; await settle();
+if (!quietly.includes("7 in the cart")) fails.push("when the drawer's total differs from the store's cart after a drawer Add, the drawer must be filled again with the cart as it is now");
+if (tryCheckout()) fails.push("once the drawer's total matches the store's cart, Check out must be free again");
+Object.defineProperty(inner, "innerHTML", was); footerTotal = null; nextAdd = null;
 if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
 console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

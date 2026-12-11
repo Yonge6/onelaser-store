@@ -86,22 +86,13 @@ export function regionOf(address) {
   return "lower48";
 }
 
-/* Whether every machine was in stock when the order was placed. The page runs after the order took its units, so a
-   machine's available quantity now is what was left: 0 or more = it was in stock; below 0 = (part of) it is on backorder
-   or pre-order (the store keeps selling those, Pre-order & Backorder Policy: backorders usually 2–10 weeks).
-   qty: { variant id: available quantity, or null when the store does not say }. Another order placed in the meantime can
-   only make this say "backorder" too early, never the other way round. */
-export function stockOf(lines = [], qty) {
-  const ids = lines.filter((l) => machineOf(l)).map((l) => l.merchandise.id);
-  if (!qty || ids.some((id) => typeof qty[id] !== "number")) return "unknown";
-  return ids.some((id) => qty[id] < 0) ? "back" : "in";
-}
-
 const span = ([a, b]) => `${a}–${b}`;
 
 /** Everything the page shows, or null when the order has no machine (parcel orders keep Shopify's own page).
-    Day ranges are shown only when both are known: the machines were in stock, and it ships to one of the lower 48. */
-export function plan(lines = [], address, stock = "unknown") {
+    The page can't tell whether this order's machine was in stock (checkout extensions can't read inventory, and the
+    page may show before the order is created), so it never gives this order a date: it gives the policies' usual times
+    with their conditions (in stock or backorder; where it ships), and the order confirmation email has the rest. */
+export function plan(lines = [], address) {
   const machines = lines.map(machineOf).filter(Boolean);
   const ids = lines.map((l) => l?.merchandise?.product?.id);
   const hasLightBurn = ids.includes(LIGHTBURN_ID);
@@ -116,28 +107,24 @@ export function plan(lines = [], address, stock = "unknown") {
   const families = [...new Set(machines.map((m) => m.family))];
   const known = families.filter(Boolean);
 
-  const days = region === "lower48" && stock === "in";
   const steps = [
     { icon: "check", title: "Order confirmed", when: "Today", text: "Your receipt is on its way to your inbox.", done: true },
-    stock === "back"
-      ? { icon: "order", title: "Waiting for stock", when: "Backorders usually 2–10 weeks", text: `Part of your order is on backorder or pre-order. We'll email you when ${your} is ready to ship.` }
-      : null,
     region === "akhi"
       ? { icon: "order", title: "Your shipping quote", when: "Before it ships", text: `Shipping to Alaska and Hawaii is quoted separately. We email you the rate; ${your} ships once it's paid.` }
       : region === "other"
         ? { icon: "order", title: "Shipping arranged with you", when: "", text: `We contact you by email to arrange shipping for ${your} to your address.` }
-        : { icon: "order", title: "Preparing and crating", when: days ? `${span(PROCESS)} business days` : "", text: days ? `We process your order and crate ${your} for freight.` : `We crate ${your} for freight. Your order confirmation email has the latest on when it ships.` },
-    { icon: "delivery", title: "On its way", when: days ? "Usually within 48 hours after that" : "", text: "We email you the tracking number." },
+        : { icon: "order", title: "Preparing and crating", when: "", text: `We crate ${your} for freight. In-stock machines are usually processed in ${span(PROCESS)} business days; backorders and pre-orders take longer (backorders usually 2–10 weeks). We'll email you when it ships.` },
+    { icon: "delivery", title: "On its way", when: "", text: "We email you the tracking number." },
     big
       ? { icon: "mobile", title: "Plan the unloading", when: "Before dispatch", text: "Hydra 13 and 16 can't be delivered curbside. Have a loading dock or a forklift with extended forks ready; we'll email you before it ships to arrange it." }
       : { icon: "mobile", title: "The carrier contacts you", when: "", text: "Most deliveries come by freight truck with a liftgate. Answer the carrier's calls and messages so you can agree on a delivery time." },
     {
       icon: "delivered",
       title: "Delivery day",
-      when: days ? `${span(DELIVER)} business days on average` : region === "akhi" && stock === "in" ? "About 14 business days" : "",
-      text: "Someone must be there to receive and inspect the crate. Check it before you sign, using the list below.",
+      when: "",
+      text: `${region === "lower48" ? `In the lower 48 states, delivery takes ${span(DELIVER)} business days on average after it ships. ` : region === "akhi" ? "To Alaska and Hawaii, delivery takes about 14 business days after it ships. " : ""}Someone must be there to receive and inspect the crate. Check it before you sign, using the list below.`,
     },
-  ].filter(Boolean);
+  ];
 
   const inspect = [
     { icon: "search", title: "Walk around the crate", text: "Look for dents, holes, broken boards or wet spots while the driver is still there." },
@@ -177,6 +164,6 @@ export function plan(lines = [], address, stock = "unknown") {
     training: !hasTraining,
   };
 
-  const policy = days ? null : stock === "back" ? [`${SITE}/pages/pre-order-backorder-policy`, "Pre-order & Backorder Policy"] : [`${SITE}/policies/shipping-policy`, "Shipping Policy"];
+  const policy = [[`${SITE}/policies/shipping-policy`, "Shipping Policy"], [`${SITE}/pages/pre-order-backorder-policy`, "Pre-order & Backorder Policy"]];
   return { title: "What happens next", policy, lead: `${one ? `Your ${name} ships` : "Your machines ship"} by freight truck, not as a regular package. Here's what to expect.`, steps, inspect, ready, help };
 }

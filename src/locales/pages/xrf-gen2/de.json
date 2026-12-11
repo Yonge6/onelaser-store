@@ -620,7 +620,7 @@
  "Shipping is calculated from your address at checkout. Orders are processed in {0}–{1} business days.": "Der Versand wird an der Kasse anhand Ihrer Adresse berechnet. Bestellungen werden in {0}–{1} Werktagen bearbeitet.",
  "Someone must be there to receive and inspect the delivery.": "Bei der Lieferung muss jemand anwesend sein, um sie anzunehmen und zu prüfen.",
  "{0}-day returns. Conditions and fees apply.": "{0} Tage Rückgabe. Es gelten Bedingungen und Gebühren.",
- "Software and services are final sale.": "Software und Dienstleistungen sind vom Umtausch ausgeschlossen.",
+ "Software and services are final sale.": "Software und Dienstleistungen sind von Rückgabe und Erstattung ausgeschlossen.",
  "Return policy": "Rückgaberichtlinie",
  "View cart": "Warenkorb ansehen",
  "Subtotal": "Zwischensumme",

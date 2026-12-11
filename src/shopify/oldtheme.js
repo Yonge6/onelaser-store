@@ -65,13 +65,7 @@ export function bridgeOldTheme(refresh, addToCart) {
     /* The item is in the cart; a drawer that cannot be redrawn would show the old items and total next to Check out.
        One more try at once, then the drawer is marked stale: open, the cart page takes over; closed, the cart symbol goes
        there. Kept by scripts/check-old-drawer.mjs. */
-    const ask = async () => {
-      try {
-        const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });
-        const sections = r.ok ? await r.json() : null;
-        return typeof sections?.["cart-drawer"] === "string" ? sections : null;
-      } catch { return null; }
-    };
+    const ask = askSections;
     try {
       let sections = await ask();
       if (!sections) sections = await ask();
@@ -85,9 +79,39 @@ export function bridgeOldTheme(refresh, addToCart) {
         if (quiet) fillQuietly(d, sections);
         else d.renderContents({ id: e.detail?.variantId, sections }); // the theme's own way of showing what was added
       } finally { drawing = false; }
-    } catch { /* the drawer shows the cart the next time the page loads */ }
+    } catch { if (mine > shown) staleDrawer(d); } // drawing it failed: the drawer may hold the old cart
   }
-  drawerExtras(addToCart);
+  /* Fill the drawer with the cart as it is now, without opening it (the check after a drawer Add, below). */
+  const fillNow = async () => {
+    const d = drawer();
+    const sections = d && (await askSections());
+    if (!sections) return false;
+    shown = asked += 1;
+    drawing = true;
+    try { fillQuietly(d, sections); } finally { drawing = false; }
+    return true;
+  };
+  drawerExtras(addToCart, fillNow);
+}
+
+async function askSections() {
+  try {
+    const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });
+    const sections = r.ok ? await r.json() : null;
+    return typeof sections?.["cart-drawer"] === "string" ? sections : null;
+  } catch { return null; }
+}
+
+/* Does the drawer show the store's cart? Its footer total against /cart.js (cents). null = can't tell. */
+async function drawerMatchesCart(d) {
+  const text = d.querySelector(".drawer__footer .totals__total-value")?.textContent || "";
+  const shown = Number(text.replace(/[^0-9]/g, ""));
+  if (!text || !Number.isFinite(shown)) return null;
+  try {
+    const r = await fetch(`${window.Shopify?.routes?.root || "/"}cart.js`, { headers: { Accept: "application/json" } });
+    const cart = r.ok ? await r.json() : null;
+    return typeof cart?.total_price === "number" ? cart.total_price === shown : null;
+  } catch { return null; }
 }
 
 /** The drawer's redraw after the latest add (done when the drawer shows the new cart, or was marked stale). */
@@ -103,7 +127,7 @@ function staleDrawer(d) {
    - Its heading says "Added to your cart" when it opens after an add (it is then filled by renderContents, whoever added:
      the product page, the new menu, its own Add buttons) and "Your cart" when opened from the cart symbol.
    - "Add" in its "Pairs well with it" list adds that item, and the drawer is redrawn as after any add from the new menu. */
-function drawerExtras(addToShopCart) {
+function drawerExtras(addToShopCart, fillNow) {
   const d = drawer();
   if (!d) return;
   const mark = (on) => d.classList.toggle("os26-added", on);
@@ -124,11 +148,13 @@ function drawerExtras(addToShopCart) {
   /* "Add" goes through the same add as the rest of the redesign (cart.js): an add whose answer is lost is looked up in
      the cart before anything is sent again, so a second press never puts the item in twice. Added → "os26:cart-added"
      redraws the drawer; refused or not known → cart.js says so and the button can be pressed again. */
-  /* While such an add runs, Check out, the quick-pay buttons and View cart are held ("os26-adding"): checking out then
-     could leave the item out, or charge a total the drawer does not show yet. Released once the store has answered and
-     the drawer shows the new cart (or the add is refused / not known). Kept by scripts/check-old-drawer.mjs. */
+  /* While such an add runs, Check out, the quick-pay buttons, View cart and the item quantities are held
+     ("os26-adding"): checking out then could leave the item out, or charge a total the drawer does not show yet.
+     Released once the store has answered and the drawer's total is the store's cart total (looked up in /cart.js; if
+     not, the drawer is filled again, and if it still differs the cart page takes over), or the add is refused / not
+     known. Kept by scripts/check-old-drawer.mjs. */
   let adding = 0;
-  const HELD = '[name="checkout"], .os26-cd-wallets, .cart__dynamic-checkout-buttons, .os26-cd-view';
+  const HELD = '[name="checkout"], .os26-cd-wallets, .cart__dynamic-checkout-buttons, .os26-cd-view, quantity-input, cart-remove-button';
   const hold = (e) => {
     if (!adding || !e.target.closest?.(HELD) && !(e.type === "submit" && e.target.id === "CartDrawer-Form")) return;
     e.preventDefault(); e.stopPropagation();
@@ -145,6 +171,10 @@ function drawerExtras(addToShopCart) {
       if (ok === true) { // wait for the redraw the "os26:cart-added" of this add started; a store that never answers sends the cart page instead
         const late = await Promise.race([redrawn.then(() => false), new Promise((r) => setTimeout(() => r(true), 10000))]);
         if (late) staleDrawer(d);
+        else if ((await drawerMatchesCart(d)) === false) { // a quantity change of the theme crossed the add
+          const again = typeof fillNow === "function" && (await fillNow());
+          if (!again || (await drawerMatchesCart(d)) === false) staleDrawer(d);
+        }
       }
       else if (b.isConnected) b.removeAttribute("aria-busy");
     } finally {
