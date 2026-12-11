@@ -21,8 +21,8 @@ them again without re-reading the draft theme first, since someone may have chan
   `"disabled": true` so they can come back. The menu anchor `ROI & Materials` moved to the materials block
   (`one_material_showcase_tabs_9DHTic`) so the top menu's 03 still lands somewhere.
 - Shortened on request (2026-12-11, "按你建议改"):
-  - 70W told once: the exploded-tube picture now illustrates the 70W tab of "Choose the power that fits your work"
-    (`banner_text_r49rbP` image), and the standalone 70W block (`one_banner_column_wbjLae`) is off. Its "More built in"
+  - 70W told once: the 70W tab of "Choose the power that fits your work" keeps its own results photo (the exploded-tube
+    picture was tried there and taken back on request), and the standalone 70W block (`one_banner_column_wbjLae`) is off. Its "More built in"
     facts (MagSwitch™ lens swaps, three-mirror path, 3× beam expander) moved into Specifications → Optics & safety.
   - One "Why professionals take XRF seriously.": the official film is the first card of the reviewer carousel
     (`slide_introduction_imgs_os26Film`, cards renumbered 01–06) and its own block (`slide_introduction_imgs_KX7WnE`) is off.
