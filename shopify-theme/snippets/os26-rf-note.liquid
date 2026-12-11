@@ -1,0 +1,11 @@
+{%- comment -%}
+  RF light-source note in the buy box of the XRF Gen1 / Gen2 product templates (a custom_liquid block under the
+  variant picker renders it). The sentence is the team's own wording (2026-12-10), word for word; the link goes to the
+  calculator section (sections/os26-real-power.liquid, id real-power).
+{%- endcomment -%}
+<p class="os26-rf-note">Every RF laser source exceeds its rated output at acceptance testing. Expect roughly 10–12% loss through the beam expander, combiner and mirrors. <a href="#real-power">See real power ↓</a></p>
+<style>
+  .os26-rf-note { margin: 12px 0 4px; padding: 14px 16px; border-radius: 12px; background: #f4f4f5; font-family: Poppins, Roboto, system-ui, sans-serif; font-size: 14px; line-height: 22px; color: #3f3f46; }
+  .os26-rf-note a { color: #e7310e; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .os26-rf-note a:hover { text-decoration: underline; }
+</style>

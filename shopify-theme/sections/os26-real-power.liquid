@@ -1,0 +1,146 @@
+{%- comment -%}
+  Real power calculator for OneLaser RF lasers (XRF Gen1 / Gen2 product templates, right after the power section).
+  The team's figures (2026-12-10): real power at the work surface is 88–90% of the rated RF power (10–12% lost in the
+  beam expander, combiner and mirrors); the comparable glass-tube power is the middle of that range × 1.40–1.67.
+  The 1.40–1.67 factor is not shown on the page. scripts/check-real-power.mjs runs realPower() below and fails the
+  build if 38 W stops giving 33.4–34.2 W and 47.3–56.4 W. Type and spacing follow the template's own sections
+  (Poppins, Certia ExtraBold headings, red eyebrow, 1280 px content width).
+{%- endcomment -%}
+{%- liquid
+  assign presets = section.settings.presets | split: ','
+  assign start = section.settings.start | default: 38
+-%}
+<section id="real-power" class="os26rp" data-start="{{ start }}">
+  <div class="os26rp__wrap">
+    <header class="os26rp__head">
+      {%- if section.settings.eyebrow != blank -%}<span class="os26rp__eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2>{{ section.settings.title }}</h2>
+      {%- if section.settings.intro != blank -%}<p>{{ section.settings.intro }}</p>{%- endif -%}
+    </header>
+    <div class="os26rp__body">
+      <div class="os26rp__card" aria-live="polite">
+        <div class="os26rp__row">
+          <div><b>Rated RF power</b><small>Guaranteed minimum, measured at factory acceptance testing</small></div>
+          <strong data-out="rated">—</strong>
+          <i><span data-bar="rated"></span></i>
+        </div>
+        <div class="os26rp__row">
+          <div><b>Real power at the work surface</b><small>88–90% of rated power: 10–12% is lost in the beam expander, combiner and mirrors</small></div>
+          <strong data-out="real">—</strong>
+          <i><span data-bar="real"></span></i>
+        </div>
+        <div class="os26rp__row is-hot">
+          <div><b>Comparable glass-tube power</b><small>Glass-tube power needed to match this real output</small></div>
+          <strong data-out="glass">—</strong>
+          <i><span data-bar="glass"></span></i>
+        </div>
+      </div>
+      <div class="os26rp__input">
+        <label for="os26rp-{{ section.id }}">Rated RF power</label>
+        <div class="os26rp__field">
+          <input id="os26rp-{{ section.id }}" type="number" inputmode="decimal" min="1" max="500" step="1" value="{{ start }}">
+          <span>W</span>
+        </div>
+        <div class="os26rp__chips" role="group" aria-label="Rated RF power">
+          {%- for p in presets -%}
+            {%- assign w = p | strip -%}
+            <button type="button" data-w="{{ w }}">{{ w }} W</button>
+          {%- endfor -%}
+        </div>
+        <p class="os26rp__note">Every RF laser source exceeds its rated output at acceptance testing. Expect roughly 10–12% loss through the beam expander, combiner and mirrors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .os26rp { padding: 80px 0; background: #fff; scroll-margin-top: 120px; }
+  .os26rp__wrap { width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
+  .os26rp__head { margin-bottom: 40px; max-width: 880px; }
+  .os26rp__eyebrow { display: block; font-family: Poppins, Roboto, system-ui, sans-serif; font-size: 12px; line-height: 22px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #e7310e; margin-bottom: 8px; }
+  .os26rp__head h2 { font-family: Certia-ExtraBold, Poppins, sans-serif; font-size: 48px; line-height: 1.02; font-weight: 700; letter-spacing: -.04em; color: #000; margin: 0; }
+  .os26rp__head p { font-family: Poppins, Roboto, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #6b6b70; margin: 16px 0 0; }
+  .os26rp__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: stretch; font-family: Poppins, Roboto, system-ui, sans-serif; }
+  .os26rp__card { background: #0f172a; color: #fff; border-radius: 20px; padding: 12px 32px; }
+  .os26rp__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: end; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .os26rp__row:last-child { border-bottom: 0; }
+  .os26rp__row b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .os26rp__row small { display: block; font-size: 13px; line-height: 20px; color: rgba(255,255,255,.62); }
+  .os26rp__row strong { font-size: 28px; line-height: 36px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .os26rp__row i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.12); margin-top: 10px; overflow: hidden; }
+  .os26rp__row i span { display: block; height: 100%; width: 0; border-radius: 3px; background: #64748b; transition: width .4s ease; }
+  .os26rp__row.is-hot strong { color: #ff5a36; }
+  .os26rp__row.is-hot i span { background: #e7310e; }
+  .os26rp__input { background: #f4f4f5; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .os26rp__input label { font-size: 16px; line-height: 24px; font-weight: 600; color: #000; }
+  .os26rp__field { display: flex; align-items: center; gap: 12px; }
+  .os26rp__field input { width: 160px; font: 600 28px/36px Poppins, Roboto, system-ui, sans-serif; padding: 10px 16px; border: 1px solid #d4d4d8; border-radius: 12px; background: #fff; color: #000; }
+  .os26rp__field input:focus { outline: 2px solid #e7310e; outline-offset: 1px; }
+  .os26rp__field span { font-size: 20px; font-weight: 600; color: #3f3f46; }
+  .os26rp__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .os26rp__chips button { font: 600 14px/20px Poppins, Roboto, system-ui, sans-serif; padding: 8px 20px; border-radius: 999px; border: 1px solid #d4d4d8; background: #fff; color: #3f3f46; cursor: pointer; }
+  .os26rp__chips button.is-on { background: #e7310e; border-color: #e7310e; color: #fff; }
+  .os26rp__note { font-size: 14px; line-height: 22px; color: #52525b; margin: auto 0 0; }
+  @media (max-width: 989px) {
+    .os26rp { padding: 56px 0; }
+    .os26rp__body { grid-template-columns: minmax(0, 1fr); }
+    .os26rp__head h2 { font-size: 32px; }
+  }
+  @media (max-width: 640px) {
+    .os26rp__card { padding: 4px 20px; }
+    .os26rp__input { padding: 24px 20px; }
+    .os26rp__row { grid-template-columns: minmax(0, 1fr); }
+    .os26rp__row strong { font-size: 24px; line-height: 32px; }
+  }
+</style>
+
+<script>
+  (function () {
+    var REAL_SHARE = [0.88, 0.9];
+    var GLASS_FACTOR = [1.4, 1.67];
+    function r1(n) { return Math.round(n * 10) / 10; }
+    function realPower(rated) {
+      if (!(rated > 0)) return null;
+      var mid = r1(rated * ((REAL_SHARE[0] + REAL_SHARE[1]) / 2));
+      return { rated: r1(rated), real: REAL_SHARE.map(function (s) { return r1(rated * s); }), glass: GLASS_FACTOR.map(function (f) { return r1(mid * f); }) };
+    }
+    var root = document.currentScript && document.currentScript.previousElementSibling && document.currentScript.previousElementSibling.previousElementSibling;
+    if (!root || !root.classList || !root.classList.contains('os26rp')) root = document.getElementById('real-power');
+    if (!root) return;
+    var input = root.querySelector('input');
+    var chips = root.querySelectorAll('.os26rp__chips button');
+    function w(n) { return n.toFixed(1) + ' W'; }
+    function show() {
+      var r = realPower(parseFloat(input.value));
+      chips.forEach(function (b) { b.classList.toggle('is-on', parseFloat(b.dataset.w) === parseFloat(input.value)); });
+      var out = { rated: '—', real: '—', glass: '—' }, bars = { rated: 0, real: 0, glass: 0 };
+      if (r) {
+        out = { rated: w(r.rated), real: r.real[0].toFixed(1) + '–' + w(r.real[1]), glass: r.glass[0].toFixed(1) + '–' + w(r.glass[1]) };
+        var top = r.glass[1];
+        bars = { rated: r.rated / top * 100, real: r.real[1] / top * 100, glass: 100 };
+      }
+      ['rated', 'real', 'glass'].forEach(function (k) {
+        root.querySelector('[data-out="' + k + '"]').textContent = out[k];
+        root.querySelector('[data-bar="' + k + '"]').style.width = bars[k] + '%';
+      });
+    }
+    input.addEventListener('input', show);
+    chips.forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.w; show(); }); });
+    show();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Real power calculator",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "RF laser source" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Real power calculator" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Pick 38 W or 70 W, or enter any RF rating, to see how much power reaches your material and the glass-tube power it matches." },
+    { "type": "text", "id": "presets", "label": "Preset watts (comma separated)", "default": "38,70" },
+    { "type": "number", "id": "start", "label": "Starting watts", "default": 38 }
+  ],
+  "presets": [{ "name": "Real power calculator" }]
+}
+{% endschema %}
