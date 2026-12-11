@@ -30,3 +30,5 @@ them again without re-reading the draft theme first, since someone may have chan
     with Gemini; no claims beyond Leadshine Motors, steel axes, 1,200 mm/s, 3.5G, position control). The Wood tab no
     longer says "acrylic".
   - Full-width pictures (`one_grid_video_images_*`) keep square corners, as asked.
+  - Video cards (`slide_introduction_imgs_*`): the picture keeps rounded top corners only and the text box under it
+    rounded bottom corners only, so picture and text read as one card (asked 2026-12-11).
