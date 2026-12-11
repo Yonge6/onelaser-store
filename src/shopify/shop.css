@@ -114,7 +114,8 @@ html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; h
 .cs-book-shop .appointo-phone-number { flex: 0 0 132px; width: 132px; max-width: 44%; font-size: 12px; padding: 8px; }
 .cs-book-shop .appointo-phone-input { margin-left: 8px; font-size: 16px; }
 /* Booking steps (Consult.jsx, StoreBooking): a bar that follows the visitor, and a hint on the step they are on. */
-.cs-bsteps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: none; }
+/* contain: inline-size, so the labels can never make the card wider than the screen (they shorten instead) */
+.cs-bsteps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; min-width: 0; contain: inline-size; }
 .cs-bsteps li { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #8e8e93; transition: color .3s; }
 .cs-bsteps li + li::before { content: ""; flex: 0 0 16px; height: 2px; border-radius: 2px; background: #e1e1e6; margin-right: 0; transition: background .4s; }
 .cs-bsteps li.done + li::before, .cs-bsteps li.done + li.on::before { background: var(--brand); }
@@ -124,6 +125,11 @@ html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; h
 .cs-bsteps li.on i { background: var(--brand); color: #fff; animation: cs-step-in .5s cubic-bezier(.2, .9, .25, 1.3), cs-ring 1.8s ease-out .5s infinite; }
 .cs-bsteps li.done { color: var(--title); }
 .cs-bsteps li.done i { background: #ffe9e2; color: var(--brand); }
+/* phones: only the step the visitor is on keeps its words; the others are their number (or tick) */
+@media (max-width: 480px) {
+  .cs-bsteps li:not(.on) { flex: 0 0 auto; }
+  .cs-bsteps li:not(.on) span { display: none; }
+}
 @keyframes cs-step-in { from { transform: scale(.6); } to { transform: scale(1); } }
 @keyframes cs-ring { 0% { box-shadow: 0 0 0 0 rgba(245, 69, 24, .45); } 70%, 100% { box-shadow: 0 0 0 8px rgba(245, 69, 24, 0); } }
 /* step 1: the open days ripple, row by row, and the picked day keeps a soft ring */
