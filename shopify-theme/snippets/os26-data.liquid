@@ -12,12 +12,15 @@
     assign os26_page = 'collection'
   elsif request.page_type == 'page' and template.suffix == 'os26' and page.handle == 'sales-consultation'
     assign os26_page = 'consult'
+  elsif request.page_type == 'product' and template.suffix == 'os26'
+    assign os26_page = 'product'
   endif
 -%}
 <script>
 window.__OS26__ = {
   page: {{ os26_page | json }},
   view: {{ template.suffix | json }},
+  product: {% if os26_page == 'product' %}{{ product.handle | json }}{% else %}null{% endif %},
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
   currency: {{ cart.currency.iso_code | json }},
@@ -35,6 +38,8 @@ window.__OS26__ = {
       {%- assign os26_p = all_products[os26_handle] -%}
       {%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'accessory' -%}{%- endif -%}
     {%- endfor -%}
+    {%- comment -%} the product a redesigned product page is about, even when it is in none of the lists above {%- endcomment -%}
+    {%- if os26_page == 'product' -%}{%- render 'os26-product-data', p: product, kind: 'machine' -%}{%- endif -%}
   }
 };
 </script>

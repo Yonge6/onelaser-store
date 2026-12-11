@@ -32,6 +32,8 @@ found.needed.forEach((k) => keys.add(k));
 const { scanExports } = await import(pathToFileURL(path.join(root, "scripts/i18n-scan.mjs")).href);
 const SHOWN = ["promo", "nav", "footer", "benefits", "heroSlides", "homeTabs", "shortSlogans", "homeFaq", "homeStandard", "faq", "ownerVideos", "buildQuality", "SERIES_COPY"];
 scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(k));
+// A product's own page (src/data/xrfGen2.js): every word it shows goes through t().
+scanExports(path.join(root, "src/data/xrfGen2.js"), ["XRF_GEN2", "XRF_GEN2_PRODUCT"]).forEach((k) => keys.add(k));
 // Text the code builds at runtime and shows through t(variable), which the scan above cannot follow:
 // the assistant's "Based on" source labels (src: [...]) and the machine finder's reasons (add(score, "reason")).
 const lits = (str) => [...str.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`)).filter((x) => /[A-Za-z]{2}/.test(x) && / /.test(x));

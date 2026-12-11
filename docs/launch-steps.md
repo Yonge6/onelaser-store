@@ -30,6 +30,13 @@
     - 点开预约弹窗。
     - 地址栏里不能出现 `view=os26`。
 
+## XRF Gen2 商品页（发布后做，要你确认）
+
+上线前预览（草稿主题，商品还是草稿状态时）：`/products/onelaser-xrf-desktop-laser-machine?view=os26&os26_product=xrf-gen2-desktop-laser-38w-70w-rf-metal-tube&preview_theme_id=194680389666`。这时页面用的是随页面带的一份价格，加购会失败，因为商品还没上架。
+
+1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）的模板改成 `product.os26`（草稿主题发布后下拉框里才有），状态改成"上架"，并加进 X 系列和激光机分类。
+2. 不带参数打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格。
+
 ## 博客（发布后做）
 
 12. 博客首页：在后台把博客 "Blogs"（topic）的模板改成 `blog.os26`，不带参数打开 `/blogs/topic` 确认是新版。

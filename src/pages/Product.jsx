@@ -1,14 +1,30 @@
 import { useEffect, useMemo, useState } from "react";
 import { t, tf, tx } from "../i18n.js";
-import { byHandle, frontImg, go, img, machines, popupLink, products } from "../lib.js";
+import { byHandle, frontImg, go, img, machines, monthlyText, popupLink, products } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { addOns, faq, promo } from "../data/site.js";
+import { addOns, faq, promo, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link, usd } from "../components/ui.jsx";
 import stories from "../data/stories.json";
 import Story, { Look } from "../components/Story.jsx";
 import Glance from "../components/Glance.jsx";
 import { quickAnswers } from "../components/answers.js";
 import { contact } from "../data/site.js";
+import { SHOP, SHOP_COPY, mergeLive } from "../shopify/shop.js";
+import { XRF_GEN2, XRF_GEN2_HANDLE, XRF_GEN2_PRODUCT, powerOf } from "../data/xrfGen2.js";
+import XrfGen2Story from "../components/XrfGen2Story.jsx";
+
+/* Products with a page of their own design under the buy box (words in src/data/<page>.js). Such a product may be new
+   to the bundled catalog: the store's own data (window.__OS26__.live) gives its prices and options. Until the store
+   sells it, only a draft theme shows the page, from the copy kept with the page. */
+const PAGES = { [XRF_GEN2_HANDLE]: { copy: XRF_GEN2, product: XRF_GEN2_PRODUCT } };
+const draftTheme = () => typeof window !== "undefined" && window.Shopify?.theme?.role !== "main";
+function findProduct(handle) {
+  if (byHandle[handle]) return byHandle[handle];
+  const own = PAGES[handle]?.product;
+  if (!own) return null;
+  if (!SHOP) return own;
+  return mergeLive([own])[0] || (draftTheme() ? own : null);
+}
 
 /* The whole page follows the Insta360 Store product page (store.insta360.com/product/x5, measured 2026-11-17 at 1440 and 390):
    full-bleed gray stage on the left (sticky) | 464px column: 32px title, option summary line, promo card, info card with icon rows,
@@ -62,7 +78,8 @@ function compareSet(product) {
 }
 
 export default function Product({ handle }) {
-  const product = byHandle[handle];
+  const product = useMemo(() => findProduct(handle), [handle]);
+  const page = PAGES[handle]?.copy || null;
   const { add } = useCart();
   const [variantId, setVariantId] = useState(null);
   const [photo, setPhoto] = useState(0);
@@ -109,8 +126,8 @@ export default function Product({ handle }) {
   const many = product.variants.length > 6;
   const models = isMachine && product.series !== "legacy" ? machines.filter((m) => m.series === product.series).sort((x, y) => x.price - y.price) : [];
   const compare = isMachine ? compareSet(product) : [];
-  const questions = [...story.qa, ...faq];
-  const specGroups = story.specs || (product.specs ? [{ group: "Key specifications", rows: [["Best for", product.bestFor], ...Object.entries(product.specs)] }] : null);
+  const questions = [...(page?.faq || []), ...story.qa, ...faq];
+  const specGroups = page?.specs || story.specs || (product.specs ? [{ group: "Key specifications", rows: [["Best for", product.bestFor], ...Object.entries(product.specs)] }] : null);
   const bullets = story.bullets || (product.specs ? Object.entries(product.specs).slice(0, 6).map(([k, v]) => `${k}: ${v}`) : [product.tagline]);
   const closer = story.highlights.slice(0, story.highlights.length >= 8 ? 8 : 4).map(({ title, text, img: src, video }) => ({ title, text, img: src, video }));
   const stats = isMachine && product.specs ? ["Max engraving speed", "Positioning accuracy", "Max resolution"].filter((k) => product.specs[k]).map((k) => [k, product.specs[k]]) : [];
@@ -151,10 +168,11 @@ export default function Product({ handle }) {
           <h1>{product.name}</h1>
           <p className="ip-sub">{[variant.title, isMachine ? product.seriesName : null, isMachine ? t(product.tagline) : product.tagline].filter(Boolean).map((t) => <span key={t}>{t}</span>)}</p>
 
-          {saved > 0 && (
-            <Link to="/collections/deals" className="ip-promo">
+          {/* the campaign running now (data/site.js promo: the store's own campaign in the theme); none once it has ended */}
+          {saved > 0 && saleOn && (
+            <Link to={promo.link} className="ip-promo">
               <span><img src={img(product.images[0], 240)} alt="" /></span>
-              <span><b>{t("Black Friday: save")} {usd(variant.compareAt - variant.price).replace(".00", "")}</b><em>{t("Ends Cyber Monday, Nov 30. Price already applied.")}</em></span>
+              <span><b>{t("Save")} {usd(variant.compareAt - variant.price).replace(".00", "")}</b><em>{t(promo.label)} · {t("Price already applied.")}</em></span>
               <strong>{t("See all deals")}</strong>
             </Link>
           )}
@@ -162,9 +180,9 @@ export default function Product({ handle }) {
           {isMachine && <Glance product={product} />}
 
           <div className="ip-info">
-            <div><Icon name="truck" size={20} /><ul><li>{t(isMachine ? "Ships by freight; rate and date confirmed after address review" : "Delivery estimate and rate shown at checkout")}</li><li>{t("30-day easy returns")}</li><li>{t("U.S.-based support from laser engineers")}</li></ul></div>
+            <div><Icon name="truck" size={20} /><ul><li>{t(isMachine ? "Ships by freight; rate and date confirmed after address review" : "Delivery estimate and rate shown at checkout")}</li><li>{t(SHOP ? SHOP_COPY.returnsPromise : "30-day easy returns")}</li><li>{t("U.S.-based support from laser engineers")}</li></ul></div>
             {!isMachine && <div><Icon name="check" size={20} /><ul>{bullets.slice(0, 4).map((b) => <li key={b}>{b}</li>)}{product.fit && <li>{t("Fits:")} {product.fit}</li>}</ul></div>}
-            <div><Icon name="card" size={20} /><ul><li>{t("Financing available at checkout")} — <a href={`#/pages/financing?p=${product.handle}`}>{t("learn more")}</a></li></ul></div>
+            <div><Icon name="card" size={20} /><ul><li>{t("Financing available at checkout")} — <Link to="/pages/financing">{t("learn more")}</Link></li></ul></div>
           </div>
 
           {models.length > 1 && (
@@ -194,17 +212,22 @@ export default function Product({ handle }) {
                     <img src={img(v.image || product.images[0], 200)} alt="" />
                     <span><b>{v.title || product.name}{!v.available && " (Sold out)"}</b><i>{usd(v.price)}{v.compareAt && <s>{usd(v.compareAt)}</s>}</i></span>
                   </span>
-                  {v.id === variant.id && <span className="ip-option-body"><span>{t(product.tagline)}</span>{product.bestFor && <span>{t("Best for")}: {t(product.bestFor)}</span>}</span>}
+                  {v.id === variant.id && (page?.powers?.[powerOf(v.title)]
+                    ? <span className="ip-option-body"><span>{t(page.powers[powerOf(v.title)].title)}</span><span>{t(page.powers[powerOf(v.title)].text)}</span></span>
+                    : <span className="ip-option-body"><span>{t(product.tagline)}</span>{product.bestFor && <span>{t("Best for")}: {t(product.bestFor)}</span>}</span>)}
                 </button>
               ))}
             </div>
           )}
+
+          {page?.rfNote && <p className="ip-rf-note"><span>{t(page.rfNote)}</span> <a href="#real-power">{t(page.calc.link)}</a></p>}
 
           <div className="ip-summary">
             <h2>{product.name}</h2>
             <p>{variant.title || (isMachine ? t(product.tagline) : product.tagline)}</p>
             <p className="ip-summary-total"><span>{t("Total")}</span><b>{usd(total)}</b></p>
             {saved > 0 && <p className="ip-summary-save">{t("You save")} {usd(saved)}</p>}
+            {isMachine && total >= 1000 && <p className="ip-summary-monthly">{t("or")} <b>{monthlyText(total)}</b>{t("/mo for 24 months (est. 15% APR)")}</p>}
             <div className="buy-group">{buttons}</div>
             {isMachine && <p className="ip-talk"><Icon name="headset" size={18} /><span>{t("Not sure it's the right one?")} <a href={`tel:${contact.tel}`}>{t("Call a U.S.-based engineer")}</a> {t("or")} <a {...popupLink("book", {}, "#/pages/sales-consultation")}>{t("book a free call")}</a></span></p>}
           </div>
@@ -264,7 +287,7 @@ export default function Product({ handle }) {
           </section>
         )}
         <div id="pdp-overview">
-        {story.blocks.length > 0 ? (
+        {page ? <XrfGen2Story page={page} /> : story.blocks.length > 0 ? (
           <>
             <Story key={`${handle}-a`} blocks={story.blocks.slice(0, 1)} />
             {closer.length >= 4 && <Look title={t("Take a closer look")} items={closer} />}
