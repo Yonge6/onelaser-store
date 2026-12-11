@@ -28,7 +28,7 @@
     "check:chat": "node scripts/check-live-chat.mjs",
     "check:power": "node scripts/check-real-power.mjs",
     "check:assistant": "node scripts/check-assistant.mjs",
-    "theme": "node scripts/check-type-scale.mjs && node scripts/check-real-power.mjs && node scripts/check-page-menu.mjs && node scripts/check-live-chat.mjs && node scripts/check-assistant.mjs && node scripts/check-fits.mjs && node scripts/check-theme-layout.mjs && node scripts/check-view-links.mjs && node scripts/check-launch.mjs --self-test && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
+    "theme": "node scripts/check-type-scale.mjs && node scripts/check-real-power.mjs && node scripts/check-page-text.mjs && node scripts/check-page-menu.mjs && node scripts/check-live-chat.mjs && node scripts/check-assistant.mjs && node scripts/check-fits.mjs && node scripts/check-theme-layout.mjs && node scripts/check-view-links.mjs && node scripts/check-launch.mjs --self-test && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

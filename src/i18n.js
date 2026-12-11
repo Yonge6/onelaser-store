@@ -55,6 +55,8 @@ export function setLang(code) {
   document.documentElement.lang = tag(code);
   listeners.forEach((fn) => fn());
 }
+/** Calls fn after every change of language (the old theme's pages translate their own text: shopify/pagetext.js). */
+export const onLang = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 export const useLang = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), getLang);
 /** Translate an interface string. Non-strings and unknown strings pass through unchanged. */
 export const missing = new Set(); // strings asked for but not in the current dictionary (dev aid: window.__i18nMissing)

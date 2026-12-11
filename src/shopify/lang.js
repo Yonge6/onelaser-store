@@ -15,3 +15,18 @@ export const loadDict = (code) => new Promise((resolve, reject) => {
   s.onerror = () => reject(new Error(`dictionary for ${code} did not load`));
   document.head.append(s);
 });
+
+/** A product page's own words in one language ("xrf-gen2", "zh"): English text → translation, from
+    src/locales/pages/<page>/<code>.json (assets/os26-pagetext-<page>-<code>.js). Rejects when it cannot be fetched. */
+export const loadPageDict = (page, code) => new Promise((resolve, reject) => {
+  const id = `${page}:${code}`;
+  const have = () => (typeof window !== "undefined" && window.__OS26_PAGETEXT__?.[id]) || null;
+  if (have()) { resolve(have()); return; }
+  const src = shopData().files?.[`os26-pagetext-${page}-${code}.js`];
+  if (!src) { reject(new Error(`no page text for ${id}`)); return; }
+  const s = document.createElement("script");
+  s.src = src;
+  s.onload = () => (have() ? resolve(have()) : reject(new Error(`empty page text for ${id}`)));
+  s.onerror = () => reject(new Error(`page text for ${id} did not load`));
+  document.head.append(s);
+});

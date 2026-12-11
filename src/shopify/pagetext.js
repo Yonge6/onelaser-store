@@ -1,0 +1,86 @@
+import { getLang, onLang } from "../i18n.js";
+import { loadPageDict } from "./lang.js";
+
+/* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
+   the theme and its apps, so their words are swapped in the browser, like the rest of the redesign: every piece of
+   text on the page is looked up in that page's own list (src/locales/pages/<page>/<code>.json; the English pieces are
+   src/locales/pages/<page>/keys.json, scripts/check-page-text.mjs makes sure every language has all of them).
+   Numbers are left out of the lookup and put back afterwards ({0}, {1}…), so a price or a month count that changes
+   with the option chosen still finds its sentence. Text the page or an app adds later (option change, accessory
+   offers, pop-ups) is translated as it appears; switching back to English puts every original back. */
+export const PAGES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf-gen2" };
+
+const SKIP = "#os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper";
+const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
+const ATTRS = ["placeholder"];
+// text node → { orig, shown }: what the page wrote and what we put in its place
+const texts = new WeakMap();
+const attrs = new WeakMap(); // element → { [attr]: { orig, shown } }
+let dict = null;
+
+/** The translation of one piece of text, or null when the list does not have it. Spaces around it are kept. */
+export function translate(text, words) {
+  const core = text.replace(/\s+/g, " ").trim();
+  if (!core || !words) return null;
+  const nums = [];
+  const key = core.replace(NUM, (m) => `{${nums.push(m) - 1}}`);
+  const hit = words[key];
+  if (!hit) return null;
+  const lead = text.match(/^\s*/)[0];
+  const trail = text.match(/\s*$/)[0];
+  return lead + hit.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? "") + trail;
+}
+
+function swapText(node) {
+  if (!node.parentElement || node.parentElement.closest(SKIP)) return;
+  const was = texts.get(node);
+  const orig = was && node.nodeValue === was.shown ? was.orig : node.nodeValue; // the page may have written new text since
+  const next = (dict && translate(orig, dict)) || orig;
+  texts.set(node, { orig, shown: next });
+  if (node.nodeValue !== next) node.nodeValue = next;
+}
+function swapAttrs(el) {
+  if (el.closest(SKIP)) return;
+  for (const a of ATTRS) {
+    if (!el.hasAttribute(a)) continue;
+    const all = attrs.get(el) || {};
+    const was = all[a];
+    const cur = el.getAttribute(a);
+    const orig = was && cur === was.shown ? was.orig : cur;
+    const next = (dict && translate(orig, dict)) || orig;
+    all[a] = { orig, shown: next };
+    attrs.set(el, all);
+    if (cur !== next) el.setAttribute(a, next);
+  }
+}
+function sweep(root) {
+  if (root.nodeType === 3) { swapText(root); return; }
+  if (root.nodeType !== 1) return;
+  swapAttrs(root);
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) (n.nodeType === 3 ? swapText(n) : swapAttrs(n));
+}
+
+export function translateOldPage() {
+  if (typeof document === "undefined") return;
+  const handle = decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || "");
+  const page = PAGES[handle];
+  if (!page) return;
+  let pending = new Set();
+  let frame = 0;
+  const flush = () => { frame = 0; const list = pending; pending = new Set(); list.forEach((n) => n.isConnected && sweep(n)); };
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "characterData") { const w = texts.get(r.target); if (!w || r.target.nodeValue !== w.shown) pending.add(r.target); }
+      else r.addedNodes.forEach((n) => pending.add(n));
+    }
+    if (pending.size && !frame) frame = requestAnimationFrame(flush);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  const apply = () => {
+    const code = getLang();
+    if (code === "en") { dict = null; sweep(document.body); return; }
+    loadPageDict(page, code).then((d) => { if (getLang() === code) { dict = d; sweep(document.body); } }, () => {});
+  };
+  onLang(apply);
+  apply();
+}

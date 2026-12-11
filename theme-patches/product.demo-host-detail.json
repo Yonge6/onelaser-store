@@ -151,6 +151,12 @@
           "settings": {
             "custom_liquid": "{% render 'os26-rf-note' %}"
           }
+        },
+        "os26_hide_review_popup": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>/* XRF Gen2: no customer reviews on this page (the review app's pop-up cards are on for the whole store) */ .jdgm-popup-widget-wrapper { display: none !important; }</style>"
+          }
         }
       },
       "block_order": [
@@ -172,7 +178,8 @@
         "buy_buttons",
         "custom_liquid_bJXF4D",
         "complementary_arrrXW",
-        "sticky_add_cart_yBFLHq"
+        "sticky_add_cart_yBFLHq",
+        "os26_hide_review_popup"
       ],
       "settings": {
         "enable_sticky_info": true,

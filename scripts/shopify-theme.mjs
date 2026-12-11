@@ -49,8 +49,16 @@ for (const code of ["zh", "ja", "es", "fr", "de"]) {
   const dict = (await import(pathToFileURL(resolve(`src/locales/${code}.js`)).href)).default;
   writeFileSync(join(out, `os26-locale-${code}.js`), `window.__OS26_LOCALE__=Object.assign(window.__OS26_LOCALE__||{},{${code}:${JSON.stringify(dict)}});\n`);
 }
+/* A product page's own words in each language (src/locales/pages/<page>/<code>.json): one file per page and language,
+   fetched only on that page when a visitor picks that language (src/shopify/pagetext.js). */
+for (const page of readdirSync("src/locales/pages")) {
+  for (const code of ["zh", "ja", "es", "fr", "de"]) {
+    const words = JSON.parse(readFileSync(`src/locales/pages/${page}/${code}.json`, "utf8"));
+    writeFileSync(join(out, `os26-pagetext-${page}-${code}.js`), `window.__OS26_PAGETEXT__=Object.assign(window.__OS26_PAGETEXT__||{},{${JSON.stringify(`${page}:${code}`)}:${JSON.stringify(words)}});\n`);
+  }
+}
 /* Each picture's and each language file's address with its version, for the page script (shopData().files in src/shopify/shop.js). */
-const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-locale-\w+\.js$/.test(f)).sort();
+const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-(locale|pagetext)-[\w-]+\.js$/.test(f)).sort();
 writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
 

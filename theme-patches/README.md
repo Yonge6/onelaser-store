@@ -11,4 +11,5 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-11 `one-tab-feature.liquid` (the templates' tab section, used by many product templates): an opt-in option,
   off by default, that renders `snippets/os26-real-power.liquid` under the tabs. Other templates are unchanged.
 - 2026-12-11 `product.demo-host-detail.json` (XRF Gen2): the review app's star badge under the title and its
-  review widget under the FAQ are switched off (`"disabled": true`), as asked. Owner story videos stay.
+  review widget under the FAQ are switched off (`"disabled": true`), as asked, and the review app's pop-up cards
+  (an app embed on for the whole store) are hidden on this page only (block `os26_hide_review_popup`). Owner story videos stay.
