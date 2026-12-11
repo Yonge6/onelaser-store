@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
-import { collections, saleOn } from "../data/site.js";
+import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
@@ -51,6 +51,8 @@ const PRICES = {
 /* Leatherette thickness, as the product's own name states it (the store's records give none for the carbon fiber and
    metallic sheets, so those two are left out once a thickness is ticked rather than given a guessed one). */
 const thick = (p) => (p.category === "leatherette" && parseFloat((p.name.match(/(\d(?:\.\d)?)\s?mm/) || [])[1])) || null;
+/* Accessories: the machine an owner has; the list keeps what fits it (data/site.js, fits, from each accessory's store page). */
+const FIT = MACHINE_FITS.map(([id, label]) => [id, label, (p) => !!fits[p.handle]?.includes(id)]);
 const THICK = [
   ["t10", "1.0 mm, no foam layer", (p) => thick(p) === 1],
   ["t15", "1.5 mm", (p) => thick(p) === 1.5],
@@ -142,9 +144,9 @@ export default function Collection({ handle, search, shop }) {
   const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
   const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
   const [sort, setSort] = useState("Recommended");
-  const [pick, setPick] = useState({ job: [], size: [], budget: [], price: [], thick: [] });
-  // "Largest piece" is one answer (tap again to clear); the other groups allow several
-  const flip = (k, id) => setPick((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : k === "size" ? [id] : [...s[k], id] }));
+  const [pick, setPick] = useState({ job: [], size: [], budget: [], price: [], thick: [], fit: [] });
+  // "Largest piece" and "Fits my machine" are one answer each (tap again to clear); the other groups allow several
+  const flip = (k, id) => setPick((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : k === "size" || k === "fit" ? [id] : [...s[k], id] }));
   const [filterOpen, setFilterOpen] = useState(false);
   const kinds = { machine: 0, accessory: 1, material: 2 };
   const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[(shop && kinds[products.find(col.filter)?.kind]) || 0];
@@ -156,11 +158,11 @@ export default function Collection({ handle, search, shop }) {
     if (order) l.sort((a, b) => order.get(a.handle) - order.get(b.handle));
     // within a group: any of the ticked options; across groups: all of them
     const any = (opts, ids) => (p) => !ids.length || opts.some(([id, , f]) => ids.includes(id) && f(p));
-    l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick));
+    l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick)).filter(any(FIT, pick.fit));
     return SORTS[sort] ? [...l].sort(SORTS[sort]) : l;
   }, [base, sort, pick]);
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
-  const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [] }); };
+  const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [], fit: [] }); };
   const count = Object.values(pick).reduce((n, ids) => n + ids.length, 0);
   const machinesHere = group[1] === "machines";
   const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
@@ -168,6 +170,7 @@ export default function Collection({ handle, search, shop }) {
   const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n).map(([id, label, n]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span><small className="il-n">{n}</small></label>);
   const priceOpts = counted("price", prices);
   const thickOpts = counted("thick", THICK);
+  const fitOpts = group[1] === "accessories" ? counted("fit", FIT) : [];
   const strip = [["All", group[1]], ...group[2]].filter(real);
   return (
     <section className="il">
@@ -197,6 +200,7 @@ export default function Collection({ handle, search, shop }) {
               <Group title={t("Budget")}>{opts("budget", BUDGETS)}</Group>
             </>
           )}
+          {fitOpts.length > 0 && <Group title={t("Fits my machine")}>{fitOpts}</Group>}
           {priceOpts.length > 1 && <Group title={t("Price")}>{priceOpts}</Group>}
           {thickOpts.length > 0 && <Group title={t("Leather thickness")}>{thickOpts}</Group>}
           {/* no "Offers" (sale, in stock) or "Category" (machines / accessories / materials) groups: the team took them out */}

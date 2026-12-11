@@ -2090,4 +2090,9 @@ export default {
   "$40 – $60": "$40 – $60",
   "Over $60": "Más de $60",
   "Questions about this item?": "¿Preguntas sobre este artículo?",
+  "Fits my machine": "Compatible con mi máquina",
+  "X Series (XRF, XT)": "Serie X (XRF, XT)",
+  "Hydra Gen2, RF only": "Hydra Gen2, solo RF",
+  "Hydra Gen2 Hybrid (RF + glass tube)": "Hydra Gen2 Híbrida (RF + tubo de vidrio)",
+  "Hydra Gen1": "Hydra Gen1",
 };

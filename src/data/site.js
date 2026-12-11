@@ -260,6 +260,58 @@ export const faq = [
   ["Where can I get help choosing?", "Book a free sales consultation call or contact U.S.-based support from the Support page."],
 ];
 
+/* Which machines each accessory fits, for the accessories list's "Fits my machine" filter (Collection.jsx).
+   Taken from each accessory's own store page (title, version names, its "Compatible with…" lines), read 2026-12-10.
+   Machines as an owner knows them: X Series (XRF, and the earlier XT), VertiGo, Cobra (8/10/14), Hydra Gen2 RF only
+   (Hydra 7, and 9/13/16 bought as RF), Hydra Gen2 Hybrid (9/13/16 with RF + glass tube), Hydra Gen1 (the earlier Hydra).
+   "glass" = every machine with a glass CO2 tube (Cobra, Hydra Gen2 Hybrid, Hydra Gen1).
+   An accessory missing here, or with [], is not shown once a machine is picked (scripts/check-fits.mjs: every accessory
+   in the catalog must be listed). ASK = the store page names no machine, or only says "OneLaser engravers": mapped as
+   noted and waiting for the team to confirm (docs/pre-launch-list.md). */
+export const MACHINE_FITS = [
+  ["x", "X Series (XRF, XT)"],
+  ["vertigo", "VertiGo"],
+  ["cobra", "Cobra"],
+  ["hg2rf", "Hydra Gen2, RF only"],
+  ["hg2hy", "Hydra Gen2 Hybrid (RF + glass tube)"],
+  ["hg1", "Hydra Gen1"],
+];
+const RF_GLASS_HYDRA = ["x", "hg2rf", "hg2hy", "hg1"]; // "X Series & Hydra", "Hydra Series, Hydra Gen2, X Series"
+const GLASS = ["cobra", "hg2hy", "hg1"];
+const FLOOR_AND_DESKTOP = ["x", "cobra", "hg2rf", "hg2hy", "hg1"]; // "XRF, Hydra, and Cobra series"
+const ALL = ["x", "vertigo", "cobra", "hg2rf", "hg2hy", "hg1"];
+export const fits = {
+  "multi-function-rotary-axis-57-motor": FLOOR_AND_DESKTOP, // "Compatible with all OneLaser laser engravers, including the XRF, Hydra, and Cobra series"
+  "piburn-omni-for-onelaser": FLOOR_AND_DESKTOP, // versions "X Series (XRF)" and "Hydra/Cobra Series"
+  "piburn-v-for-onelaser": FLOOR_AND_DESKTOP, // ASK: "designed to work with OneLaser laser engravers"; mapped like the rotary axis (VertiGo has its own rotary)
+  "piburn-grip-for-onelaser": FLOOR_AND_DESKTOP, // ASK: same wording as the PiBurn V
+  "piburn-grip-lite-for-onelaser": FLOOR_AND_DESKTOP, // ASK: "ideal for smaller laser machines", no model named
+  "piburn-galvo-grip-rotary": [], // "for Fiber and UV Lasers": none of the CO2 machines above
+  "onelaser-industrial-chiller-for-hydra-laser-engraver": GLASS, // "Chiller For Hydra & Cobra Glass Tube Laser System"
+  "cw-5200-industrial-water-chiller": GLASS, // "for CO2 glass laser tubes", "up to 150W CO2"
+  "co2-glass-laser-tube": ["hg2hy", "hg1"], // versions "For Hydra 9 / 13 / 16 Gen1/2 Dual Laser System"
+  "co2-rf-metal-laser-tube": ["x"], // "for OneLaser XRF"
+  "3x-laser-beam-expander": RF_GLASS_HYDRA, // "Compatible Models: OneLaser Hydra Series, Hydra Gen2, X Series"
+  "25mm-co2-laser-beam-combiner-lens": RF_GLASS_HYDRA, // same list
+  "mirror-mounting-bracket-replacement-kit": RF_GLASS_HYDRA, // versions "For X Series Only" and "For Hydra & X Series"
+  "2-inch-focal-lens-laser-engraver": RF_GLASS_HYDRA, // ASK (Gen2): "Compatible with: X Series and HYDRA Series"
+  "magswitch-lens-holder-replacement-kit": ["x"], // "for X Series laser heads"
+  "hydra-focal-lens-tube": ["hg1"], // "for Hydra Gen1 Series"
+  "onelaser-automatic-conveyor-feeder": ["x"], // "for OneLaser XRF" (needs the riser base)
+  "onelaser-x-series-riser-base": ["x"], // "X" Series Base Booster
+  "air-assist-for-laser-engraver-cutter": FLOOR_AND_DESKTOP, // ASK: "works with the OneLaser engraving cutting machines"; VertiGo left out until confirmed
+  "filtrabox-micro": ALL, // ASK: fume extractor, no machine named
+  "filtrabox-compact-x": ALL, // ASK: "CO2, RF, and diode laser systems"
+  "filtrabox-expand-x-2": ALL, // ASK: "Ideal for Hydra series CO2 and hybrid lasers"
+  "filtrabox-expand-x-3": ALL, // ASK: no machine named
+  "micro-filtrabox-replacement-filters": [], // fit a FiltraBox, not a machine
+  "compact-x-filtrabox-replacement-filters": [],
+  "expand-x-2-filtrabox-replacement-filters": [],
+  "expand-x-3-filtrabox-replacement-filters": [],
+  "lightburn-software-pro-license-key": ALL, // ASK (VertiGo): software, no machine named
+  "engineer-1-on-1-training-support": ALL, // training for any OneLaser machine
+};
+
 // Product-page "Don't Miss Top Accessories", by machine family. TODO(team): confirm compatibility per model.
 const common = ["lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];
 export const addOns = {
