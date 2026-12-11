@@ -57,5 +57,12 @@ const homeSrc = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8");
 const shown = new Set([...ownerVideos.map((v) => v.id), ...wallMoreFilms.map(([id]) => id)]);
 for (const g of homeVideos) for (const [id, title] of g.items)
   if (!shown.has(id) && !homeSrc.includes(`"${id}"`)) bad.push(`video ${id} ("${title}") from the team's list is not on the home page: add it to wallMoreFilms`);
+// The banner keeps playing while the mouse rests on it (the team asked): no mouse handler on the banner section may pause it.
+{
+  const home = fs.readFileSync("src/pages/Home.jsx", "utf8");
+  const tag = (home.match(/<section[^>]*className="ih-hero"[^>]*>/) || [""])[0];
+  if (!tag) bad.push("src/pages/Home.jsx: the banner <section className=\"ih-hero\"> was not found; update this check");
+  if (/onMouse(Enter|Over|Leave|Out)|onPointer(Enter|Over|Leave|Out)/.test(tag)) bad.push("src/pages/Home.jsx: the banner pauses on mouse hover; remove onMouseEnter/onMouseLeave from <section className=\"ih-hero\"> (the clip keeps playing while the mouse is on it)");
+}
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }
 console.log(`home media: ${heroSlides.length} banner slides and ${Object.keys(cardVideo).length} cards play our own clips.`);

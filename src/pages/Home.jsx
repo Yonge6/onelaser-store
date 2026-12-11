@@ -35,8 +35,8 @@ function HeroButtons({ s, tab }) {
   );
 }
 
-/** Background clip for a hero slide: loads and plays once while its slide is showing (`run`), holds while the visitor
-    hovers or the banner is off screen, rewinds when the slide leaves. It tells the banner its length, whether it is
+/** Background clip for a hero slide: loads and plays once while its slide is showing (`run`), holds while the banner is
+    off screen or a finger is on it (phones), rewinds when the slide leaves. The mouse resting on it does not hold it. It tells the banner its length, whether it is
     moving, and when it ends. Phones get the smaller copy (`small`). The page drawn ahead of time names no clip at all
     (it cannot tell a phone from a desktop): the slide's picture shows until the page starts and picks the right one. */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
@@ -101,7 +101,7 @@ function Hero() {
     if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) setI((k) => (k + (dx < 0 ? 1 : n - 1)) % n);
   };
   return (
-    <section ref={box} className="ih-hero" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
+    <section ref={box} className="ih-hero" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
           <>
