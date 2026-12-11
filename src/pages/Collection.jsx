@@ -33,6 +33,28 @@ const BUDGETS = [
   ["mid", "$5,000 – $8,000", (p) => p.price >= 5000 && p.price <= 8000],
   ["high", "Over $8,000", (p) => p.price > 8000],
 ];
+/* Price ranges for accessories and materials, set where their prices actually fall (catalog, 2026-12-10: accessories
+   $35 – $9,250, materials $30 – $65). A range with nothing in the collection being viewed is not offered. */
+const PRICES = {
+  accessories: [
+    ["a1", "Under $100", (p) => p.price < 100],
+    ["a2", "$100 – $500", (p) => p.price >= 100 && p.price <= 500],
+    ["a3", "$500 – $2,000", (p) => p.price > 500 && p.price <= 2000],
+    ["a4", "Over $2,000", (p) => p.price > 2000],
+  ],
+  materials: [
+    ["m1", "Under $40", (p) => p.price < 40],
+    ["m2", "$40 – $60", (p) => p.price >= 40 && p.price <= 60],
+    ["m3", "Over $60", (p) => p.price > 60],
+  ],
+};
+/* Leatherette thickness, as the product's own name states it (the store's records give none for the carbon fiber and
+   metallic sheets, so those two are left out once a thickness is ticked rather than given a guessed one). */
+const thick = (p) => (p.category === "leatherette" && parseFloat((p.name.match(/(\d(?:\.\d)?)\s?mm/) || [])[1])) || null;
+const THICK = [
+  ["t10", "1.0 mm, no foam layer", (p) => thick(p) === 1],
+  ["t15", "1.5 mm", (p) => thick(p) === 1.5],
+];
 
 /* Layout, sizes and type follow the Insta360 Store listing page (store.insta360.com/accessory, measured 2026-11-17 at 1440):
    gray page #F8F9FC → sticky white category strip (124×148 tiles, 80px image) → 240px filter column (20/28 bold head, count badge,
@@ -99,28 +121,34 @@ export default function Collection({ handle, search, shop }) {
   const [sort, setSort] = useState("Recommended");
   const [onlySale, setOnlySale] = useState(false);
   const [onlyStock, setOnlyStock] = useState(false);
-  const [pick, setPick] = useState({ job: [], size: [], budget: [] });
+  const [pick, setPick] = useState({ job: [], size: [], budget: [], price: [], thick: [] });
   // "Largest piece" is one answer (tap again to clear); the other groups allow several
   const flip = (k, id) => setPick((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : k === "size" ? [id] : [...s[k], id] }));
   const [filterOpen, setFilterOpen] = useState(false);
   const kinds = { machine: 0, accessory: 1, material: 2 };
   const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[(shop && kinds[products.find(col.filter)?.kind]) || 0];
+  const prices = PRICES[group[1]] || [];
+  const base = useMemo(() => (col ? products.filter(col.filter) : []), [col]);
   const list = useMemo(() => {
     if (!col) return [];
-    let l = products.filter(col.filter);
+    let l = [...base];
     if (order) l.sort((a, b) => order.get(a.handle) - order.get(b.handle));
     if (onlySale) l = l.filter((p) => p.compareAt);
     if (onlyStock) l = l.filter((p) => p.available);
     // within a group: any of the ticked options; across groups: all of them
     const any = (opts, ids) => (p) => !ids.length || opts.some(([id, , f]) => ids.includes(id) && f(p));
-    l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget));
+    l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick));
     return SORTS[sort] ? [...l].sort(SORTS[sort]) : l;
-  }, [col, sort, onlySale, onlyStock, pick]);
+  }, [base, sort, onlySale, onlyStock, pick]);
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
-  const reset = () => { setOnlySale(false); setOnlyStock(false); setPick({ job: [], size: [], budget: [] }); };
-  const count = Number(onlySale) + Number(onlyStock) + pick.job.length + pick.size.length + pick.budget.length;
+  const reset = () => { setOnlySale(false); setOnlyStock(false); setPick({ job: [], size: [], budget: [], price: [], thick: [] }); };
+  const count = Number(onlySale) + Number(onlyStock) + Object.values(pick).reduce((n, ids) => n + ids.length, 0);
   const machinesHere = group[1] === "machines";
   const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
+  // price and thickness: only the options that have products here, each with how many (in the collection, before other filters)
+  const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n).map(([id, label, n]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span><small className="il-n">{n}</small></label>);
+  const priceOpts = counted("price", prices);
+  const thickOpts = counted("thick", THICK);
   const strip = [["All", group[1]], ...group[2]].filter(real);
   return (
     <section className="il">
@@ -150,6 +178,8 @@ export default function Collection({ handle, search, shop }) {
               <Group title={t("Budget")}>{opts("budget", BUDGETS)}</Group>
             </>
           )}
+          {priceOpts.length > 1 && <Group title={t("Price")}>{priceOpts}</Group>}
+          {thickOpts.length > 0 && <Group title={t("Leather thickness")}>{thickOpts}</Group>}
           <Group title={t("Offers")}>
             <label><input type="checkbox" checked={onlySale} onChange={(e) => setOnlySale(e.target.checked)} /><span>{t("Sale")}</span></label>
             <label><input type="checkbox" checked={onlyStock} onChange={(e) => setOnlyStock(e.target.checked)} /><span>{t("In stock")}</span></label>

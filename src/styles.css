@@ -1654,6 +1654,7 @@ ul { list-style: none; }
 .il-group-body label, .il-group-body a { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #76767f; cursor: pointer; }
 .il-group-body a:hover, .il-group-body a.on { color: #262629; }
 .il-group-body a.on { font-weight: 600; }
+.il-group-body .il-n { margin-left: auto; font-size: 12px; line-height: 16px; color: #a1a1a8; } /* how many products an option covers */
 .il-group-body input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid #e6e6eb; border-radius: 4px; background: #fff; cursor: pointer; }
 .il-group-body input:checked { background: #262629 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px; border-color: #262629; }
 .il-main { flex: 1; min-width: 0; padding: 40px 24px 40px 52px; }
