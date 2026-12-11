@@ -99,7 +99,7 @@ export const XRF_GEN2 = {
     realNote: "88–90% of rated power: 10–12% is lost in the beam expander, combiner and mirrors",
     glass: "Comparable glass-tube power",
     glassNote: "Glass-tube power needed to match this real output",
-    link: "See real power",
+    jump: "See real power",
     empty: "Choose 38 W or 70 W, or enter watts",
   },
   speed: {

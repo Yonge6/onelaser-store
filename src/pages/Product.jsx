@@ -23,7 +23,7 @@ function findProduct(handle) {
   const own = PAGES[handle]?.product;
   if (!own) return null;
   if (!SHOP) return own;
-  return mergeLive([own])[0] || (draftTheme() ? own : null);
+  return mergeLive([own]).find((p) => p.handle === handle) || (draftTheme() ? own : null);
 }
 
 /* The whole page follows the Insta360 Store product page (store.insta360.com/product/x5, measured 2026-11-17 at 1440 and 390):
@@ -220,7 +220,7 @@ export default function Product({ handle }) {
             </div>
           )}
 
-          {page?.rfNote && <p className="ip-rf-note"><span>{t(page.rfNote)}</span> <a href="#real-power">{t(page.calc.link)}</a></p>}
+          {page?.rfNote && <p className="ip-rf-note"><span>{t(page.rfNote)}</span> <a href="#real-power">{t(page.calc.jump)}</a></p>}
 
           <div className="ip-summary">
             <h2>{product.name}</h2>

@@ -2395,4 +2395,5 @@ export default {
   "Zero field alignment": "現場での位置合わせ不要",
   "xTool P2": "xTool P2",
   "≤0.01 mm": "≤0.01 mm",
+  "See real power": "実効出力を見る",
 };

@@ -2395,4 +2395,5 @@ export default {
   "Zero field alignment": "Keine Justierung vor Ort",
   "xTool P2": "xTool P2",
   "≤0.01 mm": "≤0.01 mm",
+  "See real power": "Tatsächliche Leistung ansehen",
 };

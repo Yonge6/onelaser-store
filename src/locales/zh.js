@@ -2395,4 +2395,5 @@ export default {
   "Zero field alignment": "无需现场校准",
   "xTool P2": "xTool P2",
   "≤0.01 mm": "≤0.01 mm",
+  "See real power": "查看实际功率",
 };
