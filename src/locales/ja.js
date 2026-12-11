@@ -929,7 +929,7 @@ export default {
   "Estimate your monthly payment": "月々の支払いを試算",
   "Pick a machine and a term to see an estimated monthly payment.": "マシンと期間を選ぶと、月々の目安がすぐ分かります。",
   "Estimate my payment": "支払いを試算",
-  "Common questions": "よくある質問",
+  "Common questions": "かんたん Q&A",
   "Get deals and project ideas by email.": "セールと作品のアイデアをメールで。",
   "Occasional laser tips and sales.": "ときどき、使い方のコツとセール情報を。",
   "Talk to a person": "担当者と話す",

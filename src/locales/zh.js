@@ -1079,7 +1079,7 @@ export default {
   "Estimate your monthly payment": "预估每月付款",
   "Pick a machine and a term to see an estimated monthly payment.": "选好机器和分期期数，马上看到预估月供。",
   "Estimate my payment": "测算月供",
-  "Common questions": "常见问题",
+  "Common questions": "快速解答",
   "Get deals and project ideas by email.": "订阅邮件，获取优惠和作品灵感。",
   "Occasional laser tips and sales.": "不定期发送使用技巧和优惠信息。",
   "Talk to a person": "和真人聊聊",
