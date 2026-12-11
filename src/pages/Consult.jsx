@@ -307,9 +307,43 @@ function DraftBooking() {
 /* Appointo draws its calendar into this element (the app's script is on every page of the store); told to look again
    whenever the card appears, as in the booking popup. Product and wording below are the live booking page's. */
 const APPOINTO_PRODUCT = "sales-consultation-call";
+/* Where the visitor is in the booking calendar, read from the app's own markup: 1 pick a day, 2 pick a time (3 once a
+   time is picked and "Next" is waiting), 4 the details form. The step bar follows it and the calendar gets a matching
+   hint (data-hint on .cs-appt, animated in shop.css): the open days ripple, the times slide in, "Next" pulses. */
+function bookingStep(el, dayPicked) {
+  const form = el.querySelector("#appointo-body-custom");
+  if (form && getComputedStyle(form).display !== "none") return 4;
+  if (el.querySelector(".appointo-slot-selected")) return 3;
+  return dayPicked ? 2 : 1;
+}
+const HINT = { 1: "day", 2: "time", 3: "next", 4: "details" };
 function StoreBooking() {
   const host = useRef(null);
   const [ready, setReady] = useState(false);
+  const [step, setStep] = useState(1);
+  useEffect(() => {
+    const el = host.current;
+    if (!el || !ready) return undefined;
+    let dayPicked = false;
+    const read = () => setStep(bookingStep(el, dayPicked));
+    const onClick = (e) => {
+      if (e.target.closest?.(".vanilla-calendar-date--active")) {
+        dayPicked = true;
+        // phones: the times are under the calendar, so they are brought into view once the day is picked
+        if (window.matchMedia?.("(max-width: 860px)").matches) setTimeout(() => {
+          const times = el.querySelector(".appointo-calendar-time-header");
+          if (times && times.getBoundingClientRect().top > window.innerHeight * 0.6) times.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 250);
+      }
+      if (e.target.closest?.(".appointo-slot")) dayPicked = true;
+      setTimeout(read, 60);
+    };
+    el.addEventListener("click", onClick);
+    const watch = new MutationObserver(read);
+    watch.observe(el, { subtree: true, attributes: true, attributeFilter: ["class", "style"], childList: true });
+    read();
+    return () => { el.removeEventListener("click", onClick); watch.disconnect(); };
+  }, [ready]);
   useEffect(() => {
     const el = host.current;
     if (!el) return undefined;
@@ -339,7 +373,16 @@ function StoreBooking() {
       </div>
       <div className="cs-book-body">
         {!ready && <p className="cs-appt-wait" role="status">{t("Loading available dates and times…")}</p>}
-        <div ref={host} className="cs-appt" />
+        {ready && (
+          <ol className="cs-steps" aria-label={t("Booking steps")}>
+            {["Pick a day", "Pick a time", "Your details"].map((x, n) => {
+              const at = step === 4 ? 3 : step >= 2 ? 2 : 1; // steps 2 and 3 are both "Pick a time" in the bar
+              const state = n + 1 < at ? "done" : n + 1 === at ? "on" : undefined;
+              return <li key={x} className={state} aria-current={state === "on" ? "step" : undefined}><i>{state === "done" ? <Icon name="check" size={14} /> : n + 1}</i><span>{t(x)}</span></li>;
+            })}
+          </ol>
+        )}
+        <div ref={host} className="cs-appt" data-hint={ready ? HINT[step] : undefined} />
         <p className="cs-appt-note">{t("Times are shown in your timezone.")} {t("By submitting, you agree to receive follow-ups from the OneLaser team (human or AI) by email, phone, or text regarding your inquiry.")}</p>
         <p className="cs-appt-help">{t("Calendar not loading, or can't find a suitable time? Call us at")} <a href={`tel:${contact.tel}`}>{contact.phone}</a></p>
       </div>
@@ -364,7 +407,43 @@ const FOR_ICONS = {
 // Quoted word for word, cut only where "…" shows.
 // A review that is no longer in the data is skipped, so a data refresh can never break the page.
 const tp = (name) => trustpilot.items.find((r) => r.name === name);
-const QUOTE = tp("Josia Timothy") || trustpilot.items.find((r) => r.rating === 5);
+/* The quotes that take turns under the promises: about talking to the team before buying and getting help after,
+   none of them the reviews quoted further down (CALLED). Word for word; Jason Olsen's is his first two sentences. */
+const QUOTES = [
+  [tp("Josia Timothy")],
+  [tp("Jason Olsen"), "Everything from sales (Lex answered all of my questions over the phone before I purchased) to technical support! Tech support is not only here in America but the team is dedicated and passionate and it shows!"],
+  [tp("Edoardo DEPINE Poffo")],
+  [tp("Evan Neal")],
+].filter(([r]) => r && r.rating === 5).map(([r, text]) => ({ name: r.name, text: text || r.text }));
+/** The quotes take turns every 6 s (held while the pointer or focus is on them, and not at all with reduced motion);
+    the dots pick one. All of them sit in the same place, so the box is as tall as the longest and never jumps. */
+function QuoteTurns() {
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold || QUOTES.length < 2 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const id = setTimeout(() => setI((n) => (n + 1) % QUOTES.length), 6000);
+    return () => clearTimeout(id);
+  }, [i, hold]);
+  if (!QUOTES.length) return null;
+  return (
+    <blockquote className="cs-quote" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+      <div className="cs-quote-stack">
+        {QUOTES.map((q, n) => (
+          <div key={q.name} className={n === i ? "on" : undefined} aria-hidden={n !== i}>
+            <p>“{q.text}”</p>
+            <footer><span className="cs-stars" aria-label={t("5 out of 5 stars")}>★★★★★</span><b>{q.name}</b><small>Trustpilot</small></footer>
+          </div>
+        ))}
+      </div>
+      {QUOTES.length > 1 && (
+        <div className="cs-quote-dots" role="tablist" aria-label={t("Customer reviews")}>
+          {QUOTES.map((q, n) => <button key={q.name} type="button" role="tab" aria-selected={n === i} aria-label={`${n + 1} / ${QUOTES.length}`} className={n === i ? "on" : undefined} onClick={() => setI(n)} />)}
+        </div>
+      )}
+    </blockquote>
+  );
+}
 const CALLED = [
   [tp("Heather"), "One Laser has been nothing short of spectacular with any questions or concerns I have. They are top notch and always make me feel important. … Thank you One Laser and Murphy (you are amazing!)."],
   [tp("Mark Lee"), "First class experience. Not sure what you are paying Murphy, but he deserves a raise!"],
@@ -422,10 +501,7 @@ export default function Consult() {
             <ul className="cs-ticks">
               {["Help matching a machine to your materials, space and budget.", "Plain answers on pricing, setup and accessories.", "No pressure to buy."].map((x) => <li key={x}><Icon name="check" size={18} />{t(x)}</li>)}
             </ul>
-            {QUOTE && <blockquote className="cs-quote">
-              <p>“{QUOTE.text}”</p>
-              <footer><span className="cs-stars" aria-label={t("5 out of 5 stars")}>★★★★★</span><b>{QUOTE.name}</b><small>Trustpilot</small></footer>
-            </blockquote>}
+            <QuoteTurns />
             <figure className="cs-team-shot">
               <img src={img(`${CDN}onelaser-team-gray-group-2026.png`, 1000)} alt={t("The OneLaser team")} />
               <figcaption>

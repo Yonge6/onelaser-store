@@ -113,3 +113,39 @@ html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; h
 .cs-book-shop .appointo-phone-container, .cs-book-shop .appointo-phone-input { min-width: 0; }
 .cs-book-shop .appointo-phone-number { flex: 0 0 132px; width: 132px; max-width: 44%; font-size: 12px; padding: 8px; }
 .cs-book-shop .appointo-phone-input { margin-left: 8px; font-size: 16px; }
+/* Booking steps (Consult.jsx, StoreBooking): a bar that follows the visitor, and a hint on the step they are on. */
+.cs-steps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: none; }
+.cs-steps li { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #8e8e93; transition: color .3s; }
+.cs-steps li + li::before { content: ""; flex: 0 0 16px; height: 2px; border-radius: 2px; background: #e1e1e6; margin-right: 0; transition: background .4s; }
+.cs-steps li.done + li::before, .cs-steps li.done + li.on::before { background: var(--brand); }
+.cs-steps i { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: 12px; font-weight: 700; background: #f0f0f3; color: #6e6e73; transition: background .3s, color .3s, transform .3s; }
+.cs-steps span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-steps li.on { color: var(--title); font-weight: 600; }
+.cs-steps li.on i { background: var(--brand); color: #fff; animation: cs-step-in .5s cubic-bezier(.2, .9, .25, 1.3), cs-ring 1.8s ease-out .5s infinite; }
+.cs-steps li.done { color: var(--title); }
+.cs-steps li.done i { background: #ffe9e2; color: var(--brand); }
+@keyframes cs-step-in { from { transform: scale(.6); } to { transform: scale(1); } }
+@keyframes cs-ring { 0% { box-shadow: 0 0 0 0 rgba(245, 69, 24, .45); } 70%, 100% { box-shadow: 0 0 0 8px rgba(245, 69, 24, 0); } }
+/* step 1: the open days ripple, row by row, and the picked day keeps a soft ring */
+.cs-appt[data-hint="day"] .vanilla-calendar-date--active:not(.vanilla-calendar-date--selected) { animation: cs-day-wave 2.6s ease-in-out infinite; }
+.cs-appt[data-hint="day"] .vanilla-calendar-date:nth-child(7n+2) { animation-delay: .1s; }
+.cs-appt[data-hint="day"] .vanilla-calendar-date:nth-child(7n+3) { animation-delay: .2s; }
+.cs-appt[data-hint="day"] .vanilla-calendar-date:nth-child(7n+4) { animation-delay: .3s; }
+.cs-appt[data-hint="day"] .vanilla-calendar-date:nth-child(7n+5) { animation-delay: .4s; }
+.cs-appt[data-hint="day"] .vanilla-calendar-date:nth-child(7n+6) { animation-delay: .5s; }
+.cs-appt[data-hint="day"] .vanilla-calendar-date--selected, .cs-appt[data-hint="time"] .vanilla-calendar-date--selected { animation: cs-ring 1.8s ease-out infinite; }
+@keyframes cs-day-wave { 0%, 60%, 100% { transform: none; box-shadow: none; } 30% { transform: translateY(-2px); box-shadow: 0 4px 10px -4px rgba(245, 69, 24, .45); } }
+/* step 2: the times slide in one after another, then a light passes over them now and then */
+.cs-appt[data-hint="time"] .appointo-time-div, .cs-appt[data-hint="day"] .appointo-time-div { animation: cs-slot-in .45s ease both; }
+.cs-appt .appointo-time-div:nth-child(2) { animation-delay: .06s; } .cs-appt .appointo-time-div:nth-child(3) { animation-delay: .12s; }
+.cs-appt .appointo-time-div:nth-child(4) { animation-delay: .18s; } .cs-appt .appointo-time-div:nth-child(5) { animation-delay: .24s; }
+.cs-appt .appointo-time-div:nth-child(6) { animation-delay: .3s; } .cs-appt .appointo-time-div:nth-child(n+7) { animation-delay: .36s; }
+.cs-appt[data-hint="time"] .appointo-slot:not(.appointo-slot-selected) { background-image: linear-gradient(100deg, transparent 30%, rgba(245, 69, 24, .12) 50%, transparent 70%); background-size: 250% 100%; background-repeat: no-repeat; animation: cs-sweep 3.2s ease-in-out 1s infinite; }
+@keyframes cs-slot-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes cs-sweep { 0% { background-position: 150% 0; } 45%, 100% { background-position: -100% 0; } }
+/* step 3: a time is picked, "Next" asks to be pressed */
+.cs-appt[data-hint="next"] #appointo-next { animation: cs-ring 1.6s ease-out infinite, cs-nudge 1.6s ease-in-out infinite; }
+@keyframes cs-nudge { 0%, 100% { transform: none; } 15% { transform: translateY(-2px); } 30% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-steps li.on i, .cs-appt[data-hint] .vanilla-calendar-date, .cs-appt[data-hint] .appointo-time-div, .cs-appt[data-hint] .appointo-slot, .cs-appt[data-hint] #appointo-next { animation: none !important; }
+}

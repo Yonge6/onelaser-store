@@ -2078,4 +2078,5 @@ export default {
   "Chat with our team now": "Jetzt mit unserem Team chatten",
   "Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.": "Gern helfen wir. Chatte hier mit unserem Team, ruf {phone} an oder buche ein kostenloses 30-minütiges Gespräch. Ohne Kaufverpflichtung.",
   "Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.": "Unser US-Supportteam hilft dir. Chatte jetzt, eröffne ein Support-Ticket oder ruf {phone} an.",
+  "Customer reviews": "Kundenbewertungen",
 };

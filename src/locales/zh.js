@@ -2078,4 +2078,5 @@ export default {
   "Chat with our team now": "现在和我们的团队在线聊",
   "Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.": "很乐意帮忙。可以直接在这里和我们的团队在线聊，打 {phone}，或者约个时间免费通话 30 分钟。不买也没关系。",
   "Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.": "我们的美国支持团队可以帮你。现在就在线聊，提交售后工单，或拨打 {phone}。",
+  "Customer reviews": "客户评价",
 };

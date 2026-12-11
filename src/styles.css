@@ -2843,6 +2843,13 @@ ul { list-style: none; }
 .cs-quote p { font-size: 16px; line-height: 24px; color: var(--title); }
 .cs-quote footer { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .cs-quote b { font-size: 14px; color: var(--title); } .cs-quote small { font-size: 14px; color: var(--muted); }
+/* the quotes take turns in one place (Consult.jsx, QuoteTurns): stacked in one grid cell, only the current one shows */
+.cs-quote-stack { display: grid; }
+.cs-quote-stack > div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
+.cs-quote-stack > div.on { opacity: 1; visibility: visible; }
+.cs-quote-dots { margin-top: 12px; display: flex; gap: 6px; }
+.cs-quote-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(17, 24, 39, 0.18); cursor: pointer; transition: width .3s, background .3s; }
+.cs-quote-dots button.on { width: 22px; background: var(--brand); }
 .cs-stars { color: #f5a623; letter-spacing: 1px; font-size: 14px; }
 .cs-proof { background: #111113; color: #fff; }
 .cs-proof ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 28px; padding-bottom: 28px; }

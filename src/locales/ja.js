@@ -2078,4 +2078,5 @@ export default {
   "Chat with our team now": "今すぐチームとチャット",
   "Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.": "喜んでお手伝いします。ここでチームとチャットするか、{phone} にお電話いただくか、30 分の無料通話をご予約ください。購入の義務はありません。",
   "Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.": "米国のサポートチームがお手伝いします。今すぐチャットするか、サポートチケットを作成するか、{phone} にお電話ください。",
+  "Customer reviews": "お客様のレビュー",
 };
