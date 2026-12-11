@@ -1561,7 +1561,7 @@
       "type": "One-grid-video-images",
       "name": "One-grid-video-images",
       "settings": {
-        "section_id": "ROI & Materials",
+        "section_id": "",
         "subtitle": "",
         "title": "",
         "description": "",
@@ -1588,7 +1588,8 @@
         "block_color_descript": "",
         "show_slide": false,
         "show_suspension": false
-      }
+      },
+      "disabled": true
     },
     "product_opportunities_KPpEnW": {
       "type": "Product-opportunities",
@@ -1898,7 +1899,8 @@
         "padding_bottom": 60,
         "padding_left_pc": 20,
         "padding_left_m": 16
-      }
+      },
+      "disabled": true
     },
     "one_material_showcase_tabs_9DHTic": {
       "type": "one-material-showcase-tabs",
@@ -1968,7 +1970,7 @@
       ],
       "name": "one-material-showcase-tabs",
       "settings": {
-        "section_id": "",
+        "section_id": "ROI & Materials",
         "subtitle": "MATERIALS THAT BECOME BUSINESSES",
         "subtitle_size": 12,
         "subtitle_phone_size": 12,

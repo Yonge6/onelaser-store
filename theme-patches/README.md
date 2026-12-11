@@ -16,3 +16,7 @@ them again without re-reading the draft theme first, since someone may have chan
 - Corners (asked: "圆角保持统一"): block `os26_gen2_corners` sets every big picture and card on this page to one size,
   32px on computers and 24px on phones. The team sections each bring their own size, so a section added to this page later
   must be added to that block's list. Not a build check: the sizes come from the team's sections on the store, not from this repo.
+- Removed on request ("去掉", 2026-12-11): the "Your Work Is Only As Good As Your Laser" product poster
+  (`one_grid_video_images_rypbe6`) and "What could you sell with XRF Gen2?" (`product_opportunities_KPpEnW`), both
+  `"disabled": true` so they can come back. The menu anchor `ROI & Materials` moved to the materials block
+  (`one_material_showcase_tabs_9DHTic`) so the top menu's 03 still lands somewhere.
