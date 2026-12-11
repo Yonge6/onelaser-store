@@ -36,7 +36,7 @@ function HeroButtons({ s, tab }) {
 }
 
 /** Background clip for a hero slide: loads and plays once while its slide is showing (`run`), holds while the banner is
-    off screen or a finger is on it (phones), rewinds when the slide leaves. The mouse resting on it does not hold it. It tells the banner its length, whether it is
+    off screen, rewinds when the slide leaves. Neither the mouse resting on it nor a finger on it (phones) holds it. It tells the banner its length, whether it is
     moving, and when it ends. Phones get the smaller copy (`small`). The page drawn ahead of time names no clip at all
     (it cannot tell a phone from a desktop): the slide's picture shows until the page starts and picks the right one. */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
@@ -64,7 +64,6 @@ function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLengt
 
 function Hero() {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
   /* Only rotate slides and run the slide videos while the banner is on screen. */
   const box = useRef(null);
   const [seen, setSeen] = useState(true);
@@ -82,26 +81,26 @@ function Hero() {
   const len = clip.i === i && clip.len ? clip.len : slideMs(heroSlides[i]);
   const moving = clip.i === i && clip.moving;
   useEffect(() => {
-    if (paused || !seen) return undefined;
+    if (!seen) return undefined;
     // A clip slide moves on when its clip ends. While the clip plays there is no timer at all; the guard only runs while it
     // has not started (its length plus 8 s) or has stalled (8 s), so a slow start never cuts a playing clip short.
     if (withClip && moving) return undefined;
     const started = clip.i === i && clip.len > 0;
     const t = setTimeout(next, !withClip ? slideMs(heroSlides[i]) : started ? 8000 : slideMs(heroSlides[i]) + 8000);
     return () => clearTimeout(t);
-  }, [i, paused, seen, withClip, moving]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, seen, withClip, moving]); // eslint-disable-line react-hooks/exhaustive-deps
   // Finger swipe (phones and tablets): a mostly horizontal move of 40px or more changes the slide; vertical moves still scroll the page.
   const touch = useRef(null);
   const n = heroSlides.length;
-  const onTouchStart = (e) => { const p = e.touches[0]; touch.current = { x: p.clientX, y: p.clientY }; setPaused(true); };
+  const onTouchStart = (e) => { const p = e.touches[0]; touch.current = { x: p.clientX, y: p.clientY }; };
   const onTouchEnd = (e) => {
-    const s = touch.current; touch.current = null; setPaused(false);
+    const s = touch.current; touch.current = null;
     if (!s) return;
     const p = e.changedTouches[0]; const dx = p.clientX - s.x; const dy = p.clientY - s.y;
     if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.2) setI((k) => (k + (dx < 0 ? 1 : n - 1)) % n);
   };
   return (
-    <section ref={box} className="ih-hero" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; setPaused(false); }} aria-roledescription="carousel">
+    <section ref={box} className="ih-hero" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { touch.current = null; }} aria-roledescription="carousel">
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
           <>
@@ -112,7 +111,7 @@ function Hero() {
                   <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />
                 </picture>
               ) : <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />}
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen && !paused}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
@@ -133,7 +132,7 @@ function Hero() {
         {heroSlides.map((s, n) => (
           <button key={s.title} type="button" aria-label={`${n + 1} / ${heroSlides.length}: ${t(s.title)}`} className={n === i ? "on" : ""} onClick={() => setI(n)}>
             <em>{t(s.title)}</em>
-            <i><span style={n === i ? { animationDuration: `${len}ms`, animationPlayState: paused || !seen || (withClip && !moving) ? "paused" : "running" } : undefined} /></i>
+            <i><span style={n === i ? { animationDuration: `${len}ms`, animationPlayState: !seen || (withClip && !moving) ? "paused" : "running" } : undefined} /></i>
           </button>
         ))}
       </div>

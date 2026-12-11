@@ -22,6 +22,13 @@
 @media (min-width: 861px) and (max-width: 1439px) {
   .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-fit: contain; object-position: 50% 50%; }
 }
+/* 1440 px and wider: the banner stays 620 px tall, so a wider window would enlarge the picture and cut off the bottom,
+   where the machines stand. The whole picture is shown at the banner's height on the right; its left edge fades into
+   the same dark colour, which fills the space under the text. */
+@media (min-width: 1440px) {
+  .ih-slide.os26-xmas > video, .ih-slide.os26-xmas > picture > img { object-fit: contain; object-position: 100% 50%; inset: 0 0 0 auto; width: auto; max-width: 100%; aspect-ratio: 2048 / 882;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); }
+}
 @media (min-width: 861px) and (max-width: 1279px) { .os26-xmas .ih-slide-copy h2 { font-size: 40px; line-height: 48px; } }
 @media (min-width: 861px) and (max-width: 1084px) {
   .os26-xmas .ih-slide-copy h2 { font-size: 32px; line-height: 40px; }

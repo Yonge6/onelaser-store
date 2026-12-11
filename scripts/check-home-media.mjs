@@ -57,11 +57,20 @@ const homeSrc = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8");
 const shown = new Set([...ownerVideos.map((v) => v.id), ...wallMoreFilms.map(([id]) => id)]);
 for (const g of homeVideos) for (const [id, title] of g.items)
   if (!shown.has(id) && !homeSrc.includes(`"${id}"`)) bad.push(`video ${id} ("${title}") from the team's list is not on the home page: add it to wallMoreFilms`);
-// The banner keeps playing while the mouse rests on it (the team asked): no mouse handler on the banner section may pause it.
+// The Christmas slide's picture and clip stand at the bottom of the frame: from 1440 px wide the banner keeps its 620 px
+// height, so "cover" would enlarge them with the window and cut the machines off. They must be shown whole there.
+{
+  const css = fs.readFileSync("src/shopify/shop.css", "utf8");
+  const wide = (css.match(/@media \(min-width: 1440px\) \{[^}]*\.ih-slide\.os26-xmas[^}]*\}/) || [""])[0];
+  if (!/object-fit:\s*contain/.test(wide)) bad.push("src/shopify/shop.css: from 1440 px the Christmas slide (.ih-slide.os26-xmas > video, > picture > img) must use object-fit: contain, or a wide window cuts the machines off at the bottom");
+}
+// The banner keeps playing while the mouse rests on it or a finger touches it (the team asked): nothing in Hero() pauses it.
 {
   const home = fs.readFileSync("src/pages/Home.jsx", "utf8");
   const tag = (home.match(/<section[^>]*className="ih-hero"[^>]*>/) || [""])[0];
   if (!tag) bad.push("src/pages/Home.jsx: the banner <section className=\"ih-hero\"> was not found; update this check");
+  const hero = (home.match(/function Hero\(\)[\s\S]*?\n}\n/) || [""])[0];
+  if (/setPaused|\[paused\b|run=\{[^}]*paused/.test(hero)) bad.push("src/pages/Home.jsx: the banner (function Hero) pauses again (setPaused / paused); the clip and slides keep running under the mouse and under a finger");
   if (/onMouse(Enter|Over|Leave|Out)|onPointer(Enter|Over|Leave|Out)/.test(tag)) bad.push("src/pages/Home.jsx: the banner pauses on mouse hover; remove onMouseEnter/onMouseLeave from <section className=\"ih-hero\"> (the clip keeps playing while the mouse is on it)");
 }
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }
