@@ -308,13 +308,14 @@ function DraftBooking() {
    whenever the card appears, as in the booking popup. Product and wording below are the live booking page's. */
 const APPOINTO_PRODUCT = "sales-consultation-call";
 /* Where the visitor is in the booking calendar, read from the app's own markup: 1 pick a day, 2 pick a time (3 once a
-   time is picked and "Next" is waiting), 4 the details form. The step bar follows it and the calendar gets a matching
+   time is picked and "Next" is waiting), 4 the details form. The app picks the first open day by itself, so step 1 is
+   usually done on arrival and the hint starts on the times; the picked day keeps a ring to show it can be changed. The step bar follows it and the calendar gets a matching
    hint (data-hint on .cs-appt, animated in shop.css): the open days ripple, the times slide in, "Next" pulses. */
-function bookingStep(el, dayPicked) {
+function bookingStep(el) {
   const form = el.querySelector("#appointo-body-custom");
   if (form && getComputedStyle(form).display !== "none") return 4;
   if (el.querySelector(".appointo-slot-selected")) return 3;
-  return dayPicked ? 2 : 1;
+  return el.querySelector(".vanilla-calendar-date--selected") && el.querySelector(".appointo-slot") ? 2 : 1;
 }
 const HINT = { 1: "day", 2: "time", 3: "next", 4: "details" };
 function StoreBooking() {
@@ -324,18 +325,15 @@ function StoreBooking() {
   useEffect(() => {
     const el = host.current;
     if (!el || !ready) return undefined;
-    let dayPicked = false;
-    const read = () => setStep(bookingStep(el, dayPicked));
+    const read = () => setStep(bookingStep(el));
     const onClick = (e) => {
-      if (e.target.closest?.(".vanilla-calendar-date--active")) {
-        dayPicked = true;
+      if (e.isTrusted && e.target.closest?.(".vanilla-calendar-date--active")) {
         // phones: the times are under the calendar, so they are brought into view once the day is picked
         if (window.matchMedia?.("(max-width: 860px)").matches) setTimeout(() => {
           const times = el.querySelector(".appointo-calendar-time-header");
           if (times && times.getBoundingClientRect().top > window.innerHeight * 0.6) times.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 250);
       }
-      if (e.target.closest?.(".appointo-slot")) dayPicked = true;
       setTimeout(read, 60);
     };
     el.addEventListener("click", onClick);
@@ -374,7 +372,7 @@ function StoreBooking() {
       <div className="cs-book-body">
         {!ready && <p className="cs-appt-wait" role="status">{t("Loading available dates and times…")}</p>}
         {ready && (
-          <ol className="cs-steps" aria-label={t("Booking steps")}>
+          <ol className="cs-bsteps" aria-label={t("Booking steps")}>
             {["Pick a day", "Pick a time", "Your details"].map((x, n) => {
               const at = step === 4 ? 3 : step >= 2 ? 2 : 1; // steps 2 and 3 are both "Pick a time" in the bar
               const state = n + 1 < at ? "done" : n + 1 === at ? "on" : undefined;
