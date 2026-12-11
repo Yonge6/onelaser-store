@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { t, tf } from "../i18n.js";
+import { t } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
 import { collections, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
@@ -116,7 +116,8 @@ function Card({ product }) {
       {/* every card: the home page's pair of buttons (Home.jsx, product cards), same look and order:
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">
-        <span className="il-price">{product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money(product.price)}{product.compareAt && <s>{money(product.compareAt)}</s>}</span>
+        {/* the price as the home page's cards show it (.ih-card-price): "From" small, the price red, the old price struck */}
+        <span className="il-price">{product.priceVaries && <span>{t("From")}</span>}<b>{money(product.price)}</b>{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}</span>
         <div className="ih-card-btns">
           <AddButton product={product} className="ih-btn line sm" drop="up" />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
