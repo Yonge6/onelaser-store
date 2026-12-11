@@ -613,5 +613,19 @@
  "Quick, controlled moves get slate photo and text engraving done sooner.": "Movimientos rápidos y controlados terminan antes el grabado de fotos y textos en pizarra.",
  "Keep leather batches moving.": "Mantén en marcha tus lotes de cuero.",
  "Fast acceleration between short marks keeps runs of patches, wallets and keychains on pace through the day.": "La rápida aceleración entre marcas cortas mantiene el ritmo de parches, carteras y llaveros durante todo el día.",
- "Tour the XRF Gen2 desktop laser": "Conoce el láser de escritorio XRF Gen2"
+ "Tour the XRF Gen2 desktop laser": "Conoce el láser de escritorio XRF Gen2",
+ "Added to your cart": "Añadido a tu carrito",
+ "Pairs well with your machine": "Combina bien con tu máquina",
+ "Add": "Añadir",
+ "Shipping is calculated from your address at checkout. Orders are processed in {0}–{1} business days.": "El envío se calcula con tu dirección al pagar. Los pedidos se procesan en {0}–{1} días hábiles.",
+ "Someone must be there to receive and inspect the delivery.": "Alguien debe estar presente para recibir e inspeccionar la entrega.",
+ "{0}-day returns. Conditions and fees apply.": "Devoluciones en {0} días. Se aplican condiciones y cargos.",
+ "Return policy": "Política de devoluciones",
+ "View cart": "Ver carrito",
+ "Subtotal": "Subtotal",
+ "Saved": "Ahorro",
+ "Multi-Function Rotary Axis ({0} Motor, {1}-Pin) – Compatible with All OneLaser Laser Engravers": "Eje rotativo multifunción (motor {0}, {1} pines) – Compatible con todos los grabadores láser OneLaser",
+ "LightBurn \"Pro\" Version - License Key": "LightBurn versión \"Pro\" - Clave de licencia",
+ "OneLaser Engineer {0}-on-{1} Training and Support": "Formación y soporte {0} a {1} con un ingeniero de OneLaser",
+ "FiltraBox Micro – Compact Industrial Filtration System for Light-Duty Applications": "FiltraBox Micro – Sistema de filtración industrial compacto para trabajos ligeros"
 }

@@ -58,7 +58,7 @@ ${when}
     {%- endfor -%}
   {%- endcapture -%}
   {%- if os26_shown > 0 -%}
-    <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with it</p><ul role="list">{{ os26_items }}</ul></div>
+    <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with your machine</p><ul role="list">{{ os26_items }}</ul></div>
   {%- endif -%}
 {%- endif -%}
 `;
@@ -73,8 +73,8 @@ ${when}
 -%}
 {%- if cart != empty -%}
 <div class="os26-cd-notes">
-  <p>${ICON.truck}<span><span>Your shipping cost shows at checkout once you enter your address. Orders are processed in 3–5 business days.</span>{% if os26_machine %} <span>Someone needs to be there to receive and inspect the delivery.</span>{% endif %}</span></p>
-  <p>${ICON.back}<span>${returns} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">How returns work</a></span></p>
+  <p>${ICON.truck}<span><span>Shipping is calculated from your address at checkout. Orders are processed in 3–5 business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %}</span></p>
+  <p>${ICON.back}<span>${returns} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
 </div>
 {%- endif -%}
 `;
