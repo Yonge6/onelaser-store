@@ -443,8 +443,7 @@
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
         {% render 'os26-cart-pairs' %}
-      </cart-drawer-items>
-      <div class="drawer__footer">
+        {%- comment -%} os26: order note and trust badges moved here from the footer, so the footer stays short {%- endcomment -%}
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
             <summary>
@@ -598,6 +597,8 @@
           </style>
         {% endif %}
 
+      </cart-drawer-items>
+      <div class="drawer__footer">
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
           <div>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
