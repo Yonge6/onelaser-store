@@ -146,6 +146,8 @@ ${when}
   cart-drawer #CartDrawer .cart-items,cart-drawer #CartDrawer .cart-items tbody{display:block}
   cart-drawer #CartDrawer .cart-item{display:grid!important;grid-template-columns:84px 1fr auto;grid-template-areas:"media details totals" "media qty qty";column-gap:14px;row-gap:10px;align-items:start;margin:0 0 10px;padding:14px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
   cart-drawer #CartDrawer .cart-item>td{padding:0!important;border:0}
+  cart-drawer #CartDrawer .cart-items .cart-item:last-child{margin-bottom:0}
+  cart-drawer #CartDrawer #CartDrawer-CartErrors:empty{display:none}
   cart-drawer #CartDrawer .cart-item__media{grid-area:media;width:84px!important}
   cart-drawer #CartDrawer .cart-item__link{display:block;height:84px}
   cart-drawer #CartDrawer .cart-item__image{width:84px!important;height:84px!important;max-width:none;object-fit:contain;background:#f5f5f7;border-radius:12px;padding:6px}
@@ -168,7 +170,7 @@ ${when}
   cart-drawer #CartDrawer cart-remove-button .button:hover{background:#fdecea;color:#e7310e}
   cart-drawer #CartDrawer cart-remove-button .button:after,cart-drawer #CartDrawer cart-remove-button .button:before{display:none}
   /* pairs: one white card, rows split by hairlines */
-  cart-drawer #CartDrawer .os26-cd-pairs{margin:14px 0 12px;padding:14px 14px 4px;background:#fff;border-radius:16px}
+  cart-drawer #CartDrawer .os26-cd-pairs{margin:12px 0 12px;padding:14px 14px 4px;background:#fff;border-radius:16px}
   cart-drawer #CartDrawer .os26-cd-pairs-h{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#111}
   cart-drawer #CartDrawer .os26-cd-pairs ul{gap:0}
   cart-drawer #CartDrawer .os26-cd-pair{padding:10px 0;border:0;border-radius:0;border-top:1px solid #f0f0f2;background:none;gap:12px}
