@@ -2075,4 +2075,7 @@ export default {
   "Holiday pricing on laser engravers & cutters": "Prix des fêtes sur les graveuses et découpeuses laser",
   "Up to $3,500 off": "Jusqu’à 3 500 $ de remise",
   "Shop the deals": "Voir les offres",
+  "Chat with our team now": "Discuter maintenant avec notre équipe",
+  "Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.": "Avec plaisir. Discutez ici avec notre équipe, appelez le {phone} ou choisissez un créneau pour un appel gratuit de 30 minutes. Sans obligation d'achat.",
+  "Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.": "Notre équipe d'assistance aux États-Unis peut vous aider. Discutez maintenant, ouvrez un ticket d'assistance ou appelez le {phone}.",
 };

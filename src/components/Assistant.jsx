@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getLang, t, tf, tx as txNodes } from "../i18n.js";
 import { lockScroll, byHandle, frontImg, img, money as usdText, openPopup, products, useFocusTrap, isTopDialog, dialogOpen, go } from "../lib.js";
 import { SHOP, SHOP_COPY, cur } from "../shopify/shop.js";
+import { liveChatOn, openLiveChat } from "../shopify/livechat.js";
 /* In the store every price carries the visitor's currency label, as on the cards and in the finder ("$4,499 USD"). */
 const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
 /* Pages the store does not have yet: their links are left out of replies inside the theme. */
@@ -45,6 +46,10 @@ const GUIDE_CHIPS = ["How do I update the firmware?", "Autofocus isn't working",
 const GUIDE_TO = { xrf: "/wiki/x-series", cobra: "/wiki/cobra", hydra: "/wiki/hydra-series", vertigo: "/wiki/vertigo" };
 const GUIDE_CATS = CATS.filter((c) => GUIDE_TO[c[0]]).map(([k, name, h]) => [k, name, h, false, GUIDE_TO[k]]);
 const SUPPORT_TICKET = "https://zohodesk.1laser.com/portal/en/newticket";
+/* "Talk to a person" opens the store's live chat (Tidio, src/shopify/livechat.js) when it is on the page: CHAT is the
+   address of that link, drawn as a button. withChat() puts it first; without the chat the other ways stay. */
+const CHAT = "chat:";
+const withChat = (links) => (liveChatOn() ? [["Chat with our team now", CHAT], ...links] : links);
 const SERIES = {
   xrf: ["onelaser-xrf-desktop-laser-machine"],
   cobra: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"],
@@ -245,7 +250,7 @@ function reply(raw, product) {
   if (own) return own;
   const list = (hs) => hs.map((h) => byHandle[h]).filter(Boolean);
   if (has(s, ["person", "human", "call", "phone", "talk", "expert", "sales", "agent"]))
-    return { src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: [["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]] };
+    return { src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) };
   if (has(s, ["deal", "black friday", "christmas", "holiday", "sale", "discount", "cheap", "save", "offer", "coupon"])) {
     const deals = products.filter((p) => p.compareAt > p.price).sort((x, y) => (y.compareAt - y.price) - (x.compareAt - x.price)).slice(0, 6);
     if (!saleOn) return { text: SALE.ended, cards: products.filter((p) => p.kind === "machine" && p.series !== "legacy").slice(0, 6), links: [["See all machines", "/collections/machines"]], src: ["Today's prices"], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };
@@ -259,7 +264,7 @@ function reply(raw, product) {
   if (has(s, ["software", "lightburn", "mac", "windows"]))
     return { text: faq("Which software"), cards: list(["lightburn-software-pro-license-key"]) };
   if (has(s, ["support", "help after", "broken", "repair", "service"]))
-    return { text: faq("How does support"), links: [["Contact support", "https://zohodesk.1laser.com/portal/en/newticket"]] };
+    return { text: faq("How does support"), links: withChat([["Contact support", "https://zohodesk.1laser.com/portal/en/newticket"]]) };
   // the table shows the series the visitor named (one representative model each), or three by default
   // the table shows the models the visitor named ("Cobra 8 and Hydra 13"), else one representative per named series, else three
   const MODEL = { xrf: "onelaser-xrf-desktop-laser-machine", vertigo: "vertigo-vertical-laser-engraver", "cobra 8": "cobra-8-90w-co2-laser-engraver-cutter", "cobra 10": "cobra-10-100w-co2-laser-engraver-cutter", "cobra 14": "cobra-14-130w-co2-laser-engraver-cutter", "hydra 7": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra 9": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra 13": "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra 16": "hydra-16-gen-2-70w-rf-co2-dual-laser-machine", cobra: "cobra-10-100w-co2-laser-engraver-cutter", hydra: "hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
@@ -293,7 +298,7 @@ function reply(raw, product) {
     if (!top.length) return NO_MATCH;
     return { text: tx("Got it: {heard}. Best match for you: {name}. Why each one fits is under its card.", { heard: { list: heard, sep: "; " }, name: top[0].p.name }), cards: top.map((x) => x.p), why: Object.fromEntries(top.map((x) => [x.p.handle, x.why.slice(0, 2)])), finder: true, src: ["Our machine finder", "Product specs and prices"], next: ["What do owners say?", "Can I pay monthly?", "Talk to a person"] };
   }
-  return { text: tx("Sorry, I didn't catch that. Tap a topic below, or call a real person at {phone}.", { phone }), src: [], links: [[tx("Call {phone}", { phone }), `tel:${contact.tel}`]], next: ["Which laser fits me?", SALE.ask, "Can I pay monthly?", "Talk to a person"] };
+  return { text: tx("Sorry, I didn't catch that. Tap a topic below, or call a real person at {phone}.", { phone }), src: [], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), next: ["Which laser fits me?", SALE.ask, "Can I pay monthly?", "Talk to a person"] };
 }
 
 /** Knowledge Base replies: support on request, store questions as usual, otherwise the best matching guides. */
@@ -301,7 +306,7 @@ function guideReply(raw, guides) {
   const s = raw.toLowerCase();
   // whole words only: "automatically" is not a request to call, "return the head to origin" is not about returns
   if (/\b(talk to|person|human|call|phone|ticket|contact|technician|agent)\b/.test(s))
-    return { text: tx("Our U.S. support team can help. Open a support ticket, or call {phone}.", { phone }), links: [["Open a support ticket", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]], src: ["OneLaser contact details"], next: GUIDE_CHIPS.slice(0, 3) };
+    return { text: liveChatOn() ? tx("Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.", { phone }) : tx("Our U.S. support team can help. Open a support ticket, or call {phone}.", { phone }), links: withChat([["Open a support ticket", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser contact details"], next: GUIDE_CHIPS.slice(0, 3) };
   if (/\b(price|prices|buy|deals?|sale|financing|finance|monthly payments?|shipping|ship to|delivery|return policy|refund|warranty|which laser|recommend)\b/.test(s)) return reply(raw, null);
   const found = guides(raw);
   const checkFirst = found.checkFirst ? ["Some fixes for this switch off a safety protection. Please check with our support team before opening the machine."] : [];
@@ -462,6 +467,8 @@ export default function Assistant({ product, guides }) {
   };
   /** typed = what the visitor wrote; otherwise q is a suggestion piece, shown translated and matched in English. */
   const ask = (q, typed = false) => {
+    // the "Talk to a person" button goes straight to the store's live chat when it is on the page
+    if (!typed && q === "Talk to a person" && liveChatOn()) { setOpen(false); openLiveChat(); return; }
     const shown = typed ? q.trim() : say(q);
     const v = typed ? normalize(q.trim()) : en(q);
     if (!shown || typing) return;
@@ -580,7 +587,7 @@ export default function Assistant({ product, guides }) {
                       {(m.links || m.finder) && (
                         <div className="ai-links">
                           {m.finder && <button type="button" onClick={toFinder}>{t("Open the full machine finder")} →</button>}
-                          {m.links?.filter(([, u]) => !(SHOP && NOT_IN_STORE.test(u))).map(([l, u]) => (/^(https?:|tel:)/.test(u) ? <Link key={u} href={u}>{say(l)} →</Link> : /^\/pages\/financing/.test(u) ? <button key={u} type="button" onClick={() => { if (!wide()) setOpen(false); openPopup("financing", { h: (u.match(/[?&]p=([^&]+)/) || [])[1] }); }}>{say(l)} →</button> : <Link key={u} to={u} onClick={() => !wide() && setOpen(false)}>{say(l)} →</Link>))}
+                          {m.links?.filter(([, u]) => !(SHOP && NOT_IN_STORE.test(u))).map(([l, u]) => (u === CHAT ? <button key={u} type="button" className="ai-chat-live" onClick={() => { setOpen(false); openLiveChat(); }}>{say(l)} →</button> : /^(https?:|tel:)/.test(u) ? <Link key={u} href={u}>{say(l)} →</Link> : /^\/pages\/financing/.test(u) ? <button key={u} type="button" onClick={() => { if (!wide()) setOpen(false); openPopup("financing", { h: (u.match(/[?&]p=([^&]+)/) || [])[1] }); }}>{say(l)} →</button> : <Link key={u} to={u} onClick={() => !wide() && setOpen(false)}>{say(l)} →</Link>))}
                         </div>
                       )}
                       {!m.quick && <div className="ai-meta">

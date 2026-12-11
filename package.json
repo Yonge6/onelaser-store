@@ -25,7 +25,8 @@
     "check:dialogs": "node scripts/check-dialog-height.mjs",
     "check:type": "node scripts/check-type-scale.mjs",
     "check:launch": "node scripts/check-launch.mjs",
-    "theme": "node scripts/check-type-scale.mjs && node scripts/check-theme-layout.mjs && node scripts/check-view-links.mjs && node scripts/check-launch.mjs --self-test && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
+    "check:chat": "node scripts/check-live-chat.mjs",
+    "theme": "node scripts/check-type-scale.mjs && node scripts/check-live-chat.mjs && node scripts/check-theme-layout.mjs && node scripts/check-view-links.mjs && node scripts/check-launch.mjs --self-test && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-monthly.mjs && node scripts/check-shop-cart.mjs && node scripts/check-old-drawer.mjs && node scripts/shopify-theme.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",

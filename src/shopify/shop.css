@@ -52,13 +52,14 @@
 
 /* Bottom-right corner in the store: the store's own chat bubble (Tidio, 56px, 24px from the right, 52px from the bottom)
    stays where it is; the assistant pill sits right above it and "back to top" above that, one column with the same right
-   edge, so none of the three hides another. Only while the chat is on the page; without it the usual places apply. */
-html:has(#tidio-chat) .ai-pill { right: 24px; bottom: 120px; }
-html:has(#tidio-chat) .to-top { right: 24px; bottom: 188px; width: 56px; height: 56px; }
+   edge, so none of the three hides another. Only while the chat's own bubble shows; once the assistant has taken it over
+   (src/shopify/livechat.js hides the bubble, html.os26-chat-in-assistant) the usual places apply. */
+html:has(#tidio-chat):not(.os26-chat-in-assistant) .ai-pill { right: 24px; bottom: 120px; }
+html:has(#tidio-chat):not(.os26-chat-in-assistant) .to-top { right: 24px; bottom: 188px; width: 56px; height: 56px; }
 /* On phones the chat bubble sits against the right edge, 12px from the bottom: the column follows it there. */
 @media (max-width: 860px) {
-  html:has(#tidio-chat) .ai-pill { right: 3px; bottom: 80px; }
-  html:has(#tidio-chat) .to-top { right: 0; bottom: 142px; }
+  html:has(#tidio-chat):not(.os26-chat-in-assistant) .ai-pill { right: 3px; bottom: 80px; }
+  html:has(#tidio-chat):not(.os26-chat-in-assistant) .to-top { right: 0; bottom: 142px; }
 }
 
 /* The store's booking calendar (Appointo) inside the redesign's booking card and popup (StoreBooking in Consult.jsx).
