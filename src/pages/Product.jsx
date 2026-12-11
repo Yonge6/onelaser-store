@@ -11,12 +11,13 @@ import { quickAnswers } from "../components/answers.js";
 import { contact } from "../data/site.js";
 import { SHOP, SHOP_COPY, mergeLive } from "../shopify/shop.js";
 import { XRF_GEN2, XRF_GEN2_HANDLE, XRF_GEN2_PRODUCT, powerOf } from "../data/xrfGen2.js";
-import XrfGen2Story from "../components/XrfGen2Story.jsx";
+import { XRF_GEN1, XRF_GEN1_HANDLE } from "../data/xrfGen1.js";
+import ProductStory from "../components/ProductStory.jsx";
 
 /* Products with a page of their own design under the buy box (words in src/data/<page>.js). Such a product may be new
    to the bundled catalog: the store's own data (window.__OS26__.live) gives its prices and options. Until the store
    sells it, only a draft theme shows the page, from the copy kept with the page. */
-const PAGES = { [XRF_GEN2_HANDLE]: { copy: XRF_GEN2, product: XRF_GEN2_PRODUCT } };
+const PAGES = { [XRF_GEN2_HANDLE]: { copy: XRF_GEN2, product: XRF_GEN2_PRODUCT }, [XRF_GEN1_HANDLE]: { copy: XRF_GEN1 } };
 const draftTheme = () => typeof window !== "undefined" && window.Shopify?.theme?.role !== "main";
 function findProduct(handle) {
   if (byHandle[handle]) return byHandle[handle];
@@ -287,7 +288,7 @@ export default function Product({ handle }) {
           </section>
         )}
         <div id="pdp-overview">
-        {page ? <XrfGen2Story page={page} /> : story.blocks.length > 0 ? (
+        {page ? <ProductStory page={page} /> : story.blocks.length > 0 ? (
           <>
             <Story key={`${handle}-a`} blocks={story.blocks.slice(0, 1)} />
             {closer.length >= 4 && <Look title={t("Take a closer look")} items={closer} />}
