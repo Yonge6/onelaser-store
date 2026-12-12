@@ -46,7 +46,7 @@ export default function CompareMachines({ handle, dark = false }) {
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
-  if (list.length < 2) return null;
+  if (list.length < 2 || !list.some((m) => m.handle === handle)) return null; // only on the page of a machine it can compare
   const n = three ? 3 : 2;
   const shown = picks.slice(0, n).map((h) => list.find((m) => m.handle === h)).filter(Boolean);
   const pick = (col, h) => setPicks((was) => {
