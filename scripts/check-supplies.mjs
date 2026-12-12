@@ -1,7 +1,7 @@
 /* Material and accessory pages (src/pages/Supply.jsx, sections/os26-supply.liquid): every colour has a family and a
    swatch, the facts name only products the catalog has, and the theme section prints no search-engine data (the
    StoreSEO app does, and the SEO team wants each kind once per page). */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
 const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
 const colors = JSON.parse(readFileSync("src/data/swatches.json", "utf8"));
@@ -20,5 +20,11 @@ for (const [name, want] of [["Dark Sage Green", "green"], ["Matte Coffee Brown",
 for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions)) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
 const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
 if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
+/* Shopify drops a section whose name is longer than 25 characters, and the upload reports no error. */
+for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith(".liquid"))) {
+  const json = readFileSync(`shopify-theme/sections/${f}`, "utf8").match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema/)?.[1];
+  const name = json ? JSON.parse(json).name : "";
+  if (typeof name === "string" && name.length > 25) fails.push(`sections/${f}: the schema name "${name}" has ${name.length} characters; Shopify takes 25 at most, shorten it`);
+}
 if (fails.length) { console.error("Material and accessory pages:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log(`supplies: ${Object.keys(MATERIALS).length} materials, ${Object.keys(ROTARIES).length} rotaries, every colour has a family and a swatch`);
