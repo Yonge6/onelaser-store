@@ -185,10 +185,11 @@ export default function Collection({ handle, search, shop }) {
   const cmpCols = useCompareColumns();
   const [cmp, setCmp] = useState(() => comparable().map((m) => m.handle));
   const [touched, setTouched] = useState(false);
+  const touchedRef = useRef(false); // read by the effect below: a tick made while the page is still loading its data must win
   const [cmpInView, setCmpInView] = useState(false);
   useEffect(() => { // start with the machines this list shows first
     const order = list.map((p) => p.handle);
-    if (!touched) setCmp((was) => [...order.filter((h) => was.includes(h)), ...was.filter((h) => !order.includes(h))]);
+    if (!touchedRef.current) setCmp((was) => [...order.filter((h) => was.includes(h)), ...was.filter((h) => !order.includes(h))]);
   }, [list]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const el = document.getElementById("compare");
@@ -200,7 +201,7 @@ export default function Collection({ handle, search, shop }) {
   const cmpOf = (h) => {
     if (!cmp.includes(h)) return null; // not a machine the table can show
     const on = cmp.slice(0, cmpCols).includes(h);
-    return { on, toggle: () => { setTouched(true); setCmp((was) => (on ? [...was.filter((x) => x !== h), h] : [h, ...was.filter((x) => x !== h)])); } };
+    return { on, toggle: () => { touchedRef.current = true; setTouched(true); setCmp((was) => (on ? [...was.filter((x) => x !== h), h] : [h, ...was.filter((x) => x !== h)])); } };
   };
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
   const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [], fit: [] }); };

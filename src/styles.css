@@ -1816,7 +1816,7 @@ ul { list-style: none; }
 }
 /* machines listing (Collection.jsx): a "Compare" box on each machine card, the table under the list on white, and a
    button that jumps down to it once a box was ticked */
-.il-cmp { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #6e6e73; cursor: pointer; }
+.il-cmp { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: -8px 0; padding: 8px 16px 8px 0; /* a bigger target: a near miss would open the machine */ font-size: 14px; line-height: 20px; color: #6e6e73; cursor: pointer; }
 .il-cmp input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid #c7c7cc; border-radius: 4px; background: #fff; cursor: pointer; }
 .il-cmp input:checked { background: #262629 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px; border-color: #262629; }
 .il-cmp:has(input:checked) { color: #262629; font-weight: 600; }
