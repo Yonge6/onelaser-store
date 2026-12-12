@@ -2,7 +2,7 @@
    swatch, the facts name only products the catalog has, and the theme section prints no search-engine data (the
    StoreSEO app does, and the SEO team wants each kind once per page). */
 import { readFileSync, readdirSync } from "node:fs";
-import { CLOSER, FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
+import { CLOSER, CUT, FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
 const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
 const colors = JSON.parse(readFileSync("src/data/swatches.json", "utf8"));
 const by = Object.fromEntries(products.map((p) => [p.handle, p]));
@@ -23,6 +23,10 @@ if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.l
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");
 /* The store's own corner rules (shop.css) must also move the assistant button above a product's bottom bar. */
 if (!/html\.os26:has\(\.ip-bar\) \.ai-pill/.test(readFileSync("src/shopify/shop.css", "utf8"))) fails.push("src/shopify/shop.css: the assistant button covers Add to Cart in the bottom bar; keep the html.os26:has(.ip-bar) .ai-pill rule");
+/* Swatches: cut in the same place by the page and by the script that measures the colours; crops stay inside the 1254 px pictures. */
+const py = readFileSync("scripts/build-swatches.py", "utf8");
+for (const [k, c] of Object.entries(CUT)) { const m = py.match(new RegExp(`"${k}": \\(([^)]*)\\)`)); if (!m || m[1].split(",").map(Number).join() !== c.join()) fails.push(`scripts/build-swatches.py: CUT for ${k} differs from src/data/supplies.js (${c})`); }
+for (const [h, m] of Object.entries(MATERIALS)) for (const [label, [x, y, w, ht]] of [...(m.makes?.tiles || []), ...(m.sides?.tiles || [])]) if (x < 0 || y < 0 || x + w > 1254 || y + ht > 1254) fails.push(`${h}: the "${label}" crop runs outside its picture`);
 /* The gallery is square (the user asked for it): the frame and the small pictures. */
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 if (!/\.su \.ip-stage-view \{[^}]*aspect-ratio: 1;/.test(css) || !/\.su \.ip-thumbs button \{ width: 64px; height: 64px;/.test(css)) fails.push("src/styles.css: the pictures on material and accessory pages must be square (.su .ip-stage-view and .su .ip-thumbs button)");

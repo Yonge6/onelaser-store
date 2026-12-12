@@ -159,12 +159,12 @@ function Material({ product }) {
           <div className="su-swatches">
             {list.filter((v) => !group || family(v.title, colors[v.id]) === group).map((v) => {
               const on = many ? !!picks[v.id] : v.id === id;
-              return <button key={v.id} type="button" title={v.title} aria-label={v.available ? v.title : `${v.title} (${t("Sold Out")})`} aria-pressed={on} className={v.available ? "" : "out"} style={{ background: colors[v.id] }} onClick={() => choose(v)}><img src={swatch(pictureOf(v), 160)} alt="" loading="lazy" />{on && <Icon name="check" size={18} />}</button>;
+              return <button key={v.id} type="button" title={v.title} aria-label={v.available ? v.title : `${v.title} (${t("Sold Out")})`} aria-pressed={on} className={v.available ? "" : "out"} style={{ background: colors[v.id] }} onClick={() => choose(v)}><img src={swatch(pictureOf(v), m.group, 160)} alt="" loading="lazy" />{on && <Icon name="check" size={18} />}</button>;
             })}
           </div>
 
           {many
-            ? packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} onChange={(q) => setPicks((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>
+            ? packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} onChange={(q) => setPicks((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>
             : <div className="su-qty"><span>{t("Packs")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>}
 
           <div className="su-add" ref={btn}>{button}</div>

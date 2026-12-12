@@ -3,12 +3,12 @@
    Prices, options and stock are never written here: they come from the store. Text in NOTES and ROTARIES is shown through
    t(), so scripts/check-i18n.mjs asks for its translations. */
 
-/* Where the sheet is in every MakerDepot pack photo: left, top and side as a share of the picture. The swatches are cut
-   from there by Shopify's image server (scripts/build-swatches.py reads the same place for the average colour). */
-export const CUT = [0.52, 0.33, 0.22];
+/* Where the sheet is in every MakerDepot pack photo: left, top and side as a share of the picture. The leatherette sheets
+   stand further right than the acrylic ones: the acrylic place would show the dark edge between two sheets. The swatches
+   are cut from there by Shopify's image server (scripts/build-swatches.py reads the same places for the average colour). */
+export const CUT = { acrylic: [0.52, 0.33, 0.22], leatherette: [0.66, 0.42, 0.2] };
 const SIDE = 1254; // all pack photos are 1254 x 1254
-const px = CUT.map((n) => Math.round(n * SIDE));
-export const swatch = (src, size = 112) => (src ? `${src}${src.includes("?") ? "&" : "?"}crop=region&crop_left=${px[0]}&crop_top=${px[1]}&crop_width=${px[2]}&crop_height=${px[2]}&width=${size}` : "");
+export const swatch = (src, group, size = 112) => (src ? part(src, [...CUT[group], CUT[group][2]].map((n) => Math.round(n * SIDE)), size) : "");
 
 /** One part of a store picture, cut out by Shopify's image server: [left, top, width, height] in the picture's own pixels. */
 export const part = (src, [x, y, w, h], size = 700) => `${src}${src.includes("?") ? "&" : "?"}crop=region&crop_left=${x}&crop_top=${y}&crop_width=${w}&crop_height=${h}&width=${Math.min(size, w)}`;
