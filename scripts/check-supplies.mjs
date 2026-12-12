@@ -23,6 +23,9 @@ if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.l
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");
 /* The store's own corner rules (shop.css) must also move the assistant button above a product's bottom bar. */
 if (!/html\.os26:has\(\.ip-bar\) \.ai-pill/.test(readFileSync("src/shopify/shop.css", "utf8"))) fails.push("src/shopify/shop.css: the assistant button covers Add to Cart in the bottom bar; keep the html.os26:has(.ip-bar) .ai-pill rule");
+/* The gallery is square (the user asked for it): the frame and the small pictures. */
+const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+if (!/\.su \.ip-stage-view \{[^}]*aspect-ratio: 1;/.test(css) || !/\.su \.ip-thumbs button \{ width: 64px; height: 64px;/.test(css)) fails.push("src/styles.css: the pictures on material and accessory pages must be square (.su .ip-stage-view and .su .ip-thumbs button)");
 /* The store's photos of a rotary at work show PiBurn rotaries: they may not stand in for the Multi-Function Rotary Axis. */
 for (const [title, , src] of CLOSER) if (/piburn|kb-how-to|Laser_Rotary|Rotary_Passthrough|How_to_Set_Up/i.test(src)) fails.push(`src/data/supplies.js CLOSER "${title}": this photo shows another rotary, use one of the rotary axis itself`);
 /* Shopify drops a section whose name is longer than 25 characters, and the upload reports no error. */

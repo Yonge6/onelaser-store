@@ -143,7 +143,7 @@ function Material({ product }) {
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/materials">{t("Materials")}</Link> / <Link to={`/collections/${m.group}`}>{m.group === "acrylic" ? t("Acrylic") : t("Leatherette")}</Link></p>
           <h1>{m.name}</h1>
-          <p className="ip-sub"><span>{m.size}</span><span>{m.thick}</span><span>{tf("{n} sheets", { n: m.sheets })}</span></p>
+          <p className="ip-sub"><span>{m.size}</span>{m.thick && <span>{m.thick}</span>}<span>{tf("{n} sheets", { n: m.sheets })}</span></p>
           <p className="su-line">{t(m.line)}</p>
           <p className="su-price"><Price product={product} variant={variant} /><small>{tf("{price} a sheet", { price: usd(variant.price / m.sheets) })}</small></p>
 
@@ -180,7 +180,7 @@ function Material({ product }) {
         <More>
           {m.makes && <section className="su-sec">
             <h2>{t("What you can make")}</h2>
-            <ul className="su-makes">{m.makes.tiles.map(([label, box]) => <li key={label}><img src={part(m.makes.src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><h3>{t(label)}</h3></li>)}</ul>
+            <ul className={`su-makes${m.makes.tiles.length === 8 ? " four" : ""}`}>{m.makes.tiles.map(([label, box]) => <li key={label}><img src={part(m.makes.src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><h3>{t(label)}</h3></li>)}</ul>
           </section>}
           <section className="su-sec">
             <h2>{t("Laser settings to start with")}</h2>
@@ -191,7 +191,7 @@ function Material({ product }) {
           <section className="su-sec">
             <h2>{t("Details")}</h2>
             <div className={m.stack ? "su-facts" : ""}>
-            {m.stack && <img src={m.stack} alt="" width="848" height="900" loading="lazy" />}
+            {m.stack && <img src={m.stack} alt="" loading="lazy" />}
             <dl className="su-dl">
               {[["Material", t(m.made)], ["Finish", t(m.finish)], ["Backing", m.back && t(m.back)], ["Sheet size", m.size], ["Thickness", m.thick], ["In the pack", tf("{n} sheets", { n: m.sheets })], ["Good for", t(m.uses)]].filter((r) => r[1]).map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{v}</dd></div>)}
             </dl>
