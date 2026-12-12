@@ -185,7 +185,7 @@ export default function Collection({ handle, search, shop }) {
   const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
   // price and thickness: only the options that have products here, each with how many (in the collection, before other filters)
   const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n).map(([id, label, n]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span><small className="il-n">{n}</small></label>);
-  const priceOpts = counted("price", prices);
+  const priceOpts = counted("price", prices); // shown even with one range, so every accessory and material page has the same groups
   const thickOpts = counted("thick", THICK);
   const fitOpts = group[1] === "accessories" ? counted("fit", FIT) : [];
   const strip = [["All", group[1]], ...group[2]].filter(real);
@@ -223,7 +223,7 @@ export default function Collection({ handle, search, shop }) {
             </>
           )}
           {fitOpts.length > 0 && <Group title={t("Fits my machine")}>{fitOpts}</Group>}
-          {priceOpts.length > 1 && <Group title={t("Price")}>{priceOpts}</Group>}
+          {priceOpts.length > 0 && <Group title={t("Price")}>{priceOpts}</Group>}
           {thickOpts.length > 0 && <Group title={t("Leather thickness")}>{thickOpts}</Group>}
           {/* no "Offers" (sale, in stock) or "Category" (machines / accessories / materials) groups: the team took them out */}
           <Group title={group[0]}>
