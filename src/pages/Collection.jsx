@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
 import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
 import { CompareSheet, comparable } from "../components/CompareMachines.jsx";
+import { jobFit } from "../data/compare.js";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -95,6 +96,20 @@ function usePicTurns(count) {
   return { at, armed, on: { onMouseEnter: start, onMouseLeave: stop } };
 }
 
+/* Engraving or cutting at a glance: two 5-step meters and the lean (src/data/compare.js, jobFit). */
+function FitMeter({ handle }) {
+  const fit = jobFit(handle);
+  if (!fit) return null;
+  const bar = (n) => <i className="il-fit-bar" aria-hidden="true">{[1, 2, 3, 4, 5].map((k) => <b key={k} className={k <= n ? "on" : undefined} />)}</i>;
+  return (
+    <div className="il-fit" role="img" aria-label={tf("Engraving {a} of 5, cutting {b} of 5", { a: fit.engrave, b: fit.cut })} title={t("Worked out from the published specs: resolution and laser type for engraving, laser power for cutting.")}>
+      <span className="il-fit-row"><span>{t("Engraving")}</span>{bar(fit.engrave)}</span>
+      <span className="il-fit-row"><span>{t("Cutting")}</span>{bar(fit.cut)}</span>
+      <em className={fit.lean === "Engraves and cuts" ? "both" : undefined}>{t(fit.lean)}</em>
+    </div>
+  );
+}
+
 function Card({ product }) {
   const machine = product.kind === "machine";
   const to = `/products/${product.handle}`;
@@ -116,6 +131,7 @@ function Card({ product }) {
           {product.bestFor && <li><Icon name="target" size={15} /><span><b>{t("Best for")}:</b> {t(product.bestFor)}</span></li>}
         </ul>
       )}
+      {machine && <FitMeter handle={product.handle} />}
       {/* every card: the home page's pair of buttons (Home.jsx, product cards), same look and order:
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">

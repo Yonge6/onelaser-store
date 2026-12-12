@@ -4971,6 +4971,16 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .il-specs { list-style: none; display: grid; gap: 6px; margin: 8px 0 12px; padding: 0; }
 .il-specs li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; color: #4b5563; }
 .il-specs svg { flex: none; margin-top: 2px; color: var(--accent-ink); }
+/* engraving or cutting at a glance (Collection.jsx, FitMeter): the lean on top, then two 5-step meters */
+.il-fit { display: grid; gap: 6px; margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #f5f5f7; }
+.il-fit em { order: -1; justify-self: start; margin-bottom: 2px; font-size: 14px; line-height: 20px; font-style: normal; font-weight: 600; color: var(--brand); }
+.il-fit em.both { color: #1d1d1f; }
+.il-fit-row { display: flex; align-items: center; gap: 10px; font-size: 12px; line-height: 18px; font-weight: 500; color: #4b5563; }
+.il-fit-row > span { width: 4.5em; flex: none; }
+.il-fit-bar { display: flex; gap: 4px; flex: 1; }
+.il-fit-bar b { flex: 1; height: 6px; border-radius: 3px; background: #dcdce1; }
+.il-fit-bar b.on { background: var(--brand); }
+@media (max-width: 760px) { .il-fit { padding: 10px 12px; } .il-fit-row { flex-wrap: wrap; gap: 4px 8px; } .il-fit-row > span { width: 100%; } .il-fit-bar { gap: 3px; } }
 .il-specs b { color: var(--title); font-weight: 600; }
 .il-finder { margin-bottom: 16px; }
 .il-finder:hover { background: var(--accent-soft); } /* a box with two buttons, not one big button */

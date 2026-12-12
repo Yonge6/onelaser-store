@@ -2491,4 +2491,11 @@ export default {
   "Same": "相同",
   "Compare {n} machines": "对比 {n} 台机器",
   "Put {name} side by side with any other OneLaser machine.": "把 {name} 和任意一台 OneLaser 机器并排对比。",
+  "Engraving": "雕刻",
+  "Cutting": "切割",
+  "Best for engraving": "更适合雕刻",
+  "Best for cutting": "更适合切割",
+  "Engraves and cuts": "雕刻切割都行",
+  "Engraving {a} of 5, cutting {b} of 5": "雕刻 {a}/5，切割 {b}/5",
+  "Worked out from the published specs: resolution and laser type for engraving, laser power for cutting.": "按公开参数计算：雕刻看分辨率和激光管类型，切割看激光功率。",
 };

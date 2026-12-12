@@ -2491,4 +2491,11 @@ export default {
   "Same": "共通",
   "Compare {n} machines": "{n} 台を比較",
   "Put {name} side by side with any other OneLaser machine.": "{name} を他の OneLaser マシンと並べて比較できます。",
+  "Engraving": "彫刻",
+  "Cutting": "切断",
+  "Best for engraving": "彫刻向き",
+  "Best for cutting": "切断向き",
+  "Engraves and cuts": "彫刻も切断も",
+  "Engraving {a} of 5, cutting {b} of 5": "彫刻 {a}/5、切断 {b}/5",
+  "Worked out from the published specs: resolution and laser type for engraving, laser power for cutting.": "公開仕様から算出：彫刻は解像度とレーザー管の種類、切断はレーザー出力で評価。",
 };

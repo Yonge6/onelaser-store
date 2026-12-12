@@ -125,3 +125,19 @@ export const SPEC_WORDS = [
   "100W CO₂ glass + 38W RF", "150W CO₂ glass + 38W RF",
   "1,200 mm/s (vector 1,500)", "110V 60Hz or 220V 50Hz", "115V or 220V · 706 W",
 ];
+
+/* Engraving or cutting, at a glance (the machines listing's cards): two scores out of 5, worked out from the specs above
+   by fixed rules, never set by hand. Engraving: 2,000 DPI → 5, else an RF metal tube → 4, a glass tube → 3. Cutting: the
+   strongest tube, 130W and up → 5, 90–100W → 4, 55–70W → 3, less → 2; VertiGo engraves cylinders and does not cut flat
+   stock → 1. The lean: a side ahead by 2 or more is what the machine is best at, otherwise it does both. */
+export function jobFit(handle) {
+  const s = SPECS[handle];
+  if (!s) return null;
+  const src = s["Laser source"] || "";
+  const dpi = parseInt((s["Max resolution"] || "").replace(/,/g, ""), 10) || 0;
+  const engrave = dpi >= 2000 ? 5 : /RF/.test(src) ? 4 : 3;
+  const watts = Math.max(0, ...[...src.matchAll(/(\d+)W/g)].map((m) => Number(m[1])));
+  const cut = /^vertigo-/.test(handle) ? 1 : watts >= 130 ? 5 : watts >= 90 ? 4 : watts >= 55 ? 3 : 2;
+  const lean = engrave - cut >= 2 ? "Best for engraving" : cut - engrave >= 2 ? "Best for cutting" : "Engraves and cuts";
+  return { engrave, cut, lean };
+}

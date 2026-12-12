@@ -2491,4 +2491,11 @@ export default {
   "Same": "Gleich",
   "Compare {n} machines": "{n} Maschinen vergleichen",
   "Put {name} side by side with any other OneLaser machine.": "Vergleichen Sie {name} direkt mit jeder anderen OneLaser-Maschine.",
+  "Engraving": "Gravieren",
+  "Cutting": "Schneiden",
+  "Best for engraving": "Ideal zum Gravieren",
+  "Best for cutting": "Ideal zum Schneiden",
+  "Engraves and cuts": "Graviert und schneidet",
+  "Engraving {a} of 5, cutting {b} of 5": "Gravieren {a} von 5, Schneiden {b} von 5",
+  "Worked out from the published specs: resolution and laser type for engraving, laser power for cutting.": "Aus den veröffentlichten Daten berechnet: Auflösung und Lasertyp fürs Gravieren, Laserleistung fürs Schneiden.",
 };
