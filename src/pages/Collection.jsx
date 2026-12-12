@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
 import { frontImg, img, money, products } from "../lib.js";
 import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
+import CompareMachines, { comparable, useCompareColumns } from "../components/CompareMachines.jsx";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -94,7 +95,7 @@ function usePicTurns(count) {
   return { at, armed, on: { onMouseEnter: start, onMouseLeave: stop } };
 }
 
-function Card({ product }) {
+function Card({ product, cmp }) {
   const machine = product.kind === "machine";
   const to = `/products/${product.handle}`;
   const pics = useMemo(() => [...new Set([machine ? frontImg(product) : product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine]);
@@ -124,6 +125,7 @@ function Card({ product }) {
           <AddButton product={product} className="ih-btn line sm" drop="up" />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
         </div>
+        {cmp && <label className="il-cmp"><input type="checkbox" checked={cmp.on} onChange={cmp.toggle} /><span>{t("Compare")}</span></label>}
       </div>
     </article>
   );
@@ -178,6 +180,28 @@ export default function Collection({ handle, search, shop }) {
     l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick)).filter(any(FIT, pick.fit));
     return SORTS[sort] ? [...l].sort(SORTS[sort]) : l;
   }, [base, sort, pick]);
+  /* Compare (machines only): the cards' "Compare" boxes and the table under the list share one order of machines; the
+     first two or three are the table's columns (CompareMachines). Ticking a card moves it to the front, unticking to the back. */
+  const cmpCols = useCompareColumns();
+  const [cmp, setCmp] = useState(() => comparable().map((m) => m.handle));
+  const [touched, setTouched] = useState(false);
+  const [cmpInView, setCmpInView] = useState(false);
+  useEffect(() => { // start with the machines this list shows first
+    const order = list.map((p) => p.handle);
+    if (!touched) setCmp((was) => [...order.filter((h) => was.includes(h)), ...was.filter((h) => !order.includes(h))]);
+  }, [list]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const el = document.getElementById("compare");
+    if (!el || !("IntersectionObserver" in window)) return undefined;
+    const io = new IntersectionObserver(([e]) => setCmpInView(e.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [handle]);
+  const cmpOf = (h) => {
+    if (!cmp.includes(h)) return null; // not a machine the table can show
+    const on = cmp.slice(0, cmpCols).includes(h);
+    return { on, toggle: () => { setTouched(true); setCmp((was) => (on ? [...was.filter((x) => x !== h), h] : [h, ...was.filter((x) => x !== h)])); } };
+  };
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
   const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [], fit: [] }); };
   const count = Object.values(pick).reduce((n, ids) => n + ids.length, 0);
@@ -244,9 +268,19 @@ export default function Collection({ handle, search, shop }) {
             <button type="button" className="il-filter-open only-mobile" onClick={() => setFilterOpen(true)}><Icon name="filter" size={16} /> {t("Filter")}</button>
             <label><span>{t("Sort by:")}</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.keys(SORTS).map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>
           </div>
-          {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
+          {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} cmp={cmpOf(p.handle)} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
         </div>
       </div>
+      {machinesHere && (
+        <div className="il-cmp-wrap">
+          <CompareMachines picks={cmp} onPicks={setCmp} />
+        </div>
+      )}
+      {machinesHere && touched && !cmpInView && (
+        <button type="button" className="il-cmp-go" onClick={() => document.getElementById("compare")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+          {tf("Compare {n} machines", { n: cmpCols })}<span aria-hidden="true">↓</span>
+        </button>
+      )}
     </section>
   );
 }

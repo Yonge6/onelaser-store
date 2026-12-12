@@ -233,7 +233,7 @@ export default function Product({ handle }) {
             {specGroups.length > 2 && <button type="button" className="is-specs-more" onClick={() => setAllSpecs((v) => !v)}>{t(allSpecs ? "Show fewer specs" : "Show all specs")}<Icon name="chevron" size={16} /></button>}
           </section>
         )}
-        {isMachine && <CompareMachines handle={product.handle} dark />}
+        {isMachine && <CompareMachines handle={product.handle} dark id="pdp-compare" />}
 
         {answers.length > 0 && (
           <section id="pdp-answers" className="ip-answers">

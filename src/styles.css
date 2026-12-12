@@ -1756,19 +1756,41 @@ ul { list-style: none; }
 .cm-here { color: #86868b; }
 .cm-more { color: var(--brand); text-decoration: none; }
 .cm-more:hover { text-decoration: underline; }
-.cm-row:not(.cm-heads) { padding: 28px 0; border-top: 1px solid #e8e8ed; }
-.cm-row h3 { grid-column: 1 / -1; margin: 0 0 14px; font-size: 14px; line-height: 20px; font-weight: 600; color: #86868b; text-align: center; }
-.cm-row p { margin: 0; font-size: 18px; line-height: 27px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
-.cm-row p.cm-soft { font-size: 16px; line-height: 24px; font-weight: 400; color: #424245; }
+.cm-best { max-width: 280px; margin: 12px 0 0; font-size: 14px; line-height: 20px; color: #6e6e73; }
+/* the count of rows that differ, and the "Show differences only" switch */
+.cm-tools { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #e8e8ed; border-bottom: 1px solid #e8e8ed; font-size: 14px; line-height: 20px; color: #6e6e73; }
+.cm-tools > span { display: inline-flex; align-items: center; }
+.cm-switch { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #1d1d1f; cursor: pointer; user-select: none; }
+.cm-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cm-switch i { position: relative; flex: none; width: 40px; height: 24px; border-radius: 12px; background: #d2d2d7; transition: background .2s; }
+.cm-switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+.cm-switch input:checked + i { background: var(--brand); }
+.cm-switch input:checked + i::after { transform: translateX(16px); }
+.cm-switch input:focus-visible + i { outline: 2px solid #0071e3; outline-offset: 2px; }
+.cm-dot { display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--brand); }
+/* groups: a heading, then its rows */
+.cm-group > h3 { margin: 56px 0 0; padding-bottom: 14px; border-bottom: 2px solid #1d1d1f; font-size: 24px; line-height: 32px; font-weight: 700; }
+.cm-row:not(.cm-heads) { padding: 22px 0; border-bottom: 1px solid #e8e8ed; }
+.cm-row h4 { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 0 0 10px; font-size: 14px; line-height: 20px; font-weight: 600; color: #6e6e73; }
+.cm-row h4 em { margin-left: 8px; padding: 1px 8px; border-radius: 100px; background: #f0f0f2; font-size: 12px; line-height: 18px; font-style: normal; font-weight: 600; color: #86868b; }
+.cm-row p { margin: 0; text-align: center; overflow-wrap: anywhere; }
+/* machines differ here: one value per column, full strength */
+.cm-row.differs p { font-size: 18px; line-height: 27px; font-weight: 600; color: #1d1d1f; }
+.cm-row.differs h4 { color: #1d1d1f; }
+/* every machine shown is the same here: one value across the row, quieter */
+.cm-row.same .cm-one { grid-column: 1 / -1; font-size: 16px; line-height: 24px; font-weight: 400; color: #6e6e73; }
 /* the preview's black product page, under its own section menu */
 .cm.dark { --cm-top: 113px; color: #f5f5f7; }
-.cm.dark .cm-sub, .cm.dark .cm-row h3, .cm.dark .cm-here { color: #86868b; }
+.cm.dark .cm-sub, .cm.dark .cm-row h4, .cm.dark .cm-here { color: #86868b; }
 .cm.dark .cm-bar { background: rgba(0, 0, 0, .85); border-color: #2c2c2e; }
 .cm.dark .cm-pick select { background: #1c1c1e; border-color: #3a3a3c; color: #f5f5f7; }
 .cm.dark .cm-pick svg { color: #f5f5f7; }
 .cm.dark .cm-img { background: #fff; }
-.cm.dark .cm-row:not(.cm-heads) { border-color: #2c2c2e; }
-.cm.dark .cm-row p.cm-soft { color: #a1a1a6; }
+.cm.dark .cm-row:not(.cm-heads), .cm.dark .cm-tools { border-color: #2c2c2e; }
+.cm.dark .cm-group > h3 { border-color: #f5f5f7; }
+.cm.dark .cm-row.differs p, .cm.dark .cm-row.differs h4, .cm.dark .cm-switch { color: #f5f5f7; }
+.cm.dark .cm-row.same .cm-one, .cm.dark .cm-best, .cm.dark .cm-tools { color: #a1a1a6; }
+.cm.dark .cm-row h4 em { background: #2c2c2e; color: #a1a1a6; }
 @media (max-width: 860px) {
   .cm { --cm-top: 49px; width: calc(100% - 32px); padding: 56px 0; }
   .cm > h2 { font-size: 32px; line-height: 40px; }
@@ -1784,11 +1806,25 @@ ul { list-style: none; }
   .cm-head > b { margin-top: 14px; font-size: 16px; line-height: 22px; }
   .cm-price { font-size: 12px; } .cm-price strong { font-size: 16px; }
   .cm-here, .cm-more { margin-top: 8px; font-size: 14px; }
-  .cm-row:not(.cm-heads) { padding: 20px 0; }
-  .cm-row h3 { margin-bottom: 10px; font-size: 12px; }
-  .cm-row p { font-size: 14px; line-height: 21px; }
-  .cm-row p.cm-soft { font-size: 14px; line-height: 20px; }
+  .cm-row:not(.cm-heads) { padding: 16px 0; }
+  .cm-row h4 { margin-bottom: 8px; font-size: 12px; }
+  .cm-row.differs p { font-size: 14px; line-height: 21px; }
+  .cm-row.same .cm-one { font-size: 14px; line-height: 21px; }
+  .cm-best { font-size: 12px; line-height: 18px; }
+  .cm-tools { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; }
+  .cm-group > h3 { margin-top: 40px; font-size: 20px; line-height: 28px; }
 }
+/* machines listing (Collection.jsx): a "Compare" box on each machine card, the table under the list on white, and a
+   button that jumps down to it once a box was ticked */
+.il-cmp { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: #6e6e73; cursor: pointer; }
+.il-cmp input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid #c7c7cc; border-radius: 4px; background: #fff; cursor: pointer; }
+.il-cmp input:checked { background: #262629 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px; border-color: #262629; }
+.il-cmp:has(input:checked) { color: #262629; font-weight: 600; }
+.il-cmp-wrap { background: #fff; }
+.il-cmp-wrap .cm { --cm-top: calc(var(--il-top) + var(--il-slim)); } /* under the listing's slim category bar */
+.il-cmp-go { position: fixed; left: 50%; white-space: nowrap; bottom: 24px; z-index: 30; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 100px; background: #262629; color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
+.il-cmp-go:hover { background: #000; }
+@media (max-width: 860px) { .il-cmp-go { bottom: 76px; height: 44px; font-size: 14px; } } /* above the assistant pill and back-to-top, which sit at the bottom on a phone */
 /* ================= Product buy area, Insta360 Store layout (measured 1440) ================= */
 .pdp { padding-bottom: 80px; }
 .ip { display: grid; grid-template-columns: minmax(0, 916fr) 464px; column-gap: 32px; padding-right: max(24px, calc((100% - 1436px) / 2 + 24px)); align-items: start; color: #27272a; }

@@ -338,23 +338,10 @@ export const COMPARE_LINES = [
   ["Hydra Gen2", ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"]],
   ["Hydra Gen1", ["onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"]],
 ];
-/* Machines the bundled catalog does not hold yet. XRF Gen2: its store page's spec list (template product.demo-host-detail,
-   "Product-specs-accordion", read 2026-12-11). Name, price and picture come from the store; the GitHub preview has none, so it leaves it out. */
+/* Machines the bundled catalog does not hold yet: the short name and "best for" line (specs: src/data/compare.js).
+   Price and picture come from the store; the GitHub preview has none, so it leaves them out. */
 export const COMPARE_EXTRA = {
-  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": {
-    name: "XRF™ Gen2",
-    series: "xrf",
-    specs: {
-      "Laser source": "38W or 70W RF CO₂",
-      "Work area": "24 × 12 in",
-      "Max engraving speed": "1,200 mm/s",
-      "Acceleration": "3.5G",
-      "Positioning accuracy": "≤0.01 mm",
-      "Max resolution": "2,000 DPI",
-      "Key capability": "Air-cooled RF · XFocus™ autofocus",
-    },
-    bestFor: "Personalized gifts, photos and small spaces",
-  },
+  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": { name: "XRF™ Gen2", bestFor: "Personalized gifts, photos and small spaces" },
 };
 export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf" };
 

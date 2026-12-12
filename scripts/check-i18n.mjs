@@ -32,6 +32,16 @@ found.needed.forEach((k) => keys.add(k));
 const { scanExports } = await import(pathToFileURL(path.join(root, "scripts/i18n-scan.mjs")).href);
 const SHOWN = ["promo", "nav", "footer", "benefits", "heroSlides", "homeTabs", "shortSlogans", "homeFaq", "homeStandard", "faq", "ownerVideos", "buildQuality", "SERIES_COPY"];
 scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(k));
+// "Compare models" (src/data/compare.js): the row and group names, and every spec value made of words (SPEC_WORDS).
+// A value with an ordinary lowercase word that is not in SPEC_WORDS would show in English on every page: refuse it.
+{
+  const cmp = await import(pathToFileURL(path.join(root, "src/data/compare.js")).href);
+  cmp.ROW_GROUPS.forEach(([g, rows]) => { keys.add(g); rows.forEach((r) => keys.add(r)); });
+  cmp.SPEC_WORDS.forEach((k) => keys.add(k));
+  const words = new Set(cmp.SPEC_WORDS);
+  const bare = [...new Set(Object.values(cmp.SPECS).flatMap((m) => Object.values(m)))].filter((v) => /\b[a-z]{3,}\b/.test(v) && !words.has(v));
+  if (bare.length) { console.error(`\n[i18n] src/data/compare.js: these spec values have words but are not in SPEC_WORDS, so they would never be translated. Add each to SPEC_WORDS and to every src/locales/<lang>.js:\n  ${bare.join("\n  ")}`); process.exit(1); }
+}
 // Text the code builds at runtime and shows through t(variable), which the scan above cannot follow:
 // the assistant's "Based on" source labels (src: [...]) and the machine finder's reasons (add(score, "reason")).
 const lits = (str) => [...str.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`)).filter((x) => /[A-Za-z]{2}/.test(x) && / /.test(x));

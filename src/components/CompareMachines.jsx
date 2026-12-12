@@ -1,65 +1,85 @@
-/* "Compare models" on a machine's page, as apple.com compares iPhones: two or three machines side by side (three on a
-   wide screen, two on a phone), each column with its own picker on top. The pickers stay under the menu while the table
-   scrolls, so any column can be switched without going back up. Picking a machine another column already shows swaps
-   the two. The machine of the page starts in the first column.
-   Specs come from the bundled catalog (the store's own spec tables); prices and which machines are on sale come from
-   the store (mergeLive): a machine the store does not sell right now is not offered.
-   dark: on the preview's black product page; the store's machine pages are white. In the store it sits above the footer
-   of every machine page (snippets/os26-chrome.liquid). */
+/* "Compare models", as apple.com compares iPhones: two or three machines side by side (three on a wide screen, two on a
+   phone), each column with its own picker on top. The pickers stay under the menu while the table scrolls, so any
+   column can be switched without going back up. Picking a machine another column already shows swaps the two.
+   The specs come in groups (src/data/compare.js). A row where every machine shown has the same value is folded into one
+   line marked "Same" and drawn quieter; a row where they differ keeps one value per column, in full strength, with a
+   mark at its name. "Show differences only" hides the folded rows.
+   Prices and which machines are on sale come from the store (mergeLive): a machine the store does not sell right now is
+   not offered.
+   Where it is: on a machine's page (handle = that machine, first column) and under the machines listing (picks and
+   onPicks from Collection.jsx, which ties the cards' "Compare" boxes to the columns).
+   dark: on the preview's black product page; the store's pages are white. In the store a machine page has it above the
+   footer (snippets/os26-chrome.liquid). */
 import { useEffect, useMemo, useState } from "react";
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
 import { byHandle, img, money } from "../lib.js";
 import { COMPARE_EXTRA, COMPARE_LINES } from "../data/site.js";
+import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
 import { Link } from "./ui.jsx";
 
-export const COMPARE_ROWS = ["Laser source", "Work area", "Max engraving speed", "Acceleration", "Positioning accuracy", "Max resolution", "Key capability"];
+const WORDS = new Set(SPEC_WORDS);
+const show = (v) => (v ? (WORDS.has(v) ? t(v) : v) : "—");
 
-/* Every machine that can be compared, by product line (COMPARE_LINES). A machine of COMPARE_EXTRA (not in the bundled
-   catalog yet) takes its short name and specs from there, its price and picture from the store; the GitHub preview has
-   no store, so there it is not offered. */
+/* Every machine that can be compared, by product line (COMPARE_LINES), with its spec rows. A machine of COMPARE_EXTRA
+   (not in the bundled catalog yet) takes its short name from there, its price and picture from the store; the GitHub
+   preview has no store, so there it is not offered. */
 export function comparable() {
   return COMPARE_LINES.flatMap(([line, handles]) => handles.map((h) => {
     const p = byHandle[h];
     const x = COMPARE_EXTRA[h];
-    const m = x ? p && { ...p, ...x } : p?.specs ? p : null;
-    return m && { ...m, line };
+    return p && SPECS[h] ? { ...p, ...x, line, spec: SPECS[h] } : null;
   })).filter(Boolean);
 }
 
-/* The page's machine first, then its own series, then one flagship of each other line. */
-function startSet(list, handle) {
+/* The page's machine first, then its own line, then one flagship of each other line. */
+export function startSet(list, handle) {
   const here = list.find((m) => m.handle === handle);
   const rest = list.filter((m) => m !== here);
   const same = here ? rest.filter((m) => m.line === here.line) : [];
   const flagship = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "onelaser-xrf-desktop-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter"].map((h) => rest.find((m) => m.handle === h)).filter(Boolean);
-  return [here, ...same, ...flagship, ...rest].filter((m, i, a) => m && a.indexOf(m) === i).slice(0, 3).map((m) => m.handle);
+  return [here, ...same, ...flagship, ...rest].filter((m, i, a) => m && a.indexOf(m) === i).map((m) => m.handle);
 }
 
-const wide = () => typeof window === "undefined" || !window.matchMedia("(max-width: 860px)").matches;
-
-export default function CompareMachines({ handle, dark = false }) {
-  const list = useMemo(comparable, []);
-  const [picks, setPicks] = useState(() => startSet(list, handle));
-  const [three, setThree] = useState(wide);
+const PHONE = "(max-width: 860px)";
+/** How many columns the table shows: 3 on a wide screen, 2 on a phone. */
+export function useCompareColumns() {
+  const [n, setN] = useState(() => (typeof window !== "undefined" && window.matchMedia(PHONE).matches ? 2 : 3));
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 860px)");
-    const on = () => setThree(!mq.matches);
+    const mq = window.matchMedia(PHONE);
+    const on = () => setN(mq.matches ? 2 : 3);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
-  if (list.length < 2 || !list.some((m) => m.handle === handle)) return null; // only on the page of a machine it can compare
-  const n = three ? 3 : 2;
-  const shown = picks.slice(0, n).map((h) => list.find((m) => m.handle === h)).filter(Boolean);
-  const pick = (col, h) => setPicks((was) => {
-    const next = [...was];
+  return n;
+}
+
+export default function CompareMachines({ handle = null, picks: given, onPicks, dark = false, id = "compare" }) {
+  const list = useMemo(comparable, []);
+  const [own, setOwn] = useState(() => startSet(list, handle));
+  const [diffOnly, setDiffOnly] = useState(false);
+  const n = useCompareColumns();
+  const picks = given || own;
+  const setPicks = onPicks || setOwn;
+  if (list.length < 2 || (handle && !list.some((m) => m.handle === handle))) return null; // a machine page: only for a machine it can compare
+  const shown = picks.map((h) => list.find((m) => m.handle === h)).filter(Boolean).slice(0, n);
+  if (shown.length < 2) return null;
+  const pick = (col, h) => {
+    const next = shown.map((m) => m.handle);
     const other = next.indexOf(h);
     if (other !== -1) next[other] = next[col]; // already in another column: the two change places
     next[col] = h;
-    return next;
-  });
-  const groups = [...new Set(list.map((m) => m.line))];
+    setPicks([...next, ...picks.filter((x) => !next.includes(x))]);
+  };
+  const lines = [...new Set(list.map((m) => m.line))];
+  const rowsOf = (rows) => rows.map((r) => {
+    const vals = shown.map((m) => m.spec[r]);
+    return { r, vals, same: vals.every((v) => v === vals[0]) };
+  }).filter((x) => x.vals.some(Boolean));
+  const all = ROW_GROUPS.map(([g, rows]) => [g, rowsOf(rows)]);
+  const differ = all.reduce((k, [, rows]) => k + rows.filter((x) => !x.same).length, 0);
+  const groups = all.map(([g, rows]) => [g, rows.filter((x) => !(diffOnly && x.same))]).filter(([, rows]) => rows.length);
   return (
-    <section id="pdp-compare" className={`cm${dark ? " dark" : ""}`}>
+    <section id={id} className={`cm${dark ? " dark" : ""}`}>
       <h2>{t("Compare models")}</h2>
       <p className="cm-sub">{t(n === 3 ? "Pick any three machines to see them side by side." : "Pick any two machines to see them side by side.")}</p>
       <div className={`cm-table n${shown.length}`}>
@@ -68,7 +88,7 @@ export default function CompareMachines({ handle, dark = false }) {
             <label key={col} className="cm-pick">
               <span className="cm-sr">{t("Choose a machine")}</span>
               <select value={m.handle} onChange={(e) => pick(col, e.target.value)}>
-                {groups.map((g) => (
+                {lines.map((g) => (
                   <optgroup key={g} label={g}>
                     {list.filter((x) => x.line === g).map((x) => <option key={x.handle} value={x.handle}>{x.name.replace(/™/g, "")}</option>)}
                   </optgroup>
@@ -85,19 +105,29 @@ export default function CompareMachines({ handle, dark = false }) {
               <b>{m.name}</b>
               <p className="cm-price">{m.priceVaries && <span>{t("From")}</span>}<strong>{money(m.price)}</strong>{m.compareAt > m.price && <s>{money(m.compareAt)}</s>}</p>
               {m.handle === handle ? <span className="cm-here">{t("Now Viewing")}</span> : <Link to={`/products/${m.handle}`} className="cm-more">{t("Learn more")}</Link>}
+              {m.bestFor && <p className="cm-best">{t(m.bestFor)}</p>}
             </div>
           ))}
         </div>
-        {COMPARE_ROWS.map((r) => (
-          <div key={r} className="cm-row">
-            <h3>{t(r)}</h3>
-            {shown.map((m) => <p key={m.handle}>{m.specs[r] || "—"}</p>)}
+        <div className="cm-tools">
+          <span><i className="cm-dot" aria-hidden="true" />{differ ? tf("{n} specs differ", { n: differ }) : t("Every spec is the same")}</span>
+          <label className="cm-switch">
+            <input type="checkbox" checked={diffOnly} onChange={(e) => setDiffOnly(e.target.checked)} />
+            <i aria-hidden="true" />
+            {t("Show differences only")}
+          </label>
+        </div>
+        {groups.map(([g, rows]) => (
+          <div key={g} className="cm-group">
+            <h3>{t(g)}</h3>
+            {rows.map(({ r, vals, same }) => (
+              <div key={r} className={`cm-row${same ? " same" : " differs"}`}>
+                <h4>{!same && <i className="cm-dot" aria-hidden="true" />}{t(r)}{same && <em>{t("Same")}</em>}</h4>
+                {same ? <p className="cm-one">{show(vals[0])}</p> : vals.map((v, i) => <p key={shown[i].handle}>{show(v)}</p>)}
+              </div>
+            ))}
           </div>
         ))}
-        <div className="cm-row">
-          <h3>{t("Best for")}</h3>
-          {shown.map((m) => <p key={m.handle} className="cm-soft">{m.bestFor ? t(m.bestFor) : "—"}</p>)}
-        </div>
       </div>
     </section>
   );

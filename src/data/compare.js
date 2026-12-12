@@ -1,0 +1,127 @@
+/* "Compare models" (src/components/CompareMachines.jsx): every machine's published specs, in one set of rows so two
+   machines can be read side by side. Sources, read 2026-12-12 from the draft theme 194680389666:
+   - XRF Gen1 / Gen2, VertiGo, Hydra Gen2: each product page's "Specifications" list (section Product-specs-accordion).
+     XRF Gen1's camera row there repeats Gen2's (IVS); Gen1's camera is taken from the Gen2 page's "XRF Gen2 vs Gen1"
+     table instead (top-cover camera; IVS is new in Gen2).
+   - XT, Hydra 9 / 16 (Gen1): the "Specs" table on their pages (XT & XRF, Hydra 7/9/13/16).
+   - Cobra 8 / 10 / 14: the spec picture of the Cobra pages ("Cobra Model Comparison & Specs", files/Specs.png).
+   - XT / Hydra Gen1 resolution and the Hydra Gen1 laser source: the bundled catalog's spec table (catalog.json).
+   A value a page does not publish is left out ("—" on the page); never fill one in from a sister model.
+   Inch figures in brackets are worked out from the published millimetres (or the other way round), rounded. */
+
+export const ROW_GROUPS = [
+  ["Laser", ["Laser source", "Cooling", "Tube life", "Laser spot"]],
+  ["Speed & precision", ["Max engraving speed", "Acceleration", "Positioning accuracy", "Max resolution"]],
+  ["Work area", ["Work area", "Z-axis travel", "Pass-through"]],
+  ["Smart features", ["Autofocus", "Camera", "Red dot positioning", "Connectivity", "Software", "Control panel"]],
+  ["Machine", ["Size (L × W × H)", "Weight", "Power"]],
+];
+
+const XRF_COMMON = {
+  "Cooling": "Air-cooled",
+  "Tube life": "Up to 30,000 hours",
+  "Laser spot": "0.07 mm",
+  "Max engraving speed": "1,200 mm/s",
+  "Positioning accuracy": "≤0.01 mm",
+  "Max resolution": "2,000 DPI",
+  "Work area": "24 × 12 in (610 × 305 mm)",
+  "Z-axis travel": "Up to 8.5 in with Riser Base",
+  "Pass-through": "Unlimited length",
+  "Autofocus": "XFocus™ motorized",
+  "Red dot positioning": "✓",
+  "Connectivity": "Wi-Fi / USB / Ethernet",
+  "Software": "LightBurn / MakerBoost AI / RDWorks",
+  "Control panel": "Full touchscreen",
+  "Size (L × W × H)": "42.7 × 28.5 × 10.6 in (1,085 × 725 × 268 mm)",
+  "Weight": "127 lb",
+  "Power": "110–240V · 673 W",
+};
+const COBRA_COMMON = {
+  "Cooling": "Water-cooled",
+  "Max engraving speed": "1,200 mm/s (vector 1,500)",
+  "Acceleration": "2G",
+  "Positioning accuracy": "±0.02 mm",
+  "Max resolution": "1,000 DPI",
+  "Pass-through": "1.77 in (45 mm)",
+  "Autofocus": "✓",
+  "Camera": "16 MP",
+  "Red dot positioning": "✓",
+  "Connectivity": "Wi-Fi",
+  "Software": "LightBurn",
+  "Control panel": "GT5c",
+};
+const HYDRA2_COMMON = {
+  "Tube life": "RF 20,000–30,000 hours",
+  "Laser spot": "As small as 0.07 mm",
+  "Max engraving speed": "2,000 mm/s",
+  "Acceleration": "4G",
+  "Positioning accuracy": "≤0.01 mm",
+  "Max resolution": "2,000 DPI",
+  "Z-axis travel": "8.9 in (225 mm)",
+  "Pass-through": "0.79 in (20 mm)",
+  "Autofocus": "✓",
+  "Camera": "✓",
+  "Red dot positioning": "✓",
+  "Connectivity": "Wi-Fi / USB / Ethernet",
+  "Software": "LightBurn / MakerBoost AI / RDWorks",
+  "Control panel": "5-in touchscreen + keypad",
+  "Power": "110V 60Hz or 220V 50Hz",
+};
+const HYDRA1_COMMON = {
+  "Cooling": "Water (glass tube) + air (RF)",
+  "Laser spot": "CO₂ 0.25 mm / RF 0.07 mm",
+  "Max engraving speed": "1,200 mm/s",
+  "Acceleration": "3G",
+  "Positioning accuracy": "≤0.01 mm",
+  "Max resolution": "2,000 DPI",
+  "Z-axis travel": "9.06 in (230 mm)",
+  "Pass-through": "1.5 in (38 mm)",
+  "Autofocus": "XFocus™",
+  "Camera": "5 MP",
+  "Red dot positioning": "✓",
+  "Connectivity": "Wi-Fi",
+  "Control panel": "OneTouch+™",
+};
+
+export const SPECS = {
+  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": { ...XRF_COMMON, "Laser source": "38W or 70W RF CO₂", "Acceleration": "3.5G", "Camera": "Top-cover + IVS camera" },
+  "onelaser-xrf-desktop-laser-machine": { ...XRF_COMMON, "Laser source": "38W RF CO₂", "Acceleration": "3G", "Camera": "Top-cover camera" },
+  "onelaser-xt-desktop-laser-machine": {
+    "Laser source": "55W CO₂ glass tube", "Cooling": "Built-in water cooling", "Laser spot": "0.25 mm",
+    "Max engraving speed": "1,000 mm/s", "Acceleration": "3G", "Positioning accuracy": "≤0.01 mm", "Max resolution": "1,000 DPI",
+    "Work area": "23.6 × 11.8 in (600 × 300 mm)", "Pass-through": "6.3 in with Base Boost™",
+    "Autofocus": "XFocus™", "Camera": "✓", "Red dot positioning": "✓", "Connectivity": "Wi-Fi", "Software": "LightBurn", "Control panel": "OneTouch+™",
+    "Size (L × W × H)": "43.2 × 28.5 × 10.5 in", "Weight": "119 lb (54 kg)",
+  },
+  "vertigo-vertical-laser-engraver": {
+    "Laser source": "38W RF CO₂", "Cooling": "Air-cooled",
+    "Max engraving speed": "800 mm/s", "Acceleration": "3G", "Positioning accuracy": "≤0.01 mm", "Max resolution": "1,000 DPI",
+    "Work area": "Ø 16–230 mm cylinders", "Z-axis travel": "300 mm vertical travel",
+    "Autofocus": "✓ (Ø 89–230 mm)", "Connectivity": "Wi-Fi / USB / Ethernet", "Software": "LightBurn / MakerBoost / RDWorks",
+    "Size (L × W × H)": "24.8 × 21.7 × 28.0 in", "Weight": "141 lb", "Power": "115V or 220V · 706 W",
+  },
+  "cobra-8-90w-co2-laser-engraver-cutter": { ...COBRA_COMMON, "Laser source": "90W CO₂ glass tube · optional 3W/5W IR", "Work area": "31.5 × 19.7 in (800 × 500 mm)", "Z-axis travel": "5.91 in (150 mm)", "Size (L × W × H)": "58 × 41 × 26 in (1,470 × 1,040 × 670 mm)", "Weight": "397 lb (180 kg)", "Power": "110V · 1,200 W" },
+  "cobra-10-100w-co2-laser-engraver-cutter": { ...COBRA_COMMON, "Laser source": "100W CO₂ glass tube · optional 3W/5W IR", "Work area": "39.4 × 23.6 in (1,000 × 600 mm)", "Z-axis travel": "11.02 in (280 mm)", "Size (L × W × H)": "66 × 43 × 37 in (1,680 × 1,090 × 940 mm)", "Weight": "595 lb (270 kg)", "Power": "110V · 1,250 W" },
+  "cobra-14-130w-co2-laser-engraver-cutter": { ...COBRA_COMMON, "Laser source": "130W CO₂ glass tube · optional 3W/5W IR", "Work area": "55.1 × 35.4 in (1,400 × 900 mm)", "Z-axis travel": "11.02 in (280 mm)", "Size (L × W × H)": "76 × 54 × 37 in (1,930 × 1,380 × 940 mm)", "Weight": "772 lb (350 kg)", "Power": "110V · 1,450 W" },
+  "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": { ...HYDRA2_COMMON, "Laser source": "70W RF CO₂", "Cooling": "Air-cooled", "Work area": "27.6 × 19.7 in (700 × 500 mm)", "Size (L × W × H)": "51.2 × 41.1 × 40.7 in (1,300 × 1,045 × 1,035 mm)" },
+  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": { ...HYDRA2_COMMON, "Laser source": "70W RF (Pro), or 38W RF + 100W glass (Hybrid)", "Cooling": "Air (RF) · water for the Hybrid's glass tube", "Work area": "35.4 × 23.6 in (900 × 600 mm)", "Size (L × W × H)": "Pro 59.1 × 41.1 × 40.7 in · Hybrid 74.8 × 41.1 × 40.7 in" },
+  "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": { ...HYDRA2_COMMON, "Laser source": "70W RF (Pro), or 38W RF + 130W glass (Hybrid)", "Cooling": "Air (RF) · water for the Hybrid's glass tube", "Work area": "51.2 × 35.4 in (1,300 × 900 mm)", "Size (L × W × H)": "74.8 × 56.9 × 40.7 in (1,900 × 1,445 × 1,035 mm)" },
+  "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": { ...HYDRA2_COMMON, "Laser source": "70W RF (Pro), or 38W RF + 150W glass (Hybrid)", "Cooling": "Air (RF) · water for the Hybrid's glass tube", "Work area": "63.0 × 39.4 in (1,600 × 1,000 mm)", "Size (L × W × H)": "86.6 × 60.8 × 40.7 in (2,200 × 1,545 × 1,035 mm)" },
+  "onelaser-hydra-9-laser-engraving-machine": { ...HYDRA1_COMMON, "Laser source": "100W CO₂ glass + 38W RF", "Work area": "35.4 × 23.6 in (900 × 600 mm)", "Size (L × W × H)": "59.1 × 45.1 × 40.7 in", "Weight": "628 lb (285 kg)" },
+  "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube": { ...HYDRA1_COMMON, "Laser source": "150W CO₂ glass + 38W RF", "Work area": "63.0 × 39.4 in (1,600 × 1,000 mm)", "Size (L × W × H)": "86.6 × 60.8 × 40.7 in", "Weight": "1,058 lb (480 kg)" },
+};
+
+/* Values made of words: shown through t(), so each needs a translation in src/locales (scripts/check-i18n.mjs reads
+   this list, and fails when a value with an ordinary lowercase word is missing from it). Figures, model names and
+   software names read the same in every language and are shown as they are. */
+export const SPEC_WORDS = [
+  "Air-cooled", "Water-cooled", "Built-in water cooling", "Water (glass tube) + air (RF)", "Air (RF) · water for the Hybrid's glass tube",
+  "Up to 30,000 hours", "RF 20,000–30,000 hours", "As small as 0.07 mm",
+  "Up to 8.5 in with Riser Base", "Unlimited length", "6.3 in with Base Boost™", "300 mm vertical travel", "Ø 16–230 mm cylinders",
+  "XFocus™ motorized", "Top-cover + IVS camera", "Top-cover camera",
+  "Full touchscreen", "5-in touchscreen + keypad",
+  "38W or 70W RF CO₂", "55W CO₂ glass tube", "90W CO₂ glass tube · optional 3W/5W IR", "100W CO₂ glass tube · optional 3W/5W IR", "130W CO₂ glass tube · optional 3W/5W IR",
+  "70W RF (Pro), or 38W RF + 100W glass (Hybrid)", "70W RF (Pro), or 38W RF + 130W glass (Hybrid)", "70W RF (Pro), or 38W RF + 150W glass (Hybrid)",
+  "100W CO₂ glass + 38W RF", "150W CO₂ glass + 38W RF",
+  "1,200 mm/s (vector 1,500)", "110V 60Hz or 220V 50Hz", "115V or 220V · 706 W",
+];
