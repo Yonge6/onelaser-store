@@ -73,6 +73,13 @@ html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; h
   html.os26-chat-in-assistant .ai-pill { right: 3px; bottom: 12px; }
   html.os26-chat-in-assistant .to-top { right: 0; bottom: 74px; }
 }
+/* A product's bottom bar (price and "Add to Cart") is showing: the column stands above it, never on its button. */
+html.os26:has(.ip-bar) .ai-pill { bottom: 96px; }
+html.os26:has(.ip-bar) .to-top { bottom: 164px; }
+@media (max-width: 860px) {
+  html.os26:has(.ip-bar) .ai-pill { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html.os26:has(.ip-bar) .to-top { bottom: calc(142px + env(safe-area-inset-bottom)); }
+}
 
 /* The store's booking calendar (Appointo) inside the redesign's booking card and popup (StoreBooking in Consult.jsx).
    Taken over from the live booking page's own styles (pages/sales-consultation, read 2026-12-08), with the dates and

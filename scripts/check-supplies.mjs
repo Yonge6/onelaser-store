@@ -21,6 +21,8 @@ for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Obj
 const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
 if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");
+/* The store's own corner rules (shop.css) must also move the assistant button above a product's bottom bar. */
+if (!/html\.os26:has\(\.ip-bar\) \.ai-pill/.test(readFileSync("src/shopify/shop.css", "utf8"))) fails.push("src/shopify/shop.css: the assistant button covers Add to Cart in the bottom bar; keep the html.os26:has(.ip-bar) .ai-pill rule");
 /* Shopify drops a section whose name is longer than 25 characters, and the upload reports no error. */
 for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith(".liquid"))) {
   const json = readFileSync(`shopify-theme/sections/${f}`, "utf8").match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema/)?.[1];
