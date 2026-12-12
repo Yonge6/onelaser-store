@@ -20,6 +20,7 @@ for (const [name, want] of [["Dark Sage Green", "green"], ["Matte Coffee Brown",
 for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions)) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
 const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
 if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
+if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");
 /* Shopify drops a section whose name is longer than 25 characters, and the upload reports no error. */
 for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith(".liquid"))) {
   const json = readFileSync(`shopify-theme/sections/${f}`, "utf8").match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema/)?.[1];

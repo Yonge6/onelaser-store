@@ -10,7 +10,7 @@
 <script>
   window.__OS26__.product = {
     handle: {{ product.handle | json }},
-    pics: { {%- for v in product.variants -%}{%- if v.featured_image -%}{{ v.id | json }}: {{ v.featured_image | image_url | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endif -%}{%- endfor -%} },
+    pics: { {%- for v in product.variants -%}{%- if v.featured_image -%}{{ v.id | json }}: {{ v.featured_image | image_url: width: 1400 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endif -%}{%- endfor -%} },
     faq: [{%- for q in op_faq -%}{ q: {{ q.question | json }}, a: {{ q.answer | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
     desc: {{ product.description | json }}
   };
