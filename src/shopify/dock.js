@@ -12,7 +12,7 @@ function covered() {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
     if (!r.height || s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) continue;
-    if (r.bottom < vh - 4) continue; // not sitting on the bottom edge
+    if (r.bottom < vh - 24 || r.top >= vh) continue; // not at the bottom edge (the upsell bar floats 6px above it), or off screen
     most = Math.max(most, Math.round(vh - Math.max(r.top, 0)));
   }
   return Math.max(0, most);
