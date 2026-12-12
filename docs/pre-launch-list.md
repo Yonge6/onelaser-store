@@ -42,6 +42,9 @@
   PiBurn V、PiBurn Grip、PiBurn Grip Lite（先放 X 系列、Cobra、Hydra，不含 VertiGo）；Air Assist 气泵控制器（同上，不含 VertiGo）；两寸等焦距镜片（商品页写"X 系列和 Hydra 系列"，先放 Hydra 一代和二代都适用）；四款 FiltraBox 净烟器和 LightBurn 软件（先放所有机器）。另外 PiBurn Galvo Grip 商品页写的是给光纤和紫外激光用，所以选了任何一台机器都不会出现它。
   位置：`src/data/site.js` 里的 `fits`（带 ASK 的行），检查 `scripts/check-fits.mjs` 保证每件配件都在表里。
 
+- [ ] **部分配件页的发货时间和质保自相矛盾，线上正式版也是这样。**（2026-12-12 发现） 运费框写"24 / 48 小时内发货"，正文却写要等几周：FiltraBox 净烟器 3–5 周、FiltraBox 滤芯 1–3 周、PiBurn V 1–3 周、PiBurn Grip Lite 2–3 周。FiltraBox 整机页顶部写"3 年质保"，正文写 1 年；镜片、冷水机、滤芯页顶部也挂着机器的"3 年质保"。要同事给出每件配件真实的发货时间和质保，再改；改正式店前先问你。
+  位置：配件用的商品模板（lightburn、filtrabox、filtrabox-filters、piburn-*、默认模板）里的运费框和顶部卖点。
+
 - [ ] **XRF Gen2 商品页：上线前要定的几件事。**（用团队的商品模板 `product.demo-host-detail`，预览地址见 launch-steps.md）
   0. 商品现在是"不公开列出"（为了能在草稿主题里预览）：拿到地址的人能按后台现价下单。价格定好前不要外发这个地址；不想要这个风险就改回草稿。
   1. ~~价格~~ 已定（12-11）：用后台现价 38W $5,999、70W $7,999，不用设计稿的 $4,399。页面价格跟着后台走，页面里没有写死的价格。
