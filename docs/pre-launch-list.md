@@ -85,10 +85,10 @@
   3. 285 篇空摘要都写了一两句摘要（按文章搜索描述和开头改写，没加新数字）。原有摘要的 2 篇没动。
   4. 6 个分类的标题、简介、搜索标题、搜索描述、常用标签放在后台"元对象 → Blog category"里，页面直接读它；改文字在那里改。
   5. 博客本身的搜索标题和描述改成了他稿子那版（线上已生效）。原来是 "OneLaser Blogs: Laser Tips, News & Ideas [2026]" / "Explore OneLaser Blog: All laser engraving cutting topics with expert tips, creative ideas, machine advice. Stay ahead with the latest news in laser engraving!"，要退回就在博客设置里填回。
-- [ ] **StoreSEO 插件在博客页另外输出一份面包屑和文章列表数据**，和新页面自带的重复。改插件设置会影响线上所有博客页，留给你决定：发布时在插件里关掉博客页的这两项。
+- [x] **博客页的搜索数据重复（12-12 按 Trung 的意见处理）。** 保留 StoreSEO 插件那份，去掉主题自己的重复：博客列表页的面包屑和列表、分类页的面包屑和页面、文章页的文章数据、首页的公司信息。每种数据一页只出现一次，由 `scripts/check-blog-pages.mjs` 看着。
 - [ ] **主题里留着一个试验用的区块 `sections/os26-probe.liquid`**（当初测博客能读多少篇文章用的，没被任何页面用到）。工具不让删主题文件，要在后台主题代码里手动删：https://admin.shopify.com/store/8cdd52-e4/themes
-- [ ] **博客分类页的翻页方式和 Trung 稿子不同。** 普通页面一次最多只能读博客的 250 篇文章，所以分类页第 1 页是最新 250 篇里属于这个分类的全部文章（先显示 12 篇，点"Show more"展开，搜索引擎能看到全部），第 2 页是再往前 250 篇里的。每篇文章都在某一页上，每页都有自己的网址。代价是第 2 页可能很少甚至是空的。要不要接受，等 Trung 看过。
-  位置：`shopify-theme/sections/os26-topic.liquid`。
+- [x] **博客分类页的翻页（12-12 按 Trung 的意见改）。** 每页 9 篇，只有最后一页可以少；没有"Load more"，不再按"最新 250 篇"切。第 1 页是 `/pages/<分类>`，第 2 页起是商城自带的标签列表 `/blogs/topic/tagged/<分类>?page=N`（标题和分类页一样）。博客首页去掉了"More new articles"。
+- [ ] **新文章必须带一个分类标签**（Buyer Guide、Business Ideas、User Story、Inspiration、How-to、News 之一）：博客首页不再有全部文章的列表，没有分类标签的文章在博客里点不到。要告诉 Trung 团队。
 
 ## 四、上线前在草稿店实际走一遍
 

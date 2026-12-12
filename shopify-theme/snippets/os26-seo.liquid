@@ -1,7 +1,9 @@
 {% doc %}
   Search-engine data about the company (and, on the home page, the site search) that the old menu section
   (sections/header.liquid) printed on every page. Rendered wherever the new menu replaces the old one.
+  Not the company on the home page: the StoreSEO app prints it there, and each type goes on a page once.
 {% enddoc %}
+{%- if request.page_type != 'index' -%}
 <script type="application/ld+json">
   {
     "@context": "http://schema.org",
@@ -22,7 +24,7 @@
     "url": {{ request.origin | append: page.url | json }}
   }
 </script>
-{%- if request.page_type == 'index' -%}
+{%- else -%}
   {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
   <script type="application/ld+json">
     {

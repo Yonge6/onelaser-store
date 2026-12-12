@@ -47,3 +47,6 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-11 `cart-drawer.liquid`: the moved order note's `<details>` stops its "change" events
   (`onchange="event.stopPropagation()"`), since inside `cart-drawer-items` the theme's quantity check read every change as
   a quantity change and threw; the note itself saves on "input", which still reaches it.
+- 2026-12-12 `main-article.liquid` (sections/, every blog article): the theme's own `{{ article | structured_data }}` script
+  (`#main-article-data`) is out, because the StoreSEO app prints the same Article data and the SEO team wants each type on
+  a page once (Trung, 12-2026). Nothing a visitor sees changes. Guarded by scripts/check-blog-pages.mjs.

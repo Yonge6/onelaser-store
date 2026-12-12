@@ -5,11 +5,14 @@
   tag and description are read in layout/os26.liquid); without an entry the page's own title and text are used and the
   popular tags are the ones the topic's articles share most. Layout from the SEO team's draft (Trung, 12-2026).
 
-  A page cannot ask the store for "articles with tag X", so this goes through the blog's articles 250 at a time (the
-  most the store hands out at once) and keeps the topic's. Page 1 holds the topic's articles among the blog's newest
-  250, page 2 those among the next 250, and so on: every article is on exactly one page, each page is a real
-  ?page=N address. Twelve show at first; the rest of the page's articles are already there (a search engine sees
-  them) and open with "Load more articles".
+  Nine articles a page (SEO team, 12-2026). This page is the topic's page 1: its newest nine. Page 2 onwards is the
+  store's own tag list, /blogs/topic/tagged/<topic>?page=N (sections/os26-blog.liquid, same heading, nine a page): a
+  normal page cannot ask the store for "articles with tag X, page 2", it only gets the blog's newest 250 articles and
+  picks the topic's from those. For the same reason the number of the last page is not known here once the blog has
+  more than 250 articles, so the page links leave it out.
+
+  Search-engine data: the breadcrumbs and the page itself come from the StoreSEO app; only the list of articles, which
+  the app does not print on a page, is printed here (scripts/check-blog-pages.mjs).
 {% endcomment %}
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
 {%- capture ob_q -%}{%- render 'os26-blog-topics', mode: 'q' -%}{%- endcapture -%}
@@ -25,15 +28,11 @@
   <section class="ob-head container">
     <div class="ob-head-text">
       <nav class="ob-crumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a> › <a href="{{ ob_blog.url | append: ob_q }}">Blog</a> ›
-        {%- if current_page > 1 %} <a href="{{ page.url }}">{{ ob_name }}</a> › <span aria-current="page">Page {{ current_page }}</span>
-        {%- else %} <span aria-current="page">{{ ob_name }}</span>{%- endif -%}
+        <a href="/">Home</a> › <a href="{{ ob_blog.url | append: ob_q }}">Blog</a> › <span aria-current="page">{{ ob_name }}</span>
       </nav>
-      <h1>{{ ob_h1 }}{% if current_page > 1 %}<span class="ob-sr">, page {{ current_page }}</span>{% endif %}</h1>
-      {%- if current_page == 1 -%}
-        {%- if ob_cat.intro.value != blank -%}<p class="ob-intro">{{ ob_cat.intro.value | escape }}</p>
-        {%- elsif page.content != blank -%}<div class="ob-intro">{{ page.content }}</div>{%- endif -%}
-      {%- endif -%}
+      <h1>{{ ob_h1 }}</h1>
+      {%- if ob_cat.intro.value != blank -%}<p class="ob-intro">{{ ob_cat.intro.value | escape }}</p>
+      {%- elsif page.content != blank -%}<div class="ob-intro">{{ page.content }}</div>{%- endif -%}
     </div>
   </section>
   {%- render 'os26-blog-topics', current: page.handle -%}
@@ -41,8 +40,6 @@
   {%- paginate ob_blog.articles by 250 -%}
     {%- liquid
       assign ob_n = 0
-      assign ob_i = 0
-      assign ob_lead = ''
       assign ob_cards = ''
       for a in ob_blog.articles
         assign ob_hit = false
@@ -55,27 +52,22 @@
         endfor
         if ob_hit
           assign ob_n = ob_n | plus: 1
-          assign ob_urls = ob_urls | append: a.url | append: '|'
           for t in a.tags
             assign th = t | handleize
             unless th == page.handle
               assign ob_seen = ob_seen | append: '<' | append: th | append: '>'
             endunless
           endfor
-          if ob_n == 1 and current_page == 1
-            capture ob_lead
-              render 'os26-blog-card', article: a, topics: ob_topics, kind: 'lead', eager: true
-            endcapture
-          else
-            assign ob_i = ob_i | plus: 1
+          if ob_n < 10
+            assign ob_urls = ob_urls | append: a.url | append: '|'
             capture ob_card
-              render 'os26-blog-card', article: a, topics: ob_topics
+              if ob_n == 1
+                render 'os26-blog-card', article: a, topics: ob_topics, kind: 'lead', eager: true
+              else
+                render 'os26-blog-card', article: a, topics: ob_topics
+              endif
             endcapture
-            assign ob_cls = 'ob-cell'
-            if ob_i > 12
-              assign ob_cls = 'ob-cell ob-later'
-            endif
-            assign ob_cards = ob_cards | append: '<div class="' | append: ob_cls | append: '">' | append: ob_card | append: '</div>'
+            assign ob_cards = ob_cards | append: ob_card
           endif
         endif
       endfor
@@ -114,78 +106,59 @@
         {%- endfor -%}
       {%- endif -%}
     {%- endcapture -%}
-    {%- if ob_chips != blank and current_page == 1 -%}
+    {%- if ob_chips != blank -%}
       <div class="ob-popular container">
         <span class="ob-meta">Popular tags:</span>
         {{- ob_chips -}}
       </div>
     {%- endif -%}
 
-    <section class="ob-topic container" aria-label="{{ ob_h1 | escape }}">
+    {%- liquid
+      assign ob_tagged = ob_blog.url | append: '/tagged/' | append: page.handle | append: ob_q
+      assign ob_pages = ob_n | plus: 8 | divided_by: 9
+      assign ob_open = false
+      if paginate.pages > 1
+        comment
+          The blog has articles this page cannot see: there may be more of this topic among them.
+        endcomment
+        assign ob_open = true
+        if ob_n == 9
+          assign ob_pages = 2
+        endif
+      endif
+    -%}
+    <section class="ob-topic container" aria-labelledby="ob-h-all">
+      <h2 id="ob-h-all" class="ob-sr">Articles</h2>
       {%- if ob_n == 0 -%}
-        <p class="ob-empty">{% if current_page > 1 %}No older articles in this topic. <a href="{{ page.url }}">Back to the newest</a>{% else %}No articles in this topic yet. <a href="{{ ob_blog.url | append: ob_q }}">See all articles</a>{% endif %}</p>
+        <p class="ob-empty">No articles in this topic yet. <a href="{{ ob_blog.url | append: ob_q }}">See all articles</a></p>
+      {%- else -%}
+        <div class="ob-grid ob-grid-lead">{{ ob_cards }}</div>
+        {%- render 'os26-blog-pager', current: 1, pages: ob_pages, base: ob_tagged, first: page.url, open: ob_open -%}
+        {%- if ob_open and ob_n < 9 -%}
+          {%- comment -%} fewer than nine among the newest 250: the rest are further back, in the tag list {%- endcomment -%}
+          <nav class="ob-pager" aria-label="Pages"><a href="{{ ob_tagged }}">See all {{ ob_name }} articles →</a></nav>
+        {%- endif -%}
       {%- endif -%}
-      {%- if ob_lead != blank -%}
-        <div class="ob-topic-lead"><h2 class="ob-kicker">Latest</h2>{{ ob_lead }}</div>
-      {%- endif -%}
-      {%- if ob_i > 0 -%}
-        <div class="ob-topic-rest">
-          {%- if ob_lead != blank -%}
-            <div class="ob-row-head"><h2>More articles</h2><span class="ob-meta">Newest first</span></div>
-          {%- else -%}
-            <h2 class="ob-sr">Articles</h2>
-          {%- endif -%}
-          <div class="ob-grid" data-ob-more>{{ ob_cards }}</div>
-          {%- if ob_i > 12 -%}<button type="button" class="ob-btn ob-btn-line ob-showmore" hidden>Load more articles</button>{%- endif -%}
-        </div>
-      {%- endif -%}
-      {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: page.url -%}
     </section>
   {%- endpaginate -%}
 
   {%- render 'os26-blog-news', id: 'ob-news-topic' -%}
 </div>
-<script>
-  /* "Load more articles": the articles past the first twelve are on the page already; without this script they all show. */
-  (function () {
-    var btn = document.querySelector('.ob-showmore');
-    var grid = document.querySelector('[data-ob-more]');
-    if (!btn || !grid) return;
-    grid.classList.add('ob-folded');
-    btn.hidden = false;
-    btn.addEventListener('click', function () { grid.classList.remove('ob-folded'); btn.remove(); });
-  })();
-</script>
-
 {%- assign ob_list = ob_urls | split: '|' -%}
+{%- if ob_list.size > 0 -%}
 <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ request.origin | append: '/' | json }} },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ request.origin | append: ob_blog.url | json }} },
-        { "@type": "ListItem", "position": 3, "name": {{ ob_name | json }}, "item": {{ request.origin | append: page.url | json }} }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": {{ ob_h1 | json }},
-      "url": {{ canonical_url | json }},
-      "isPartOf": { "@type": "Blog", "name": {{ ob_blog.title | json }}, "url": {{ request.origin | append: ob_blog.url | json }} },
-      "mainEntity": {
-        "@type": "ItemList",
-        "itemListElement": [
-          {%- for u in ob_list -%}
-            { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ request.origin | append: u | json }} }{% unless forloop.last %},{% endunless %}
-          {%- endfor -%}
-        ]
-      }
-    }
-  ]
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": {{ ob_h1 | json }},
+    "itemListElement": [
+      {%- for u in ob_list -%}
+        { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ request.origin | append: u | json }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
 </script>
+{%- endif %}
 
 {% schema %}
 { "name": "OS26 blog topic", "settings": [] }

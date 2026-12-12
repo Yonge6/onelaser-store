@@ -19,8 +19,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     {%- comment -%}
-      Blog tag lists (/blogs/topic/tagged/…): a blog topic's own tag points search engines to the topic's page
-      (/pages/<topic>, snippets/os26-blog-topics.liquid); lists of several tags, and of tags with fewer than three
+      Blog tag lists (/blogs/topic/tagged/…): page 1 of a blog topic's own tag points search engines to the topic's page
+      (/pages/<topic>, snippets/os26-blog-topics.liquid), which shows the same nine articles; its page 2, 3… are the
+      topic's further pages and stand for themselves. Lists of several tags, and of tags with fewer than three
       articles, stay out of search results but their links are still followed.
     {%- endcomment -%}
     {%- assign os26_canonical = canonical_url -%}
@@ -30,7 +31,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {%- assign os26_key = ',' | append: os26_tag | append: ',' -%}
       {%- paginate blog.articles by 3 -%}{%- assign os26_tagged = paginate.items -%}{%- endpaginate -%}
       {%- if current_tags.size == 1 and os26_topics contains os26_key and pages[os26_tag].id -%}
-        {%- assign os26_canonical = request.origin | append: pages[os26_tag].url -%}
+        {%- if current_page == 1 -%}{%- assign os26_canonical = request.origin | append: pages[os26_tag].url -%}{%- endif -%}
       {%- elsif current_tags.size > 1 or os26_tagged < 3 -%}
         <meta name="robots" content="noindex,follow">
       {%- endif -%}
@@ -46,11 +47,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {%- assign os26_tags = current_tags | join: ' & ' -%}
       {%- assign page_title = os26_tags | append: ': Laser Engraving Guides & Ideas | ' | append: shop.name -%}
       {%- assign page_description = 'OneLaser how-to guides, project ideas and customer stories about ' | append: os26_tags | append: ', newest first.' -%}
+      {%- comment -%} a topic's page 2, 3…: the topic's own title and description, with the page number {%- endcomment -%}
+      {%- if current_tags.size == 1 and os26_topics contains os26_key -%}
+        {%- assign os26_cat = metaobjects.blog_category[os26_tag] -%}
+        {%- if os26_cat.title_tag.value != blank -%}{%- assign page_title = os26_cat.title_tag.value -%}{%- endif -%}
+        {%- if os26_cat.meta_description.value != blank -%}{%- assign page_description = os26_cat.meta_description.value -%}{%- endif -%}
+        {%- if current_page > 1 -%}{%- assign page_description = 'Page ' | append: current_page | append: '. ' | append: page_description -%}{%- endif -%}
+      {%- endif -%}
     {%- endif -%}
     {%- if request.page_type == 'page' and template.suffix == 'os26-topic' -%}
       {%- assign os26_cat = metaobjects.blog_category[page.handle] -%}
       {%- if os26_cat.title_tag.value != blank -%}{%- assign page_title = os26_cat.title_tag.value -%}{%- endif -%}
       {%- if os26_cat.meta_description.value != blank -%}{%- assign page_description = os26_cat.meta_description.value -%}{%- endif -%}
+      {%- comment -%} /pages/<topic>?page=N shows the same nine articles as page 1 {%- endcomment -%}
+      {%- assign os26_canonical = request.origin | append: page.url -%}
     {%- endif %}
     <link rel="icon" type="image/svg+xml" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_2.svg?v=1757909105">
     <link rel="icon" type="image/x-icon" href="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser_favicon_3.ico?v=1757909558">

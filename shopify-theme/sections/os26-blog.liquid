@@ -3,26 +3,47 @@
   topic and page link is a plain link a search engine can follow. Layout from the SEO team's draft (Trung, 12-2026).
 
   Page 1: newest article large with the next three beside it, then the rows set up in the theme editor (a topic's
-  newest articles, the "not sure which laser" box, the newsletter, guides by material), then the rest of the newest
-  twelve and the page links. Page 2 onwards: twelve articles a page.
-  /blogs/topic/tagged/<tag> uses this template too and shows that tag's articles twelve a page (the layout points a
-  topic's tag list to the topic's own page, and keeps lists of several tags out of search results).
+  newest articles, the "not sure which laser" box, the newsletter, guides by material). No list of "more" articles and
+  no page links there (SEO team, 12-2026): every article is in its topic's pages.
+  /blogs/topic/tagged/<tag> uses this template too and shows that tag's articles, nine a page (only the last page can
+  have fewer). A topic's own tag list is that topic's page 2, 3…: it carries the topic's heading and its page 1 is
+  /pages/<topic> (sections/os26-topic.liquid; the layout points /tagged/<topic> itself there). Lists of several tags
+  stay out of search results.
+
+  Search-engine data (breadcrumbs, article list) is the StoreSEO app's: this section prints none, or it would be on the
+  page twice (scripts/check-blog-pages.mjs).
 {% endcomment %}
 {%- capture ob_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
 {%- capture ob_q -%}{%- render 'os26-blog-topics', mode: 'q' -%}{%- endcapture -%}
 {%- assign ob_q = ob_q | strip -%}
 {%- assign ob_topics = ob_topics | strip -%}
-{%- assign ob_urls = '' -%}
+{%- comment -%} a topic's tag list: which topic, and what its "Blog category" entry says {%- endcomment -%}
+{%- assign ob_topic = '' -%}
+{%- if current_tags.size == 1 -%}
+  {%- assign ob_th = current_tags.first | handleize -%}
+  {%- assign ob_key = ',' | append: ob_th | append: ',' -%}
+  {%- if ob_topics contains ob_key -%}
+    {%- assign ob_topic = ob_th -%}
+    {%- assign ob_cat = metaobjects.blog_category[ob_th] -%}
+    {%- assign ob_name = ob_cat.name.value | default: current_tags.first -%}
+    {%- assign ob_h1 = ob_cat.h1.value | default: ob_name -%}
+    {%- assign ob_page1 = '/pages/' | append: ob_topic -%}
+  {%- endif -%}
+{%- endif -%}
 <div class="ob">
   <section class="ob-head container">
     <div class="ob-head-text">
       <nav class="ob-crumbs" aria-label="Breadcrumb">
         <a href="/">Home</a> ›
         {%- if current_tags or current_page > 1 %} <a href="{{ blog.url | append: ob_q }}">Blog</a> ›
-          <span aria-current="page">{% if current_tags %}{{ current_tags | join: ' + ' }}{% else %}Page {{ current_page }}{% endif %}</span>
+          {% if ob_topic != '' and current_page > 1 %}<a href="{{ ob_page1 }}">{{ ob_name }}</a> › {% endif -%}
+          <span aria-current="page">{% if ob_topic != '' %}{% if current_page > 1 %}Page {{ current_page }}{% else %}{{ ob_name }}{% endif %}{% elsif current_tags %}{{ current_tags | join: ' + ' }}{% else %}Page {{ current_page }}{% endif %}</span>
         {%- else %} <span aria-current="page">Blog</span>{%- endif -%}
       </nav>
-      {%- if current_tags -%}
+      {%- if ob_topic != '' -%}
+        <h1>{{ ob_h1 }}{% if current_page > 1 %}<span class="ob-sr">, page {{ current_page }}</span>{% endif %}</h1>
+        {%- if current_page == 1 and ob_cat.intro.value != blank -%}<p class="ob-intro">{{ ob_cat.intro.value | escape }}</p>{%- endif -%}
+      {%- elsif current_tags -%}
         <h1>Articles tagged “{{ current_tags | join: '” and “' }}”{% if current_page > 1 %}, page {{ current_page }}{% endif %}</h1>
         {%- if current_page == 1 -%}<p class="ob-intro">OneLaser how-to guides, project ideas and customer stories about {{ current_tags | join: ' & ' }}, newest first.</p>{%- endif -%}
       {%- else -%}
@@ -37,7 +58,8 @@
       <button type="submit" class="ob-btn ob-btn-dark">Search</button>
     </form>
   </section>
-  {%- render 'os26-blog-topics', current: 'all' -%}
+  {%- assign ob_pill = ob_topic | default: 'all' -%}
+  {%- render 'os26-blog-topics', current: ob_pill -%}
 
   {%- if current_page == 1 and current_tags == blank -%}
     {%- paginate blog.articles by 250 -%}
@@ -48,7 +70,6 @@
           {%- for a in blog.articles limit: 1 -%}
             {%- render 'os26-blog-card', article: a, topics: ob_topics, kind: 'lead', eager: true -%}
             {%- assign ob_top = ob_top | append: ',' | append: a.handle | append: ',' -%}
-            {%- assign ob_urls = ob_urls | append: a.url | append: '|' -%}
           {%- endfor -%}
         </div>
         <div class="ob-new-side">
@@ -56,7 +77,6 @@
           {%- for a in blog.articles offset: 1 limit: 3 -%}
             {%- render 'os26-blog-card', article: a, topics: ob_topics, kind: 'side' -%}
             {%- assign ob_top = ob_top | append: ',' | append: a.handle | append: ',' -%}
-            {%- assign ob_urls = ob_urls | append: a.url | append: '|' -%}
           {%- endfor -%}
         </div>
       </section>
@@ -75,7 +95,6 @@
                   {%- for t in a.tags -%}{%- assign th = t | handleize -%}{%- if th == ob_page.handle -%}{%- assign ob_hit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
                   {%- if ob_hit -%}
                     {%- render 'os26-blog-card', article: a, topics: ob_topics -%}
-                    {%- assign ob_urls = ob_urls | append: a.url | append: '|' -%}
                     {%- assign ob_n = ob_n | plus: 1 -%}
                     {%- if ob_n == 3 -%}{%- break -%}{%- endif -%}
                   {%- endif -%}
@@ -127,65 +146,28 @@
     {%- endpaginate -%}
   {%- endif -%}
 
-  {%- paginate blog.articles by 12 -%}
-    <section class="ob-all container" aria-labelledby="ob-h-all">
-      {%- if current_page == 1 and current_tags == blank -%}
-        <h2 id="ob-h-all">More new articles</h2>
-      {%- else -%}
+  {%- if current_tags or current_page > 1 -%}
+    {%- paginate blog.articles by 9 -%}
+      <section class="ob-all container" aria-labelledby="ob-h-all">
         <h2 id="ob-h-all" class="ob-sr">Articles</h2>
-      {%- endif -%}
-      <div class="ob-grid" data-ob-list>
-        {%- for a in blog.articles -%}
-          {%- if current_page == 1 and current_tags == blank and forloop.index < 5 -%}{%- continue -%}{%- endif -%}
-          {%- assign ob_first = false -%}{%- if forloop.first and current_page > 1 -%}{%- assign ob_first = true -%}{%- endif -%}
-          {%- render 'os26-blog-card', article: a, topics: ob_topics, eager: ob_first -%}
-          {%- assign ob_urls = ob_urls | append: a.url | append: '|' -%}
-        {%- else -%}
-          <p class="ob-empty">No articles here yet. <a href="{{ blog.url | append: ob_q }}">See all articles</a></p>
-        {%- endfor -%}
-      </div>
-      {%- assign ob_base = blog.url | append: ob_q -%}
-      {%- if current_tags -%}{%- assign ob_base = request.path | append: ob_q -%}{%- endif -%}
-      {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: ob_base, more: true -%}
-    </section>
-  {%- endpaginate -%}
+        <div class="ob-grid">
+          {%- for a in blog.articles -%}
+            {%- render 'os26-blog-card', article: a, topics: ob_topics, eager: forloop.first -%}
+          {%- else -%}
+            <p class="ob-empty">No articles here yet. <a href="{{ blog.url | append: ob_q }}">See all articles</a></p>
+          {%- endfor -%}
+        </div>
+        {%- assign ob_base = blog.url | append: ob_q -%}
+        {%- if current_tags -%}{%- assign ob_base = request.path | append: ob_q -%}{%- endif -%}
+        {%- render 'os26-blog-pager', current: paginate.current_page, pages: paginate.pages, base: ob_base, first: ob_page1 -%}
+      </section>
+    {%- endpaginate -%}
+  {%- endif -%}
 
   {%- comment -%} Tag lists and older pages end with the newsletter right below the page numbers, as on the topic pages
     (the blog's first page has it among its rows). {%- endcomment -%}
   {%- if current_tags or current_page > 1 -%}{%- render 'os26-blog-news', id: 'ob-news-list' -%}{%- endif -%}
 </div>
-
-{%- assign ob_list = ob_urls | split: '|' | uniq -%}
-<script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ request.origin | append: '/' | json }} },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": {{ request.origin | append: blog.url | json }} }
-        {%- if current_tags -%},
-        { "@type": "ListItem", "position": 3, "name": {{ current_tags | join: ' + ' | json }}, "item": {{ canonical_url | json }} }
-        {%- endif %}
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": {{ page_title | json }},
-      "url": {{ canonical_url | json }},
-      "isPartOf": { "@type": "Blog", "name": {{ blog.title | json }}, "url": {{ request.origin | append: blog.url | json }} },
-      "mainEntity": {
-        "@type": "ItemList",
-        "itemListElement": [
-          {%- for u in ob_list -%}
-            { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ request.origin | append: u | json }} }{% unless forloop.last %},{% endunless %}
-          {%- endfor -%}
-        ]
-      }
-    }
-  ]
-</script>
 
 {% schema %}
 {

@@ -1,78 +1,37 @@
 {% doc %}
-  Page links of the blog pages: real links to ?page=N (page 1 is the address without it), so every page can be found
-  and each one is its own canonical address. Nothing is printed when there is only one page.
+  Page links of the blog pages: real links to ?page=N, so every page can be found and each one is its own address.
+  There is no "load more": each page holds its nine articles and nothing else (SEO team, 12-2026). Nothing is printed
+  when there is only one page.
 
   @param {number} current - the page shown
-  @param {number} pages - how many pages there are
+  @param {number} pages - how many pages there are (with "open": how many there are at least)
   @param {string} base - the address without the page number (it may already carry a query, e.g. "?view=os26")
-  @param {string} [older] - text of the "next page" link (default "Older articles")
-  @param {boolean} [more] - on phones, a "Load more" button adds the next page's cards to the list marked
-    data-ob-list instead of opening the next page (the SEO team's draft); the page links stay for search engines and
-    for browsers without the script
+  @param {string} [first] - address of page 1 when it is not "base" (a topic's page 1 is /pages/<topic>)
+  @param {boolean} [open] - the last page is not known (sections/os26-topic.liquid): its number is left out
 {% enddoc %}
 {%- if pages > 1 -%}
-  {%- assign ob_older = older | default: 'Older articles' -%}
+  {%- assign ob_first = first | default: base -%}
   {%- assign ob_and = '?' -%}{%- if base contains '?' -%}{%- assign ob_and = '&' -%}{%- endif -%}
   <nav class="ob-pager" aria-label="Pages">
     {%- if current > 1 -%}
       {%- assign ob_prev = current | minus: 1 -%}
-      <a href="{{ base }}{% if ob_prev > 1 %}{{ ob_and }}page={{ ob_prev }}{% endif %}" rel="prev">← Newer</a>
+      <a href="{% if ob_prev > 1 %}{{ base }}{{ ob_and }}page={{ ob_prev }}{% else %}{{ ob_first }}{% endif %}" rel="prev">← Newer</a>
     {%- endif -%}
     {%- for ob_n in (1..pages) -%}
       {%- assign ob_far = current | minus: ob_n | abs -%}
+      {%- if open and ob_far > 2 -%}<span class="ob-gap" aria-hidden="true">…</span>{%- break -%}{%- endif -%}
       {%- if ob_n == 1 or ob_n == pages or ob_far < 3 -%}
         {%- if ob_n == current -%}
           <span aria-current="page">{{ ob_n }}</span>
         {%- else -%}
-          <a href="{{ base }}{% if ob_n > 1 %}{{ ob_and }}page={{ ob_n }}{% endif %}">{{ ob_n }}</a>
+          <a href="{% if ob_n > 1 %}{{ base }}{{ ob_and }}page={{ ob_n }}{% else %}{{ ob_first }}{% endif %}">{{ ob_n }}</a>
         {%- endif -%}
       {%- elsif ob_far == 3 -%}
         <span class="ob-gap" aria-hidden="true">…</span>
       {%- endif -%}
     {%- endfor -%}
     {%- if current < pages -%}
-      <a href="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" rel="next">{{ ob_older }} →</a>
+      <a href="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" rel="next">Older articles →</a>
     {%- endif -%}
   </nav>
-  {%- if more and current < pages -%}
-    <button type="button" class="ob-btn ob-btn-line ob-loadmore" data-next="{{ base }}{{ ob_and }}page={{ current | plus: 1 }}" hidden>Load more articles</button>
-    <script>
-      /* Phones: "Load more" fetches the next page and adds its cards here; the page links above stay in the HTML. */
-      (function () {
-        var btn = document.currentScript.previousElementSibling;
-        var list = document.querySelector('[data-ob-list]');
-        if (!btn || !list || !window.fetch || !window.DOMParser) return;
-        var pager = btn.previousElementSibling;
-        var phone = window.matchMedia('(max-width: 860px)');
-        function show() { btn.hidden = !phone.matches || !btn.dataset.next; pager.classList.toggle('ob-pager-js', phone.matches && !!btn.dataset.next); }
-        show();
-        if (phone.addEventListener) phone.addEventListener('change', show);
-        /* In an explicit theme preview (?view=… in this address) the next page is asked for with the same view, as the
-           page links are (src/shopify/view.js); a plain visit adds nothing. */
-        function address(next) {
-          var u = new URL(next, window.location.href);
-          var view = new URLSearchParams(window.location.search).get('view');
-          if (view && !u.searchParams.has('view')) u.searchParams.set('view', view);
-          return u.href;
-        }
-        btn.addEventListener('click', function () {
-          var url = address(btn.dataset.next);
-          btn.disabled = true;
-          btn.textContent = 'Loading…';
-          fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
-            var doc = new DOMParser().parseFromString(html, 'text/html');
-            var got = doc.querySelector('[data-ob-list]');
-            /* No cards came back: open the next page itself rather than leave the reader with nothing to tap. */
-            if (!got || !got.children.length) return Promise.reject();
-            Array.prototype.slice.call(got.children).forEach(function (el) { list.appendChild(document.importNode(el, true)); });
-            var next = doc.querySelector('.ob-loadmore');
-            btn.dataset.next = next ? next.dataset.next : '';
-            btn.disabled = false;
-            btn.textContent = 'Load more articles';
-            show();
-          }).catch(function () { window.location.href = url; });
-        });
-      })();
-    </script>
-  {%- endif -%}
 {%- endif -%}

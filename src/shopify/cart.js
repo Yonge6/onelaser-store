@@ -210,4 +210,6 @@ const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };
 const sub = (f) => { subs.add(f); return () => subs.delete(f); };
 const read = () => count;
-export const useShopCart = () => ({ ...api, count: useSyncExternalStore(sub, read, read) });
+/** How many of these options the cart holds (0 when the cart could not be read). */
+const held = (ids) => ids.reduce((n, id) => n + (lines?.get(String(id)) || 0), 0);
+export const useShopCart = () => ({ ...api, held, count: useSyncExternalStore(sub, read, read) });
