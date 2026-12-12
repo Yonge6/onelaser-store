@@ -148,6 +148,23 @@ export default function Collection({ handle, search, shop }) {
   // "Largest piece" and "Fits my machine" are one answer each (tap again to clear); the other groups allow several
   const flip = (k, id) => setPick((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : k === "size" || k === "fit" ? [id] : [...s[k], id] }));
   const [filterOpen, setFilterOpen] = useState(false);
+  // once the picture strip has scrolled under the menu, a slim text-only copy of it stays at the top instead
+  const stripRef = useRef(null);
+  const [slim, setSlim] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => { raf = 0; const el = stripRef.current; if (el) setSlim(el.getBoundingClientRect().bottom <= parseFloat(getComputedStyle(el).getPropertyValue("--il-top")) + 1); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  // phones: the slim bar scrolls sideways, so start it at the current category
+  const slimRef = useRef(null);
+  useEffect(() => {
+    const nav = slimRef.current, on = nav?.querySelector(".on");
+    if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+  }, [handle]);
   const kinds = { machine: 0, accessory: 1, material: 2 };
   const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[(shop && kinds[products.find(col.filter)?.kind]) || 0];
   const prices = PRICES[group[1]] || [];
@@ -176,7 +193,7 @@ export default function Collection({ handle, search, shop }) {
     <section className="il">
       <h1 className="il-sr">{t(col.title)}</h1>
       {handle === "deals" && !saleOn && <p className="il-ended" role="status">{t(col.intro)}</p>}
-      <nav className="il-strip" aria-label={t("Categories")}>
+      <nav className="il-strip" aria-label={t("Categories")} ref={stripRef}>
         <div>
           {strip.map(([label, h]) => (
             <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>
@@ -186,6 +203,11 @@ export default function Collection({ handle, search, shop }) {
           ))}
         </div>
       </nav>
+      <div className={`il-slim${slim ? " show" : ""}`} aria-hidden={!slim} inert={!slim}>
+        <nav aria-label={t("Categories")} ref={slimRef}>
+          {strip.map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>{t(label)}</Link>)}
+        </nav>
+      </div>
       <div className="il-body">
         <aside className={`il-filter${filterOpen ? " open" : ""}`}>
           <div className="il-filter-head">

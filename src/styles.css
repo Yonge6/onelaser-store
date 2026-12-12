@@ -1632,7 +1632,17 @@ ul { list-style: none; }
 /* ================= Listing, Insta360 Store layout (measured 1440) ================= */
 .il { background: #f8f9fc; color: #262629; padding-bottom: 100px; min-height: 80vh; }
 .il-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.il-strip { position: sticky; top: 64px; z-index: 15; background: #fff; border-bottom: 1px solid #f0f0f2; }
+/* the picture strip scrolls away; once it is under the menu (--il-top, read by Collection.jsx) the slim text-only bar (.il-slim) shows in its place.
+   .il-slim takes no room (height 0, sticky inside .il), so nothing below it jumps; the filter column sticks under it. */
+.il { --il-top: 64px; --il-slim: 52px; }
+.il-strip { position: relative; z-index: 15; background: #fff; border-bottom: 1px solid #f0f0f2; }
+.il-slim { position: sticky; top: var(--il-top); z-index: 16; height: 0; }
+.il-slim > nav { height: var(--il-slim); display: flex; align-items: center; justify-content: safe center; gap: 8px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; background: rgba(255, 255, 255, .96); backdrop-filter: blur(8px); border-bottom: 1px solid #ececf0; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+.il-slim > nav::-webkit-scrollbar { display: none; }
+.il-slim.show > nav { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s; }
+.il-slim a { flex: none; height: 34px; padding: 0 16px; border-radius: 100px; font-size: 14px; line-height: 34px; color: #55555c; white-space: nowrap; transition: background .2s, color .2s; }
+.il-slim a:hover { background: #f2f2f4; color: #262629; }
+.il-slim a.on { background: #262629; color: #fff; font-weight: 600; }
 .il-strip > div { display: flex; justify-content: safe center; gap: 13px; padding: 16px 24px 17px; overflow-x: auto; scrollbar-width: none; }
 .il-strip a { flex: none; width: 124px; height: 148px; padding: 14px 12px 18px; border-radius: 8px; display: grid; grid-template-rows: 80px 1fr; justify-items: center; text-align: center; transition: background .2s; }
 .il-strip a:hover, .il-strip a.on { background: #f9fafb; }
@@ -1641,7 +1651,7 @@ ul { list-style: none; }
 .il-strip b { align-self: center; font-size: 14px; line-height: 20px; font-weight: 400; color: #262629; }
 .il-strip a.on b { font-weight: 700; }
 .il-body { display: flex; max-width: 1436px; margin: 0 auto; }
-.il-filter { flex: 0 0 380px; padding: 40px 58px 40px 82px; }
+.il-filter { flex: 0 0 380px; padding: 40px 58px 40px 82px; position: sticky; top: calc(var(--il-top) + var(--il-slim)); align-self: flex-start; max-height: calc(100vh - var(--il-top) - var(--il-slim)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d6d6db transparent; }
 .il-filter-head { display: flex; align-items: center; gap: 10px; height: 28px; margin-bottom: 24px; }
 .il-filter-head h2 { font-size: 20px; line-height: 28px; font-weight: 700; }
 .il-filter-head em { font-style: normal; font-size: 12px; line-height: 16px; font-weight: 700; color: rgba(0, 0, 0, 0.6); background: #edeff2; border: 1px solid #fff; border-radius: 46px; padding: 4px 8px; }
@@ -1694,13 +1704,15 @@ ul { list-style: none; }
 }
 @media (max-width: 860px) {
   .il { padding-bottom: 56px; }
-  .il-strip { top: 49px; }
+  .il { --il-top: 49px; --il-slim: 48px; }
+  .il-slim > nav { justify-content: flex-start; gap: 6px; padding: 0 12px; }
+  .il-slim a { height: 32px; padding: 0 14px; line-height: 32px; }
   .il-strip > div { justify-content: flex-start; gap: 8px; padding: 8px 12px 9px; }
   .il-strip a { width: 88px; height: 104px; padding: 8px 6px 10px; grid-template-rows: 52px 1fr; }
   .il-strip span, .il-strip img { width: 52px; height: 52px; }
   .il-strip b { font-size: 14px; line-height: 20px; }
   .il-body { display: block; }
-  .il-filter { display: none; position: fixed; inset: 0; z-index: 70; background: #fff; padding: 20px 24px; overflow-y: auto; }
+  .il-filter { display: none; position: fixed; inset: 0; z-index: 70; max-height: none; background: #fff; padding: 20px 24px; overflow-y: auto; }
   .il-filter.open { display: block; }
   .il-filter > .il-pill { width: 100%; height: 44px; margin-top: 16px; }
   .il-main { padding: 16px 12px 24px; }
