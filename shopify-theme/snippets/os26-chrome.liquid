@@ -23,6 +23,8 @@
     <style>
       /* Until the page script has started: a promo bar the visitor closed earlier stays hidden */
       html.os26-nopromo:not(.os26-on) #os26-header .promo-bar{display:none}
+      /* The old layout's own back-to-top button (a.return_top, written in layout/theme.liquid): the new menu brings its own (.to-top) */
+      a.return_top{display:none!important}
       /* The Christmas page's own sub-menu sticks right under the menu bar. It was placed for the old bar (80px);
          the new bar is 64px tall, 49px on phones. */
       body.xmas26 .shopify-section:has(> .snav){top:64px}

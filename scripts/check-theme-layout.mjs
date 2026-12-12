@@ -81,7 +81,8 @@ if (missing.length || stale.length) {
 {
   const chrome = readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8");
   const need = ['<div id="os26-header">', '<div id="os26-footer">', '<div id="os26-layer">', 'id="cart-icon-bubble"', "{% render 'os26-seo' %}", "{% render 'os26-data' %}",
-    "'os26-chrome.css'", "'os26-app.js'", "render 'os26-pre-header', home: false", "render 'os26-pre-footer'"];
+    "'os26-chrome.css'", "'os26-app.js'", "render 'os26-pre-header', home: false", "render 'os26-pre-footer'",
+    "a.return_top{display:none!important}"]; // the old layout's back-to-top button; the new menu has its own (two showed, 12-12)
   const gone = need.filter((x) => !chrome.includes(x));
   if (chrome.includes("'os26-style.css'")) gone.push("(must not load 'os26-style.css': that stylesheet is not tied to our places and restyles the old page)");
   if (gone.length) { console.error(`shopify-theme/snippets/os26-chrome.liquid lacks:\n  ${gone.join("\n  ")}\nThe old pages' new menu needs each of these (see the snippet's own notes and src/shopify/oldtheme.js).`); process.exit(1); }
