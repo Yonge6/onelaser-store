@@ -2,7 +2,7 @@
    swatch, the facts name only products the catalog has, and the theme section prints no search-engine data (the
    StoreSEO app does, and the SEO team wants each kind once per page). */
 import { readFileSync, readdirSync } from "node:fs";
-import { FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
+import { CLOSER, FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
 const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
 const colors = JSON.parse(readFileSync("src/data/swatches.json", "utf8"));
 const by = Object.fromEntries(products.map((p) => [p.handle, p]));
@@ -23,6 +23,8 @@ if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.l
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");
 /* The store's own corner rules (shop.css) must also move the assistant button above a product's bottom bar. */
 if (!/html\.os26:has\(\.ip-bar\) \.ai-pill/.test(readFileSync("src/shopify/shop.css", "utf8"))) fails.push("src/shopify/shop.css: the assistant button covers Add to Cart in the bottom bar; keep the html.os26:has(.ip-bar) .ai-pill rule");
+/* The store's photos of a rotary at work show PiBurn rotaries: they may not stand in for the Multi-Function Rotary Axis. */
+for (const [title, , src] of CLOSER) if (/piburn|kb-how-to|Laser_Rotary|Rotary_Passthrough|How_to_Set_Up/i.test(src)) fails.push(`src/data/supplies.js CLOSER "${title}": this photo shows another rotary, use one of the rotary axis itself`);
 /* Shopify drops a section whose name is longer than 25 characters, and the upload reports no error. */
 for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith(".liquid"))) {
   const json = readFileSync(`shopify-theme/sections/${f}`, "utf8").match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema/)?.[1];

@@ -3,7 +3,7 @@ import { t, tf } from "../i18n.js";
 import { byHandle, img } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
-import { ENGRAVE, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, swatch } from "../data/supplies.js";
+import { CLOSER, ENGRAVE, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
 import { Icon, Link, Price, QtyStepper, usd } from "../components/ui.jsx";
@@ -130,6 +130,12 @@ function Material({ product }) {
   const label = !variant.available && !many ? t("Sold Out") : busy ? t("Adding…") : many && !packs ? t("Pick your colors") : t("Add to Cart");
   const button = <button type="button" className="buy-now" disabled={!ready} onClick={commit}>{label}{ready && <span className="su-sum">{usd(total)}</span>}</button>;
 
+  const table = <table><thead><tr><th scope="col">{t("Job")}</th><th scope="col">{t("Laser speed")}</th><th scope="col">{t("Laser power")}</th></tr></thead><tbody>
+                <tr><th scope="row">{t("Engrave")}<small>{ENGRAVE[2]}</small></th><td>{ENGRAVE[0]}</td><td>{ENGRAVE[1]}</td></tr>
+                {m.settings.cut && <tr><th scope="row">{t("Cut through")}<small>{m.settings.cut[0]}</small></th><td>{m.settings.cut[1]}</td><td>{m.settings.cut[2]}</td></tr>}
+              </tbody></table>;
+  const notes = <div className="su-set-note"><p>{t(m.tip)}</p><p>{t("Every machine and wattage is a little different, so adjust from here.")}</p><Link to="/wiki/materials">{t("Settings for every material")}</Link></div>;
+
   return (
     <div className="su">
       <section className="ip">
@@ -172,21 +178,24 @@ function Material({ product }) {
 
       <div className="su-more container">
         <More>
+          {m.makes && <section className="su-sec">
+            <h2>{t("What you can make")}</h2>
+            <ul className="su-makes">{m.makes.tiles.map(([label, box]) => <li key={label}><img src={part(m.makes.src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><h3>{t(label)}</h3></li>)}</ul>
+          </section>}
           <section className="su-sec">
             <h2>{t("Laser settings to start with")}</h2>
             <div className="su-set">
-              <table><thead><tr><th scope="col">{t("Job")}</th><th scope="col">{t("Laser speed")}</th><th scope="col">{t("Laser power")}</th></tr></thead><tbody>
-                <tr><th scope="row">{t("Engrave")}<small>{ENGRAVE[2]}</small></th><td>{ENGRAVE[0]}</td><td>{ENGRAVE[1]}</td></tr>
-                {m.settings.cut && <tr><th scope="row">{t("Cut through")}<small>{m.settings.cut[0]}</small></th><td>{m.settings.cut[1]}</td><td>{m.settings.cut[2]}</td></tr>}
-              </tbody></table>
-              <div><p>{t(m.tip)}</p><p>{t("Every machine and wattage is a little different, so adjust from here.")}</p><Link to="/wiki/materials">{t("Settings for every material")}</Link></div>
+              {m.sides ? <><div>{table}{notes}</div><ul className="su-sides">{m.sides.tiles.map(([label, box]) => <li key={label}><img src={part(m.sides.src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><span>{t(label)}</span></li>)}</ul></> : <>{table}{notes}</>}
             </div>
           </section>
           <section className="su-sec">
             <h2>{t("Details")}</h2>
+            <div className={m.stack ? "su-facts" : ""}>
+            {m.stack && <img src={m.stack} alt="" width="848" height="900" loading="lazy" />}
             <dl className="su-dl">
               {[["Material", t(m.made)], ["Finish", t(m.finish)], ["Backing", m.back && t(m.back)], ["Sheet size", m.size], ["Thickness", m.thick], ["In the pack", tf("{n} sheets", { n: m.sheets })], ["Good for", t(m.uses)]].filter((r) => r[1]).map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{v}</dd></div>)}
             </dl>
+            </div>
           </section>
         </More>
       </div>
@@ -263,6 +272,10 @@ function Accessory({ product }) {
           {multi && <section className="su-sec">
             <h2>{t("One rotary, four ways to hold a piece")}</h2>
             <ul className="su-modes">{MODES.map(([k, title, text]) => <li key={k}><svg viewBox="0 0 120 76" aria-hidden="true">{DRAW[k]}</svg><h3>{t(title)}</h3><p>{t(text)}</p></li>)}</ul>
+          </section>}
+          {multi && <section className="su-sec">
+            <h2>{t("A closer look")}</h2>
+            <ul className="su-close">{CLOSER.map(([title, text, src, box]) => <li key={title}><img src={part(src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><h3>{t(title)}</h3><p>{t(text)}</p></li>)}</ul>
           </section>}
           {multi && <section className="su-sec">
             <h2>{t("Details")}</h2>

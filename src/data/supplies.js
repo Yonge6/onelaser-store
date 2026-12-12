@@ -10,6 +10,9 @@ const SIDE = 1254; // all pack photos are 1254 x 1254
 const px = CUT.map((n) => Math.round(n * SIDE));
 export const swatch = (src, size = 112) => (src ? `${src}${src.includes("?") ? "&" : "?"}crop=region&crop_left=${px[0]}&crop_top=${px[1]}&crop_width=${px[2]}&crop_height=${px[2]}&width=${size}` : "");
 
+/** One part of a store picture, cut out by Shopify's image server: [left, top, width, height] in the picture's own pixels. */
+export const part = (src, [x, y, w, h], size = 700) => `${src}${src.includes("?") ? "&" : "?"}crop=region&crop_left=${x}&crop_top=${y}&crop_width=${w}&crop_height=${h}&width=${Math.min(size, w)}`;
+
 export const FREE_SHIP_OVER = 99; // the store's shipping calculator, checked 2026-12-12 with acrylic to a California address: 1 and 2 packs are charged, 3 packs ($107.97) ship free
 
 const FILES = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/";
@@ -19,7 +22,15 @@ const LEATHER = { group: "leatherette", size: "12″ × 20″", sheets: 5, made:
 export const ENGRAVE = ["1000 mm/s", "50%", "350 DPI"];
 export const MATERIALS = {
   "1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting": { ...ACRYLIC, name: "Frosted Matte Acrylic", short: "Frosted", line: "One matte side, one glossy side. Soft, see-through color.", finish: "One matte side, one glossy side", uses: "Signs and lettering, wedding décor, invitations, menu boards, light boxes, jewelry, keychains.", tip: "Test both sides first. The matte side and the glossy side engrave differently.",
-    photos: [FILES + "onelaser-frosted-matte-acrylic-07-laser-tip_5b66b404-5b6f-4bcb-8636-4bb8a7592649.webp?v=1792662282", FILES + "onelaser-frosted-matte-acrylic-05-perfect-for_80eca4d1-b9fd-4af9-b150-d9c94659b100.webp?v=1792662281"] },
+    photos: ["08-brand_e1b29f84-cb9c-4fbc-a4bf-e2a196feb5f8", "07-laser-tip_5b66b404-5b6f-4bcb-8636-4bb8a7592649", "02-overview_a68307a8-1f44-493b-a9e1-eb68e35edb91", "05-perfect-for_80eca4d1-b9fd-4af9-b150-d9c94659b100", "03-benefits_ef491dd0-a568-4196-a710-6c252423e101", "06-details_f7afb8c6-35a1-4ee7-bd5f-15ca7f3677af", "04-colors_9d53b7b9-3e2b-4f10-82be-0e8e5690b691", "01-hero_c8400f05-730a-4a3e-bd7b-5b4ef0b82552"].map((n) => `${FILES}onelaser-frosted-matte-acrylic-${n}.webp?v=1792662281`),
+    /* The nine pieces in the product's own "Perfect For" picture, cut into tiles. */
+    makes: { src: FILES + "onelaser-frosted-matte-acrylic-05-perfect-for_80eca4d1-b9fd-4af9-b150-d9c94659b100.webp?v=1792662281", tiles: [
+      ["Signs and lettering", [36, 124, 382, 288]], ["Wedding décor", [436, 124, 382, 288]], ["Invitations", [840, 124, 382, 288]],
+      ["Menu boards", [36, 480, 382, 288]], ["Wall panels", [436, 480, 382, 288]], ["Light boxes", [840, 480, 382, 288]],
+      ["Jewelry", [36, 844, 382, 288]], ["Keychains", [436, 844, 382, 288]], ["Personalized gifts", [840, 844, 382, 288]],
+    ] },
+    sides: { src: FILES + "onelaser-frosted-matte-acrylic-07-laser-tip_5b66b404-5b6f-4bcb-8636-4bb8a7592649.webp?v=1792662282", tiles: [["Matte side", [180, 505, 450, 450]], ["Glossy side", [645, 520, 450, 450]]] },
+    stack: part(FILES + "onelaser-frosted-matte-acrylic-06-details_f7afb8c6-35a1-4ee7-bd5f-15ca7f3677af.webp?v=1792662281", [0, 200, 848, 900], 848) },
   "1-8-mirror-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting": { ...ACRYLIC, name: "Mirror Acrylic", short: "Mirror", line: "A polished mirror face in color.", finish: "Mirror", uses: "Signs and lettering, event décor, jewelry, cake toppers, keychains, wall décor.", tip: "Each color engraves a little differently. Test a small spot first." },
   "1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting": { ...ACRYLIC, name: "Glitter Acrylic", short: "Glitter", line: "Packed with glitter. Light doesn't pass through.", finish: "Glitter, opaque", uses: "Cake toppers, party and wedding décor, ornaments, jewelry, keychains, signs.", tip: "Each color engraves a little differently. Test a small spot first." },
   "1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting": { ...ACRYLIC, name: "Translucent Acrylic", short: "Translucent", line: "Clear, bright color that lets light through.", finish: "Translucent", uses: "Lighted signs, lamps, window décor, decorative panels, jewelry, ornaments.", tip: "The color changes with the light behind it. Check it under the light you'll use." },
@@ -69,6 +80,14 @@ export const MODES = [
   ["chuck", "Chuck", "Pieces with a round or odd-shaped base"],
   ["sphere", "Sphere", "Balls and other round pieces"],
   ["ring", "Ring", "Rings, inside and out"],
+];
+/* Close-ups cut from the rotary axis' own pictures; the glass is from OneLaser's article on engraving glass. The texts say
+   only what the pictures show. Photos of other rotaries (PiBurn) in use never go here. */
+export const CLOSER = [
+  ["Holding a glass", "One end sits in the chuck, and the glass turns with it.", FILES + "How_a_Rotary_Attachment_Engraves_Round_Glass_Evenly.jpg?v=1788166765", [480, 38, 480, 360]],
+  ["Chuck", "Stepped jaws hold the piece.", FILES + "2_61c4972b-e444-404f-ba9b-59938c16ffcf.png?v=1789027757", [190, 280, 440, 330]],
+  ["Rollers", "Two long rollers, side by side.", FILES + "6_44d11556-f6b4-492a-86df-a27a74d022d1.png?v=1789027756", [270, 385, 540, 405]],
+  ["Stand", "A separate stand with two small wheels and a knob on top.", FILES + "2_61c4972b-e444-404f-ba9b-59938c16ffcf.png?v=1789027757", [650, 220, 550, 412]],
 ];
 export const ROTARY_SPECS = [
   ["Ways to hold", "Roller, chuck, sphere, ring"],
