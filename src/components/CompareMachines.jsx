@@ -4,7 +4,8 @@
    the two. The machine of the page starts in the first column.
    Specs come from the bundled catalog (the store's own spec tables); prices and which machines are on sale come from
    the store (mergeLive): a machine the store does not sell right now is not offered.
-   dark: on the preview's black product page; the store's machine pages are white. */
+   dark: on the preview's black product page; the store's machine pages are white. In the store it sits above the footer
+   of every machine page (snippets/os26-chrome.liquid). */
 import { useEffect, useMemo, useState } from "react";
 import { t } from "../i18n.js";
 import { byHandle, img, money } from "../lib.js";

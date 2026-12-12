@@ -7,7 +7,7 @@
   A layout that has a footer of its own (layout/xmas2026.liquid, the Christmas page) renders part 'layer' instead of
   'footer': only the place for our popups and messages.
   The page between them stays the old theme's. assets/os26-chrome.css is our stylesheet tied to "#os26-header",
-  "#os26-footer" and "#os26-layer" (popups and messages), so it cannot restyle the old page, and it rolls the old
+  "#os26-footer", "#os26-layer" (popups and messages) and "#os26-compare" (machine pages), so it cannot restyle the old page, and it rolls the old
   theme's styles back inside those places (scripts/scope-chrome-css.mjs in the onelaser-store repository).
   The hidden "#cart-icon-bubble" stands in for the old menu's cart symbol: the old theme's cart scripts rewrite it
   after every change of the cart and open the cart drawer when it is clicked (src/shopify/oldtheme.js).
@@ -35,6 +35,9 @@
     <div id="os26-header">{%- render 'os26-pre-header', home: false -%}</div>
     <a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>
   {%- when 'footer' -%}
+    {%- comment -%} "Compare models" (src/components/CompareMachines.jsx) at the end of every machine's page, above the footer:
+        most machine templates already hold the 25 sections a template may have, so it cannot be a section of their own {%- endcomment -%}
+    {%- if request.page_type == 'product' and product.type == 'Laser' -%}<div id="os26-compare"></div>{%- endif %}
     <div id="os26-footer">{%- render 'os26-pre-footer' -%}</div>
     <div id="os26-layer"></div>
   {%- when 'layer' -%}

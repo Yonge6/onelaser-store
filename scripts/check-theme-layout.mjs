@@ -61,14 +61,15 @@ if (missing.length || stale.length) {
     for (let depth = 1, m; (m = re.exec(text)); ) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) return text.slice(open, m.index); }
     return text.slice(open);
   };
-  const sections = readdirSync("shopify-theme/sections").map((f) => readFileSync(`shopify-theme/sections/${f}`, "utf8"));
+  // the old pages' places (snippets/os26-chrome.liquid) count as well: "#os26-compare" is there, above the footer of machine pages
+  const sections = readdirSync("shopify-theme/sections").map((f) => readFileSync(`shopify-theme/sections/${f}`, "utf8")).concat(readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8"));
   const bad = [];
   if (!ids.length) bad.push('src/shopify/entry.jsx no longer calls mount("…"): the page script must take over named places only.');
   if ((entry.match(/createRoot\(/g) || []).length !== 1) bad.push("src/shopify/entry.jsx: createRoot( must be called in mount() only, never on a place that holds the store's own sections.");
   if (!layout.includes("{{ content_for_layout }}")) bad.push("layout/os26.liquid must print {{ content_for_layout }}.");
   for (const id of ids) {
     const inLayout = inside(layout, id);
-    if (inLayout === null && !sections.some((t) => inside(t, id) !== null)) bad.push(`mount("${id}") has no <div id="${id}"> in layout/os26.liquid or in a section.`);
+    if (inLayout === null && !sections.some((t) => inside(t, id) !== null)) bad.push(`mount("${id}") has no <div id="${id}"> in layout/os26.liquid, a section or snippets/os26-chrome.liquid.`);
     if (inLayout?.includes("content_for_layout")) bad.push(`<div id="${id}"> in layout/os26.liquid contains {{ content_for_layout }}: move it outside, the page script replaces everything inside its own places.`);
   }
   if (bad.length) { console.error(bad.join("\n")); process.exit(1); }
