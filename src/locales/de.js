@@ -2490,4 +2490,5 @@ export default {
   "Show differences only": "Nur Unterschiede zeigen",
   "Same": "Gleich",
   "Compare {n} machines": "{n} Maschinen vergleichen",
+  "Put {name} side by side with any other OneLaser machine.": "Vergleichen Sie {name} direkt mit jeder anderen OneLaser-Maschine.",
 };

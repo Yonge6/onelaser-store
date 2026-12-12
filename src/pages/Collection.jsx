@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { t } from "../i18n.js";
-import { frontImg, img, isTopDialog, lockScroll, money, products, useFocusTrap } from "../lib.js";
+import { frontImg, img, money, products } from "../lib.js";
 import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
-import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
+import { CompareSheet, comparable } from "../components/CompareMachines.jsx";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -244,14 +243,18 @@ export default function Collection({ handle, search, shop }) {
         </aside>
         <div className="il-main">
           {machinesHere && (
-            <button type="button" className="ih-finder il-finder" onClick={goToFinder}>
+            /* the two ways to choose, side by side: the finder's 4 questions, or the specs side by side (CompareSheet) */
+            <div className="ih-finder il-finder">
               <span className="ih-finder-ico"><Icon name="sparkle" size={22} /></span>
               <span className="ih-finder-text"><b>{t("Not sure which laser fits?")}</b><em>{t("Answer 4 quick questions about what you make, your space and your budget. We'll match you to a machine.")}</em></span>
-              <span className="ih-btn dark sm">{t("Find my machine")}</span>
-            </button>
+              <span className="il-finder-btns">
+                <button type="button" className="ih-btn line sm" onClick={openCompare}>{t("Compare models")}</button>
+                <button type="button" className="ih-btn dark sm" onClick={goToFinder}>{t("Find my machine")}</button>
+              </span>
+            </div>
           )}
           <div className="il-toolbar">
-            <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}{machinesHere && <button type="button" className="il-compare" onClick={openCompare}>{t("Compare models")} →</button>}</p>
+            <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}</p>
             <button type="button" className="il-filter-open only-mobile" onClick={() => setFilterOpen(true)}><Icon name="filter" size={16} /> {t("Filter")}</button>
             <label><span>{t("Sort by:")}</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.keys(SORTS).map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>
           </div>
@@ -263,23 +266,3 @@ export default function Collection({ handle, search, shop }) {
   );
 }
 
-/* "Compare models" from the machines listing: the whole comparison (CompareMachines) on a full-screen sheet with its own
-   scroll; the pickers stay at the top of the sheet. Esc, the close button or the browser's focus trap rules as in the
-   other dialogs (lib.js). */
-function CompareSheet({ picks, onPicks, onClose }) {
-  const box = useRef(null);
-  useFocusTrap(box);
-  useEffect(() => {
-    const unlock = lockScroll();
-    const esc = (e) => e.key === "Escape" && isTopDialog(box.current) && onClose();
-    window.addEventListener("keydown", esc);
-    return () => { unlock(); window.removeEventListener("keydown", esc); };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return createPortal(
-    <div ref={box} className="il-cmp-sheet" role="dialog" aria-modal="true" aria-label={t("Compare models")}>
-      <div className="il-cmp-head"><button type="button" className="il-cmp-x" aria-label={t("Close")} onClick={onClose}><Icon name="close" size={22} /></button></div>
-      <div className="il-cmp-body"><CompareMachines picks={picks} onPicks={onPicks} /></div>
-    </div>,
-    document.body,
-  );
-}

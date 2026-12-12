@@ -18,7 +18,7 @@ import Collection from "../pages/Collection.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
 import { liftOverAppBars } from "./dock.js";
-import CompareMachines from "../components/CompareMachines.jsx";
+import { CompareEntry } from "../components/CompareMachines.jsx";
 import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { previewView } from "./view.js";
@@ -112,8 +112,8 @@ function start() {
   const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
   const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
   mount("os26-assistant", () => <Assistant product={product} />);
-  /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid). */
-  if (handle) mount("os26-compare", () => <CompareMachines handle={decodeURIComponent(handle)} />);
+  /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
+  if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} />);
   document.documentElement.classList.add("os26-on");
   liftOverAppBars(); // a store app's bar pinned to the bottom pushes our floating buttons up (src/shopify/dock.js)
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)

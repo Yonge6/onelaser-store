@@ -1814,17 +1814,29 @@ ul { list-style: none; }
   .cm-tools { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; }
   .cm-group > h3 { margin-top: 40px; font-size: 20px; line-height: 28px; }
 }
-/* machines listing (Collection.jsx): "Compare models" opens the comparison on a full-screen sheet */
-button.il-compare { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid #d2d2d7; border-radius: 100px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--title); text-decoration: none; cursor: pointer; }
-button.il-compare:hover { border-color: #1d1d1f; }
-@media (max-width: 760px) { button.il-compare { display: flex; width: max-content; margin: 8px 0 0; } }
-.il-cmp-sheet { position: fixed; inset: 0; z-index: 200; height: 100dvh; display: flex; flex-direction: column; background: #fff; animation: il-cmp-in .3s cubic-bezier(.2, .7, .2, 1); }
-@keyframes il-cmp-in { from { opacity: 0; transform: translateY(24px); } }
-.il-cmp-head { flex: none; display: flex; justify-content: flex-end; padding: 12px 16px 0; }
-.il-cmp-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f0f2; color: #1d1d1f; cursor: pointer; }
-.il-cmp-x:hover { background: #e3e3e8; }
-.il-cmp-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
-.il-cmp-body .cm { --cm-top: 0px; padding-top: 8px; }
+/* machines listing (Collection.jsx) and machine pages (CompareEntry): "Compare models" opens the comparison on a
+   full-screen sheet (CompareSheet) */
+.cm-entry { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: min(100% - 80px, 1080px); margin: 80px auto; padding: 32px 40px; border-radius: 24px; background: #f5f5f7; color: #1d1d1f; }
+.cm-entry h2 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; }
+.cm-entry p { margin: 6px 0 0; font-size: 16px; line-height: 24px; color: #6e6e73; }
+.cm-entry > button { flex: none; height: 48px; padding: 0 24px; border: 0; border-radius: 100px; background: #262629; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.cm-entry > button:hover { background: #000; }
+.cm-entry.dark { background: #1c1c1e; color: #f5f5f7; }
+.cm-entry.dark p { color: #a1a1a6; }
+.cm-entry.dark > button { background: #f5f5f7; color: #1d1d1f; }
+@media (max-width: 860px) {
+  .cm-entry { flex-direction: column; align-items: flex-start; gap: 16px; width: calc(100% - 32px); margin: 48px auto; padding: 24px 20px; border-radius: 20px; }
+  .cm-entry h2 { font-size: 20px; line-height: 28px; }
+  .cm-entry p { font-size: 14px; line-height: 21px; }
+  .cm-entry > button { width: 100%; height: 44px; }
+}
+.cm-sheet { position: fixed; inset: 0; z-index: 200; height: 100dvh; display: flex; flex-direction: column; background: #fff; animation: cm-sheet-in .3s cubic-bezier(.2, .7, .2, 1); }
+@keyframes cm-sheet-in { from { opacity: 0; transform: translateY(24px); } }
+.cm-sheet-head { flex: none; display: flex; justify-content: flex-end; padding: 12px 16px 0; }
+.cm-sheet-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f0f2; color: #1d1d1f; cursor: pointer; }
+.cm-sheet-x:hover { background: #e3e3e8; }
+.cm-sheet-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.cm-sheet-body .cm { --cm-top: 0px; padding-top: 8px; }
 /* ================= Product buy area, Insta360 Store layout (measured 1440) ================= */
 .pdp { padding-bottom: 80px; }
 .ip { display: grid; grid-template-columns: minmax(0, 916fr) 464px; column-gap: 32px; padding-right: max(24px, calc((100% - 1436px) / 2 + 24px)); align-items: start; color: #27272a; }
@@ -4961,8 +4973,9 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .il-specs svg { flex: none; margin-top: 2px; color: var(--accent-ink); }
 .il-specs b { color: var(--title); font-weight: 600; }
 .il-finder { margin-bottom: 16px; }
-.il-compare { margin-left: 14px; font-weight: 600; color: var(--title); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 760px) { .il-compare { display: block; margin: 4px 0 0; } }
+.il-finder:hover { background: var(--accent-soft); } /* a box with two buttons, not one big button */
+.il-finder-btns { flex: none; display: flex; gap: 10px; }
+@media (max-width: 760px) { .il-finder-btns { width: 100%; flex-direction: column; gap: 8px; } .il-finder-btns .ih-btn { width: 100%; } }
 .ff-brand { white-space: nowrap; } @media (max-width: 760px) { .ff-time { display: none; } }
 .sale-ended { position: fixed; left: 50%; bottom: 24px; z-index: 160; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #111; color: #fff; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); font-size: 16px; line-height: 24px; }
 .sale-ended button { flex: none; height: 40px; padding: 0 16px; border-radius: var(--radius); background: #fff; color: #111; font-weight: 600; }

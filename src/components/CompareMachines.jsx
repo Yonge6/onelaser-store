@@ -12,12 +12,14 @@
    onPicks from Collection.jsx, which ties the cards' "Compare" boxes to the columns).
    dark: on the preview's black product page; the store's pages are white. In the store a machine page has it above the
    footer (snippets/os26-chrome.liquid). */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { t, tf } from "../i18n.js";
-import { byHandle, frontImg, img, money } from "../lib.js";
+import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap } from "../lib.js";
+import { layer } from "../shopify/shop.js";
 import { COMPARE_EXTRA, COMPARE_LINES } from "../data/site.js";
 import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
-import { Link } from "./ui.jsx";
+import { Icon, Link } from "./ui.jsx";
 
 const WORDS = new Set(SPEC_WORDS);
 const show = (v) => (v ? (WORDS.has(v) ? t(v) : v) : "—");
@@ -131,6 +133,46 @@ export default function CompareMachines({ handle = null, picks: given, onPicks, 
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/* The comparison on a full-screen sheet with its own scroll; the pickers stay at the top of the sheet. Opened from the
+   machines listing ("Compare models" above the list) and from a machine's page (CompareEntry). Put in the popup layer
+   (#os26-layer: on an old-design page the only part our styles reach). Esc or the close button shuts it. */
+export function CompareSheet({ handle = null, picks, onPicks, onClose }) {
+  const box = useRef(null);
+  useFocusTrap(box);
+  useEffect(() => {
+    const unlock = lockScroll();
+    const esc = (e) => e.key === "Escape" && isTopDialog(box.current) && onClose();
+    window.addEventListener("keydown", esc);
+    return () => { unlock(); window.removeEventListener("keydown", esc); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return createPortal(
+    <div ref={box} className="cm-sheet" role="dialog" aria-modal="true" aria-label={t("Compare models")}>
+      <div className="cm-sheet-head"><button type="button" className="cm-sheet-x" aria-label={t("Close")} onClick={onClose}><Icon name="close" size={22} /></button></div>
+      <div className="cm-sheet-body"><CompareMachines handle={handle} picks={picks} onPicks={onPicks} /></div>
+    </div>,
+    layer(),
+  );
+}
+
+/* On a machine's page: one band with a button instead of the whole table (the table made the page much longer). The
+   sheet opens with this machine first, then its own line, then the other lines' flagships (startSet). */
+export function CompareEntry({ handle, dark = false }) {
+  const list = useMemo(comparable, []);
+  const [picks, setPicks] = useState(null);
+  const here = list.find((m) => m.handle === handle);
+  if (!here || list.length < 2) return null;
+  return (
+    <section className={`cm-entry${dark ? " dark" : ""}`}>
+      <div>
+        <h2>{t("Compare models")}</h2>
+        <p>{tf("Put {name} side by side with any other OneLaser machine.", { name: here.name })}</p>
+      </div>
+      <button type="button" onClick={() => setPicks(startSet(list, handle))}>{t("Compare models")} →</button>
+      {picks && <CompareSheet handle={handle} picks={picks} onPicks={setPicks} onClose={() => setPicks(null)} />}
     </section>
   );
 }

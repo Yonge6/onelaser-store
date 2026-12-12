@@ -4,7 +4,7 @@ import { byHandle, frontImg, go, img, machines, monthlyText, popupLink, products
 import { useCart } from "../cart.jsx";
 import { addOns, faq, promo, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link, usd } from "../components/ui.jsx";
-import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
+import { CompareEntry, comparable } from "../components/CompareMachines.jsx";
 import stories from "../data/stories.json";
 import Story, { Look } from "../components/Story.jsx";
 import Glance from "../components/Glance.jsx";
@@ -233,7 +233,7 @@ export default function Product({ handle }) {
             {specGroups.length > 2 && <button type="button" className="is-specs-more" onClick={() => setAllSpecs((v) => !v)}>{t(allSpecs ? "Show fewer specs" : "Show all specs")}<Icon name="chevron" size={16} /></button>}
           </section>
         )}
-        {isMachine && <CompareMachines handle={product.handle} dark id="pdp-compare" />}
+        {isMachine && <CompareEntry handle={product.handle} dark />}
 
         {answers.length > 0 && (
           <section id="pdp-answers" className="ip-answers">

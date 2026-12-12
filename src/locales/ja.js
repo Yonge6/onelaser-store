@@ -2490,4 +2490,5 @@ export default {
   "Show differences only": "違いのみ表示",
   "Same": "共通",
   "Compare {n} machines": "{n} 台を比較",
+  "Put {name} side by side with any other OneLaser machine.": "{name} を他の OneLaser マシンと並べて比較できます。",
 };

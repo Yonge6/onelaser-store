@@ -2490,4 +2490,5 @@ export default {
   "Show differences only": "只看不同项",
   "Same": "相同",
   "Compare {n} machines": "对比 {n} 台机器",
+  "Put {name} side by side with any other OneLaser machine.": "把 {name} 和任意一台 OneLaser 机器并排对比。",
 };

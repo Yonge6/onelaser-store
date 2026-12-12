@@ -15,7 +15,7 @@ const BOX = {
   qx: ".qx",
   "ai-panel": ".ai-panel",
   "addbtn-sheet": ".addbtn-sheet .addbtn-menu",
-  "il-cmp-sheet": ".il-cmp-sheet",
+  "cm-sheet": ".cm-sheet",
 };
 const fails = [];
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : /\.jsx$/.test(f) ? [p] : []; });
