@@ -1837,6 +1837,9 @@ ul { list-style: none; }
 .cm-sheet-x:hover { background: #e3e3e8; }
 .cm-sheet-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
 .cm-sheet-body .cm { --cm-top: 0px; padding-top: 8px; }
+/* the spec table under the machines listing (Collection.jsx): on white, its pickers held just under the slim category bar */
+.il-cmp-wrap { background: #fff; }
+.il-cmp-wrap .cm { --cm-top: calc(var(--il-top) + var(--il-slim)); }
 /* ================= Product buy area, Insta360 Store layout (measured 1440) ================= */
 .pdp { padding-bottom: 80px; }
 .ip { display: grid; grid-template-columns: minmax(0, 916fr) 464px; column-gap: 32px; padding-right: max(24px, calc((100% - 1436px) / 2 + 24px)); align-items: start; color: #27272a; }

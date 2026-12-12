@@ -5,7 +5,7 @@ import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
-import { CompareSheet, comparable } from "../components/CompareMachines.jsx";
+import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { jobFit } from "../data/compare.js";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
 
@@ -195,15 +195,16 @@ export default function Collection({ handle, search, shop }) {
     l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick)).filter(any(FIT, pick.fit));
     return SORTS[sort] ? [...l].sort(SORTS[sort]) : l;
   }, [base, sort, pick]);
-  /* Compare (machines only): one button above the list opens the comparison over the page (CompareSheet), starting with
-     the first machines the list shows now (filters and sort included). The table is not on the page itself: it would
-     make the listing very long. */
+  /* Compare (machines only): the spec table under the list (CompareMachines). Until a picker is used, its columns are the
+     first machines the list shows now (filters and sort included); after that they are the visitor's own picks. The
+     "Compare models" button in the choose-a-machine box above the list goes down to it. */
   const [cmp, setCmp] = useState(null);
-  const openCompare = () => {
+  const picks = useMemo(() => {
     const order = list.map((p) => p.handle);
     const at = (h) => (order.includes(h) ? order.indexOf(h) : order.length);
-    setCmp(comparable().map((m) => m.handle).sort((a, b) => at(a) - at(b)));
-  };
+    return comparable().map((m) => m.handle).sort((a, b) => at(a) - at(b));
+  }, [list]);
+  const goCompare = () => document.getElementById("compare")?.scrollIntoView({ behavior: "smooth", block: "start" });
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
   const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [], fit: [] }); };
   const count = Object.values(pick).reduce((n, ids) => n + ids.length, 0);
@@ -259,12 +260,12 @@ export default function Collection({ handle, search, shop }) {
         </aside>
         <div className="il-main">
           {machinesHere && (
-            /* the two ways to choose, side by side: the finder's 4 questions, or the specs side by side (CompareSheet) */
+            /* the two ways to choose, side by side: the finder's 4 questions, or the spec table under the list */
             <div className="ih-finder il-finder">
               <span className="ih-finder-ico"><Icon name="sparkle" size={22} /></span>
               <span className="ih-finder-text"><b>{t("Not sure which laser fits?")}</b><em>{t("Answer 4 quick questions about what you make, your space and your budget. We'll match you to a machine.")}</em></span>
               <span className="il-finder-btns">
-                <button type="button" className="ih-btn line sm" onClick={openCompare}>{t("Compare models")}</button>
+                <button type="button" className="ih-btn line sm" onClick={goCompare}>{t("Compare models")} ↓</button>
                 <button type="button" className="ih-btn dark sm" onClick={goToFinder}>{t("Find my machine")}</button>
               </span>
             </div>
@@ -277,7 +278,11 @@ export default function Collection({ handle, search, shop }) {
           {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
         </div>
       </div>
-      {cmp && <CompareSheet picks={cmp} onPicks={setCmp} onClose={() => setCmp(null)} />}
+      {machinesHere && (
+        <div className="il-cmp-wrap">
+          <CompareMachines picks={cmp || picks} onPicks={setCmp} />
+        </div>
+      )}
     </section>
   );
 }
