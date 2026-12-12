@@ -2445,4 +2445,7 @@ export default {
   "Thanks for subscribing.": "Merci pour votre inscription.",
   "No spam. Unsubscribe anytime. Offer applies to laser machines only.": "Pas de spam. Désinscription à tout moment. Offre valable uniquement sur les machines laser.",
   "Talk it through with a laser expert before you decide.": "Parlez-en avec un expert laser avant de décider.",
+  "Pick any three machines to see them side by side.": "Choisissez trois machines et comparez-les côte à côte.",
+  "Pick any two machines to see them side by side.": "Choisissez deux machines et comparez-les côte à côte.",
+  "Choose a machine": "Choisir une machine",
 };

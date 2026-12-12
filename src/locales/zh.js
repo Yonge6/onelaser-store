@@ -2445,4 +2445,7 @@ export default {
   "Thanks for subscribing.": "感谢订阅。",
   "No spam. Unsubscribe anytime. Offer applies to laser machines only.": "不发垃圾邮件，随时可退订。优惠仅适用于激光机。",
   "Talk it through with a laser expert before you decide.": "做决定前，先和激光专家聊聊。",
+  "Pick any three machines to see them side by side.": "任选三台机器，并排对比。",
+  "Pick any two machines to see them side by side.": "任选两台机器，并排对比。",
+  "Choose a machine": "选择机器",
 };

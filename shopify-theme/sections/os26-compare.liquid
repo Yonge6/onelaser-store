@@ -1,0 +1,20 @@
+{%- comment -%}
+  "Compare models" for a machine's page: two or three machines side by side, a picker on top of each column
+  (src/components/CompareMachines.jsx, drawn by assets/os26-app.js into #os26-compare, styled by assets/os26-chrome.css).
+  Prices come from window.__OS26__.live (snippets/os26-data.liquid), which holds this page's machine too.
+  The page script reads the machine from the page's address. Empty until it runs; on a page that is not a machine's it shows nothing.
+{%- endcomment -%}
+{%- if product -%}
+  <div id="os26-compare"></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Compare models",
+  "tag": "section",
+  "class": "os26-compare-section",
+  "settings": [],
+  "presets": [{ "name": "Compare models" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

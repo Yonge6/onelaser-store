@@ -2445,4 +2445,7 @@ export default {
   "Thanks for subscribing.": "ご登録ありがとうございます。",
   "No spam. Unsubscribe anytime. Offer applies to laser machines only.": "迷惑メールは送りません。いつでも配信停止できます。特典はレーザーマシンのみ対象です。",
   "Talk it through with a laser expert before you decide.": "決める前に、レーザーの専門家に相談してみましょう。",
+  "Pick any three machines to see them side by side.": "お好きな3台を選んで、並べて比較できます。",
+  "Pick any two machines to see them side by side.": "お好きな2台を選んで、並べて比較できます。",
+  "Choose a machine": "機種を選ぶ",
 };

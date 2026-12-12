@@ -35,6 +35,8 @@ window.__OS26__ = {
       {%- assign os26_p = all_products[os26_handle] -%}
       {%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'accessory' -%}{%- endif -%}
     {%- endfor -%}
+    {%- comment -%} a machine's own page always knows its machine (Compare models), even one no collection above lists yet {%- endcomment -%}
+    {%- if request.page_type == 'product' and product.type == 'Laser' -%}{%- render 'os26-product-data', p: product, kind: 'machine' -%}{%- endif -%}
   }
 };
 </script>

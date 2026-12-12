@@ -11,7 +11,7 @@
    Used by scripts/shopify-theme.mjs, which also refuses a result with a rule that is not tied to our places. */
 import postcss from "postcss";
 
-export const PLACES = ["#os26-header", "#os26-footer", "#os26-layer"];
+export const PLACES = ["#os26-header", "#os26-footer", "#os26-layer", "#os26-compare"]; // #os26-compare: "Compare models" on machine pages (sections/os26-compare.liquid)
 const SCOPE = `:is(${PLACES.join(", ")})`;
 
 /* Inside our places every element starts from the browser's own defaults, as on the redesign's own pages, where no

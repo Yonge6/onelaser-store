@@ -17,6 +17,7 @@ import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
+import CompareMachines from "../components/CompareMachines.jsx";
 import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { previewView } from "./view.js";
@@ -110,6 +111,8 @@ function start() {
   const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
   const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
   mount("os26-assistant", () => <Assistant product={product} />);
+  /* "Compare models" on a machine's page, where the theme editor added the section (sections/os26-compare.liquid). */
+  if (handle) mount("os26-compare", () => <CompareMachines handle={decodeURIComponent(handle)} />);
   document.documentElement.classList.add("os26-on");
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)

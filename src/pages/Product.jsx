@@ -4,6 +4,7 @@ import { byHandle, frontImg, go, img, machines, monthlyText, popupLink, products
 import { useCart } from "../cart.jsx";
 import { addOns, faq, promo, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link, usd } from "../components/ui.jsx";
+import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import stories from "../data/stories.json";
 import Story, { Look } from "../components/Story.jsx";
 import Glance from "../components/Glance.jsx";
@@ -53,15 +54,6 @@ function useStory(handle) {
   }, [handle]);
 }
 
-const COMPARE_ROWS = ["Laser source", "Work area", "Max engraving speed", "Acceleration", "Positioning accuracy", "Max resolution"];
-function compareSet(product) {
-  const current = machines.filter((m) => m.series !== "legacy");
-  const same = current.filter((m) => m.series === product.series && m.handle !== product.handle);
-  const others = current.filter((m) => m.series !== product.series);
-  const flagship = ["onelaser-xrf-desktop-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"].map((h) => byHandle[h]).filter((m) => others.includes(m));
-  return [product, ...[...same, ...flagship, ...others].filter((m, i, a) => a.indexOf(m) === i).slice(0, 3)];
-}
-
 export default function Product({ handle }) {
   const product = byHandle[handle];
   const { add } = useCart();
@@ -109,7 +101,7 @@ export default function Product({ handle }) {
   const isMachine = product.kind === "machine";
   const many = product.variants.length > 6;
   const models = isMachine && product.series !== "legacy" ? machines.filter((m) => m.series === product.series).sort((x, y) => x.price - y.price) : [];
-  const compare = isMachine ? compareSet(product) : [];
+  const compare = isMachine ? comparable() : [];
   const questions = [...story.qa, ...faq];
   const specGroups = story.specs || (product.specs ? [{ group: "Key specifications", rows: [["Best for", product.bestFor], ...Object.entries(product.specs)] }] : null);
   const bullets = story.bullets || (product.specs ? Object.entries(product.specs).slice(0, 6).map(([k, v]) => `${k}: ${v}`) : [product.tagline]);
@@ -241,24 +233,7 @@ export default function Product({ handle }) {
             {specGroups.length > 2 && <button type="button" className="is-specs-more" onClick={() => setAllSpecs((v) => !v)}>{t(allSpecs ? "Show fewer specs" : "Show all specs")}<Icon name="chevron" size={16} /></button>}
           </section>
         )}
-        {compare.length > 1 && (
-          <section id="pdp-compare" className="is-compare">
-            <h2>{t("Compare models")}</h2>
-            <div className="is-compare-scroll">
-              <div className={`is-compare-grid n${compare.length}`}>
-                {compare.map((m) => <Link key={m.handle} to={`/products/${m.handle}`} className="is-compare-img"><img src={img(m.images[0], 500)} alt="" loading="lazy" /></Link>)}
-                {compare.map((m, n) => (
-                  <div key={m.handle} className="is-compare-head">
-                    <b>{m.name}</b>
-                    <strong>{usd(m.price).replace(".00", "")}</strong>
-                    {n === 0 ? <span>{t("Now Viewing")}</span> : <Link to={`/products/${m.handle}`}>{t("Learn more")}</Link>}
-                  </div>
-                ))}
-                {COMPARE_ROWS.map((r) => compare.map((m) => <div key={r + m.handle} className="is-compare-cell"><b>{m.specs[r]}</b><span>{t(r)}</span></div>))}
-              </div>
-            </div>
-          </section>
-        )}
+        {isMachine && <CompareMachines handle={product.handle} dark />}
 
         {answers.length > 0 && (
           <section id="pdp-answers" className="ip-answers">

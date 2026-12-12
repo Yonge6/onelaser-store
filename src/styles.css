@@ -1728,6 +1728,67 @@ ul { list-style: none; }
   .il-card .ih-card-btns { grid-template-columns: minmax(0, 1fr); gap: 8px; } /* phones: two cards a row, so the buttons stack */
   .il-pill { height: 34px; line-height: 35px; font-size: 14px; text-align: center; }
 }
+/* ================= Compare models (src/components/CompareMachines.jsx), apple.com's compare layout ================= */
+.cm { --cm-top: 64px; width: min(100% - 80px, 1080px); margin: 0 auto; padding: 100px 0; color: #1d1d1f; scroll-margin-top: 80px; }
+.cm > h2 { margin: 0; font-size: 48px; line-height: 56px; font-weight: 700; text-align: center; letter-spacing: -.5px; }
+.cm-sub { margin: 12px 0 48px; font-size: 18px; line-height: 26px; color: #6e6e73; text-align: center; }
+.cm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cm-table { --n: 3; }
+.cm-table.n2 { --n: 2; }
+.cm-bar, .cm-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 40px; }
+/* the pickers stay under the menu while the table scrolls */
+.cm-bar { position: sticky; top: var(--cm-top); z-index: 5; padding: 12px 0; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid #e8e8ed; }
+.cm-pick { position: relative; display: block; width: 100%; max-width: 280px; justify-self: center; }
+.cm-pick select { display: block; width: 100%; height: 44px; margin: 0; padding: 0 40px 0 16px; border: 1px solid #d2d2d7; border-radius: 12px; background: #fff; font: inherit; font-size: 16px; font-weight: 600; color: #1d1d1f; appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis; transition: border-color .2s; }
+.cm-pick select:hover { border-color: #86868b; }
+.cm-pick select:focus-visible { outline: 2px solid #0071e3; outline-offset: 2px; }
+.cm-pick svg { position: absolute; right: 16px; top: 15px; color: #1d1d1f; pointer-events: none; }
+.cm-heads { padding: 40px 0 32px; }
+.cm-head { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.cm-img { display: grid; place-items: center; width: 100%; height: 240px; border-radius: 20px; background: #f5f5f7; overflow: hidden; }
+.cm-img img { width: 100%; height: 100%; object-fit: contain; padding: 20px; mix-blend-mode: multiply; transition: transform .4s; }
+.cm-img:hover img { transform: scale(1.04); }
+.cm-head > b { margin-top: 24px; font-size: 20px; line-height: 30px; font-weight: 700; }
+.cm-price { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 8px; margin: 8px 0 0; font-size: 14px; line-height: 24px; color: #6e6e73; }
+.cm-price strong { font-size: 18px; font-weight: 700; color: var(--brand); }
+.cm-price s { font-size: 14px; color: #86868b; }
+.cm-here, .cm-more { margin-top: 14px; font-size: 16px; line-height: 22px; font-weight: 600; }
+.cm-here { color: #86868b; }
+.cm-more { color: var(--brand); text-decoration: none; }
+.cm-more:hover { text-decoration: underline; }
+.cm-row:not(.cm-heads) { padding: 28px 0; border-top: 1px solid #e8e8ed; }
+.cm-row h3 { grid-column: 1 / -1; margin: 0 0 14px; font-size: 14px; line-height: 20px; font-weight: 600; color: #86868b; text-align: center; }
+.cm-row p { margin: 0; font-size: 18px; line-height: 27px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
+.cm-row p.cm-soft { font-size: 16px; line-height: 24px; font-weight: 400; color: #424245; }
+/* the preview's black product page, under its own section menu */
+.cm.dark { --cm-top: 113px; color: #f5f5f7; }
+.cm.dark .cm-sub, .cm.dark .cm-row h3, .cm.dark .cm-here { color: #86868b; }
+.cm.dark .cm-bar { background: rgba(0, 0, 0, .85); border-color: #2c2c2e; }
+.cm.dark .cm-pick select { background: #1c1c1e; border-color: #3a3a3c; color: #f5f5f7; }
+.cm.dark .cm-pick svg { color: #f5f5f7; }
+.cm.dark .cm-img { background: #fff; }
+.cm.dark .cm-row:not(.cm-heads) { border-color: #2c2c2e; }
+.cm.dark .cm-row p.cm-soft { color: #a1a1a6; }
+@media (max-width: 860px) {
+  .cm { --cm-top: 49px; width: calc(100% - 32px); padding: 56px 0; }
+  .cm > h2 { font-size: 32px; line-height: 40px; }
+  .cm.dark { --cm-top: 98px; }
+  .cm-sub { margin: 8px 0 28px; font-size: 14px; line-height: 22px; }
+  .cm-bar, .cm-row { column-gap: 12px; }
+  .cm-bar { padding: 10px 0; }
+  .cm-pick select { height: 40px; padding: 0 30px 0 12px; font-size: 14px; border-radius: 10px; }
+  .cm-pick svg { right: 11px; top: 13px; }
+  .cm-heads { padding: 24px 0 20px; }
+  .cm-img { height: 150px; border-radius: 14px; }
+  .cm-img img { padding: 12px; }
+  .cm-head > b { margin-top: 14px; font-size: 16px; line-height: 22px; }
+  .cm-price { font-size: 12px; } .cm-price strong { font-size: 16px; }
+  .cm-here, .cm-more { margin-top: 8px; font-size: 14px; }
+  .cm-row:not(.cm-heads) { padding: 20px 0; }
+  .cm-row h3 { margin-bottom: 10px; font-size: 12px; }
+  .cm-row p { font-size: 14px; line-height: 21px; }
+  .cm-row p.cm-soft { font-size: 14px; line-height: 20px; }
+}
 /* ================= Product buy area, Insta360 Store layout (measured 1440) ================= */
 .pdp { padding-bottom: 80px; }
 .ip { display: grid; grid-template-columns: minmax(0, 916fr) 464px; column-gap: 32px; padding-right: max(24px, calc((100% - 1436px) / 2 + 24px)); align-items: start; color: #27272a; }
