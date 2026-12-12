@@ -57,6 +57,22 @@ export function useCompareColumns() {
   return n;
 }
 
+/* Photos with a wide empty margin: where the machine sits in the photo, [left, top, right, bottom] as fractions, then the
+   photo's width ÷ height. Framed on the machine itself, so it is centred and as large as its neighbours (the other
+   pictures are cut to the machine already). Kept by photo: a new photo in the store is simply shown whole and centred. */
+const MARGINS = [
+  ["home-product-xrf.png", [0.083, 0.405, 0.917, 0.611, 1]],
+  ["home-product-vertigo.png", [0.191, 0.152, 0.806, 0.855, 1]],
+  ["d4f70b20ae08baa91175811c4f952f6f", [0.109, 0.207, 0.889, 0.857, 1.126]], // Hydra 9, previous generation
+  ["b208d4aba7990af021c0b2224580ee1c", [0.091, 0.334, 0.911, 0.794, 1.124]], // Hydra 16, previous generation
+];
+function HeadPicture({ src }) {
+  const c = MARGINS.find(([name]) => src?.includes(name))?.[1];
+  if (!c) return <img src={img(src, 500)} alt="" loading="lazy" />;
+  const [l, t0, r, b, a] = c;
+  const pct = (v) => `${(-v * 100).toFixed(2)}%`;
+  return <img className="framed" src={img(src, 1000)} alt="" loading="lazy" style={{ width: `min(${(82 / (r - l)).toFixed(1)}cqw, ${((78 * a) / (b - t0)).toFixed(1)}cqh)`, translate: `${pct((l + r) / 2)} ${pct((t0 + b) / 2)}` }} />;
+}
 export default function CompareMachines({ handle = null, picks: given, onPicks, dark = false, id = "compare" }) {
   const list = useMemo(comparable, []);
   const [own, setOwn] = useState(() => startSet(list, handle));
@@ -105,7 +121,7 @@ export default function CompareMachines({ handle = null, picks: given, onPicks, 
         <div className="cm-row cm-heads">
           {shown.map((m) => (
             <div key={m.handle} className="cm-head">
-              <Link to={`/products/${m.handle}`} className="cm-img" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(m), 500)} alt="" loading="lazy" /></Link>
+              <Link to={`/products/${m.handle}`} className="cm-img" tabIndex={-1} aria-hidden="true"><HeadPicture src={frontImg(m)} /></Link>
               <b>{m.name}</b>
               <p className="cm-price">{m.priceVaries && <span>{t("From")}</span>}<strong>{money(m.price)}</strong>{m.compareAt > m.price && <s>{money(m.compareAt)}</s>}</p>
               {m.handle === handle ? <span className="cm-here">{t("Now Viewing")}</span> : <Link to={`/products/${m.handle}`} className="cm-more">{t("Learn more")}</Link>}

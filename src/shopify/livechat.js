@@ -1,10 +1,25 @@
 /* The store's live chat (Tidio, a Shopify app) has one way in: the shopping assistant. Its own round bubble is hidden;
    "Chat with our team now" in the assistant's replies shows and opens it, and closing the chat hides it again. A reply
-   from the team while it is hidden opens it, so no message goes unseen. Without Tidio (the GitHub preview, or the app
+   from the team while it is hidden opens it, so no answer goes unseen, but only for a visitor who wrote in the chat
+   lately: Tidio reports its own automatic greeting ("We are currently offline…") as a team message too, and that must
+   never bring its bubble back in place of the assistant. Without Tidio (the GitHub preview, or the app
    switched off) nothing changes: the assistant offers phone, booking and a support ticket only. While the bubble is
    hidden, the assistant pill and "back to top" take their usual places (html.os26-chat-in-assistant, shop.css). */
 const W = typeof window !== "undefined";
 let ready = false;
+/* When the visitor last wrote in the live chat. Remembered across pages for 14 days, long enough for an answer after a weekend. */
+const WROTE_KEY = "os26-live-chat-wrote";
+const KEEP = 14 * 24 * 3600 * 1000;
+let wrote = 0;
+function noteWrote() {
+  wrote = Date.now();
+  try { localStorage.setItem(WROTE_KEY, String(wrote)); } catch { /* private mode: remembered for this page only */ }
+}
+function wroteLately() {
+  let at = wrote;
+  try { at = Math.max(at, Number(localStorage.getItem(WROTE_KEY)) || 0); } catch { /* private mode */ }
+  return Date.now() - at < KEEP;
+}
 function setup() {
   const api = W && window.tidioChatApi;
   if (!api || ready) return;
@@ -12,7 +27,8 @@ function setup() {
   api.hide();
   document.documentElement.classList.add("os26-chat-in-assistant");
   api.on("close", () => { api.hide(); document.documentElement.classList.remove("os26-chat-showing"); });
-  api.on("messageFromOperator", () => showAndOpen(api));
+  api.on("messageFromVisitor", noteWrote);
+  api.on("messageFromOperator", () => { if (wroteLately()) showAndOpen(api); });
 }
 /* Tidio's script may arrive before or after ours, and may be on the page before it is ready for commands. */
 if (W) {
