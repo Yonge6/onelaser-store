@@ -90,6 +90,12 @@
 - [x] **博客分类页的翻页（12-12 按 Trung 的意见改）。** 每页 9 篇，只有最后一页可以少；没有"Load more"，不再按"最新 250 篇"切。第 1 页是 `/pages/<分类>`，第 2 页起是商城自带的标签列表 `/blogs/topic/tagged/<分类>?page=N`（标题和分类页一样）。博客首页去掉了"More new articles"。
 - [ ] **新文章必须带一个分类标签**（Buyer Guide、Business Ideas、User Story、Inspiration、How-to、News 之一）：博客首页不再有全部文章的列表，没有分类标签的文章在博客里点不到。要告诉 Trung 团队。
 
+- [ ] **材料页和配件页的样板（12-12，只在草稿里，商品还没换模板）。** 等用户看过再推到其余材料和配件。推开前要补：
+  1. 带评价的商品要加评价区（两款样板都还没有评价，所以没放）。
+  2. 其他配件逐个核对：合不合用哪些机器（`FITS_ASK` 里的 9 款）、运费、发货时间、保修。
+  3. 同一张照片用在两种颜色上，要补拍或换图：磨砂 Matte Apple Red / Matte Cranberry、Bright Pastel Orange / Frosted Orange、Matte Golden Tan / Frosted Soft Yellow；透明 Fluorescent Red / Translucent Ruby Red。透明 Dark Green 的照片是青蓝色，也要核对。
+  4. 免运费进度只按亚克力算（运费计算器只核实过亚克力；和皮革、配件混买的运费没核实）。
+
 ## 四、上线前在草稿店实际走一遍
 
 自动检查只覆盖了本地构建和模拟。下面这些要在草稿店（待上线版本，194680389666）里用真实页面点一遍：

@@ -5,6 +5,8 @@ import { Footer, Header } from "./components/Chrome.jsx";
 import Home, { TrustDialog } from "./pages/Home.jsx";
 import Collection from "./pages/Collection.jsx";
 import Product from "./pages/Product.jsx";
+import Supply from "./pages/Supply.jsx";
+import { MATERIALS, ROTARIES } from "./data/supplies.js";
 import Cart from "./pages/Cart.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import Compare from "./pages/Compare.jsx";
@@ -56,6 +58,7 @@ function SaleEnded() {
 function Page({ path, query }) {
   const [, section, handle] = path.split("/");
   if (section === "collections" && handle) return <Collection key={handle} handle={handle} />;
+  if (section === "products" && (MATERIALS[handle] || ROTARIES[handle])) return <Supply handle={handle} />; // the new material and accessory pages
   if (section === "products" && handle) return <Product handle={handle} />;
   if (section === "search") return <Collection key={`s-${query.get("q")}`} search={query.get("q") || ""} />;
   if (section === "compare") return <Compare />;

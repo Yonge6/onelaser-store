@@ -1,0 +1,24 @@
+/* Material and accessory pages (src/pages/Supply.jsx, sections/os26-product.liquid): every colour has a family and a
+   swatch, the facts name only products the catalog has, and the theme section prints no search-engine data (the
+   StoreSEO app does, and the SEO team wants each kind once per page). */
+import { readFileSync } from "node:fs";
+import { FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
+const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
+const colors = JSON.parse(readFileSync("src/data/swatches.json", "utf8"));
+const by = Object.fromEntries(products.map((p) => [p.handle, p]));
+const fails = [];
+for (const h of [...Object.keys(MATERIALS), ...Object.keys(ROTARIES), ...SHIPS_FREE, ...Object.keys(VERSION_FOR)]) if (!by[h]) fails.push(`src/data/supplies.js names "${h}", which is not in src/data/catalog.json`);
+for (const p of products.filter((x) => x.kind === "material")) {
+  if (!MATERIALS[p.handle]) fails.push(`"${p.handle}" is a material without facts in src/data/supplies.js (MATERIALS)`);
+  for (const v of p.variants) {
+    if (!colors[v.id]) fails.push(`${p.handle}: "${v.title}" has no measured colour: run scripts/build-swatches.py`);
+    if (!FAMILIES.some(([k]) => k === family(v.title, colors[v.id]))) fails.push(`${p.handle}: "${v.title}" falls in no colour family`);
+  }
+}
+/* Names whose family is easy to get wrong. */
+for (const [name, want] of [["Dark Sage Green", "green"], ["Matte Coffee Brown", "orange"], ["Matte Arctic Blue", "blue"], ["Fluorescent Orange", "orange"], ["Matte Olive Green", "green"], ["Walnut to Black", "orange"], ["Black to Gold", "neutral"], ["Pastel Dusty Rose Pink", "pink"], ["Yellow Gold", "yellow"]]) if (family(name) !== want) fails.push(`family("${name}") is ${family(name)}, expected ${want}`);
+for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions)) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
+const section = readFileSync("shopify-theme/sections/os26-product.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
+if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-product.liquid prints search-engine data StoreSEO already prints");
+if (fails.length) { console.error("Material and accessory pages:\n  " + fails.join("\n  ")); process.exit(1); }
+console.log(`supplies: ${Object.keys(MATERIALS).length} materials, ${Object.keys(ROTARIES).length} rotaries, every colour has a family and a swatch`);

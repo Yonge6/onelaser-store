@@ -2,8 +2,8 @@
   One article card of the blog pages (sections/os26-blog.liquid, sections/os26-topic.liquid).
 
   The red label is the article's main topic: the article field custom.main_tag when it is filled in, otherwise the
-  first of its tags that is one of the blog's topics (snippets/os26-blog-topics.liquid). A topic label links to the
-  topic's page, any other label to the tag's list.
+  first of its tags that is one of the blog's topics (snippets/os26-blog-topics.liquid). A topic label carries the
+  topic's own name (tags say both "How To" and "How-To") and links to the topic's page, any other label to the tag's list.
 
   @param {object} article - the article
   @param {string} topics - ",a,b,…," from os26-blog-topics with mode 'list'
@@ -25,6 +25,7 @@
   assign ob_key = ob_lh | prepend: ',' | append: ','
   if topics contains ob_key
     assign ob_lhref = '/pages/' | append: ob_lh
+    assign ob_label = metaobjects.blog_category[ob_lh].name.value | default: ob_label
   else
     capture ob_q
       render 'os26-blog-topics', mode: 'q'

@@ -32,6 +32,10 @@ found.needed.forEach((k) => keys.add(k));
 const { scanExports } = await import(pathToFileURL(path.join(root, "scripts/i18n-scan.mjs")).href);
 const SHOWN = ["promo", "nav", "footer", "benefits", "heroSlides", "homeTabs", "shortSlogans", "homeFaq", "homeStandard", "faq", "ownerVideos", "buildQuality", "SERIES_COPY"];
 scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(k));
+// material and accessory pages (src/pages/Supply.jsx): product names, sizes and speeds stay as they are, the rest is shown through t()
+const SIZE = /^[\d.,\/″×() a-z%]+$|^\d+ (mm\/s|DPI)$/;
+scanExports(path.join(root, "src/data/supplies.js"), ["MATERIALS", "FAMILIES", "ROTARIES", "MODES", "ROTARY_SPECS"]).forEach((k) => { if (!SIZE.test(k)) keys.add(k); });
+for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href)).MATERIALS)) for (const k of ["short", "made", "back", "finish", "line", "uses", "tip"]) if (v[k]) keys.add(v[k]);
 // "Compare models" (src/data/compare.js): the row and group names, and every spec value made of words (SPEC_WORDS).
 // A value with an ordinary lowercase word that is not in SPEC_WORDS would show in English on every page: refuse it.
 {

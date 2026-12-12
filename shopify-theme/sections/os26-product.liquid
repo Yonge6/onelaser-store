@@ -1,0 +1,56 @@
+{% comment %}
+  Product page of the 2026 redesign for materials and accessories (templates product.os26-material and
+  product.os26-accessory, src/pages/Supply.jsx). The store gives the product, its options, pictures, questions (written in
+  the StoreSEO app) and description; assets/os26-app.js draws the page from that. What is below shows before the script
+  starts and works without it: name, price, a real "Add to cart" form and the description.
+
+  Search-engine data (Product, breadcrumbs, questions) is the StoreSEO app's, so none is printed here.
+{% endcomment %}
+{%- assign op_faq = product.metafields.store_seo.product_faqs.value -%}
+<script>
+  window.__OS26__.product = {
+    handle: {{ product.handle | json }},
+    pics: { {%- for v in product.variants -%}{%- if v.featured_image -%}{{ v.id | json }}: {{ v.featured_image | image_url | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endif -%}{%- endfor -%} },
+    faq: [{%- for q in op_faq -%}{ q: {{ q.question | json }}, a: {{ q.answer | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
+    desc: {{ product.description | json }}
+  };
+  window.__OS26__.live = Object.assign({ {%- render 'os26-product-data', p: product, kind: section.settings.kind -%} }, window.__OS26__.live);
+</script>
+{%- assign op_v = product.selected_or_first_available_variant -%}
+<div id="os26-page">
+<div class="su">
+<section class="ip">
+  <div class="ip-stage"><div class="ip-stage-view">
+    {%- assign op_img = op_v.featured_image | default: product.featured_image -%}
+    {%- if op_img -%}<img src="{{ op_img | image_url: width: 1400 }}" alt="{{ product.title | escape }}" width="1400" height="{{ 1400 | divided_by: op_img.aspect_ratio | round }}" fetchpriority="high">{%- endif -%}
+  </div></div>
+  <div class="ip-col">
+    <h1>{{ product.title | escape }}</h1>
+    <p class="su-price"><span class="price"><span>{{ op_v.price | money }} {{ cart.currency.iso_code }}</span>{% if op_v.compare_at_price > op_v.price %}<s>{{ op_v.compare_at_price | money }}</s>{% endif %}</span></p>
+    {%- form 'product', product, class: 'su-form' -%}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ op_v.id }}">
+      {%- else -%}
+        <label>{{ product.options.first }}
+          <select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == op_v.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</option>{%- endfor -%}</select>
+        </label>
+      {%- endif -%}
+      <button type="submit" class="buy-now"{% unless op_v.available %} disabled{% endunless %}>{% if op_v.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
+    {%- endform -%}
+  </div>
+</section>
+<div class="su-more container">
+  {%- if op_faq.size > 0 -%}<section class="su-sec"><h2>Common questions</h2><div class="su-faq">{%- for q in op_faq -%}<details><summary>{{ q.question | escape }}</summary><p>{{ q.answer | escape }}</p></details>{%- endfor -%}</div></section>{%- endif -%}
+  <section class="su-sec su-desc"><div>{{ product.description }}</div></section>
+</div>
+</div>
+</div>
+{% schema %}
+{
+  "name": "OS26 product",
+  "settings": [
+    { "type": "select", "id": "kind", "label": "Kind of product", "default": "accessory",
+      "options": [ { "value": "accessory", "label": "Accessory" }, { "value": "material", "label": "Material" } ] }
+  ]
+}
+{% endschema %}

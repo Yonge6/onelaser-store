@@ -1,0 +1,14 @@
+{
+  "layout": "os26",
+  "sections": {
+    "main": {
+      "type": "os26-product",
+      "settings": {
+        "kind": "material"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
