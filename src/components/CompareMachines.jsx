@@ -1,3 +1,5 @@
+/* Pictures: the same front view the listing cards show (frontImg), framed alike and centred; a product's first store
+   photo is framed unevenly (some sit low or touch the bottom edge). */
 /* "Compare models", as apple.com compares iPhones: two or three machines side by side (three on a wide screen, two on a
    phone), each column with its own picker on top. The pickers stay under the menu while the table scrolls, so any
    column can be switched without going back up. Picking a machine another column already shows swaps the two.
@@ -12,7 +14,7 @@
    footer (snippets/os26-chrome.liquid). */
 import { useEffect, useMemo, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, img, money } from "../lib.js";
+import { byHandle, frontImg, img, money } from "../lib.js";
 import { COMPARE_EXTRA, COMPARE_LINES } from "../data/site.js";
 import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
 import { Link } from "./ui.jsx";
@@ -101,7 +103,7 @@ export default function CompareMachines({ handle = null, picks: given, onPicks, 
         <div className="cm-row cm-heads">
           {shown.map((m) => (
             <div key={m.handle} className="cm-head">
-              <Link to={`/products/${m.handle}`} className="cm-img" tabIndex={-1} aria-hidden="true"><img src={img(m.images[0], 500)} alt="" loading="lazy" /></Link>
+              <Link to={`/products/${m.handle}`} className="cm-img" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(m), 500)} alt="" loading="lazy" /></Link>
               <b>{m.name}</b>
               <p className="cm-price">{m.priceVaries && <span>{t("From")}</span>}<strong>{money(m.price)}</strong>{m.compareAt > m.price && <s>{money(m.compareAt)}</s>}</p>
               {m.handle === handle ? <span className="cm-here">{t("Now Viewing")}</span> : <Link to={`/products/${m.handle}`} className="cm-more">{t("Learn more")}</Link>}

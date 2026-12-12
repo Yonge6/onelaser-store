@@ -25,6 +25,9 @@
       html.os26-nopromo:not(.os26-on) #os26-header .promo-bar{display:none}
       /* The old layout's own back-to-top button (a.return_top, written in layout/theme.liquid): the new menu brings its own (.to-top) */
       a.return_top{display:none!important}
+      /* The machine pages' 01–07 section bar (section sticky-tab-nav, fixed under the menu at z-index 99) covered the menu's
+         dropdowns, so moving the mouse down into one closed it. It goes just under the menu (.site-header, z-index 40). */
+      html .sticky-tab-nav{z-index:39}
       /* The Christmas page's own sub-menu sticks right under the menu bar. It was placed for the old bar (80px);
          the new bar is 64px tall, 49px on phones. */
       body.xmas26 .shopify-section:has(> .snav){top:64px}
