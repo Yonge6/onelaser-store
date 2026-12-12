@@ -1,4 +1,4 @@
-/* Material and accessory pages (src/pages/Supply.jsx, sections/os26-product.liquid): every colour has a family and a
+/* Material and accessory pages (src/pages/Supply.jsx, sections/os26-supply.liquid): every colour has a family and a
    swatch, the facts name only products the catalog has, and the theme section prints no search-engine data (the
    StoreSEO app does, and the SEO team wants each kind once per page). */
 import { readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ for (const p of products.filter((x) => x.kind === "material")) {
 /* Names whose family is easy to get wrong. */
 for (const [name, want] of [["Dark Sage Green", "green"], ["Matte Coffee Brown", "orange"], ["Matte Arctic Blue", "blue"], ["Fluorescent Orange", "orange"], ["Matte Olive Green", "green"], ["Walnut to Black", "orange"], ["Black to Gold", "neutral"], ["Pastel Dusty Rose Pink", "pink"], ["Yellow Gold", "yellow"]]) if (family(name) !== want) fails.push(`family("${name}") is ${family(name)}, expected ${want}`);
 for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions)) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
-const section = readFileSync("shopify-theme/sections/os26-product.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
-if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-product.liquid prints search-engine data StoreSEO already prints");
+const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
+if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
 if (fails.length) { console.error("Material and accessory pages:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log(`supplies: ${Object.keys(MATERIALS).length} materials, ${Object.keys(ROTARIES).length} rotaries, every colour has a family and a swatch`);

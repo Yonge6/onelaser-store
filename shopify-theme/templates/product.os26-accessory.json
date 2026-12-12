@@ -2,7 +2,7 @@
   "layout": "os26",
   "sections": {
     "main": {
-      "type": "os26-product",
+      "type": "os26-supply",
       "settings": {
         "kind": "accessory"
       }

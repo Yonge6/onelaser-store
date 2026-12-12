@@ -12,7 +12,7 @@ import { SHOP, SHOP_COPY, shopData } from "../shopify/shop.js";
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
    machine?). Same frame as the machine page (.ip: gray stage, 464px column, bottom bar). Facts come from
    src/data/supplies.js, prices, options and stock from the store, questions and the long description from the product
-   itself (window.__OS26__.product, sections/os26-product.liquid). No machine selling points and no empty review box. */
+   itself (window.__OS26__.product, sections/os26-supply.liquid). No machine selling points and no empty review box. */
 
 /* While these pages are only tried out with "?view=os26-…", a link to another one keeps the new design. */
 const trying = () => SHOP && (new URLSearchParams(window.location.search).get("view") || "").startsWith("os26-");
