@@ -103,7 +103,7 @@ ul { list-style: none; }
 .mega-cards li a:hover { color: var(--brand); gap: 14px; }
 .site-nav a.has-menu svg { transition: transform .2s; } .site-nav a.has-menu.open svg { transform: rotate(-90deg); }
 /* Back to top */
-.to-top { position: fixed; right: 24px; bottom: 28px; z-index: 35; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #1d1d1f; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06); display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, visibility .25s, background .2s, color .2s; }
+.to-top { position: fixed; right: 24px; bottom: 28px; z-index: 35; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #1d1d1f; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06); display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .25s, transform .25s, translate .3s ease, visibility .25s, background .2s, color .2s; }
 .to-top svg { transform: rotate(-90deg); }
 .to-top.show { opacity: 1; visibility: visible; transform: none; }
 .to-top:hover { background: #1d1d1f; color: #fff; }
@@ -4404,7 +4404,7 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 
 /* Assistant pill moves to the bottom-right corner, beside "back to top", so it no longer sits over the middle of the
    content; it folds to its icon while the page is scrolled down (all screen sizes) and opens out again when scrolling stops. */
-.ai-pill { left: auto; right: 84px; bottom: 28px; transform: none; transition: transform .3s ease, opacity .3s ease, padding .3s ease, gap .3s ease, box-shadow .3s; }
+.ai-pill { left: auto; right: 84px; bottom: 28px; transform: none; transition: transform .3s ease, translate .3s ease, opacity .3s ease, padding .3s ease, gap .3s ease, box-shadow .3s; }
 .ai-pill:hover { transform: translateY(-2px); }
 .ai-pill.hide { transform: translateY(20px); }
 @keyframes ai-pill-in { from { opacity: 0; transform: translateY(40px) scale(.9); } }
@@ -4439,6 +4439,10 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 
 /* Back-to-top matches the assistant pill: same height (56 desktop / 50 phone), same bottom line, 12px apart. */
 .to-top { width: 56px; height: 56px; bottom: 28px; }
+/* a store app's bar pinned to the bottom (src/shopify/dock.js sets --os26-dock to its visible height): the floating
+   buttons move up by that much while it shows. "translate" adds to each button's own transform. */
+.ai-pill, .ai-nudge, .to-top, .il-cmp-go { translate: 0 calc(-1 * var(--os26-dock, 0px)); }
+.ai-nudge { transition: translate .3s ease; }
 .ai-pill { right: 92px; }
 @media (max-width: 767px) {
   .to-top { width: 50px; height: 50px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
