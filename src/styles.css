@@ -1814,17 +1814,17 @@ ul { list-style: none; }
   .cm-tools { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; }
   .cm-group > h3 { margin-top: 40px; font-size: 20px; line-height: 28px; }
 }
-/* machines listing (Collection.jsx): a "Compare" box on each machine card, the table under the list on white, and a
-   button that jumps down to it once a box was ticked */
-.il-cmp { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: -8px 0; padding: 8px 16px 8px 0; /* a bigger target: a near miss would open the machine */ font-size: 14px; line-height: 20px; color: #6e6e73; cursor: pointer; }
-.il-cmp input { appearance: none; width: 16px; height: 16px; margin: 0; border: 1px solid #c7c7cc; border-radius: 4px; background: #fff; cursor: pointer; }
-.il-cmp input:checked { background: #262629 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px; border-color: #262629; }
-.il-cmp:has(input:checked) { color: #262629; font-weight: 600; }
-.il-cmp-wrap { background: #fff; }
-.il-cmp-wrap .cm { --cm-top: calc(var(--il-top) + var(--il-slim)); } /* under the listing's slim category bar */
-.il-cmp-go { position: fixed; left: 50%; white-space: nowrap; bottom: 24px; z-index: 30; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 100px; background: #262629; color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
-.il-cmp-go:hover { background: #000; }
-@media (max-width: 860px) { .il-cmp-go { bottom: 76px; height: 44px; font-size: 14px; } } /* above the assistant pill and back-to-top, which sit at the bottom on a phone */
+/* machines listing (Collection.jsx): "Compare models" opens the comparison on a full-screen sheet */
+button.il-compare { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid #d2d2d7; border-radius: 100px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--title); text-decoration: none; cursor: pointer; }
+button.il-compare:hover { border-color: #1d1d1f; }
+@media (max-width: 760px) { button.il-compare { display: flex; width: max-content; margin: 8px 0 0; } }
+.il-cmp-sheet { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: #fff; animation: il-cmp-in .3s cubic-bezier(.2, .7, .2, 1); }
+@keyframes il-cmp-in { from { opacity: 0; transform: translateY(24px); } }
+.il-cmp-head { flex: none; display: flex; justify-content: flex-end; padding: 12px 16px 0; }
+.il-cmp-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f0f2; color: #1d1d1f; cursor: pointer; }
+.il-cmp-x:hover { background: #e3e3e8; }
+.il-cmp-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.il-cmp-body .cm { --cm-top: 0px; padding-top: 8px; }
 /* ================= Product buy area, Insta360 Store layout (measured 1440) ================= */
 .pdp { padding-bottom: 80px; }
 .ip { display: grid; grid-template-columns: minmax(0, 916fr) 464px; column-gap: 32px; padding-right: max(24px, calc((100% - 1436px) / 2 + 24px)); align-items: start; color: #27272a; }
@@ -4441,7 +4441,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .to-top { width: 56px; height: 56px; bottom: 28px; }
 /* a store app's bar pinned to the bottom (src/shopify/dock.js sets --os26-dock to its visible height): the floating
    buttons move up by that much while it shows. "translate" adds to each button's own transform. */
-.ai-pill, .ai-nudge, .to-top, .il-cmp-go { translate: 0 calc(-1 * var(--os26-dock, 0px)); }
+.ai-pill, .ai-nudge, .to-top { translate: 0 calc(-1 * var(--os26-dock, 0px)); }
 .ai-nudge { transition: translate .3s ease; }
 .ai-pill { right: 92px; }
 @media (max-width: 767px) {

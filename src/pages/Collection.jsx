@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { t, tf } from "../i18n.js";
-import { frontImg, img, money, products } from "../lib.js";
+import { createPortal } from "react-dom";
+import { t } from "../i18n.js";
+import { frontImg, img, isTopDialog, lockScroll, money, products, useFocusTrap } from "../lib.js";
 import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
-import CompareMachines, { comparable, useCompareColumns } from "../components/CompareMachines.jsx";
+import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -95,7 +96,7 @@ function usePicTurns(count) {
   return { at, armed, on: { onMouseEnter: start, onMouseLeave: stop } };
 }
 
-function Card({ product, cmp }) {
+function Card({ product }) {
   const machine = product.kind === "machine";
   const to = `/products/${product.handle}`;
   const pics = useMemo(() => [...new Set([machine ? frontImg(product) : product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine]);
@@ -125,7 +126,6 @@ function Card({ product, cmp }) {
           <AddButton product={product} className="ih-btn line sm" drop="up" />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
         </div>
-        {cmp && <label className="il-cmp"><input type="checkbox" checked={cmp.on} onChange={cmp.toggle} /><span>{t("Compare")}</span></label>}
       </div>
     </article>
   );
@@ -180,28 +180,14 @@ export default function Collection({ handle, search, shop }) {
     l = l.filter(any(JOBS, pick.job)).filter(any(SIZES, pick.size)).filter(any(BUDGETS, pick.budget)).filter(any(prices, pick.price)).filter(any(THICK, pick.thick)).filter(any(FIT, pick.fit));
     return SORTS[sort] ? [...l].sort(SORTS[sort]) : l;
   }, [base, sort, pick]);
-  /* Compare (machines only): the cards' "Compare" boxes and the table under the list share one order of machines; the
-     first two or three are the table's columns (CompareMachines). Ticking a card moves it to the front, unticking to the back. */
-  const cmpCols = useCompareColumns();
-  const [cmp, setCmp] = useState(() => comparable().map((m) => m.handle));
-  const [touched, setTouched] = useState(false);
-  const touchedRef = useRef(false); // read by the effect below: a tick made while the page is still loading its data must win
-  const [cmpInView, setCmpInView] = useState(false);
-  useEffect(() => { // start with the machines this list shows first
+  /* Compare (machines only): one button above the list opens the comparison over the page (CompareSheet), starting with
+     the first machines the list shows now (filters and sort included). The table is not on the page itself: it would
+     make the listing very long. */
+  const [cmp, setCmp] = useState(null);
+  const openCompare = () => {
     const order = list.map((p) => p.handle);
-    if (!touchedRef.current) setCmp((was) => [...order.filter((h) => was.includes(h)), ...was.filter((h) => !order.includes(h))]);
-  }, [list]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    const el = document.getElementById("compare");
-    if (!el || !("IntersectionObserver" in window)) return undefined;
-    const io = new IntersectionObserver(([e]) => setCmpInView(e.isIntersecting), { threshold: 0.05 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [handle]);
-  const cmpOf = (h) => {
-    if (!cmp.includes(h)) return null; // not a machine the table can show
-    const on = cmp.slice(0, cmpCols).includes(h);
-    return { on, toggle: () => { touchedRef.current = true; setTouched(true); setCmp((was) => (on ? [...was.filter((x) => x !== h), h] : [h, ...was.filter((x) => x !== h)])); } };
+    const at = (h) => (order.includes(h) ? order.indexOf(h) : order.length);
+    setCmp(comparable().map((m) => m.handle).sort((a, b) => at(a) - at(b)));
   };
   if (!col) return <div className="container section-pad"><h1>{t("Collection not found")}</h1><Link to="/">{t("Back to store")}</Link></div>;
   const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [], fit: [] }); };
@@ -265,23 +251,35 @@ export default function Collection({ handle, search, shop }) {
             </button>
           )}
           <div className="il-toolbar">
-            <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}{machinesHere && !SHOP && <Link to="/compare" className="il-compare">{t("Compare specs side by side")} →</Link>}</p>
+            <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}{machinesHere && <button type="button" className="il-compare" onClick={openCompare}>{t("Compare models")} →</button>}</p>
             <button type="button" className="il-filter-open only-mobile" onClick={() => setFilterOpen(true)}><Icon name="filter" size={16} /> {t("Filter")}</button>
             <label><span>{t("Sort by:")}</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.keys(SORTS).map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>
           </div>
-          {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} cmp={cmpOf(p.handle)} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
+          {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
         </div>
       </div>
-      {machinesHere && (
-        <div className="il-cmp-wrap">
-          <CompareMachines picks={cmp} onPicks={setCmp} />
-        </div>
-      )}
-      {machinesHere && touched && !cmpInView && (
-        <button type="button" className="il-cmp-go" onClick={() => document.getElementById("compare")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
-          {tf("Compare {n} machines", { n: cmpCols })}<span aria-hidden="true">↓</span>
-        </button>
-      )}
+      {cmp && <CompareSheet picks={cmp} onPicks={setCmp} onClose={() => setCmp(null)} />}
     </section>
+  );
+}
+
+/* "Compare models" from the machines listing: the whole comparison (CompareMachines) on a full-screen sheet with its own
+   scroll; the pickers stay at the top of the sheet. Esc, the close button or the browser's focus trap rules as in the
+   other dialogs (lib.js). */
+function CompareSheet({ picks, onPicks, onClose }) {
+  const box = useRef(null);
+  useFocusTrap(box);
+  useEffect(() => {
+    const unlock = lockScroll();
+    const esc = (e) => e.key === "Escape" && isTopDialog(box.current) && onClose();
+    window.addEventListener("keydown", esc);
+    return () => { unlock(); window.removeEventListener("keydown", esc); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return createPortal(
+    <div ref={box} className="il-cmp-sheet" role="dialog" aria-modal="true" aria-label={t("Compare models")}>
+      <div className="il-cmp-head"><button type="button" className="il-cmp-x" aria-label={t("Close")} onClick={onClose}><Icon name="close" size={22} /></button></div>
+      <div className="il-cmp-body"><CompareMachines picks={picks} onPicks={onPicks} /></div>
+    </div>,
+    document.body,
   );
 }
