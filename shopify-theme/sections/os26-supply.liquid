@@ -4,6 +4,8 @@
   the StoreSEO app) and description; assets/os26-app.js draws the page from that. What is below shows before the script
   starts and works without it: name, price, a real "Add to cart" form and the description.
 
+  The rotary comparison reads the store's rotary collection: the accessories collection does not list every rotary.
+
   Search-engine data (Product, breadcrumbs, questions) is the StoreSEO app's, so none is printed here.
 {% endcomment %}
 {%- assign op_faq = product.metafields.store_seo.product_faqs.value -%}
@@ -14,7 +16,7 @@
     faq: [{%- for q in op_faq -%}{ q: {{ q.question | json }}, a: {{ q.answer | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
     desc: {{ product.description | json }}
   };
-  window.__OS26__.live = Object.assign({ {%- render 'os26-product-data', p: product, kind: section.settings.kind -%} }, window.__OS26__.live);
+  window.__OS26__.live = Object.assign({ {%- render 'os26-product-data', p: product, kind: section.settings.kind -%}{%- if section.settings.kind == 'accessory' -%}{%- for r in collections['laser-rotary-attachments'].products limit: 30 -%}{%- render 'os26-product-data', p: r, kind: 'accessory' -%}{%- endfor -%}{%- endif -%} }, window.__OS26__.live);
 </script>
 {%- assign op_v = product.selected_or_first_available_variant -%}
 <div id="os26-page">
