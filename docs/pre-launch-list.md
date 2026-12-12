@@ -95,6 +95,7 @@
   2. 其他配件逐个核对：合不合用哪些机器（`FITS_ASK` 里的 9 款）、运费、发货时间、保修。
   3. 同一张照片用在两种颜色上，要补拍或换图：磨砂 Matte Apple Red / Matte Cranberry、Bright Pastel Orange / Frosted Orange、Matte Golden Tan / Frosted Soft Yellow；透明 Fluorescent Red / Translucent Ruby Red。透明 Dark Green 的照片是青蓝色，也要核对。
   4. 免运费进度只按亚克力算（运费计算器只核实过亚克力；和皮革、配件混买的运费没核实）。
+  5. 多功能旋转轴能不能用在 VertiGo 上：商品标题、介绍和问答都写“兼容所有 OneLaser 机器”（只点名 XRF、Hydra、Cobra），我们的选机器处写 VertiGo 不合用（它自带旋转轴）。同一页两种说法，要团队定一个。
 
 ## 四、上线前在草稿店实际走一遍
 
