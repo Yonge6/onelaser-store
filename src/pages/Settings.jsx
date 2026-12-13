@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
@@ -54,6 +54,12 @@ export default function Settings() {
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
   useEffect(() => { const i = savedPower(); if (i > 0) setAt(i); }, []);
+  /* On a phone the power buttons are one row that scrolls sideways: keep the picked one in sight (the row only, not the page). */
+  const row = useRef(null);
+  useEffect(() => {
+    const box = row.current, on = box?.querySelector('[aria-pressed="true"]');
+    if (box && on && box.scrollWidth > box.clientWidth) box.scrollTo({ left: on.offsetLeft - box.offsetLeft - 16, behavior: "smooth" });
+  }, [at]);
   const pick = (i) => { setAt(i); try { localStorage.setItem(KEY, TABS[i].id); } catch { /* private mode: this visit only */ } };
 
   const words = query.trim().toLowerCase();
@@ -81,7 +87,7 @@ export default function Settings() {
       </div>
       <div className="lset-bar">
         <div className="container">
-          <div className="lset-powers" role="group" aria-label={t("Laser power")}>
+          <div className="lset-powers" ref={row} role="group" aria-label={t("Laser power")}>
             {TABS.map((x, i) => (
               <button key={x.id} type="button" aria-pressed={i === at} onClick={() => pick(i)}>
                 <b>{x.watts}<span>{x.kind}</span></b>
