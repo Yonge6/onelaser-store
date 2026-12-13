@@ -27,6 +27,12 @@ if (!/html\.os26:has\(\.ip-bar\) \.ai-pill/.test(readFileSync("src/shopify/shop.
 const py = readFileSync("scripts/build-swatches.py", "utf8");
 for (const [k, c] of Object.entries(CUT)) { const m = py.match(new RegExp(`"${k}": \\(([^)]*)\\)`)); if (!m || m[1].split(",").map(Number).join() !== c.join()) fails.push(`scripts/build-swatches.py: CUT for ${k} differs from src/data/supplies.js (${c})`); }
 for (const [h, m] of Object.entries(MATERIALS)) for (const [label, [x, y, w, ht]] of [...(m.makes?.tiles || []), ...(m.sides?.tiles || [])]) if (x < 0 || y < 0 || x + w > 1254 || y + ht > 1254) fails.push(`${h}: the "${label}" crop runs outside its picture`);
+/* Every material page has the same four groups of pictures; the grid of finished pieces has columns for 8, 9 or 10 of them. */
+for (const [h, m] of Object.entries(MATERIALS)) {
+  for (const k of ["photos", "makes", "sides", "stack"]) if (!m[k]) fails.push(`src/data/supplies.js: ${h} has no "${k}" pictures, the other material pages do`);
+  for (const src of [...(m.photos || []), m.makes?.src, m.sides?.src, m.stack].filter(Boolean)) if (!/\/files\/[^/]+\.(webp|png|jpe?g)\?v=\d+/.test(src)) fails.push(`${h}: "${src}" is not the address of a store picture`);
+  if (m.makes && ![8, 9, 10].includes(m.makes.tiles.length)) fails.push(`${h}: ${m.makes.tiles.length} finished pieces leave a gap in the grid; use 8, 9 or 10 (src/pages/Supply.jsx)`);
+}
 /* The gallery is square (the user asked for it): the frame and the small pictures. */
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
 if (!/\.su \.ip-stage-view \{[^}]*aspect-ratio: 1;/.test(css) || !/\.su \.ip-thumbs button \{ width: 64px; height: 64px;/.test(css)) fails.push("src/styles.css: the pictures on material and accessory pages must be square (.su .ip-stage-view and .su .ip-thumbs button)");

@@ -5743,7 +5743,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su .ip-col { padding-top: 24px; }
 .su-makes, .su-close, .su-sides { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
 .su-makes { grid-template-columns: repeat(3, minmax(0, 1fr)); } .su-close { grid-template-columns: repeat(4, minmax(0, 1fr)); } .su-sides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.su-makes.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.su-makes.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .su-makes.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .su-set > div > table + .su-set-note { margin-top: 20px; }
 .su-makes img, .su-close img, .su-sides img { display: block; width: 100%; height: auto; border-radius: 12px; background: #f4f4f5; }
 .su-close img { aspect-ratio: 4 / 3; object-fit: cover; mix-blend-mode: multiply; } .su-close li { isolation: isolate; }
@@ -5788,7 +5788,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .su-dl > div { grid-template-columns: 112px minmax(0, 1fr); }
   .su-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .su-modes svg { height: 108px; padding: 14px; }
   .su-set > .su-sides { margin-top: 20px; }
-  .su-makes, .su-makes.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .su-makes li:last-child:nth-child(odd) { grid-column: 1 / -1; } .su-close { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .su-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; } .su-facts > img { height: 260px; }
+  .su-makes, .su-makes.four, .su-makes.five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .su-makes li:last-child:nth-child(odd) { grid-column: 1 / -1; } .su-close { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; } .su-facts { grid-template-columns: minmax(0, 1fr); gap: 16px; } .su-facts > img { height: 260px; }
   .su-rot { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .su-rot-pic img { height: 160px; }
   .su-more { padding-bottom: 120px; }

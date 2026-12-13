@@ -180,7 +180,7 @@ function Material({ product }) {
         <More>
           {m.makes && <section className="su-sec">
             <h2>{t("What you can make")}</h2>
-            <ul className={`su-makes${m.makes.tiles.length === 8 ? " four" : ""}`}>{m.makes.tiles.map(([label, box]) => <li key={label}><img src={part(m.makes.src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><h3>{t(label)}</h3></li>)}</ul>
+            <ul className={`su-makes${{ 8: " four", 10: " five" }[m.makes.tiles.length] || ""}`}>{m.makes.tiles.map(([label, box]) => <li key={label}><img src={part(m.makes.src, box)} alt="" width={box[2]} height={box[3]} loading="lazy" /><h3>{t(label)}</h3></li>)}</ul>
           </section>}
           <section className="su-sec">
             <h2>{t("Laser settings to start with")}</h2>
