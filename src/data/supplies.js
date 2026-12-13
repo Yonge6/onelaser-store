@@ -131,3 +131,53 @@ export const ROTARY_SPECS = [
 export const VERSION_FOR = {
   "piburn-omni-for-onelaser": { x: "X Series (XRF)", cobra: "Hydra/Cobra Series", hg2rf: "Hydra/Cobra Series", hg2hy: "Hydra/Cobra Series", hg1: "Hydra/Cobra Series" },
 };
+
+/* Accessory pages: facts from each product's own store page and, for the PiBurn rotaries, the spec tables of their
+   current product templates (read 2026-12-12). lead: when it ships, only where the product page says so (otherwise the
+   store's usual processing time shows). final: the Refund Policy makes it final sale (also DRAWER_FINAL_SALE / product
+   type Consultation). works: replaces the machine picker when it would answer the same for every machine. needs: another
+   product it does not work without, or that it is often bought with. Words in specs, lead, works and notes are shown
+   through t(); numbers and units are not (scripts/check-i18n.mjs). */
+const MAKER = "Ships from the maker in about 3–5 weeks.";
+const FILTERS = "Ships from the maker in about 1–3 weeks.";
+const FILTRA = [["Warranty", "1 year (filters not included)"], ["Made in", "North America, with PAT Technology"]];
+export const ACCESSORIES = {
+  "piburn-grip-lite-for-onelaser": { lead: "Ships in about 2–3 weeks.", specs: [["Holds with", "6-jaw chuck"], ["Rail", "330 mm, no rear support"], ["Good for", "Pens, tumblers, mugs, handled cups"], ["Not for", "Long or heavy pieces"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], box: "Grip head, 6 jaws, normal and short finger jaws, mounting hardware" },
+  "piburn-v-for-onelaser": { lead: "Ships in about 1–3 weeks.", specs: [["Holds with", "Roller"], ["Weight", "125 oz"], ["Size", "24 × 10 × 10 in"], ["Gear reduction", "Up to 4.5×"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], video: [["PiBurn Rotary V", "https://cdn.shopify.com/videos/c/vp/358ae2c918964e97baf333da475503c1/358ae2c918964e97baf333da475503c1.HD-720p-1.6Mbps-40622424.mp4", "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/358ae2c918964e97baf333da475503c1.thumbnail.0000000000.jpg?v=1736239903"]] },
+  "piburn-grip-for-onelaser": { specs: [["Holds with", "6-jaw chuck with back support"], ["Weight", "180 oz"], ["Size", "24 × 10 × 8 in"], ["Largest piece", "Up to 11.5″ across, with jaw extenders"], ["Swivel", "Up to 15°"], ["Gear reduction", "Up to 3.75×"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], video: [["PiBurn Grip 2", "https://cdn.shopify.com/videos/c/vp/d75c740ecf284f6e91404e74b7c6c0c5/d75c740ecf284f6e91404e74b7c6c0c5.HD-720p-1.6Mbps-40622422.mp4", "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/d75c740ecf284f6e91404e74b7c6c0c5.thumbnail.0000000000.jpg?v=1736239918"], ["PiBurn Rotary Grip 2", "https://cdn.shopify.com/videos/c/vp/f1cf3d746e61473f903f3ef9aeff8369/f1cf3d746e61473f903f3ef9aeff8369.HD-720p-1.6Mbps-40622423.mp4", "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/f1cf3d746e61473f903f3ef9aeff8369.thumbnail.0000000000.jpg?v=1736239909"]] },
+  "piburn-omni-for-onelaser": { specs: [["Holds with", "Roller and chuck"], ["Motors", "2"], ["Weight", "180 oz"], ["Size", "24 × 10 × 8 in"], ["Largest piece", "Up to 11.5″ across, with jaw extenders"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]] },
+  "piburn-galvo-grip-rotary": { works: "Made for fiber and UV galvo lasers, not for OneLaser's CO₂ machines.", specs: [["Holds with", "Tilting 6-jaw chuck"], ["Weight", "80 oz"], ["Size", "8 × 8 × 8 in"], ["Mounting", "Galvo bracket with several slots; flips to turret mode"], ["Made by", "PiBurn"]] },
+  "cw-5200-industrial-water-chiller": { specs: [["For", "CO₂ glass tubes up to 150W"], ["Cooling capacity", "5084 BTU/h (1.49 kW)"], ["Temperature control", "±0.3°C"], ["Water tank", "6 L"], ["Max flow", "10 L/min"], ["Fittings", "10 mm brass"], ["Power", "AC 110V"], ["Size", "49 × 29 × 40.5 cm"], ["Weight", "27 kg"]] },
+  "onelaser-industrial-chiller-for-hydra-laser-engraver": { specs: [["For", "One 150W or two 100W glass tubes"], ["Cooling capacity", "1400W"], ["Temperature control", "±0.3°C"], ["Set temperature", "5–40°C"], ["Alarms", "Water flow, water temperature, compressor overcurrent"], ["Approvals", "CE, RoHS, REACH"]] },
+  "co2-glass-laser-tube": { specs: [["Wavelength", "10.6 μm"], ["Diameter", "80 mm"], ["Cooling", "Water, 15–25°C"]], version: {
+    C100: [["For", "Hydra 9 Gen1 and Gen2"], ["Rated power", "100W"], ["Max power", "130W"], ["Length", "1450 mm"], ["Net weight", "2.9 kg"]],
+    C130: [["For", "Hydra 13 Gen1 and Gen2"], ["Rated power", "130W"], ["Max power", "150W"], ["Length", "1650 mm"], ["Net weight", "3.3 kg"]],
+    C150: [["For", "Hydra 16 Gen1 and Gen2"], ["Rated power", "150W"], ["Max power", "180W"], ["Length", "1850 mm"], ["Net weight", "3.76 kg"]] } },
+  "co2-rf-metal-laser-tube": { specs: [["For", "OneLaser XRF"], ["Average power", "38W"], ["Max power", "40W"], ["Wavelength", "10.6 μm"], ["Beam quality (M²)", "<1.2"], ["Cooling", "Air or water"], ["Input", "48V DC"], ["Weight", "6.6 kg (air), 6.0 kg (water)"]], note: "Power at the work surface is usually 10–12% lower than at the tube, because of normal losses in the lenses and mirrors." },
+  "25mm-co2-laser-beam-combiner-lens": { specs: [["Diameter", "25 mm"], ["Material", "ZnSe"], ["Wavelength", "10.6 μm"], ["Power", "Up to 500W"]] },
+  "3x-laser-beam-expander": { specs: [["Expansion", "3×"], ["Outer diameter", "25 mm"], ["Thread", "M22 × 0.75"], ["Wavelength", "10.6 μm"]] },
+  "2-inch-focal-lens-laser-engraver": { specs: [["Material", "Gold-plated ZnSe"], ["Diameter", "20 mm"], ["Wavelength", "10.6 μm"], ["Power", "Under 150W"]] },
+  "hydra-focal-lens-tube": { specs: [["Material", "Anodized aluminum"], ["Lens included", "20 mm gold-plated ZnSe"], ["Focal lengths", "1.5″, 2″, 2.5″, 3″, 4″"]] },
+  "magswitch-lens-holder-replacement-kit": { specs: [["Material", "Anodized aluminum"], ["Lenses", "20 mm, 2″ or 2.5″ focal length"], ["Mounting", "Magnetic, no tools"]], needs: ["2-inch-focal-lens-laser-engraver", "The lens is not included."] },
+  "mirror-mounting-bracket-replacement-kit": { specs: [["Mirror", "25 mm, silicon-coated molybdenum"], ["Bracket", "Anodized aluminum"]] },
+  "air-assist-for-laser-engraver-cutter": { specs: [["Switches", "Low pressure to engrave, high to cut, from LightBurn or RDWorks"], ["Input pressure", "72.5–152.3 psi (0.5–1.05 MPa)"], ["Stops the job", "When pressure drops below 0.3 psi"], ["Power", "24V, 15W"], ["Size", "200 × 100 × 75 mm"], ["Hose", "6 mm"]], box: "Control box, dual relay, 6 mm air hose, DB9 cable and connectors, manual", note: "You need your own air compressor." },
+  "onelaser-automatic-conveyor-feeder": { specs: [["For", "OneLaser XRF"], ["Speed", "Up to 300 mm/s"], ["Material width", "4.33–22.05″"], ["Material thickness", "Up to 0.55″"], ["Work area", "Up to 118.1 × 18.5″"], ["Size", "27.1 × 7.8 × 5.4″"], ["Weight", "8.5 kg"]], needs: ["onelaser-x-series-riser-base", "You need the riser base to use the feeder."] },
+  "onelaser-x-series-riser-base": { specs: [["For", "X Series"], ["Pass-through", "Up to 160 mm"], ["Good for", "40 oz tumblers and taller pieces"]] },
+  "filtrabox-micro": { lead: MAKER, specs: [["Airflow", "128 CFM"], ["Noise", "Up to 55 dB"], ["Filters", "Pre-filter, HEPA, carbon"], ["Size", "26″ H × 10″ W × 17″ D"], ["Weight", "75 lbs"], ["Power", "AC 120V"], ...FILTRA], needs: ["micro-filtrabox-replacement-filters", "Filters usually last about 6 months."] },
+  "filtrabox-compact-x": { lead: MAKER, specs: [["Airflow", "235 CFM"], ["Noise", "Up to 50 dB"], ["Filters", "Pre-filter, HEPA, carbon"], ["Size", "29″ H × 15″ W × 21″ D"], ["Weight", "130 lbs"], ["Power", "AC 110V"], ...FILTRA], needs: ["compact-x-filtrabox-replacement-filters", "Filters usually last about 6 months."] },
+  "filtrabox-expand-x-2": { lead: MAKER, specs: [["Airflow", "470 CFM"], ["Noise", "Up to 53 dB"], ["Filters", "Pre-filter, HEPA, carbon"], ["Size", "38″ H × 15″ W × 31″ D"], ["Weight", "225 lbs"], ["Power", "AC 110V"], ...FILTRA], needs: ["expand-x-2-filtrabox-replacement-filters", "Replacement filters are sold separately."] },
+  "filtrabox-expand-x-3": { lead: MAKER, specs: [["Filters", "Pre-filter, HEPA, carbon"], ["Fan", "Raises its power as the filters fill"], ...FILTRA], needs: ["expand-x-3-filtrabox-replacement-filters", "Replacement filters are sold separately."] },
+  "micro-filtrabox-replacement-filters": { lead: FILTERS, works: "For the FiltraBox Micro.", needs: ["filtrabox-micro", ""] },
+  "compact-x-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Compact X units only.", needs: ["filtrabox-compact-x", ""] },
+  "expand-x-2-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-2 units only.", needs: ["filtrabox-expand-x-2", ""] },
+  "expand-x-3-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-3 units only.", needs: ["filtrabox-expand-x-3", ""] },
+  "lightburn-software-pro-license-key": { final: true, works: "Works with every OneLaser machine.", specs: [["Version", "LightBurn Pro"], ["Computers", "Windows and macOS"], ["Controllers", "GCode, DSP (Ruida, Trocen, TopWisdom) and EZCad2 galvo lasers"]], note: "You can also get LightBurn with a new machine." },
+  "engineer-1-on-1-training-support": { final: true, works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["How", "Live video with a OneLaser technician"], ["Covers", "Machine assembly, software setup, troubleshooting"]] },
+};
+/* "Which FiltraBox?": what each unit's page says it suits. */
+export const FILTRA_FOR = {
+  "filtrabox-micro": ["Light duty", "Desktop lasers"],
+  "filtrabox-compact-x": ["Medium duty", "XRF and XT; Hydra 7 and 9 for normal use"],
+  "filtrabox-expand-x-2": ["Heavy duty", "Hydra 7 and 9; Hydra 13 and 16 for normal use"],
+  "filtrabox-expand-x-3": ["Extreme duty", "Any OneLaser machine"],
+};

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, img } from "../lib.js";
+import { byHandle, go, img, monthlyText } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
-import { CLOSER, ENGRAVE, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
+import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
 import { Icon, Link, Price, QtyStepper, usd } from "../components/ui.jsx";
@@ -55,14 +55,18 @@ function Bar({ watch, name, line, button }) {
   );
 }
 
-function Shipping({ free }) {
+/** Shipping and returns. lead: the product's own ship time instead of the store's usual one; final: final sale, and
+    nothing is shipped (software, training). */
+function Shipping({ free, lead, final }) {
   return (
     <ul className="su-notes">
-      <li><Icon name="truck" size={20} /><span><b>{free}</b>{tf(SHIP_TEXT.lower48[1], SHIP_VARS)}</span></li>
-      <li><Icon name="refresh" size={20} /><span>{t(SHOP_COPY.returnsPromise)} <Link href="https://www.1laser.com/policies/refund-policy">{t("Refund Policy")}</Link></span></li>
+      {!final && <li><Icon name="truck" size={20} /><span><b>{free}</b>{lead ? t(lead) : tf(SHIP_TEXT.lower48[1], SHIP_VARS)}</span></li>}
+      <li><Icon name="refresh" size={20} /><span>{final ? t("Final sale: this can't be returned.") : t(SHOP_COPY.returnsPromise)} <Link href="https://www.1laser.com/policies/refund-policy">{t("Refund Policy")}</Link></span></li>
     </ul>
   );
 }
+/* The same monthly estimate as the machine pages, from $1,000. */
+const Monthly = ({ amount }) => (amount >= 1000 ? <p className="su-month">{t("or")} <b>{monthlyText(amount)}</b>{t("/mo for 24 months (est. 15% APR)")}</p> : null);
 
 /** The product's own questions and long description, as written in the store. */
 function More({ children }) {
@@ -111,15 +115,17 @@ function Material({ product }) {
   const total = chosen.reduce((s, [v, n]) => s + v.price * n, 0);
   const ready = packs > 0 && chosen.every(([v]) => v.available) && !busy;
 
-  const commit = async () => {
+  const commit = async (thenCheckout) => {
     setBusy(true);
+    let all = true;
     for (const [v, n] of chosen) { // one after the other: a colour that went in leaves the list, one that did not stays
       const ok = await add(product.handle, v.id, n);
-      if (ok === false || ok === null) break;
+      if (ok === false || ok === null) { all = false; break; }
       if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; });
     }
     if (!many) setQty(1);
     setBusy(false);
+    if (all && thenCheckout === true) go("/checkout");
   };
 
   /* Free shipping: checked in the store's shipping calculator for acrylic only, so only acrylic counts and shows it. */
@@ -128,7 +134,7 @@ function Material({ product }) {
   const more = Math.ceil((FREE_SHIP_OVER - sum) / variant.price);
   const family4 = Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === m.group && byHandle[h]);
   const label = !variant.available && !many ? t("Sold Out") : busy ? t("Adding…") : many && !packs ? t("Pick your colors") : t("Add to Cart");
-  const button = <button type="button" className="buy-now" disabled={!ready} onClick={commit}>{label}{ready && <span className="su-sum">{usd(total)}</span>}</button>;
+  const button = <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{label}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
 
   const table = <table><thead><tr><th scope="col">{t("Job")}</th><th scope="col">{t("Laser speed")}</th><th scope="col">{t("Laser power")}</th></tr></thead><tbody>
                 <tr><th scope="row">{t("Engrave")}<small>{ENGRAVE[2]}</small></th><td>{ENGRAVE[0]}</td><td>{ENGRAVE[1]}</td></tr>
@@ -142,7 +148,7 @@ function Material({ product }) {
         <Stage photos={photos} at={Math.min(at, photos.length - 1)} setAt={setAt} name={`${m.name}, ${variant.title}`} />
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/materials">{t("Materials")}</Link> / <Link to={`/collections/${m.group}`}>{m.group === "acrylic" ? t("Acrylic") : t("Leatherette")}</Link></p>
-          <h1>{m.name}</h1>
+          <h1>{product.title || m.name}</h1>
           <p className="ip-sub"><span>{m.size}</span>{m.thick && <span>{m.thick}</span>}<span>{tf("{n} sheets", { n: m.sheets })}</span></p>
           <p className="su-line">{t(m.line)}</p>
           <p className="su-price"><Price product={product} variant={variant} /><small>{tf("{price} a sheet", { price: usd(variant.price / m.sheets) })}</small></p>
@@ -167,6 +173,7 @@ function Material({ product }) {
             ? packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} onChange={(q) => setPicks((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>
             : <div className="su-qty"><span>{t("Packs")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>}
 
+          {(many || qty > 1) && packs > 0 && <p className="su-total"><span>{tf("{n} packs", { n: packs })}</span><b>{usd(total)}</b></p>}
           <div className="su-add" ref={btn}>{button}</div>
           {m.group === "acrylic" && <div className="su-free">
             <p>{more > 0 ? (more === 1 ? t("Add 1 more pack and it all ships free.") : tf("Add {n} more packs and it all ships free.", { n: more })) : t("Your acrylic ships free.")}</p>
@@ -232,9 +239,13 @@ function Accessory({ product }) {
   const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...product.images].filter(Boolean))];
   const fit = fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
-  const commit = async () => { setBusy(true); await add(product.handle, variant.id, qty); setQty(1); setBusy(false); };
+  const a = ACCESSORIES[product.handle] || {};
+  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty); setQty(1); setBusy(false); if (ok !== false && ok !== null && thenCheckout === true) go("/checkout"); };
   const ready = variant.available && !busy;
-  const button = <button type="button" className="buy-now" disabled={!ready} onClick={commit}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}{ready && <span className="su-sum">{usd(variant.price * qty)}</span>}</button>;
+  const button = <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
+  const specs = [...(a.specs || []), ...(Object.entries(a.version || {}).find(([k]) => variant.title?.startsWith(k))?.[1] || [])];
+  const need = a.needs && byHandle[a.needs[0]];
+  const filtra = FILTRA_FOR[product.handle] ? Object.keys(FILTRA_FOR).filter((h) => byHandle[h]) : [];
   const others = r ? Object.keys(ROTARIES).filter((h) => byHandle[h]) : [];
   const multi = product.handle === "multi-function-rotary-axis-57-motor";
 
@@ -244,17 +255,19 @@ function Accessory({ product }) {
         <Stage photos={photos} at={Math.min(at, photos.length - 1)} setAt={setAt} name={name} />
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/accessories">{t("Accessories")}</Link>{r && <> / <Link to="/collections/rotary">{t("Rotary attachments")}</Link></>}</p>
-          <h1>{name}</h1>
+          <h1>{product.title || name}</h1>
           <p className="su-line">{t(r?.line || product.tagline)}</p>
           <p className="su-price"><Price product={product} variant={variant} /></p>
+          <Monthly amount={variant.price * qty} />
 
+          {a.works ? <p className="su-fit info"><Icon name="check" size={20} /><span>{t(a.works)}{need && !a.needs[1] && <> <Link to={pageOf(need.handle)}>{tf("See the {name}", { name: need.name })}</Link></>}</span></p> : <>
           <div className="ip-label"><span>{t("Which machine do you have?")}</span></div>
           <div className="su-types" role="group" aria-label={t("Which machine do you have?")}>{MACHINE_FITS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === machine} className={k === machine ? "on" : ""} onClick={() => { setMachine(k === machine ? "" : k); setPicked(null); }}>{t(l)}</button>)}</div>
           <div aria-live="polite">{fit && <p className={`su-fit ${fit}`}><Icon name={fit === "yes" ? "check" : fit === "no" ? "close" : "help"} size={20} /><span>
             {fit === "yes" ? tf("Fits your {machine}.", { machine: t(label) }) : fit === "no" ? tf("Doesn't fit {machine}.", { machine: t(label) }) : tf("We're not sure about {machine}. Ask us before you order.", { machine: t(label) })}
             {fit === "no" && machine === "vertigo" && r && ` ${t("VertiGo already has a rotary built in.")}`}
             {fit !== "yes" && <> <Link to="/pages/sales-consultation">{t("Ask an expert")}</Link></>}
-          </span></p>}</div>
+          </span></p>}</div></>}
 
           {product.variants.length > 1 && <>
             <div className="ip-label"><span>{t(product.optionName || "Version")}</span></div>
@@ -262,8 +275,9 @@ function Accessory({ product }) {
           </>}
 
           <div className="su-qty"><span>{t("Quantity")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>
+          {qty > 1 && <p className="su-total"><span>{tf("Quantity {n}", { n: qty })}</span><b>{usd(variant.price * qty)}</b></p>}
           <div className="su-add" ref={btn}>{button}</div>
-          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} />
+          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />
         </div>
       </section>
 
@@ -280,6 +294,32 @@ function Accessory({ product }) {
           {multi && <section className="su-sec">
             <h2>{t("Details")}</h2>
             <dl className="su-dl">{ROTARY_SPECS.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}</dl>
+          </section>}
+          {specs.length > 0 && <section className="su-sec">
+            <h2>{t("Details")}</h2>
+            <dl className="su-dl">{specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}{a.box && <div><dt>{t("In the box")}</dt><dd>{t(a.box)}</dd></div>}</dl>
+            {a.note && <p className="su-note">{t(a.note)}</p>}
+          </section>}
+          {need && a.needs[1] && <section className="su-sec">
+            <h2>{t("Goes with it")}</h2>
+            <Link to={pageOf(need.handle)} className="su-need"><img src={img(need.images[0], 240)} alt="" loading="lazy" /><span><b>{need.name}</b><small>{t(a.needs[1])}</small></span><em>{usd(need.price)}</em></Link>
+          </section>}
+          {a.video && <section className="su-sec">
+            <h2>{t("See it at work")}</h2>
+            <ul className="su-video">{a.video.map(([title, src, poster]) => <li key={src}><video src={src} poster={poster} controls playsInline preload="none" aria-label={title} /></li>)}</ul>
+            <p className="su-note">{tf("Videos by {name}", { name: "@makingathome" })}</p>
+          </section>}
+          {filtra.length > 1 && <section className="su-sec">
+            <h2>{t("Which FiltraBox is right for you?")}</h2>
+            <ul className="su-rot four">{filtra.map((h) => {
+              const p = byHandle[h], here = h === product.handle, row = (k) => ACCESSORIES[h].specs.find((r) => r[0] === k)?.[1];
+              return <li key={h} className={here ? "here" : ""}>
+                <Link to={pageOf(h)} className="su-rot-pic" tabIndex={-1} aria-hidden="true"><img src={img(p.images[0], 400)} alt="" loading="lazy" /></Link>
+                <h3>{here ? p.name.split(" – ")[0] : <Link to={pageOf(h)}>{p.name.split(" – ")[0]}</Link>}</h3>
+                <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{usd(p.price)}</p>
+                <dl><div><dt>{t("Use")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{t(row("Noise"))}</dd></div>}</dl>
+              </li>;
+            })}</ul>
           </section>}
           {others.length > 1 && <section className="su-sec">
             <h2>{t("Which rotary is right for you?")}</h2>

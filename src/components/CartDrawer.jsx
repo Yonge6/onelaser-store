@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { t, tf } from "../i18n.js";
+import { go, img, isTopDialog, lockScroll, useFocusTrap } from "../lib.js";
+import { dialogOpen } from "../dialogs.js";
+import { useCart } from "../cart.jsx";
+import { SHOP, layer } from "../shopify/shop.js";
+import { Icon, usd } from "./ui.jsx";
+
+/* The cart sliding in from the right after "Add to Cart" on the redesign's own pages, as the old theme's drawer does on
+   machine pages. It opens on "os26:cart-added" (shopify/cart.js once the store has the item; cart.jsx in the preview),
+   unless another popup of ours is open: then the small "Added" message answers instead (shopify/cart.js). In the store
+   it lists what /cart.js holds; in the preview the demo cart. Buying itself happens on the store's cart and checkout. */
+const fromStore = (cart) => ({
+  count: cart.item_count,
+  subtotal: cart.items_subtotal_price / 100,
+  items: (cart.items || []).map((i) => ({ key: i.key, name: i.product_title, option: i.variant_title, qty: i.quantity, total: i.final_line_price / 100, pic: i.image })),
+});
+
+export default function CartDrawer() {
+  const local = useCart();
+  const [open, setOpen] = useState(false);
+  const [cart, setCart] = useState(null);
+  const box = useRef(null);
+  useEffect(() => {
+    window.__os26Drawer = true; // shopify/cart.js: the drawer answers an add, no message needed
+    const on = async (e) => {
+      if (dialogOpen() && !box.current) return;
+      if (SHOP) {
+        const c = e.detail?.cart?.items ? e.detail.cart : await fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (!c) return;
+        setCart(fromStore(c));
+      }
+      setOpen(true);
+    };
+    document.addEventListener("os26:cart-added", on);
+    return () => { window.__os26Drawer = false; document.removeEventListener("os26:cart-added", on); };
+  }, []);
+  useFocusTrap(box, open);
+  useEffect(() => {
+    if (!open) return undefined;
+    const unlock = lockScroll();
+    const esc = (e) => e.key === "Escape" && isTopDialog(box.current) && setOpen(false);
+    window.addEventListener("keydown", esc);
+    return () => { unlock(); window.removeEventListener("keydown", esc); };
+  }, [open]);
+  if (!open) return null;
+  const shown = SHOP ? cart : { count: local.count, subtotal: local.subtotal, items: local.items.map((i) => ({ key: i.variantId, name: i.product.name, option: i.variant.title, qty: i.qty, total: i.total, pic: i.variant.image || i.product.images[0] })).reverse() };
+  if (!shown) return null;
+  return createPortal(
+    <div className="cd-wrap" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+      <aside ref={box} className="cd" role="dialog" aria-modal="true" aria-label={t("Your cart")}>
+        <div className="cd-head">
+          <p><Icon name="check" size={20} />{t("Added to your cart.")}</p>
+          <button type="button" className="cd-x" aria-label={t("Close")} onClick={() => setOpen(false)}><Icon name="close" size={22} /></button>
+        </div>
+        <ul className="cd-list">
+          {shown.items.map((i) => (
+            <li key={i.key}>
+              {i.pic ? <img src={img(i.pic, 160)} alt="" /> : <span />}
+              <div><b>{i.name}</b>{i.option && i.option !== "Default Title" && <small>{i.option}</small>}<small>{tf("Qty {n}", { n: i.qty })}</small></div>
+              <em>{usd(i.total)}</em>
+            </li>
+          ))}
+        </ul>
+        <div className="cd-foot">
+          <p className="cd-sum"><span>{shown.count === 1 ? t("Subtotal (1 item)") : tf("Subtotal ({n} items)", { n: shown.count })}</span><b>{usd(shown.subtotal)}</b></p>
+          <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>
+          <div className="cd-btns">
+            <button type="button" className="buy" onClick={() => go("/cart")}>{t("View cart")}</button>
+            <button type="button" className="buy-now" onClick={() => go("/checkout")}>{t("Checkout")}</button>
+          </div>
+          <button type="button" className="cd-more" onClick={() => setOpen(false)}>{t("Keep shopping")}</button>
+        </div>
+      </aside>
+    </div>,
+    layer(),
+  );
+}

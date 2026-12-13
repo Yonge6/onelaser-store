@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { shopData, toast } from "./shop.js";
 import { langReady, t } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
+import { dialogOpen } from "../dialogs.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
    store's own page. */
@@ -104,7 +105,8 @@ function settle() {
 }
 const onCartPage = () => typeof location !== "undefined" && /(^|\/)cart\/?$/.test(location.pathname || "");
 const landed = (handle, variantId, qty, cart) => {
-  if (!oldDrawerAnswers()) toast(t("Added to your cart."), [t("View cart"), "/cart"]); // on an old page the theme's cart drawer slides in instead (oldtheme.js)
+  /* On an old page the theme's cart drawer slides in instead (oldtheme.js); on the redesign's pages ours does (CartDrawer.jsx), unless a popup of ours is open. */
+  if (!oldDrawerAnswers() && !(window.__os26Drawer && !dialogOpen())) toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 };

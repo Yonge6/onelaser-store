@@ -36,6 +36,16 @@ scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(
 const SIZE = /^[\d.,\/″×() a-z%]+$|^\d+ (mm\/s|DPI)$/;
 scanExports(path.join(root, "src/data/supplies.js"), ["MATERIALS", "FAMILIES", "ROTARIES", "MODES", "ROTARY_SPECS", "CLOSER"]).forEach((k) => { if (!SIZE.test(k)) keys.add(k); });
 for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href)).MATERIALS)) for (const k of ["short", "made", "back", "finish", "line", "uses", "tip"]) if (v[k]) keys.add(v[k]);
+{ // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
+  const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
+  const worded = (v) => /\b[a-z]{3,}\b/.test(v);
+  for (const a of Object.values(sup.ACCESSORIES)) {
+    for (const k of ["lead", "works", "note", "box"]) if (a[k]) keys.add(a[k]);
+    if (a.needs?.[1]) keys.add(a.needs[1]);
+    for (const [k, v] of [...(a.specs || []), ...Object.values(a.version || {}).flat()]) { keys.add(k); if (worded(v)) keys.add(v); }
+  }
+  Object.values(sup.FILTRA_FOR).flat().forEach((k) => keys.add(k));
+}
 // "Compare models" (src/data/compare.js): the row and group names, and every spec value made of words (SPEC_WORDS).
 // A value with an ordinary lowercase word that is not in SPEC_WORDS would show in English on every page: refuse it.
 {

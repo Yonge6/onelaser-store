@@ -99,6 +99,8 @@
   6. 多功能旋转轴没有实际使用的照片（图库里的使用照拍的都是 PiBurn）：请团队拍装在机器里夹杯子、夹戒指、滚长物件各一张，再加成品。
   7. 材料页“What you can make”和雕刻对比图裁自商品现有的介绍图（看着是做图软件或 AI 生成的，不是实拍），有实拍后换掉。4 款亚克力和 4 款皮革都已裁好。
   8. Carbon Fiber 和 Metallic 皮革的厚度：商品图上写 1.5mm，商品文字没写，请团队确认后补进规格；这两款和 No-Foam 也没有切割参数。
+  10. 配件页按商品自己的文字显示发货时间：PiBurn Grip Lite 约 2–3 周、PiBurn V 1–3 周、FiltraBox 厂家直发 3–5 周、滤芯 1–3 周。PiBurn Grip 商品页写“1–3 个工作日发货”，和发货政策的“2–4 个工作日处理”不一致，新页先按政策显示，请团队定一个。PiBurn OMNI、Galvo Grip 没写，按政策显示。
+  11. 配件页的规格只取自商品文字和现有模板的规格表（PiBurn 重量、尺寸）。OneLaser 冷水机的参数表是一张图，新页没抄；FiltraBox Expand X-3 没写风量、尺寸和重量。培训和 LightBurn 按退款政策显示“售出不退”。
   9. Heritage 和 No-Foam 的“Available Colors”介绍图写了店里没有的颜色名（Maroon、Indigo、Seafoam Green 等），请团队改图；闪粉亚克力的颜色图也写了店里没有的名字（Royal Blue、Dark Purple、Lime Green，店里叫 Blue、Purple、Green），镜面亚克力的写着“and more”，其实只有 3 色，这两张新页也没放；No-Foam 的“Perfect For”图里有整条皮带、Metallic 的有整件皮夹克，12″×20″ 的板做不出来，新页没放。
 
 ## 四、上线前在草稿店实际走一遍

@@ -6,7 +6,7 @@ import Home, { TrustDialog } from "./pages/Home.jsx";
 import Collection from "./pages/Collection.jsx";
 import Product from "./pages/Product.jsx";
 import Supply from "./pages/Supply.jsx";
-import { MATERIALS, ROTARIES } from "./data/supplies.js";
+import { ACCESSORIES, MATERIALS, ROTARIES } from "./data/supplies.js";
 import Cart from "./pages/Cart.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import Compare from "./pages/Compare.jsx";
@@ -15,6 +15,7 @@ import { PolicyBody } from "./components/Terms.jsx";
 import Finance from "./pages/Finance.jsx";
 import Assistant from "./components/Assistant.jsx";
 import FinderFlow from "./components/FinderFlow.jsx";
+import CartDrawer from "./components/CartDrawer.jsx";
 import { byHandle } from "./lib.js";
 import { Component, lazy, Suspense, useEffect, useState } from "react";
 import { t } from "./i18n.js";
@@ -58,7 +59,7 @@ function SaleEnded() {
 function Page({ path, query }) {
   const [, section, handle] = path.split("/");
   if (section === "collections" && handle) return <Collection key={handle} handle={handle} />;
-  if (section === "products" && (MATERIALS[handle] || ROTARIES[handle])) return <Supply handle={handle} />; // the new material and accessory pages
+  if (section === "products" && (MATERIALS[handle] || ROTARIES[handle] || ACCESSORIES[handle])) return <Supply handle={handle} />; // the new material and accessory pages
   if (section === "products" && handle) return <Product handle={handle} />;
   if (section === "search") return <Collection key={`s-${query.get("q")}`} search={query.get("q") || ""} />;
   if (section === "compare") return <Compare />;
@@ -114,6 +115,7 @@ export default function App() {
           <main key={`main-${lang}`}><Page path={path} query={query} /></main>
           <Footer key={`footer-${lang}`} />
           <Popup path={path} />
+          {path !== "/cart" && <CartDrawer />}
           {/* Shopping assistant while people are choosing (home, product, collection, search, compare).
               Left out of the single-goal pages: booking, financing, cart and checkout. */}
           {/^\/($|products\/|collections\/|search|compare)/.test(path) && <Assistant key={path.split("/")[2] || "site"} product={path.startsWith("/products/") ? byHandle[path.split("/")[2]] : null} />}

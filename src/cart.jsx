@@ -41,6 +41,7 @@ function LocalCartProvider({ children }) {
         const hit = prev.find((l) => l.variantId === variantId);
         return hit ? prev.map((l) => (l === hit ? { ...l, qty: l.qty + qty, off: false } : l)) : [...prev, { handle, variantId, qty }];
       });
+      setTimeout(() => document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty } }))); // CartDrawer.jsx, after the new line is in
     };
     const toggle = (variantId) => setLines((prev) => prev.map((l) => (l.variantId === variantId ? { ...l, off: !l.off } : l)));
     const toggleAll = (on) => setLines((prev) => prev.map((l) => ({ ...l, off: !on })));
