@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
 import { asset, byHandle, go, img, openPopup, products, frontImg } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
+import { fitHeader } from "./fitHeader.js";
 import { SHOP, cur } from "../shopify/shop.js";
 import { openOldCart } from "../shopify/oldtheme.js";
 import ShopNews from "../shopify/ShopNews.jsx";
@@ -90,6 +91,25 @@ export function Header({ path }) {
     e.preventDefault();
     if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
   };
+  /* The bar is tightened by measuring, not by screen width (fitHeader.js): after every drawing whose words or width
+     differ from the last one measured, when the window changes size, and once the web font has arrived. */
+  const barRef = useRef(null);
+  const fitted = useRef("");
+  const fit = (again) => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const now = `${bar.clientWidth}|${bar.textContent}`;
+    if (!again && now === fitted.current) return;
+    fitted.current = now;
+    fitHeader(bar);
+  };
+  useLayoutEffect(() => { fit(); });
+  useEffect(() => {
+    const again = () => fit(true);
+    window.addEventListener("resize", again);
+    document.fonts?.ready?.then(again);
+    return () => window.removeEventListener("resize", again);
+  }, []);
   return (
     <>
       <header className={`site-header${overlay ? " overlay" : ""}`} onMouseLeave={() => { setOpen(null); setHover(false); }}>
@@ -103,7 +123,7 @@ export function Header({ path }) {
             <button type="button" className="promo-bar-close" aria-label={t("Close")} tabIndex={top ? 0 : -1} onClick={closePromo}><Icon name="close" size={16} /></button>
           </div>
         )}
-        <div className="site-header-bar" onMouseEnter={() => setHover(true)}>
+        <div className="site-header-bar" ref={barRef} onMouseEnter={() => setHover(true)}>
           <button type="button" className="icon-btn only-mobile" aria-label={t("Menu")} onClick={() => setMobile(true)}><Icon name="menu" /></button>
           <Link to="/" className="brand" aria-label={t("OneLaser Store home")}><img src={asset(overlay ? "onelaser-logo-red-white.svg" : "onelaser-logo-transparent.svg")} alt="OneLaser" /></Link>
           <nav className="site-nav" aria-label={t("Primary")}>
@@ -114,7 +134,7 @@ export function Header({ path }) {
           <div className="site-actions">
             <button type="button" className="finder-pill" onClick={openFinder} aria-label={t("Find my machine")}><Icon name="sparkle" size={16} /><span>{t("Find my machine")}</span></button>
             <Link href={`tel:${contact.tel}`} className="header-phone" aria-label={tf("Call {phone}", { phone: contact.phone })}><Icon name="phone" size={18} /><span>{contact.phone}</span></Link>
-            <Link to="/pages/sales-consultation" className="store-btn" onClick={toBooking}><Icon name="calendar" size={16} /><span>{t("Book a free call")}</span></Link>
+            <Link to="/pages/sales-consultation" className="store-btn" aria-label={t("Book a free call")} onClick={toBooking}><Icon name="calendar" size={16} /><span>{t("Book a free call")}</span></Link>
             <button type="button" className="icon-btn" aria-label={t("Search")} onClick={() => setSearch((s) => !s)}><Icon name="search" size={22} /></button>
             <Link href="https://www.1laser.com/account/login" className="icon-btn hide-mobile" aria-label={t("Account")}><Icon name="user" size={22} /></Link>
             <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`} onClick={SHOP ? openOldCart : undefined}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>

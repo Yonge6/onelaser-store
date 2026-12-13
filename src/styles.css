@@ -144,7 +144,7 @@ ul { list-style: none; }
 .search-field input { flex: 1; border: 0; background: none; height: 44px; outline: none; }
 .search-hits li a { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
 .search-hits img { width: 56px; height: 56px; object-fit: contain; background: var(--tile); border-radius: 4px; }
-.drawer-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.45); }
+.drawer-scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.45); } /* above the floating assistant button (.ai-pill, 60), which would cover the language row */
 .drawer { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; animation: drawer-in .25s ease; }
 @keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } }
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid #ececf0; }
@@ -171,11 +171,15 @@ ul { list-style: none; }
 .mnav-links { display: grid; padding: 4px 0 10px; }
 .mnav-links a { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 4px 0 12px; font-size: 16px; line-height: 24px; color: #3f3f46; border-bottom: 1px solid #f1f1f4; }
 .mnav-links a svg { color: #c4c4cc; }
-.drawer-foot { flex: none; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #ececf0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; align-items: center; }
-.drawer-foot .store-btn { width: auto; height: 48px; margin: 0; padding: 0 16px; justify-content: center; font-size: 16px; order: 0; }
+/* The foot's buttons share a row only while their words fit (German and Spanish are much longer): finder on its own
+   row, then "book a call" beside the phone number, which drops below when there is no room. */
+.drawer-foot { flex: none; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #ececf0; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.drawer-foot .finder-pill.wide { flex: 1 1 100%; margin: 0; }
+.drawer-foot .store-btn { flex: 1 1 auto; width: auto; height: 48px; margin: 0; padding: 0 16px; justify-content: center; font-size: 16px; order: 0; }
+.drawer-foot .drawer-phone { flex: 0 0 auto; }
 .drawer-foot .store-btn svg, .drawer-foot .store-btn span { display: inline-block; }
 .drawer-phone { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px; border-radius: 50px; box-shadow: inset 0 0 0 1px #dfe2e8; font-size: 14px; font-weight: 500; color: #1d1d1f; white-space: nowrap; } .drawer-phone svg { color: var(--brand); }
-.drawer-foot .drawer-lang { grid-column: 1 / -1; border: 0; } .drawer-foot .drawer-lang summary { padding: 8px 4px; }
+.drawer-foot .drawer-lang { flex: 1 1 100%; border: 0; } .drawer-foot .drawer-lang summary { padding: 8px 4px; }
 .drawer-foot .drawer-lang > button { padding: 8px 4px 8px 34px; }
 
 /* Language selector: globe icon in the bar, list drops down on hover, focus or click */
@@ -5003,6 +5007,30 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 @media (max-width: 1180px) { .site-actions .finder-pill:not(.wide) { width: 36px; padding: 0; justify-content: center; } .site-actions .finder-pill span { display: none; } .site-actions { gap: 8px; } }
 @media (max-width: 1023px) { .site-nav a { padding: 0 6px; font-size: 14px; } }
 @media (max-width: 1000px) { .site-actions .header-phone { display: none; } .site-header-bar > .brand { margin-right: 12px; } } @media (max-width: 1400px) and (min-width: 1361px) { .site-nav a { padding: 0 10px; } }
+/* The screen-width rules above only know the English words without a campaign. Longer words (German, Spanish, French)
+   or one more menu item need to give way earlier, so components/fitHeader.js measures the bar and sets data-fit to the
+   first step that fits (1–5, each on top of the one before). scripts/check-header-fit.mjs: every step has a rule here.
+   No step may be looser than a screen-width rule above (step 1 only exists where those have not tightened yet). */
+@media (min-width: 1181px) {
+  .site-header-bar[data-fit] .site-nav a { padding: 0 8px; }
+  .site-header-bar[data-fit] > .brand { margin-right: 20px; }
+  .site-header-bar[data-fit] .store-btn { margin-right: 8px; }
+}
+@media (min-width: 861px) {
+  .site-header-bar:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .store-btn span { display: none; }
+  .site-header-bar:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) .store-btn { padding: 0 10px; margin-right: 6px; }
+  .site-header-bar:is([data-fit="3"], [data-fit="4"], [data-fit="5"]) .site-actions .finder-pill { width: 36px; padding: 0; justify-content: center; }
+  .site-header-bar:is([data-fit="3"], [data-fit="4"], [data-fit="5"]) .site-actions .finder-pill span { display: none; }
+  .site-header-bar:is([data-fit="4"], [data-fit="5"]) { padding: 0 16px; }
+  .site-header-bar:is([data-fit="4"], [data-fit="5"]) .site-nav a { padding: 0 6px; }
+  .site-header-bar:is([data-fit="4"], [data-fit="5"]) > .brand { margin-right: 12px; }
+  .site-header-bar:is([data-fit="4"], [data-fit="5"]) .site-actions { gap: 6px; }
+  .site-header-bar:is([data-fit="4"], [data-fit="5"]) .site-actions .header-phone { margin: 0; }
+  .site-header-bar[data-fit="5"] .site-nav { display: none; }
+  .site-header-bar[data-fit="5"] .only-mobile { display: inline-grid !important; }
+  .site-header-bar[data-fit="5"] > .brand { margin-left: 8px; }
+  .drawer { inset: 0 auto 0 0; width: min(100%, 420px); } /* the menu button's drawer on a wide screen (step 5): a side panel, not the whole screen */
+}
 .ff-monthly a { color: var(--accent-ink); font-weight: 600; }
 
 /* Owner reviews dialog: where the headline average comes from, one row per reviewed machine, each linked to its reviews */

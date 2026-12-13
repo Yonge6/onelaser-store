@@ -94,7 +94,12 @@ const bySale = (a, b) => `{%- assign os26_now = 'now' | date: '%s' | plus: 0 -%}
 /* The promo bar can be closed for the visit: hide it at once in that case, and reserve its room otherwise. */
 const promoState = `<script>(function(c){try{if(sessionStorage.getItem('onelaser-promo-closed')==='1'){c.add('os26-nopromo');return}}catch(e){}c.add('has-promo')})(document.documentElement.classList)</script>`;
 const snip = (name, body) => { const text = NOTE + body; if (Buffer.byteLength(text) > 250000) throw new Error(`theme build: snippets/${name}.liquid is ${Buffer.byteLength(text)} bytes; Shopify allows 256 KB per file. Split the drawing into two snippets.`); writeFileSync(`shopify-theme/snippets/${name}.liquid`, text); };
-snip("os26-pre-header", `{%- if home -%}\n${bySale(promoState + liquid(during.headerHome), liquid(after.headerHome))}{%- else -%}\n${bySale(promoState + liquid(during.header), liquid(after.header))}{%- endif -%}\n`);
+/* The drawn header is tightened to its words and the screen at once, by the same code the page script uses
+   (src/components/fitHeader.js), so no button sticks out of the bar while the script is still loading. */
+const fitSrc = readFileSync("src/components/fitHeader.js", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^export /gm, "").replace(/\s*\n\s*/g, "\n").trim();
+if (/\b(import|export)\b|<\/|\{\{|\{%/.test(fitSrc)) throw new Error("theme build: src/components/fitHeader.js must stay plain (no import, no other export form, no '</', no Liquid marks): it is also written into snippets/os26-pre-header.liquid as a script.");
+const fitNow = `<script>(function(){${fitSrc}\nvar bar=document.querySelector("#os26-header .site-header-bar");if(bar)fitHeader(bar)})()</script>`;
+snip("os26-pre-header", `{%- if home -%}\n${bySale(promoState + liquid(during.headerHome), liquid(after.headerHome))}{%- else -%}\n${bySale(promoState + liquid(during.header), liquid(after.header))}{%- endif -%}\n${fitNow}\n`);
 snip("os26-pre-home-sale", liquid(during.home));
 snip("os26-pre-home-regular", liquid(after.home));
 snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
