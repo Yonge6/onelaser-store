@@ -75,7 +75,7 @@ function More({ children }) {
     <>
       {children}
       {faq.length > 0 && <section className="su-sec"><h2>{t("Common questions")}</h2><div className="su-faq">{faq.map((f) => <details key={f.q}><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}</div></section>}
-      {desc && <section className="su-sec"><details className="su-desc"><summary>{t("Full description")}<Icon name="chevron" size={18} /></summary><div dangerouslySetInnerHTML={{ __html: desc }} /></details></section>}
+      {desc && <section className="su-sec"><details className="su-desc"><summary>{t("Full description")}<Icon name="chevron" size={18} /></summary><div dangerouslySetInnerHTML={{ __html: desc.replace(/<img(?![^>]*\ssrc=)[^>]*>/gi, "") }} /></details></section>}
     </>
   );
 }
