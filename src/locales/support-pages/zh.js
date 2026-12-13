@@ -70,7 +70,7 @@ export default {
   "Stand out and you may get VIP invites to our maker events, workshops and product launches.": "表现突出的话，可能收到创客活动、工作坊和新品发布会的 VIP 邀请。",
   "Become a OneLaser Pioneer": "成为 OneLaser Pioneer",
   "Be recognized as an early voice of the OneLaser community and inspire newer makers.": "作为 OneLaser 社区的早期代表被大家认识，带动更多新创客。",
-  "OneLaser Testimonials": "OneLaser 用户故事",
+  "OneLaser Testimonials": "OneLaser 用户评价",
   "See how makers, from hobbyists to small business owners, put their OneLaser to work. Have a story of your own? Share it for a chance to be featured.": "看看爱好者和小店主怎么用 OneLaser 干活。你也有故事？分享出来，有机会被我们报道。",
   "Watch the series on YouTube": "去 YouTube 看整个系列",
   "Behind The Maker series": "Behind The Maker 系列",

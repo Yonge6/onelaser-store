@@ -23,7 +23,8 @@
 .sup-way-ico { grid-row: 1 / span 3; }
 .sup-ways h2 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
 .sup-ways p { font-size: 14px; line-height: 20px; color: var(--muted); }
-.sup-way-go { justify-self: start; margin-top: 8px; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--title); overflow-wrap: anywhere; }
+/* padding makes the phone number and mailboxes a full-size touch target (44px) without moving them */
+.sup-way-go { justify-self: start; margin: 0 0 -8px; padding: 8px 0; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--title); overflow-wrap: anywhere; }
 .sup-way-go:hover { color: var(--brand); }
 
 .sup-contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
@@ -55,7 +56,7 @@
 .sup-more li:last-child { border-bottom: 0; }
 .sup-more h3 { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--title); }
 .sup-more p { font-size: 14px; line-height: 20px; color: var(--muted); }
-.sup-more a { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-ink); overflow-wrap: anywhere; }
+.sup-more a { display: inline-flex; align-items: center; gap: 4px; margin: -6px 0 -12px; padding: 12px 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-ink); overflow-wrap: anywhere; }
 .sup-more a:hover { text-decoration: underline; }
 
 /* ---------- community ---------- */
@@ -101,12 +102,18 @@
 .sup-why h3 { margin-top: 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
 .sup-why p { font-size: 14px; line-height: 20px; color: var(--muted); }
 .sup-share { scroll-margin-top: 120px; }
-.sup-stories { padding-bottom: 24px; }
+/* the story form under it is a centred column of the form app's own: its introduction is centred with it */
+.sup .sup-share { text-align: center; }
+.sup-share .sup-sub { margin-left: auto; margin-right: auto; }
+/* the form follows directly (".sup" twice: also on phones, where ".sup" sets its own bottom room) */
+.sup.sup-stories { padding-bottom: 24px; }
 .sup-form-slot { margin-top: 24px; padding: 48px 24px; border: 1px dashed #b8bcc2; border-radius: 16px; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
 /* The story form is the store's own form app, printed by the theme right under the page (templates/page.os26-stories.json):
    same column as the text above it. */
 .tt_os26-stories #MainContent > .shopify-section ~ .shopify-section { max-width: 1248px; margin: 0 auto; padding: 0 24px 80px; }
-.tt_os26-stories #MainContent > .shopify-section ~ .shopify-section .globo-formbuilder { max-width: 860px; margin-left: 0; }
+.tt_os26-stories #MainContent > .shopify-section ~ .shopify-section .globo-formbuilder { max-width: 860px; margin: 0 auto; }
+/* the form's own title says the same as the heading above it ("Share your story"): shown once */
+.tt_os26-stories #MainContent .globo-formbuilder .g-container > .header { display: none; }
 
 @media (max-width: 1180px) {
   .sup-hero-split { gap: 32px; }
@@ -128,7 +135,7 @@
   .sup-ways { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 24px; }
   .sup-ways li { grid-template-columns: 44px minmax(0, 1fr); padding: 16px; }
   .sup-way-ico { grid-row: 1 / span 3; margin-bottom: 0; }
-  .sup-way-go { margin-top: 4px; font-size: 18px; line-height: 26px; }
+  .sup-way-go { padding: 9px 0; font-size: 18px; line-height: 26px; }
   .sup-contact-grid { grid-template-columns: minmax(0, 1fr); }
   .sup .sup-contact-grid { padding-top: 32px; }
   .sup-form { padding: 24px 16px; border-radius: 16px; }
