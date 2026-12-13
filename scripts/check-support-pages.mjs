@@ -46,7 +46,13 @@ if (MESSAGE_HOOK !== LIVE_HOOK) fails.push("MESSAGE_HOOK (src/data/supportPages.
 if (JSON.stringify(TOPICS) !== JSON.stringify(LIVE_TOPICS)) fails.push("TOPICS (src/data/supportPages.js) differ from the live form's topics (the team's inbox rules read them in English)");
 const form = readFileSync("src/pages/Contact.jsx", "utf8");
 for (const f of FIELDS) if (!form.includes(`body.append("${f}"`)) fails.push(`src/pages/Contact.jsx no longer sends the field "${f}" the live form sends`);
-if (!/SHOP \? fetch\(MESSAGE_HOOK, \{ method: "POST", mode: "no-cors", body \}\)/.test(form)) fails.push("src/pages/Contact.jsx must post to MESSAGE_HOOK only in the store (SHOP ? fetch(MESSAGE_HOOK, …)): the design preview sends nothing");
+if (!/SHOP \? fetch\(MESSAGE_HOOK, \{ method: "POST", body \}\)\.then\(received\)/.test(form)) fails.push("src/pages/Contact.jsx must post to MESSAGE_HOOK only in the store, and read the answer (SHOP ? fetch(MESSAGE_HOOK, { method: \"POST\", body }).then(received)): the design preview sends nothing");
+/* Two review findings of 2026-12-13, kept from coming back. */
+if (form.includes("no-cors")) fails.push('src/pages/Contact.jsx: do not send with mode "no-cors": the answer cannot be read then, and a refused message would be shown as sent. Leave the mode out and check res.ok');
+if (!/const received = \(res\) => \{ if \(!res\.ok\) throw/.test(form)) fails.push("src/pages/Contact.jsx: `received` must throw when the answer is not ok, so the form keeps what was typed and shows the failure");
+const drawnForm = /<form[^>]*id="send-message"[\s\S]*?<\/form>/.exec(readFileSync("shopify-theme/snippets/os26-pre-contact.liquid", "utf8"))?.[0] || "";
+if (!/<form[^>]*method="post"/.test(drawnForm)) fails.push('contact page as drawn ahead of time: the message form needs method="post" (src/pages/Contact.jsx), or a browser sending it before the script loads puts the name, email and message into the address');
+if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawnForm) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawnForm)) fails.push("contact page as drawn ahead of time: the send button must be off until the script is in charge (`disabled={!ready || …}` in src/pages/Contact.jsx)");
 const tpl = readFileSync("shopify-theme/templates/page.os26-stories.json", "utf8");
 if (!tpl.includes("powerful-form-builder") || !tpl.includes('data-id=\\"OTU0OTY=\\"')) fails.push("templates/page.os26-stories.json lost the store's story form (the form app's block with data-id OTU0OTY=)");
 

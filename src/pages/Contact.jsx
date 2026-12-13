@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { t } from "../i18n.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { SHOP } from "../shopify/shop.js";
@@ -12,9 +12,15 @@ import { Crumb, External } from "./supportParts.jsx";
 
 const topicName = { "Sales question": () => t("Sales question"), "Quote request": () => t("Quote request"), "Order or shipping": () => t("Order or shipping"), "Technical support": () => t("Technical support"), Other: () => t("Other") };
 
+const received = (res) => { if (!res.ok) throw new Error(`message not received: ${res.status}`); };
+
 function MessageForm() {
   const [state, setState] = useState({ kind: "", text: "" }); // kind: "" | "busy" | "ok" | "bad"
   const [sms, setSms] = useState(false);
+  /* Until this script is in charge the button is off (also in the page as drawn ahead of time): a browser that sent
+     the form on its own would put the name, email and message into the address. */
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const send = (e) => {
     e.preventDefault();
     const f = e.currentTarget;
@@ -26,13 +32,15 @@ function MessageForm() {
     body.append("consent_text", sms ? smsConsentText : "");
     body.append("page_url", window.location.href.split("#")[0]); body.append("website", f.elements.website.value);
     setState({ kind: "busy", text: t("Sending…") });
-    /* The design preview sends nothing: only the store's page reaches the team's inbox. */
-    const sent = SHOP ? fetch(MESSAGE_HOOK, { method: "POST", mode: "no-cors", body }) : new Promise((done) => setTimeout(done, 400));
+    /* The design preview sends nothing: only the store's page reaches the team's inbox. The inbox answers a page's
+       request readably (checked 2026-12-13: Access-Control-Allow-Origin: *), so a refused message (too many requests,
+       server trouble) is told apart from a received one: only a received one clears the form. */
+    const sent = SHOP ? fetch(MESSAGE_HOOK, { method: "POST", body }).then(received) : new Promise((done) => setTimeout(done, 400));
     sent.then(() => { f.reset(); setSms(false); setState({ kind: "ok", text: t("Thanks. Your message is on its way. We reply within one business day.") }); },
       () => setState({ kind: "bad", text: t("That did not go through. Please email sales@1laser.com or call 626-800-4130.") }));
   };
   return (
-    <form className="sup-form" id="send-message" onSubmit={send} noValidate>
+    <form className="sup-form" id="send-message" method="post" onSubmit={send} noValidate>
       <h2>{t("Send us a message")}</h2>
       <p className="sup-form-sub">{t("Ask about a machine, a quote or your order. We reply within one business day.")}</p>
       <div className="sup-fields">
@@ -48,7 +56,7 @@ function MessageForm() {
         <span lang="en">{SMS_CONSENT.map((part, i) => (Array.isArray(part) ? <a key={i} href={part[1]} target="_blank" rel="noreferrer">{part[0]}</a> : part))}</span>
       </label>
       <p className="sup-fine">{t("The SMS box is optional. If you leave it unchecked, we will reply by email or phone only.")}</p>
-      <button type="submit" className="btn-primary" disabled={state.kind === "busy"}>{t("Send message")}</button>
+      <button type="submit" className="btn-primary" disabled={!ready || state.kind === "busy"}>{t("Send message")}</button>
       <p className={`sup-form-msg${state.kind === "ok" ? " sup-ok" : state.kind === "bad" ? " sup-bad" : ""}`} role="status">{state.kind === "busy" ? "" : state.text}</p>
     </form>
   );
