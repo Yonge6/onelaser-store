@@ -61,8 +61,8 @@
 .lset-shop { display: inline-flex; align-items: center; gap: 2px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
 .lset-shop:hover { text-decoration: underline; }
 .lset-card table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
-.lset-card th, .lset-card td { overflow-wrap: anywhere; hyphens: auto; padding: 8px 6px 8px 0; text-align: left; vertical-align: top; font-size: 14px; line-height: 20px; }
-.lset-card thead th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); padding-bottom: 6px; }
+.lset-card th, .lset-card td { overflow-wrap: break-word; hyphens: manual; padding: 8px 6px 8px 0; text-align: left; vertical-align: top; font-size: 14px; line-height: 20px; }
+.lset-card thead th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); padding-bottom: 6px; overflow-wrap: normal; hyphens: manual; }
 .lset-card thead th:nth-child(1) { width: 26%; }
 .lset-card thead th:nth-child(2) { width: 15%; }
 .lset-card thead th:nth-child(3) { width: 23%; }
@@ -112,11 +112,13 @@
   .lset-groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; width: calc(100% + 32px); overscroll-behavior-x: contain; }
   .lset-groups::-webkit-scrollbar { display: none; }
   .lset-list { grid-template-columns: 1fr; gap: 12px; }
-  .lset-card { padding: 14px 14px 6px; }
-  .lset-card th, .lset-card td { padding-right: 4px; }
-  .lset-card thead th:nth-child(1) { width: 27%; }
-  .lset-card thead th:nth-child(2) { width: 15%; }
-  .lset-card thead th:nth-child(3) { width: 21%; }
+  .lset-card { padding: 12px 12px 6px; }
+  .lset-card th, .lset-card td { padding-right: 6px; }
+  .lset-card table { table-layout: auto; }
+  .lset-card th:last-child, .lset-card td:last-child { padding-right: 0; }
+  .lset-card thead th:nth-child(1) { width: 24%; }
+  .lset-card thead th:nth-child(2) { width: 16%; }
+  .lset-card thead th:nth-child(3) { width: 20%; }
   .lset-card thead th:nth-child(4) { width: 17%; }
   .lset-help { margin-top: 48px; }
   .lset-help h2 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }

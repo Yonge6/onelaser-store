@@ -73,4 +73,5 @@ export default {
   "Air: one step low, two steps high": "吹气：一格低，两格高",
   "Taller plank = thicker material": "板越高 = 材料越厚",
   "Speed (mm/s)": "速度 (mm/s)",
+  "Process": "加工",
 };

@@ -55,7 +55,7 @@ function MaterialCard({ material, tabId, index, top }) {
       </header>
       <table>
         <thead><tr>
-          <th scope="col">{t("Job")}</th>
+          <th scope="col">{t("Process")}</th>
           <th scope="col">{t("Speed (mm/s)")}</th>
           <th scope="col">{t("Power (%)")}<small>{t("min / max")}</small></th>
           <th scope="col">{t("Air")}</th>

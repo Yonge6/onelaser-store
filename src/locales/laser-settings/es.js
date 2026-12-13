@@ -73,4 +73,5 @@ export default {
   "Air: one step low, two steps high": "Aire: un paso bajo, dos pasos alto",
   "Taller plank = thicker material": "Tabla más alta = material más grueso",
   "Speed (mm/s)": "Veloc. (mm/s)",
+  "Process": "Trabajo",
 };

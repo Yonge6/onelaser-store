@@ -73,4 +73,5 @@ export default {
   "Air: one step low, two steps high": "エア：1目盛り弱、2目盛り強",
   "Taller plank = thicker material": "板が高いほど素材が厚い",
   "Speed (mm/s)": "速度 (mm/s)",
+  "Process": "作業",
 };

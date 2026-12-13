@@ -73,4 +73,5 @@ export default {
   "Air: one step low, two steps high": "Luft: ein Balken niedrig, zwei hoch",
   "Taller plank = thicker material": "Höheres Brett = dickeres Material",
   "Speed (mm/s)": "Geschw. (mm/s)",
+  "Process": "Vorgang",
 };
