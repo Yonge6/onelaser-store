@@ -28,6 +28,7 @@ import { CompareEntry } from "../components/CompareMachines.jsx";
 import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { linkView, previewView } from "./view.js";
+import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
 import { translateOldPage } from "./pagetext.js";
@@ -87,14 +88,14 @@ function Place({ draw }) {
 function mount(id, draw) {
   const el = document.getElementById(id);
   if (!el) return;
-  /* The page is usable before this script arrives. Whatever the visitor already typed there (the newsletter e-mail)
-     and where the cursor was is carried over to the live page. */
-  const typed = [...el.querySelectorAll("input[name]:not([type=hidden]), textarea[name], select[name]")].filter((f) => f.value).map((f) => [f.name, f.value]);
+  /* The page is usable before this script arrives. Whatever the visitor already typed or picked there (the newsletter
+     e-mail, the contact form's topic and SMS box) and where the cursor was is carried over to the live page (carry.js). */
+  const before = filled(el);
   const active = document.activeElement;
   const focus = active && el.contains(active) && active.name ? [active.name, active.selectionStart, active.selectionEnd] : null;
   for (const part of el.querySelectorAll("[data-os26-keep]")) { part.remove(); keepPart(part.dataset.os26Keep, part); } // still alive, only out of the way
   flushSync(() => createRoot(el).render(<Place draw={draw} />)); // in one go, so the pre-rendered part is swapped without a blank frame
-  for (const [name, value] of typed) { const f = el.querySelector(`[name="${CSS.escape(name)}"]`); if (f && !f.value) f.value = value; }
+  refill(el, before);
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
 }
 

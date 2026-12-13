@@ -32,6 +32,7 @@
 .sup-form { padding: 32px; border-radius: 24px; background: var(--page); scroll-margin-top: 140px; }
 .sup-form h2, .sup-more h2 { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--title); }
 .sup-form-sub { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--muted); }
+.sup-lock { min-width: 0; margin: 0; padding: 0; border: 0; }
 .sup-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 .sup-fields label { display: grid; gap: 6px; }
 .sup-fields .sup-wide { grid-column: 1 / -1; }

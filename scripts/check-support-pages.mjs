@@ -53,6 +53,7 @@ if (!/const received = \(res\) => \{ if \(!res\.ok\) throw/.test(form)) fails.pu
 const drawnForm = /<form[^>]*id="send-message"[\s\S]*?<\/form>/.exec(readFileSync("shopify-theme/snippets/os26-pre-contact.liquid", "utf8"))?.[0] || "";
 if (!/<form[^>]*method="post"/.test(drawnForm)) fails.push('contact page as drawn ahead of time: the message form needs method="post" (src/pages/Contact.jsx), or a browser sending it before the script loads puts the name, email and message into the address');
 if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawnForm) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawnForm)) fails.push("contact page as drawn ahead of time: the send button must be off until the script is in charge (`disabled={!ready || …}` in src/pages/Contact.jsx)");
+if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(form)) fails.push('src/pages/Contact.jsx: the fields must be locked while a message is on its way (<fieldset className="sup-lock" disabled={state.kind === "busy"}>): text added after the click would be cleared without having been sent');
 const tpl = readFileSync("shopify-theme/templates/page.os26-stories.json", "utf8");
 if (!tpl.includes("powerful-form-builder") || !tpl.includes('data-id=\\"OTU0OTY=\\"')) fails.push("templates/page.os26-stories.json lost the store's story form (the form app's block with data-id OTU0OTY=)");
 

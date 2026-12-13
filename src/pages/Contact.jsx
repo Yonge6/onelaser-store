@@ -43,6 +43,8 @@ function MessageForm() {
     <form className="sup-form" id="send-message" method="post" onSubmit={send} noValidate>
       <h2>{t("Send us a message")}</h2>
       <p className="sup-form-sub">{t("Ask about a machine, a quote or your order. We reply within one business day.")}</p>
+      {/* Locked while a message is on its way: what is typed after the click would not be in it, and would be cleared with it. */}
+      <fieldset className="sup-lock" disabled={state.kind === "busy"}>
       <div className="sup-fields">
         <label><span>{t("Full name")} *</span><input type="text" name="name" autoComplete="name" required /></label>
         <label><span>{t("Email")} *</span><input type="email" name="email" autoComplete="email" required /></label>
@@ -56,6 +58,7 @@ function MessageForm() {
         <span lang="en">{SMS_CONSENT.map((part, i) => (Array.isArray(part) ? <a key={i} href={part[1]} target="_blank" rel="noreferrer">{part[0]}</a> : part))}</span>
       </label>
       <p className="sup-fine">{t("The SMS box is optional. If you leave it unchecked, we will reply by email or phone only.")}</p>
+      </fieldset>
       <button type="submit" className="btn-primary" disabled={!ready || state.kind === "busy"}>{t("Send message")}</button>
       <p className={`sup-form-msg${state.kind === "ok" ? " sup-ok" : state.kind === "bad" ? " sup-bad" : ""}`} role="status">{state.kind === "busy" ? "" : state.text}</p>
     </form>
