@@ -65,4 +65,12 @@ export default {
   "Slate": "Pizarra",
   "Tile": "Azulejo",
   "Mother of Pearl": "Nácar",
+  "Cuts up to {thickness}": "Corta hasta {thickness}",
+  "No cut setting at this power": "Sin ajuste de corte para esta potencia",
+  "Engraving only": "Solo grabado",
+  "Speed, fastest at this power = full bar": "Velocidad: la más rápida a esta potencia = barra llena",
+  "Power, 0–100 %, light part below the minimum": "Potencia 0–100 %, la parte clara llega al mínimo",
+  "Air: one step low, two steps high": "Aire: un paso bajo, dos pasos alto",
+  "Taller plank = thicker material": "Tabla más alta = material más grueso",
+  "Speed (mm/s)": "Veloc. (mm/s)",
 };

@@ -101,7 +101,15 @@ snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os
 if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
 snip("os26-pre-footer", liquid(during.footer));
 if (during.settings !== after.settings) throw new Error("theme build: the laser settings page differs during and after the campaign; it has no campaign part, so draw it once.");
-snip("os26-pre-settings", liquid(during.settings));
+/* All six laser powers are drawn (every value readable before the script starts), more than one file may hold: two
+   halves, cut between two powers, which os26-pre-settings renders one after the other. */
+{
+  const cut = during.settings.split('<div class="lset-list"');
+  const half = Math.ceil(cut.length / 2);
+  snip("os26-pre-settings-1", liquid(cut.slice(0, half).join('<div class="lset-list"')));
+  snip("os26-pre-settings-2", liquid('<div class="lset-list"' + cut.slice(half).join('<div class="lset-list"')));
+  snip("os26-pre-settings", "{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}\n");
+}
 /* The old theme's cart drawer gets the redesign's additions (scripts/cart-drawer-snippets.mjs; rendered from
    snippets/cart-drawer.liquid, theme-patches/README.md). */
 const cartSnips = cartSnippets(during.drawer, JSON.parse(readFileSync("src/data/catalog.json", "utf8")).products.filter((p) => p.kind === "machine"));

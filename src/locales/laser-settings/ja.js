@@ -65,4 +65,12 @@ export default {
   "Slate": "スレート",
   "Tile": "タイル",
   "Mother of Pearl": "白蝶貝",
+  "Cuts up to {thickness}": "最大 {thickness} までカット",
+  "No cut setting at this power": "この出力ではカット設定なし",
+  "Engraving only": "彫刻のみ",
+  "Speed, fastest at this power = full bar": "速度：この出力で最速 = 満タン",
+  "Power, 0–100 %, light part below the minimum": "出力 0–100%、薄い部分は最小値まで",
+  "Air: one step low, two steps high": "エア：1目盛り弱、2目盛り強",
+  "Taller plank = thicker material": "板が高いほど素材が厚い",
+  "Speed (mm/s)": "速度 (mm/s)",
 };

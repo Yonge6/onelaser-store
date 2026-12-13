@@ -65,4 +65,12 @@ export default {
   "Slate": "板岩",
   "Tile": "瓷砖",
   "Mother of Pearl": "珍珠母贝",
+  "Cuts up to {thickness}": "最厚可切 {thickness}",
+  "No cut setting at this power": "该功率下无切割参数",
+  "Engraving only": "仅雕刻",
+  "Speed, fastest at this power = full bar": "速度：该功率下最快 = 满格",
+  "Power, 0–100 %, light part below the minimum": "功率 0–100%，浅色部分低于最小值",
+  "Air: one step low, two steps high": "吹气：一格低，两格高",
+  "Taller plank = thicker material": "板越高 = 材料越厚",
+  "Speed (mm/s)": "速度 (mm/s)",
 };

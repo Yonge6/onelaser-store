@@ -65,4 +65,12 @@ export default {
   "Slate": "Ardoise",
   "Tile": "Carrelage",
   "Mother of Pearl": "Nacre",
+  "Cuts up to {thickness}": "Découpe jusqu'à {thickness}",
+  "No cut setting at this power": "Aucun réglage de découpe à cette puissance",
+  "Engraving only": "Gravure uniquement",
+  "Speed, fastest at this power = full bar": "Vitesse : la plus rapide à cette puissance = barre pleine",
+  "Power, 0–100 %, light part below the minimum": "Puissance 0–100 %, la partie claire va jusqu'au minimum",
+  "Air: one step low, two steps high": "Air : un cran faible, deux crans fort",
+  "Taller plank = thicker material": "Planche plus haute = matériau plus épais",
+  "Speed (mm/s)": "Vitesse (mm/s)",
 };

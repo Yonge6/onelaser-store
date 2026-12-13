@@ -22,7 +22,10 @@ export const POWERS = {
 export const NO_TABLE = ["Cobra 8 (90W)", "Hydra 7 Gen2 (70W RF)", "Hydra Pro (70W RF)"];
 
 /** The tabs of the live page, in its order, each with its power and machines. */
-export const TABS = data.tabs.map((tab) => ({ ...tab, ...POWERS[tab.tab] }));
+export const TABS = data.tabs.map((tab) => ({
+  ...tab, ...POWERS[tab.tab],
+  top: Math.max(...tab.materials.flatMap((m) => m.rows.map((r) => Number(r[2])).filter((n) => n > 0))), // fastest speed at this power: the full speed bar
+}));
 
 /* Groups for "find a material fast". Keys are the material names exactly as the live page writes them
    (it writes "Powder-Coated Tumblers" on 38W and "Powdercoated Tumblers" elsewhere). */

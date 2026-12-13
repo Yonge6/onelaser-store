@@ -1,6 +1,6 @@
 /* The laser settings page must show every value of the live page, unchanged (src/data/laser-settings.json, read word for
    word by scripts/fetch-live-settings.mjs). Checked in the page the theme build draws ahead of time
-   (shopify-theme/snippets/os26-pre-settings.liquid, so run after scripts/shopify-theme.mjs): every laser power, every
+   (shopify-theme/snippets/os26-pre-settings-1 and -2.liquid, so run after scripts/shopify-theme.mjs): every laser power, every
    material in the live order with its name, and every row cell by cell, as the page writes it (units and words added
    around the live value, nothing else). Also: each live tab has its machines and each material its group in
    src/data/laserSettings.js, or the page would drop it.
@@ -41,7 +41,12 @@ const expected = ([thick, job, speed, min, max, air, dpi]) => [
   dpi === "x" ? X : /"$/.test(dpi) ? `${dpi} lens` : /^\d+$/.test(dpi) ? `${dpi} DPI` : dpi,
 ];
 let drawn = "";
-try { drawn = readFileSync("shopify-theme/snippets/os26-pre-settings.liquid", "utf8"); } catch { fails.push("shopify-theme/snippets/os26-pre-settings.liquid is missing: run node scripts/shopify-theme.mjs first"); }
+// the page is drawn in two halves (snippets/os26-pre-settings-1 and -2, rendered in that order by os26-pre-settings)
+try {
+  const whole = readFileSync("shopify-theme/snippets/os26-pre-settings.liquid", "utf8");
+  if (!whole.includes("{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}")) fails.push("snippets/os26-pre-settings.liquid no longer renders os26-pre-settings-1 then -2");
+  drawn = ["1", "2"].map((n) => readFileSync(`shopify-theme/snippets/os26-pre-settings-${n}.liquid`, "utf8").replace(/^\{% doc %\}[\s\S]*?\{% enddoc %\}\n/, "")).join("");
+} catch { fails.push("shopify-theme/snippets/os26-pre-settings(-1, -2).liquid are missing: run node scripts/shopify-theme.mjs first"); }
 if (drawn) {
   const panels = drawn.split('<div class="lset-list"').slice(1);
   if (panels.length !== saved.tabs.length) fails.push(`the drawn page has ${panels.length} laser powers, the live page ${saved.tabs.length}`);

@@ -65,4 +65,12 @@ export default {
   "Slate": "Schiefer",
   "Tile": "Fliese",
   "Mother of Pearl": "Perlmutt",
+  "Cuts up to {thickness}": "Schneidet bis {thickness}",
+  "No cut setting at this power": "Keine Schneideinstellung bei dieser Leistung",
+  "Engraving only": "Nur Gravur",
+  "Speed, fastest at this power = full bar": "Geschwindigkeit: schnellste bei dieser Leistung = voller Balken",
+  "Power, 0–100 %, light part below the minimum": "Leistung 0–100 %, heller Teil bis zum Minimum",
+  "Air: one step low, two steps high": "Luft: ein Balken niedrig, zwei hoch",
+  "Taller plank = thicker material": "Höheres Brett = dickeres Material",
+  "Speed (mm/s)": "Geschw. (mm/s)",
 };
