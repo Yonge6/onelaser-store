@@ -93,7 +93,7 @@
 - [ ] **材料页和配件页的样板（12-12，只在草稿里，商品还没换模板）。** 等用户看过再推到其余材料和配件。推开前要补：
   1. 带评价的商品要加评价区（两款样板都还没有评价，所以没放）。
   2. 其他配件逐个核对：合不合用哪些机器（`FITS_ASK` 里的 9 款）、运费、发货时间、保修。
-  3. 同一张照片用在两种颜色上，要补拍或换图：磨砂 Matte Apple Red / Matte Cranberry、Bright Pastel Orange / Frosted Orange、Matte Golden Tan / Frosted Soft Yellow；透明 Fluorescent Red / Translucent Ruby Red。透明 Dark Green 的照片是青蓝色，也要核对。
+  3. 同一张照片用在两种颜色上，要补拍或换图：磨砂 Matte Apple Red / Matte Cranberry、Bright Pastel Orange / Frosted Orange、Matte Golden Tan / Frosted Soft Yellow；透明 Fluorescent Red / Translucent Ruby Red。闪粉 Orange 的照片是一盒金色板（和 Golden 很像），要换成橙色的。透明 Dark Green 的照片是青蓝色，也要核对。
   4. 免运费进度只按亚克力算（运费计算器只核实过亚克力；和皮革、配件混买的运费没核实）。
   5. 多功能旋转轴能不能用在 VertiGo 上：商品标题、介绍和问答都写“兼容所有 OneLaser 机器”（只点名 XRF、Hydra、Cobra），我们的选机器处写 VertiGo 不合用（它自带旋转轴）。同一页两种说法，要团队定一个。
   6. 多功能旋转轴没有实际使用的照片（图库里的使用照拍的都是 PiBurn）：请团队拍装在机器里夹杯子、夹戒指、滚长物件各一张，再加成品。
