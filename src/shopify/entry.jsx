@@ -24,7 +24,8 @@ import { liftOverAppBars } from "./dock.js";
 import { CompareEntry } from "../components/CompareMachines.jsx";
 import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
-import { previewView } from "./view.js";
+import { linkView, previewView } from "./view.js";
+import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
 import { translateOldPage } from "./pagetext.js";
 import { langReady, useLang } from "../i18n.js";
@@ -54,6 +55,7 @@ function Popup() {
 
 /* Links between the new pages keep "?view=os26" during a theme preview, and only then (src/shopify/view.js). */
 const VIEW_KEY = "os26-view";
+const supplyKind = (handle) => (MATERIALS[handle] ? "material" : ROTARIES[handle] || ACCESSORIES[handle] ? "accessory" : "");
 const remembered = () => { try { return sessionStorage.getItem(VIEW_KEY) || ""; } catch { return ""; } };
 const draft = !!window.Shopify?.theme && window.Shopify.theme.role !== "main"; // a theme preview of an unpublished theme
 const { view, keep } = previewView({ search: window.location.search, suffix: shopData().view, oldPage: OLD_PAGE(), remembered: remembered(), draft });
@@ -63,9 +65,9 @@ if (view) {
     const a = e.target.closest?.("a[href]");
     if (!a || a.target === "_blank") return;
     const u = new URL(a.href, window.location.href);
-    const newPage = u.pathname === "/" || u.pathname.startsWith("/collections/") || u.pathname === "/pages/sales-consultation" || u.pathname === "/blogs/topic" || u.pathname.startsWith("/blogs/topic/tagged/");
-    if (u.origin !== window.location.origin || !newPage || u.searchParams.has("view")) return;
-    u.searchParams.set("view", view);
+    const to = u.origin === window.location.origin && !u.searchParams.has("view") ? linkView(u.pathname, view, supplyKind) : "";
+    if (!to) return;
+    u.searchParams.set("view", to);
     a.href = u.pathname + u.search + u.hash;
   }, true);
 }

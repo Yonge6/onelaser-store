@@ -17,3 +17,18 @@ export function previewView({ search, suffix, oldPage, remembered, draft }) {
   const view = asked && asked === suffix ? asked : "";
   return { view, keep: view };
 }
+
+/* Which view a link gets while a preview of the new design runs ("os26"): the new home, listings and pages get "os26";
+   a material, rotary or accessory product gets its own product template ("os26-material" / "os26-accessory"), or
+   clicking one from the new menu or a listing in the draft opens the old product page. Other products (machines) keep
+   their own page. kindOf(handle) says "material", "accessory" or "". Kept by scripts/check-view-links.mjs. */
+export function linkView(pathname, view, kindOf) {
+  if (!view) return "";
+  const product = /\/products\/([^/?#]+)\/?$/.exec(pathname || "");
+  if (product) {
+    const kind = view === "os26" ? kindOf(decodeURIComponent(product[1])) : "";
+    return kind ? `os26-${kind}` : "";
+  }
+  const newPage = pathname === "/" || pathname.startsWith("/collections/") || pathname === "/pages/sales-consultation" || pathname === "/blogs/topic" || pathname.startsWith("/blogs/topic/tagged/");
+  return newPage ? view : "";
+}

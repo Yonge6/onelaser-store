@@ -3,7 +3,7 @@
    address must not get "?view=" put on the next link: that would override the template the admin chose for that page.
    Also checks that entry.jsx takes the view from previewView and never from the page's template name alone. Run by npm run theme. */
 import { readFileSync } from "node:fs";
-import { previewView } from "../src/shopify/view.js";
+import { linkView, previewView } from "../src/shopify/view.js";
 
 const fails = [];
 const cases = [
@@ -22,7 +22,26 @@ for (const [name, input, want] of cases) {
   const got = previewView(input);
   if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
 }
+/* Links during a preview: material / rotary / accessory products open their new template, machines their own page. */
+const kindOf = (h) => ({ "laser-acrylic": "material", "riser-base": "accessory" })[h] || "";
+const links = [
+  ["material product during a preview", ["/products/laser-acrylic", "os26"], "os26-material"],
+  ["material product reached through a listing", ["/collections/materials/products/laser-acrylic", "os26"], "os26-material"],
+  ["accessory product during a preview", ["/products/riser-base", "os26"], "os26-accessory"],
+  ["machine product during a preview: its own page", ["/products/xrf", "os26"], ""],
+  ["machine reached through a listing: not the listing's view", ["/collections/lasers/products/xrf", "os26"], ""],
+  ["material product, no preview", ["/products/laser-acrylic", ""], ""],
+  ["material product during the christmas view", ["/products/laser-acrylic", "christmas2026"], ""],
+  ["listing during a preview", ["/collections/materials", "os26"], "os26"],
+  ["home during a preview", ["/", "os26"], "os26"],
+  ["an old page (contact)", ["/pages/contact", "os26"], ""],
+];
+for (const [name, [path, view], want] of links) {
+  const got = linkView(path, view, kindOf);
+  if (got !== want) fails.push(`link, ${name}: got "${got}", expected "${want}"`);
+}
 const entry = readFileSync("src/shopify/entry.jsx", "utf8");
+if (!/linkView\(u\.pathname, view, supplyKind\)/.test(entry)) fails.push("src/shopify/entry.jsx must choose each link's view with linkView(u.pathname, view, supplyKind), so material and accessory products open their new template in a preview");
 if (!/previewView\(\{[^}]*search:\s*window\.location\.search/.test(entry)) fails.push("src/shopify/entry.jsx must decide the view with previewView({ search: window.location.search, ... })");
 if (/=\s*[^;\n]*shopData\(\)\.view\s*[;:\n]/.test(entry.replace(/suffix:\s*shopData\(\)\.view/, ""))) fails.push("src/shopify/entry.jsx uses shopData().view (the page's template name) directly as the view to carry: an admin-assigned template is not a preview");
 /* ob_q comes from a snippet that prints line breaks around it: every capture of it is followed by "| strip". */
