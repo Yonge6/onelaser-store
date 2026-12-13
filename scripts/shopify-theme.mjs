@@ -110,6 +110,11 @@ if (during.settings !== after.settings) throw new Error("theme build: the laser 
   snip("os26-pre-settings-2", liquid('<div class="lset-list"' + cut.slice(half).join('<div class="lset-list"')));
   snip("os26-pre-settings", "{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}\n");
 }
+/* The Support pages (sections/os26-info.liquid): one drawing each, no campaign part. */
+for (const name of ["contact", "community", "stories"]) {
+  if (during.info[name] !== after.info[name]) throw new Error(`theme build: the ${name} page differs during and after the campaign; it has no campaign part, so draw it once.`);
+  snip(`os26-pre-${name}`, liquid(during.info[name]));
+}
 /* The old theme's cart drawer gets the redesign's additions (scripts/cart-drawer-snippets.mjs; rendered from
    snippets/cart-drawer.liquid, theme-patches/README.md). */
 const cartSnips = cartSnippets(during.drawer, JSON.parse(readFileSync("src/data/catalog.json", "utf8")).products.filter((p) => p.kind === "machine"));

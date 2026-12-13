@@ -1,7 +1,9 @@
 import laserSettings from "./laser-settings/ja.js"; // the laser settings page
+import supportPages from "./support-pages/ja.js"; // contact, community and testimonials pages
 
 export default {
   ...laserSettings,
+  ...supportPages,
   "Menu": "メニュー",
   "OneLaser Store home": "OneLaser ストア ホーム",
   "Primary": "メインナビゲーション",

@@ -18,12 +18,25 @@ export function previewView({ search, suffix, oldPage, remembered, draft }) {
   return { view, keep: view };
 }
 
+/* Pages that have a new template of their own (templates/page.os26-….json): address → the view a link to it gets
+   during a preview. Every such template must be listed here (scripts/check-view-links.mjs), or the menu's link to that
+   page opens the old page in the draft. "os26-topic" is not a view to ask for: those pages exist only in the new design. */
+export const PAGE_VIEW = {
+  "/pages/laser-cutter-engraving-settings-for-different-materials": "os26-settings",
+  "/pages/contact-us": "os26-contact",
+  "/pages/laser-engraving-community": "os26-community",
+  "/pages/testimonials": "os26-stories",
+};
+
 /* Which view a link gets while a preview of the new design runs ("os26"): the new home, listings and pages get "os26";
-   a material, rotary or accessory product gets its own product template ("os26-material" / "os26-accessory"), or
-   clicking one from the new menu or a listing in the draft opens the old product page. Other products (machines) keep
-   their own page. kindOf(handle) says "material", "accessory" or "". Kept by scripts/check-view-links.mjs. */
+   a material, rotary or accessory product gets its own product template ("os26-material" / "os26-accessory"), and a
+   page with a template of its own gets that one (PAGE_VIEW), or clicking one from the new menu or a listing in the
+   draft opens the old page. Other products (machines) keep their own page. kindOf(handle) says "material",
+   "accessory" or "". Kept by scripts/check-view-links.mjs. */
 export function linkView(pathname, view, kindOf) {
   if (!view) return "";
+  const own = PAGE_VIEW[(pathname || "").replace(/\/$/, "")];
+  if (own) return view === "os26" ? own : "";
   const product = /\/products\/([^/?#]+)\/?$/.exec(pathname || "");
   if (product) {
     const kind = view === "os26" ? kindOf(decodeURIComponent(product[1])) : "";

@@ -2,8 +2,8 @@
    the new template as its own (assigned in the admin, or the default after launch), a visitor who came by its plain
    address must not get "?view=" put on the next link: that would override the template the admin chose for that page.
    Also checks that entry.jsx takes the view from previewView and never from the page's template name alone. Run by npm run theme. */
-import { readFileSync } from "node:fs";
-import { linkView, previewView } from "../src/shopify/view.js";
+import { readFileSync, readdirSync } from "node:fs";
+import { PAGE_VIEW, linkView, previewView } from "../src/shopify/view.js";
 
 const fails = [];
 const cases = [
@@ -34,8 +34,24 @@ const links = [
   ["material product during the christmas view", ["/products/laser-acrylic", "christmas2026"], ""],
   ["listing during a preview", ["/collections/materials", "os26"], "os26"],
   ["home during a preview", ["/", "os26"], "os26"],
-  ["an old page (contact)", ["/pages/contact", "os26"], ""],
+  ["an old page (rewards)", ["/pages/onelaser-rewards", "os26"], ""],
+  ["a page with its own new template (contact)", ["/pages/contact-us", "os26"], "os26-contact"],
+  ["the same page with a closing slash", ["/pages/contact-us/", "os26"], "os26-contact"],
+  ["community page during a preview", ["/pages/laser-engraving-community", "os26"], "os26-community"],
+  ["testimonials page during a preview", ["/pages/testimonials", "os26"], "os26-stories"],
+  ["laser settings page during a preview", ["/pages/laser-cutter-engraving-settings-for-different-materials", "os26"], "os26-settings"],
+  ["contact page, no preview", ["/pages/contact-us", ""], ""],
+  ["contact page during the christmas view", ["/pages/contact-us", "christmas2026"], ""],
 ];
+/* Every page template of the new design (templates/page.os26-….json) has its address in PAGE_VIEW, and every view named
+   there has its template: a new page that is missing here opens as the old page when clicked in the draft.
+   "os26" (asked with ?view=os26 by linkView itself) and "os26-topic" (pages that exist only in the new design) are not listed. */
+{
+  const templates = readdirSync("shopify-theme/templates").map((f) => /^page\.(os26-[\w-]+)\.json$/.exec(f)?.[1]).filter((x) => x && x !== "os26-topic");
+  const views = Object.values(PAGE_VIEW);
+  for (const tpl of templates) if (!views.includes(tpl)) fails.push(`templates/page.${tpl}.json has no address in PAGE_VIEW (src/shopify/view.js): add "/pages/<handle>": "${tpl}", or links to that page open the old design in the draft`);
+  for (const v of views) if (!templates.includes(v)) fails.push(`PAGE_VIEW names the view "${v}" but shopify-theme/templates/page.${v}.json does not exist`);
+}
 for (const [name, [path, view], want] of links) {
   const got = linkView(path, view, kindOf);
   if (got !== want) fails.push(`link, ${name}: got "${got}", expected "${want}"`);

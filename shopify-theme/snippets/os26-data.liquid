@@ -14,6 +14,12 @@
     assign os26_page = 'consult'
   elsif request.page_type == 'page' and template.suffix == 'os26-settings'
     assign os26_page = 'settings'
+  elsif request.page_type == 'page' and template.suffix == 'os26-contact'
+    assign os26_page = 'contact'
+  elsif request.page_type == 'page' and template.suffix == 'os26-community'
+    assign os26_page = 'community'
+  elsif request.page_type == 'page' and template.suffix == 'os26-stories'
+    assign os26_page = 'stories'
   endif
 -%}
 <script>

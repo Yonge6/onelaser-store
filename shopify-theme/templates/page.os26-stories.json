@@ -1,0 +1,18 @@
+{
+  "layout": "os26",
+  "sections": {
+    "main": { "type": "os26-info", "settings": {} },
+    "form": {
+      "type": "apps",
+      "blocks": {
+        "story_form": {
+          "type": "shopify://apps/powerful-form-builder/blocks/app-block/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
+          "settings": { "shortcode": "<div class=\"globo-formbuilder\" data-id=\"OTU0OTY=\"></div>" }
+        }
+      },
+      "block_order": ["story_form"],
+      "settings": { "include_margins": true }
+    }
+  },
+  "order": ["main", "form"]
+}

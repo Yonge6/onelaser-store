@@ -1,0 +1,19 @@
+{% comment %}
+  Support pages of the 2026 redesign: contact (pages/contact-us, template "os26-contact"), community
+  (pages/laser-engraving-community, "os26-community") and testimonials (pages/testimonials, "os26-stories").
+  assets/os26-app.js draws them (src/pages/Contact.jsx, Community.jsx, Stories.jsx). The page drawn ahead of time
+  (snippets/os26-pre-…, written by the build) already holds every phone number, mailbox, picture and link, so it reads
+  and works before the script starts, and without it. Change the content in the repository (src/data/supportPages.js).
+  Any other page given one of these templates shows its own text.
+{% endcomment %}
+<div id="os26-page">
+  {%- case template.suffix -%}
+    {%- when 'os26-contact' -%}{% render 'os26-pre-contact' %}
+    {%- when 'os26-community' -%}{% render 'os26-pre-community' %}
+    {%- when 'os26-stories' -%}{% render 'os26-pre-stories' %}
+    {%- else -%}<section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
+  {%- endcase -%}
+</div>
+{% schema %}
+{ "name": "OS26 support page", "settings": [] }
+{% endschema %}
