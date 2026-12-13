@@ -62,7 +62,7 @@
 .lset-shop:hover { text-decoration: underline; }
 .lset-card table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .lset-card th, .lset-card td { overflow-wrap: break-word; hyphens: manual; padding: 8px 6px 8px 0; text-align: left; vertical-align: top; font-size: 14px; line-height: 20px; }
-.lset-card thead th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); padding-bottom: 6px; overflow-wrap: normal; hyphens: manual; }
+.lset-card thead th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); padding-bottom: 6px; overflow-wrap: normal; hyphens: manual; word-break: keep-all; }
 .lset-card thead th:nth-child(1) { width: 26%; }
 .lset-card thead th:nth-child(2) { width: 15%; }
 .lset-card thead th:nth-child(3) { width: 23%; }
