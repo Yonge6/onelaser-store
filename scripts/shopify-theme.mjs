@@ -100,6 +100,8 @@ snip("os26-pre-home-regular", liquid(after.home));
 snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
 if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
 snip("os26-pre-footer", liquid(during.footer));
+if (during.settings !== after.settings) throw new Error("theme build: the laser settings page differs during and after the campaign; it has no campaign part, so draw it once.");
+snip("os26-pre-settings", liquid(during.settings));
 /* The old theme's cart drawer gets the redesign's additions (scripts/cart-drawer-snippets.mjs; rendered from
    snippets/cart-drawer.liquid, theme-patches/README.md). */
 const cartSnips = cartSnippets(during.drawer, JSON.parse(readFileSync("src/data/catalog.json", "utf8")).products.filter((p) => p.kind === "machine"));

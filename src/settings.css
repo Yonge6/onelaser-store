@@ -1,0 +1,108 @@
+/* Laser settings page (src/pages/Settings.jsx). Sizes from the store's type scale (docs/ui-spec.md). */
+.lset { padding-bottom: 80px; }
+.lset [hidden] { display: none !important; }
+.lset-hero { background: var(--page); padding: 48px 0; }
+.lset-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
+.lset-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; }
+.lset-crumb a:hover { color: var(--title); text-decoration: underline; }
+.lset-hero h1 { font-size: 40px; line-height: 48px; font-weight: 700; color: var(--title); }
+.lset-hero-copy > p:last-child { margin-top: 16px; font-size: 18px; line-height: 26px; color: var(--muted); max-width: 30em; }
+.lset-hero-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 48% 50%; border-radius: 24px; background: #e8e8ed; }
+
+.lset-step { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--title); }
+.lset-step-1 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-top: 48px; margin-bottom: 16px; }
+.lset-missing { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--accent-ink); }
+.lset-missing:hover { text-decoration: underline; }
+.lset-help li { scroll-margin-top: 160px; }
+.lset-bar { position: sticky; top: 64px; z-index: 20; padding: 12px 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.lset-powers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.lset-powers button { display: grid; gap: 2px; align-content: start; text-align: left; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--title); transition: border-color .15s ease, background-color .15s ease; }
+.lset-powers button:hover { border-color: #b8bcc2; }
+.lset-powers b { font-size: 20px; line-height: 28px; font-weight: 700; white-space: nowrap; }
+.lset-powers b span { margin-left: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted); }
+.lset-powers small { font-size: 12px; line-height: 16px; color: var(--muted); }
+.lset-powers button[aria-pressed="true"] { background: var(--title); border-color: var(--title); color: #fff; }
+.lset-powers button[aria-pressed="true"] b span, .lset-powers button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.78); }
+
+.lset-body { padding-top: 32px; }
+.lset-fit { display: none; }
+.lset-find { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 16px; }
+.lset-search { flex: 0 0 320px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--page); color: var(--muted); }
+.lset-search:focus-within { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.lset-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: none; font-size: 16px; line-height: 24px; color: var(--title); }
+.lset-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.lset-groups button { height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; background: #fff; }
+.lset-groups button span { margin-left: 6px; color: var(--muted); }
+.lset-groups button:hover { border-color: #b8bcc2; }
+.lset-groups button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-ink); color: var(--accent-dark); }
+.lset-groups button[aria-pressed="true"] span { color: var(--accent-dark); }
+.lset-legend { margin: 16px 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+.lset-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.lset-card { border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px 8px; background: #fff; }
+.lset-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.lset-card h3 { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
+.lset-shop { display: inline-flex; align-items: center; gap: 2px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+.lset-shop:hover { text-decoration: underline; }
+.lset-card table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.lset-card th, .lset-card td { padding: 8px 6px 8px 0; text-align: left; vertical-align: top; font-size: 14px; line-height: 20px; }
+.lset-card thead th { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); padding-bottom: 6px; }
+.lset-card thead th:nth-child(1) { width: 26%; }
+.lset-card thead th:nth-child(2) { width: 15%; }
+.lset-card thead th:nth-child(3) { width: 23%; }
+.lset-card thead th:nth-child(4) { width: 14%; }
+.lset-card small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); }
+.lset-card tbody tr { border-top: 1px solid var(--line); }
+.lset-card tbody th { font-weight: 600; color: var(--title); }
+.lset-card td { color: var(--text); }
+.lset-card td i { font-style: normal; color: var(--muted); }
+.lset-off th, .lset-off td { color: var(--muted); }
+.lset-x { color: #a1a1a6; }
+.lset-empty .btn-soft { background: #fff; }
+.lset-empty { display: grid; justify-items: center; gap: 16px; padding: 48px 24px; border-radius: 16px; background: var(--page); text-align: center; color: var(--muted); }
+
+.lset-help { margin-top: 64px; }
+.lset-help h2 { font-size: 32px; line-height: 40px; font-weight: 700; color: var(--title); margin-bottom: 24px; }
+.lset-help ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lset-help li { padding: 24px; border-radius: 16px; background: var(--page); color: var(--accent-ink); }
+.lset-help h3 { margin: 12px 0 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
+.lset-help p { font-size: 14px; line-height: 20px; color: var(--muted); }
+.lset-help a { display: inline-block; margin-top: 12px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-ink); }
+.lset-help a:hover { text-decoration: underline; }
+
+@media (max-width: 1180px) {
+  .lset-powers b { font-size: 18px; line-height: 26px; }
+}
+@media (max-width: 860px) {
+  .lset { padding-bottom: 56px; }
+  .lset-hero { padding: 24px 0 32px; }
+  .lset-hero-in { grid-template-columns: 1fr; gap: 24px; }
+  .lset-hero h1 { font-size: 32px; line-height: 40px; }
+  .lset-hero-copy > p:last-child { font-size: 16px; line-height: 24px; }
+  .lset-hero-pic { aspect-ratio: 16 / 9; border-radius: 16px; }
+  .lset-step { font-size: 18px; line-height: 26px; }
+  .lset-step-1 { margin-top: 32px; margin-bottom: 8px; }
+  .lset-bar { top: 49px; padding: 8px 0; }
+  .lset-bar .container { padding: 0; }
+  .lset-powers { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 16px; overscroll-behavior-x: contain; }
+  .lset-powers::-webkit-scrollbar { display: none; }
+  .lset-powers button { flex: 0 0 auto; padding: 6px 14px; border-radius: 999px; }
+  .lset-powers b { font-size: 16px; line-height: 24px; }
+  .lset-powers small { display: none; }
+  .lset-body { padding-top: 16px; }
+  .lset-fit { display: block; font-size: 14px; line-height: 20px; color: var(--muted); margin: 4px 0 24px; }
+  .lset-fit b { color: var(--title); font-weight: 600; }
+  .lset-search { flex: 1 1 100%; }
+  .lset-groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; width: calc(100% + 32px); overscroll-behavior-x: contain; }
+  .lset-groups::-webkit-scrollbar { display: none; }
+  .lset-list { grid-template-columns: 1fr; gap: 12px; }
+  .lset-card { padding: 14px 14px 6px; }
+  .lset-card thead th:nth-child(1) { width: 25%; }
+  .lset-card thead th:nth-child(2) { width: 15%; }
+  .lset-card thead th:nth-child(3) { width: 22%; }
+  .lset-card thead th:nth-child(4) { width: 15%; }
+  .lset-help { margin-top: 48px; }
+  .lset-help h2 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
+  .lset-help ul { grid-template-columns: 1fr; gap: 12px; }
+  .lset-help li { padding: 20px; }
+}

@@ -52,3 +52,11 @@
 - 分类页和咨询页：把模板改回第 6 步记下的原值。
 - 博客：把博客模板改回默认；分类页重新勾上"隐藏此页面"。文章的分类标签、摘要、主分类字段不用退（旧版页面不显示它们）。
 - 整个主题：在后台重新发布上一个正式主题（194429550626）。
+
+## 激光参数页（发布后做，要你确认）
+
+新版页面用模板 `page.os26-settings`（只在草稿主题里），地址不变：`/pages/laser-cutter-engraving-settings-for-different-materials`。上线前预览：在这个地址后加 `?view=os26-settings&preview_theme_id=194680389666`。
+
+1. 发布草稿主题后，在后台把这个页面的模板改成 `page.os26-settings`。先记下它现在用的模板，回退时改回去。
+2. 打开这个地址（不带参数）：手机和电脑各看一次，换功率、搜索材料、点分类都要有反应。
+3. 参数全部来自旧页面，逐格核对过（`node scripts/check-laser-settings.mjs --live`）。以后旧页面改了参数：先跑 `node scripts/fetch-live-settings.mjs`，看改动，再重新构建上传。

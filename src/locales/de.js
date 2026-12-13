@@ -1,4 +1,7 @@
+import laserSettings from "./laser-settings/de.js"; // the laser settings page
+
 export default {
+  ...laserSettings,
   "Menu": "Menü",
   "OneLaser Store home": "OneLaser Store Startseite",
   "Primary": "Hauptmenü",

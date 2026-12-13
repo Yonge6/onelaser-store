@@ -1,0 +1,11 @@
+{% comment %}
+  Laser settings page of the 2026 redesign (pages/laser-cutter-engraving-settings-for-different-materials with the
+  template "os26-settings"); assets/os26-app.js draws it (src/pages/Settings.jsx). The page drawn ahead of time
+  (snippets/os26-pre-settings.liquid, written by the build) already holds every value of all six laser powers, so it
+  reads and is found by search engines before the script starts, and without it. The values come word for word from
+  the live page (src/data/laser-settings.json, scripts/check-laser-settings.mjs); change them in the repository.
+{% endcomment %}
+<div id="os26-page">{% render 'os26-pre-settings' %}</div>
+{% schema %}
+{ "name": "OS26 laser settings", "settings": [] }
+{% endschema %}

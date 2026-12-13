@@ -17,6 +17,7 @@ import Home, { TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Supply from "../pages/Supply.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
+import Settings from "../pages/Settings.jsx";
 import Assistant from "../components/Assistant.jsx";
 import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
@@ -101,7 +102,7 @@ function start() {
   const drawer = !OLD_PAGE() && !/^\/cart\b/.test(window.location.pathname);
   mount("os26-header", () => <><Header path={path} /><Popup />{drawer && <CartDrawer />}</>);
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
-  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
+  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
   if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product

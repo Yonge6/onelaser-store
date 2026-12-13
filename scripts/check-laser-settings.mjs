@@ -1,0 +1,88 @@
+/* The laser settings page must show every value of the live page, unchanged (src/data/laser-settings.json, read word for
+   word by scripts/fetch-live-settings.mjs). Checked in the page the theme build draws ahead of time
+   (shopify-theme/snippets/os26-pre-settings.liquid, so run after scripts/shopify-theme.mjs): every laser power, every
+   material in the live order with its name, and every row cell by cell, as the page writes it (units and words added
+   around the live value, nothing else). Also: each live tab has its machines and each material its group in
+   src/data/laserSettings.js, or the page would drop it.
+   --live: also fetches www.1laser.com and fails when the live page no longer matches the saved JSON.
+   Fix: a value differs in the drawing → Settings.jsx or laserSettings.js changed a value: show the JSON's value.
+        a tab or material is missing in laserSettings.js → add it to POWERS / GROUP_OF / materialName.
+        the live page changed → run node scripts/fetch-live-settings.mjs, look at the diff, rebuild. */
+import { readFileSync } from "node:fs";
+import { LIVE_URL, parseSettingsPage } from "./fetch-live-settings.mjs";
+
+const saved = JSON.parse(readFileSync("src/data/laser-settings.json", "utf8"));
+const fails = [];
+
+/* 1. Every tab and material of the JSON is known to the page's own data. */
+const own = readFileSync("src/data/laserSettings.js", "utf8");
+const block = (name) => { const m = own.match(new RegExp(`export const ${name}[^=]*= (?:\\(name\\) => \\()?\\{([\\s\\S]*?)\\n\\}`)); if (!m) throw new Error(`check-laser-settings: no ${name} in src/data/laserSettings.js`); return m[1]; };
+const keys = (text) => new Set([...text.matchAll(/(?:^|[\s,{])(?:"([^"]+)"|([A-Za-z]\w*)):/g)].map((m) => m[1] || m[2]));
+const powers = keys(block("POWERS")), groups = keys(block("GROUP_OF")), names = keys(block("materialName"));
+for (const tab of saved.tabs) {
+  if (!powers.has(tab.tab)) fails.push(`laser power "${tab.tab}" has no entry in POWERS (src/data/laserSettings.js)`);
+  for (const m of tab.materials) {
+    if (!groups.has(m.name)) fails.push(`${tab.tab}: material "${m.name}" has no group in GROUP_OF`);
+    if (!names.has(m.name)) fails.push(`${tab.tab}: material "${m.name}" has no translated name in materialName`);
+  }
+}
+
+/* 2. The drawn page shows all of it, cell by cell. */
+const decode = (s) => s.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const X = "×";
+const show = (v) => (v === "x" ? X : v);
+const JOB = { Engraving: "Engrave", Cutting: "Cut", "Stamp Engraving": "Stamp engrave" };
+const AIR = { low: "Low", high: "High" };
+const expected = ([thick, job, speed, min, max, air, dpi]) => [
+  (JOB[job] || job) + (thick === "/" ? "" : thick),
+  show(speed),
+  min === "x" && max === "x" ? X : `${show(min)} / ${show(max)}`,
+  air === "x" ? X : AIR[air] || air,
+  dpi === "x" ? X : /"$/.test(dpi) ? `${dpi} lens` : /^\d+$/.test(dpi) ? `${dpi} DPI` : dpi,
+];
+let drawn = "";
+try { drawn = readFileSync("shopify-theme/snippets/os26-pre-settings.liquid", "utf8"); } catch { fails.push("shopify-theme/snippets/os26-pre-settings.liquid is missing: run node scripts/shopify-theme.mjs first"); }
+if (drawn) {
+  const panels = drawn.split('<div class="lset-list"').slice(1);
+  if (panels.length !== saved.tabs.length) fails.push(`the drawn page has ${panels.length} laser powers, the live page ${saved.tabs.length}`);
+  let cells = 0;
+  saved.tabs.forEach((tab, i) => {
+    const cards = (panels[i] || "").split('<article class="lset-card"').slice(1);
+    if (cards.length !== tab.materials.length) fails.push(`${tab.tab}: ${cards.length} materials drawn, ${tab.materials.length} on the live page`);
+    tab.materials.forEach((m, n) => {
+      const card = cards[n] || "";
+      const name = decode((card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "");
+      if (name !== m.name) fails.push(`${tab.tab}, material ${n + 1}: drawn as "${name}", live "${m.name}"`);
+      const rows = [...((card.split("<tbody>")[1] || "").matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g))].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => decode(c[1])));
+      if (rows.length !== m.rows.length) fails.push(`${tab.tab} / ${m.name}: ${rows.length} rows drawn, ${m.rows.length} live`);
+      m.rows.forEach((row, r) => {
+        const want = expected(row), got = (rows[r] || []).map((c) => c.replace(/\s/g, "")), wanted = want.map((c) => c.replace(/\s/g, ""));
+        wanted.forEach((w, c) => { cells++; if (got[c] !== w) fails.push(`${tab.tab} / ${m.name} row ${r + 1} (${row.join(" | ")}), column ${c + 1}: drawn "${(rows[r] || [])[c]}", expected "${want[c]}"`); });
+      });
+    });
+  });
+  if (!fails.length) console.log(`laser settings: ${saved.tabs.length} laser powers, ${saved.tabs.reduce((n, t) => n + t.materials.length, 0)} material tables, ${cells} cells drawn as on the live page`);
+}
+
+/* 3. --live: the saved JSON is still what www.1laser.com shows. */
+if (process.argv.includes("--live")) {
+  const html = await (await fetch(LIVE_URL, { headers: { "user-agent": "Mozilla/5.0" } })).text();
+  const live = parseSettingsPage(html);
+  const a = JSON.stringify(live), b = JSON.stringify(saved.tabs);
+  if (a !== b) {
+    const diff = [];
+    live.forEach((t, i) => {
+      const s = saved.tabs[i];
+      if (!s || s.tab !== t.tab) { diff.push(`tab ${i + 1}: live "${t.tab}", saved "${s?.tab}"`); return; }
+      t.materials.forEach((m, n) => { const sm = s.materials[n]; if (JSON.stringify(m) !== JSON.stringify(sm)) diff.push(`${t.tab} / ${m.name}: live ${JSON.stringify(m.rows)} saved ${JSON.stringify(sm)}`); });
+      if (s.materials.length !== t.materials.length) diff.push(`${t.tab}: live ${t.materials.length} materials, saved ${s.materials.length}`);
+    });
+    if (live.length !== saved.tabs.length) diff.push(`live ${live.length} tabs, saved ${saved.tabs.length}`);
+    fails.push(`the live page changed since ${saved.read} (run node scripts/fetch-live-settings.mjs):\n    ${diff.slice(0, 20).join("\n    ")}`);
+  } else console.log(`laser settings: the saved values equal ${LIVE_URL} today`);
+}
+
+if (fails.length) {
+  console.error(`\n[laser settings] ${fails.length} problem(s):\n  ${fails.slice(0, 40).join("\n  ")}\n(see the notes at the top of scripts/check-laser-settings.mjs for the fix)`);
+  process.exit(1);
+}

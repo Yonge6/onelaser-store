@@ -22,6 +22,7 @@ import { t } from "./i18n.js";
 
 // The Knowledge Base (236 guides) loads only when someone opens it, so shop pages stay as light as before.
 const Wiki = lazy(() => import("./pages/Wiki.jsx"));
+import Settings from "./pages/Settings.jsx";
 
 /** If a page loaded on demand fails (an old tab after a new version went live, or a dropped connection), show a way out
     instead of letting the error take down the whole store. */
@@ -64,6 +65,7 @@ function Page({ path, query }) {
   if (section === "search") return <Collection key={`s-${query.get("q")}`} search={query.get("q") || ""} />;
   if (section === "compare") return <Compare />;
   if (section === "pages" && handle === "sales-consultation") return <Consult />;
+  if (section === "pages" && handle === "laser-cutter-engraving-settings-for-different-materials") return <Settings />; // laser settings per material, same address as the store
   if (section === "pages" && handle === "financing") return <Finance key={query.toString()} query={query} />;
   if (section === "find-my-machine") return <FinderFlow page />; // Figma 4-question version, to compare with the home finder
   if (section === "wiki") return <PageBoundary key={path}><Suspense fallback={<div className="page-loading" style={{ minHeight: "70vh" }} />}><Wiki rest={path.slice("/wiki".length)} query={query} /></Suspense></PageBoundary>; // Product Knowledge Base, later 1laser.com/wiki

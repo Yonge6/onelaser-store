@@ -1,4 +1,7 @@
+import laserSettings from "./laser-settings/zh.js"; // the laser settings page
+
 export default {
+  ...laserSettings,
   "Menu": "菜单",
   "OneLaser Store home": "OneLaser 商城首页",
   "Primary": "主导航",
