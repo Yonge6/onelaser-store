@@ -2805,4 +2805,9 @@ export default {
   "Your cart": "Votre panier",
   "Quantity {n}": "Quantité : {n}",
   "Subtotal (1 item)": "Sous-total (1 article)",
+  "Certifications": "Certifications",
+  "Runs on": "Fonctionne sous",
+  "Format": "Format",
+  "Topics": "Sujets",
+  "Duty": "Usage",
 };

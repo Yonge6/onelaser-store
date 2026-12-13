@@ -2805,4 +2805,9 @@ export default {
   "Your cart": "カート",
   "Quantity {n}": "数量 {n}",
   "Subtotal (1 item)": "小計（1 点）",
+  "Certifications": "認証",
+  "Runs on": "対応OS",
+  "Format": "形式",
+  "Topics": "内容",
+  "Duty": "用途",
 };

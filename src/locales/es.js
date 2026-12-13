@@ -2805,4 +2805,9 @@ export default {
   "Your cart": "Tu carrito",
   "Quantity {n}": "Cantidad: {n}",
   "Subtotal (1 item)": "Subtotal (1 artículo)",
+  "Certifications": "Certificaciones",
+  "Runs on": "Funciona en",
+  "Format": "Formato",
+  "Topics": "Temas",
+  "Duty": "Uso",
 };

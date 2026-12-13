@@ -317,7 +317,7 @@ function Accessory({ product }) {
                 <Link to={pageOf(h)} className="su-rot-pic" tabIndex={-1} aria-hidden="true"><img src={img(p.images[0], 400)} alt="" loading="lazy" /></Link>
                 <h3>{here ? p.name.split(" – ")[0] : <Link to={pageOf(h)}>{p.name.split(" – ")[0]}</Link>}</h3>
                 <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{usd(p.price)}</p>
-                <dl><div><dt>{t("Use")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{t(row("Noise"))}</dd></div>}</dl>
+                <dl><div><dt>{t("Duty")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{t(row("Noise"))}</dd></div>}</dl>
               </li>;
             })}</ul>
           </section>}

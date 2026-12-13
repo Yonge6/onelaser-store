@@ -148,7 +148,7 @@ export const ACCESSORIES = {
   "piburn-omni-for-onelaser": { specs: [["Holds with", "Roller and chuck"], ["Motors", "2"], ["Weight", "180 oz"], ["Size", "24 × 10 × 8 in"], ["Largest piece", "Up to 11.5″ across, with jaw extenders"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]] },
   "piburn-galvo-grip-rotary": { works: "Made for fiber and UV galvo lasers, not for OneLaser's CO₂ machines.", specs: [["Holds with", "Tilting 6-jaw chuck"], ["Weight", "80 oz"], ["Size", "8 × 8 × 8 in"], ["Mounting", "Galvo bracket with several slots; flips to turret mode"], ["Made by", "PiBurn"]] },
   "cw-5200-industrial-water-chiller": { specs: [["For", "CO₂ glass tubes up to 150W"], ["Cooling capacity", "5084 BTU/h (1.49 kW)"], ["Temperature control", "±0.3°C"], ["Water tank", "6 L"], ["Max flow", "10 L/min"], ["Fittings", "10 mm brass"], ["Power", "AC 110V"], ["Size", "49 × 29 × 40.5 cm"], ["Weight", "27 kg"]] },
-  "onelaser-industrial-chiller-for-hydra-laser-engraver": { specs: [["For", "One 150W or two 100W glass tubes"], ["Cooling capacity", "1400W"], ["Temperature control", "±0.3°C"], ["Set temperature", "5–40°C"], ["Alarms", "Water flow, water temperature, compressor overcurrent"], ["Approvals", "CE, RoHS, REACH"]] },
+  "onelaser-industrial-chiller-for-hydra-laser-engraver": { specs: [["For", "One 150W or two 100W glass tubes"], ["Cooling capacity", "1400W"], ["Temperature control", "±0.3°C"], ["Set temperature", "5–40°C"], ["Alarms", "Water flow, water temperature, compressor overcurrent"], ["Certifications", "CE, RoHS, REACH"]] },
   "co2-glass-laser-tube": { specs: [["Wavelength", "10.6 μm"], ["Diameter", "80 mm"], ["Cooling", "Water, 15–25°C"]], version: {
     C100: [["For", "Hydra 9 Gen1 and Gen2"], ["Rated power", "100W"], ["Max power", "130W"], ["Length", "1450 mm"], ["Net weight", "2.9 kg"]],
     C130: [["For", "Hydra 13 Gen1 and Gen2"], ["Rated power", "130W"], ["Max power", "150W"], ["Length", "1650 mm"], ["Net weight", "3.3 kg"]],
@@ -171,8 +171,8 @@ export const ACCESSORIES = {
   "compact-x-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Compact X units only.", needs: ["filtrabox-compact-x", ""] },
   "expand-x-2-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-2 units only.", needs: ["filtrabox-expand-x-2", ""] },
   "expand-x-3-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-3 units only.", needs: ["filtrabox-expand-x-3", ""] },
-  "lightburn-software-pro-license-key": { final: true, works: "Works with every OneLaser machine.", specs: [["Version", "LightBurn Pro"], ["Computers", "Windows and macOS"], ["Controllers", "GCode, DSP (Ruida, Trocen, TopWisdom) and EZCad2 galvo lasers"]], note: "You can also get LightBurn with a new machine." },
-  "engineer-1-on-1-training-support": { final: true, works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["How", "Live video with a OneLaser technician"], ["Covers", "Machine assembly, software setup, troubleshooting"]] },
+  "lightburn-software-pro-license-key": { final: true, works: "Works with every OneLaser machine.", specs: [["Version", "LightBurn Pro"], ["Runs on", "Windows and macOS"], ["Controllers", "GCode, DSP (Ruida, Trocen, TopWisdom) and EZCad2 galvo lasers"]], note: "You can also get LightBurn with a new machine." },
+  "engineer-1-on-1-training-support": { final: true, works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
 };
 /* "Which FiltraBox?": what each unit's page says it suits. */
 export const FILTRA_FOR = {

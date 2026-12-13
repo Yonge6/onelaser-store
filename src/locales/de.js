@@ -2805,4 +2805,9 @@ export default {
   "Your cart": "Ihr Warenkorb",
   "Quantity {n}": "Menge: {n}",
   "Subtotal (1 item)": "Zwischensumme (1 Artikel)",
+  "Certifications": "Zertifizierungen",
+  "Runs on": "Läuft auf",
+  "Format": "Format",
+  "Topics": "Themen",
+  "Duty": "Einsatz",
 };

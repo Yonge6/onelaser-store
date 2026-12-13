@@ -2805,4 +2805,9 @@ export default {
   "Your cart": "购物车",
   "Quantity {n}": "数量 {n}",
   "Subtotal (1 item)": "小计（1 件）",
+  "Certifications": "认证",
+  "Runs on": "支持系统",
+  "Format": "形式",
+  "Topics": "内容",
+  "Duty": "使用强度",
 };
