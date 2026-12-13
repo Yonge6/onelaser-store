@@ -18,6 +18,7 @@ import Collection from "../pages/Collection.jsx";
 import Supply from "../pages/Supply.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
 import Assistant from "../components/Assistant.jsx";
+import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
 import { CompareEntry } from "../components/CompareMachines.jsx";
 import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
@@ -96,7 +97,9 @@ function start() {
   const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
   /* "/" tells the menu it floats over the new home page's banner. The old home page (old page, same address) gets the plain bar. */
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
-  mount("os26-header", () => <><Header path={path} /><Popup /></>);
+  /* The cart sliding in after "Add to Cart" (components/CartDrawer.jsx) on the redesign's pages; an old page keeps the theme's own drawer. */
+  const drawer = !OLD_PAGE() && !/^\/cart\b/.test(window.location.pathname);
+  mount("os26-header", () => <><Header path={path} /><Popup />{drawer && <CartDrawer />}</>);
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
   const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
   if (page) mount("os26-page", page);
