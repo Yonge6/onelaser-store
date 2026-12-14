@@ -77,7 +77,8 @@ for (const g of homeVideos) for (const [id, title] of g.items)
 }
 // The machine stills share one size (the user, 12-13: one size for all, the machine never oversized on a wide screen):
 // every machine slide has a 1536x640 strip `image` (hero-still-*.webp, drawn by styles.css .ih-band at the banner's height,
-// never enlarged with the window) and a 750x938 upright `imagePhone`; the old per-slide fixes (`imageMid`, `stillPos`) are gone.
+// never enlarged with the window), a 1200x667 `imageTablet` (600-860px; the user, 12-13: tablets too) and a 750x938 upright
+// `imagePhone`; the old per-slide fixes (`imageMid`, `stillPos`) are gone.
 // Fix: cut both from one ChatGPT generation (scratchpad crop_banner.py) and name them hero-still-<model>(-phone).webp.
 {
   const webpSize = (file) => { // width and height from a WebP header (VP8, VP8L or VP8X)
@@ -95,12 +96,14 @@ for (const g of homeVideos) for (const [id, title] of g.items)
     if (fw !== w || fh !== h) bad.push(`hero: public/assets/${name} is ${fw}x${fh}; every banner still's ${field} is ${w}x${h} (one size for all)`);
   };
   for (const s of heroSlides.filter((x) => x !== SHOP_PROMO.slide)) { // the campaign slide keeps its own picture size
-    for (const k of ["imageMid", "stillPos"]) if (k in s) bad.push(`hero "${s.eyebrow}": \`${k}\` is not used any more; the stills share one size (1536x640 strip + 750x938 phone)`);
+    for (const k of ["imageMid", "stillPos"]) if (k in s) bad.push(`hero "${s.eyebrow}": \`${k}\` is not used any more; the stills share one size (1536x640 strip + 1200x667 tablet + 750x938 phone)`);
     want(s.image, "image", 1536, 640, /^hero-still-[a-z0-9-]+\.webp$/);
     want(s.imagePhone, "imagePhone", 750, 938, /^hero-still-[a-z0-9-]+-phone\.webp$/);
+    want(s.imageTablet, "imageTablet", 1200, 667, /^hero-still-[a-z0-9-]+-tablet\.webp$/);
   }
   const css = fs.readFileSync(path.join(root, "src/styles.css"), "utf8");
   if (!/img\.ih-band\s*\{[^}]*width:\s*auto[^}]*left:\s*max\(calc\(100% - 1488px\)/.test(css)) bad.push("src/styles.css: .ih-band must keep the strip at its own shape (width: auto, left: max(calc(100% - 1488px), …)) so a wide screen never enlarges the machine");
+  if (!/\{s\.imageTablet && <source media="\(min-width: 600px\) and \(max-width: 860px\)"/.test(homeSrc)) bad.push("src/pages/Home.jsx: the banner picture must offer `imageTablet` to 600-860px screens (before the phone source)");
   if (!/const BAND = \/\^hero-still-/.test(homeSrc) || !/className=\{BAND\.test\(s\.image\) \? "ih-band"/.test(homeSrc)) bad.push("src/pages/Home.jsx: the banner stills must carry className \"ih-band\" (BAND test on s.image)");
 }
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }

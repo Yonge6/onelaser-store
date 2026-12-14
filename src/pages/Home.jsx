@@ -109,6 +109,7 @@ function Hero() {
           <>
               {s.imagePhone ? (
                 <picture>
+                  {s.imageTablet && <source media="(min-width: 600px) and (max-width: 860px)" srcSet={pic(s.imageTablet)} />}
                   <source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} />
                   <img src={pic(s.image)} alt="" className={BAND.test(s.image) ? "ih-band" : undefined} />
                 </picture>
