@@ -31,7 +31,7 @@ function PartnerVideo({ video }) {
         ) : (
           /* a link to the store's video file: it opens the video even before the page script runs; with it, it plays here */
           <a href={video.src} onClick={(e) => { e.preventDefault(); setOn(true); }} aria-label={tf("Play the video by {name}", { name: video.by })}>
-            <img src={storePic(video.cover, 640)} alt="" width="9" height="16" loading="lazy" />
+            <img src={storePic(video.cover, 640)} alt="" width="9" height="16" />
             <span className="sup-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
           </a>
         )}
@@ -52,7 +52,7 @@ export default function Partners() {
             <p className="sup-lead">{t("Share OneLaser with your audience and earn a commission on every successful referral. Made for creators, makers and small business owners.")}</p>
             <div className="sup-cta">
               <a className="btn-primary" href={PARTNER_SIGNUP} target="_blank" rel="noreferrer">{t("Apply to join")}<External /></a>
-              <a className="sup-go" href="#steps">{t("How it works")}<Icon name="chevron" size={14} /></a>
+              <a className="sup-go" href="#steps">{t("See the 3 steps")}<Icon name="chevron" size={14} /></a>
             </div>
           </div>
           <div className="pt-videos">{PARTNER_VIDEOS.map((v) => <PartnerVideo key={v.by} video={v} />)}</div>

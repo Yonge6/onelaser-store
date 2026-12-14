@@ -158,4 +158,6 @@ export default {
   "points": "积分",
   "{n} points": "{n} 积分",
   "{n} points for joining": "注册送 {n} 积分",
+  "How Rewards works": "怎么玩",
+  "See the 3 steps": "看看怎么加入",
 };

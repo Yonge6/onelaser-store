@@ -158,4 +158,6 @@ export default {
   "points": "ポイント",
   "{n} points": "{n}ポイント",
   "{n} points for joining": "登録で{n}ポイント",
+  "How Rewards works": "リワードのしくみ",
+  "See the 3 steps": "3つのステップを見る",
 };

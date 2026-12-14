@@ -158,4 +158,6 @@ export default {
   "points": "points",
   "{n} points": "{n} points",
   "{n} points for joining": "{n} points à l'inscription",
+  "How Rewards works": "Comment fonctionne Rewards",
+  "See the 3 steps": "Voir les 3 étapes",
 };

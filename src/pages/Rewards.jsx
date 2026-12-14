@@ -65,7 +65,7 @@ export default function Rewards() {
       </section>
 
       <section className="container sup-sec" aria-labelledby="rw-how">
-        <h2 id="rw-how" className="sup-h2">{t("How it works")}</h2>
+        <h2 id="rw-how" className="sup-h2">{t("How Rewards works")}</h2>
         <ol className="sup-steps">{STEPS.map(([title, text], i) => (
           <li key={i}><span className="sup-step-no" aria-hidden="true">{i + 1}</span><h3>{title()}</h3><p>{text()}</p></li>
         ))}</ol>
