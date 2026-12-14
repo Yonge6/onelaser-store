@@ -50,3 +50,9 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-12 `main-article.liquid` (sections/, every blog article): the theme's own `{{ article | structured_data }}` script
   (`#main-article-data`) is out, because the StoreSEO app prints the same Article data and the SEO team wants each type on
   a page once (Trung, 12-2026). Nothing a visitor sees changes. Guarded by scripts/check-blog-pages.mjs.
+- 2026-12-14 sync with the live theme: the team's live edits since the draft was copied (12-08) were brought into the draft
+  (header countdown link, financing, BFCM/Christmas templates, Hydra 7/9/13/16 and VertiGo templates, the RF fine print
+  `snippets/rf-power-note.liquid`). Two merges kept both sides: `one-tab-feature.liquid` has the team's
+  `show_rf_power_note` option next to our calculator, and both XRF templates switch off the trade-up card as live does.
+  The XRF templates keep our `os26_rf_note` and leave `show_rf_power_note` off, so the note shows once (decision open in
+  docs/pre-launch-list.md).
