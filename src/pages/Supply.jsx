@@ -235,6 +235,15 @@ const openBooking = (e) => {
   if (e?.target?.closest?.("#appointo-btn")) return; // the app's own button: it opens the calendar itself
   document.getElementById("appointo-btn")?.click();
 };
+/* The app's button is a plain <div>: made reachable and usable from the keyboard like a button, and its English label
+   (the app writes it again after loading its calendar) shown in the page's language, as the bottom bar's. */
+const labelBooking = (el) => {
+  const b = el?.querySelector("#appointo-btn");
+  if (!b) return;
+  if (!b.hasAttribute("role")) { b.setAttribute("role", "button"); b.tabIndex = 0; }
+  const now = b.textContent.trim();
+  if ((now === "Schedule Your Time" || now === b.dataset.os26Label) && now !== t("Schedule Your Time")) { b.textContent = t("Schedule Your Time"); b.dataset.os26Label = b.textContent; }
+};
 function BookButton({ handle }) {
   const host = useRef(null);
   useLayoutEffect(() => {
@@ -249,15 +258,14 @@ function BookButton({ handle }) {
       b.textContent = t("Schedule Your Time");
       el.append(b);
     }
-    // the app's button is a plain <div>: made reachable and usable from the keyboard like a button
-    const reach = () => { const b = el.querySelector("#appointo-btn"); if (b && !b.hasAttribute("role")) { b.setAttribute("role", "button"); b.tabIndex = 0; } };
     const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
-    const watch = new MutationObserver(reach);
+    const watch = new MutationObserver(() => labelBooking(el));
     watch.observe(el, { childList: true, subtree: true });
-    reach();
+    labelBooking(el);
     el.addEventListener("keydown", key);
     return () => { watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
+  useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
   if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;
   return <div className="su-add su-book" ref={host} onClick={openBooking} />;
 }
