@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-i18n.mjs && node scripts/check-dialog-height.mjs && node scripts/check-type-scale.mjs && node scripts/check-picture-box.mjs && node scripts/check-inner-components.mjs && node scripts/check-monthly.mjs && node scripts/check-shipping.mjs && node scripts/check-ship-days.mjs && node scripts/check-finder-pick.mjs && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-header-fit.mjs && vite build",
+    "build": "node scripts/check-i18n.mjs && node scripts/check-dialog-height.mjs && node scripts/check-type-scale.mjs && node scripts/check-picture-box.mjs && node scripts/check-inner-components.mjs && node scripts/check-monthly.mjs && node scripts/check-shipping.mjs && node scripts/check-ship-days.mjs && node scripts/check-finder-pick.mjs && node scripts/check-home-media.mjs && node scripts/check-link-labels.mjs && node scripts/check-header-fit.mjs && node scripts/check-booking-popup.mjs && vite build",
     "preview": "vite preview",
     "catalog": "node scripts/build-catalog.mjs",
     "stories": "node scripts/build-stories.mjs",
@@ -33,7 +33,8 @@
     "check:settings": "node scripts/check-laser-settings.mjs --live",
     "check:support": "node scripts/check-support-pages.mjs --live",
     "check:carry": "node scripts/check-carry.mjs",
-    "check:header": "node scripts/check-header-fit.mjs"
+    "check:header": "node scripts/check-header-fit.mjs",
+    "check:booking-popup": "node scripts/check-booking-popup.mjs"
   },
   "dependencies": {
     "@fontsource/poppins": "^5.3.0",
