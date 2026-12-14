@@ -172,7 +172,7 @@ export const ACCESSORIES = {
   "expand-x-2-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-2 units only.", needs: ["filtrabox-expand-x-2", ""] },
   "expand-x-3-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-3 units only.", needs: ["filtrabox-expand-x-3", ""] },
   "lightburn-software-pro-license-key": { final: true, works: "Works with every OneLaser machine.", specs: [["Version", "LightBurn Pro"], ["Runs on", "Windows and macOS"], ["Controllers", "GCode, DSP (Ruida, Trocen, TopWisdom) and EZCad2 galvo lasers"]], note: "You can also get LightBurn with a new machine." },
-  "engineer-1-on-1-training-support": { final: true, works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
+  "engineer-1-on-1-training-support": { final: true, booked: true, works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
 };
 /* "Which FiltraBox?": what each unit's page says it suits. */
 export const FILTRA_FOR = {

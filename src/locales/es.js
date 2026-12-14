@@ -2812,4 +2812,6 @@ export default {
   "Format": "Formato",
   "Topics": "Temas",
   "Duty": "Uso",
+  "Schedule Your Time": "Reserva tu horario",
+  "Prequalify or view other financing options": "Precalifícate o mira otras opciones de financiación",
 };

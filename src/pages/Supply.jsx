@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { byHandle, go, img, monthlyText } from "../lib.js";
 import { useCart } from "../cart.jsx";
@@ -7,7 +7,7 @@ import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MAT
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
 import { Icon, Link, Price, QtyStepper, usd } from "../components/ui.jsx";
-import { SHOP, SHOP_COPY, shopData } from "../shopify/shop.js";
+import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
    machine?). Same frame as the machine page (.ip: gray stage, 464px column, bottom bar). Facts come from
@@ -66,7 +66,9 @@ function Shipping({ free, lead, final }) {
   );
 }
 /* The same monthly estimate as the machine pages, from $1,000. */
-const Monthly = ({ amount }) => (amount >= 1000 ? <p className="su-month">{t("or")} <b>{monthlyText(amount)}</b>{t("/mo for 24 months (est. 15% APR)")}</p> : null);
+/* Under $1,000 the live pages still offer to pay over time (Affirm from $50): a link to the financing page, no figure. */
+const Monthly = ({ amount }) => (amount >= 1000 ? <p className="su-month">{t("or")} <b>{monthlyText(amount)}</b>{t("/mo for 24 months (est. 15% APR)")}</p>
+  : amount >= 50 ? <p className="su-month"><Link to="/pages/financing">{t("Prequalify or view other financing options")}</Link></p> : null);
 
 /** The product's own questions and long description, as written in the store. */
 function More({ children }) {
@@ -75,7 +77,7 @@ function More({ children }) {
     <>
       {children}
       {faq.length > 0 && <section className="su-sec"><h2>{t("Common questions")}</h2><div className="su-faq">{faq.map((f) => <details key={f.q}><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}</div></section>}
-      {desc && <section className="su-sec"><details className="su-desc"><summary>{t("Full description")}<Icon name="chevron" size={18} /></summary><div dangerouslySetInnerHTML={{ __html: desc.replace(/<img(?![^>]*\ssrc=)[^>]*>/gi, "") }} /></details></section>}
+      {desc && <section className="su-sec"><details className="su-desc" open={desc.replace(/<[^>]+>/g, "").length < 900 || undefined}><summary>{t("Full description")}<Icon name="chevron" size={18} /></summary><div dangerouslySetInnerHTML={{ __html: desc.replace(/<img(?![^>]*\ssrc=)[^>]*>/gi, "") }} /></details></section>}
     </>
   );
 }
@@ -221,6 +223,44 @@ const DRAW = {
 const MINE = "os26-my-machine";
 const mine = () => { try { const k = localStorage.getItem(MINE); return MACHINE_FITS.some((m) => m[0] === k) ? k : ""; } catch { return ""; } };
 /** "yes", "no" or "ask" (the team has not confirmed it yet); "" while no machine is picked. */
+/* A product booked through the store's booking app (Appointo; ACCESSORIES[handle].booked): as on the live page, one
+   button, "Schedule Your Time", and no add to cart or buy now: the app opens its calendar from it and puts the booked
+   time in the cart itself. The app turns the element ".appointo-custom-btn" into its own button (#appointo-btn) once, when
+   it reads the page, so that element lives outside React: drawn ahead of time (sections/os26-supply.liquid,
+   data-os26-keep="booking-btn") and moved in here as it is, still wired, or written here when there was none. Should the
+   app have missed it and made its own floating button (hidden, shop.css), a click here opens the calendar through that.
+   Kept by scripts/check-booking-popup.mjs. */
+const openBooking = (e) => {
+  if (e?.target?.closest?.("#appointo-btn")) return; // the app's own button: it opens the calendar itself
+  document.getElementById("appointo-btn")?.click();
+};
+function BookButton({ handle }) {
+  const host = useRef(null);
+  useLayoutEffect(() => {
+    const el = host.current;
+    if (!el || !SHOP) return undefined;
+    const pre = takePart("booking-btn");
+    if (pre) el.append(...pre.childNodes);
+    else {
+      const b = document.createElement("div");
+      b.classList.add("appointo-custom-btn", "buy-now");
+      b.dataset.appointoProductHandle = handle;
+      b.textContent = t("Schedule Your Time");
+      el.append(b);
+    }
+    // the app's button is a plain <div>: made reachable and usable from the keyboard like a button
+    const reach = () => { const b = el.querySelector("#appointo-btn"); if (b && !b.hasAttribute("role")) { b.setAttribute("role", "button"); b.tabIndex = 0; } };
+    const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
+    const watch = new MutationObserver(reach);
+    watch.observe(el, { childList: true, subtree: true });
+    reach();
+    el.addEventListener("keydown", key);
+    return () => { watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
+  }, [handle]);
+  if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;
+  return <div className="su-add su-book" ref={host} onClick={openBooking} />;
+}
+
 const fitOf = (handle, machine) => (!machine ? "" : FITS_ASK.includes(handle) ? "ask" : (fits[handle] || []).includes(machine) ? "yes" : fits[handle] ? "no" : "ask");
 
 function Accessory({ product }) {
@@ -236,13 +276,17 @@ function Accessory({ product }) {
   const btn = useRef(null);
   const forMine = product.variants.find((v) => v.title && v.title === VERSION_FOR[product.handle]?.[machine]);
   const variant = product.variants.find((v) => v.id === picked) || forMine || product.variants.find((v) => v.available) || product.variants[0];
-  const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...product.images].filter(Boolean))];
+  // every picture the store has for this product (window.__OS26__.product.images), as the live page shows them
+  const pics = own().handle === product.handle && own().images?.length ? own().images : product.images;
+  const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...pics].filter(Boolean))];
   const fit = fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
   const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty); setQty(1); setBusy(false); if (ok !== false && ok !== null && thenCheckout === true) go("/checkout"); };
   const ready = variant.available && !busy;
-  const button = <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
+  const button = a.booked ? <button type="button" className="buy-now" onClick={() => openBooking()}>{t("Schedule Your Time")}</button>
+    : <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
+  const save = variant.compareAt > variant.price ? variant.compareAt - variant.price : 0;
   const specs = [...(a.specs || []), ...(Object.entries(a.version || {}).find(([k]) => variant.title?.startsWith(k))?.[1] || [])];
   const need = a.needs && byHandle[a.needs[0]];
   const filtra = FILTRA_FOR[product.handle] ? Object.keys(FILTRA_FOR).filter((h) => byHandle[h]) : [];
@@ -257,7 +301,7 @@ function Accessory({ product }) {
           <p className="su-crumb"><Link to="/collections/accessories">{t("Accessories")}</Link>{r && <> / <Link to="/collections/rotary">{t("Rotary attachments")}</Link></>}</p>
           <h1>{product.title || name}</h1>
           <p className="su-line">{t(r?.line || product.tagline)}</p>
-          <p className="su-price"><Price product={product} variant={variant} /></p>
+          <p className="su-price"><Price product={product} variant={variant} />{save > 0 && <span className="su-save">{t("Save")} {usd(save)}</span>}</p>
           <Monthly amount={variant.price * qty} />
 
           {a.works ? <p className="su-fit info"><Icon name="check" size={20} /><span>{t(a.works)}{need && !a.needs[1] && <> <Link to={pageOf(need.handle)}>{tf("See the {name}", { name: need.name })}</Link></>}</span></p> : <>
@@ -274,9 +318,10 @@ function Accessory({ product }) {
             <div className="su-types">{product.variants.map((v) => <button key={v.id} type="button" aria-pressed={v.id === variant.id} className={v.id === variant.id ? "on" : ""} onClick={() => { setPicked(v.id); setAt(0); }}>{v.title}</button>)}</div>
           </>}
 
+          {a.booked ? <div ref={btn}><BookButton handle={product.handle} /></div> : <>
           <div className="su-qty"><span>{t("Quantity")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>
           {qty > 1 && <p className="su-total"><span>{tf("Quantity {n}", { n: qty })}</span><b>{usd(variant.price * qty)}</b></p>}
-          <div className="su-add" ref={btn}>{button}</div>
+          <div className="su-add" ref={btn}>{button}</div></>}
           <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />
         </div>
       </section>

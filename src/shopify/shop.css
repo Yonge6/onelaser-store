@@ -161,6 +161,14 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
   #appointo-modal #appointo-body-custom { padding: 20px 20px 0; }
   #appointo-modal .appointo-footer { padding: 16px 20px 20px; }
 }
+/* A product booked through the app (src/pages/Supply.jsx, BookButton): its one button is the app's own (#appointo-btn,
+   made from .appointo-custom-btn, carrying our "buy-now" look), full width as the live page's. The app's floating
+   "Select Time" tab (made only when it misses that button) is a bare orange block on this design: never shown; the
+   button and the bottom bar open the calendar through it then. Kept by scripts/check-booking-popup.mjs. */
+.su-book { grid-template-columns: minmax(0, 1fr); }
+.su-book > :is(#appointo-btn, .appointo-custom-btn) { display: flex; align-items: center; justify-content: center; width: 100%; margin: 0 !important; cursor: pointer; user-select: none; }
+.su-book > #appointo-btn:focus-visible { outline: 2px solid var(--title); outline-offset: 3px; }
+html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 /* Booking steps (Consult.jsx, StoreBooking): a bar that follows the visitor, and a hint on the step they are on. */
 /* contain: inline-size, so the labels can never make the card wider than the screen (they shorten instead) */
 .cs-bsteps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; min-width: 0; contain: inline-size; }

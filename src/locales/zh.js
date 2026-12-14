@@ -2812,4 +2812,6 @@ export default {
   "Format": "形式",
   "Topics": "内容",
   "Duty": "使用强度",
+  "Schedule Your Time": "预约上课时间",
+  "Prequalify or view other financing options": "预审额度或查看其他分期方案",
 };

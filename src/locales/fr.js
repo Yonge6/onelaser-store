@@ -2812,4 +2812,6 @@ export default {
   "Format": "Format",
   "Topics": "Sujets",
   "Duty": "Usage",
+  "Schedule Your Time": "Réservez votre créneau",
+  "Prequalify or view other financing options": "Vérifiez votre éligibilité ou voyez les autres options de financement",
 };

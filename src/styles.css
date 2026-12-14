@@ -5706,6 +5706,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-price .price { font-size: 24px; line-height: 32px; font-weight: 600; color: #27272a; }
 .su-price .price s { margin-left: 8px; font-size: 16px; font-weight: 400; color: #a1a1aa; }
 .su-price small { font-size: 14px; line-height: 20px; color: #71717a; }
+.su-price .su-save { align-self: center; padding: 2px 8px; border-radius: 6px; background: #ffe9e2; color: var(--brand-dark); font-size: 14px; line-height: 20px; font-weight: 600; }
 .su-types, .su-fams { display: flex; flex-wrap: wrap; gap: 8px; }
 .su-types > *, .su-fams button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; font-size: 14px; line-height: 20px; color: #27272a; transition: border-color .2s; }
 .su-types > *:hover { border-color: #a1a1aa; }

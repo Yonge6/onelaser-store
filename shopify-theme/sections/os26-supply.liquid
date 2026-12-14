@@ -9,9 +9,14 @@
   Search-engine data (Product, breadcrumbs, questions) is the StoreSEO app's, so none is printed here.
 {% endcomment %}
 {%- assign op_faq = product.metafields.store_seo.product_faqs.value -%}
+{%- comment -%} Products booked through the booking app (Appointo): one "Schedule Your Time" button, as on the live page.
+  Same list as ACCESSORIES[handle].booked in src/data/supplies.js (scripts/check-booking-popup.mjs). {%- endcomment -%}
+{%- assign op_booked = false -%}
+{%- if product.handle == 'engineer-1-on-1-training-support' -%}{%- assign op_booked = true -%}{%- endif -%}
 <script>
   window.__OS26__.product = {
     handle: {{ product.handle | json }},
+    images: [{%- for im in product.images -%}{{ im | image_url: width: 1400 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}],
     pics: { {%- for v in product.variants -%}{%- if v.featured_image -%}{{ v.id | json }}: {{ v.featured_image | image_url: width: 1400 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endif -%}{%- endfor -%} },
     faq: [{%- for q in op_faq -%}{ q: {{ q.question | json }}, a: {{ q.answer | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
     desc: {{ product.description | json }}
@@ -29,6 +34,11 @@
   <div class="ip-col">
     <h1>{{ product.title | escape }}</h1>
     <p class="su-price"><span class="price"><span>{{ op_v.price | money }} {{ cart.currency.iso_code }}</span>{% if op_v.compare_at_price > op_v.price %}<s>{{ op_v.compare_at_price | money }}</s>{% endif %}</span></p>
+    {%- if op_booked -%}
+      {%- comment -%} The booking app turns this into its own button; data-os26-keep: the page script moves it into the new
+        page as it is (src/pages/Supply.jsx, BookButton). {%- endcomment -%}
+      <div class="su-add su-book" data-os26-keep="booking-btn"><div class="appointo-custom-btn buy-now" data-appointo-product-handle="{{ product.handle }}">Schedule Your Time</div></div>
+    {%- else -%}
     {%- form 'product', product, class: 'su-form' -%}
       {%- if product.has_only_default_variant -%}
         <input type="hidden" name="id" value="{{ op_v.id }}">
@@ -39,6 +49,7 @@
       {%- endif -%}
       <button type="submit" class="buy-now"{% unless op_v.available %} disabled{% endunless %}>{% if op_v.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
     {%- endform -%}
+    {%- endif -%}
   </div>
 </section>
 <div class="su-more container">

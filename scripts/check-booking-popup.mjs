@@ -3,10 +3,17 @@
    - every calendar rule written for the free-call card (.cs-book-shop) is shared with the popup, written as
      ":is(.cs-book-shop, :where(#appointo-modal)) …", so a change to one is a change to both;
    - the popup has its card: 560px wide with rounded corners, the dark head with the product's name (the app's
-     header is shown again in the popup), a visible "Back" button and a dark close cross.
+     header is shown again in the popup), a visible "Back" button and a dark close cross;
+   - a booked product's page (ACCESSORIES[handle].booked in src/data/supplies.js) has one button, as the live page:
+     the app's own, made from ".appointo-custom-btn", drawn ahead of time for the same products
+     (sections/os26-supply.liquid) and moved into the new page (Supply.jsx, BookButton); no add to cart or buy now;
+     the app's floating orange tab is never shown;
+   - the product page shows every picture the store has for the product (window.__OS26__.product.images), not only
+     the bundled catalog's first one (a page must not show less than the live one).
    Fix: write a new calendar rule with the shared selector; keep the card rules under "The same calendar in the app's
    own popup" in src/shopify/shop.css. */
 import { readFileSync } from "node:fs";
+import { ACCESSORIES } from "../src/data/supplies.js";
 
 const css = readFileSync("src/shopify/shop.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const SHARED = ":is(.cs-book-shop, :where(#appointo-modal))";
@@ -27,5 +34,16 @@ const need = [
 ];
 for (const [re, what] of need) if (!re.test(css)) fails.push(`src/shopify/shop.css lost ${what}`);
 if (/#appointo-modal #appointo-modal-content \{[^}]*translate\(-50%/.test(css)) fails.push("the popup card is centred with a transform: its opening animation (lead-in) moves it off centre. Centre it with inset: 0; margin: auto");
+const booked = Object.keys(ACCESSORIES).filter((h) => ACCESSORIES[h].booked).sort();
+const liquid = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8");
+const inLiquid = [...liquid.matchAll(/product\.handle == '([^']+)'[^%]*%\}\{%-? assign op_booked = true/g)].map((m) => m[1]).sort();
+if (JSON.stringify(booked) !== JSON.stringify(inLiquid)) fails.push(`booked products differ: src/data/supplies.js has ${booked.join(", ") || "none"}, sections/os26-supply.liquid has ${inLiquid.join(", ") || "none"}. Keep both lists the same`);
+if (!/data-os26-keep="booking-btn"><div class="appointo-custom-btn buy-now"/.test(liquid)) fails.push('sections/os26-supply.liquid: a booked product must be drawn with <div ... data-os26-keep="booking-btn"><div class="appointo-custom-btn buy-now" ...> in place of the add-to-cart form');
+if (!/images: \[\{%-? for im in product\.images/.test(liquid)) fails.push("sections/os26-supply.liquid no longer gives the page every product picture (window.__OS26__.product.images)");
+const supply = readFileSync("src/pages/Supply.jsx", "utf8");
+if (!supply.includes('takePart("booking-btn")')) fails.push('src/pages/Supply.jsx (BookButton) must move the drawn booking button in with takePart("booking-btn"): drawn again, the app would not wire it');
+if (!/const button = a\.booked \?/.test(supply)) fails.push("src/pages/Supply.jsx: a booked product's button (and bottom bar) must be the booking button only (const button = a.booked ? …)");
+if (!/own\(\)\.images/.test(supply)) fails.push("src/pages/Supply.jsx must show the store's pictures (own().images), not only the catalog's");
+if (!/html\.os26 #appointo-btn\.appointo-check-avail \{ display: none !important; \}/.test(css)) fails.push("src/shopify/shop.css must hide the app's floating tab (html.os26 #appointo-btn.appointo-check-avail { display: none !important; })");
 if (fails.length) { console.error(`\n[booking popup] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-booking-popup.mjs)`); process.exit(1); }
-console.log(`booking popup: ${rules.filter((s) => s.includes(SHARED)).length} calendar rules shared with the free-call card, card rules in place`);
+console.log(`booking popup: ${rules.filter((s) => s.includes(SHARED)).length} calendar rules shared with the free-call card, card rules in place; ${booked.length} booked product(s) with one booking button, every store picture shown`);

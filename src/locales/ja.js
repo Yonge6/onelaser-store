@@ -2812,4 +2812,6 @@ export default {
   "Format": "形式",
   "Topics": "内容",
   "Duty": "用途",
+  "Schedule Your Time": "日時を予約する",
+  "Prequalify or view other financing options": "事前審査、またはその他の分割払いを見る",
 };

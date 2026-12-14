@@ -2812,4 +2812,6 @@ export default {
   "Format": "Format",
   "Topics": "Themen",
   "Duty": "Einsatz",
+  "Schedule Your Time": "Termin wählen",
+  "Prequalify or view other financing options": "Vorab prüfen oder weitere Finanzierungsoptionen ansehen",
 };
