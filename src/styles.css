@@ -3435,6 +3435,8 @@ ul { list-style: none; }
 .ih-hero { height: 620px; }
 @media (max-width: 860px) {
   .ih-hero { height: 480px; }
+  /* wider than a phone (tablets), the upright still is cut to its lower half: keep the machine, which sits low, whole */
+  .ih-slide > picture > img.ih-band { object-position: 50% 88%; }
   .ih-slide-copy { top: 60px; }
   .ih-btns { margin-top: 16px; }
 }

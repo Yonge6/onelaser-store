@@ -94,7 +94,7 @@ for (const g of homeVideos) for (const [id, title] of g.items)
     const [fw, fh] = webpSize(f);
     if (fw !== w || fh !== h) bad.push(`hero: public/assets/${name} is ${fw}x${fh}; every banner still's ${field} is ${w}x${h} (one size for all)`);
   };
-  for (const s of heroSlides) {
+  for (const s of heroSlides.filter((x) => x !== SHOP_PROMO.slide)) { // the campaign slide keeps its own picture size
     for (const k of ["imageMid", "stillPos"]) if (k in s) bad.push(`hero "${s.eyebrow}": \`${k}\` is not used any more; the stills share one size (1536x640 strip + 750x938 phone)`);
     want(s.image, "image", 1536, 640, /^hero-still-[a-z0-9-]+\.webp$/);
     want(s.imagePhone, "imagePhone", 750, 938, /^hero-still-[a-z0-9-]+-phone\.webp$/);
