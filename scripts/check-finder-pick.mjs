@@ -71,5 +71,19 @@ for (const key of ["hydra9", "hydra13", "hydra16"]) {
   if (/monthlyText\(top\.price\)|money\(top\.price\)|money\(top\.compareAt\)/.test(done)) bad.add("src/components/Finder.jsx result card prints top.price / top.compareAt: use the price of pickedOption(...) (the recommended version)");
   if (!/<AddButton product=\{top\} option=\{option\}/.test(done)) bad.add("src/components/Finder.jsx result card: <AddButton product={top} option={option} …> so the recommended version is the one added");
 }
+/* The pick's scene photo shows that exact machine (src/components/finderScenes.js): every machine has its own entry,
+   the file exists, and no two machines of one family share a picture (a Hydra 13 pick once showed the Hydra 9 photo). */
+{
+  const { SCENE } = await import(pathToFileURL(path.join(root, "src/components/finderScenes.js")).href);
+  const owner = {};
+  for (const key of Object.keys(M)) {
+    const s = SCENE[key];
+    if (!s) { bad.add(`src/components/finderScenes.js has no picture for "${key}": add one that shows that model (its model number readable)`); continue; }
+    if (!fs.existsSync(path.join(root, "public/assets", s.file))) bad.add(`src/components/finderScenes.js: public/assets/${s.file} (for "${key}") does not exist`);
+    if (owner[s.file]) bad.add(`src/components/finderScenes.js: "${key}" and "${owner[s.file]}" share ${s.file}; each machine needs a picture of its own model`);
+    owner[s.file] = key;
+  }
+  for (const key of Object.keys(SCENE)) if (!M[key]) bad.add(`src/components/finderScenes.js lists "${key}", which is not a machine in finderRules.js M`);
+}
 if (bad.size) { console.error("[finder-pick] The pick panel says something the catalog does not back:\n  " + [...bad].slice(0, 20).join("\n  ")); process.exit(1); }
 console.log("finder-pick: fit lines, upgrades and filter prices match the catalog for every set of answers.");

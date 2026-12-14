@@ -9,6 +9,7 @@ import { SHOP, CONSULT_URL, SHOP_COPY, cur, layer, lowestOption } from "../shopi
 /* In the store every price carries the visitor's currency label, as on the cards ("$4,499 USD"). */
 const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
 import { M, STEPS, rank as rankAll, ready } from "./finderRules.js";
+import { SCENE } from "./finderScenes.js";
 import { pickFor, pickedOption, pickedVersion } from "./finderPick.js";
 
 const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0);
@@ -72,27 +73,17 @@ const CONFETTI = Array.from({ length: 64 }, (_, i) => {
   };
 });
 
-/* Warm the browser cache with the four scene photos the result stage uses once the finder is on the page,
-   so the pick appears at once instead of popping in late. */
-let warmed = false;
-const warmFronts = () => {
-  if (warmed || typeof Image === "undefined") return;
-  warmed = true;
-  const go = () => Object.values(SCENE).forEach((f) => { const i = new Image(); i.decoding = "async"; i.src = asset(f); });
-  (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(go);
+/* Warm the browser cache with the scene photo of the machine currently in the lead, so the pick appears at once
+   instead of popping in late (one picture at a time: there are nine). */
+const warmed = new Set();
+const warmScene = (key) => {
+  const f = SCENE[key]?.file;
+  if (!f || warmed.has(f) || typeof Image === "undefined") return;
+  warmed.add(f);
+  (window.requestIdleCallback || ((g) => setTimeout(g, 300)))(() => { const i = new Image(); i.decoding = "async"; i.src = asset(f); });
 };
 
-/** "Find my machine" from anywhere (header, listing, assistant): opens the finder in a popup over the current page
-    (FinderPopup in App.jsx), so the visitor never loses their place. */
-export function goToFinder() {
-  window.dispatchEvent(new Event("onelaser:finder-open"));
-}
-
-/* The pick is shown in its scene photo (the same pictures as the home product cards), not as a cut-out. */
-const SCENE = { xrf: "home-product-xrf-scene.webp", cobra: "home-product-cobra-scene.webp", hydra: "home-product-hydra-gen2-scene.webp", vertigo: "home-product-vertigo-scene.webp" };
-
 export default function FinderCard({ modal = false }) {
-  useEffect(warmFronts, []);
   const scope = modal ? ".tdlg .fx" : ".ih-products .fx";
   const [answers, setAnswersRaw] = useState(memo.answers);
   const [step, setStepRaw] = useState(memo.step);
@@ -104,6 +95,7 @@ export default function FinderCard({ modal = false }) {
   const done = step >= STEPS.length;
   const cur = STEPS[Math.min(step, STEPS.length - 1)];
   const ranked = useMemo(() => rank(answers), [answers]);
+  useEffect(() => { if (ranked[0]) warmScene(ranked[0].key); }, [ranked]);
   const lines = summary(answers);
   const answered = lines.length > 0;
   const top = ranked[0] && byHandle[M[ranked[0].key].handle];
@@ -200,7 +192,7 @@ export default function FinderCard({ modal = false }) {
           <span className="fx-pick-chip"><Icon name="sparkle" size={14} />{t("Picked for you")}</span>
           <span className="fx-burst"><b className="fx-flash" />{CONFETTI.map((c, i) => <i key={i} className={c.k} style={c.v} />)}</span>
           <span className="fx-scan" />
-          <img src={asset(SCENE[ranked[0].key.replace(/\d+$/, "")])} alt="" className={`fx-scene ${ranked[0].key.replace(/\d+$/, "")}`} />
+          <img src={asset(SCENE[ranked[0].key].file)} alt="" className="fx-scene" style={{ "--fx-pos": SCENE[ranked[0].key].pos, "--fx-pos-phone": SCENE[ranked[0].key].posPhone }} />
         </Link>
         {slot && createPortal(<FinderResult answers={answers} ranked={ranked} />, slot)}
         {leadDialog}
