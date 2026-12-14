@@ -83,6 +83,12 @@ const warmScene = (key) => {
   (window.requestIdleCallback || ((g) => setTimeout(g, 300)))(() => { const i = new Image(); i.decoding = "async"; i.src = asset(f); });
 };
 
+/** "Find my machine" from anywhere (header, listing, assistant): opens the finder in a popup over the current page
+    (FinderPopup in App.jsx), so the visitor never loses their place. */
+export function goToFinder() {
+  window.dispatchEvent(new Event("onelaser:finder-open"));
+}
+
 export default function FinderCard({ modal = false }) {
   const scope = modal ? ".tdlg .fx" : ".ih-products .fx";
   const [answers, setAnswersRaw] = useState(memo.answers);
