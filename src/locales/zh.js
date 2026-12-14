@@ -1125,7 +1125,7 @@ export default {
   "FiltraBox filters and systems": "FiltraBox 净化器与滤芯",
   "Frosted, translucent, glitter and mirror": "磨砂、半透、亮片、镜面",
   "Heat-activated sheets for patches and gifts": "热熨背胶，做徽章和礼品",
-  "Lenses, mirrors and laser tubes": "镜片、反射镜与激光管",
+  "Spare optics and replacement laser tubes": "备用光学件与替换激光管",
   "LightBurn and 1-on-1 training": "LightBurn 与一对一培训",
   "Material settings": "材料参数",
   "Not sure what fits? Ask an engineer": "不确定适不适配？问问工程师",

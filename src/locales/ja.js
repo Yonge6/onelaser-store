@@ -1032,7 +1032,7 @@ export default {
   "FiltraBox filters and systems": "FiltraBox 本体とフィルター",
   "Frosted, translucent, glitter and mirror": "フロスト・半透明・グリッター・ミラー",
   "Heat-activated sheets for patches and gifts": "ワッペンやギフト向けのアイロン接着シート",
-  "Lenses, mirrors and laser tubes": "レンズ・ミラー・レーザー管",
+  "Spare optics and replacement laser tubes": "交換用の光学部品とレーザー管",
   "LightBurn and 1-on-1 training": "LightBurn と1対1トレーニング",
   "Material settings": "素材ごとの設定",
   "Not sure what fits? Ask an engineer": "合うか不安な方はエンジニアに相談",

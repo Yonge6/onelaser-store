@@ -76,7 +76,7 @@ export const nav = [
     tiles: [
       { title: "Rotary Attachments", to: "/collections/rotary", desc: "Tumblers, mugs and bottles", product: "piburn-omni-for-onelaser", from: "rotary" },
       { title: "Fume Extractors", to: "/collections/fume", desc: "FiltraBox filters and systems", product: "filtrabox-compact-x", from: "fume" },
-      { title: "Lens, Mirrors & Tubes", to: "/collections/optics", desc: "Lenses, mirrors and laser tubes", product: "2-inch-focal-lens-laser-engraver", from: "optics" },
+      { title: "Lens, Mirrors & Tubes", to: "/collections/optics", desc: "Spare optics and replacement laser tubes", product: "2-inch-focal-lens-laser-engraver", from: "optics" },
       { title: "Chillers", to: "/collections/cooling", desc: "Cooling for glass-tube lasers", product: "onelaser-industrial-chiller-for-hydra-laser-engraver", from: "cooling" },
       { title: "Expansion", to: "/collections/expansion", desc: "Riser base, conveyor and air assist", product: "onelaser-automatic-conveyor-feeder", from: "expansion" },
       { title: "Software & Training", to: "/collections/software", desc: "LightBurn and 1-on-1 training", product: "lightburn-software-pro-license-key", from: "software" },

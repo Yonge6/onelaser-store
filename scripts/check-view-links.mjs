@@ -81,5 +81,17 @@ for (const f of ["sections/os26-blog.liquid", "sections/os26-topic.liquid", "sni
     }
   });
 }
+/* Links written into the page data (banner buttons, cards, menus) never name a preview-only view or a theme preview:
+   "/?view=christmas2026" is the December preview copy of the Christmas page and sent shoppers from the home banner to a
+   duplicate of the home address. Link to the page itself (the campaign is /pages/xmas26). Views carried during a preview
+   are added at run time by linkView, never written into data. */
+{
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  for (const f of walk("src").filter((p) => /\.(js|jsx)$/.test(p))) {
+    readFileSync(f, "utf8").split("\n").forEach((line, i) => {
+      if (/\b(to|link|href|url)\s*:\s*["'`][^"'`]*[?&](view|preview_theme_id)=/.test(line)) fails.push(`${f}:${i + 1} writes a preview address ("?view=" / "preview_theme_id=") into a link: link to the real page instead (Christmas: /pages/xmas26)`);
+    });
+  }
+}
 if (fails.length) { console.error(`Preview links (?view=os26):\n  ${fails.join("\n  ")}\nCarry the view only when the address asked for it and the page is drawn with it; a normal visit clears what was remembered (sessionStorage "os26-view").`); process.exit(1); }
 console.log(`view links: carried only in an explicit preview (${cases.length} cases)`);

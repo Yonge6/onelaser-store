@@ -131,7 +131,7 @@ export const SHOP_PROMO = {
      picture changes. The clip stays (the user: the banner needs its video).
      Offer in gold (shop.css, .os26-xmas). Wording as on the live store's banner pictures. */
   slide: { eyebrow: "Christmas & Year-End Sale · Through Dec 31", title: "Holiday pricing on laser engravers & cutters", text: "Up to $3,500 off",
-    cta: "Shop the deals", to: "/?view=christmas2026", cls: "os26-xmas", dark: true, ms: 17600,
+    cta: "Shop the deals", to: "/pages/xmas26", cls: "os26-xmas", dark: true, ms: 17600,
     image: "hero-xmas-lineup-desktop.webp", imagePhone: "hero-xmas-lineup-phone.webp",
     video: "https://cdn.shopify.com/videos/c/o/v/f93838a91d724e3fb2f544d4adc6d11f.mp4",
     videoPhone: "https://cdn.shopify.com/videos/c/o/v/1fd284cb6b4645818edffb00346ebe2d.mp4" },

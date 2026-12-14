@@ -1033,7 +1033,7 @@ export default {
   "FiltraBox filters and systems": "FiltraBox-Systeme und Filter",
   "Frosted, translucent, glitter and mirror": "Satiniert, transluzent, Glitzer und Spiegel",
   "Heat-activated sheets for patches and gifts": "Aufbügelbare Platten für Patches und Geschenke",
-  "Lenses, mirrors and laser tubes": "Linsen, Spiegel und Laserröhren",
+  "Spare optics and replacement laser tubes": "Ersatzoptiken und Ersatz-Laserröhren",
   "LightBurn and 1-on-1 training": "LightBurn und 1:1-Schulung",
   "Material settings": "Materialeinstellungen",
   "Not sure what fits? Ask an engineer": "Unsicher, was passt? Fragen Sie einen Ingenieur",
