@@ -25,6 +25,7 @@
   assign os26_list = os26_want | remove_first: ',' | split: ','
   assign os26_seen = ','
   assign os26_shown = 0
+  assign os26_booked = ',engineer-1-on-1-training-support,'
 -%}
 {%- if os26_want != blank -%}
   {%- capture os26_items -%}
@@ -41,7 +42,11 @@
       <li class="os26-cd-pair">
         <a class="os26-cd-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
         <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        {%- if os26_booked contains os26_key -%}
+        <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>
+        {%- else -%}
         <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
+        {%- endif -%}
       </li>
     {%- endfor -%}
   {%- endcapture -%}
