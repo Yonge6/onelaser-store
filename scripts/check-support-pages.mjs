@@ -75,6 +75,10 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
   if (!rtpl.includes("shopify://apps/bon-loyalty/blocks/loyalty-page-block/")) fails.push("templates/page.os26-rewards.json lost the loyalty app's page block: signed-in customers would no longer see their points");
   const info = readFileSync("shopify-theme/sections/os26-info.liquid", "utf8");
   if (!/when 'os26-rewards'[\s\S]*?unless customer[\s\S]*?os26-pre-rewards[\s\S]*?endunless/.test(info)) fails.push("sections/os26-info.liquid: the new rewards page must be drawn only for visitors who are not signed in ({%- unless customer -%}): a customer gets the app's own page");
+  /* the rule hiding the app's block for visitors stays outside #os26-page: the page script replaces what is inside it
+     (a review finding of 2026-12-14: inside, the block showed under the new page once the script ran) */
+  const outside = info.split(/<\/div>\s*$/m)[1] || info.slice(info.lastIndexOf("</div>"));
+  if (!/unless customer[\s\S]*?\.tt_os26-rewards #MainContent > \.shopify-section ~ \.shopify-section \{ display: none; \}/.test(outside)) fails.push("sections/os26-info.liquid: the rule that hides the loyalty app's block for visitors must sit after the closing </div> of #os26-page (the page script replaces what is inside it)");
   const data = readFileSync("shopify-theme/snippets/os26-data.liquid", "utf8");
   if (!/'os26-rewards'[\s\S]*?unless customer[\s\S]*?assign os26_page = 'rewards'/.test(data)) fails.push("snippets/os26-data.liquid: the page script may take over the rewards page only when no customer is signed in");
 }

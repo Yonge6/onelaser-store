@@ -17,10 +17,12 @@
     {%- when 'os26-stories' -%}{% render 'os26-pre-stories' %}
     {%- when 'os26-partners' -%}{% render 'os26-pre-partners' %}
     {%- when 'os26-rewards' -%}
-      {%- unless customer -%}{% render 'os26-pre-rewards' %}<style>.tt_os26-rewards #MainContent > .shopify-section ~ .shopify-section { display: none; }</style>{%- endunless -%}
+      {%- unless customer -%}{% render 'os26-pre-rewards' %}{%- endunless -%}
     {%- else -%}<section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
   {%- endcase -%}
 </div>
+{%- comment -%} outside #os26-page: the page script replaces what is inside it {%- endcomment -%}
+{%- if template.suffix == 'os26-rewards' -%}{%- unless customer -%}<style>.tt_os26-rewards #MainContent > .shopify-section ~ .shopify-section { display: none; }</style>{%- endunless -%}{%- endif -%}
 {% schema %}
 { "name": "OS26 support page", "settings": [] }
 {% endschema %}
