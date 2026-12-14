@@ -129,12 +129,16 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
 #appointo-modal #appointo-modal-content { position: absolute; inset: 0; margin: auto; transform: none; width: min(calc(100% - 48px), 560px); height: fit-content !important; max-height: calc(100dvh - 48px) !important; overflow-x: hidden; overflow-y: auto; border-radius: 22px; box-shadow: 0 40px 100px -30px rgba(17, 24, 39, 0.5); color: var(--title); animation: lead-in .3s cubic-bezier(.2, .7, .2, 1); }
 #appointo-modal .appointo-close-container { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; margin: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.9); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); cursor: pointer; }
 #appointo-modal .appointo-close-container:hover { background: #f1f2f4; }
-#appointo-modal .appointo-close { position: static; float: none; margin: 0; font-size: 26px; line-height: 1; font-weight: 400; color: var(--title); opacity: 1; }
+/* the app's own cross is a white ring for a dark page: drawn again as the free-call popup's dark cross; the whole round button is the target */
+#appointo-modal .appointo-close { position: absolute; inset: 0; float: none; margin: 0; color: var(--title); opacity: 1; cursor: pointer; }
+#appointo-modal .appointo-close svg { display: none; }
+#appointo-modal .appointo-close::before, #appointo-modal .appointo-close::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%) rotate(45deg); }
+#appointo-modal .appointo-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
 #appointo-modal #appointo-body-calendar { padding-bottom: 24px; }
 #appointo-modal #appointo-body-calendar .appointo-left-header { display: block !important; grid-area: 1 / 1; margin: 0; padding: 24px 68px 20px 28px; background: #111113; border-top: 4px solid var(--brand); }
 #appointo-modal #appointo-product-name { margin: 0; font-family: inherit; font-size: 24px; line-height: 32px; font-weight: 700; color: #fff; }
 #appointo-modal #appointo-location { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-family: inherit; font-size: 14px; line-height: 20px; color: #c8c8cf; }
-#appointo-modal #appointo-location :is(svg, img) { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+#appointo-modal #appointo-location :is(svg, img) { flex: none; width: 18px; height: 18px; margin: 1px 0 0 !important; }
 #appointo-modal #appointo-body-calendar > .appointo-left > .appointo-calendar-container { grid-area: 2 / 1; width: auto; margin: 0 28px; }
 #appointo-modal #appointo-body-calendar > .appointo-right { grid-area: 3 / 1; margin: 0 28px; }
 #appointo-modal #appointo-body-custom { padding: 24px 28px 0; }
