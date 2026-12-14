@@ -80,8 +80,10 @@
 .cm-wall-grid li.cm-sq { grid-column: span 2; }
 .cm-wall-grid img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; background: #e8e8ed; }
 .cm-wall-grid .cm-sq img { aspect-ratio: 1; }
-.cm-wall-grid .cm-sq figcaption { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-.cm-wall-grid figcaption { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+/* title and machine side by side while they fit, the machine on its own line when not (long words in German) */
+.cm-wall-grid figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.cm-wall-grid figcaption b { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.cm-wall-grid .cm-sq figcaption { justify-content: flex-start; }
 .cm-machine { padding: 2px 10px; border-radius: 999px; background: var(--page); font-size: 12px; line-height: 20px; font-weight: 600; color: var(--title); white-space: nowrap; }
 .sup-videos { display: grid; gap: 24px 16px; margin-top: 24px; }
 .sup-videos-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -167,7 +169,7 @@
   .cm-wall-grid li { grid-column: span 3; }
   .cm-wall-grid li.cm-sq { grid-column: span 2; }
   .cm-wall-grid img { border-radius: 12px; }
-  .cm-wall-grid figcaption { grid-template-columns: minmax(0, 1fr); gap: 4px; justify-items: start; }
+  .cm-wall-grid figcaption { justify-content: flex-start; }
   /* phones: the videos are one row that slides sideways (the row only, not the page), the next card peeking in */
   .sup-videos-4, .sup-videos-3 { display: flex; gap: 12px; margin: 16px -16px 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
   .sup-videos-4::-webkit-scrollbar, .sup-videos-3::-webkit-scrollbar { display: none; }

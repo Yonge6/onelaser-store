@@ -67,9 +67,13 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
    only uses the team's own pictures, and no machine is named that is not one of ours. */
 {
   const drawn = unescape(readFileSync("shopify-theme/snippets/os26-pre-community.liquid", "utf8"));
-  for (const [file, maker] of OWNERS_MADE) if (!drawn.includes(file) || !drawn.includes(maker)) fails.push(`community page: ${file} or its maker "${maker}" is not shown`);
+  // card by card (the hero's pictures are not cards: they cannot stand in for a missing one)
+  const cards = [...drawn.matchAll(/<li[^>]*>\s*<figure>[\s\S]*?<\/figure>\s*<\/li>/g)].map((m) => m[0]);
+  const card = (file) => cards.find((c) => c.includes(`/${file}?`)) || "";
+  for (const [file, maker] of OWNERS_MADE) if (!card(file).includes(`by ${maker}<`)) fails.push(`community page: no card shows ${file} with "by ${maker}" under it`);
   for (const [file, , machine, shape] of WORKSHOP) {
-    if (!drawn.includes(file)) fails.push(`community page: ${file} is not shown`);
+    if (!card(file)) fails.push(`community page: no card shows ${file}`);
+    else if (machine && !card(file).includes(`OneLaser ${machine}<`)) fails.push(`community page: the card of ${file} does not name its machine "OneLaser ${machine}"`);
     if (machine && !["XRF", "Hydra", "VertiGo", "Cobra"].includes(machine)) fails.push(`community page: ${file} names an unknown machine "${machine}"`);
     if (shape && shape !== "square") fails.push(`community page: ${file} has shape "${shape}" (only "square" or none)`);
   }

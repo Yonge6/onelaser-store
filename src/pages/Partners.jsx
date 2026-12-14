@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SHOP } from "../shopify/shop.js";
 import { t, tf } from "../i18n.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { PARTNER_SIGNUP, PARTNER_VIDEOS, storePic } from "../data/supportPages.js";
@@ -41,6 +42,16 @@ function PartnerVideo({ video }) {
   );
 }
 
+/* In the store the link is an ordinary jump to the steps. The design preview's addresses are #/… routes, where
+   "#steps" would leave the page: there it scrolls instead and moves the focus to the steps' heading. */
+const toSteps = (e) => {
+  e.preventDefault();
+  const h = document.querySelector("#steps h2");
+  h?.setAttribute("tabindex", "-1");
+  document.getElementById("steps")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  h?.focus({ preventScroll: true });
+};
+
 export default function Partners() {
   return (
     <div className="sup sup-partners">
@@ -52,7 +63,7 @@ export default function Partners() {
             <p className="sup-lead">{t("Share OneLaser with your audience and earn a commission on every successful referral. Made for creators, makers and small business owners.")}</p>
             <div className="sup-cta">
               <a className="btn-primary" href={PARTNER_SIGNUP} target="_blank" rel="noreferrer">{t("Apply to join")}<External /></a>
-              <a className="sup-go" href="#steps" onClick={(e) => { e.preventDefault(); document.getElementById("steps")?.scrollIntoView({ behavior: "smooth" }); }}>{t("See the 3 steps")}<Icon name="chevron" size={14} /></a>
+              <a className="sup-go" href="#steps" onClick={SHOP ? undefined : toSteps}>{t("See the 3 steps")}<Icon name="chevron" size={14} /></a>
             </div>
           </div>
           <div className="pt-videos">{PARTNER_VIDEOS.map((v) => <PartnerVideo key={v.by} video={v} />)}</div>
