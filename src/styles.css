@@ -4162,6 +4162,9 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 .tdlg-train-points svg { flex: none; color: #16a34a; }
 .tdlg-train-buy { margin-top: auto; padding-top: 16px; border-top: 1px solid #ececf0; display: grid; gap: 14px; }
 .tdlg-train-buy .tdlg-price, .tdlg-train-buy .tdlg-links { margin: 0; }
+/* the two buttons share the row and never break their label ("预约上课时间" wrapped on a phone) */
+.tdlg-train-buy .tdlg-links > * { flex: 1 1 0; min-width: max-content; }
+.tdlg-train-buy .tdlg-links .tdlg-more { width: 100%; justify-content: center; white-space: nowrap; }
 @media (max-width: 767px) {
   .tdlg-training > .tdlg-train { grid-template-columns: minmax(0, 1fr); }
   .tdlg-train-pic { height: 230px; }
