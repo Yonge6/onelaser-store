@@ -29,6 +29,7 @@ const NO_MOTION = typeof window !== "undefined" && !!window.matchMedia?.("(prefe
 /* One button per machine slide, as the team asked: "Learn more", to the product or series page. */
 /** The machine stills share one strip size (styles.css .ih-band); the campaign slide's picture keeps filling the banner. */
 const BAND = /^hero-still-[a-z0-9-]+\.webp$/;
+const TABLET = "(min-width: 600px) and (max-width: 860px)"; // same range as the tablet rule in styles.css
 
 function HeroButtons({ s, tab }) {
   return (
@@ -43,10 +44,11 @@ function HeroButtons({ s, tab }) {
     moving, and when it ends. Phones get the smaller copy (`small`). The page drawn ahead of time names no clip at all
     (it cannot tell a phone from a desktop): the slide's picture shows until the page starts and picks the right one. */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
-function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLength, onMoving, onEnd }) {
+function HeroVideo({ src, small, poster, posterSmall, posterMid, active, soon, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
+  const mid = phone && window.matchMedia?.(TABLET).matches; // tablets keep the phone clip, but their poster is the tablet still, like the picture under it
   useEffect(() => {
     const v = ref.current;
     if (!v || NO_MOTION) return;
@@ -58,7 +60,7 @@ function HeroVideo({ src, small, poster, posterSmall, active, soon, run, onLengt
   if (NO_MOTION) return null;
   const mine = (f) => (e) => { if (active) f(e); };
   return (
-    <video ref={ref} className={ready ? "ready" : ""} src={typeof window !== "undefined" && (active || soon || ready) ? (phone ? small : src) : undefined} poster={typeof window === "undefined" ? undefined : phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
+    <video ref={ref} className={ready ? "ready" : ""} src={typeof window !== "undefined" && (active || soon || ready) ? (phone ? small : src) : undefined} poster={typeof window === "undefined" ? undefined : mid && posterMid ? posterMid : phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
       onLoadedMetadata={mine((e) => onLength(Math.round(e.currentTarget.duration * 1000)))}
       onPlaying={(e) => { setReady(true); mine(() => onMoving(true))(e); }}
       onWaiting={mine(() => onMoving(false))} onPause={mine(() => onMoving(false))} onEnded={mine(onEnd)} />
@@ -109,12 +111,12 @@ function Hero() {
           <>
               {s.imagePhone ? (
                 <picture>
-                  {s.imageTablet && <source media="(min-width: 600px) and (max-width: 860px)" srcSet={pic(s.imageTablet)} />}
+                  {s.imageTablet && <source media={TABLET} srcSet={pic(s.imageTablet)} />}
                   <source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} />
                   <img src={pic(s.image)} alt="" className={BAND.test(s.image) ? "ih-band" : undefined} />
                 </picture>
               ) : <img src={pic(s.image)} alt="" />}
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} posterMid={s.imageTablet && pic(s.imageTablet)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>
@@ -255,7 +257,8 @@ function ProductBlock() {
 /* Video module: pill tabs per product line, one large player on the left and the rest of the list on the right.
    Clicking a row loads it into the player; nothing from YouTube loads until a video is played (privacy-enhanced embed). */
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/hq720.jpg`;
-const thumbFallback = (e, id) => { if (!e.target.dataset.fb) { e.target.dataset.fb = 1; e.target.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } };
+const thumbSet = (id) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg 320w, https://i.ytimg.com/vi/${id}/hqdefault.jpg 480w`; // the list shows ~140px frames (desktop and phone): 320-480px is plenty (was 1280px, ~1.6 MB for the list); hqdefault's letterbox bars fall outside the 16:9 crop
+const thumbFallback = (e, id) => { if (!e.target.dataset.fb) { e.target.dataset.fb = 1; e.target.removeAttribute("srcset"); e.target.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; } };
 
 /* Trust strip right above the videos: four facts, each a door to its proof. All real:
    Judge.me owner rating (homeReviews), U.S. company (homeStandard), 3-2-1 warranty on XRF + Hydra and 30-day returns
@@ -583,7 +586,7 @@ function Credibility() {
             {CLIPS.map(([cid, ctag, ctitle], n) => (
               <li key={cid}>
                 <button type="button" className={n === cur ? "on" : ""} aria-current={n === cur ? "true" : undefined} onClick={() => pick(n)}>
-                  <span className="icv-thumb"><img src={thumb(cid)} onError={(e) => thumbFallback(e, cid)} alt="" loading="lazy" />{n === cur && playing ? <em>{t("Playing")}</em> : <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></i>}</span>
+                  <span className="icv-thumb"><img src={thumb(cid)} srcSet={thumbSet(cid)} sizes="150px" onError={(e) => thumbFallback(e, cid)} alt="" loading="lazy" />{n === cur && playing ? <em>{t("Playing")}</em> : <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></i>}</span>
                   <span className="icv-text"><small>{t(ctag)}</small><b>{t(ctitle)}</b></span>
                 </button>
               </li>

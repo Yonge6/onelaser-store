@@ -103,7 +103,12 @@ for (const g of homeVideos) for (const [id, title] of g.items)
   }
   const css = fs.readFileSync(path.join(root, "src/styles.css"), "utf8");
   if (!/img\.ih-band\s*\{[^}]*width:\s*auto[^}]*left:\s*max\(calc\(100% - 1488px\)/.test(css)) bad.push("src/styles.css: .ih-band must keep the strip at its own shape (width: auto, left: max(calc(100% - 1488px), …)) so a wide screen never enlarges the machine");
-  if (!/\{s\.imageTablet && <source media="\(min-width: 600px\) and \(max-width: 860px\)"/.test(homeSrc)) bad.push("src/pages/Home.jsx: the banner picture must offer `imageTablet` to 600-860px screens (before the phone source)");
+  const TAB = "(min-width: 600px) and (max-width: 860px)";
+  const tabAt = homeSrc.indexOf("{s.imageTablet && <source media={TABLET}"), phoneAt = homeSrc.indexOf('<source media="(max-width: 860px)" srcSet={pic(s.imagePhone)}');
+  if (!homeSrc.includes(`const TABLET = "${TAB}"`)) bad.push(`src/pages/Home.jsx: keep \`const TABLET = "${TAB}"\` (the tablet picture and poster use it)`);
+  if (tabAt < 0 || phoneAt < 0 || tabAt > phoneAt) bad.push("src/pages/Home.jsx: the banner picture must list the `imageTablet` source (media={TABLET}) before the phone source, or tablets pick the phone still");
+  if (!/posterMid=\{s\.imageTablet && pic\(s\.imageTablet\)\}/.test(homeSrc)) bad.push("src/pages/Home.jsx: HeroVideo needs posterMid={s.imageTablet && pic(s.imageTablet)} so tablets don't flash the phone still");
+  if (!css.includes(`@media ${TAB} {\n  .ih-slide > picture > img.ih-band { object-position: 50% 50%; }`)) bad.push(`src/styles.css: centre the tablet still only inside @media ${TAB}; narrower screens get the phone still, bottom-aligned`);
   if (!/const BAND = \/\^hero-still-/.test(homeSrc) || !/className=\{BAND\.test\(s\.image\) \? "ih-band"/.test(homeSrc)) bad.push("src/pages/Home.jsx: the banner stills must carry className \"ih-band\" (BAND test on s.image)");
 }
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }

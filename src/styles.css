@@ -3436,13 +3436,13 @@ ul { list-style: none; }
 .ih-hero { height: 620px; }
 @media (max-width: 860px) {
   .ih-hero { height: 480px; }
-  /* tablets (600-860px) get the 9:5 tablet still (`imageTablet`): it is wider than the banner there, so only its sides are cut */
-  .ih-slide > picture > img.ih-band { object-position: 50% 50%; }
   .ih-slide-copy { top: 60px; }
   .ih-btns { margin-top: 16px; }
 }
-@media (max-width: 599px) {
-  .ih-slide > picture > img.ih-band { object-position: 50% 100%; }
+/* tablets get the 9:5 tablet still (`imageTablet`, same media as TABLET in Home.jsx): it is wider than the banner there, so only its
+   sides are cut. Everything below keeps the phone still's bottom alignment from the 860px block, also at fractional widths like 599.5px. */
+@media (min-width: 600px) and (max-width: 860px) {
+  .ih-slide > picture > img.ih-band { object-position: 50% 50%; }
 }
 
 /* ===== Home shopping assistant (after poolinstore.com "Shop with AI"): bottom-centre pill → dark chat panel ===== */
