@@ -133,6 +133,8 @@
 - [x] **博客页的搜索数据重复（12-12 按 Trung 的意见处理）。** 保留 StoreSEO 插件那份，去掉主题自己的重复：博客列表页的面包屑和列表、分类页的面包屑和页面、文章页的文章数据、首页的公司信息。每种数据一页只出现一次，由 `scripts/check-blog-pages.mjs` 看着。
 - [ ] **主题里留着一个试验用的区块 `sections/os26-probe.liquid`**（当初测博客能读多少篇文章用的，没被任何页面用到）。工具不让删主题文件，要在后台主题代码里手动删：https://admin.shopify.com/store/8cdd52-e4/themes
 - [x] **博客分类页的翻页（12-12 按 Trung 的意见改）。** 每页 9 篇，只有最后一页可以少；没有"Load more"，不再按"最新 250 篇"切。第 1 页是 `/pages/<分类>`，第 2 页起是商城自带的标签列表 `/blogs/topic/tagged/<分类>?page=N`（标题和分类页一样）。博客首页去掉了"More new articles"。
+- [ ] **旧版文章页下方推荐商品：第一件商品的标题链接写错了**（12-14 审查建议）。点第一件商品的标题会回到当前文章，应该用 `linked_product.url`，现在误用了下面才赋值的 `linked_product2`。这是正式店旧版文章页的区块，改它要动正式主题，先问用户。
+  位置：`theme-patches/main-article.liquid` 第 451 行附近。
 - [ ] **新文章必须带一个分类标签**（Buyer Guide、Business Ideas、User Story、Inspiration、How-to、News 之一）：博客首页不再有全部文章的列表，没有分类标签的文章在博客里点不到。要告诉 Trung 团队。
 
 - [ ] **材料页和配件页的样板（12-12，只在草稿里，商品还没换模板）。** 等用户看过再推到其余材料和配件。推开前要补：

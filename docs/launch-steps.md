@@ -41,6 +41,8 @@
 
 ## 博客（发布后做）
 
+**已提前单独上线（2026-12-14，Trung 要求）。** 没有发布整个草稿：用 Shopify 命令行把 134 个新版文件（全部 `os26-*`，外加 `templates/blog.os26.json` 和 `templates/page.os26-topic.json`）推进正式主题，只加不删（`shopify theme push --nodelete`），正式店原有文件一个没改；然后把博客模板换成 `os26`、6 个分类页去掉 `seo.hidden`。下面第 12–14 步已在正式店核对通过，第 15 步交给 Trung。以后博客代码再改，要同时推到正式主题（同样只推改动的 `os26-*` 文件），否则正式店和草稿会不一致。
+
 12. 博客首页：在后台把博客 "Blogs"（topic）的模板改成 `blog.os26`，不带参数打开 `/blogs/topic` 确认是新版。
 13. 6 个分类页（buyer-guide、business-ideas、user-story、inspiration、how-to、news）：模板已经设成 `page.os26-topic`，发布后自动生效。逐个去掉"不让搜索引擎收录"：后台页面里取消"隐藏此页面"（字段 `seo.hidden`），然后打开 `/pages/inspiration` 看源代码，确认没有 `noindex`。
 14. 打开 `/blogs/topic/tagged/inspiration`，源代码里的 canonical 要指向 `/pages/inspiration`。再打开 `/blogs/topic/tagged/inspiration?page=2`，canonical 要是它自己，页面上是 9 篇文章。
