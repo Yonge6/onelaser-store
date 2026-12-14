@@ -3,6 +3,7 @@ import { shopData, toast } from "./shop.js";
 import { langReady, t } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
+import { bookingUrl, isBooked } from "../data/supplies.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
    store's own page. */
@@ -149,6 +150,7 @@ langReady().then(settle); // a question asked on arrival is asked in the visitor
     visitor told "failed" adds the item again and ends up with two. For the same reason the same option is then held
     back (see "unsure" above). What happens after the add (refreshing the number shown) never changes the result. */
 async function add(handle, variantId, qty = 1) {
+  if (isBooked(handle)) { window.location.assign(bookingUrl(handle)); return null; } // never in the cart without a booked time
   busy += 1;
   try { return await put(handle, variantId, qty); } finally { busy -= 1; settle(); }
 }

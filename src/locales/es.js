@@ -2821,4 +2821,5 @@ export default {
   "3-Year Warranty: Unmatched Reliability": "Garantía de 3 años: fiabilidad sin igual",
   "Revolutionary Performance at Remarkable Price!": "¡Rendimiento revolucionario a un precio notable!",
   "Designed, Engineered, and Perfected in the USA!": "¡Diseñado, desarrollado y perfeccionado en EE. UU.!",
+  "Book": "Reservar",
 };

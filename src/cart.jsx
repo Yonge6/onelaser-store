@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { byHandle } from "./lib.js";
+import { byHandle, go } from "./lib.js";
+import { isBooked } from "./data/supplies.js";
 import { SHOP } from "./shopify/shop.js";
 import { useShopCart } from "./shopify/cart.js";
 
@@ -37,6 +38,7 @@ function LocalCartProvider({ children }) {
     const savings = save(picked);
     const count = items.reduce((s, i) => s + i.qty, 0);
     const add = (handle, variantId, qty = 1) => {
+      if (isBooked(handle)) { go(`/products/${handle}`); return; } // bought only through its booking (data/supplies.js)
       setLines((prev) => {
         const hit = prev.find((l) => l.variantId === variantId);
         return hit ? prev.map((l) => (l === hit ? { ...l, qty: l.qty + qty, off: false } : l)) : [...prev, { handle, variantId, qty }];

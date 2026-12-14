@@ -4,6 +4,13 @@
    (quantities, savings, gift labels, trust badges, Affirm). These snippets are rendered from it (theme-patches/README.md);
    src/shopify/oldtheme.js switches the heading and runs the Add buttons. Written by scripts/shopify-theme.mjs. */
 
+import { ACCESSORIES } from "../src/data/supplies.js";
+
+/* Booked products (ACCESSORIES[handle].booked) are offered with "Book", a link to their page, where the time is picked
+   (the calendar opens on arrival, #book): never a one-tap add, which would put them in the cart with no time.
+   Kept by scripts/check-booking-popup.mjs. */
+const BOOKED = Object.keys(ACCESSORIES).filter((h) => ACCESSORIES[h].booked);
+
 const ICON = {
   check: '<svg class="os26-cd-ok" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1a7f43"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   truck: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="17" r="1.8" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg>',
@@ -46,6 +53,7 @@ ${when}
   assign os26_list = os26_want | remove_first: ',' | split: ','
   assign os26_seen = ','
   assign os26_shown = 0
+  assign os26_booked = ',${BOOKED.join(",")},'
 -%}
 {%- if os26_want != blank -%}
   {%- capture os26_items -%}
@@ -62,7 +70,11 @@ ${when}
       <li class="os26-cd-pair">
         <a class="os26-cd-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
         <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        {%- if os26_booked contains os26_key -%}
+        <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>
+        {%- else -%}
         <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
+        {%- endif -%}
       </li>
     {%- endfor -%}
   {%- endcapture -%}
@@ -182,6 +194,8 @@ ${when}
   cart-drawer #CartDrawer .os26-cd-add{min-width:0;padding:7px 14px;border:1px solid #d6d6db;font-size:13px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
   cart-drawer #CartDrawer .os26-cd-add:before{content:"+";margin-right:4px;font-weight:500}
   cart-drawer #CartDrawer .os26-cd-add:hover{background:#111;border-color:#111;color:#fff}
+  cart-drawer #CartDrawer a.os26-cd-book{display:inline-block;text-decoration:none}
+  cart-drawer #CartDrawer a.os26-cd-book:before{content:none}
   /* order note and the store's trust box: quiet rows */
   cart-drawer #CartDrawer #Details-CartDrawer{margin:0 0 12px;padding:0 14px;background:#fff;border-radius:16px}
   cart-drawer #CartDrawer #Details-CartDrawer summary{padding:14px 0;font-size:13.5px}

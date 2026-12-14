@@ -238,7 +238,7 @@ const openBooking = (e) => {
 /* The app's button is a plain <div>: made reachable and usable from the keyboard like a button, and its English label
    (the app writes it again after loading its calendar) shown in the page's language, as the bottom bar's. */
 const labelBooking = (el) => {
-  const b = el?.querySelector("#appointo-btn");
+  const b = el?.querySelector("#appointo-btn, .appointo-custom-btn");
   if (!b) return;
   if (!b.hasAttribute("role")) { b.setAttribute("role", "button"); b.tabIndex = 0; }
   const now = b.textContent.trim();
@@ -259,9 +259,20 @@ function BookButton({ handle }) {
       el.append(b);
     }
     const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
-    const watch = new MutationObserver(() => labelBooking(el));
+    /* came here to book (bookingUrl, src/data/supplies.js: cart suggestions, home, assistant): the calendar opens as soon
+       as the app has made its button, once */
+    let open = window.location.hash === "#book";
+    const ready = () => {
+      labelBooking(el);
+      const b = open && el.querySelector("#appointo-btn");
+      if (!b) return;
+      open = false;
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      setTimeout(() => b.click());
+    };
+    const watch = new MutationObserver(ready);
     watch.observe(el, { childList: true, subtree: true });
-    labelBooking(el);
+    ready();
     el.addEventListener("keydown", key);
     return () => { watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);

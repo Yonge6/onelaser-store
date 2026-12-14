@@ -183,6 +183,13 @@ export const ACCESSORIES = {
     ["649c4463bf83cf7be66bd4d99848c888.png", "Designed, Engineered, and Perfected in the USA!"],
   ], works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
 };
+
+/* A booked product (ACCESSORIES[handle].booked) is bought only through the booking app on its own page: the visitor
+   picks a time there, and the app puts the booked time in the cart. Every other "add" of it (cart suggestions, home,
+   assistant, listings) leads there instead (bookingUrl: "#book" opens the calendar on arrival, src/pages/Supply.jsx).
+   Kept by scripts/check-booking-popup.mjs. */
+export const isBooked = (handle) => !!ACCESSORIES[handle]?.booked;
+export const bookingUrl = (handle) => `/products/${handle}#book`;
 /* "Which FiltraBox?": what each unit's page says it suits. */
 export const FILTRA_FOR = {
   "filtrabox-micro": ["Light duty", "Desktop lasers"],

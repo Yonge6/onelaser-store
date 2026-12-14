@@ -4,6 +4,7 @@ import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { SHOP, cur, layer, lowestOption, ownPath, shopUrl } from "../shopify/shop.js";
+import { isBooked } from "../data/supplies.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
 const ShopLink = ({ to, href, children, ...rest }) => {
@@ -153,7 +154,7 @@ export function ProductCard({ product }) {
 export function CollectionCard({ product }) {
   const { add } = useCart();
   const [added, setAdded] = useState(false);
-  const quick = product.kind !== "machine";
+  const quick = product.kind !== "machine" && !isBooked(product.handle); // a booked product: its page, where the time is picked
   const single = product.variants.length === 1;
   const addNow = () => {
     add(product.handle, lowestOption(product.variants).id, 1);
@@ -289,7 +290,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
       <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
-        {added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
+        {isBooked(product.handle) ? <><Icon name="calendar" size={iconSize} />{t("Schedule Your Time")}</> : added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
       {open && !sheet && list}
       {sheet && createPortal(

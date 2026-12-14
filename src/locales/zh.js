@@ -2821,4 +2821,5 @@ export default {
   "3-Year Warranty: Unmatched Reliability": "3 年保修：可靠有保障",
   "Revolutionary Performance at Remarkable Price!": "性能出众，价格实在！",
   "Designed, Engineered, and Perfected in the USA!": "在美国设计、研发并打磨！",
+  "Book": "预约",
 };

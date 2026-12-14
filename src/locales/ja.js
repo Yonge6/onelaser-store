@@ -2821,4 +2821,5 @@ export default {
   "3-Year Warranty: Unmatched Reliability": "3年保証：揺るぎない信頼性",
   "Revolutionary Performance at Remarkable Price!": "革新的な性能を、驚きの価格で！",
   "Designed, Engineered, and Perfected in the USA!": "米国で設計・開発・仕上げ！",
+  "Book": "予約",
 };
