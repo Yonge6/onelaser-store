@@ -420,7 +420,7 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
         {tr && (
           <div className="tdlg-upsell">
             <img src={img(tr.images[0], 300)} alt="" />
-            <span><b>{t("One hour, one engineer, your machine")}</b><small>{money(tr.price)}{tr.compareAt > tr.price && <s>{money(tr.compareAt)}</s>}</small></span>
+            <span><b>{t("One engineer, one-on-one, for your machine")}</b><small>{money(tr.price)}{tr.compareAt > tr.price && <s>{money(tr.compareAt)}</s>}</small></span>
             <AddButton product={tr} className="ih-btn line sm" drop="up" />
           </div>
         )}
@@ -438,9 +438,9 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
           {p && <div className="tdlg-train-pic"><img src={img(p.images[0], 1000)} alt="" /></div>}
           <div className="tdlg-train-body">
             <p className="tdlg-kicker">{t("First laser?")}</p>
-            <h3>{t("One hour, one engineer, your machine")}</h3>
-            <p className="tdlg-chips"><span><Icon name="clock" size={16} />{t("1 hour")}</span><span><Icon name="calendar" size={16} />{t("Live video")}</span><span><Icon name="user" size={16} />{t("One-on-one")}</span></p>
-            <p className="tdlg-sub">{t("A 1-hour live video session with an experienced OneLaser technician: machine assembly, software setup and troubleshooting, so you start cutting and engraving faster and avoid costly mistakes.")}</p>
+            <h3>{t("One engineer, one-on-one, for your machine")}</h3>
+            <p className="tdlg-chips"><span><Icon name="calendar" size={16} />{t("Live video")}</span><span><Icon name="user" size={16} />{t("One-on-one")}</span></p>
+            <p className="tdlg-sub">{t("A live video session with an experienced OneLaser technician: machine assembly, software setup and troubleshooting, so you start cutting and engraving faster and avoid costly mistakes.")}</p>
             <ul className="tdlg-train-points">{["Machine assembly", "Software setup", "Troubleshooting", "Fine-tuning your workflow"].map((x) => <li key={x}><Icon name="check" size={16} />{t(x)}</li>)}</ul>
             {p && <div className="tdlg-train-buy">
               <p className="tdlg-price"><b>{money(p.price)}</b>{p.compareAt > p.price && <><s>{money(p.compareAt)}</s><em>{t("Save")} {money(p.compareAt - p.price)}</em></>}</p>

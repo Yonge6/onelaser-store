@@ -19,7 +19,7 @@ export default {
   "No settings yet for {machines}.": "{machines} の設定はまだありません。",
   "Ask support": "サポートに問い合わせる",
   "1-on-1 live video help": "1対1のライブビデオサポート",
-  "One hour of live video with a OneLaser technician for your machine and materials.": "OneLaser の技術者とライブビデオで1時間。お使いの機械と素材に合わせてサポートします。",
+  "Live video with a OneLaser technician for your machine and materials.": "OneLaser の技術者とライブビデオで。お使いの機械と素材に合わせてサポートします。",
   "Book a 1-on-1 session": "1対1セッションを予約",
   "Shop acrylic sheets": "アクリル板を見る",
   "Shop leatherette": "合成皮革を見る",

@@ -31,7 +31,7 @@ const addOnsFor = (p) => {
 /* Arrival offer after Insta360's cart "Protect your device with FlexiCare" dialog: shown once per visit when a machine is in
    the cart, listing real OneLaser services/parts with points taken from their own product descriptions. */
 const OFFER = {
-  "engineer-1-on-1-training-support": ["1 hour on live video with a OneLaser technician", "Machine assembly and software setup", "Troubleshooting, so you avoid costly mistakes"],
+  "engineer-1-on-1-training-support": ["Live video with a OneLaser technician", "Machine assembly and software setup", "Troubleshooting, so you avoid costly mistakes"],
   "lightburn-software-pro-license-key": ["The \u201ceverything\u201d license of LightBurn", "Works on Windows and macOS"],
   [CHILLER]: ["1400W cooling capacity", "\u00b10.3\u00b0C temperature control", "Water-flow and temperature alarms"],
 };

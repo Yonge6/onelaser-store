@@ -162,7 +162,7 @@ export default function Settings() {
           <ul>
             <li><Icon name="target" size={24} tone /><h3>{t("Test on scrap first")}</h3><p>{t("Every machine, lens and batch of material is a little different. Run a small test, then adjust speed and power.")}</p></li>
             <li id="lset-missing"><Icon name="help" size={24} tone /><h3>{t("Don’t see your laser?")}</h3><p>{tf("No settings yet for {machines}.", { machines: NO_TABLE.join(", ") })}</p><Link href={TICKET}>{t("Ask support")}</Link></li>
-            <li><Icon name="headset" size={24} tone /><h3>{t("1-on-1 live video help")}</h3><p>{t("One hour of live video with a OneLaser technician for your machine and materials.")}</p><Link to="/products/engineer-1-on-1-training-support">{t("Book a 1-on-1 session")}</Link></li>
+            <li><Icon name="headset" size={24} tone /><h3>{t("1-on-1 live video help")}</h3><p>{t("Live video with a OneLaser technician for your machine and materials.")}</p><Link to="/products/engineer-1-on-1-training-support">{t("Book a 1-on-1 session")}</Link></li>
           </ul>
         </section>
       </div>

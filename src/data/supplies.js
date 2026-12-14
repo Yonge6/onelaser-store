@@ -181,7 +181,7 @@ export const ACCESSORIES = {
     ["4_84871775-3695-42f5-836c-19f18062338c.png", "3-Year Warranty: Unmatched Reliability"],
     ["2e8d85413a2e6d8da73a5728323f292b.png", "Revolutionary Performance at Remarkable Price!"],
     ["649c4463bf83cf7be66bd4d99848c888.png", "Designed, Engineered, and Perfected in the USA!"],
-  ], works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
+  ], works: "For every OneLaser machine.", specs: [["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
 };
 
 /* A booked product (ACCESSORIES[handle].booked) is bought only through the booking app on its own page: the visitor

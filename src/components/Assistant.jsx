@@ -65,7 +65,7 @@ const GENERAL = [
   ["What is the difference between an RF laser and a glass tube?", "An RF laser (a sealed metal tube) makes a very small, sharp spot, so it's best for fine engraving and photos, and it's air-cooled. A glass tube gives more power for the money, so it's best for cutting thicker wood and acrylic, and it needs a water chiller."],
   ["Do I need ventilation for the smoke and fumes?", "Yes. Laser smoke has to go outside through a window or wall vent. If you can't vent outside, use a fume extractor such as FiltraBox."],
   ["How thick can it cut?", "It depends on the material and the laser's power. Tell a OneLaser engineer what you cut and how thick, and they'll tell you what each machine can do."],
-  ["Is it hard to learn? I'm a beginner.", "If it's your first laser, you can book a paid 1-hour live video session with a OneLaser technician for assembly, software setup and troubleshooting. LightBurn, the usual laser software, also has plenty of free tutorials."],
+  ["Is it hard to learn? I'm a beginner.", "If it's your first laser, you can book a paid live video session with a OneLaser technician for assembly, software setup and troubleshooting. LightBurn, the usual laser software, also has plenty of free tutorials."],
   ["What materials can it engrave or cut?", "Wood, acrylic, leather, fabric, paper, glass, stone, and coated or anodized metal. CO₂ lasers can't mark bare metal; Cobra takes an optional IR module for that."],
   ["Where is OneLaser based?", "OneLaser is a U.S. company in Lake Forest, California, with U.S.-based support engineers."],
   ["How long does delivery take?", "Machines ship by freight. The delivery date is confirmed after we review your address; smaller items show an estimate at checkout."],

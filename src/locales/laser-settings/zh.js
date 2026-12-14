@@ -19,7 +19,7 @@ export default {
   "No settings yet for {machines}.": "暂时还没有 {machines} 的参数。",
   "Ask support": "咨询客服",
   "1-on-1 live video help": "一对一视频指导",
-  "One hour of live video with a OneLaser technician for your machine and materials.": "和 OneLaser 技术人员视频连线一小时，针对你的机器和材料。",
+  "Live video with a OneLaser technician for your machine and materials.": "和 OneLaser 技术人员视频连线，针对你的机器和材料。",
   "Book a 1-on-1 session": "预约一对一指导",
   "Shop acrylic sheets": "选购亚克力板",
   "Shop leatherette": "选购仿皮革",

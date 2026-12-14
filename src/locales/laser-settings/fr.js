@@ -19,7 +19,7 @@ export default {
   "No settings yet for {machines}.": "Pas encore de réglages pour {machines}.",
   "Ask support": "Contacter l'assistance",
   "1-on-1 live video help": "Aide individuelle en vidéo",
-  "One hour of live video with a OneLaser technician for your machine and materials.": "Une heure en vidéo en direct avec un technicien OneLaser, pour votre machine et vos matériaux.",
+  "Live video with a OneLaser technician for your machine and materials.": "Vidéo en direct avec un technicien OneLaser, pour votre machine et vos matériaux.",
   "Book a 1-on-1 session": "Réserver une séance individuelle",
   "Shop acrylic sheets": "Voir les plaques acryliques",
   "Shop leatherette": "Voir le similicuir",

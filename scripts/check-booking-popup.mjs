@@ -61,9 +61,28 @@ if ((drawerSrc.match(/data-os26-pair=/g) || []).length !== 1) fails.push("script
 if (!/window\.location\.hash === "#book"/.test(supply)) fails.push('src/pages/Supply.jsx (BookButton) must open the calendar when the page is reached with "#book"');
 if (!/isBooked\(product\.handle\) \? <><Icon name="calendar"/.test(read("src/components/ui.jsx"))) fails.push('src/components/ui.jsx: AddButton must say "Schedule Your Time" for a booked product (it leads to the booking, not into the cart)');
 
+const training = ACCESSORIES["engineer-1-on-1-training-support"] || {};
+/* The training's length is not stated anywhere in our copy (the user, 2026-12-14: "不用写时长"; the booking app and the
+   product said different lengths). Any interface sentence about the technician / engineer / 1-on-1 training that names
+   hours or minutes fails, in every page and data file and in each language's translation of it. */
+const LENGTH = /\b(\d+|one|an?|half)[- ](hours?|minutes?|mins?)\b|\bDuration\b/i;
+const ABOUT = /technician|engineer|1-on-1|one-on-one|training/i;
+const literals = (text) => [...text.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]);
+const copyFiles = ["src/pages/Home.jsx", "src/pages/Cart.jsx", "src/pages/Settings.jsx", "src/pages/Supply.jsx", "src/components/Assistant.jsx", "src/data/supplies.js", "src/data/site.js"];
+for (const f of copyFiles) for (const str of literals(read(f))) if (ABOUT.test(str) && LENGTH.test(str)) fails.push(`${f}: the training's length must not be stated: "${str.slice(0, 90)}"`);
+if ((training.specs || []).some(([k]) => /duration|length|time/i.test(k))) fails.push("src/data/supplies.js: the training's specs must not list a duration");
+const LOCAL_LENGTH = /小时|分钟|時間|分間|\bhoras?\b|\bheures?\b|\bStunden?\b|\bminut/i;
+for (const lang of ["zh", "es", "fr", "de", "ja"]) for (const file of [`src/locales/${lang}.js`, `src/locales/laser-settings/${lang}.js`]) {
+  for (const line of read(file).split("\n")) {
+    const m = line.match(/^  ("(?:[^"\\]|\\.)*"): ("(?:[^"\\]|\\.)*"),?$/);
+    if (!m) continue;
+    const [en, out] = [JSON.parse(m[1]), JSON.parse(m[2])];
+    if (ABOUT.test(en) && /technician|engineer|1-on-1|training/i.test(en) && /video|session|live/i.test(en) && LOCAL_LENGTH.test(out)) fails.push(`${file}: the training's length must not be stated: "${en.slice(0, 70)}"`);
+  }
+}
+
 /* What the live training page shows besides the button (read 2026-12-14): the row of six promises under it and
    "Safe & Secure Checkout". A new page must not show less than the live one. */
-const training = ACCESSORIES["engineer-1-on-1-training-support"] || {};
 if ((training.trust || []).length < 6 || !training.secure) fails.push('src/data/supplies.js: the training product lost what its live page shows under the button (trust: the six promises with the store\'s icons; secure: "Safe & Secure Checkout")');
 if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/secure && <li>/.test(supply)) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
 if (fails.length) { console.error(`\n[booking popup] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-booking-popup.mjs)`); process.exit(1); }
