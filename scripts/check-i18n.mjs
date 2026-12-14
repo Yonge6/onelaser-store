@@ -19,6 +19,9 @@ for (const f of walk(path.join(root, "src"))) {
 // the rewards programme's own questions and answers, shown through t(variable) on the rewards page
 const sup = await import(pathToFileURL(path.join(root, "src/data/supportPages.js")).href);
 sup.REWARDS_FAQ.flat().forEach((k) => keys.add(k));
+// the community page's project titles, shown through t(what)
+sup.OWNERS_MADE.forEach(([, , what]) => keys.add(what));
+sup.WORKSHOP.forEach(([, what]) => keys.add(what));
 // shipping rules shown through t(variable) in the cart and checkout
 const ship = await import(pathToFileURL(path.join(root, "src/data/shipping.js")).href);
 Object.values(ship.SHIP_TEXT).flat().forEach((k) => keys.add(k));

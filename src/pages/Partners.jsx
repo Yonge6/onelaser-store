@@ -52,7 +52,7 @@ export default function Partners() {
             <p className="sup-lead">{t("Share OneLaser with your audience and earn a commission on every successful referral. Made for creators, makers and small business owners.")}</p>
             <div className="sup-cta">
               <a className="btn-primary" href={PARTNER_SIGNUP} target="_blank" rel="noreferrer">{t("Apply to join")}<External /></a>
-              <a className="sup-go" href="#steps">{t("See the 3 steps")}<Icon name="chevron" size={14} /></a>
+              <a className="sup-go" href="#steps" onClick={(e) => { e.preventDefault(); document.getElementById("steps")?.scrollIntoView({ behavior: "smooth" }); }}>{t("See the 3 steps")}<Icon name="chevron" size={14} /></a>
             </div>
           </div>
           <div className="pt-videos">{PARTNER_VIDEOS.map((v) => <PartnerVideo key={v.by} video={v} />)}</div>

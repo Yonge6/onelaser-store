@@ -61,11 +61,28 @@
 .sup-more a:hover { text-decoration: underline; }
 
 /* ---------- community ---------- */
-.sup-collage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.sup-collage img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #e8e8ed; }
-.sup-collage img:first-child { grid-column: span 2; grid-row: span 2; border-radius: 24px; }
-.sup-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.sup-gallery img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #e8e8ed; }
+/* hero: three columns of the team's own pictures, the middle one set lower */
+.cm-hero { overflow: hidden; }
+.cm-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; height: 520px; margin: -48px 0; }
+.cm-wall-col { display: grid; gap: 12px; align-content: start; }
+.cm-wall-col:nth-child(2) { transform: translateY(-64px); }
+.cm-wall-col:nth-child(3) { transform: translateY(32px); }
+.cm-wall img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; background: #e8e8ed; }
+/* owners' projects: square, the maker named under each */
+.cm-owners { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.cm-owners figure, .cm-wall-grid figure { margin: 0; }
+.cm-owners img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #e8e8ed; }
+.cm-owners figcaption, .cm-wall-grid figcaption { display: grid; gap: 2px; margin-top: 10px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.cm-owners b, .cm-wall-grid b { font-weight: 600; color: var(--title); }
+/* workshop: upright pictures four to a row, square ones six to a row */
+.cm-wall-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 16px; margin-top: 24px; }
+.cm-wall-grid li { grid-column: span 3; }
+.cm-wall-grid li.cm-sq { grid-column: span 2; }
+.cm-wall-grid img { width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; background: #e8e8ed; }
+.cm-wall-grid .cm-sq img { aspect-ratio: 1; }
+.cm-wall-grid .cm-sq figcaption { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.cm-wall-grid figcaption { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.cm-machine { padding: 2px 10px; border-radius: 999px; background: var(--page); font-size: 12px; line-height: 20px; font-weight: 600; color: var(--title); white-space: nowrap; }
 .sup-videos { display: grid; gap: 24px 16px; margin-top: 24px; }
 .sup-videos-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sup-videos-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -120,7 +137,8 @@
   .sup-hero-split { gap: 32px; }
   .sup-contact-grid { gap: 32px; }
   .sup-videos-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sup-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cm-owners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cm-wall { height: 440px; }
   .sup-ways li { grid-template-columns: minmax(0, 1fr); }
   .sup-way-ico { grid-row: auto; margin-bottom: 8px; }
 }
@@ -142,13 +160,23 @@
   .sup-form { padding: 24px 16px; border-radius: 16px; }
   .sup-fields { grid-template-columns: minmax(0, 1fr); }
   .sup-form .btn-primary { width: 100%; }
-  .sup-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .sup-gallery img { border-radius: 12px; }
+  .cm-owners { display: flex; gap: 12px; margin: 16px -16px 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .cm-owners::-webkit-scrollbar { display: none; }
+  .cm-owners > li { flex: 0 0 64%; scroll-snap-align: start; }
+  .cm-wall-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 8px; margin-top: 16px; }
+  .cm-wall-grid li { grid-column: span 3; }
+  .cm-wall-grid li.cm-sq { grid-column: span 2; }
+  .cm-wall-grid img { border-radius: 12px; }
+  .cm-wall-grid figcaption { grid-template-columns: minmax(0, 1fr); gap: 4px; justify-items: start; }
   /* phones: the videos are one row that slides sideways (the row only, not the page), the next card peeking in */
   .sup-videos-4, .sup-videos-3 { display: flex; gap: 12px; margin: 16px -16px 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
   .sup-videos-4::-webkit-scrollbar, .sup-videos-3::-webkit-scrollbar { display: none; }
   .sup-videos-4 > *, .sup-videos-3 > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .sup-collage { display: none; }
+  .cm-wall { height: 300px; margin: 0 -16px -32px; padding: 0 16px; gap: 8px; }
+  .cm-wall-col { gap: 8px; }
+  .cm-wall-col:nth-child(2) { transform: translateY(-24px); }
+  .cm-wall-col:nth-child(3) { transform: translateY(12px); }
+  .cm-wall img { border-radius: 12px; }
   .sup-duo { grid-template-columns: minmax(0, 1fr); }
   .sup-duo article { padding: 24px; border-radius: 16px; }
   .sup-duo h2 { font-size: 20px; line-height: 28px; }

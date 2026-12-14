@@ -15,7 +15,7 @@
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
 import { readFileSync } from "node:fs";
-import { EARN, MESSAGE_HOOK, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, smsConsentText } from "../src/data/supportPages.js";
+import { COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
@@ -63,6 +63,18 @@ const drawnForm = /<form[^>]*id="send-message"[\s\S]*?<\/form>/.exec(readFileSyn
 if (!/<form[^>]*method="post"/.test(drawnForm)) fails.push('contact page as drawn ahead of time: the message form needs method="post" (src/pages/Contact.jsx), or a browser sending it before the script loads puts the name, email and message into the address');
 if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawnForm) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawnForm)) fails.push("contact page as drawn ahead of time: the send button must be off until the script is in charge (`disabled={!ready || …}` in src/pages/Contact.jsx)");
 if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(form)) fails.push('src/pages/Contact.jsx: the fields must be locked while a message is on its way (<fieldset className="sup-lock" disabled={state.kind === "busy"}>): text added after the click would be cleared without having been sent');
+/* Community: every project picture is on the page as drawn, owners' projects carry their maker's name, the hero
+   only uses the team's own pictures, and no machine is named that is not one of ours. */
+{
+  const drawn = unescape(readFileSync("shopify-theme/snippets/os26-pre-community.liquid", "utf8"));
+  for (const [file, maker] of OWNERS_MADE) if (!drawn.includes(file) || !drawn.includes(maker)) fails.push(`community page: ${file} or its maker "${maker}" is not shown`);
+  for (const [file, , machine, shape] of WORKSHOP) {
+    if (!drawn.includes(file)) fails.push(`community page: ${file} is not shown`);
+    if (machine && !["XRF", "Hydra", "VertiGo", "Cobra"].includes(machine)) fails.push(`community page: ${file} names an unknown machine "${machine}"`);
+    if (shape && shape !== "square") fails.push(`community page: ${file} has shape "${shape}" (only "square" or none)`);
+  }
+  for (const file of COMMUNITY_HERO) if (!WORKSHOP.some(([f]) => f === file)) fails.push(`community page: hero picture ${file} is not one of the team's own (WORKSHOP)`);
+}
 /* Rewards: every rule, reward and question of the programme is on the page as drawn, in the app's figures. */
 {
   const drawn = text(readFileSync("shopify-theme/snippets/os26-pre-rewards.liquid", "utf8"));

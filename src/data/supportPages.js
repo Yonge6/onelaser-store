@@ -22,19 +22,37 @@ export const TOPICS = ["Sales question", "Quote request", "Order or shipping", "
 export const SMS_CONSENT = ["Yes, I agree to receive conversational text messages from OneLaser. Message types: one-to-one conversations with OneLaser sales and support staff about my inquiry, including product questions, quote follow-ups, order updates, call scheduling and technical support. No marketing messages. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. See our ", ["Privacy Policy", "/pages/privacy-policy"], " and ", ["SMS Terms", "/pages/sms-terms"], "."];
 export const smsConsentText = SMS_CONSENT.map((part) => (Array.isArray(part) ? part[0] : part)).join("");
 
-/* Community page: projects made on OneLaser machines, [file, maker]. The maker's name is also printed on each picture. */
-export const MADE = [
-  ["One_Laser_Engraved_Leather-1.jpg", "Colby Sechelski"],
-  ["One_Laser_Engraved_Logo.jpg", "Brandt Workman"],
-  ["One_Laser_Engraved_Pokemon_Card.jpg", "@peachypopcreations"],
-  ["One_Laser_Engraved_Wood_Decoration.jpg", "Kaydee Grant"],
-  ["One_Laser_Engraved_Leather.jpg", "Colby Sechelski"],
-  ["One_Laser_Engraved_Wood_Photo.jpg", "OneLaser"],
-  ["One_Laser_Engraved_Phone_Case.jpg", "OneLaser"],
-  ["One_Laser_Engraved_Wooden_Ornaments.jpg", "OneLaser"],
-  ["One_Laser_Engraved_Wooden_Coasters.jpg", "OneLaser"],
-  ["One_Laser_Engraved_Wood_and_Acrylic_Photo.jpg", "OneLaser"],
+/* Community page: real projects only, all store files (Content > Files).
+   OWNERS_MADE: work of OneLaser owners, [file, maker, what it is]: the maker's name is also printed on each picture.
+   WORKSHOP: pieces made by the OneLaser team, [file, what it is, machine or null, "square" for square pictures (the rest
+   are 2:3 upright); four upright ones fill a row, six square ones fill a row]. The machine is named only where it
+   is known (the team's December 2026 shoot: told apart by the laser head in its clips); otherwise none is named.
+   COMMUNITY_HERO: the hero's pictures, from WORKSHOP. */
+export const OWNERS_MADE = [
+  ["One_Laser_Engraved_Leather-1.jpg", "Colby Sechelski", "Leather coaster"],
+  ["One_Laser_Engraved_Logo.jpg", "Brandt Workman", "Team plaque"],
+  ["One_Laser_Engraved_Pokemon_Card.jpg", "@peachypopcreations", "Layered wooden card"],
+  ["One_Laser_Engraved_Wood_Decoration.jpg", "Kaydee Grant", "Birth announcement sign"],
+  ["One_Laser_Engraved_Leather.jpg", "Colby Sechelski", "Engraved leather"],
 ];
+export const WORKSHOP = [
+  ["community-xrf-tumblers-under-tree.jpg", "Engraved tumblers", "XRF"],
+  ["community-xrf-recipe-cutting-board-2.jpg", "Recipe cutting board", "XRF"],
+  ["community-hydra-mirror-snowflake-ornaments.jpg", "Mirror acrylic name ornaments", "Hydra"],
+  ["community-xrf-christmas-tumblers.jpg", "Christmas tumblers", "XRF"],
+  ["community-xrf-tumbler-and-photo-heart.jpg", "Tumbler and photo heart", "XRF"],
+  ["community-xrf-photo-heart-on-tree.jpg", "Photo heart ornament", "XRF"],
+  ["community-snowflake-name-ornaments.jpg", "Acrylic name ornaments", null],
+  ["community-xrf-recipe-cutting-board.jpg", "Recipe cutting boards", "XRF"],
+  ["community-xrf-family-photo-heart.jpg", "Family photo on wood", "XRF", "square"],
+  ["One_Laser_Engraved_Wood_Photo.jpg", "Layered stadium picture", null, "square"],
+  ["One_Laser_Engraved_Wood_and_Acrylic_Photo.jpg", "Photo frame, wood and acrylic", null, "square"],
+  ["One_Laser_Engraved_Wooden_Ornaments.jpg", "Wooden wall sign", null, "square"],
+  ["One_Laser_Engraved_Phone_Case.jpg", "Wooden phone case", null, "square"],
+  ["One_Laser_Engraved_Wooden_Coasters.jpg", "Wooden coaster", null, "square"],
+];
+export const COMMUNITY_HERO = ["community-xrf-tumblers-under-tree.jpg", "community-xrf-recipe-cutting-board-2.jpg", "community-hydra-mirror-snowflake-ornaments.jpg",
+  "community-xrf-family-photo-heart.jpg", "community-xrf-tumbler-and-photo-heart.jpg", "community-xrf-photo-heart-on-tree.jpg"];
 /* Videos: titles and channels as published on YouTube (read 2026-12-13), never translated. { id, title, by, cover, avatar } */
 export const VOICES = [
   { id: "UdkIgzlrEV0", title: "New Release! OneLaser, the one laser you need?", by: "Bearded Builds Co", cover: "Thumbnail_YT_OneLaser_the_one_laser_you_need.jpg", avatar: "Bearded_Builds_Co.png" },
