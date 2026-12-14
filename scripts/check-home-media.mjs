@@ -75,5 +75,33 @@ for (const g of homeVideos) for (const [id, title] of g.items)
   if (/setPaused|\[paused\b|run=\{[^}]*paused/.test(hero)) bad.push("src/pages/Home.jsx: the banner (function Hero) pauses again (setPaused / paused); the clip and slides keep running under the mouse and under a finger");
   if (/onMouse(Enter|Over|Leave|Out)|onPointer(Enter|Over|Leave|Out)/.test(tag)) bad.push("src/pages/Home.jsx: the banner pauses on mouse hover; remove onMouseEnter/onMouseLeave from <section className=\"ih-hero\"> (the clip keeps playing while the mouse is on it)");
 }
+// The machine stills share one size (the user, 12-13: one size for all, the machine never oversized on a wide screen):
+// every machine slide has a 1536x640 strip `image` (hero-still-*.webp, drawn by styles.css .ih-band at the banner's height,
+// never enlarged with the window) and a 750x938 upright `imagePhone`; the old per-slide fixes (`imageMid`, `stillPos`) are gone.
+// Fix: cut both from one ChatGPT generation (scratchpad crop_banner.py) and name them hero-still-<model>(-phone).webp.
+{
+  const webpSize = (file) => { // width and height from a WebP header (VP8, VP8L or VP8X)
+    const b = fs.readFileSync(file); const kind = b.toString("ascii", 12, 16);
+    if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === "VP8L") { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+    if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    return [0, 0];
+  };
+  const want = (name, field, w, h, re) => {
+    if (!re.test(name || "")) return bad.push(`hero: \`${field}\` "${name}" must be named ${re.source.replace(/\\/g, "")}`);
+    const f = path.join(root, "public/assets", name);
+    if (!fs.existsSync(f)) return bad.push(`hero: ${field} public/assets/${name} is missing`);
+    const [fw, fh] = webpSize(f);
+    if (fw !== w || fh !== h) bad.push(`hero: public/assets/${name} is ${fw}x${fh}; every banner still's ${field} is ${w}x${h} (one size for all)`);
+  };
+  for (const s of heroSlides) {
+    for (const k of ["imageMid", "stillPos"]) if (k in s) bad.push(`hero "${s.eyebrow}": \`${k}\` is not used any more; the stills share one size (1536x640 strip + 750x938 phone)`);
+    want(s.image, "image", 1536, 640, /^hero-still-[a-z0-9-]+\.webp$/);
+    want(s.imagePhone, "imagePhone", 750, 938, /^hero-still-[a-z0-9-]+-phone\.webp$/);
+  }
+  const css = fs.readFileSync(path.join(root, "src/styles.css"), "utf8");
+  if (!/img\.ih-band\s*\{[^}]*width:\s*auto[^}]*left:\s*max\(calc\(100% - 1488px\)/.test(css)) bad.push("src/styles.css: .ih-band must keep the strip at its own shape (width: auto, left: max(calc(100% - 1488px), …)) so a wide screen never enlarges the machine");
+  if (!/const BAND = \/\^hero-still-/.test(homeSrc) || !/className=\{BAND\.test\(s\.image\) \? "ih-band"/.test(homeSrc)) bad.push("src/pages/Home.jsx: the banner stills must carry className \"ih-band\" (BAND test on s.image)");
+}
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }
 console.log(`home media: ${heroSlides.length} banner slides and ${Object.keys(cardVideo).length} cards play our own clips.`);

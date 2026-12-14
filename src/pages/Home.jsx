@@ -27,6 +27,9 @@ const slideMs = (s) => s.ms || SLIDE_MS;
 const NO_MOTION = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /* One button per machine slide, as the team asked: "Learn more", to the product or series page. */
+/** The machine stills share one strip size (styles.css .ih-band); the campaign slide's picture keeps filling the banner. */
+const BAND = /^hero-still-[a-z0-9-]+\.webp$/;
+
 function HeroButtons({ s, tab }) {
   return (
     <div className="ih-btns">
@@ -104,13 +107,12 @@ function Hero() {
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
           <>
-              {s.imagePhone || s.imageMid ? (
+              {s.imagePhone ? (
                 <picture>
-                  {s.imagePhone && <source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} />}
-                  {s.imageMid && <source media="(max-width: 1439px)" srcSet={pic(s.imageMid)} />}
-                  <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />
+                  <source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} />
+                  <img src={pic(s.image)} alt="" className={BAND.test(s.image) ? "ih-band" : undefined} />
                 </picture>
-              ) : <img src={pic(s.image)} alt="" style={s.stillPos ? { "--still-pos": s.stillPos } : undefined} />}
+              ) : <img src={pic(s.image)} alt="" />}
               {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
