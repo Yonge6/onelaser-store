@@ -1,0 +1,22 @@
+{
+  "layout": "os26",
+  "sections": {
+    "main": { "type": "os26-info", "settings": {} },
+    "loyalty": {
+      "type": "apps",
+      "blocks": {
+        "bon_loyalty_loyalty_page_block_frDrNF": {
+          "type": "shopify://apps/bon-loyalty/blocks/loyalty-page-block/63496a04-c097-48d1-8c11-475aec24b12e",
+          "settings": {}
+        }
+      },
+      "block_order": ["bon_loyalty_loyalty_page_block_frDrNF"],
+      "custom_css": [
+        "@media (min-width: 1500px) {.vip-tier-table th {max-width: 200px; min-width: 200px; }}",
+        "@media (min-width: 1200px) and (max-width: 1499px) {.vip-tier-table th {max-width: 180px; min-width: 180px; }}"
+      ],
+      "settings": { "include_margins": true }
+    }
+  },
+  "order": ["main", "loyalty"]
+}

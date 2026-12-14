@@ -20,6 +20,15 @@
     assign os26_page = 'community'
   elsif request.page_type == 'page' and template.suffix == 'os26-stories'
     assign os26_page = 'stories'
+  elsif request.page_type == 'page' and template.suffix == 'os26-partners'
+    assign os26_page = 'partners'
+  elsif request.page_type == 'page' and template.suffix == 'os26-rewards'
+    comment
+      a signed-in customer gets the loyalty app's own member page (sections/os26-info.liquid): nothing is taken over
+    endcomment
+    unless customer
+      assign os26_page = 'rewards'
+    endunless
   endif
 -%}
 <script>

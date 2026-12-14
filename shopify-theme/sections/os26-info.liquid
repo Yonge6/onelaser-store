@@ -1,7 +1,11 @@
 {% comment %}
   Support pages of the 2026 redesign: contact (pages/contact-us, template "os26-contact"), community
-  (pages/laser-engraving-community, "os26-community") and testimonials (pages/testimonials, "os26-stories").
-  assets/os26-app.js draws them (src/pages/Contact.jsx, Community.jsx, Stories.jsx). The page drawn ahead of time
+  (pages/laser-engraving-community, "os26-community"), testimonials (pages/testimonials, "os26-stories"), rewards
+  (pages/onelaser-rewards, "os26-rewards") and partners (pages/partners, "os26-partners").
+  assets/os26-app.js draws them (src/pages/Contact.jsx, Community.jsx, Stories.jsx, Rewards.jsx, Partners.jsx).
+  Rewards: the programme is the loyalty app (BON Loyalty, its block is the template's second section). A visitor who is
+  not signed in gets the new page and the app's block stays hidden; a signed-in customer gets the app's own member page
+  (balance, rewards, check-in) and nothing of the new page, so snippets/os26-data.liquid does not hand it to the script. The page drawn ahead of time
   (snippets/os26-pre-…, written by the build) already holds every phone number, mailbox, picture and link, so it reads
   and works before the script starts, and without it. Change the content in the repository (src/data/supportPages.js).
   Any other page given one of these templates shows its own text.
@@ -11,6 +15,9 @@
     {%- when 'os26-contact' -%}{% render 'os26-pre-contact' %}
     {%- when 'os26-community' -%}{% render 'os26-pre-community' %}
     {%- when 'os26-stories' -%}{% render 'os26-pre-stories' %}
+    {%- when 'os26-partners' -%}{% render 'os26-pre-partners' %}
+    {%- when 'os26-rewards' -%}
+      {%- unless customer -%}{% render 'os26-pre-rewards' %}<style>.tt_os26-rewards #MainContent > .shopify-section ~ .shopify-section { display: none; }</style>{%- endunless -%}
     {%- else -%}<section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
   {%- endcase -%}
 </div>

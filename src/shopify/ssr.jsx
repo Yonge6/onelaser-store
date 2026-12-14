@@ -7,6 +7,8 @@ import Settings from "../pages/Settings.jsx";
 import Contact from "../pages/Contact.jsx";
 import Community from "../pages/Community.jsx";
 import Stories from "../pages/Stories.jsx";
+import Rewards from "../pages/Rewards.jsx";
+import Partners from "../pages/Partners.jsx";
 import { FIN_APR, FIN_MONTHS, perMonth } from "../lib.js";
 import { addOns, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, nav, promo, saleOn } from "../data/site.js";
 import { ownPath, SHOP_COPY, shopUrl } from "./shop.js";
@@ -26,8 +28,8 @@ export const draw = () => ({
   home: renderToStaticMarkup(<Home />),
   footer: renderToStaticMarkup(<Footer />),
   settings: renderToStaticMarkup(<Settings />), // the laser settings page (sections/os26-settings.liquid)
-  // the Support pages (sections/os26-info.liquid): contact, community, testimonials
-  info: { contact: renderToStaticMarkup(<Contact />), community: renderToStaticMarkup(<Community />), stories: renderToStaticMarkup(<Stories />) },
+  // the Support pages (sections/os26-info.liquid): contact, community, testimonials, rewards, partners
+  info: { contact: renderToStaticMarkup(<Contact />), community: renderToStaticMarkup(<Community />), stories: renderToStaticMarkup(<Stories />), rewards: renderToStaticMarkup(<Rewards />), partners: renderToStaticMarkup(<Partners />) },
   // the cart drawer's additions (scripts/shopify-theme.mjs writes snippets/os26-cart-*.liquid from these)
   drawer: { addOns, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: SHOP_COPY.returnsPromise, process: SHIP_DAYS.process, finalSale: DRAWER_FINAL_SALE },
 });

@@ -116,7 +116,7 @@ if (during.settings !== after.settings) throw new Error("theme build: the laser 
   snip("os26-pre-settings", "{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}\n");
 }
 /* The Support pages (sections/os26-info.liquid): one drawing each, no campaign part. */
-for (const name of ["contact", "community", "stories"]) {
+for (const name of ["contact", "community", "stories", "rewards", "partners"]) {
   if (during.info[name] !== after.info[name]) throw new Error(`theme build: the ${name} page differs during and after the campaign; it has no campaign part, so draw it once.`);
   snip(`os26-pre-${name}`, liquid(during.info[name]));
 }

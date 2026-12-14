@@ -16,6 +16,9 @@ for (const f of walk(path.join(root, "src"))) {
   for (const m of code.matchAll(/\bt[fx]?\("((?:[^"\\]|\\.)+)"/g)) keys.add(JSON.parse(`"${m[1]}"`));
   for (const m of code.matchAll(/\bt[fx]?\('((?:[^'\\]|\\.)+)'/g)) keys.add(m[1].replace(/\\'/g, "'"));
 }
+// the rewards programme's own questions and answers, shown through t(variable) on the rewards page
+const sup = await import(pathToFileURL(path.join(root, "src/data/supportPages.js")).href);
+sup.REWARDS_FAQ.flat().forEach((k) => keys.add(k));
 // shipping rules shown through t(variable) in the cart and checkout
 const ship = await import(pathToFileURL(path.join(root, "src/data/shipping.js")).href);
 Object.values(ship.SHIP_TEXT).flat().forEach((k) => keys.add(k));

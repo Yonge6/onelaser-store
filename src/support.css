@@ -1,4 +1,4 @@
-/* Support pages: contact, community, testimonials (src/pages/Contact.jsx, Community.jsx, Stories.jsx).
+/* Support pages: contact, community, testimonials, rewards, partners (src/pages/Contact.jsx, Community.jsx, Stories.jsx, Rewards.jsx, Partners.jsx).
    Sizes from the store's type scale (docs/ui-spec.md). */
 .sup { padding-bottom: 80px; }
 .sup-hero { background: var(--page); padding: 48px 0; }
@@ -159,4 +159,93 @@
   .sup-faq summary { font-size: 16px; line-height: 24px; padding: 16px 0; }
   .sup-faq details p { padding-right: 0; }
   .tt_os26-stories #MainContent > .shopify-section ~ .shopify-section { padding: 0 16px 56px; }
+}
+
+/* ---------- shared by rewards and partners: numbered steps, closing band ---------- */
+.sup-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding: 0; list-style: none; }
+.sup-steps li { display: grid; gap: 8px; align-content: start; padding: 24px; border-radius: 16px; background: var(--page); }
+.sup-step-no { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 18px; line-height: 24px; font-weight: 700; }
+.sup-steps h3 { margin-top: 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
+.sup-steps p { font-size: 16px; line-height: 24px; color: var(--muted); }
+.sup-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 40px; border-radius: 24px; background: #111214; color: #fff; }
+.sup-band h2 { font-size: 32px; line-height: 40px; font-weight: 700; color: #fff; }
+.sup-band p { margin-top: 8px; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, 0.72); }
+.sup-band .sup-cta { margin-top: 0; }
+.sup-band .sup-go { color: #fff; }
+
+/* ---------- rewards ---------- */
+.rw-card { justify-self: end; width: min(100%, 420px); aspect-ratio: 1.586; display: grid; align-content: space-between; padding: 32px; border-radius: 24px; color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, #ff7a45 0%, var(--brand) 45%, #8f1d00 100%); box-shadow: 0 24px 48px rgba(170, 40, 0, 0.25); }
+.rw-card-tag { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .02em; opacity: .9; }
+.rw-card-big { font-size: 48px; line-height: 56px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rw-card-big small { margin-left: 8px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.rw-card-eq { margin-top: -16px; font-size: 18px; line-height: 26px; font-weight: 600; }
+.rw-card-note { justify-self: start; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); font-size: 14px; line-height: 20px; font-weight: 500; }
+.rw-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rw-group { padding: 8px 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+/* orders: one rule, the one that keeps giving: a tinted card of the same height as the account card */
+.rw-order { display: grid; grid-template-rows: auto 1fr; border-color: transparent; background: var(--brand-soft); }
+.rw-order ul { display: grid; align-content: center; padding-bottom: 16px; }
+.rw-group.rw-order li { grid-template-columns: 36px minmax(0, 1fr); }
+.rw-group.rw-order b { grid-column: 1 / -1; font-size: 32px; line-height: 40px; }
+.rw-order .rw-ico { background: #fff; color: var(--brand); }
+/* the social list is the long one: it takes the full row under the other two */
+.rw-group:last-child { grid-column: 1 / -1; }
+.rw-group:last-child ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.rw-group h3 { padding: 16px 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.rw-group li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.rw-group h3 + ul > li:first-child { border-top: 0; }
+.rw-group:last-child li:nth-child(-n+3) { border-top: 0; }
+.rw-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-dark); }
+.rw-what { font-size: 16px; line-height: 24px; color: var(--title); }
+.rw-group b { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--brand); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rw-ladder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rw-ladder li { display: grid; gap: 4px; align-content: start; padding: 24px; border-radius: 16px; background: var(--page); }
+.rw-off { font-size: 32px; line-height: 40px; font-weight: 700; color: var(--title); font-variant-numeric: tabular-nums; }
+.rw-off small { margin-left: 6px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.rw-min { font-size: 16px; line-height: 24px; color: var(--muted); }
+.rw-ladder b { justify-self: start; margin-top: 12px; padding: 4px 12px; border-radius: 999px; background: #fff; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums; }
+
+/* ---------- partners ---------- */
+.pt-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pt-video figcaption { margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--title); }
+.pt-video-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111; }
+.pt-video-frame > a, .pt-video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.pt-video-frame video { object-fit: contain; background: #000; }
+.pt-video-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.pt-video-frame > a:hover img { transform: scale(1.03); }
+.pt-about article { gap: 12px; }
+.pt-about h2 { margin-top: 0; }
+.sup-why li .sup-go { margin-top: 4px; font-size: 14px; line-height: 20px; }
+.pt-steps-sec { scroll-margin-top: 120px; }
+
+@media (max-width: 1180px) {
+  .rw-group:last-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rw-group:last-child li:nth-child(3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 860px) {
+  .sup-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+  .sup-steps li { grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding: 16px; }
+  .sup-step-no { grid-row: 1 / span 2; }
+  .sup-steps h3 { margin-top: 0; font-size: 16px; line-height: 24px; }
+  .sup-steps p { font-size: 14px; line-height: 20px; }
+  .sup-band { padding: 24px; border-radius: 16px; }
+  .sup-band h2 { font-size: 24px; line-height: 32px; }
+  .sup-band .sup-cta { width: 100%; }
+  .rw-card { justify-self: stretch; width: 100%; padding: 24px; }
+  .rw-card-big { font-size: 40px; line-height: 48px; }
+  .rw-groups { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .rw-group { padding: 4px 16px; }
+  .rw-group:last-child ul { grid-template-columns: minmax(0, 1fr); }
+  .rw-group:last-child li:nth-child(-n+3) { border-top: 1px solid var(--line); }
+  .rw-group:last-child li:first-child { border-top: 0; }
+  .rw-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rw-ladder li { padding: 16px; }
+  .rw-off { font-size: 24px; line-height: 32px; }
+  .rw-min { font-size: 14px; line-height: 20px; }
+  /* phones: the three vertical videos are one row that slides sideways, the next one peeking in */
+  .pt-videos { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pt-videos::-webkit-scrollbar { display: none; }
+  .sup-why li .sup-go { grid-column: 2; }
+  .pt-videos > * { flex: 0 0 56%; scroll-snap-align: start; }
 }

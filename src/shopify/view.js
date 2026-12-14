@@ -26,6 +26,8 @@ export const PAGE_VIEW = {
   "/pages/contact-us": "os26-contact",
   "/pages/laser-engraving-community": "os26-community",
   "/pages/testimonials": "os26-stories",
+  "/pages/onelaser-rewards": "os26-rewards",
+  "/pages/partners": "os26-partners",
 };
 
 /* Which view a link gets while a preview of the new design runs ("os26"): the new home, listings and pages get "os26";

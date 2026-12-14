@@ -26,6 +26,8 @@ import Settings from "./pages/Settings.jsx";
 import Contact from "./pages/Contact.jsx";
 import Community from "./pages/Community.jsx";
 import Stories from "./pages/Stories.jsx";
+import Rewards from "./pages/Rewards.jsx";
+import Partners from "./pages/Partners.jsx";
 
 /** If a page loaded on demand fails (an old tab after a new version went live, or a dropped connection), show a way out
     instead of letting the error take down the whole store. */
@@ -72,6 +74,8 @@ function Page({ path, query }) {
   if (section === "pages" && handle === "contact-us") return <Contact />; // the three Support pages, same addresses as the store
   if (section === "pages" && handle === "laser-engraving-community") return <Community />;
   if (section === "pages" && handle === "testimonials") return <Stories />;
+  if (section === "pages" && handle === "onelaser-rewards") return <Rewards />;
+  if (section === "pages" && handle === "partners") return <Partners />;
   if (section === "pages" && handle === "financing") return <Finance key={query.toString()} query={query} />;
   if (section === "find-my-machine") return <FinderFlow page />; // Figma 4-question version, to compare with the home finder
   if (section === "wiki") return <PageBoundary key={path}><Suspense fallback={<div className="page-loading" style={{ minHeight: "70vh" }} />}><Wiki rest={path.slice("/wiki".length)} query={query} /></Suspense></PageBoundary>; // Product Knowledge Base, later 1laser.com/wiki

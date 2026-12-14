@@ -1,17 +1,21 @@
-/* The Support pages (contact, community, testimonials: src/pages/Contact.jsx, Community.jsx, Stories.jsx) keep what the
-   live pages offer. Checked in the pages the theme build draws ahead of time (shopify-theme/snippets/os26-pre-contact,
-   -community, -stories.liquid, so run after scripts/shopify-theme.mjs):
+/* The Support pages (contact, community, testimonials, rewards, partners: src/pages/Contact.jsx, Community.jsx,
+   Stories.jsx, Rewards.jsx, Partners.jsx) keep what the live pages offer. Checked in the pages the theme build draws
+   ahead of time (shopify-theme/snippets/os26-pre-<page>.liquid, so run after scripts/shopify-theme.mjs):
    - every phone number, mailbox, link, picture and video of the live pages listed in KEEP is on the new page;
    - the SMS consent wording of the message form is the live form's, word for word (it is what the visitor agrees to
      and is sent along as the record), and the form sends the same fields to the same address;
-   - the testimonials template still carries the store's own story form (the form app's block).
+   - the testimonials template still carries the store's own story form (the form app's block);
+   - the rewards template still carries the loyalty app's page block (a signed-in customer's balance, rewards and
+     check-in are the app's), the theme shows the new page only to visitors who are not signed in, and every rule and
+     reward of the programme (EARN, REDEEM, REWARDS_FAQ in src/data/supportPages.js) is on the new page.
+   With --live the rules, rewards and questions are also compared with the loyalty app's data on the live rewards page.
    With --live the consent wording, the form's address and its topics are also compared with www.1laser.com today.
    Fix: something of KEEP is missing → put it back on the page (src/data/supportPages.js), or take it out of KEEP when
         the team removed it from the live page;
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
 import { readFileSync } from "node:fs";
-import { MESSAGE_HOOK, TOPICS, smsConsentText } from "../src/data/supportPages.js";
+import { EARN, MESSAGE_HOOK, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
@@ -29,6 +33,11 @@ const KEEP = {
     "What is the OneLaser Community?", "Is there a space for beginners?", "How can I get started as a OneLaser creator?"],
   stories: ["RxgWwJg5kAk-HD.jpg", "hydra_testimonial1.jpg", "OneLaser_Hydra_16_Gen2_review.jpg", "hydra_testimonial2.jpg", "list=PLs2zh-VtJKZIlNuyOBusoZl9SvN68aLDZ", 'id="share"',
     "5,000 OneLaser Points", "$100 off your next order of $1,000 or more"],
+  // read from the live pages/partners on 2026-12-13 (its stock photos are left out on purpose)
+  partners: ["https://af.uppromote.com/OneLaser/register", "/pages/laser-engraving-community", "What is OneLaser Partners?", "Who can join?",
+    "b359fca95dc54780a117d9f85304768a", "203ce8a9168c45119a69845986bde53d", "50efec1ce107465891020f040c215d78", "CraftyKari", "Handcrafted by Trey", "MAKINGATHOME"],
+  // pages/onelaser-rewards: sign-up and sign-in come back to the page; the programme's figures are checked below
+  rewards: ["/account/register?return_url=%2Fpages%2Fonelaser-rewards", "/account/login?return_url=%2Fpages%2Fonelaser-rewards"],
 };
 
 const fails = [];
@@ -54,6 +63,22 @@ const drawnForm = /<form[^>]*id="send-message"[\s\S]*?<\/form>/.exec(readFileSyn
 if (!/<form[^>]*method="post"/.test(drawnForm)) fails.push('contact page as drawn ahead of time: the message form needs method="post" (src/pages/Contact.jsx), or a browser sending it before the script loads puts the name, email and message into the address');
 if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawnForm) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawnForm)) fails.push("contact page as drawn ahead of time: the send button must be off until the script is in charge (`disabled={!ready || …}` in src/pages/Contact.jsx)");
 if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(form)) fails.push('src/pages/Contact.jsx: the fields must be locked while a message is on its way (<fieldset className="sup-lock" disabled={state.kind === "busy"}>): text added after the click would be cleared without having been sent');
+/* Rewards: every rule, reward and question of the programme is on the page as drawn, in the app's figures. */
+{
+  const drawn = text(readFileSync("shopify-theme/snippets/os26-pre-rewards.liquid", "utf8"));
+  const n = (x) => x.toLocaleString("en-US");
+  for (const [rule, points] of EARN) if (rule !== "Complete an order" && !drawn.includes(`+${n(points)} points`)) fails.push(`rewards page: "${rule}" (+${n(points)} points) is not shown`);
+  if (!drawn.includes("1 point per $1")) fails.push('rewards page: "Complete an order" (1 point per $1) is not shown');
+  for (const [points, off, min] of REDEEM) if (!drawn.includes(`$${n(off)}off`) || !drawn.includes(`on orders of $${n(min)}+`) || !drawn.includes(`${n(points)} points`)) fails.push(`rewards page: the reward of ${n(points)} points ($${n(off)} off orders of $${n(min)}+) is not shown`);
+  for (const [q, a] of REWARDS_FAQ) if (!drawn.includes(text(q)) || !drawn.includes(text(a))) fails.push(`rewards page: the programme's question "${q}" or its answer is missing or reworded`);
+  const rtpl = readFileSync("shopify-theme/templates/page.os26-rewards.json", "utf8");
+  if (!rtpl.includes("shopify://apps/bon-loyalty/blocks/loyalty-page-block/")) fails.push("templates/page.os26-rewards.json lost the loyalty app's page block: signed-in customers would no longer see their points");
+  const info = readFileSync("shopify-theme/sections/os26-info.liquid", "utf8");
+  if (!/when 'os26-rewards'[\s\S]*?unless customer[\s\S]*?os26-pre-rewards[\s\S]*?endunless/.test(info)) fails.push("sections/os26-info.liquid: the new rewards page must be drawn only for visitors who are not signed in ({%- unless customer -%}): a customer gets the app's own page");
+  const data = readFileSync("shopify-theme/snippets/os26-data.liquid", "utf8");
+  if (!/'os26-rewards'[\s\S]*?unless customer[\s\S]*?assign os26_page = 'rewards'/.test(data)) fails.push("snippets/os26-data.liquid: the page script may take over the rewards page only when no customer is signed in");
+}
+if (PARTNER_SIGNUP !== "https://af.uppromote.com/OneLaser/register" || PARTNER_VIDEOS.length !== 3) fails.push("partners page: the sign-up address or the creators' videos changed (src/data/supportPages.js)");
 const tpl = readFileSync("shopify-theme/templates/page.os26-stories.json", "utf8");
 if (!tpl.includes("powerful-form-builder") || !tpl.includes('data-id=\\"OTU0OTY=\\"')) fails.push("templates/page.os26-stories.json lost the store's story form (the form app's block with data-id OTU0OTY=)");
 
@@ -65,7 +90,34 @@ if (process.argv.includes("--live")) {
   if (!html.includes(LIVE_HOOK)) fails.push(`${LIVE_URL} no longer posts to ${LIVE_HOOK}: read the live form's address again`);
   const liveTopics = [...(/<select id="olf-topic"[^>]*>([\s\S]*?)<\/select>/.exec(html)?.[1] || "").matchAll(/<option>([^<]+)<\/option>/g)].map((m) => unescape(m[1]));
   if (JSON.stringify(liveTopics) !== JSON.stringify(LIVE_TOPICS)) fails.push(`the live form's topics changed: ${JSON.stringify(liveTopics)}`);
-  if (!fails.length) console.log(`support pages: consent wording, form address and topics equal ${LIVE_URL} today`);
+  /* the loyalty app's own data on the live rewards page */
+  const rw = await (await fetch("https://www.1laser.com/pages/onelaser-rewards")).text();
+  const appData = (name) => {
+    const at = rw.indexOf(`var ${name} = `);
+    if (at < 0) return null;
+    const start = at + `var ${name} = `.length;
+    let depth = 0, quoted = false;
+    for (let j = start; j < rw.length; j++) {
+      const c = rw[j];
+      if (quoted) { if (c === "\\") j++; else if (c === '"') quoted = false; }
+      else if (c === '"') quoted = true;
+      else if (c === "{") depth++;
+      else if (c === "}" && --depth === 0) return JSON.parse(rw.slice(start, j + 1));
+    }
+    return null;
+  };
+  const lp = appData("bonLpInfo"), page = appData("bonLoyaltyPageInfo");
+  if (!lp || !page) fails.push("the live rewards page no longer carries the loyalty app's data (bonLpInfo, bonLoyaltyPageInfo): read the page again");
+  else {
+    const earn = lp.earningBeforeLogin.data.map((r) => [r.name, r.type === 1 ? r.extension?.extension?.point : r.reward_value]);
+    const ours = EARN.map(([rule, points]) => [rule, points]);
+    if (JSON.stringify([...earn].sort()) !== JSON.stringify([...ours].sort())) fails.push(`the loyalty app's ways to earn changed:\n    app:  ${JSON.stringify(earn)}\n    ours: ${JSON.stringify(ours)}`);
+    const redeem = lp.redeemBeforeLogin.data.filter((r) => r.is_active).map((r) => [r.reward_value, r.money_value, r.min_purchase]);
+    if (JSON.stringify(redeem) !== JSON.stringify(REDEEM)) fails.push(`the loyalty app's rewards changed:\n    app:  ${JSON.stringify(redeem)}\n    ours: ${JSON.stringify(REDEEM)}`);
+    const faq = page.data[0].displayed_text_configs_json.faqs.list.map((f) => [f.question.trim(), f.answer.trim()]);
+    if (JSON.stringify(faq) !== JSON.stringify(REWARDS_FAQ)) fails.push("the loyalty app's questions and answers changed: copy them into REWARDS_FAQ (src/data/supportPages.js) and translate them");
+  }
+  if (!fails.length) console.log(`support pages: consent wording, form address and topics equal ${LIVE_URL} today; the rewards rules, rewards and questions equal the loyalty app's`);
 }
 if (fails.length) { console.error(`\n[support pages] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-support-pages.mjs for the fix)`); process.exit(1); }
 console.log(`support pages: ${Object.values(KEEP).flat().length} items of the live pages kept, consent wording word for word, story form in the template`);

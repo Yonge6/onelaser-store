@@ -48,3 +48,48 @@ export const STORIES = [
   { id: "vf5KO_kGgmU", title: "How We Built The Fast & Furious Supra Interior (And How We Do It Now)", by: "OneLaser", cover: "OneLaser_Hydra_16_Gen2_review.jpg" },
   { id: "HdP62cQVzs0", title: "The Machine Behind His Best‑Selling Maps | OneLaser Hydra 16 Testimonial", by: "OneLaser", cover: "hydra_testimonial2.jpg" },
 ];
+
+/* Rewards page (src/pages/Rewards.jsx). The programme is the store's loyalty app (BON Loyalty): these are its own rules,
+   copied from the live page's app data (window.bonLpInfo on www.1laser.com/pages/onelaser-rewards, read 2026-12-13).
+   scripts/check-support-pages.mjs --live compares them with the app today: change them only when the app changed.
+   EARN: [rule name in the app, points, group]; "Complete an order" gives 1 point per $1 spent. */
+export const EARN = [
+  ["Create an account", 1000, "account"],
+  ["Complete profile", 500, "account"],
+  ["Subscribe to newsletter", 500, "account"],
+  ["Happy birthday", 250, "account"],
+  ["Complete an order", 1, "order"],
+  ["Follow on Instagram", 250, "social"],
+  ["Like on Facebook", 250, "social"],
+  ["Join a Facebook group", 250, "social"],
+  ["Subscribe on Youtube", 250, "social"],
+  ["Follow on X", 100, "social"],
+  ["Follow on Tiktok", 100, "social"],
+  ["Follow on LinkedIn", 100, "social"],
+  ["Follow on Pinterest", 100, "social"],
+  ["Share on Facebook", 10, "social"],
+];
+/* REDEEM: [points, dollars off, minimum order in dollars] */
+export const REDEEM = [[2000, 25, 250], [3000, 50, 500], [5000, 100, 1000], [8888, 200, 2000], [20000, 500, 5000], [38888, 1000, 10000]];
+/* The app's own questions and answers (bonLoyaltyPageInfo … faqs), word for word in English: they are the programme's
+   rules. Other languages show a translation (src/locales/support-pages). */
+export const REWARDS_FAQ = [
+  ["How do I unlock the free $100 off and start earning OneLaser Points?", "After creating your account, complete all required actions — such as filling out your profile, entering your birthday, and subscribing to our newsletter — to unlock the $100 reward and start earning points. You’ll also earn 1 point per $1 spent at our store."],
+  ["When will I receive my OneLaser Points, and where can I track them?", "Points are added to your account immediately after completing each qualifying action or purchase. You can view your balance and reward history anytime on your profile page. Complete all setup actions to earn up to 5,000 bonus points, and keep earning as you shop."],
+  ["Can I transfer, exchange, or get refunded for OneLaser Points?", "No, OneLaser Points can’t be transferred or exchanged, and they won’t be refunded if your order is canceled or returned."],
+  ["Can I return products purchased with OneLaser Points?", "Yes, you can return items bought with points from the OneClub store, but the points will not be returned to your account after the return."],
+  ["Can I get rewards points for orders I placed before the program started?", "Our rewards program began on May 15, 2025, and only purchases made after that date are eligible for points. While we can’t apply points retroactively, we’re grateful for your support and excited to reward you on all future orders!"],
+  ["When will I receive my points for completing an order?", "Points are added 7–10 days after your order has been delivered. This ensures any refunds or cancellations are accounted for, so your rewards are always accurate."],
+  ["Is there a minimum purchase requirement for using my points?", "Yes, there is a $1,000 minimum purchase required to apply your reward points at checkout. We set this threshold to ensure the points are used for significant investments and to maintain the integrity of our rewards program."],
+  ["Can I use rewards points during campaigns (like Black Friday) or special promotions?", "Rewards points can always be earned on purchases made during campaigns, but they cannot be redeemed at the same time as major promotional discounts. This ensures you get the best available campaign deal now, while saving your points for future upgrades or purchases."],
+];
+
+/* Partners page (src/pages/Partners.jsx): the affiliate sign-up (UpPromote) and the creators' videos of the live page,
+   which are the store's own video files (Content > Files), shown as they are: vertical, played on the page. */
+export const PARTNER_SIGNUP = "https://af.uppromote.com/OneLaser/register";
+const VIDS = "https://www.1laser.com/cdn/shop/videos/c/vp/";
+export const PARTNER_VIDEOS = [
+  { by: "CraftyKari", src: `${VIDS}b359fca95dc54780a117d9f85304768a/b359fca95dc54780a117d9f85304768a.HD-1080p-7.2Mbps-42175896.mp4?v=0`, cover: "preview_images/CraftyKari_Cover.png" },
+  { by: "Handcrafted by Trey", src: `${VIDS}203ce8a9168c45119a69845986bde53d/203ce8a9168c45119a69845986bde53d.HD-1080p-2.5Mbps-42175897.mp4?v=0`, cover: "preview_images/handcrafted_by_trey_thumbnail.jpg" },
+  { by: "MAKINGATHOME", src: `${VIDS}50efec1ce107465891020f040c215d78/50efec1ce107465891020f040c215d78.HD-1080p-2.5Mbps-42175898.mp4?v=0`, cover: "preview_images/50efec1ce107465891020f040c215d78.thumbnail.0000000000.jpg" },
+];
