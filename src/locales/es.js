@@ -2814,4 +2814,11 @@ export default {
   "Duty": "Uso",
   "Schedule Your Time": "Reserva tu horario",
   "Prequalify or view other financing options": "Precalifícate o mira otras opciones de financiación",
+  "Safe & Secure Checkout": "Pago seguro",
+  "Join the Community in Industry": "Únete a la comunidad del sector",
+  "100% U.S.-Based Engineers with Lifetime Support": "Ingenieros 100 % en EE. UU. con soporte de por vida",
+  "Complimentary Business Consultation": "Consultoría de negocio gratuita",
+  "3-Year Warranty: Unmatched Reliability": "Garantía de 3 años: fiabilidad sin igual",
+  "Revolutionary Performance at Remarkable Price!": "¡Rendimiento revolucionario a un precio notable!",
+  "Designed, Engineered, and Perfected in the USA!": "¡Diseñado, desarrollado y perfeccionado en EE. UU.!",
 };

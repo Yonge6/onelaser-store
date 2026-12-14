@@ -2814,4 +2814,11 @@ export default {
   "Duty": "用途",
   "Schedule Your Time": "日時を予約する",
   "Prequalify or view other financing options": "事前審査、またはその他の分割払いを見る",
+  "Safe & Secure Checkout": "安全・安心のお支払い",
+  "Join the Community in Industry": "業界のコミュニティに参加",
+  "100% U.S.-Based Engineers with Lifetime Support": "米国在住エンジニアが100%対応、生涯サポート",
+  "Complimentary Business Consultation": "無料のビジネス相談",
+  "3-Year Warranty: Unmatched Reliability": "3年保証：揺るぎない信頼性",
+  "Revolutionary Performance at Remarkable Price!": "革新的な性能を、驚きの価格で！",
+  "Designed, Engineered, and Perfected in the USA!": "米国で設計・開発・仕上げ！",
 };

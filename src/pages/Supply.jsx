@@ -57,9 +57,10 @@ function Bar({ watch, name, line, button }) {
 
 /** Shipping and returns. lead: the product's own ship time instead of the store's usual one; final: final sale, and
     nothing is shipped (software, training). */
-function Shipping({ free, lead, final }) {
+function Shipping({ free, lead, final, secure }) {
   return (
     <ul className="su-notes">
+      {secure && <li><Icon name="lock" size={20} /><span>{t("Safe & Secure Checkout")}</span></li>}
       {!final && <li><Icon name="truck" size={20} /><span><b>{free}</b>{lead ? t(lead) : tf(SHIP_TEXT.lower48[1], SHIP_VARS)}</span></li>}
       <li><Icon name="refresh" size={20} /><span>{final ? t("Final sale: this can't be returned.") : t(SHOP_COPY.returnsPromise)} <Link href="https://www.1laser.com/policies/refund-policy">{t("Refund Policy")}</Link></span></li>
     </ul>
@@ -322,7 +323,11 @@ function Accessory({ product }) {
           <div className="su-qty"><span>{t("Quantity")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>
           {qty > 1 && <p className="su-total"><span>{tf("Quantity {n}", { n: qty })}</span><b>{usd(variant.price * qty)}</b></p>}
           <div className="su-add" ref={btn}>{button}</div></>}
-          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />
+          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} secure={a.secure} />
+          {a.trust && <ul className="su-trust">{a.trust.map(([icon, text, to]) => {
+            const inner = <><img src={`https://www.1laser.com/cdn/shop/files/${icon}?width=80`} alt="" width="32" height="32" loading="lazy" /><span>{t(text)}</span></>;
+            return <li key={icon}>{to ? <Link to={to}>{inner}</Link> : inner}</li>;
+          })}</ul>}
         </div>
       </section>
 

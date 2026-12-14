@@ -2814,4 +2814,11 @@ export default {
   "Duty": "使用强度",
   "Schedule Your Time": "预约上课时间",
   "Prequalify or view other financing options": "预审额度或查看其他分期方案",
+  "Safe & Secure Checkout": "安全结账",
+  "Join the Community in Industry": "加入行业社区",
+  "100% U.S.-Based Engineers with Lifetime Support": "100% 美国本土工程师，终身支持",
+  "Complimentary Business Consultation": "免费商业咨询",
+  "3-Year Warranty: Unmatched Reliability": "3 年保修：可靠有保障",
+  "Revolutionary Performance at Remarkable Price!": "性能出众，价格实在！",
+  "Designed, Engineered, and Perfected in the USA!": "在美国设计、研发并打磨！",
 };

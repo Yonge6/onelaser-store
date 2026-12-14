@@ -5754,6 +5754,11 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-notes { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
 .su-notes li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 14px; line-height: 20px; color: #71717a; }
 .su-notes b { display: block; font-weight: 600; color: #27272a; }
+/* the live page's row of promises under the button (ACCESSORIES[handle].trust), with the store's icons */
+.su-trust { margin: 24px 0 0; padding: 16px 0 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; border-top: 1px solid var(--line); }
+.su-trust li, .su-trust a { display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; color: #3f3f46; }
+.su-trust a:hover span { text-decoration: underline; }
+.su-trust img { flex: none; width: 32px; height: 32px; object-fit: contain; }
 .su-notes a, .su-fit a, .su-set a { color: var(--brand); }
 .su-fit { display: grid; grid-template-columns: 20px 1fr; gap: 10px; margin-top: 12px; padding: 12px 16px; border-radius: 12px; background: #f4f4f5; font-size: 14px; line-height: 20px; color: #27272a; }
 .su-fit.yes svg { color: var(--green); } .su-fit.no svg { color: var(--brand); }

@@ -9,7 +9,8 @@
      (sections/os26-supply.liquid) and moved into the new page (Supply.jsx, BookButton); no add to cart or buy now;
      the app's floating orange tab is never shown;
    - the product page shows every picture the store has for the product (window.__OS26__.product.images), not only
-     the bundled catalog's first one (a page must not show less than the live one).
+     the bundled catalog's first one, and the training page keeps the live page's promises row and "Safe & Secure
+     Checkout" (a page must not show less than the live one).
    Fix: write a new calendar rule with the shared selector; keep the card rules under "The same calendar in the app's
    own popup" in src/shopify/shop.css. */
 import { readFileSync } from "node:fs";
@@ -45,5 +46,10 @@ if (!supply.includes('takePart("booking-btn")')) fails.push('src/pages/Supply.js
 if (!/const button = a\.booked \?/.test(supply)) fails.push("src/pages/Supply.jsx: a booked product's button (and bottom bar) must be the booking button only (const button = a.booked ? …)");
 if (!/own\(\)\.images/.test(supply)) fails.push("src/pages/Supply.jsx must show the store's pictures (own().images), not only the catalog's");
 if (!/html\.os26 #appointo-btn\.appointo-check-avail \{ display: none !important; \}/.test(css)) fails.push("src/shopify/shop.css must hide the app's floating tab (html.os26 #appointo-btn.appointo-check-avail { display: none !important; })");
+/* What the live training page shows besides the button (read 2026-12-14): the row of six promises under it and
+   "Safe & Secure Checkout". A new page must not show less than the live one. */
+const training = ACCESSORIES["engineer-1-on-1-training-support"] || {};
+if ((training.trust || []).length < 6 || !training.secure) fails.push('src/data/supplies.js: the training product lost what its live page shows under the button (trust: the six promises with the store\'s icons; secure: "Safe & Secure Checkout")');
+if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/secure && <li>/.test(supply)) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
 if (fails.length) { console.error(`\n[booking popup] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-booking-popup.mjs)`); process.exit(1); }
 console.log(`booking popup: ${rules.filter((s) => s.includes(SHARED)).length} calendar rules shared with the free-call card, card rules in place; ${booked.length} booked product(s) with one booking button, every store picture shown`);

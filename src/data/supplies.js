@@ -172,7 +172,16 @@ export const ACCESSORIES = {
   "expand-x-2-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-2 units only.", needs: ["filtrabox-expand-x-2", ""] },
   "expand-x-3-filtrabox-replacement-filters": { lead: FILTERS, works: "For current FiltraBox Expand X-3 units only.", needs: ["filtrabox-expand-x-3", ""] },
   "lightburn-software-pro-license-key": { final: true, works: "Works with every OneLaser machine.", specs: [["Version", "LightBurn Pro"], ["Runs on", "Windows and macOS"], ["Controllers", "GCode, DSP (Ruida, Trocen, TopWisdom) and EZCad2 galvo lasers"]], note: "You can also get LightBurn with a new machine." },
-  "engineer-1-on-1-training-support": { final: true, booked: true, works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
+  /* trust: the live page's row of promises under the button (the theme's "icontext" block, read 2026-12-14), word for
+     word with the store's own icons. */
+  "engineer-1-on-1-training-support": { final: true, booked: true, secure: true, trust: [
+    ["1_fafcdbc6-6f27-4489-ab1a-ae100646b1cb.png", "Join the Community in Industry", "/pages/laser-engraving-community"],
+    ["2_b1a4a2f2-f06d-47cc-9b7e-b372dc963bbb.png", "100% U.S.-Based Engineers with Lifetime Support", "/pages/contact-us"],
+    ["90409ec96c75e1231ba84fbdd1676712.png", "Complimentary Business Consultation", "/pages/sales-consultation"],
+    ["4_84871775-3695-42f5-836c-19f18062338c.png", "3-Year Warranty: Unmatched Reliability"],
+    ["2e8d85413a2e6d8da73a5728323f292b.png", "Revolutionary Performance at Remarkable Price!"],
+    ["649c4463bf83cf7be66bd4d99848c888.png", "Designed, Engineered, and Perfected in the USA!"],
+  ], works: "For every OneLaser machine.", specs: [["Duration", "1 hour"], ["Format", "Live video with a OneLaser technician"], ["Topics", "Machine assembly, software setup, troubleshooting"]] },
 };
 /* "Which FiltraBox?": what each unit's page says it suits. */
 export const FILTRA_FOR = {
