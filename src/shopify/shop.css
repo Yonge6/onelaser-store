@@ -166,7 +166,8 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
    "Select Time" tab (made only when it misses that button) is a bare orange block on this design: never shown; the
    button and the bottom bar open the calendar through it then. Kept by scripts/check-booking-popup.mjs. */
 .su-book { grid-template-columns: minmax(0, 1fr); }
-.su-book > :is(#appointo-btn, .appointo-custom-btn) { display: flex; align-items: center; justify-content: center; width: 100%; margin: 0 !important; cursor: pointer; user-select: none; }
+/* the app writes style="display: block" on its button: flex is forced, and the label is also centred by its line height */
+.su-book > :is(#appointo-btn, .appointo-custom-btn) { display: flex !important; align-items: center; justify-content: center; width: 100%; margin: 0 !important; cursor: pointer; user-select: none; text-align: center; line-height: 56px; }
 .su-book > #appointo-btn:focus-visible { outline: 2px solid var(--title); outline-offset: 3px; }
 html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 /* Booking steps (Consult.jsx, StoreBooking): a bar that follows the visitor, and a hint on the step they are on. */

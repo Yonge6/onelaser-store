@@ -45,6 +45,7 @@ const supply = readFileSync("src/pages/Supply.jsx", "utf8");
 if (!supply.includes('takePart("booking-btn")')) fails.push('src/pages/Supply.jsx (BookButton) must move the drawn booking button in with takePart("booking-btn"): drawn again, the app would not wire it');
 if (!/const button = a\.booked \?/.test(supply)) fails.push("src/pages/Supply.jsx: a booked product's button (and bottom bar) must be the booking button only (const button = a.booked ? …)");
 if (!/own\(\)\.images/.test(supply)) fails.push("src/pages/Supply.jsx must show the store's pictures (own().images), not only the catalog's");
+if (!/\.su-book > :is\(#appointo-btn, \.appointo-custom-btn\) \{ display: flex !important;[^}]*line-height: 56px/.test(css)) fails.push("src/shopify/shop.css: the booking button must force display: flex !important and line-height: 56px (the app writes style=\"display: block\" on it, which left the label stuck to the top)");
 if (!/html\.os26 #appointo-btn\.appointo-check-avail \{ display: none !important; \}/.test(css)) fails.push("src/shopify/shop.css must hide the app's floating tab (html.os26 #appointo-btn.appointo-check-avail { display: none !important; })");
 /* What the live training page shows besides the button (read 2026-12-14): the row of six promises under it and
    "Safe & Secure Checkout". A new page must not show less than the live one. */
