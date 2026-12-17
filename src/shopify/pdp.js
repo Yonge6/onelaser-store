@@ -27,7 +27,8 @@
     for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
     homes = [];
     for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer, .os26-unfold")) el.remove();
-    for (const el of document.querySelectorAll(".os26-fold")) el.classList.remove("os26-fold");
+    // os26-part-off, not os26-fold: that one folds the older pages' long spec tables and must stay
+    for (const el of document.querySelectorAll(".os26-part-off")) el.classList.remove("os26-part-off");
   }
   /* A card's popup answers first: its sentence and key facts (settings "lead" and "facts" of the card), then only the
      part of the team's section the card is about; the rest of that section folds away behind one button. */
@@ -52,14 +53,14 @@
     const sec = target.closest(".shopify-section");
     if (!sec || !target.matches(FOLDABLE)) return false;
     for (let el = target; el && el !== sec; el = el.parentElement) {
-      for (const sib of el.parentElement.children) if (sib !== el && !sib.matches("style, script")) sib.classList.add("os26-fold");
+      for (const sib of el.parentElement.children) if (sib !== el && !sib.matches("style, script")) sib.classList.add("os26-part-off");
     }
     const more = document.createElement("button");
     more.type = "button";
     more.className = "os26-unfold";
     more.textContent = "See full details";
     more.addEventListener("click", () => {
-      for (const el of sec.querySelectorAll(".os26-fold")) el.classList.remove("os26-fold");
+      for (const el of sec.querySelectorAll(".os26-part-off")) el.classList.remove("os26-part-off");
       more.remove();
       window.dispatchEvent(new Event("resize"));
     });
@@ -306,7 +307,13 @@
     frame.title = a.dataset.os26Title;
     frame.src = a.href;
     frame.addEventListener("load", () => panel.classList.add("os26-ready"));
-    panel.append(frame);
+    const out = document.createElement("a");
+    out.className = "os26-doc-more os26-frame-out";
+    out.href = a.href;
+    out.target = "_blank";
+    out.rel = "noopener";
+    out.textContent = "Open the form in a new tab";
+    panel.append(frame, out);
     if (openPanel(a.dataset.os26Title, panel)) e.preventDefault();
   });
 
@@ -415,6 +422,7 @@
     pick(0);
     // a link to the owner stories (#Owner-stories) opens their tab
     const toStories = () => { if (location.hash === "#Owner-stories") { pick(1); bar.scrollIntoView({ block: "start" }); } };
+    document.addEventListener("click", (e) => { if (e.target.closest('a[href="#Reviews"], [data-target="Reviews"]')) pick(0); }, true);
     window.addEventListener("hashchange", toStories);
     toStories();
   }

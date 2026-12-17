@@ -124,6 +124,9 @@ const css = read("src/shopify/pdp.css");
 // keeps the English words on it (data-os26-en) and the card looks there first
 if (!/dataset\.os26En \|\| el\.textContent/.test(read("src/shopify/pdp.js")) || !/el\.dataset\.os26En = orig/.test(read("src/shopify/pagetext.js")))
   fails.push("a card must find its part on a translated page too: pagetext.js keeps a heading's English words (data-os26-en) and pdp.js partOf reads them first");
+// .os26-fold is the older pages' folded spec table (first rows, then a button); a popup must never hide or unfold it
+if (/\.os26-fold\s*\{[^}]*display:\s*none/.test(css) || /classList\.(add|remove)\("os26-fold"\)[\s\S]{0,40}sib|querySelectorAll\("\.os26-fold"\)/.test(read("src/shopify/pdp.js")))
+  fails.push("a popup uses .os26-fold, the older pages' spec-table fold: give the popup's own folding its own class (os26-part-off)");
 if (!/--pdp-accent: #38bdf8/.test(css) || !/\.os26-hl-claim \{[^}]*color: var\(--pdp-accent\)/.test(css)) fails.push("pdp.css: the core tiles' claim (.os26-hl-claim) must use the secondary blue, --pdp-accent: #38bdf8");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");
 if (!css.includes(".official-package__monthly")) fails.push("pdp.css no longer hides the monthly price without interest (.official-package__monthly)");

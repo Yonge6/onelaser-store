@@ -119,7 +119,9 @@ HYDRA7 = dict(HYDRA, heading=HYDRA["text"], text="", cards=[HYDRA["cards"][0],
     dict(PAIR, claim="70W RF Pro", title="One RF tube engraves and cuts.", text="An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
          lead="Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
          facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", sections=SOURCES, image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
-    dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else c for c in HYDRA["cards"][2:]])
+    dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else c for c in HYDRA["cards"][2:]],
+    # Pro only: the Pro vs. Hybrid table has nothing to compare here
+    off=HYDRA["off"] + ["product_comparison_table_pLLd6f"])
 
 XRF1 = dict(
     heading="Take a closer look",

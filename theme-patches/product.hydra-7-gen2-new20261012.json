@@ -2581,7 +2581,8 @@
         "padding_left_pc": 40,
         "padding_bottom": 30,
         "padding_left_m": 15
-      }
+      },
+      "disabled": true
     },
     "slide_introduction_imgs_mig8DG": {
       "type": "Slide-introduction-imgs",
