@@ -508,7 +508,6 @@
  "Tell OneLaser what you own today and get a trade-up response by email—usually within {0} hours.": "Dile a OneLaser qué máquina tienes y recibirás una respuesta sobre el canje por correo electrónico, normalmente en un plazo de {0} horas.",
  "Check my trade-up value": "Consultar el valor de mi máquina usada",
  "{0}-Day Money-Back Guarantee.": "Garantía de devolución del dinero durante {0} días.",
- "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a {1}% payment processing fee and round-trip shipping costs.)": "Tienes {0} días completos para conocer tu XRF. Si no se ajusta a lo que buscas, ponte en contacto con nosotros y te ayudaremos a devolverla sin complicaciones y con toda tranquilidad. Preferimos que encuentres la máquina ideal a que te quedes con una que no te conviene. (Se reembolsa el importe íntegro, descontando una comisión de procesamiento del {1}% y los gastos de envío de ida y vuelta).",
  "We built it to last. We back it to prove it.": "La fabricamos para que dure. Nuestra garantía lo demuestra.",
  "Every XRF is backed by our {0}-{1}-{2} warranty: three years on the frame and structure, two years on electronics, and one year on the laser source — among the strongest coverage in its class. It's not fine print; it's what confidence in our own build quality looks like.": "Todas las XRF cuentan con nuestra garantía {0}-{1}-{2}: tres años para el bastidor y la estructura, dos para la electrónica y uno para la fuente láser. Es una de las coberturas más amplias de su categoría. Lo decimos claramente porque confiamos en la calidad de fabricación de nuestras máquinas.",
  "One Support. Real engineers. Real experience.": "Un solo servicio de soporte. Ingenieros de verdad, con experiencia real.",
@@ -633,5 +632,6 @@
  "Package:": "Paquete:",
  "Product": "Producto",
  "Product image": "Imagen del producto",
- "Quantity": "Cantidad"
+ "Quantity": "Cantidad",
+ "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "Tienes {0} días completos para conocer tu XRF. Si no se ajusta a lo que buscas, ponte en contacto con nosotros y te ayudaremos a devolverla sin complicaciones y con toda tranquilidad. Preferimos que encuentres la máquina ideal a que te quedes con una que no te conviene. (Las devoluciones que no se deban a daños o defectos tienen un cargo por reposición del {1}%; el envío original y el de devolución no se reembolsan)."
 }

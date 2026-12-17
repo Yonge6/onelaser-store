@@ -109,7 +109,8 @@ HYDRA = dict(
     fiber_block=(GROW, "video_content_NGzr9y"),
     # the guarantee cards (the user, 12-17: shorter, more in a popup): one line each on the page; "Details" opens the
     # official refund policy, warranty page or support panel (src/shopify/pdp.js). The full wording stays in theme-patches/before.
-    short=[(GUARANTEE, "Take a full 30 days to get to know your Hydra. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "Take a full 30 days to get to know your Hydra. Not the right fit? We'll help you send it back."),
+    short=[(GUARANTEE, "Take a full 30 days to get to know your Hydra. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."),
+           (GUARANTEE, "Take a full 30 days to get to know your Hydra. Not the right fit? We'll help you send it back.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."),
            (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")],
@@ -287,6 +288,14 @@ def copy_errors(sections):
                 v["guidance"] = "Use a flat engraving setup; material finishing and food-contact treatment are separate workflows."
 
 
+# The return fee follows the official refund policy (the user, 12-17: "按政策 25% 写"): returns not due to damage or
+# defects carry a 25% restocking fee; the original and the return shipping are not refunded. The team's cards said 3%.
+FEE = [
+    ("(Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)",
+     "(Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded.)"),
+    ("Refunds less a 3% payment processing fee and round-trip shipping costs.",
+     "Non-defect returns: 25% restocking fee; shipping both ways is not refunded."),
+]
 DOORS = ("Practical through-feed door design (front and rear feeding, up to 45mm thickness)", "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick)")
 
 
@@ -328,6 +337,12 @@ def shorten(data, plan):
     for key, old, new in swaps:
         if new not in json.dumps(sections[key], ensure_ascii=False):
             raise SystemExit("%s no longer says %r: the team changed it, look before replacing" % (key, old))
+    # the return fee as the policy says, wherever the team's words still give the old one (after the page's own lines)
+    for key in sections:
+        raw = json.dumps(sections[key], ensure_ascii=False)
+        for old, new in FEE:
+            raw = raw.replace(old, new)
+        sections[key] = json.loads(raw)
     blocks, names = {}, []
     for i, card in enumerate([c for c in plan["cards"] if FIBER or isinstance(c, tuple) or not c.get("tag")], 1):
         if isinstance(card, tuple):
