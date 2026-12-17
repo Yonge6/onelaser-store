@@ -1,7 +1,7 @@
 /* Machine product pages of the old theme (templates/product.*.json, product type "Laser"): a short buy box, the long
    feature sections behind cards and a sheet, and a buy bar. The sections themselves stay the team's: this file only
    changes order, spacing and what is folded. Loaded by snippets/os26-chrome.liquid on machine pages only. */
-:root { --pdp-brand: #e7310e; --pdp-ink: #111; --pdp-soft: #5c5c62; --pdp-line: #e5e6ea; --pdp-bg: #f6f6f7; }
+:root { --pdp-brand: #e7310e; --pdp-accent: #38bdf8; --pdp-ink: #111; --pdp-soft: #5c5c62; --pdp-line: #e5e6ea; --pdp-bg: #f6f6f7; }
 
 /* ---------- buy box: what a buyer needs first comes first ---------- */
 .os26-pdp .product__info-container { display: flex; flex-direction: column; gap: 0; }
@@ -153,7 +153,8 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl-core .os26-hl-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .3) 55%, rgba(0, 0, 0, 0) 78%); pointer-events: none; }
 .os26-hl-core .os26-hl-text { position: absolute; z-index: 1; inset: auto 0 0; gap: 2px; padding: 0 24px 22px; }
 .os26-hl-core .os26-hl-tag { background: rgba(255, 255, 255, .18); color: #fff; }
-.os26-hl-claim { font: 700 32px/40px Poppins, sans-serif; color: #ff8a6a; }
+/* hard numbers and claims take the secondary blue (README: red is for price, promotions and the main button only) */
+.os26-hl-claim { font: 700 32px/40px Poppins, sans-serif; color: var(--pdp-accent); }
 .os26-hl-core .os26-hl-text h3 { font: 600 20px/28px Poppins, sans-serif; color: #fff; }
 .os26-hl-core .os26-hl-text p { margin-bottom: 4px; color: rgba(255, 255, 255, .82); }
 .os26-hl-core .os26-hl-more { margin-top: 4px; padding-top: 0; color: #fff; }
