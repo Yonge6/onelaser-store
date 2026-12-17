@@ -8,6 +8,10 @@ import { join } from "node:path";
 
 const fails = [];
 // the team's pictures that show every feature of a machine at once
+// words printed in a team picture above the cards (lower case, CO2 with a plain 2)
+const BANNER_WORDS = {
+  "OneLaser_Hydra_Gen2_listing.jpg": ["the endgame of industrial co2 lasers", "built for nonstop, repeatable output"],
+};
 const OVERVIEWS = /feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738/;
 const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
@@ -50,11 +54,17 @@ for (const name of names) {
     if (sections[k].disabled || !order.includes(k)) say(`the all-features picture ("${k}") is switched off or left out`);
   }
   if (/hydra-\d+-gen2/.test(name)) {
-    const { heading, lead = "", text: line } = hl.settings;
-    if (heading !== "Hydra: The Endgame of Industrial CO2 Lasers.") say("the main slogan is not the official one, word for word");
-    if (line !== "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.") say("the slogan's last line is not the official one, word for word");
-    if (lead !== (name.includes("hydra-7") ? "" : "Two lasers. One investment. Zero compromise.")) say("the second slogan line is the official one on Hydra 9, 13 and 16, and left out on Hydra 7, which has one laser");
+    const { heading, lead = "", text: line = "" } = hl.settings;
+    const two = "Two lasers. One investment. Zero compromise.";
+    if (heading !== (name.includes("hydra-7") ? "Take a closer look" : two) || lead || line)
+      say(`the cards' heading is "${heading}": Hydra 9, 13 and 16 take the official "${two}" alone, Hydra 7 (one laser) "Take a closer look"`);
     if (!order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
+  }
+  const shown = JSON.stringify(order.filter((k) => !sections[k].disabled).map((k) => sections[k]));
+  for (const [pic, said] of Object.entries(BANNER_WORDS)) {
+    if (!shown.includes(pic)) continue;
+    const head = [hl.settings.heading, hl.settings.lead, hl.settings.text].join(" ").toLowerCase().replace(/[₂:]/g, (c) => (c === "₂" ? "2" : ""));
+    for (const w of said) if (head.includes(w)) say(`the cards' heading repeats "${w}", which the banner picture ${pic} already shows`);
   }
   const main = Object.values(sections.main.blocks);
   if (main.some((b) => b.type === "product_configuration" && !b.disabled)) say("the configuration box is on again; it repeats the choice and price of the buy bar");

@@ -70,8 +70,10 @@ them again without re-reading the draft theme first, since someone may have chan
     "to be confirmed" line shows until the team enters a new one.
   - The team's one picture with every feature (Hydra Gen2, XRF Gen2, VertiGo, Cobra) always stays on the page as they made it;
     a phone can tap it to see it large (setting "zoom").
-  - Hydra Gen2 (four pages): the three official slogan lines as text, word for word, then the selling points by the team's
-    priority: P0 big cards, P1 cards, the rest plain buttons. Hydra 7 Gen2 has one laser, so it leaves out "Two lasers. …".
+  - Hydra Gen2 (four pages): the team's banner above the cards already shows the main slogan and its last line, so the
+    cards' heading is only "Two lasers. One investment. Zero compromise." (Hydra 7 Gen2, one laser: "Take a closer look").
+    Then the selling points by the team's priority: P0 big cards, P1 cards, the rest plain buttons. `BANNER_WORDS` in
+    `scripts/check-pdp.mjs` lists the words printed in such pictures, so a heading never says them a second time.
     The fiber kit's texts, which the team had switched off, are on again as an optional kit; `FIBER = False` in
     `scripts/pdp-templates.py` and one run takes them off all four pages.
   - The script stops when the cards were edited in the theme editor: bring those edits into its plan first.

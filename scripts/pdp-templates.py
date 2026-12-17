@@ -13,7 +13,7 @@ HEAD = "/*\n * ------------------------------------------------------------\n * 
 HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 
 # The selling points of Hydra Gen2 and how much each one matters (P0 = big card, P1 = card, the rest = button) come from
-# the team's workbook "[Hydra+G2] 卖点参数发布汇总"; the three slogan lines are the official ones, word for word.
+# the team's workbook "[Hydra+G2] 卖点参数发布汇总"; slogan lines are the official ones, word for word, and shown once.
 # The fiber kit (two of the P0 points) is not in the store yet, and the team had switched its texts off. True shows it as
 # an optional kit "ask us about availability"; False takes every word about it off the four pages again.
 FIBER = True
@@ -21,9 +21,9 @@ SPEED, RF, SOURCES, DETAIL = "one_tab_feature_CVRTer", "one_tab_feature_TD6JhT",
 FLOW, GROW, SAFE = "product_tech_features_9KBhhB", "product_tech_features_bhwMCk", "product_tech_features_MekfAz"
 PAIR = dict(size="top", title="Pick your laser setup", text="38W RF plus a glass tube for thick cuts, or 70W RF%s." % (", which takes an optional fiber kit" if FIBER else " for the finest detail"), image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections=SOURCES + ",product_comparison_table_pLLd6f")
 HYDRA = dict(
-    heading="Hydra: The Endgame of Industrial CO2 Lasers.",
-    lead="Two lasers. One investment. Zero compromise.",
-    text="Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.",
+    # the team's banner right above the cards already shows the main slogan and its last line, so the cards only add
+    # the second line, the one the banner does not carry
+    heading="Two lasers. One investment. Zero compromise.",
     cards=[
         dict(size="top", title="Faster jobs, sharp detail", text="AC servo motors reach a true 2,000 mm/s at 4G, so jobs turn around faster.", image=HY + "speed-motion-hydra-wood-v3.webp", sections=SPEED),
         PAIR,
@@ -53,7 +53,7 @@ HYDRA = dict(
     fiber_block=(GROW, "video_content_NGzr9y"),
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
-HYDRA7 = dict(HYDRA, lead="", cards=[HYDRA["cards"][0],
+HYDRA7 = dict(HYDRA, heading="Take a closer look", cards=[HYDRA["cards"][0],
     dict(PAIR, title="70W RF, ready for fiber" if FIBER else "70W RF for fine work", text="Engrave and cut with RF now. Add the optional fiber kit later for metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
     dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else
     dict(c, text="Add the 30W or 50W fiber kit to engrave bare metal.") if c["title"].startswith("Wood") else c for c in HYDRA["cards"][2:]])
