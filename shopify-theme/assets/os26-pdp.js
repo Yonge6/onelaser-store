@@ -26,14 +26,54 @@
   function restore() {
     for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
     homes = [];
-    for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big")) el.remove();
+    for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer, .os26-unfold")) el.remove();
+    for (const el of document.querySelectorAll(".os26-fold")) el.classList.remove("os26-fold");
   }
-  function open(title, sections, part) {
+  /* A card's popup answers first: its sentence and key facts (settings "lead" and "facts" of the card), then only the
+     part of the team's section the card is about; the rest of that section folds away behind one button. */
+  const answer = (card) => {
+    const lead = card?.dataset.os26Lead;
+    const facts = (card?.dataset.os26Facts || "").split("|").map((s) => s.trim()).filter(Boolean);
+    if (!lead && !facts.length) return null;
+    const box = document.createElement("div");
+    box.className = "os26-answer";
+    if (lead) { const p = document.createElement("p"); p.className = "os26-answer-lead"; p.textContent = lead; box.append(p); }
+    if (facts.length) {
+      const ul = document.createElement("ul");
+      ul.className = "os26-answer-facts";
+      for (const f of facts) { const li = document.createElement("li"); li.textContent = f; ul.append(li); }
+      box.append(ul);
+    }
+    return box;
+  };
+  // the part alone: every sibling on the way from the part up to its section folds away
+  const FOLDABLE = ".tech-showcase__card, .tech-showcase__video-block, .tech-showcase__banner, .tech-showcase__bottom-wrapper";
+  const focusOn = (target) => {
+    const sec = target.closest(".shopify-section");
+    if (!sec || !target.matches(FOLDABLE)) return false;
+    for (let el = target; el && el !== sec; el = el.parentElement) {
+      for (const sib of el.parentElement.children) if (sib !== el && !sib.matches("style, script")) sib.classList.add("os26-fold");
+    }
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "os26-unfold";
+    more.textContent = "See full details";
+    more.addEventListener("click", () => {
+      for (const el of sec.querySelectorAll(".os26-fold")) el.classList.remove("os26-fold");
+      more.remove();
+      window.dispatchEvent(new Event("resize"));
+    });
+    sec.after(more);
+    return true;
+  };
+  function open(title, sections, part, card) {
     const list = sections.filter(Boolean);
     if (!list.length) return false;
     if (sheet.open) sheet.close();
     restore();
     $("#os26-sheet-title", sheet).textContent = title;
+    const head = answer(card);
+    if (head) body.append(head);
     // a section of the page goes back to its place on close; a popup's own content (not on the page yet) is just shown
     homes = list.flatMap((el) => {
       if (!el.isConnected) return body.append(el), [];
@@ -53,6 +93,8 @@
     for (const s of body.querySelectorAll(".swiper, .swiper-container")) s.swiper?.update();
     // pictures above the part load late and push it down: hold it in place until the reader moves
     const target = part && part(body);
+    // with an answer on top, the part shows alone right under it; without one, the popup scrolls to the part
+    if (target && head && (focusOn(target) || target.matches(".tab-item, .main-tab-header"))) return true;
     if (target) {
       const hold = () => { body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top - 16; };
       hold();
@@ -81,7 +123,8 @@
   // a card about one part of a section names that part's own heading; a part on a tab gets its tab opened
   const PARTS = ".tech-showcase__card, .tech-showcase__video-block, .tech-showcase__banner, .tech-showcase__bottom-wrapper, .main-tab-header";
   const partOf = (words) => words && ((root) => {
-    const has = (el) => el.textContent.replace(/\s+/g, " ").trim().startsWith(words);
+    // a translated page keeps each heading's English words (data-os26-en, src/shopify/pagetext.js)
+    const has = (el) => (el.dataset.os26En || el.textContent).replace(/\s+/g, " ").trim().startsWith(words);
     const hit = [...root.querySelectorAll(".tab-item, h2, h3, h4, .tech-showcase__badge")].find(has);
     if (hit?.matches(".tab-item")) hit.click();
     return hit && (hit.closest(PARTS) || hit);
@@ -100,8 +143,8 @@
     setTimeout(stop, 4000);
     return true;
   };
-  const show = (title, list, part) => (onPage(list) ? goTo(list, part) : open(title, list, part));
-  const openCard = (card) => show(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part));
+  const show = (title, list, part, card) => (onPage(list) ? goTo(list, part) : open(title, list, part, card));
+  const openCard = (card) => show(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part), card);
   // a core tile's video loads only when the tile comes near, plays while it is in view, and not at all for readers who
   // asked their device for less motion (they see the picture under it)
   const clips = [...document.querySelectorAll("video[data-os26-src]")];
@@ -133,7 +176,7 @@
     const home = id && byAnchor(id);
     if (!home || seen(home) || sheet.open) return false;
     const card = [...document.querySelectorAll("[data-os26-sections]")].find((c) => keys(c).some((k) => section(k) === home));
-    return !!card && open(card.dataset.os26Title, keys(card).map(section), () => document.getElementById(id));
+    return !!card && open(card.dataset.os26Title, keys(card).map(section), () => document.getElementById(id), null);
   };
   window.addEventListener("hashchange", () => hashCard(location.hash));
   // the same link a second time changes no address, so the click itself counts
@@ -322,6 +365,63 @@
   };
   afterLoad(() => hookSwipers());
   setTimeout(hookSwipers, 4000); // sliders the team's scripts start late
+
+  /* ---------- the feature cards' row: arrows on a computer (a trackpad or a swipe scrolls it too) ---------- */
+  const row = document.querySelector("#More-features .os26-hl-list");
+  const rowHead = document.querySelector("#More-features .os26-hl-head");
+  if (row && rowHead) {
+    const nav = document.createElement("div");
+    nav.className = "os26-row-arrows";
+    const svg = (d) => `<svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+    const mk = (dir, label, d) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", label);
+      b.innerHTML = svg(d);
+      b.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }));
+      return b;
+    };
+    const prev = mk(-1, "Previous", "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z");
+    const next = mk(1, "Next", "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z");
+    const paint = () => { prev.disabled = row.scrollLeft < 4; next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 4; };
+    nav.append(prev, next);
+    rowHead.append(nav);
+    row.addEventListener("scroll", paint, { passive: true });
+    window.addEventListener("resize", paint);
+    paint();
+  }
+
+  /* ---------- test videos and owner stories: one block, two tabs (the page plan, 12-17) ---------- */
+  const reels = [...document.querySelectorAll('#MainContent > .shopify-section[id*="__slide_introduction_imgs_"]')].filter(seen);
+  if (reels.length === 2 && reels[0].nextElementSibling === reels[1]) {
+    const bar = document.createElement("div");
+    bar.className = "os26-reel-tabs";
+    bar.setAttribute("role", "tablist");
+    const names = ["Tests & reviews", "Owner stories"];
+    const pick = (n) => {
+      reels.forEach((s, i) => s.classList.toggle("os26-reel-off", i !== n));
+      [...bar.children].forEach((b, i) => b.setAttribute("aria-selected", String(i === n)));
+      reels[n].querySelectorAll(".swiper, .swiper-container").forEach((s) => s.swiper?.update());
+    };
+    names.forEach((label, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.textContent = label;
+      b.addEventListener("click", () => pick(i));
+      bar.append(b);
+    });
+    reels[0].before(bar);
+    pick(0);
+    // a link to the owner stories (#Owner-stories) opens their tab
+    const toStories = () => { if (location.hash === "#Owner-stories") { pick(1); bar.scrollIntoView({ block: "start" }); } };
+    window.addEventListener("hashchange", toStories);
+    toStories();
+  }
+  // the spec groups start closed on these pages: the buy box shows the key figures, a tap opens a group
+  if (document.getElementById("More-features")) {
+    for (const d of document.querySelectorAll('.shopify-section[id*="__product_specs_accordion_"] details[open]')) d.open = false;
+  }
 
   /* ---------- the big picture: arrows and a count, as in the design draft (desktop; phones swipe) ---------- */
   const gallery = $("media-gallery");

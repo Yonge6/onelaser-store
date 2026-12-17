@@ -19,6 +19,7 @@ export const PAGES = {
 
 const SKIP = "#os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper";
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
+const HEADS = ".tab-item, h2, h3, h4, .tech-showcase__badge";
 const ATTRS = ["placeholder"];
 // text node → { orig, shown }: what the page wrote and what we put in its place
 const texts = new WeakMap();
@@ -44,6 +45,9 @@ function swapText(node) {
   const orig = was && node.nodeValue === was.shown ? was.orig : node.nodeValue; // the page may have written new text since
   const next = (dict && translate(orig, dict)) || orig;
   texts.set(node, { orig, shown: next });
+  // a heading keeps its English words, so a card that opens at "Supercharged GT5" still finds it (src/shopify/pdp.js)
+  const el = node.parentElement;
+  if (next !== orig && !el.dataset.os26En && el.matches(HEADS)) el.dataset.os26En = orig.replace(/\s+/g, " ").trim();
   if (node.nodeValue !== next) node.nodeValue = next;
 }
 function swapAttrs(el) {

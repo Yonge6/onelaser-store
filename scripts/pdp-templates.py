@@ -16,41 +16,91 @@ HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 # the team's workbook "[Hydra+G2] 卖点参数发布汇总"; slogan lines are the official ones, word for word, and shown once.
 # The fiber kit (two of the P0 points) is not in the store yet, and the team had switched its texts off. True shows it as
 # an optional kit "ask us about availability"; False takes every word about it off the four pages again.
-FIBER = True
+# The user (12-17): the kit is not for sale yet, so it is off.
+FIBER = False
 SPEED, RF, SOURCES, DETAIL = "one_tab_feature_CVRTer", "one_tab_feature_TD6JhT", "one_tab_feature_Hgg9YY", "one_banner_column_wbjLae"
 FLOW, GROW, SAFE = "product_tech_features_9KBhhB", "product_tech_features_bhwMCk", "product_tech_features_MekfAz"
 GUARANTEE = "one_combination_blocks_JLgdhA"
 VIDEO = "https://www.1laser.com/cdn/shop/videos/c/vp/"
-PAIR = dict(size="top", claim="Hybrid or Pro", title="38W RF + glass DC, or 70W RF.", text="38W RF for detail, a glass DC tube for thick cuts, or one 70W RF tube for production engraving and cutting.", image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections=SOURCES + ",product_comparison_table_pLLd6f")
+PAIR = dict(size="top", claim="Pro or Hybrid", title="70W RF, or 38W RF + glass CO₂.", text="Pro engraves and cuts with one 70W RF tube. Hybrid pairs 38W RF with a glass CO₂ tube for thick cuts.",
+            lead="Same Hydra platform either way: the difference is the laser setup and how it is cooled.",
+            facts="Pro: one 70W RF tube, air-cooled|Hybrid: 38W RF + glass CO₂ tube|Hybrid's glass tube is water-cooled",
+            image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections="product_comparison_table_pLLd6f," + SOURCES)
+# The page, re-planned with Gemini's independent plan and approved by the user (12-17): the five core points by the
+# workbook (P0, then the strongest P1 for US buyers, the fiber kit off until it is for sale); every popup answers first
+# (lead + facts) and shows only its part; nine feature cards in one format, no plain buttons; "what you can make" takes
+# the materials showcase and the product ideas into its popup; test videos and owner stories share one block (tabs,
+# src/shopify/pdp.js); the "next step" cards are switched off (each of them is elsewhere on the page).
 HYDRA = dict(
     # the team's banner right above the cards already shows the main slogan and its last line, so the cards only add
     # the second line, the one the banner does not carry
     heading="Two lasers. One investment. Zero compromise.",
     text="Five reasons shops move up to Hydra.",
-    # the user (12-17) chose one grid of photo tiles for the core selling points (P0): all five at a glance, each with its
-    # claim and line, "Details" opens the team's own section. The other cards and buttons follow in a second section.
     grid=True, more_heading="More Hydra features",
     cards=[
-        dict(size="top", claim="Up to 3× faster", title="Faster runs. Sharp detail.", text="AC servo motors reach 2,000 mm/s at 4G, so you finish batches faster while keeping details sharp.", image=HY + "speed-motion-hydra-wood-v3.webp", video=VIDEO + "e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4", sections=SPEED),
+        dict(size="top", claim="2,000 mm/s · 4G", title="Real production speed.", text="Closed-loop AC servo motors keep detail sharp at full speed, job after job.",
+             lead="Closed-loop AC servo motors verify every move, so you can run at full speed without losing detail or skipping steps.",
+             facts="2,000 mm/s engraving|4G acceleration|Closed-loop servo control",
+             image=HY + "speed-motion-hydra-wood-v3.webp", video=VIDEO + "e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4", sections=SPEED),
         PAIR,
-        dict(size="top", claim="Auto air assist", title="Low air to engrave, high to cut.", text="Dual-mode air assist switches automatically for clean engraving and fast cuts.", image=HY + "hydra-gen2-dual-air-assist-v2.webp", sections=FLOW, part="Built-in Airflow"),
-        dict(size="top", tag="Optional fiber kit", claim="Wood to bare metal", title="Wood, acrylic, leather & more.", text="Add the 30W or 50W fiber kit to a 70W model to engrave bare metal on the same machine.", image="shopify://shop_images/hydra-gen2-all-materials-card.jpg", sections="one_grid_video_images_rypbe6," + GROW),
-        dict(size="top", tag="Optional fiber kit", claim="Metal beyond 12 × 12 in", title="Go big on metal.", text="The fiber head rides the gantry, so metal work isn't limited to a galvo marker's usual 12 × 12 in field.", image="shopify://shop_images/hydra-gen2-fiber-large-metal.jpg", video=VIDEO + "3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4", sections=GROW, part="All Material Engraving"),
-        dict(title="Photo-sharp engraving", text="A 0.07 mm spot and up to 2,000 DPI hold hair, shading and tiny text.", image=HY + "rf-cleaner-detail-v2.webp", sections=RF + "," + DETAIL, part="Cleaner Detail"),
-        dict(title="Less upkeep with RF", text="The RF source is air-cooled and rated for 20,000 to 30,000 hours.", image=HY + "hydra-rf-precision-detail-v2.webp", sections=RF, part="Longer Lifespan"),
-        dict(title="Deeper cuts, same wattage", text="Adjustable RF pulses cut up to 1.85× deeper than a glass tube of equal wattage.", image=HY + "hydra-gen2-70w-deep-engraving.webp", sections=RF, part="Faster Response"),
-        dict(title="Protects your lens", text="Tracks lens temperature live and warns you before heat or dirt ruins it.", image=HY + "hydra-gen2-lens-protection-v2.webp", sections=SAFE, part="Real-Time Lens Protection"),
-        dict(title="Steady at full speed", text="A no-alignment design, on a frame tuned to keep vibration down.", image=HY + "hydra-gen2-autofocus-red-dot-v2.webp", sections=SAFE, part="No-alignment"),
-        dict(title="Runs without a computer", text="Preview, start and check jobs right on the GT5 touchscreen.", image=HY + "hydra-gen2-gt5-control-v2.webp", sections=FLOW, part="Supercharged GT5"),
-        dict(size="line", title="Autofocus and red dot", sections=FLOW, part="Autofocus"),
-        dict(size="line", title="Long material and rotary", sections=GROW, part="Go Longer"),
-        dict(size="line", title="Safety and fume control", sections=SAFE, part="Detect. Alert."),
-        dict(size="line", title="LightBurn and other software", sections="product_feature_image_hJGBQa"),
-        dict(size="line", title="What you could sell", sections="one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
+        dict(size="top", claim="Auto air assist", title="Low air to engrave. High air to cut.", text="Airflow switches on its own between engraving and cutting. No knob to turn.",
+             lead="Gentle air keeps engraving clean; strong air speeds up cuts and keeps them safe. Hydra adjusts airflow for you.",
+             facts="Switches automatically|Low air for engraving|High air for cutting",
+             image=HY + "hydra-gen2-dual-air-assist-v2.webp", sections=FLOW, part="Built-in Airflow"),
+        dict(size="top", claim="20,000–30,000 hrs", title="Long-life, air-cooled RF tube.", text="Rated for 20,000–30,000 hours with no chiller for the RF tube—fewer swaps and less downtime.",
+             lead="A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
+             facts="Rated 20,000–30,000 hours|No chiller for the RF tube|Sealed, low maintenance",
+             image=HY + "hydra-rf-precision-detail-v2.webp", sections=RF, part="Longer Lifespan"),
+        dict(size="top", claim="0.07 mm · 2,000 DPI", title="Photo-sharp detail.", text="A focused RF beam captures fine hair, shading, and tiny text.",
+             lead="The RF beam focuses to a 0.07 mm spot—fine enough for photos, smooth gradients, and tiny text.",
+             facts="0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
+             image=HY + "rf-cleaner-detail-v2.webp", sections=RF + "," + DETAIL, part="Cleaner Detail"),
+        dict(title="What you can make and sell", text="Materials, finished pieces, and product ideas with price and margin estimates.",
+             lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
+             facts="Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
+             image="@one_material_showcase_tabs_9DHTic:0", sections="one_grid_video_images_rypbe6,one_material_showcase_tabs_9DHTic,one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
+        dict(title="Deeper cuts, same wattage", text="Adjustable RF pulses cut up to 1.85× deeper than a glass tube of the same wattage.",
+             lead="At a lower pulse rate each pulse carries more energy, so RF cuts deeper than a glass tube of equal wattage.",
+             facts="Up to 1.85× deeper|Variable-PWM RF|Engraves and cuts with one tube",
+             image=HY + "hydra-gen2-70w-deep-engraving.webp", sections=RF, part="Faster Response"),
+        dict(title="Protects your lens", text="Watches lens temperature live and warns you before heat or dirt ruins it.",
+             lead="A sensor monitors lens temperature while you work and alerts you before overheating or dirt can burn it.",
+             facts="Live lens temperature|Warns before damage|Longer life for your optics",
+             image=HY + "hydra-gen2-lens-protection-v2.webp", sections=SAFE, part="Real-Time Lens Protection"),
+        dict(title="Steady at full speed", text="No mirror alignment, on a frame tuned to keep vibration down.",
+             lead="Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
+             facts="No mirror alignment|Vibration-tuned frame|Stress-tested structure",
+             image="@" + SPEED + ":2", sections=SAFE, part="No-alignment"),
+        dict(title="Runs without a computer", text="Preview, start and check jobs on the 5-inch GT5 touchscreen.",
+             lead="Load a file, preview it, and run it from the machine; a job interrupted by a power outage picks up where it left off.",
+             facts="5-inch touchscreen + keypad|1 GB job storage|Resumes after a power outage",
+             image=HY + "hydra-gen2-gt5-control-v2.webp", sections=FLOW, part="Supercharged GT5"),
+        dict(title="Camera, autofocus, red dot", text="Place your design on screen, let the machine autofocus, and check it with the red dot.",
+             lead="Less setup between jobs: the camera helps you place your design, the Z-axis sets focus, and the red dot confirms the spot.",
+             facts="Camera-assisted placement|Automatic focus|Red-dot positioning",
+             image=HY + "hydra-gen2-autofocus-red-dot-v2.webp", sections=FLOW, part="Autofocus"),
+        dict(title="Long stock and rotary", text="Pass-through doors for long boards, a port for the optional rotary, and a body that breaks down into 3 parts.",
+             lead="Feed long material front to back, add the optional 4-pin rotary for cups and bottles, and move the machine in three parts.",
+             facts="Front-to-back pass-through|4-pin rotary port|3-part body fits doorways",
+             image="@" + GROW + ":2", sections=GROW, part="Go Longer"),
+        dict(title="Safety built in", text="FDA Class 1 enclosure, lid and side interlocks, and smoke and overheat alarms.",
+             lead="The laser stops when a cover opens, electronics stay sealed off from smoke, and sensors warn of heat and particles.",
+             facts="FDA Class 1|Lid and side interlocks|PM2.5 and heat alarms",
+             image="@" + SAFE + ":2", sections=SAFE, part="Fully Enclosed"),
+        dict(title="Works with your software", text="Supports LightBurn, MakerBoost AI, and RDWorks on Windows and macOS.",
+             lead="Keep the software you know, or start with MakerBoost AI—built for Hydra with ready-to-use settings.",
+             facts="LightBurn|MakerBoost AI|Windows and macOS",
+             image="@product_feature_image_hJGBQa:1", sections="product_feature_image_hJGBQa"),
     ],
-    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+    after="one_grid_video_images_6dgjaC",
     # the team's "all features" picture: always on the page, right under the cards
     overview="one_grid_video_images_VMXcfX",
+    # owner stories right under the test videos: one block, two tabs (src/shopify/pdp.js); the page menu's "Reviews"
+    # goes to that block
+    move=[("slide_introduction_imgs_mig8DG", "slide_introduction_imgs_6zAiXQ")],
+    anchors={"slide_introduction_imgs_6zAiXQ": "Reviews", "slide_introduction_imgs_mig8DG": "Owner-stories"},
+    off=["feature_card_product_imYk7d"],
+    nav=[("Highlights", "Highlights"), ("Features", "More-features"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")],
     texts=[
         (GROW, "1 Hydra. 2 Technologies. ∞ Possibilities", "1 Hydra. 3 Technologies. ∞ Possibilities"),
         (GROW, "within a single workflow on LightBurn and MakerBoost.\"", "within a single workflow on LightBurn and MakerBoost. Or choose the 70W RF tube and add the optional Q-Switch Fiber module for metal. The 38W Hybrid does not take the fiber module.\""),
@@ -66,9 +116,10 @@ HYDRA = dict(
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
 HYDRA7 = dict(HYDRA, heading=HYDRA["text"], text="", cards=[HYDRA["cards"][0],
-    dict(PAIR, claim="70W RF Pro", title="Production RF. Fiber-ready." if FIBER else "Fine detail, clean cuts.", text="Engrave and cut with RF now. Add the optional fiber kit later for bare metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
-    dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else
-    dict(c, text="Add the 30W or 50W fiber kit to engrave bare metal.") if c["title"].startswith("Wood") else c for c in HYDRA["cards"][2:]])
+    dict(PAIR, claim="70W RF Pro", title="One RF tube engraves and cuts.", text="An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
+         lead="Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
+         facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", sections=SOURCES, image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
+    dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else c for c in HYDRA["cards"][2:]])
 
 XRF1 = dict(
     heading="Take a closer look",
@@ -312,6 +363,15 @@ def shorten(data, plan):
         if plan.get("overview"):
             order.remove(plan["overview"])
             order.insert(order.index("os26_highlights") + 1, plan["overview"])
+    # a section put right after another one (owner stories under the test videos)
+    for key, after in plan.get("move", []):
+        order.remove(key)
+        order.insert(order.index(after) + 1, key)
+    for key, name in plan.get("anchors", {}).items():
+        sections[key].setdefault("settings", {})["section_id"] = name
+    # switched off, not taken out: the section stays in the template as the team made it
+    for key in plan.get("off", []):
+        sections[key]["disabled"] = True
     main = sections["main"]["blocks"]
     for block in main.values():
         s = block.get("settings", {})
@@ -337,7 +397,7 @@ def shorten(data, plan):
                     s["settings"]["section_id"] = ""
             sections[plan["materials"]]["settings"]["section_id"] = "Materials"
         nav = sections[tabs[0]]
-        nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in NAV}
+        nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan.get("nav", NAV)}
         nav["block_order"] = list(nav["blocks"])
     return data
 

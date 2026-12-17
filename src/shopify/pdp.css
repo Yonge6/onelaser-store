@@ -94,6 +94,21 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-doc .os26-help > p { margin-bottom: 12px; }
 .os26-doc .os26-help .os26-pdp-row { color: var(--pdp-ink); }
 .os26-doc .os26-help .os26-pdp-row:first-of-type { border-top: 1px solid var(--pdp-line); }
+/* a card's popup: the answer first, then only its part (the rest folds behind one button) */
+.os26-answer { max-width: 1280px; margin: 0 auto; padding: 32px 24px 8px; }
+.os26-answer-lead { margin: 0; color: var(--pdp-ink); font: 600 20px/28px Poppins, sans-serif; }
+.os26-answer-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.os26-answer-facts li { padding: 6px 14px; border-radius: 999px; background: #eef7fd; color: #0b7fc0; font: 600 14px/20px Poppins, sans-serif; }
+.os26-fold { display: none !important; }
+.os26-unfold { display: block; margin: 8px auto 40px; padding: 12px 24px; border: 1px solid var(--pdp-line); border-radius: 999px; background: #fff; color: var(--pdp-ink); font: 600 14px/20px Poppins, sans-serif; cursor: pointer; }
+.os26-unfold:hover { border-color: var(--pdp-ink); }
+
+/* test videos and owner stories share one block */
+.os26-reel-tabs { display: flex; gap: 8px; width: min(100% - 40px, 1280px); margin: 48px auto 0; }
+.os26-reel-tabs button { padding: 10px 20px; border: 1px solid var(--pdp-line); border-radius: 999px; background: #fff; color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; cursor: pointer; }
+.os26-reel-tabs button[aria-selected="true"] { border-color: var(--pdp-ink); background: var(--pdp-ink); color: #fff; }
+#MainContent > .shopify-section.os26-reel-off { display: none !important; }
+
 /* another site's form (the brochure), whole, in a frame */
 .os26-sheet-body:has(.os26-doc--frame) { display: flex; overflow: hidden; }
 .os26-doc--frame { flex: 1; max-width: none; margin: 0; padding: 0; background: #f5f5f7; }
@@ -224,6 +239,14 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 48px; line-height: 56px; }
 .os26-hl-core > li:nth-child(1) h3 { font-size: 32px; line-height: 40px; }
 .os26-hl-core > li:nth-child(n+3):not(:last-child:nth-child(3)) p { display: none; }
+/* Hydra Gen2's nine feature cards: one row that scrolls sideways (trackpad, swipe or the arrows), never two rows */
+#More-features .os26-hl-list { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+#More-features .os26-hl-list::-webkit-scrollbar { display: none; }
+#More-features .os26-hl-list > li { flex: 0 0 calc((100% - 64px) / 4.5); min-width: 220px; scroll-snap-align: start; }
+#More-features .os26-hl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.os26-row-arrows { display: flex; gap: 8px; }
+.os26-row-arrows button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--pdp-line); border-radius: 999px; background: #fff; color: var(--pdp-ink); cursor: pointer; }
+.os26-row-arrows button:disabled { opacity: .35; cursor: default; }
 /* the other features: six cards in one row */
 @media (min-width: 990px) { .os26-hl-list:not(.os26-hl-core, .os26-hl-top, .os26-hl-line):has(> :nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
@@ -303,6 +326,8 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-list { display: flex; gap: 12px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
   .os26-hl-list::-webkit-scrollbar { display: none; }
   .os26-hl-list > li { flex: 0 0 72%; scroll-snap-align: start; }
+  #More-features .os26-hl-list > li { flex: 0 0 72%; min-width: 0; }
+  .os26-row-arrows { display: none; }
 
   /* big cards stay in view, one under the other: the first as a whole, the rest with the picture at the side */
   .os26-hl-head .os26-hl-lead { font-size: 16px; line-height: 24px; }
@@ -338,6 +363,11 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-line > li { flex: none; }
 
   .os26-media-count, .os26-media-arrow { display: none; }
+  .os26-answer { padding: 20px 16px 4px; }
+  .os26-answer-lead { font-size: 16px; line-height: 24px; }
+  .os26-answer-facts li { padding: 4px 12px; font-size: 12px; line-height: 16px; }
+  .os26-reel-tabs { width: auto; margin: 32px 16px 0; }
+  .os26-reel-tabs button { padding: 8px 16px; font-size: 14px; line-height: 20px; }
   .os26-media-zoom { right: 12px; bottom: 12px; width: 36px; height: 36px; }
   .os26-lb-stage { inset: 56px 0 72px; }
   .os26-lb-stage img { max-height: calc(100dvh - 128px); border-radius: 0; }

@@ -33,7 +33,16 @@ for (const name of names) {
   const cards = blocks.filter((c) => c.size !== "core");
   const tier = (n) => cards.filter((c) => (c.size || "card") === n).length;
   if (blocks.some((c) => c.size === "open")) say('a card is set to "open", which the section no longer has: core points are tiles ("core")');
-  if (cores.length ? ![3, 5].includes(cores.length) || tier("card") !== 6 || tier("top") : tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
+  // the Hydra Gen2 pages (re-planned 12-17, approved by the user): 5 core tiles and 9 feature cards in one format, no
+  // plain buttons; every card's popup answers first: a sentence (lead) and up to three facts (facts, separated by |)
+  if (/hydra-\d+-gen2/.test(name)) {
+    if (cores.length !== 5 || tier("card") !== 9 || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 9 cards, no buttons`);
+    for (const c of blocks) {
+      const facts = (c.facts || "").split("|").filter((f) => f.trim());
+      if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
+      else if (facts.some((f) => f.length > 40)) say(`card "${c.title}": a fact is longer than 40 characters, it is a chip, not a sentence`);
+    }
+  } else if (cores.length ? ![3, 5].includes(cores.length) || tier("card") !== 6 || tier("top") : tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
     say(`${cores.length} core tiles, ${tier("top")} big and ${tier("card")} small cards; made for 8 equal cards, or 5 core points (3 without the fiber kit) as tiles or big cards and 6 small ones`);
   if (hls.some((s) => s.disabled || s.block_order.some((k) => s.blocks[k].disabled))) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
   if (new Set(hls.map((s) => s.settings.anchor || "Highlights")).size !== hls.length) say("two sections of cards share one link name (anchor): the page menu would find only the first");
@@ -111,6 +120,10 @@ if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("sr
 
 const css = read("src/shopify/pdp.css");
 // the user (12-17): the core tiles' claims are in the secondary blue; red stays for price, promotions and the main button
+// a card opens at a heading named in English; on a translated page that heading reads otherwise, so the translation
+// keeps the English words on it (data-os26-en) and the card looks there first
+if (!/dataset\.os26En \|\| el\.textContent/.test(read("src/shopify/pdp.js")) || !/el\.dataset\.os26En = orig/.test(read("src/shopify/pagetext.js")))
+  fails.push("a card must find its part on a translated page too: pagetext.js keeps a heading's English words (data-os26-en) and pdp.js partOf reads them first");
 if (!/--pdp-accent: #38bdf8/.test(css) || !/\.os26-hl-claim \{[^}]*color: var\(--pdp-accent\)/.test(css)) fails.push("pdp.css: the core tiles' claim (.os26-hl-claim) must use the secondary blue, --pdp-accent: #38bdf8");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");
 if (!css.includes(".official-package__monthly")) fails.push("pdp.css no longer hides the monthly price without interest (.official-package__monthly)");

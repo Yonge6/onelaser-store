@@ -3,6 +3,8 @@
   sheet (src/shopify/pdp.js), so the page stays short and nothing is lost.
   Each card names the sections it opens by their key in the template file (templates/product.*.json), separated by
   commas, e.g. "one_tab_feature_TD6JhT". Those sections are left out of the page itself, so the page never jumps.
+  A card's popup starts with its answer (setting "lead") and up to three key facts ("facts"), then shows only the part of
+  the sections the card is about ("part"); a button shows the rest of them.
   Three sizes, by how much the point matters: big cards, small cards with a picture, and plain buttons.
   The team's "features at a glance" picture is never put behind a card: it stays on the page (setting "zoom" only lets
   a phone show it large).
@@ -56,7 +58,7 @@
           {%- if size == 'card' %}{% assign size = '' %}{% endif -%}
           {%- if size != tier %}{% continue %}{% endif -%}
           <li {{ block.shopify_attributes }}>
-            <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}>
+            <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}{% if block.settings.lead != blank %} data-os26-lead="{{ block.settings.lead | escape }}"{% endif %}{% if block.settings.facts != blank %} data-os26-facts="{{ block.settings.facts | escape }}"{% endif %}>
               {%- if tier == 'line' -%}
                 <span>{{ block.settings.title | escape }}</span>{{ go }}
               {%- elsif tier == 'core' -%}
@@ -125,7 +127,9 @@
         { "type": "text", "id": "text", "label": "Short line" },
         { "type": "url", "id": "video", "label": "Video over the picture", "info": "Core tiles only: a link to an .mp4 file of the shop. Plays without sound once the tile is in view." },
         { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." },
-        { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top." }
+        { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top. The popup then shows only that part, with a button for the rest." },
+        { "type": "text", "id": "lead", "label": "Popup: answer first", "info": "One sentence at the top of the popup that answers the card's point." },
+        { "type": "text", "id": "facts", "label": "Popup: key facts", "info": "Up to three short facts, separated by |, shown as chips under that sentence." }
       ]
     }
   ],
