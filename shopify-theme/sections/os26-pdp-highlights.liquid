@@ -6,38 +6,26 @@
   Three sizes, by how much the point matters: big cards, small cards with a picture, and plain buttons.
   The team's "features at a glance" picture is never put behind a card: it stays on the page (setting "zoom" only lets
   a phone show it large).
-  A fourth size, "open", is for the core selling points: its sections stay open on the page (the template puts them
-  right under this section), even when another card opens a part of them; a card whose sections are all on the page
-  takes the reader there instead of opening a popup. The other cards then go in a second section of this type.
+  A fourth size, "core", is for the core selling points: photo tiles in one grid, so every core point shows at a glance
+  with its claim, title and line; "Details" opens its sections like any card. A tile may play a video of the shop
+  (setting "video", a link to the shop's own file) over its picture once it scrolls into view. The other cards then go
+  in a second section of this type.
   In the theme editor every section shows in its place and can be edited as before.
 {% enddoc %}
 {%- comment -%} Same condition as the styles and script in snippets/os26-chrome.liquid: without them the sections show as before. {%- endcomment -%}
 {%- if product.type == 'Laser' or request.design_mode -%}
 {%- liquid
   assign hidden = section.settings.popup_only
-  assign shown = ''
   for block in section.blocks
-    if block.settings.size == 'open'
-      assign shown = shown | append: ',' | append: block.settings.sections
-    else
-      assign hidden = hidden | append: ',' | append: block.settings.sections
-    endif
+    assign hidden = hidden | append: ',' | append: block.settings.sections
   endfor
   assign hidden = hidden | split: ','
-  assign shown = shown | split: ','
 -%}
 {%- unless request.design_mode -%}
 <style>
   {%- for key in hidden -%}
     {%- assign k = key | strip -%}
     {%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:none}{% endif -%}
-  {%- endfor -%}
-</style>
-{%- comment -%} another section of this type may name them too: open wins {%- endcomment -%}
-<style>
-  {%- for key in shown -%}
-    {%- assign k = key | strip -%}
-    {%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:block !important}{% endif -%}
   {%- endfor -%}
 </style>
 <noscript><style>{%- for key in hidden -%}{%- assign k = key | strip -%}{%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:block}{% endif -%}{%- endfor -%}</style></noscript>
@@ -60,12 +48,7 @@
       {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}
     </div>
     {%- endif -%}
-    {%- for block in section.blocks -%}
-      {%- if block.settings.size == 'open' and block.settings.part != blank -%}
-        <span hidden data-os26-open="{{ block.settings.sections | escape }}" data-os26-part="{{ block.settings.part | escape }}"></span>
-      {%- endif -%}
-    {%- endfor -%}
-    {%- assign tiers = 'top,,line' | split: ',' -%}
+    {%- assign tiers = 'core,top,,line' | split: ',' -%}
     {%- for tier in tiers -%}
       {%- capture cards -%}
         {%- for block in section.blocks -%}
@@ -76,6 +59,23 @@
             <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}>
               {%- if tier == 'line' -%}
                 <span>{{ block.settings.title | escape }}</span>{{ go }}
+              {%- elsif tier == 'core' -%}
+                <span class="os26-hl-pic">
+                  {%- if block.settings.image != blank -%}
+                    {%- if forloop.index == 1 %}{% assign w = '(max-width: 749px) 92vw, 840px' %}{% else %}{% assign w = '(max-width: 749px) 92vw, 420px' %}{% endif -%}
+                    {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360, 600, 900, 1300, 1600', sizes: w, alt: '' }}
+                  {%- endif -%}
+                  {%- if block.settings.video != blank -%}
+                    <video data-os26-src="{{ block.settings.video | escape }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  {%- endif -%}
+                </span>
+                <span class="os26-hl-text">
+                  {%- if block.settings.tag != blank %}<span class="os26-hl-tag">{{ block.settings.tag | escape }}</span>{% endif -%}
+                  {%- if block.settings.claim != blank %}<span class="os26-hl-claim">{{ block.settings.claim | escape }}</span>{% endif -%}
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  <p>{{ block.settings.text | escape }}</p>
+                  <span class="os26-hl-more">Details</span>
+                </span>
               {%- else -%}
                 <span class="os26-hl-pic">
                   {%- if block.settings.image != blank -%}
@@ -117,11 +117,13 @@
       "type": "card",
       "name": "Card",
       "settings": [
-        { "type": "select", "id": "size", "label": "How much it matters", "default": "card", "options": [{ "value": "open", "label": "Shown open on the page" }, { "value": "top", "label": "Big card" }, { "value": "card", "label": "Card" }, { "value": "line", "label": "Button without a picture" }] },
+        { "type": "select", "id": "size", "label": "How much it matters", "default": "card", "options": [{ "value": "core", "label": "Core point: tile in the grid" }, { "value": "top", "label": "Big card" }, { "value": "card", "label": "Card" }, { "value": "line", "label": "Button without a picture" }] },
         { "type": "image_picker", "id": "image", "label": "Picture" },
         { "type": "text", "id": "tag", "label": "Small label", "info": "For example: Optional kit" },
+        { "type": "text", "id": "claim", "label": "Big short claim", "info": "Core tiles only. For example: Up to 3× faster" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "text", "label": "Short line" },
+        { "type": "url", "id": "video", "label": "Video over the picture", "info": "Core tiles only: a link to an .mp4 file of the shop. Plays without sound once the tile is in view." },
         { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." },
         { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top." }
       ]

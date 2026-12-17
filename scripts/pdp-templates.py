@@ -19,20 +19,22 @@ HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 FIBER = True
 SPEED, RF, SOURCES, DETAIL = "one_tab_feature_CVRTer", "one_tab_feature_TD6JhT", "one_tab_feature_Hgg9YY", "one_banner_column_wbjLae"
 FLOW, GROW, SAFE = "product_tech_features_9KBhhB", "product_tech_features_bhwMCk", "product_tech_features_MekfAz"
-PAIR = dict(size="top", title="Pick your laser setup", text="38W RF plus a glass tube for thick cuts, or 70W RF%s." % (", which takes an optional fiber kit" if FIBER else " for the finest detail"), image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections=SOURCES + ",product_comparison_table_pLLd6f")
+VIDEO = "https://www.1laser.com/cdn/shop/videos/c/vp/"
+PAIR = dict(size="top", claim="Hybrid or Pro", title="38W RF + glass DC, or 70W RF.", text="38W RF for detail, a glass DC tube for thick cuts, or one 70W RF tube for production engraving and cutting.", image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections=SOURCES + ",product_comparison_table_pLLd6f")
 HYDRA = dict(
     # the team's banner right above the cards already shows the main slogan and its last line, so the cards only add
     # the second line, the one the banner does not carry
     heading="Two lasers. One investment. Zero compromise.",
-    # the user (12-16): the core selling points (P0) are shown open on the page, the team's own sections in full; the
-    # big cards below only name them and which part they start at. The other cards and buttons follow under them.
-    open_top=True, more_heading="More Hydra features",
+    text="Five reasons shops move up to Hydra.",
+    # the user (12-17) chose one grid of photo tiles for the core selling points (P0): all five at a glance, each with its
+    # claim and line, "Details" opens the team's own section. The other cards and buttons follow in a second section.
+    grid=True, more_heading="More Hydra features",
     cards=[
-        dict(size="top", title="Faster jobs, sharp detail", text="AC servo motors reach a true 2,000 mm/s at 4G, so jobs turn around faster.", image=HY + "speed-motion-hydra-wood-v3.webp", sections=SPEED),
+        dict(size="top", claim="Up to 3× faster", title="Faster runs. Sharp detail.", text="AC servo motors reach 2,000 mm/s at 4G, so you finish batches faster while keeping details sharp.", image=HY + "speed-motion-hydra-wood-v3.webp", video=VIDEO + "e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4", sections=SPEED),
         PAIR,
-        dict(size="top", title="Air assist that thinks for you", text="Low air for clean engraving, high air for fast cuts. It switches by itself.", image=HY + "hydra-gen2-dual-air-assist-v2.webp", sections=FLOW, part="Built-in Airflow"),
-        dict(size="top", tag="Optional fiber kit", title="Wood, acrylic, leather, metal", text="Add the 30W or 50W fiber kit to a 70W model to engrave bare metal.", image="shopify://shop_images/hydra-gen2-all-materials-card.jpg", sections="one_grid_video_images_rypbe6," + GROW),
-        dict(size="top", tag="Optional fiber kit", title="Go big on metal", text="The fiber beam rides the gantry, so you can go past the usual 12 × 12 in galvo limit.", image="shopify://shop_images/hydra-gen2-fiber-large-metal.jpg", sections=GROW, part="All Material Engraving"),
+        dict(size="top", claim="Auto air assist", title="Low air to engrave, high to cut.", text="Dual-mode air assist switches automatically for clean engraving and fast cuts.", image=HY + "hydra-gen2-dual-air-assist-v2.webp", sections=FLOW, part="Built-in Airflow"),
+        dict(size="top", tag="Optional fiber kit", claim="Wood to bare metal", title="Wood, acrylic, leather & more.", text="Add the 30W or 50W fiber kit to a 70W model to engrave bare metal on the same machine.", image="shopify://shop_images/hydra-gen2-all-materials-card.jpg", sections="one_grid_video_images_rypbe6," + GROW),
+        dict(size="top", tag="Optional fiber kit", claim="Metal beyond 12 × 12 in", title="Go big on metal.", text="The fiber head rides the gantry, so metal work isn't limited to a galvo marker's usual 12 × 12 in field.", image="shopify://shop_images/hydra-gen2-fiber-large-metal.jpg", video=VIDEO + "3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4", sections=GROW, part="All Material Engraving"),
         dict(title="Photo-sharp engraving", text="A 0.07 mm spot and up to 2,000 DPI hold hair, shading and tiny text.", image=HY + "rf-cleaner-detail-v2.webp", sections=RF + "," + DETAIL, part="Cleaner Detail"),
         dict(title="Less upkeep with RF", text="The RF source is air-cooled and rated for 20,000 to 30,000 hours.", image=HY + "hydra-rf-precision-detail-v2.webp", sections=RF, part="Longer Lifespan"),
         dict(title="Deeper cuts, same wattage", text="Adjustable RF pulses cut up to 1.85× deeper than a glass tube of equal wattage.", image=HY + "hydra-gen2-70w-deep-engraving.webp", sections=RF, part="Faster Response"),
@@ -56,8 +58,8 @@ HYDRA = dict(
     fiber_block=(GROW, "video_content_NGzr9y"),
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
-HYDRA7 = dict(HYDRA, heading="", cards=[HYDRA["cards"][0],
-    dict(PAIR, title="70W RF, ready for fiber" if FIBER else "70W RF for fine work", text="Engrave and cut with RF now. Add the optional fiber kit later for metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
+HYDRA7 = dict(HYDRA, heading=HYDRA["text"], text="", cards=[HYDRA["cards"][0],
+    dict(PAIR, claim="70W RF Pro", title="Production RF. Fiber-ready." if FIBER else "Fine detail, clean cuts.", text="Engrave and cut with RF now. Add the optional fiber kit later for bare metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
     dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else
     dict(c, text="Add the 30W or 50W fiber kit to engrave bare metal.") if c["title"].startswith("Wood") else c for c in HYDRA["cards"][2:]])
 
@@ -242,7 +244,7 @@ def shorten(data, plan):
     for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
         drop(key)
     # a template holds 25 sections at most: one the team had already switched off makes room (it stays in the copy in theme-patches/before)
-    room = 2 if plan.get("open_top") else 1
+    room = 2 if plan.get("grid") else 1
     while len(order) > 25 - room:
         off = [k for k in order if sections[k].get("disabled")]
         if not off:
@@ -278,23 +280,20 @@ def shorten(data, plan):
     for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):
         if v:
             head[k] = v
-    if plan.get("open_top"):
-        # the big cards' sections show open on the page, in the cards' order, right under the heading and the team's
-        # all-features picture; the other cards and buttons follow in a second section
+    if plan.get("grid"):
+        # the big cards become the core tiles of one grid under the heading; then the team's all-features picture, then
+        # the other cards and buttons in a second section
         tops = [n for n in names if blocks[n]["settings"].get("size") == "top"]
         for n in tops:
-            s = blocks[n]["settings"]
-            blocks[n]["settings"] = {k: s[k] for k in ("title", "sections", "part") if s.get(k)}
-            blocks[n]["settings"]["size"] = "open"
+            blocks[n]["settings"]["size"] = "core"
         rest = [n for n in names if n not in tops]
         sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in tops}, "block_order": tops, "settings": head}
         sections["os26_more"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in rest}, "block_order": rest, "settings": {"heading": plan["more_heading"], "text": "", "popup_only": "", "anchor": "More-features"}}
-        opened = list(dict.fromkeys(k.strip() for n in tops for k in blocks[n]["settings"]["sections"].split(",")))
         overview = [plan["overview"]] if plan.get("overview") else []
-        for k in opened + overview:
+        for k in overview:
             order.remove(k)
         at = order.index(plan["after"]) + 1
-        order[at:at] = ["os26_highlights"] + overview + opened + ["os26_more"]
+        order[at:at] = ["os26_highlights"] + overview + ["os26_more"]
     else:
         sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names, "settings": head}
         if plan.get("after"):

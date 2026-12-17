@@ -2871,44 +2871,63 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "title": "Faster jobs, sharp detail",
-            "sections": "one_tab_feature_CVRTer",
-            "size": "open"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-speed-motion-hydra-wood-v3.webp",
+            "size": "core",
+            "claim": "Up to 3× faster",
+            "title": "Faster runs. Sharp detail.",
+            "text": "AC servo motors reach 2,000 mm/s at 4G, so you finish batches faster while keeping details sharp.",
+            "video": "https://www.1laser.com/cdn/shop/videos/c/vp/e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4",
+            "sections": "one_tab_feature_CVRTer"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "title": "70W RF, ready for fiber",
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp",
+            "size": "core",
+            "claim": "70W RF Pro",
+            "title": "Production RF. Fiber-ready.",
+            "text": "Engrave and cut with RF now. Add the optional fiber kit later for bare metal.",
             "sections": "one_tab_feature_Hgg9YY,product_comparison_table_pLLd6f",
-            "part": "70W RF Pro",
-            "size": "open"
+            "part": "70W RF Pro"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
-            "title": "Air assist that thinks for you",
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-dual-air-assist-v2.webp",
+            "size": "core",
+            "claim": "Auto air assist",
+            "title": "Low air to engrave, high to cut.",
+            "text": "Dual-mode air assist switches automatically for clean engraving and fast cuts.",
             "sections": "product_tech_features_9KBhhB",
-            "part": "Built-in Airflow",
-            "size": "open"
+            "part": "Built-in Airflow"
           }
         },
         "card_4": {
           "type": "card",
           "settings": {
-            "title": "Wood, acrylic, leather, metal",
-            "sections": "one_grid_video_images_rypbe6,product_tech_features_bhwMCk",
-            "size": "open"
+            "image": "shopify://shop_images/hydra-gen2-all-materials-card.jpg",
+            "size": "core",
+            "tag": "Optional fiber kit",
+            "claim": "Wood to bare metal",
+            "title": "Wood, acrylic, leather & more.",
+            "text": "Add the 30W or 50W fiber kit to engrave bare metal.",
+            "sections": "one_grid_video_images_rypbe6,product_tech_features_bhwMCk"
           }
         },
         "card_5": {
           "type": "card",
           "settings": {
-            "title": "Go big on metal",
+            "image": "shopify://shop_images/hydra-gen2-fiber-large-metal.jpg",
+            "size": "core",
+            "tag": "Optional fiber kit",
+            "claim": "Metal beyond 12 × 12 in",
+            "title": "Go big on metal.",
+            "text": "The fiber head rides the gantry, so metal work isn't limited to a galvo marker's usual 12 × 12 in field.",
+            "video": "https://www.1laser.com/cdn/shop/videos/c/vp/3977d55943864ca0a399b0baf55908c6/3977d55943864ca0a399b0baf55908c6.HD-1080p-4.8Mbps-97794816.mp4",
             "sections": "product_tech_features_bhwMCk",
-            "part": "All Material Engraving",
-            "size": "open"
+            "part": "All Material Engraving"
           }
         }
       },
@@ -2920,7 +2939,7 @@
         "card_5"
       ],
       "settings": {
-        "heading": "",
+        "heading": "Five reasons shops move up to Hydra.",
         "text": "",
         "popup_only": "",
         "zoom": "one_grid_video_images_VMXcfX"
@@ -3061,13 +3080,13 @@
     "one_grid_video_images_6dgjaC",
     "os26_highlights",
     "one_grid_video_images_VMXcfX",
+    "os26_more",
     "one_tab_feature_CVRTer",
     "one_tab_feature_Hgg9YY",
     "product_comparison_table_pLLd6f",
     "product_tech_features_9KBhhB",
     "one_grid_video_images_rypbe6",
     "product_tech_features_bhwMCk",
-    "os26_more",
     "slide_introduction_imgs_6zAiXQ",
     "one_tab_feature_TD6JhT",
     "one_banner_column_wbjLae",

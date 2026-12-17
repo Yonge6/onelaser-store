@@ -100,17 +100,20 @@
   };
   const show = (title, list, part) => (onPage(list) ? goTo(list, part) : open(title, list, part));
   const openCard = (card) => show(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part));
-  // an open section that starts at a tab other than its first (Hydra 7 Gen2 has the 70W only) shows that tab
-  // (the section's own tab script binds its clicks once the page is read: wait for it, and once more when all is loaded)
-  const pickTabs = () => {
-    for (const mark of document.querySelectorAll("[data-os26-open][data-os26-part]")) {
-      const find = partOf(mark.dataset.os26Part);
-      keys({ dataset: { os26Sections: mark.dataset.os26Open } }).map(section).filter(Boolean).some(find);
-    }
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(pickTabs), { once: true });
-  else setTimeout(pickTabs);
-  if (document.readyState !== "complete") window.addEventListener("load", pickTabs, { once: true });
+  // a core tile's video loads only when the tile comes near, plays while it is in view, and not at all for readers who
+  // asked their device for less motion (they see the picture under it)
+  const clips = [...document.querySelectorAll("video[data-os26-src]")];
+  if (clips.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const look = new IntersectionObserver((seenNow) => {
+      for (const { target: v, isIntersecting } of seenNow) {
+        if (isIntersecting) {
+          if (!v.src) v.src = v.dataset.os26Src;
+          v.play().then(() => v.classList.add("os26-on"), () => {});
+        } else v.pause();
+      }
+    }, { rootMargin: "200px 0px" });
+    clips.forEach((v) => look.observe(v));
+  }
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
     if (card && openCard(card)) return e.preventDefault();
