@@ -8,7 +8,14 @@ import { loadPageDict } from "./lang.js";
    Numbers are left out of the lookup and put back afterwards ({0}, {1}…), so a price or a month count that changes
    with the option chosen still finds its sentence. Text the page or an app adds later (option change, accessory
    offers, pop-ups) is translated as it appears; switching back to English puts every original back. */
-export const PAGES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf-gen2" };
+export const PAGES = {
+  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf-gen2",
+  // the four Hydra Gen2 sizes share one list
+  "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
+  "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
+  "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
+  "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
+};
 
 const SKIP = "#os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper";
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
