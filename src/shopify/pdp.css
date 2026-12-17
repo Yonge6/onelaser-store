@@ -1,0 +1,209 @@
+/* Machine product pages of the old theme (templates/product.*.json, product type "Laser"): a short buy box, the long
+   feature sections behind cards and a sheet, and a buy bar. The sections themselves stay the team's: this file only
+   changes order, spacing and what is folded. Loaded by snippets/os26-chrome.liquid on machine pages only. */
+:root { --pdp-brand: #e7310e; --pdp-ink: #111; --pdp-soft: #5c5c62; --pdp-line: #e5e6ea; --pdp-bg: #f6f6f7; }
+
+/* ---------- buy box: what a buyer needs first comes first ---------- */
+.os26-pdp .product__info-container { display: flex; flex-direction: column; gap: 0; }
+.os26-pdp .product__info-container > * { order: 60; margin: 0; max-width: none; }
+.os26-pdp .product__info-container > .product__title { order: 1; margin: 0; }
+.os26-pdp .product__info-container > [id*="judge_me_reviews"] { order: 2; }
+.os26-pdp .product__info-container > [id^="price-"] { order: 3; margin-top: 14px; }
+.os26-pdp .product__info-container > .ol-options { order: 4; margin-top: 6px; }
+.os26-pdp .product__info-container > .feature-description-wrapper { order: 5; margin-top: 16px; }
+.os26-pdp .product__info-container > variant-selects { order: 6; margin-top: 18px; }
+.os26-pdp .product__info-container > .os26-pdp-which { order: 7; }
+.os26-pdp .product__info-container > .os26-rf-note { order: 8; margin-top: 10px; }
+.os26-pdp .product__info-container > .ol-delivery,
+.os26-pdp .product__info-container > .ol-shipping-cost { order: 9; margin-top: 16px; }
+.os26-pdp .product__info-container > div:has(> product-form) { order: 10; margin-top: 16px; }
+.os26-pdp .product__info-container > .ol-mobile-product-actions { order: 11; margin-top: 10px; }
+.os26-pdp .product__info-container > .os26-pdp-rows { order: 12; margin-top: 18px; }
+.os26-pdp .product__info-container > [id*="selleasy_lb_upsell"] { order: 13; }
+.os26-pdp .product__info-container > .activities-top-box { order: 14; margin-top: 18px; }
+.os26-pdp .product__info-container > .pro_footer__payment { order: 15; margin-top: 18px; }
+.os26-pdp .product-Ecomgle__separator,
+.os26-pdp .product__info-container > .product__text:empty,
+.os26-pdp .product-configuration-summary-block,
+.os26-pdp .official-package__monthly, /* price / 24 without interest; Affirm's own figure stands under the price */
+/* one buy bar, ours: the theme's own one moves itself to the end of the page, and an app adds a third */
+body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !important; }
+
+.os26-pdp .product__title h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: 0; color: var(--pdp-ink); }
+.os26-pdp .product__title h1 .os26-pdp-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--pdp-soft); }
+
+/* price, list price and saving on one line */
+.os26-pdp .product__info-container .price__sale.custom_final_msrp_price { align-items: baseline; flex-flow: row wrap; gap: 4px 12px; padding: 0; border: 0; background: none; }
+.os26-pdp .product__info-container .price--on-sale .price__sale.custom_final_msrp_price { display: flex; }
+.os26-pdp .product__info-container .price-block-left,
+.os26-pdp .product__info-container .price-block-right { display: contents; }
+.os26-pdp .product__info-container .price-block-left .price-block-label,
+.os26-pdp .product__info-container .price__regular .price-block-label { display: none; }
+.os26-pdp .product__info-container .price .price-item--last,
+.os26-pdp .product__info-container .price__regular .price-item { margin: 0; font-size: 32px !important; line-height: 40px !important; font-weight: 700; color: var(--pdp-ink) !important; }
+.os26-pdp .product__info-container .price-block-right .price-block-label { order: 2; margin: 0 -8px 0 0; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
+.os26-pdp .product__info-container .price-block-right > span { order: 3; }
+.os26-pdp .product__info-container .price-block-right s.price-item { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--pdp-soft); }
+.os26-pdp .product__info-container .custom_save_badge__price { order: 4; position: static; margin: 0; padding: 2px 10px; border: 0; border-radius: 999px; background: #fdebe6; color: #b3260b; font-size: 14px; line-height: 20px; font-weight: 600; }
+
+/* monthly price: one line, the plans stay one tap away */
+.os26-pdp .ol-options__finance { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+.os26-pdp .ol-options__finance > p { margin: 0; }
+.os26-pdp .ol-options__current-plan { display: none; }
+
+.os26-pdp .feature-description-wrapper ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.os26-pdp .feature-description-wrapper li { position: relative; padding-left: 18px; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
+.os26-pdp .feature-description-wrapper li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--pdp-brand); }
+.os26-pdp .feature-description-wrapper li strong { color: var(--pdp-ink); font-weight: 600; }
+
+/* the choice cards: as tall as their words */
+.os26-pdp variant-selects .options__list { gap: 10px; }
+.os26-pdp variant-selects .form__label { margin-bottom: 8px; padding: 0; font-size: 16px; line-height: 24px; }
+.os26-pdp variant-selects .options__list > div { display: flex; }
+.os26-pdp variant-selects .options__list > div > label { flex: 1; }
+.os26-pdp variant-selects label { min-height: 0 !important; padding: 14px 16px !important; gap: 4px !important; }
+.os26-pdp variant-selects label .customs-normal-name__text { font-size: 16px !important; line-height: 24px !important; }
+.os26-pdp variant-selects label .customs_variant-describe:not(:has(li, p, img, span, strong, b, br)) { display: none; }
+
+/* one Add to Cart, in one color: the preorder app's only plan needs no choice, its date is in the shipping card */
+.os26-pdp #spb__payment-plan-container:has(#spb__payment-plan > :only-child) { display: none !important; }
+.os26-pdp #spb__pre-order-button,
+.os26-pdp .product-form__submit.button--primary { min-height: 52px; border-radius: 999px !important; background: var(--pdp-brand) !important; font-size: 16px !important; font-weight: 600; }
+
+.os26-pdp-which { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--pdp-brand); font: 500 14px/20px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* returns, warranty, support, add-ons: one line each, details in the sheet */
+.os26-pdp-rows { border-top: 1px solid var(--pdp-line); }
+.os26-pdp-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--pdp-line); background: none; color: var(--pdp-ink); font: 500 14px/20px Poppins, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.os26-pdp-row[hidden] { display: none; }
+.os26-pdp-row svg { flex: none; width: 20px; height: 20px; }
+.os26-pdp-row > span { flex: 1; min-width: 0; }
+.os26-pdp-row small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--pdp-soft); }
+.os26-pdp-row .os26-pdp-go { width: 16px; height: 16px; color: #9a9aa1; transition: transform .2s; }
+.os26-pdp-row[aria-expanded="true"] .os26-pdp-go { transform: rotate(90deg); }
+.os26-pdp-row:hover .os26-pdp-go { color: var(--pdp-brand); }
+/* "Frequently bought together" (Selleasy app) opens from its row */
+html:not(.shopify-design-mode) .os26-pdp [id*="selleasy_lb_upsell"]:not(.os26-open) { display: none; }
+.os26-pdp .pro_footer__payment > p { margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--pdp-soft); }
+
+/* the old theme spaces every letter; the store's type does not (docs/ui-spec.md) */
+body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3, h4, legend, td, th),
+.os26-sheet :is(p, li, span, div, label, a, button, h2, h3, h4, td, th) { letter-spacing: 0 !important; }
+
+/* ---------- highlight cards (section os26-pdp-highlights) ---------- */
+.os26-hl { padding: 64px 24px; background: #fff; }
+.os26-hl-in { max-width: 1280px; margin: 0 auto; }
+.os26-hl-head { margin-bottom: 28px; }
+.os26-hl-head h2 { margin: 0; font: 700 32px/40px Poppins, sans-serif; letter-spacing: 0; color: var(--pdp-ink); }
+.os26-hl-head p { margin: 6px 0 0; font: 400 16px/24px Poppins, sans-serif; color: var(--pdp-soft); }
+.os26-hl-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.os26-hl-card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: var(--pdp-bg); color: var(--pdp-ink); text-align: left; cursor: pointer; }
+.os26-hl-pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #e9e9ec; }
+.os26-hl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.os26-hl-card:hover .os26-hl-pic img { transform: scale(1.04); }
+.os26-hl-text { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+.os26-hl-text h3 { margin: 0; font: 600 18px/26px Poppins, sans-serif; letter-spacing: 0; color: var(--pdp-ink); }
+.os26-hl-text p { margin: 0; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-soft); }
+.os26-hl-more { margin-top: auto; padding-top: 8px; font: 600 14px/20px Poppins, sans-serif; color: var(--pdp-brand); }
+
+/* ---------- the sheet: holds the team's own sections while it is open ---------- */
+dialog.os26-sheet { width: min(1120px, calc(100vw - 48px)); max-width: none; height: min(88vh, 900px); max-height: none; margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: #fff; color: var(--pdp-ink); box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .5); }
+dialog.os26-sheet[open] { display: flex; flex-direction: column; animation: os26-sheet-in .28s cubic-bezier(.2, .8, .2, 1); }
+dialog.os26-sheet::backdrop { background: rgba(0, 0, 0, .55); }
+.os26-sheet-head { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 24px; border-bottom: 1px solid var(--pdp-line); }
+.os26-sheet-head p { margin: 0; font: 600 18px/26px Poppins, sans-serif; color: var(--pdp-ink); }
+.os26-sheet-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--pdp-bg); color: var(--pdp-ink); font: 400 24px/1 Poppins, sans-serif; cursor: pointer; }
+.os26-sheet-body { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@keyframes os26-sheet-in { from { opacity: 0; transform: translateY(32px); } }
+html.os26-sheet-open { overflow: hidden; }
+
+/* ---------- buy bar: price and Add to Cart whenever the real button is out of view ---------- */
+.os26-bar { position: fixed; inset: auto 0 0; z-index: 38; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--pdp-line); background: #fff; transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+.os26-bar.on { transform: none; visibility: visible; }
+.os26-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1280px; }
+.os26-bar-text { min-width: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.os26-bar-text b { display: block; font: 700 20px/28px Poppins, sans-serif; color: var(--pdp-ink); }
+.os26-bar-text span { display: block; overflow: hidden; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-soft); text-overflow: ellipsis; white-space: nowrap; }
+.os26-bar-buy { flex: none; min-width: 220px; height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--pdp-brand); color: #fff; font: 600 16px/24px Poppins, sans-serif; cursor: pointer; }
+.os26-bar-buy:hover { background: #c9280a; }
+.os26-bar-buy:disabled { background: #b9b9bf; cursor: default; }
+/* translate: the store lifts the button over bottom bars by itself; here its place is already above the bar */
+body:has(.os26-bar.on) #os26-layer .ai-pill { bottom: calc(88px + env(safe-area-inset-bottom)); translate: none !important; }
+/* no speech bubble over the price and the specs, and no words that would cover Add to Cart; the round button stays */
+body:has(.os26-pdp) #os26-layer .ai-nudge,
+body:has(.os26-pdp) #os26-layer .ai-pill-text { display: none; }
+body:has(.os26-pdp) #os26-layer .ai-pill { left: auto; right: 12px; width: 56px; padding: 6px; transform: none; }
+body:has(.os26-pdp) #os26-layer .ai-pill.hide { transform: translateY(20px); }
+body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area-inset-bottom)); }
+
+.os26-hl-card:focus-visible, .os26-fold-btn:focus-visible, .os26-pdp-row:focus-visible, .os26-pdp-which:focus-visible, .os26-bar button:focus-visible, .os26-sheet-x:focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
+
+/* add-ons come last in the list of rows: what they open sits right under them */
+.os26-pdp-rows { display: flex; flex-direction: column; }
+.os26-pdp-rows > [data-os26-addons] { order: 9; }
+/* the older pages' sections count on the window for their side margin; the sheet has to give them one */
+@media (min-width: 750px) { .os26-sheet .s_page-width { padding-inline: 40px; } }
+:is(#MainContent, .os26-sheet) .product-card-title .card-num { flex: none; white-space: nowrap; }
+
+/* ---------- long spec tables of the older pages: the first rows, the rest on request ---------- */
+.os26-fold { position: relative; max-height: 520px; overflow: hidden; }
+.os26-fold::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+.os26-fold-btn { display: block; min-height: 48px; margin: 16px auto 32px; padding: 0 28px; border: 1px solid var(--pdp-ink); border-radius: 999px; background: #fff; color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; cursor: pointer; }
+
+@media (max-width: 989px) { .os26-hl-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+@media (max-width: 749px) {
+  /* first screen on a phone: machine, name, price, monthly price; the buy bar is there from the start */
+  .os26-pdp .product__title h1 { font-size: 24px; line-height: 32px; }
+  .os26-pdp .product__title h1 .os26-pdp-sub { margin-top: 2px; font-size: 14px; line-height: 20px; }
+  .os26-pdp .product__info-container > [id^="price-"] { margin-top: 8px; }
+  .os26-pdp .product__info-container .price .price-item--last,
+  .os26-pdp .product__info-container .price__regular .price-item { font-size: 24px !important; line-height: 32px !important; }
+  .os26-pdp .product__info-container > .feature-description-wrapper { order: 11; margin-top: 18px; }
+  .os26-pdp .product-form__input--pill label, .os26-pdp variant-selects label { min-height: 0; }
+
+  /* the size picker stays at the top of the page instead of following the reader */
+  body:has(.os26-pdp) .product-list-nav-box { position: static !important; }
+  /* old spec tables list every size: on a phone this page's own size is enough, "Compare models" has the rest */
+  .os26-other { display: none; }
+
+  /* the page menu sits right under the menu bar */
+  body:has(.os26-pdp) .sticky-tab-nav { top: 49px; width: 100%; border-radius: 0; }
+
+  .os26-hl { padding: 40px 0; }
+  .os26-hl-head { margin-bottom: 18px; padding: 0 16px; }
+  .os26-hl-head h2 { font-size: 24px; line-height: 32px; }
+  .os26-hl-head p { font-size: 14px; line-height: 20px; }
+  .os26-hl-list { display: flex; gap: 12px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
+  .os26-hl-list::-webkit-scrollbar { display: none; }
+  .os26-hl-list > li { flex: 0 0 72%; scroll-snap-align: start; }
+
+  dialog.os26-sheet { width: 100vw; height: calc(100dvh - 40px); margin: auto 0 0; border-radius: 20px 20px 0 0; }
+  .os26-sheet-head { padding: 8px 8px 8px 16px; }
+
+  /* comparison table: all three columns in view, nothing to scroll sideways for */
+  .os26-sheet .cmp-table, body:has(.os26-pdp) #MainContent .cmp-table { width: 100%; min-width: 0; table-layout: fixed; }
+  .os26-sheet .cmp-table :is(th, td), body:has(.os26-pdp) #MainContent .cmp-table :is(th, td) { padding: 10px 8px !important; font-size: 12px !important; line-height: 16px !important; white-space: normal !important; overflow-wrap: anywhere; }
+
+  .os26-bar { padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  .os26-bar-in { gap: 12px; }
+  .os26-bar-text { flex: 1; }
+  .os26-bar-text b { font-size: 18px; line-height: 26px; }
+  .os26-bar-text span { font-size: 12px; line-height: 16px; }
+  .os26-bar-buy { min-width: 0; padding: 0 24px; }
+  /* the assistant keeps its round button, without the words that would cover the page */
+  body:has(.os26-pdp) #os26-layer .ai-pill { bottom: calc(80px + env(safe-area-inset-bottom)); width: 50px; }
+  body:has(.os26-pdp) #os26-header .to-top { display: none; }
+
+  /* "Not ready to check out?" and guarantee / warranty / support: cards side by side, swiped, instead of stacked */
+  body:has(.os26-pdp) #MainContent .decision-cards,
+  body:has(.os26-pdp) #MainContent .one-combination-grid { display: flex; flex-wrap: nowrap; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  body:has(.os26-pdp) #MainContent .decision-cards > *,
+  body:has(.os26-pdp) #MainContent .one-combination-grid > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; }
+  /* in the sheet they are read one under the other */
+  .os26-sheet .one-combination-grid { flex-direction: column; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.os26-sheet[open] { animation: none; }
+  .os26-bar, .os26-hl-pic img { transition: none; }
+}

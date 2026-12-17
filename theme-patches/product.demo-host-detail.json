@@ -102,7 +102,8 @@
             "heading_color": "#6b6b70",
             "variant_color": "#000000",
             "price_color": "#e7310e"
-          }
+          },
+          "disabled": true
         },
         "buy_buttons": {
           "type": "buy_buttons",
@@ -246,64 +247,48 @@
     "sticky_tab_nav_BfN6Xk": {
       "type": "sticky-tab-nav",
       "blocks": {
-        "tab_8McULq": {
+        "tab_Highlights": {
           "type": "tab",
           "settings": {
-            "title": "Why XRF",
-            "target_id": "lasers"
+            "title": "Highlights",
+            "target_id": "Highlights"
           }
         },
-        "tab_eWtUcj": {
+        "tab_Materials": {
           "type": "tab",
           "settings": {
-            "title": "Features",
-            "target_id": "Features"
+            "title": "Materials",
+            "target_id": "Materials"
           }
         },
-        "tab_mF4hfb": {
-          "type": "tab",
-          "settings": {
-            "title": "ROI & Materials",
-            "target_id": "ROI & Materials"
-          }
-        },
-        "tab_KnpH3M": {
+        "tab_Specs": {
           "type": "tab",
           "settings": {
             "title": "Specs",
             "target_id": "Specs"
           }
         },
-        "tab_LHeBLA": {
-          "type": "tab",
-          "settings": {
-            "title": "Compare",
-            "target_id": "Compare"
-          }
-        },
-        "tab_ccqDyr": {
+        "tab_Reviews": {
           "type": "tab",
           "settings": {
             "title": "Reviews",
             "target_id": "Reviews"
           }
         },
-        "tab_VznWaz": {
+        "tab_FAQS": {
           "type": "tab",
           "settings": {
-            "title": "FAQ & Support",
+            "title": "Support",
             "target_id": "FAQS"
           }
         }
       },
       "block_order": [
-        "tab_8McULq",
-        "tab_eWtUcj",
-        "tab_mF4hfb",
-        "tab_KnpH3M",
-        "tab_LHeBLA",
-        "tab_ccqDyr",
-        "tab_VznWaz"
+        "tab_Highlights",
+        "tab_Materials",
+        "tab_Specs",
+        "tab_Reviews",
+        "tab_FAQS"
       ],
       "name": "Sticky Tab Nav",
       "settings": {
@@ -313,73 +298,6 @@
         "bg_color": "#f3f3f3",
         "text_color": "#7d7d7d",
         "active_color": "#ff3b00"
-      }
-    },
-    "sticky_anchor_features_kFyp4K": {
-      "type": "sticky-anchor-features",
-      "blocks": {
-        "tab_KAYMAF": {
-          "type": "tab",
-          "settings": {
-            "title": "RF Precision",
-            "target_id": "RF Precision"
-          }
-        },
-        "tab_yXfFCC": {
-          "type": "tab",
-          "settings": {
-            "title": "Speed & Motion",
-            "target_id": "Speed & Motion"
-          }
-        },
-        "tab_B7n4pt": {
-          "type": "tab",
-          "settings": {
-            "title": "Smart Workflow",
-            "target_id": "Smart Workflow"
-          }
-        },
-        "tab_eiYK6p": {
-          "type": "tab",
-          "settings": {
-            "title": "Business Expansion",
-            "target_id": "Business"
-          }
-        },
-        "tab_dqzTnL": {
-          "type": "tab",
-          "settings": {
-            "title": "Reliability & Safety",
-            "target_id": "Reliability & Safety"
-          }
-        },
-        "tab_pTjLGW": {
-          "type": "tab",
-          "settings": {
-            "title": "Software",
-            "target_id": "Software"
-          }
-        }
-      },
-      "block_order": [
-        "tab_KAYMAF",
-        "tab_yXfFCC",
-        "tab_B7n4pt",
-        "tab_eiYK6p",
-        "tab_dqzTnL",
-        "tab_pTjLGW"
-      ],
-      "name": "sticky-anchor-features",
-      "settings": {
-        "left_offset": 40,
-        "sidebar_width": 200,
-        "header_offset": 300,
-        "mobile_offset_top": 105,
-        "bg_color": "rgba(0,0,0,0)",
-        "bg_color_phone": "#ffffff",
-        "line_color": "#e0e0e0",
-        "text_color": "#000000",
-        "active_color": "#e7310e"
       }
     },
     "one_grid_video_images_6dgjaC": {
@@ -1984,7 +1902,7 @@
       ],
       "name": "one-material-showcase-tabs",
       "settings": {
-        "section_id": "ROI & Materials",
+        "section_id": "Materials",
         "subtitle": "MATERIALS THAT BECOME BUSINESSES",
         "subtitle_size": 12,
         "subtitle_phone_size": 12,
@@ -2165,7 +2083,7 @@
           "type": "row",
           "settings": {
             "label": "Standalone size",
-            "value": "1085 × 725 × 268 mm"
+            "value": "42.7 × 28.5 × 10.6 in (1085 × 725 × 268 mm)"
           }
         },
         "row_VJGATa": {
@@ -2740,7 +2658,8 @@
             "desc_color": "#777777",
             "btn_bg_color": "#e7310e",
             "btn_text_color": "#ffffff"
-          }
+          },
+          "disabled": true
         },
         "feature_card_4mfF9r": {
           "type": "feature_card",
@@ -2925,13 +2844,105 @@
         "app_spacing_top_ph": 30,
         "app_spacing_bottom_ph": 30
       }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power38WResult_EN_v2.webp",
+            "title": "38W or 70W RF",
+            "text": "Fine detail, or more power for deeper work.",
+            "sections": "one_tab_feature_Hgg9YY"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_FeatureOverviewCapabilitiesVariant4_EN_v3.webp",
+            "title": "What is new in Gen2",
+            "text": "Side by side with the first XRF.",
+            "sections": "product_comparison_table_WkQxih,one_grid_video_images_VMXcfX"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFDetailProof_EN_v3.webp",
+            "title": "Sharper detail with RF",
+            "text": "Clean small text, photos and fine lines.",
+            "sections": "one_tab_feature_TD6JhT"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SpeedMotionWood_EN_v3.webp",
+            "title": "1,200 mm/s at true 3.5G",
+            "text": "Working speed from Leadshine motors.",
+            "sections": "one_tab_feature_CVRTer"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.webp",
+            "title": "Less setup between jobs",
+            "text": "Camera, autofocus and touchscreen control.",
+            "sections": "product_tech_features_9KBhhB"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionContinuousJob_EN_v2.webp",
+            "title": "Room to grow",
+            "text": "Optional riser base, rotary and conveyor.",
+            "sections": "product_tech_features_bhwMCk"
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp",
+            "title": "Built-in safety",
+            "text": "Class 1 design, lid interlock and heat alarm.",
+            "sections": "product_tech_features_MekfAz"
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "title": "Software you already know",
+            "text": "LightBurn, RDWorks and MakerBoost AI.",
+            "sections": "product_feature_image_hJGBQa"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6",
+        "card_7",
+        "card_8"
+      ],
+      "settings": {
+        "heading": "Take a closer look",
+        "text": "",
+        "popup_only": ""
+      }
     }
   },
   "order": [
     "main",
     "sticky_tab_nav_BfN6Xk",
-    "sticky_anchor_features_kFyp4K",
     "one_grid_video_images_6dgjaC",
+    "os26_highlights",
     "slide_introduction_imgs_KX7WnE",
     "featured_media_video_tBRP8t",
     "slide_introduction_imgs_6zAiXQ",

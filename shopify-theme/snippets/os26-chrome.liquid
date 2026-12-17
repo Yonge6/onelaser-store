@@ -33,6 +33,11 @@
       body.xmas26 .shopify-section:has(> .snav){top:64px}
       @media (max-width:860px){body.xmas26 .shopify-section:has(> .snav){top:49px}}
     </style>
+    {%- if request.page_type == 'product' and product.type == 'Laser' -%}
+      {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}
+      {{ 'os26-pdp.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'os26-pdp.js' | asset_url }}" defer="defer"></script>
+    {%- endif %}
     {% render 'os26-seo' %}
     {% render 'os26-data' %}
     <script src="{{ 'os26-app.js' | asset_url }}" defer="defer"></script>

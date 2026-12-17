@@ -1,0 +1,2663 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "product_list_nav_3ibRmK": {
+      "type": "product-list-nav",
+      "blocks": {
+        "product_CRiWMU": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "product_aJiUzf": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "product_tABEUL": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-13-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "product_WqrFrL": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        }
+      },
+      "block_order": [
+        "product_CRiWMU",
+        "product_aJiUzf",
+        "product_tABEUL",
+        "product_WqrFrL"
+      ],
+      "disabled": true,
+      "name": "Product List Nav",
+      "settings": {
+        "show_btn": true,
+        "btn_text": "Request Quote",
+        "btn_url": "shopify://pages/sales-consultation"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "bfcm_campaign_badge": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% render 'bfcm-product-badge', product: product %}"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_gFQ4hz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "feature_description_mbtqRV": {
+          "type": "feature-description",
+          "settings": {
+            "feature_desc": "<ul><li><strong>38W CO₂ RF source:</strong> stable, air-cooled operation.</li><li><strong>Production motion:</strong> up to 800 mm/s · 3G acceleration.</li><li><strong>Professional detail:</strong> 1,000 DPI · ≤0.01 mm positioning accuracy.</li><li><strong>Integrated workflow:</strong> Grip2 rotary · autofocus for 89–230 mm diameters.</li></ul>",
+            "desk_size": 12,
+            "phone_size": 12,
+            "text_color": "#000000",
+            "text_bold_color": "#000000"
+          }
+        },
+        "separator_pxHxiB": {
+          "type": "Separator",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "vertigo_bfcm_offer": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% render 'vertigo-bfcm-offer', product: product %}"
+          }
+        },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "enabled": true,
+            "heading": "Shipping & delivery",
+            "mode": "auto",
+            "dispatch_hours": 24,
+            "dispatch_text": "Ships within [hours] hours.",
+            "transit_min": 5,
+            "transit_max": 7,
+            "transit_text": "Estimated transit: [min]–[max] business days after dispatch.",
+            "preorder_label": "Pre-order",
+            "preorder_date": "February 20, 2027",
+            "preorder_text": "Expected dispatch: [date].",
+            "preorder_pending": "Dispatch timing to be confirmed.",
+            "unavailable_text": "Currently unavailable. Dispatch timing will be confirmed when back in stock.",
+            "show_peak": true,
+            "peak_text": "Transit times are estimates. Peak-season delays may occur.",
+            "background": "#f8f9fd",
+            "border_color": "#e3e7ed",
+            "text_color": "#242424",
+            "accent_color": "#23804a"
+          }
+        },
+        "shipping_cost": {
+          "type": "shipping_cost",
+          "settings": {
+            "shipping_message": "",
+            "rate_mode": "fixed",
+            "rate_usd": 0
+          }
+        },
+        "snap_coupon_coupon_block_nQCqER": {
+          "type": "shopify://apps/snap-coupon/blocks/coupon-block/e6d922e0-f97f-4802-9462-9850fe7cc76f",
+          "disabled": true,
+          "settings": {}
+        },
+        "affirm_pay_over_time_messaging_product_block_dXcnxm": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<p class=\"affirm-as-low-as\" data-page-type=\"product\" data-amount=\"{{ product.selected_or_first_available_variant.price }}\" data-affirm-type=\"logo\" data-affirm-color=\"blue\"></p>"
+          }
+        },
+        "installment_prompt_zd4z8z": {
+          "type": "Installment-prompt",
+          "settings": {
+            "text_1": "",
+            "text_2": "",
+            "btns_link_2": "",
+            "text3": "",
+            "btns_link_3": ""
+          }
+        },
+        "custom_liquid_ErCUXw": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "{% assign product_price_in_yuan = product.price | divided_by: 100 %}\n{% assign new_price = product_price_in_yuan | times: 0.028 %}\n\n<p class=\"fin__a\">Financing For As Low As {{ new_price }} /Mo. <a href=\"https://www.clicklease.com/partner/onelaser\">Apply Now</a></p>"
+          }
+        },
+        "text_r98bj7": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "body"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "selleasy_lb_upsell_addon_block_XTrG7L": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-addon-block/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "product_configuration_eTJNmz": {
+          "type": "product_configuration",
+          "settings": {
+            "heading": "YOUR CONFIGURATION",
+            "heading_color": "#6b6b70",
+            "variant_color": "#000000",
+            "price_color": "#e7310e"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_custom_btns": false,
+            "cus_bts_background": "",
+            "cus_bts_color": "",
+            "padding_top": 10,
+            "padding_left": 15,
+            "border_radius": 15,
+            "cus_text": "",
+            "cus_link": "",
+            "activities": "",
+            "show_international_inquiry": true,
+            "international_link": ""
+          }
+        },
+        "custom_liquid_bJXF4D": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"pro_footer__payment\">\n          <p>Safe & secure checkout</p>\n            <ul class=\"list list-payment\" role=\"list\">\n              {%- for type in shop.enabled_payment_types -%}\n                <li class=\"list-payment__item\">\n                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}\n                </li>\n              {%- endfor -%}\n            </ul>\n          </div>"
+          }
+        },
+        "complementary_arrrXW": {
+          "type": "complementary",
+          "disabled": true,
+          "settings": {
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": false,
+            "icon": "none",
+            "product_list_limit": 10,
+            "products_per_page": 3,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
+        "sticky_add_cart_yBFLHq": {
+          "type": "sticky-add-cart",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "bfcm_campaign_badge",
+        "title",
+        "judge_me_reviews_preview_badge_gFQ4hz",
+        "feature_description_mbtqRV",
+        "separator_pxHxiB",
+        "price",
+        "vertigo_bfcm_offer",
+        "delivery_estimate",
+        "shipping_cost",
+        "snap_coupon_coupon_block_nQCqER",
+        "affirm_pay_over_time_messaging_product_block_dXcnxm",
+        "installment_prompt_zd4z8z",
+        "custom_liquid_ErCUXw",
+        "text_r98bj7",
+        "variant_picker",
+        "quantity_selector",
+        "selleasy_lb_upsell_addon_block_XTrG7L",
+        "product_configuration_eTJNmz",
+        "buy_buttons",
+        "custom_liquid_bJXF4D",
+        "complementary_arrrXW",
+        "sticky_add_cart_yBFLHq"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "columns_desktop": "2",
+        "columns_mobile": "2",
+        "cus_text_1": "",
+        "cus_link_1": "",
+        "cus_link_background": "",
+        "cus_text_color": "",
+        "cus_text_2": "",
+        "cus_link_2": "",
+        "cus_link2_background": "",
+        "cus_text2_color": "",
+        "show_lins_icont": true,
+        "icon1": "shopify://shop_images/01-book-free-call-phone.png",
+        "tcvx1": "<p><a href=\"/pages/sales-consultation\" target=\"_blank\" title=\"Book a Free OneLaser Sales Consultation Call\"><strong>Book A Free Call</strong></a></p>",
+        "icon2": "shopify://shop_images/02-download-brochure.png",
+        "tcvx2": "<p><a href=\"https://webforms.pipedrive.com/f/5VQR6oOIZ6goTJtwTii3KZPJG6eHEYr0E7L2ZBhbMm4wNOTybhP65aH7zL8J6pcA95\" target=\"_blank\" title=\"https://webforms.pipedrive.com/f/5VQR6oOIZ6goTJtwTii3KZPJG6eHEYr0E7L2ZBhbMm4wNOTybhP65aH7zL8J6pcA95\"><strong>Download Brochure</strong></a></p>",
+        "icon3": "shopify://shop_images/03-lifetime-support-headset.png",
+        "tcvx3": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\"><strong>100% U.S.-based Engineers with &nbsp;<br/>Lifetime Support</strong></a></p>",
+        "icon4": "shopify://shop_images/04-warranty-shield-check.png",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month.\"><strong>1-Year Mechanical & Electrical Warranty</strong></a></p>",
+        "tcvx5": "",
+        "tcvx6": "",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_tag": false,
+        "customer_text_show_tags": "Early Bird Price",
+        "show_extra_tag": false,
+        "show_financing": true,
+        "show_origin_size": false,
+        "product_name_tag": "",
+        "event_main_title": "Save Over $4,000 on Laser Machines & Accessories",
+        "event_sub_title": "We're over hot, achy, restless sleep. You can be too — save up to 20% on a GelFlex Grid mattress and base.",
+        "event_text": "",
+        "shop_url": "",
+        "terms_text": "",
+        "change_add_btn_name": "",
+        "just_show_shoppay": false,
+        "more_loan_text": "More Financing Options",
+        "more_loan_btn_text": "Click here",
+        "more_loan_btn_url": "",
+        "switch_section": false,
+        "switch_section_id": ""
+      }
+    },
+    "sticky_tab_nav_BfN6Xk": {
+      "type": "sticky-tab-nav",
+      "blocks": {
+        "tab_8McULq": {
+          "type": "tab",
+          "settings": {
+            "title": "Why VertiGo",
+            "target_id": "lasers"
+          }
+        },
+        "tab_eWtUcj": {
+          "type": "tab",
+          "settings": {
+            "title": "Features",
+            "target_id": "Features"
+          }
+        },
+        "tab_mF4hfb": {
+          "type": "tab",
+          "settings": {
+            "title": "ROI & Materials",
+            "target_id": "ROI & Materials"
+          }
+        },
+        "tab_KnpH3M": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
+          }
+        },
+        "tab_LHeBLA": {
+          "type": "tab",
+          "settings": {
+            "title": "Compare",
+            "target_id": "Compare"
+          }
+        },
+        "tab_ccqDyr": {
+          "type": "tab",
+          "settings": {
+            "title": "Reviews",
+            "target_id": "Reviews"
+          }
+        },
+        "tab_VznWaz": {
+          "type": "tab",
+          "settings": {
+            "title": "FAQ & Support",
+            "target_id": "FAQS"
+          }
+        }
+      },
+      "block_order": [
+        "tab_8McULq",
+        "tab_eWtUcj",
+        "tab_mF4hfb",
+        "tab_KnpH3M",
+        "tab_LHeBLA",
+        "tab_ccqDyr",
+        "tab_VznWaz"
+      ],
+      "name": "Sticky Tab Nav",
+      "settings": {
+        "trigger_target_id": "lasers",
+        "header_offset": 72,
+        "header_offset_phone": 60,
+        "bg_color": "#f3f3f3",
+        "text_color": "#7d7d7d",
+        "active_color": "#ff3b00"
+      }
+    },
+    "sticky_anchor_features_kFyp4K": {
+      "type": "sticky-anchor-features",
+      "blocks": {
+        "tab_KAYMAF": {
+          "type": "tab",
+          "settings": {
+            "title": "RF Precision",
+            "target_id": "RF Precision"
+          }
+        },
+        "tab_yXfFCC": {
+          "type": "tab",
+          "settings": {
+            "title": "Vertical Design",
+            "target_id": "Vertical Design"
+          }
+        },
+        "tab_B7n4pt": {
+          "type": "tab",
+          "settings": {
+            "title": "Smart Workflow",
+            "target_id": "Smart Workflow"
+          }
+        },
+        "tab_eiYK6p": {
+          "type": "tab",
+          "settings": {
+            "title": "Mobile & Compact",
+            "target_id": "Mobile & Compact"
+          }
+        },
+        "tab_dqzTnL": {
+          "type": "tab",
+          "settings": {
+            "title": "Reliability & Safety",
+            "target_id": "Reliability & Safety"
+          }
+        },
+        "tab_pTjLGW": {
+          "type": "tab",
+          "settings": {
+            "title": "Software",
+            "target_id": "Software"
+          }
+        }
+      },
+      "block_order": [
+        "tab_KAYMAF",
+        "tab_yXfFCC",
+        "tab_B7n4pt",
+        "tab_eiYK6p",
+        "tab_dqzTnL",
+        "tab_pTjLGW"
+      ],
+      "name": "sticky-anchor-features",
+      "settings": {
+        "left_offset": 40,
+        "sidebar_width": 200,
+        "header_offset": 300,
+        "mobile_offset_top": 105,
+        "bg_color": "rgba(0,0,0,0)",
+        "bg_color_phone": "#ffffff",
+        "line_color": "#e0e0e0",
+        "text_color": "#000000",
+        "active_color": "#e7310e"
+      }
+    },
+    "one_grid_video_images_6dgjaC": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "lasers",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/vertigo-overview-user-20261019.webp",
+        "image_phone": "shopify://shop_images/vertigo-overview-user-20261019.webp",
+        "section_width": "overall-width",
+        "max_width": 1280,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 30,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "",
+        "subcolor_heading": "",
+        "color_heading": "",
+        "color_heading_bold": "",
+        "color_descript": "",
+        "block_color_heading": "",
+        "block_color_descript": "",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "slide_introduction_imgs_KX7WnE": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "slide_introduction_imgs_i4MFBU": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=Yhfbj7ujNXQ&time_continue=0&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fyonge6.github.io%2F",
+            "video_imgs": "shopify://shop_images/vertigo-product-film-designed-20261028.webp",
+            "subtitle": "",
+            "content": "",
+            "head_title": "",
+            "description": "",
+            "author": "",
+            "video_tags": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_introduction_imgs_i4MFBU"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p><strong>VERTIGO PRODUCT FILM</strong></p>",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "Meet VertiGo in motion.",
+        "title_size": 48,
+        "title_phone_size": 32,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>See the vertical rotary concept, upright product handling and cylindrical production workflow in one focused introduction.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "center",
+        "note_text_row_phone": "left",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 1,
+        "arrange_ipad": 1,
+        "arrange_iphone": 1,
+        "note_size": 16,
+        "note_phone_size": 12,
+        "border_radius_size": 8,
+        "border_radius_phone_size": 8,
+        "show_pagination": true,
+        "show_sliding_width": false,
+        "show_height_content": true,
+        "slide_center": true,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "",
+        "subcolor_heading": "#e7310e",
+        "text_color": "#000000",
+        "description_color": "#6b6b70",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "12px"
+      }
+    },
+    "one_grid_video_images_VMXcfX": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "Features",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
+        "image_phone": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
+        "section_width": "overall-width",
+        "max_width": 1280,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 30,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "",
+        "subcolor_heading": "",
+        "color_heading": "",
+        "color_heading_bold": "",
+        "color_descript": "",
+        "block_color_heading": "",
+        "block_color_descript": "",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "one_tab_feature_TD6JhT": {
+      "type": "one-tab-feature",
+      "blocks": {
+        "banner_text_fq9g8U": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Cleaner Detail",
+            "tab_note": "AI-generated engraving concept, not a measured precision test. Test your coating, artwork and settings first.",
+            "image": "shopify://shop_images/vertigo-rf-detail-logo-20261020.webp",
+            "svg_title": "",
+            "subtitle": "",
+            "title": "Fine artwork, made personal.",
+            "description": "A responsive 38W RF source supports fine artwork with up to 1,000 DPI scanning precision and ≤0.01 mm positioning accuracy.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "1,000 DPI · ≤0.01 mm positioning"
+          }
+        },
+        "banner_text_UJNRDz": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Faster Response",
+            "tab_note": "Speed artwork based on supplied VertiGo engraving photography. Motion effects are illustrative, not a performance test.",
+            "image": "shopify://shop_images/vertigo-rf-speed-comparison-20261021.webp",
+            "svg_title": "",
+            "subtitle": "",
+            "title": "Keep fine detail moving.",
+            "description": "Responsive RF output supports detailed artwork as VertiGo’s integrated motion system runs at up to 800 mm/s with 3G acceleration. Match the speed and power to your coating, artwork and product geometry.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "Up to 800 mm/s · 3G"
+          }
+        },
+        "banner_text_RmLqpU": {
+          "type": "Banner-text",
+          "settings": {
+            "tab_title": "Longer Lifespan",
+            "tab_note": "RF-source comparison artwork. The illustrated service-life rating is not a confirmed VertiGo specification.",
+            "image": "shopify://shop_images/vertigo-rf-lifespan-user-20261020.webp",
+            "svg_title": "",
+            "subtitle": "",
+            "title": "Built for repeat production.",
+            "description": "The air-cooled RF metal source is designed for repeated engraving without an external water chiller. Keep cooling airflow clear and maintain the optics as directed to support consistent performance over time.",
+            "stat_1_val": "",
+            "stat_1_label": "",
+            "stat_2_val": "",
+            "stat_2_label": "",
+            "footer_note": "RF metal source · Air cooled"
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_fq9g8U",
+        "banner_text_UJNRDz",
+        "banner_text_RmLqpU"
+      ],
+      "name": "one-tab-feature",
+      "settings": {
+        "section_id": "RF Precision",
+        "subtitle": "WHY RF TUBE",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "<p>Why makers choose RF tube.</p>",
+        "description": "Cleaner detail, responsive output and an air-cooled RF metal source—built for cylindrical production.",
+        "text_row": "left",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "section_background": "#f5f5f7",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#e7310e",
+        "color_descript": "#6b6b70",
+        "tab_bg_color": "#e2e2e7",
+        "tab_text_color": "#6b6b70",
+        "tab_active_bg": "#ffffff",
+        "tab_active_text": "#000000",
+        "card_background": "#ffffff",
+        "ft_card_background": "#ffffff",
+        "block_color_subtitle": "#e7310e",
+        "block_color_heading": "#000000",
+        "block_color_descript": "#6b6b70",
+        "svg_title_1": "",
+        "feature_1_title": "",
+        "feature_1_desc": "",
+        "svg_title_2": "",
+        "feature_2_title": "",
+        "feature_2_desc": "",
+        "show_padding": false,
+        "max_width_header": 600,
+        "columns_pc": 3,
+        "columns_mb": 3,
+        "extra_row_gap_pc": 36,
+        "extra_row_gap_tablet": 36,
+        "extra_row_gap_mobile": 32
+      }
+    },
+    "product_tech_features_nim4iB": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_iRmMFK": {
+          "type": "badge",
+          "settings": {
+            "label": "3× beam expander"
+          }
+        },
+        "badge_TaMQwe": {
+          "type": "badge",
+          "settings": {
+            "label": "20 mm lens"
+          }
+        },
+        "badge_iecpJW": {
+          "type": "badge",
+          "settings": {
+            "label": "25 mm mirrors"
+          }
+        },
+        "banner_tag_PT4mMb": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "38W CO₂ RF"
+          }
+        },
+        "banner_tag_iYjmYU": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "1,000 DPI"
+          }
+        },
+        "banner_tag_Qa7kjx": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "≤0.01 mm"
+          }
+        },
+        "spec_item_DkaVYj": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M212,56a28,28,0,1,0,28,28A28,28,0,0,0,212,56Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,96Zm-84,57V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,120,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,96,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,120,232Z\"></path></svg>",
+            "value": "Air-cooled",
+            "label": "RF source cooling"
+          }
+        },
+        "spec_item_7ECpkU": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z\"></path></svg>",
+            "value": "≤ 0.01 mm",
+            "label": "Positioning accuracy"
+          }
+        },
+        "spec_item_YrwkLt": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM188,167l-56,32a8,8,0,0,1-7.94,0L68,167A8,8,0,0,1,64,160V96a8,8,0,0,1,4-7l56-32a8,8,0,0,1,7.94,0l56,32a8,8,0,0,1,4,7v64A8,8,0,0,1,188,167ZM88.12,96,128,118.79,167.88,96,128,73.21ZM80,155.36l40,22.85V132.64L80,109.79Zm96,0V109.79l-40,22.85v45.57Z\"></path></svg>",
+            "value": "2.5 in",
+            "label": "Focal lens"
+          }
+        },
+        "spec_item_6in7M8": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"></path></svg>",
+            "value": "38W",
+            "label": "CO₂ RF source"
+          }
+        }
+      },
+      "block_order": [
+        "badge_iRmMFK",
+        "badge_TaMQwe",
+        "badge_iecpJW",
+        "banner_tag_PT4mMb",
+        "banner_tag_iYjmYU",
+        "banner_tag_Qa7kjx",
+        "spec_item_DkaVYj",
+        "spec_item_7ECpkU",
+        "spec_item_YrwkLt",
+        "spec_item_6in7M8"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "",
+        "subheading": "RF Precision",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Next-Level Power",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "Powered by a 38W RF metal laser tube, VertiGo ensures consistent, high-quality engraving with a longer lifespan and lower operating costs.",
+        "banner_image": "shopify://shop_images/vertigo-rf-precision-original-axis-v2-20261020.webp",
+        "banner_title": "3D Photo Realistic RF",
+        "banner_desc": "RF Metal Tube — Next-Gen CO2 Source, 4–5× Lifetime Value vs Glass",
+        "mobile_card_layout": "vertical",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#ffffff",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": true,
+        "show_rf_power_note": true
+      }
+    },
+    "product_tech_features_9KBhhB": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_KJYNgh": {
+          "type": "badge",
+          "disabled": true,
+          "settings": {
+            "label": "1 GB job storage"
+          }
+        },
+        "badge_dD6Ua3": {
+          "type": "badge",
+          "disabled": true,
+          "settings": {
+            "label": "Real-time status and alerts"
+          }
+        },
+        "badge_FLpEPG": {
+          "type": "badge",
+          "disabled": true,
+          "settings": {
+            "label": "Remote operation and monitoring"
+          }
+        },
+        "feature_card_XWNYQb": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-vertical-motion-animated-20261020.webp",
+            "title": "Precision Beyond Gravity",
+            "text": "The vertical motion system ensures flawless acceleration and accuracy, maintaining smooth, consistent engraving during high-volume production."
+          }
+        },
+        "feature_card_nPzMwn": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-vertical-rotary-animated-20261020.webp",
+            "title": "Zero Hassle, Instant Setup",
+            "text": "The integrated rotary axis offers a “plug and play” setup—no adjustments required, allowing operators to start creating immediately."
+          }
+        },
+        "spec_item_RLtAp3": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z\"></path></svg>",
+            "value": "800 mm/s",
+            "label": "Maximum engraving speed"
+          }
+        },
+        "spec_item_zecjQe": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"></path></svg>",
+            "value": "3G",
+            "label": "Maximum acceleration"
+          }
+        },
+        "spec_item_tjXkUx": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"></path></svg>",
+            "value": "300 mm",
+            "label": "Vertical travel"
+          }
+        },
+        "spec_item_qKnYGX": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "value": "Grip2",
+            "label": "Integrated rotary"
+          }
+        }
+      },
+      "block_order": [
+        "badge_KJYNgh",
+        "badge_dD6Ua3",
+        "badge_FLpEPG",
+        "feature_card_XWNYQb",
+        "feature_card_nPzMwn",
+        "spec_item_RLtAp3",
+        "spec_item_zecjQe",
+        "spec_item_tjXkUx",
+        "spec_item_qKnYGX"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Vertical Design",
+        "subheading": "Vertical Design",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Revolutionizing Cylinder Engraving",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "VertiGo’s vertical design transforms cylinder processing, giving your studio a competitive edge with cutting-edge production methods.",
+        "banner_image": "shopify://shop_images/vertigo-vertical-comparison-user-20261020.webp",
+        "banner_title": "A new angle on cylindrical work.",
+        "banner_desc": "Keep compatible tumblers and bottles upright in a work area designed around cylindrical products, rather than laying them across a flat bed.",
+        "mobile_card_layout": "vertical",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#ffffff",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": true
+      }
+    },
+    "product_tech_features_bdtYNT": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_yF4keU": {
+          "type": "badge",
+          "settings": {
+            "label": "Red-light positioning"
+          }
+        },
+        "badge_wrTmrn": {
+          "type": "badge",
+          "settings": {
+            "label": "Vertical-coordinate interface"
+          }
+        },
+        "badge_dBggrX": {
+          "type": "badge",
+          "settings": {
+            "label": "LED-lit chamber"
+          }
+        },
+        "banner_tag_BDxnT4": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Vertical-coordinate controls"
+          }
+        },
+        "banner_tag_xJQNV7": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Real-time status"
+          }
+        },
+        "banner_tag_qArake": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Alarm and fault display"
+          }
+        },
+        "feature_card_cX8AqL": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-workflow-positioning-animated-20261021.webp",
+            "title": "Autofocus + Red Dot. Zero Guesswork",
+            "text": "Automatic focus finds the engraving distance, while red-light positioning helps align your design on the product. Together, they reduce manual adjustment, misalignment and waste with each batch."
+          }
+        },
+        "feature_card_9eg7hX": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-workflow-ready-animated-20261021.webp",
+            "title": "Ready in 15 Minutes. One-Touch Simplicity.",
+            "text": "99% pre-installed, VertiGo is designed to get you up and running in just 15 minutes. Load, press and start engraving—the simple, intuitive workflow minimizes setup and training time."
+          }
+        },
+        "spec_item_xaeENR": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z\"></path></svg>",
+            "value": "Full touch",
+            "label": "Movement, settings and status"
+          }
+        },
+        "spec_item_r3eAWf": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM188,167l-56,32a8,8,0,0,1-7.94,0L68,167A8,8,0,0,1,64,160V96a8,8,0,0,1,4-7l56-32a8,8,0,0,1,7.94,0l56,32a8,8,0,0,1,4,7v64A8,8,0,0,1,188,167ZM88.12,96,128,118.79,167.88,96,128,73.21ZM80,155.36l40,22.85V132.64L80,109.79Zm96,0V109.79l-40,22.85v45.57Z\"></path></svg>",
+            "value": "Auto focus",
+            "label": "89–230 mm diameter"
+          }
+        },
+        "spec_item_JBFwPk": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z\"></path></svg>",
+            "value": "Smart resume",
+            "label": "Continue after power restoration"
+          }
+        },
+        "spec_item_xbN9bT": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z\"></path></svg>",
+            "value": "One-touch",
+            "label": "Load, press and start engraving"
+          }
+        }
+      },
+      "block_order": [
+        "badge_yF4keU",
+        "badge_wrTmrn",
+        "badge_dBggrX",
+        "banner_tag_BDxnT4",
+        "banner_tag_xJQNV7",
+        "banner_tag_qArake",
+        "feature_card_cX8AqL",
+        "feature_card_9eg7hX",
+        "spec_item_xaeENR",
+        "spec_item_r3eAWf",
+        "spec_item_JBFwPk",
+        "spec_item_xbN9bT"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Smart Workflow",
+        "subheading": "Smart Workflow",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Effortless Control at Your Fingertips",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "The full-touch control system simplifies operation with real-time updates and minimal training required.",
+        "banner_image": "shopify://shop_images/vertigo-setup-supplied-20261021_4b46037c-e452-487b-a5f4-d451faaa62b8.webp",
+        "banner_title": "Instant Visualization, Seamless Execution",
+        "banner_desc": "The WYSIWYG touchscreen interface matches the vertical system, reducing learning time and enhancing workflow efficiency. Control machine movement, adjust test parameters and read working status, alarms and fault messages directly on screen.",
+        "mobile_card_layout": "vertical",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#ffffff",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": true
+      }
+    },
+    "product_tech_features_eAW7zB": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_6eahph": {
+          "type": "badge",
+          "settings": {
+            "label": "Markets"
+          }
+        },
+        "badge_Gqnhz8": {
+          "type": "badge",
+          "settings": {
+            "label": "Exhibitions"
+          }
+        },
+        "badge_ceRY3Y": {
+          "type": "badge",
+          "settings": {
+            "label": "Retail counters"
+          }
+        },
+        "badge_ynr7x3": {
+          "type": "badge",
+          "settings": {
+            "label": "Compact studios"
+          }
+        },
+        "banner_tag_MPDGkD": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "No external water chiller"
+          }
+        },
+        "banner_tag_YCnAeN": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Markets and events"
+          }
+        },
+        "banner_tag_PPF4nT": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Compact workstation"
+          }
+        },
+        "feature_card_WNHDNg": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-footprint-checkout-side-20261022.webp",
+            "title": "Maximize Every Inch of Your Space",
+            "text": "VertiGo’s compact size fits into small spaces, optimizing productivity even in limited work areas. The machine base measures 630 × 550 mm, with an overall height of 710 mm."
+          }
+        },
+        "feature_card_pxYJUE": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-setup-supplied-20261021.webp",
+            "title": "Plug & Play Productivity",
+            "text": "99% pre-installed, VertiGo is designed to get you up and running in just 15 minutes. Fast setup minimizes downtime; confirm power, ventilation, clamping and focus before your first job."
+          }
+        },
+        "spec_item_w4iEEy": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "value": "630 × 550",
+            "label": "Machine footprint (mm)"
+          }
+        },
+        "spec_item_UFhjp3": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z\"></path></svg>",
+            "value": "710 mm",
+            "label": "Overall height"
+          }
+        },
+        "spec_item_JfAeQX": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z\"></path></svg>",
+            "value": "64 kg",
+            "label": "Plan supported transport"
+          }
+        },
+        "spec_item_GdfhrK": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M212,56a28,28,0,1,0,28,28A28,28,0,0,0,212,56Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,212,96Zm-84,57V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,120,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,96,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,120,232Z\"></path></svg>",
+            "value": "Air-cooled",
+            "label": "No external water chiller"
+          }
+        }
+      },
+      "block_order": [
+        "badge_6eahph",
+        "badge_Gqnhz8",
+        "badge_ceRY3Y",
+        "badge_ynr7x3",
+        "banner_tag_MPDGkD",
+        "banner_tag_YCnAeN",
+        "banner_tag_PPF4nT",
+        "feature_card_WNHDNg",
+        "feature_card_pxYJUE",
+        "spec_item_w4iEEy",
+        "spec_item_UFhjp3",
+        "spec_item_JfAeQX",
+        "spec_item_GdfhrK"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Mobile & Compact",
+        "subheading": "Mobile & Compact",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Portability Meets Power",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "Built-in air cooling removes the need for external chillers, making VertiGo easier to transport and ready for mobile engraving.",
+        "banner_image": "shopify://shop_images/vertigo-market-supplied-20261021.webp",
+        "banner_title": "From your studio to the market.",
+        "banner_desc": "Bring personalized products to markets, exhibitions and live events. Plan a load-rated work surface, suitable power and an exhaust or filtration path for your location. At 64 kg, the machine requires appropriate lifting and transport equipment.",
+        "mobile_card_layout": "vertical",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#ffffff",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": true
+      }
+    },
+    "product_tech_features_MekfAz": {
+      "type": "product-tech-features",
+      "blocks": {
+        "badge_HXrYLV": {
+          "type": "badge",
+          "settings": {
+            "label": "Isolated electronics"
+          }
+        },
+        "badge_JqUyRG": {
+          "type": "badge",
+          "settings": {
+            "label": "Emergency stop"
+          }
+        },
+        "badge_rXcVBi": {
+          "type": "badge",
+          "settings": {
+            "label": "Level indicator"
+          }
+        },
+        "badge_aRgeqi": {
+          "type": "badge",
+          "settings": {
+            "label": "Quick-release lens for cleaning"
+          }
+        },
+        "banner_tag_xa7iaC": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Optional accessory"
+          }
+        },
+        "banner_tag_knj6fW": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Cut / engrave modes"
+          }
+        },
+        "banner_tag_hKJDDH": {
+          "type": "banner_tag",
+          "settings": {
+            "label": "Automatic switching"
+          }
+        },
+        "feature_card_VhrGeR": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-isolation-abstract-20261021.webp",
+            "title": "Dust-Isolated Electronics",
+            "text": "The electronics compartment is separated from the working area to reduce dust exposure, support long-term reliability and simplify routine maintenance."
+          }
+        },
+        "feature_card_pJfzja": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-lens-abstract-20261021.webp",
+            "title": "Effortless Lens Swap",
+            "text": "Quick-release, slot-style lens access simplifies lens changes and cleaning. Use the tools and procedure specified in the operating manual, with the machine powered off."
+          }
+        },
+        "feature_card_W4LwM4": {
+          "type": "feature_card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-enclosure-abstract-20261021.webp",
+            "title": "Built-in Safety for Peace of Mind",
+            "text": "The safety lid detection system prevents operation when the lid is open. Keep interlocks active and never leave a job unattended. Built-in smoke extraction requires suitable exhaust or filtration; extraction is not filtration."
+          }
+        },
+        "spec_item_rayAFE": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z\"></path></svg>",
+            "value": "Class 1",
+            "label": "Enclosure"
+          }
+        },
+        "spec_item_Jr8gxa": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M128,112a28,28,0,0,0-8,54.83V184a8,8,0,0,0,16,0V166.83A28,28,0,0,0,128,112Zm0,40a12,12,0,1,1,12-12A12,12,0,0,1,128,152Zm80-72H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"></path></svg>",
+            "value": "Lid",
+            "label": "Protection"
+          }
+        },
+        "spec_item_68F3bG": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "value": "Isolated",
+            "label": "Electronics compartment"
+          }
+        },
+        "spec_item_HPwp7M": {
+          "type": "spec_item",
+          "settings": {
+            "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z\"></path></svg>",
+            "value": "Built-in",
+            "label": "Smoke extraction"
+          }
+        }
+      },
+      "block_order": [
+        "badge_HXrYLV",
+        "badge_JqUyRG",
+        "badge_rXcVBi",
+        "badge_aRgeqi",
+        "banner_tag_xa7iaC",
+        "banner_tag_knj6fW",
+        "banner_tag_hKJDDH",
+        "feature_card_VhrGeR",
+        "feature_card_pJfzja",
+        "feature_card_W4LwM4",
+        "spec_item_rayAFE",
+        "spec_item_Jr8gxa",
+        "spec_item_68F3bG",
+        "spec_item_HPwp7M"
+      ],
+      "name": "product-tech-features",
+      "settings": {
+        "section_id": "Reliability & Safety",
+        "subheading": "Reliability & Safety",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "heading": "Built to Last",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "VertiGo’s electrical and mechanical design supports durability and reliability under high-volume, long-term use.",
+        "banner_title": "Smart Air Assist™: Right pressure. Every mode. Automatically.",
+        "banner_desc": "The optional Smart Air Assist automatically switches between high-pressure cutting and low-pressure engraving. It delivers clean, char-free cuts on thick stock and crisp, high-contrast engravings on delicate surfaces—including leather, wood and acrylic—with no manual adjustment needed.",
+        "mobile_card_layout": "horizontal",
+        "max_width": 1280,
+        "padding_top": 45,
+        "padding_left_pc": 40,
+        "padding_bottom": 25,
+        "padding_left_m": 12,
+        "card_bg": "#f5f5f7",
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "show_border_radius": false
+      }
+    },
+    "product_feature_image_hJGBQa": {
+      "type": "product-feature-image",
+      "blocks": {
+        "feature_block_9hEaWt": {
+          "type": "feature_block",
+          "settings": {
+            "subtitle": "MAKERBOOST AI SOFTWARE",
+            "title": "Out of the box, into creation.",
+            "description": "<p>MakerBoost adapts the design view to VertiGo’s vertical coordinate system and brings machine-motion controls into the software, helping you prepare and position cylindrical work in one workflow.</p>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp",
+            "max_width": 1280,
+            "content_image_gap": 32,
+            "image_radius": 16,
+            "subtitle_size": 12,
+            "subtitle_color": "#e7310e",
+            "subtitle_margin_bottom": 8,
+            "title_size": 48,
+            "title_size_mobile": 32,
+            "title_color": "#000000",
+            "description_size": 16,
+            "description_phone_size": 15,
+            "description_color": "#6b6b70"
+          }
+        },
+        "feature_block_pPDCyF": {
+          "type": "feature_block",
+          "settings": {
+            "subtitle": "SOFTWARE",
+            "title": "Your software. Your way.",
+            "description": "<p>Works with LightBurn, RDWorks and MakerBoost. Choose the workflow you know; supported file formats and available controls depend on the software and version you use.</p>",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "max_width": 1280,
+            "content_image_gap": 32,
+            "image_radius": 16,
+            "subtitle_size": 12,
+            "subtitle_color": "#e7310e",
+            "subtitle_margin_bottom": 8,
+            "title_size": 48,
+            "title_size_mobile": 32,
+            "title_color": "#000000",
+            "description_size": 16,
+            "description_phone_size": 15,
+            "description_color": "#6b6b70"
+          }
+        }
+      },
+      "block_order": [
+        "feature_block_9hEaWt",
+        "feature_block_pPDCyF"
+      ],
+      "name": "product-feature-image",
+      "settings": {
+        "section_id": "Software",
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "blocks_gap": 20
+      }
+    },
+    "one_grid_video_images_prA8hE": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "Business",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/vertigo-opportunities-fullwidth-user-20261020.webp",
+        "image_phone": "shopify://shop_images/vertigo-opportunities-fullwidth-user-20261020.webp",
+        "section_width": "overall-width",
+        "max_width": 1280,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 0,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "",
+        "subcolor_heading": "",
+        "color_heading": "",
+        "color_heading_bold": "",
+        "color_descript": "",
+        "block_color_heading": "",
+        "block_color_descript": "",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "product_opportunities_KPpEnW": {
+      "type": "Product-opportunities",
+      "blocks": {
+        "category_cThdGG": {
+          "type": "category",
+          "settings": {
+            "title": "Drinkware",
+            "intro": "Build a focused catalog across compatible coated tumblers and bottles."
+          }
+        },
+        "category_hthDwc": {
+          "type": "category",
+          "settings": {
+            "title": "Events & Retail",
+            "intro": "Personalize where the customer is with pre-tested products and a compact vertical workflow."
+          }
+        },
+        "category_aYWf33": {
+          "type": "category",
+          "settings": {
+            "title": "Gifting",
+            "intro": "Turn compatible cylindrical objects into name-led gifts and presentation-ready collections."
+          }
+        },
+        "category_ttdm4d": {
+          "type": "category",
+          "settings": {
+            "title": "Batch Work",
+            "intro": "Repeat the verified setup across logo programs, short runs and a focused product range."
+          }
+        },
+        "product_card_gTjpHY": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Drinkware",
+            "title": "Outdoor Tumblers",
+            "image": "shopify://shop_images/home-project-vertigo-mountain-rambler.webp",
+            "price": "$35",
+            "margin": "45%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Powder-coated metal",
+            "process": "Vertical rotary engraving",
+            "tags": "Repeat orders,Gift ready,Batch friendly",
+            "detail_description": "Personalized outdoor drinkware for clubs, teams, gifting and retail collections.",
+            "guidance": "Validate the coating, diameter and settings before production.",
+            "profit": "$945",
+            "payback": "5.9months",
+            "monthly_payment": "$233.29",
+            "formula": "<p><strong>Target: </strong>60 items/mo. × $35 selling price × 45% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_iyDRak": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Drinkware",
+            "title": "Handled Tumblers",
+            "image": "shopify://shop_images/home-project-vertigo-wildflower-handled-tumbler.webp",
+            "price": "$55",
+            "margin": "45%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible coated metal",
+            "process": "Vertical rotary engraving",
+            "tags": "Handled formats,Premium gifting,Retail ready",
+            "detail_description": "Keep handled drinkware upright while the integrated Grip2 rotary supports positioning.",
+            "guidance": "Confirm handle clearance and product diameter before production.",
+            "profit": "$1,188",
+            "payback": "4.7months",
+            "monthly_payment": "$233.29",
+            "formula": "<p><strong>Target:</strong> 48 items/mo. × $55 selling price × 45% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_NinBGg": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Drinkware",
+            "title": "Coated Bottles",
+            "image": "shopify://shop_images/home-project-vertigo-coastal-wide-mouth-bottle.webp",
+            "price": "$40",
+            "margin": "45%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Laser-compatible coating",
+            "process": "Vertical rotary engraving",
+            "tags": "Names and logos,Event gifting,Small batches",
+            "detail_description": "Add names, logos and artwork to compatible coated bottles.",
+            "guidance": "Confirm coating compatibility and object geometry with a sample run.",
+            "profit": "$1,080",
+            "payback": "5.2months",
+            "monthly_payment": "$233.29",
+            "formula": "<p><strong>Target</strong>: 60 items/mo. × $40 selling price × 45% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_HA4GLM": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Events & Retail",
+            "title": "Live Event Batches",
+            "image": "shopify://shop_images/vertigo-event-batch-editorial-v4.webp",
+            "price": "$300/10",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible drinkware",
+            "process": "Vertical rotary engraving",
+            "tags": "Live service,Short runs,Customer facing",
+            "detail_description": "Create a consistent visual system for markets, pop-ups and live personalization.",
+            "guidance": "Pre-test blanks and designs; plan ventilation and safe operator space.",
+            "profit": "$960",
+            "payback": "5.8months",
+            "monthly_payment": "$233.29",
+            "formula": "<p><strong>Target</strong>: 8 batches/mo. × $300 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_ndNPk6": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Events & Retail",
+            "title": "Corporate Drinkware",
+            "image": "shopify://shop_images/vertigo-corporate-batch-editorial-v3.webp",
+            "price": "$450/15",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible coated drinkware",
+            "process": "Vertical rotary engraving",
+            "tags": "Logo programs,Repeat orders,Team gifting",
+            "detail_description": "Produce coordinated branded drinkware without a separate rotary attachment.",
+            "guidance": "Keep a verified blank, artwork and settings record for repeat orders.",
+            "profit": "$1,440",
+            "payback": "3.9months",
+            "monthly_payment": "$233.29",
+            "formula": "<p><strong>Target</strong>: 8 batches/mo. × $450 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_Vj9mmF": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Events & Retail",
+            "title": "Countertop Personalization",
+            "image": "shopify://shop_images/vertigo-studio-service-editorial-v3.webp",
+            "price": "$30",
+            "margin": "45%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible cylindrical products",
+            "process": "Vertical rotary engraving",
+            "tags": "Compact setup,Live preview,Local retail",
+            "detail_description": "Let customers see the product and finished result in the same retail or studio space.",
+            "guidance": "Plan ventilation, customer separation and operator training.",
+            "profit": "$1,080",
+            "payback": "5.2months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 80 items/mo. × $30 selling price × 45% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_wrrixF": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Gifting",
+            "title": "Personalized Bottles",
+            "image": "shopify://shop_images/vertigo-gifting-personalized-bottle-v5.webp",
+            "price": "$38",
+            "margin": "45%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible coated bottle",
+            "process": "Vertical rotary engraving",
+            "tags": "Name driven,Small collections,Gift ready",
+            "detail_description": "Build name-led designs and small themed collections for gifting and events.",
+            "guidance": "Confirm the bottle surface and geometry before production.",
+            "profit": "$1,026",
+            "payback": "5.5months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 60 items/mo. × $38 selling price × 45% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_M3npU3": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Gifting",
+            "title": "Engraved Glassware",
+            "image": "shopify://shop_images/vertigo-gifting-glassware-v5.webp",
+            "price": "$30",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Laser-compatible glass",
+            "process": "Vertical rotary engraving",
+            "tags": "Gift sets,Hospitality,Custom names",
+            "detail_description": "Expand into compatible cylindrical glass gifts with tested settings.",
+            "guidance": "Test the exact glass first; composition and geometry affect results.",
+            "profit": "$1,080",
+            "payback": "5.2months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 90 items/mo. × $30 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_AMihPQ": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Gifting",
+            "title": "Bottle Gifting",
+            "image": "shopify://shop_images/vertigo-gifting-bottle-gifting-v5.webp",
+            "price": "$60",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Coated or laser-compatible bottle",
+            "process": "Vertical rotary engraving",
+            "tags": "Event gifts,Limited runs,Presentation ready",
+            "detail_description": "Add presentation value to compatible bottles for events and limited releases.",
+            "guidance": "Confirm the surface and diameter are compatible.",
+            "profit": "$1,152",
+            "payback": "4.9months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 48 items/mo. × $60 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_QPNN8X": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Batch Work",
+            "title": "Recurring Logo Programs",
+            "image": "shopify://shop_images/vertigo-logo-program-editorial-v4.webp",
+            "price": "$600/20",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible coated drinkware",
+            "process": "Vertical rotary engraving",
+            "tags": "Repeat business,Standard artwork,Batch friendly",
+            "detail_description": "Keep recurring corporate and team orders visually consistent.",
+            "guidance": "Store a verified sample and settings record for each program.",
+            "profit": "$1,440",
+            "payback": "3.9months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 6 batches/mo. × $600 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_yPLk7w": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Batch Work",
+            "title": "Short-Run Collections",
+            "image": "shopify://shop_images/vertigo-short-run-editorial-v4.webp",
+            "price": "$360/12",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible cylindrical blanks",
+            "process": "Vertical rotary engraving",
+            "tags": "Small batches,Seasonal drops,Fast iteration",
+            "detail_description": "Move from a tested design to a small coordinated product batch.",
+            "guidance": "Run a sample for each new blank, coating and artwork combination.",
+            "profit": "$1,152",
+            "payback": "4.9months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 8 batches/mo. × $360 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        },
+        "product_card_iVdqnp": {
+          "type": "product_card",
+          "settings": {
+            "parent_category": "Batch Work",
+            "title": "Mixed Cylindrical Range",
+            "image": "shopify://shop_images/vertigo-mixed-range-editorial-v3.webp",
+            "price": "$45",
+            "margin": "40%",
+            "hourly_output": "Based on orders & labor time",
+            "material": "Compatible cups, bottles and vessels",
+            "process": "Vertical rotary engraving",
+            "tags": "Multiple formats,Focused catalog,Diameter flexibility",
+            "detail_description": "Support cups, bottles, bowls and other compatible upright cylindrical items.",
+            "guidance": "Confirm diameter, height, handle clearance and focal method.",
+            "profit": "$1,080",
+            "payback": "5.2months",
+            "monthly_payment": "$233.29",
+            "formula": "<p>Target: 60 items/mo. × $45 selling price × 40% assumed margin. Payback uses the $5,599 equipment price.</p><p>Illustrative targets, not guaranteed income. Before overhead, tax and financing; results vary with costs, sales and demand. *Price ÷ 24 at 0% APR, excluding tax/fees; actual terms require approval.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_cThdGG",
+        "category_hthDwc",
+        "category_aYWf33",
+        "category_ttdm4d",
+        "product_card_gTjpHY",
+        "product_card_iyDRak",
+        "product_card_NinBGg",
+        "product_card_HA4GLM",
+        "product_card_ndNPk6",
+        "product_card_Vj9mmF",
+        "product_card_wrrixF",
+        "product_card_M3npU3",
+        "product_card_AMihPQ",
+        "product_card_QPNN8X",
+        "product_card_yPLk7w",
+        "product_card_iVdqnp"
+      ],
+      "name": "Product Opportunities",
+      "settings": {
+        "section_id": "ROI & Materials",
+        "subtitle": "PRODUCT OPPORTUNITIES",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "What could you sell with VertiGo?",
+        "description": "Explore product categories designed for one-offs, repeat orders and small-batch production.",
+        "text_row": "left",
+        "section_background": "#f9fafb",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#111827",
+        "color_descript": "#6b7280",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left_pc": 20,
+        "padding_left_m": 16
+      }
+    },
+    "one_material_showcase_tabs_9DHTic": {
+      "type": "one-material-showcase-tabs",
+      "blocks": {
+        "material_L8NzRb": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Coated Metal",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "image": "shopify://shop_images/vertigo-material-metal-editorial-v3.webp",
+            "subtitle": "Coated Metal",
+            "title": "Crisp detail on compatible coatings.",
+            "description": "Create personalized tumblers, bottles and handled drinkware on powder-coated, anodized or otherwise laser-compatible surfaces.",
+            "application_note": "Illustrative application · Test material and settings first.",
+            "application_types": "Tumblers · bottles · handled drinkware"
+          }
+        },
+        "material_XxKzPz": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Glass",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>",
+            "image": "shopify://shop_images/vertigo-material-glass-editorial-v3.webp",
+            "subtitle": "Glass",
+            "title": "Personalized glassware, kept upright.",
+            "description": "Test settings for the specific glass product, then use vertical positioning for compatible cylindrical forms.",
+            "application_note": "Illustrative application · Test material and settings first.",
+            "application_types": "Mugs · steins · bottles"
+          }
+        },
+        "material_H4FFdf": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Coated Mugs",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M239.89,198.12l-14.26-120a16,16,0,0,0-16-14.12H176a48,48,0,0,0-96,0H46.33a16,16,0,0,0-16,14.12l-14.26,120A16,16,0,0,0,20,210.6a16.13,16.13,0,0,0,12,5.4H223.92A16.13,16.13,0,0,0,236,210.6,16,16,0,0,0,239.89,198.12ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32ZM32,200,46.33,80H80v24a8,8,0,0,0,16,0V80h64v24a8,8,0,0,0,16,0V80h33.75l14.17,120Z\"></path></svg>",
+            "image": "shopify://shop_images/vertigo-material-mugs-editorial-v3.webp",
+            "subtitle": "Coated Mugs",
+            "title": "Personalized coated mugs, made your own.",
+            "description": "Personalize laser-compatible coated mugs with names and artwork. Confirm the coating, handle clearance and marking method with a sample first.",
+            "application_note": "Illustrative application · Test material and settings first.",
+            "application_types": "Compatible coatings · Tested blanks"
+          }
+        },
+        "material_gLTFUG": {
+          "type": "material",
+          "settings": {
+            "tab_title": "Wood Cylinders",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z\"></path></svg>",
+            "image": "shopify://shop_images/vertigo-material-wood-editorial-v3.webp",
+            "subtitle": "Wood Cylinders",
+            "title": "More than drinkware.",
+            "description": "Explore compatible cylindrical wood gifts with tested settings. Confirm diameter, length, finish and secure clamping before production.",
+            "application_note": "Illustrative application · Test material and settings first.",
+            "application_types": "Rolling pins · cylindrical gifts"
+          }
+        }
+      },
+      "block_order": [
+        "material_L8NzRb",
+        "material_XxKzPz",
+        "material_H4FFdf",
+        "material_gLTFUG"
+      ],
+      "name": "one-material-showcase-tabs",
+      "settings": {
+        "section_id": "",
+        "subtitle": "MATERIALS THAT BECOME BUSINESSES",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "From material choice to sellable work.",
+        "header_size": 48,
+        "header_phone_size": 32,
+        "description": "Large-format projects. Repeatable batches. Fine engraving detail.",
+        "text_row": "left",
+        "section_background": "#ffffff",
+        "card_background": "#fafafa",
+        "color_subtitle": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#e7310e",
+        "color_descript": "#666666",
+        "block_color_subtitle": "#e7310e",
+        "block_color_heading": "#000000",
+        "block_color_descript": "#555555",
+        "tab_text_color": "#333333",
+        "tab_active_text": "#e7310e",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left_pc": 20,
+        "padding_left_m": 16
+      }
+    },
+    "product_specs_accordion_qmjcgg": {
+      "type": "Product-specs-accordion",
+      "blocks": {
+        "group_pc4pJD": {
+          "type": "group",
+          "settings": {
+            "group_title": "Machine"
+          }
+        },
+        "row_MCmcVh": {
+          "type": "row",
+          "settings": {
+            "label": "Machine size",
+            "value": "24.8 × 21.65 × 27.95 in",
+            "value_note": "630 × 550 × 710 mm"
+          }
+        },
+        "row_Caf746": {
+          "type": "row",
+          "settings": {
+            "label": "Machine weight",
+            "value": "141.1 lb",
+            "value_note": "64 kg"
+          }
+        },
+        "row_FHawcU": {
+          "type": "row",
+          "settings": {
+            "label": "Vertical travel",
+            "value": "300 mm",
+            "value_note": "X-axis travel"
+          }
+        },
+        "group_G6mbhK": {
+          "type": "group",
+          "settings": {
+            "group_title": "Laser & Performance"
+          }
+        },
+        "row_a6dBqh": {
+          "type": "row",
+          "settings": {
+            "label": "Laser source",
+            "value": "38W CO₂ RF metal tube",
+            "value_note": ""
+          }
+        },
+        "row_H4ggVF": {
+          "type": "row",
+          "settings": {
+            "label": "Cooling",
+            "value": "Air cooling",
+            "value_note": ""
+          }
+        },
+        "row_Ut8bTt": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum speed",
+            "value": "800 mm/s",
+            "value_note": ""
+          }
+        },
+        "row_kaMy8q": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum acceleration",
+            "value": "3G",
+            "value_note": ""
+          }
+        },
+        "row_YhqQC7": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning accuracy",
+            "value": "≤0.01 mm",
+            "value_note": ""
+          }
+        },
+        "row_yPhyJy": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum scanning precision",
+            "value": "1,000 DPI",
+            "value_note": ""
+          }
+        },
+        "group_RnE4FM": {
+          "type": "group",
+          "settings": {
+            "group_title": "Object Range"
+          }
+        },
+        "row_XKBwYm": {
+          "type": "row",
+          "settings": {
+            "label": "Autofocus diameter",
+            "value": "89–230 mm",
+            "value_note": "3.5–9.05 in"
+          }
+        },
+        "row_epDGQ7": {
+          "type": "row",
+          "settings": {
+            "label": "Manual-focus diameter",
+            "value": "16–230 mm",
+            "value_note": "0.62–9.05 in"
+          }
+        },
+        "group_8Fy8Yx": {
+          "type": "group",
+          "settings": {
+            "group_title": "Control & Optics"
+          }
+        },
+        "row_Mf7kVU": {
+          "type": "row",
+          "settings": {
+            "label": "Software",
+            "value": "LightBurn / RDWorks / MakerBoost",
+            "value_note": ""
+          }
+        },
+        "row_J3RXWY": {
+          "type": "row",
+          "settings": {
+            "label": "Connections",
+            "value": "USB / Ethernet / Wi-Fi",
+            "value_note": ""
+          }
+        },
+        "row_6ci8nE": {
+          "type": "row",
+          "settings": {
+            "label": "Beam expander",
+            "value": "3×",
+            "value_note": ""
+          }
+        },
+        "row_wGGNc8": {
+          "type": "row",
+          "settings": {
+            "label": "Focal lens",
+            "value": "2.5 in",
+            "value_note": ""
+          }
+        },
+        "row_dKaQA4": {
+          "type": "row",
+          "settings": {
+            "label": "Lens / mirror diameter",
+            "value": "20 mm / 25 mm",
+            "value_note": ""
+          }
+        },
+        "group_h4RdmA": {
+          "type": "group",
+          "settings": {
+            "group_title": "Electrical & Support"
+          }
+        },
+        "row_Kjpxic": {
+          "type": "row",
+          "settings": {
+            "label": "Electrical input",
+            "value": "Factory-configured 115V or 220V, 50/60Hz",
+            "value_note": "Single phase; confirm the supplied version and outlet requirements with OneLaser"
+          }
+        },
+        "row_VJGATa": {
+          "type": "row",
+          "settings": {
+            "label": "Power consumption",
+            "value": "706.2W at 115V / 660.5W at 220V",
+            "value_note": ""
+          }
+        },
+        "row_VfhMir": {
+          "type": "row",
+          "settings": {
+            "label": "Limited warranty",
+            "value": "1-year mechanical & electrical warranty",
+            "value_note": "Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions."
+          }
+        },
+        "row_LUfjJJ": {
+          "type": "row",
+          "settings": {
+            "label": "Returns",
+            "value": "30-Day Money-Back Guarantee",
+            "value_note": "Refunds less a 3% payment processing fee and round-trip shipping costs."
+          }
+        },
+        "row_xC9knC": {
+          "type": "row",
+          "settings": {
+            "label": "Support",
+            "value": "OneLaser knowledge base and U.S. support",
+            "value_note": ""
+          }
+        },
+        "group_8wXzaF": {
+          "type": "group",
+          "settings": {
+            "group_title": "Included Items"
+          }
+        },
+        "row_ghNEJX": {
+          "type": "row",
+          "settings": {
+            "label": "Cables",
+            "value": "Power cable / USB cable",
+            "value_note": ""
+          }
+        },
+        "row_jDARww": {
+          "type": "row",
+          "settings": {
+            "label": "Exhaust",
+            "value": "4-inch exhaust hose",
+            "value_note": ""
+          }
+        },
+        "row_cfNzCJ": {
+          "type": "row",
+          "settings": {
+            "label": "Tools",
+            "value": "2.5 mm and 4 mm hex keys",
+            "value_note": ""
+          }
+        },
+        "row_6LLdec": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary jaws",
+            "value": "Short and extended chuck jaws",
+            "value_note": ""
+          }
+        },
+        "row_nHhhYq": {
+          "type": "row",
+          "settings": {
+            "label": "Other",
+            "value": "USB drive / labels / stickers",
+            "value_note": "Confirm final bundle contents at checkout"
+          }
+        }
+      },
+      "block_order": [
+        "group_pc4pJD",
+        "row_MCmcVh",
+        "row_Caf746",
+        "row_FHawcU",
+        "group_G6mbhK",
+        "row_a6dBqh",
+        "row_H4ggVF",
+        "row_Ut8bTt",
+        "row_kaMy8q",
+        "row_YhqQC7",
+        "row_yPhyJy",
+        "group_RnE4FM",
+        "row_XKBwYm",
+        "row_epDGQ7",
+        "group_8Fy8Yx",
+        "row_Mf7kVU",
+        "row_J3RXWY",
+        "row_6ci8nE",
+        "row_wGGNc8",
+        "row_dKaQA4",
+        "group_h4RdmA",
+        "row_Kjpxic",
+        "row_VJGATa",
+        "row_VfhMir",
+        "row_LUfjJJ",
+        "row_xC9knC",
+        "group_8wXzaF",
+        "row_ghNEJX",
+        "row_jDARww",
+        "row_cfNzCJ",
+        "row_6LLdec",
+        "row_nHhhYq"
+      ],
+      "name": "Product-specs-accordion",
+      "settings": {
+        "section_id": "Specs",
+        "open_first": true,
+        "subheading": "COMPLETE DETAILS",
+        "heading": "Specifications.",
+        "description": "Core published specifications for the VertiGo platform. Final bundle content and electrical requirements should be confirmed at checkout.",
+        "btn_text": "Download Brochure",
+        "btn_link": "https://webforms.pipedrive.com/f/5VQR6oOIZ6goTJtwTii3KZPJG6eHEYr0E7L2ZBhbMm4wNOTybhP65aH7zL8J6pcA95",
+        "btn_file": "",
+        "open_new_tab": true,
+        "bg_color": "#ffffff",
+        "accent_color": "#e7310e",
+        "text_color": "#000000",
+        "muted_text_color": "#666666",
+        "border_color": "#d2d2d7",
+        "light_border_color": "#eeeeea",
+        "btn_bg_color": "#e7310e",
+        "btn_text_color": "#ffffff",
+        "subheading_size_pc": 12,
+        "heading_size_pc": 48,
+        "desc_size_pc": 16,
+        "btn_size_pc": 14,
+        "group_title_size_pc": 18,
+        "item_text_size_pc": 12,
+        "subheading_size_m": 12,
+        "heading_size_m": 32,
+        "desc_size_m": 14,
+        "btn_size_m": 13,
+        "group_title_size_m": 18,
+        "item_text_size_m": 12,
+        "max_width": 1280,
+        "btn_border_radius": 24,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 40,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 20
+      }
+    },
+    "product_comparison_table_pLLd6f": {
+      "type": "product-comparison-table",
+      "blocks": {
+        "no_video_block_fctCAL": {
+          "type": "no_video_block",
+          "settings": {
+            "section_id": "Compare",
+            "subheading": "WORKFLOW COMPARISON",
+            "heading": "Vertical by design, not by accessory.",
+            "description": "Compare a purpose-built vertical system with a traditional horizontal rotary setup.",
+            "col_1_title": "",
+            "col_2_title": "VertiGo vertical workflow",
+            "col_3_title": "Traditional horizontal setup",
+            "footer_text": "Choose VertiGo when repeatable cylindrical production is the primary job.",
+            "row1_feature": "Product position",
+            "row1_val1": "Upright and gravity-assisted",
+            "row1_val2": "Horizontal rotary inside a flat-bed machine",
+            "row2_feature": "Rotary",
+            "row2_val1": "Integrated and factory-aligned",
+            "row2_val2": "Separate setup and alignment",
+            "row3_feature": "Focus",
+            "row3_val1": "Automatic for 89–230 mm diameter",
+            "row3_val2": "Depends on the machine and rotary workflow",
+            "row4_feature": "Footprint",
+            "row4_val1": "630 × 550 mm machine base",
+            "row4_val2": "Flat-bed laser plus rotary clearance",
+            "row5_feature": "Primary job",
+            "row5_val1": "Cylindrical products",
+            "row5_val2": "Mixed flat and cylindrical work",
+            "row6_feature": "",
+            "row6_val1": "",
+            "row6_val2": "",
+            "row7_feature": "",
+            "row7_val1": "",
+            "row7_val2": "",
+            "row8_feature": "",
+            "row8_val1": "",
+            "row8_val2": "",
+            "row9_feature": "",
+            "row9_val1": "",
+            "row9_val2": "",
+            "row10_feature": "",
+            "row10_val1": "",
+            "row10_val2": "",
+            "row11_feature": "",
+            "row11_val1": "",
+            "row11_val2": "",
+            "row12_feature": "",
+            "row12_val1": "",
+            "row12_val2": "",
+            "bg_color": "#f5f5f7",
+            "card_bg_color": "#ffffff",
+            "table_bg_color": "#ffffff",
+            "subtitle_color": "#e54d26",
+            "accent_color": "#e54d26",
+            "highlight_bg_color": "#fff2f0",
+            "highlight_text_color": "#000000",
+            "text_color": "#000000",
+            "desc_color": "#000000",
+            "muted_text_color": "#000000",
+            "border_color": "#d2d2d7",
+            "subheading_size_pc": 12,
+            "heading_size_pc": 48,
+            "desc_size_pc": 20,
+            "header_size_pc": 17,
+            "feature_size_pc": 18,
+            "body_size_pc": 15,
+            "footer_size_pc": 24,
+            "subheading_size_m": 12,
+            "heading_size_m": 28,
+            "desc_size_m": 15,
+            "header_size_m": 17,
+            "feature_size_m": 15,
+            "body_size_m": 13,
+            "footer_size_m": 20,
+            "max_width": 1280,
+            "card_border_radius": 20,
+            "card_padding_pc": 32,
+            "card_padding_m": 16,
+            "table_border_radius": 16,
+            "col_feature_width_pc": 30,
+            "col_feature_width_m": 35,
+            "mobile_min_width": 540,
+            "cell_padding_pc": 18,
+            "cell_padding_m": 12
+          }
+        }
+      },
+      "block_order": [
+        "no_video_block_fctCAL"
+      ],
+      "name": "product-comparison-table",
+      "settings": {
+        "padding_top": 60,
+        "padding_left_pc": 40,
+        "padding_bottom": 30,
+        "padding_left_m": 15
+      }
+    },
+    "slide_introduction_imgs_mig8DG": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "slide_introduction_imgs_nyRyQW": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=G9fXsZAbUXs",
+            "subtitle": "CREATOR REVIEW",
+            "content": "<p>If You Sell Tumblers, Buy This Laser</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "01 / 06"
+          }
+        },
+        "slide_introduction_imgs_GcHehj": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=1WOh36-VBWs&t=4s",
+            "subtitle": "OWNER UNBOXING",
+            "content": "<p>Unboxing the VertiGo</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Maker Studio",
+            "video_tags": "02 / 06"
+          }
+        },
+        "slide_introduction_imgs_pcwUqV": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=tyvjqkY0ZF8",
+            "subtitle": "APPLICATION DEMO",
+            "content": "<p>Perfect Full-Wrap Engraving on Tapered Tumblers</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "03 / 06"
+          }
+        },
+        "slide_introduction_imgs_UkJwqH": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=wlpuuP4DtHU",
+            "subtitle": "BATCH ENGRAVING DEMO",
+            "content": "<p>20 Tumblers: The APA Show Production Challenge</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "04 / 06"
+          }
+        },
+        "slide_introduction_imgs_KL3mmT": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=j4eXCvOsSkg",
+            "subtitle": "GLASS APPLICATION DEMO",
+            "content": "<p>Glass Engraving on VertiGo</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "05 / 06"
+          }
+        },
+        "slide_introduction_imgs_AyBtJQ": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=PUctcoaOtiA",
+            "subtitle": "APPLICATION WALKTHROUGH",
+            "content": "<p>3 Things a Vertical Laser Can Do</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "slide_introduction_imgs_nyRyQW",
+        "slide_introduction_imgs_GcHehj",
+        "slide_introduction_imgs_pcwUqV",
+        "slide_introduction_imgs_UkJwqH",
+        "slide_introduction_imgs_KL3mmT",
+        "slide_introduction_imgs_AyBtJQ"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Reviews",
+        "subtitle": "<p><strong>REVIEWS & REAL-WORLD APPLICATIONS</strong></p>",
+        "subtitle_size": 10,
+        "subtitle_phone_size": 10,
+        "title": "See VertiGo in creators' hands.",
+        "title_size": 48,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Explore creator reviews, owner unboxing, full-wrap artwork, glass engraving and a 20-tumbler production challenge. Each video identifies its creator and purpose.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
+      }
+    },
+    "feature_card_product_imYk7d": {
+      "type": "feature-card-product",
+      "blocks": {
+        "link_card_YY7qe8": {
+          "type": "link_card",
+          "settings": {
+            "icon_shape": "circle",
+            "icon_style": "play",
+            "title": "Join the VertiGo community",
+            "description": "<p>Follow owner conversations, application ideas and product updates.</p>",
+            "link_text": "Open the community",
+            "link_url": "shopify://pages/testimonials"
+          }
+        },
+        "link_card_BMCB9h": {
+          "type": "link_card",
+          "settings": {
+            "icon_shape": "circle",
+            "icon_style": "phone",
+            "title": "Talk to an engineer",
+            "description": "<p>Get a free 30-minute consultation focused on your products, workflow and setup.</p>",
+            "link_text": "Schedule a consultation",
+            "link_url": "shopify://pages/sales-consultation"
+          }
+        },
+        "newsletter_card_B8gijU": {
+          "type": "newsletter_card",
+          "settings": {
+            "icon_shape": "square",
+            "icon_style": "mail",
+            "title": "Get VertiGo information",
+            "description": "<p>Choose the complete specifications, an itemized quote or help evaluating your materials.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "link_card_YY7qe8",
+        "link_card_BMCB9h",
+        "newsletter_card_B8gijU"
+      ],
+      "name": "feature-card-product",
+      "settings": {
+        "max_width": 1280,
+        "magrin_top": 45,
+        "magrin_bottom": 40,
+        "magrin_top_ip": 30,
+        "magrin_bottom_ip": 12,
+        "subtitle": "NOT READY TO CHECK OUT?",
+        "title": "Choose the next step that helps you decide.",
+        "description": "<p>Join the product community, speak with an engineer, or request the information you need to evaluate VertiGo on your own time.</p>",
+        "section_bg_color": "#f5f5f7",
+        "card_bg_color": "#ffffff",
+        "card_border_color": "#e5e5e5",
+        "card_radius": 28,
+        "card_padding": 28
+      }
+    },
+    "one_combination_blocks_JLgdhA": {
+      "type": "one-combination-blocks",
+      "blocks": {
+        "trade_up_card_N7J7WD": {
+          "type": "trade_up_card",
+          "settings": {
+            "margin_top": 20,
+            "width_pc": 100,
+            "card_padding_pc": 36,
+            "card_padding_m": 24,
+            "subheading": "TRADE UP TO VertiGo",
+            "heading": "Have an old laser? Explore a VertiGo upgrade.",
+            "description": "Tell OneLaser what you own today and confirm current eligibility and offers for your chosen VertiGo configuration.",
+            "button_text": "Check my trade-up value",
+            "button_link": "https://www.1laser.com/pages/trade-up?utm_source=xrf-gen2-listing&utm_medium=product-page&utm_campaign=xrf-gen2-trade-up",
+            "show_arrow": true,
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "subheading_color": "#e7310e",
+            "heading_color": "#000000",
+            "desc_color": "#777777",
+            "btn_bg_color": "#e7310e",
+            "btn_text_color": "#ffffff"
+          },
+          "disabled": true
+        },
+        "feature_card_4mfF9r": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "correct",
+            "number_text": "01",
+            "title": "30-Day Money-Back Guarantee.",
+            "description": "Take a full 30 days to get to know your VertiGo. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_3iXNeG": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "safety",
+            "number_text": "02",
+            "title": "VertiGo Limited Warranty",
+            "description": "Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_DzHgif": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 100,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "star",
+            "number_text": "03",
+            "title": "One Support. Real engineers. Real experience.",
+            "description": "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        }
+      },
+      "block_order": [
+        "trade_up_card_N7J7WD",
+        "feature_card_4mfF9r",
+        "feature_card_3iXNeG",
+        "feature_card_DzHgif"
+      ],
+      "name": "One Combination Blocks",
+      "settings": {
+        "section_id": "FAQS",
+        "heading": "",
+        "subheading": "",
+        "header_align": "left",
+        "bg_color": "#f4f4f4",
+        "main_title_color": "#000000",
+        "main_sub_color": "#666666",
+        "gap_pc": 20,
+        "gap_m": 16,
+        "card_border_radius": 20,
+        "max_width": 1280,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 20,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 12
+      }
+    },
+    "product_feature_faq_EewpQy": {
+      "type": "product-feature-faq",
+      "blocks": {
+        "faq_item_jpxK9t": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What warranty and return coverage does VertiGo include?",
+            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions. <a href=\"/pages/warranty-policy\">Read the Warranty Policy.</a></p><p>Returns and refunds are governed separately by our <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
+          }
+        },
+        "faq_item_4HVWe6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need a separate rotary attachment?",
+            "answer": "<p>No. VertiGo's Grip2 rotary is integrated and factory-aligned for compatible cylindrical products.</p>"
+          }
+        },
+        "faq_item_RWbJRY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What object diameters can VertiGo focus on?",
+            "answer": "<p>Autofocus covers 89–230 mm; manual focus covers 16–230 mm. Confirm object height, unusual shapes, clamping and handle clearance with OneLaser before ordering.</p>"
+          }
+        },
+        "faq_item_jrgycK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does VertiGo need a water chiller?",
+            "answer": "<p>No. The 38W RF metal tube uses air cooling.</p>"
+          }
+        },
+        "faq_item_8HCCdJ": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which software and connections are supported?",
+            "answer": "<p>The published specification lists LightBurn, RDWorks and MakerBoost, with USB, Ethernet and Wi-Fi connectivity.</p>"
+          }
+        },
+        "faq_item_xPmqfr": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can it engrave bare metal directly?",
+            "answer": "<p>VertiGo is a CO₂ RF system. Use powder-coated, anodized, coated or otherwise laser-compatible surfaces; confirm the material and marking method before production.</p>"
+          }
+        },
+        "faq_item_RWmTPU": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is VertiGo available now?",
+            "answer": "<p>Availability and preorder options are handled on OneLaser’s official product page. Confirm the current ordering status, freight and delivery estimate with sales before payment; delivery estimates are not guarantees.</p>"
+          }
+        },
+        "faq_item_Ge8DdJ": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What comes in the box?",
+            "answer": "<p>The listed bundle includes a power cable, USB cable, 4-inch exhaust hose, 2.5 mm and 4 mm hex keys, short and extended chuck jaws, USB drive, labels and stickers. Confirm final contents with OneLaser before ordering.</p>"
+          }
+        },
+        "faq_item_6HqQVq": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What should I prepare before installation?",
+            "answer": "<p>Confirm the factory-configured 115V or 220V version and suitable single-phase outlet with OneLaser. Plan ventilation, a stable support surface, delivery access and safe handling for the 64 kg machine. Follow the installation and operating instructions.</p>"
+          }
+        },
+        "faq_item_gTdV4x": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which materials should I test first?",
+            "answer": "<p>Test the exact coating, glass composition or wood finish and confirm dimensions and clamping. Ceramic glazes and marking methods vary: ask OneLaser to confirm suitable blanks rather than assuming every glazed mug is compatible.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_jpxK9t",
+        "faq_item_4HVWe6",
+        "faq_item_RWbJRY",
+        "faq_item_jrgycK",
+        "faq_item_8HCCdJ",
+        "faq_item_xPmqfr",
+        "faq_item_RWmTPU",
+        "faq_item_Ge8DdJ",
+        "faq_item_6HqQVq",
+        "faq_item_gTdV4x"
+      ],
+      "name": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "BUYING QUESTIONS",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#6b6b70",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      }
+    }
+  },
+  "order": [
+    "product_list_nav_3ibRmK",
+    "main",
+    "sticky_tab_nav_BfN6Xk",
+    "sticky_anchor_features_kFyp4K",
+    "one_grid_video_images_6dgjaC",
+    "slide_introduction_imgs_KX7WnE",
+    "one_grid_video_images_VMXcfX",
+    "one_tab_feature_TD6JhT",
+    "product_tech_features_nim4iB",
+    "product_tech_features_9KBhhB",
+    "product_tech_features_bdtYNT",
+    "product_tech_features_eAW7zB",
+    "product_tech_features_MekfAz",
+    "product_feature_image_hJGBQa",
+    "one_grid_video_images_prA8hE",
+    "product_opportunities_KPpEnW",
+    "one_material_showcase_tabs_9DHTic",
+    "product_specs_accordion_qmjcgg",
+    "product_comparison_table_pLLd6f",
+    "slide_introduction_imgs_mig8DG",
+    "feature_card_product_imYk7d",
+    "one_combination_blocks_JLgdhA",
+    "product_feature_faq_EewpQy"
+  ]
+}

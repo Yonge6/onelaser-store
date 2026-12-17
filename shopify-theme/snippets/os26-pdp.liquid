@@ -1,0 +1,62 @@
+{% doc %}
+  Our additions to the buy box of a machine's product page, rendered by sections/main-product.liquid inside the box:
+    part 'title'  the product's name on one line and the rest of the title small under it (the h1 keeps every word)
+    part 'rows'   the "Pro or Hybrid?" link, then one line each for returns, warranty, support and add-ons, and the buy bar
+  A line opens the page's own guarantee section in a popup (src/shopify/pdp.js); without one it is a link to the policy.
+  Styles: assets/os26-pdp.css, which also puts the box in order.
+
+  @param {product} product - The machine
+  @param {string} part - 'title' or 'rows'
+{% enddoc %}
+{%- case part -%}
+  {%- when 'title' -%}
+    {%- liquid
+      assign full = product.title
+      assign head = full | split: ' - ' | first
+      if head == full
+        assign marks = 'XRF Gen2,XRF,XT™' | split: ','
+        for mark in marks
+          if full contains mark
+            assign head = full | split: mark | first | append: mark
+            break
+          endif
+        endfor
+      endif
+      assign rest = full | remove_first: head | strip
+      assign dash = rest | slice: 0, 2
+      if dash == '- '
+        assign rest = rest | remove_first: '- '
+      endif
+    -%}
+    {{ head | escape }}{% if rest != blank %} <span class="os26-pdp-sub">{{ rest | escape }}</span>{% endif %}
+  {%- when 'rows' -%}
+    {%- if product.title contains 'Gen2' and product.title contains 'Hydra' and product.variants.size > 1 -%}
+      <button type="button" class="os26-pdp-which" aria-haspopup="dialog" data-os26-anchor="Compare" data-os26-title="Pro or Hybrid?">Pro or Hybrid? See the difference</button>
+    {%- endif -%}
+    {%- capture go -%}<svg class="os26-pdp-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
+    <div class="os26-pdp-rows">
+      <button type="button" class="os26-pdp-row" data-os26-addons aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Accessories and materials<small></small></span>{{ go }}
+      </button>
+      <a class="os26-pdp-row" href="/policies/refund-policy" data-os26-anchor="FAQS" data-os26-part="0" data-os26-title="Returns, warranty and support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4"/></svg>
+        <span>30-day returns<small>See return terms and fees</small></span>{{ go }}
+      </a>
+      <a class="os26-pdp-row" href="/pages/warranty-policy" data-os26-anchor="FAQS" data-os26-part="1" data-os26-title="Returns, warranty and support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Limited warranty<small>See what is covered and for how long</small></span>{{ go }}
+      </a>
+      <a class="os26-pdp-row" href="/pages/contact-us" data-os26-anchor="FAQS" data-os26-part="2" data-os26-title="Returns, warranty and support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2zM18 18c0 2-2 3-5 3"/></svg>
+        <span>U.S.-based support<small>Talk to an engineer: (626) 800-4130</small></span>{{ go }}
+      </a>
+    </div>
+    {%- assign v = product.selected_or_first_available_variant -%}
+    <div class="os26-bar" data-name="{{ product.title | split: ' - ' | first | escape }}">
+      <div class="os26-bar-in">
+        <button type="button" class="os26-bar-text"><b>{{ v.price | money }}</b><span>{{ product.title | split: ' - ' | first | escape }}</span></button>
+        <button type="button" class="os26-bar-buy">Add to Cart</button>
+      </div>
+    </div>
+{%- endcase -%}

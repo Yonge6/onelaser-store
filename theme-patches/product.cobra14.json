@@ -1,0 +1,1714 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "product_list_nav_QWVpUW": {
+      "type": "product-list-nav",
+      "blocks": {
+        "product_QCQW7k": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-8-90w-co2-laser-engraver-cutter"
+          }
+        },
+        "product_hf3ERB": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-10-100w-co2-laser-engraver-cutter"
+          }
+        },
+        "product_4Lb6tF": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-14-130w-co2-laser-engraver-cutter"
+          }
+        }
+      },
+      "block_order": [
+        "product_QCQW7k",
+        "product_hf3ERB",
+        "product_4Lb6tF"
+      ],
+      "settings": {
+        "show_btn": false,
+        "btn_text": "Talk To Us",
+        "btn_url": "shopify://pages/sales-consultation"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "bfcm_campaign_badge": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'bfcm-product-badge', product: product %}"
+          },
+          "disabled": true
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_VBbXJW": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "enabled": true,
+            "heading": "Shipping & delivery",
+            "mode": "auto",
+            "dispatch_hours": 24,
+            "dispatch_text": "Ships within [hours] hours.",
+            "transit_min": 5,
+            "transit_max": 7,
+            "transit_text": "Estimated transit: [min]–[max] business days after dispatch.",
+            "preorder_label": "Pre-order",
+            "preorder_date": "December 15, 2026",
+            "preorder_text": "Estimated ship date: [date].",
+            "preorder_pending": "Ship date to be confirmed.",
+            "unavailable_text": "Currently unavailable. We'll confirm the ship date once it's back in stock.",
+            "show_peak": true,
+            "peak_text": "Transit times are estimates. Peak-season delays may occur.",
+            "background": "#f8f9fd",
+            "border_color": "#e3e7ed",
+            "text_color": "#242424",
+            "accent_color": "#23804a"
+          }
+        },
+        "shipping_cost": {
+          "type": "shipping_cost",
+          "settings": {
+            "shipping_message": "",
+            "rate_mode": "fixed",
+            "rate_usd": 699
+          }
+        },
+        "affirm_pay_over_time_messaging_product_block_kTxDbQ": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p class=\"affirm-as-low-as\" data-page-type=\"product\" data-amount=\"{{ product.selected_or_first_available_variant.price }}\" data-affirm-type=\"logo\" data-affirm-color=\"blue\"></p>"
+          }
+        },
+        "custom_liquid_ErCUXw": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p id=\"financing-price\" class=\"fin__a\">\n    Financing For As Low As <span id=\"financing-price-value\">$83.86</span> /Mo.\n    <a href=\"https://www.clicklease.com/partner/onelaser\" target=\"_blank\">Apply Now</a>\n</p>"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "selleasy_lb_upsell_addon_block_QFHnHX": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-addon-block/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_custom_btns": false,
+            "cus_bts_background": "#27A6F8",
+            "cus_bts_color": "#ffffff",
+            "padding_top": 10,
+            "padding_left": 15,
+            "border_radius": 51,
+            "cus_text": "📞Book a Free Consultation Call",
+            "cus_link": "https://www.1laser.com/pages/sales-consultation",
+            "activities": "",
+            "show_international_inquiry": false,
+            "international_link": ""
+          }
+        },
+        "activities_top_qV8Bdr": {
+          "type": "activities_top",
+          "disabled": true,
+          "settings": {
+            "activities_top": "<p><strong>【Non-Refundable Deposit 5%】</strong></p><p>Secure the early bird pricing today, the remaining balance will be due prior to shipment. Ships in ~20 business days.</p><p><strong><br/>【Full Payment 100%】</strong></p><p>Best option for priority delivery during high demand — plus a free LightBurn license.</p>",
+            "show_view_more_btn": true,
+            "limit_text": 5,
+            "block_background": "",
+            "block_color": "#333333"
+          }
+        },
+        "custom_liquid_bJXF4D": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<div class=\"pro_footer__payment\">\n          <p>Safe & secure checkout</p>\n            <ul class=\"list list-payment\" role=\"list\">\n              {%- for type in shop.enabled_payment_types -%}\n                <li class=\"list-payment__item\">\n                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}\n                </li>\n              {%- endfor -%}\n            </ul>\n          </div>"
+          }
+        },
+        "activities_top_zXQd4j": {
+          "type": "activities_top",
+          "settings": {
+            "activities_top": "<p><strong>✔ Blazing Fast Performance</strong> – Up to 1,200 mm/s speed with 2G acceleration, so you finish jobs in half the time and boost your productivity instantly.</p><p><strong>✔ Real Efficiency, Not Just Specs</strong> – Advanced DSP control delivers 2–3× faster real processing, especially on complex designs and detailed engraving.</p><p><strong>✔ Expand Beyond CO₂ Limits</strong> – Optional 3W/5W IR module unlocks metal engraving and over 300 material possibilities.</p><p><strong>✔ Built for Bigger Projects</strong> – Front-to-rear pass-through lets you handle extra-long materials up to 45 mm thick with ease.</p><p><strong>✔ Rock-Solid Precision Structure</strong> – Aerospace-grade frame + fixed honeycomb table ensures stable, vibration-free cutting with accuracy up to ±0.01 mm.</p><p><strong>✔ Effortless Operation</strong> – Autofocus, red-dot preview, tool-free MagSwitch™, and a 16MP high-resolution camera make setup faster, positioning precise, and every job easier from start to finish.</p><p><strong>✔ Smart Dual Air Assist</strong> – Automatically switches airflow for cutting and engraving, delivering cleaner results with zero manual adjustment.</p><p><strong>✔ Designed for Safety & Reliability</strong> – Built-in temperature sensor and intelligent monitoring system protect your machine and your workspace at all times.</p>",
+            "show_view_more_btn": true,
+            "limit_text": 5,
+            "block_background": "",
+            "block_color": "#333333"
+          }
+        },
+        "checkout_list_XNpHJY": {
+          "type": "checkout_list",
+          "settings": {}
+        },
+        "complementary_arrrXW": {
+          "type": "complementary",
+          "disabled": true,
+          "settings": {
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": false,
+            "icon": "none",
+            "product_list_limit": 10,
+            "products_per_page": 3,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        }
+      },
+      "block_order": [
+        "bfcm_campaign_badge",
+        "title",
+        "judge_me_reviews_preview_badge_VBbXJW",
+        "price",
+        "delivery_estimate",
+        "shipping_cost",
+        "affirm_pay_over_time_messaging_product_block_kTxDbQ",
+        "custom_liquid_ErCUXw",
+        "variant_picker",
+        "selleasy_lb_upsell_addon_block_QFHnHX",
+        "quantity_selector",
+        "buy_buttons",
+        "activities_top_qV8Bdr",
+        "custom_liquid_bJXF4D",
+        "activities_top_zXQd4j",
+        "checkout_list_XNpHJY",
+        "complementary_arrrXW"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "cus_text_1": "Download Brochure",
+        "cus_link_1": "https://webforms.pipedrive.com/f/ckzBDiOdWxvKiAs4kk7LLCTIRbPsdg46WE8RFicSySaVdIPVjKrCYkIjSZEgd9bdM7",
+        "cus_link_background": "#fff0ec",
+        "cus_text_color": "#e7310e",
+        "cus_text_2": "Join Launch Group For Discount",
+        "cus_link_2": "https://www.facebook.com/groups/onelasercobra",
+        "cus_link2_background": "#ecf7ff",
+        "cus_text2_color": "#27a6f8",
+        "show_lins_icont": false,
+        "icon1": "shopify://shop_images/support.png",
+        "tcvx1": "<p>U.S.-Based Engineers with Lifetime Support</p>",
+        "icon2": "shopify://shop_images/warranty.png",
+        "tcvx2": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty.\">1-Year Mechanical & Electrical Warranty</a></p>",
+        "icon3": "shopify://shop_images/Group.svg",
+        "tcvx3": "<p>Join Our Maker Community</p>",
+        "icon4": "shopify://shop_images/engineered_in_USA.png",
+        "tcvx4": "<p>Designed, Engineered, and Perfected in the USA!</p>",
+        "tcvx5": "",
+        "tcvx6": "",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_tag": false,
+        "customer_text_show_tags": "Early Bird Price",
+        "show_extra_tag": false,
+        "show_financing": true,
+        "show_origin_size": false,
+        "product_name_tag": "",
+        "event_main_title": "",
+        "event_sub_title": "",
+        "event_text": "",
+        "shop_url": "",
+        "terms_text": "",
+        "change_add_btn_name": "",
+        "just_show_shoppay": false,
+        "more_loan_text": "More Financing Options",
+        "more_loan_btn_text": "Click here",
+        "more_loan_btn_url": "shopify://pages/financing",
+        "switch_section": false,
+        "switch_section_id": ""
+      }
+    },
+    "one_grid_video_images_VzAijb": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/Cobra-product-A1.webp",
+        "image_phone": "shopify://shop_images/Corba-product-A1-M.webp",
+        "section_width": "maximum-width",
+        "max_width": 2000,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 30,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "#ffffff",
+        "subcolor_heading": "#e7310e",
+        "color_heading": "#ffffff",
+        "color_heading_bold": "#ffffff",
+        "color_descript": "#808080",
+        "block_color_heading": "#ffffff",
+        "block_color_descript": "#ffffff",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "one_grid_video_images_T8k4Vd": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "title": "<p>Workshop Essential Laser Engraver </p>",
+        "description": "",
+        "image": "shopify://shop_images/8AEF514F-176E-4530-BF28-CC94F6932738.png",
+        "image_phone": "shopify://shop_images/Workshop_Essential_Laser_Engraver_fb7bc414-d7f7-42a4-af57-e14dbcb344a1.png",
+        "section_width": "maximum-width",
+        "max_width": 1740,
+        "padding_top": 60,
+        "padding_bottm": 20,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "#e7310e",
+        "color_heading": "#000000",
+        "color_heading_bold": "#ffffff",
+        "color_descript": "#808080",
+        "block_color_heading": "#ffffff",
+        "block_color_descript": "#ffffff",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "one_custom_text_img_9rfBXF": {
+      "type": "one-custom-text-img",
+      "custom_css": [
+        ".one-custom-text-img {background-color: #f5f5f7;}"
+      ],
+      "name": "One Custom Text Img",
+      "settings": {
+        "section_width": "maximum-width",
+        "max_width": 1740,
+        "main_title": "",
+        "sub_title": "",
+        "rich_text": "",
+        "footer_title": "",
+        "main_img": "shopify://shop_images/web.webp",
+        "main_img_mb": "shopify://shop_images/mob.webp",
+        "is_dark": false,
+        "bold_color": "#e7310e",
+        "mt_pc": 100,
+        "mb_pc": 100,
+        "mt_mb": 30,
+        "mb_mb": 30,
+        "footer_title_color": "#808080"
+      }
+    },
+    "slide_introduction_imgs_ebghG7": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "slide_introduction_imgs_rUeJKV": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://youtu.be/F1ZJvoeANgk",
+            "video_imgs": "shopify://shop_images/Meet_CO2_Laser_Cobra_Series.webp",
+            "subtitle": "",
+            "content": "",
+            "head_title": "",
+            "description": "",
+            "author": "",
+            "video_tags": "01 / 05"
+          }
+        }
+      },
+      "block_order": [
+        "slide_introduction_imgs_rUeJKV"
+      ],
+      "name": "Slide-introduction-imgs",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "center",
+        "text_row_phone": "left",
+        "description": "",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "center",
+        "note_text_row_phone": "left",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 20,
+        "padding_bottm_phone": 20,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "arrange_pc": 1,
+        "arrange_ipad": 1,
+        "arrange_iphone": 1,
+        "note_size": 16,
+        "note_phone_size": 12,
+        "border_radius_size": 8,
+        "border_radius_phone_size": 8,
+        "show_pagination": false,
+        "show_sliding_width": false,
+        "show_height_content": true,
+        "slide_center": true,
+        "show_loop": false,
+        "show_buttons": false,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "",
+        "text_color": "",
+        "description_color": "",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "12px"
+      }
+    },
+    "product_banner_video_36NxDA": {
+      "type": "product-banner-video",
+      "name": "Product Banner Video",
+      "settings": {
+        "title": "The Fastest Glass-Tube Laser",
+        "description": "<p>The Cobra Series stands as the most efficient glass-tube laser machine in the industry, delivering 1,200mm/s engraving speed and 2G acceleration. Even at maximum velocity, it achieves razor-sharp detail with up to 1,000 DPI engraving precision. Cleaner edges and clearer details — engineered for high-efficiency, high-quality production.</p>",
+        "banner_pc": "shopify://shop_images/lQLPKeHyoW7E0FnNBwjNDwCwn_SeY46MqLwJpieYRHP0AQ_3840_1800.webp",
+        "banner_m": "shopify://shop_images/lQLPKeHyoW7E0FnNBwjNDwCwn_SeY46MqLwJpieYRHP0AQ_3840_1800.webp",
+        "section_background": "#f5f5f7",
+        "color_heading": "#000000",
+        "color_descript": "#808080"
+      }
+    },
+    "background_parameters_text_r7mJHw": {
+      "type": "background-parameters-text",
+      "blocks": {
+        "background_parameter_text_dYAXMP": {
+          "type": "background-parameter-text",
+          "settings": {
+            "tag": "Peak Power",
+            "title": "130 Watts",
+            "description": "Pro-Grade CO₂ Laser"
+          }
+        },
+        "background_parameter_text_x3hGya": {
+          "type": "background-parameter-text",
+          "settings": {
+            "tag": "Massive",
+            "title": "55.12\" x 35.43\"",
+            "description": "Work Area"
+          }
+        },
+        "background_parameter_text_fFrdbh": {
+          "type": "background-parameter-text",
+          "settings": {
+            "tag": "Top-Velocity",
+            "title": "1,200 mm/s",
+            "description": "Max Engraving Speed"
+          }
+        },
+        "background_parameter_text_tH4Wk8": {
+          "type": "background-parameter-text",
+          "settings": {
+            "tag": "Instant-Response",
+            "title": "2G",
+            "description": "Acceleration"
+          }
+        },
+        "background_parameter_text_bXeUww": {
+          "type": "background-parameter-text",
+          "settings": {
+            "tag": "Ultra-Fine",
+            "title": "1,000 DPI",
+            "description": "Max Engraving Resolution"
+          }
+        }
+      },
+      "block_order": [
+        "background_parameter_text_dYAXMP",
+        "background_parameter_text_x3hGya",
+        "background_parameter_text_fFrdbh",
+        "background_parameter_text_tH4Wk8",
+        "background_parameter_text_bXeUww"
+      ],
+      "name": "background-parameter-text",
+      "settings": {
+        "title": "Apex Dynamics  of Glass CO₂ Laser",
+        "text_row": "center",
+        "pc_banner_width": 1400,
+        "ipad_banner_width": 1200,
+        "iphone_banner_width": 500,
+        "text_size": 46,
+        "text_size_ipad": 32,
+        "text_size_iphone": 18,
+        "tag_size": 20,
+        "tag_size_ipad": 10,
+        "tag_size_iphone": 10,
+        "description_size": 20,
+        "description_size_ipad": 12,
+        "description_size_iphone": 10,
+        "grid_column": 6,
+        "grid_column_ipad": 3,
+        "grid_column_iphone": 2,
+        "gird_height": false,
+        "section_background": "#f5f5f7",
+        "color_title": "#000000",
+        "tag_color": "#808080",
+        "title_color": "#e7310e",
+        "descript_color": "#808080"
+      }
+    },
+    "product_outdoor_swiper_te4Mjc": {
+      "type": "Product-Outdoor-swiper",
+      "blocks": {
+        "outdoor_img_JiKnmj": {
+          "type": "Outdoor-img",
+          "settings": {
+            "heading": "CO₂ laser",
+            "image": "shopify://shop_images/CO2_Laser_0010cf47-d94c-493c-95d6-6f8be1e4852d.webp",
+            "phone_img": "shopify://shop_images/CO2_Laser_99b7f656-b33c-41a1-a38b-dbd891ef7c4a.webp"
+          }
+        },
+        "outdoor_img_WAnRYy": {
+          "type": "Outdoor-img",
+          "settings": {
+            "heading": "IR module",
+            "image": "shopify://shop_images/lQLPJxzmlkwbF5XNA7bNCWCwJlbpfaSvkSsJuEEaNpceAA_2400_950.webp",
+            "phone_img": "shopify://shop_images/lQLPKHbKFPTA6JXNBnLNA4Sw5NrihhbmS2kJuEEaNpceAQ_900_1650.webp"
+          }
+        }
+      },
+      "block_order": [
+        "outdoor_img_JiKnmj",
+        "outdoor_img_WAnRYy"
+      ],
+      "name": "Product-Outdoor-swiper",
+      "settings": {
+        "subtitle": "Modular Design",
+        "title": "Master 300+ materials with dual-laser power",
+        "description": "<p>CO₂ laser for non-metals, optional infrared laser for metal engraving.</p>",
+        "footnote": "<p>3W/5W IR Module sold separately as an upgrade package.</p><p>Designed for easy plug-and-play installation, fully integrated with LightBurn.</p>",
+        "max_width": 1200,
+        "padding_top": 100,
+        "padding_bottom": 60,
+        "padding_left": 60,
+        "padding_right": 30,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 10,
+        "padding_right_m": 10,
+        "arrange_pc": 160,
+        "arrange_ipad": 160,
+        "arrange_iphone": 120,
+        "background": "#F5f5f7",
+        "subtitle_color": "#E7310E",
+        "title_color": "#000000",
+        "descript_color": "#808080",
+        "slide_background": "#DEDEE4",
+        "slide_title_color": "#000000",
+        "active_title_backgrount": "#ffffff",
+        "active_title_color": "#000000",
+        "footnote_color": "#6B6B6B"
+      }
+    },
+    "one_banner_column_Apqhhb": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_xtDNmR": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/All-Material_Engraving_62e0c0f1-3657-4e42-b4fb-d7c67d387648.png",
+            "image_phone": "shopify://shop_images/All-Material_Engraving-MO_dcd851c2-e426-4c9c-8c23-8cf9ef7961e1.png",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_xtDNmR"
+      ],
+      "disabled": true,
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p>All-Material Engraving</p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "",
+        "description_text": "<p>Optional 3W/5W IR Module unlocks high-speed, large-format metal engraving and marking.</p>",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "",
+        "text_row": "left",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 0,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_banner_column_eD6ng8": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_DrxykY": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/DSP_5f57c37d-209d-444f-a0cf-31f47dafc10c.webp",
+            "image_phone": "shopify://shop_images/DSP.webp",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_DrxykY"
+      ],
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p>DSP-Based Control System</p>",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p>Work Faster. Produce More. Earn More.</p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "",
+        "description_text": "<p>Cobra's high-power motor system hits 2G acceleration and 1,200 mm/s speed— <br/>outperforming most glass-tube machines on the market. Less overshoot, faster recovery, smoother paths. And with DSP path optimization, Cobra runs 2 to 3 times more efficiently than G-code machines. A 30-minute job can be completed in just 10–15 minutes.</p>",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "",
+        "text_row": "left",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 30,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "#e32402",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_banner_column_qH4WfW": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_HCyUch": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/767762bfc00d23242d6c2e361bf9ec0f_5f8093a7-b0df-477d-9064-568a1fd44b6d.webp",
+            "image_phone": "shopify://shop_images/18e65ce49578d5e63630af53f20eaae1.webp",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_HCyUch"
+      ],
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p>Built-in Smart Dual Air-Assist</p>",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p>Cleaner Results, Zero Effort</p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "",
+        "description_text": "<p>The built-in Smart Dual Air-Assist System auto-switches between Low-Air for clean, detailed engraving corners and High-Air for faster cutting speed and safety.<br/><br/>Fully automatic and software-integrated — delivering cleaner edges and better results every time.</p>",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "",
+        "text_row": "left",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 30,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "#e32402",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_image_grid_text_ncQRbb": {
+      "type": "one-image-grid-text",
+      "blocks": {
+        "image_text_column_fhMKKP": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-left",
+            "video_url": "shopify://files/videos/自动对焦2_dc3272bb-9d12-43a5-97a6-d1b668aa1cb9.mov",
+            "item_title": "Autofocus",
+            "description": "<p>Automatically maintains optimal focus across different materials.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 40,
+            "imgs_width": 60
+          }
+        },
+        "image_text_column_Fawgaz": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-right",
+            "video_url": "shopify://files/videos/红点定位2.mov",
+            "item_title": "Red-Dot Positioning",
+            "description": "<p>Clearly indicates the optical path for precise material alignment.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 40,
+            "imgs_width": 60
+          }
+        },
+        "image_text_column_K3ABpe": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-left",
+            "video_url": "shopify://files/videos/换镜头2.mov",
+            "item_title": "MagSwitch™",
+            "description": "<p>Our patented MagSwitch™ lens holder makes lens changes and cleaning fast and completely tool-free.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 40,
+            "imgs_width": 60
+          }
+        }
+      },
+      "block_order": [
+        "image_text_column_fhMKKP",
+        "image_text_column_Fawgaz",
+        "image_text_column_K3ABpe"
+      ],
+      "name": "one-image-grid-text",
+      "settings": {
+        "subtitle": "<p>Red-Dot + Autofocus + MagSwitch™</p>",
+        "title": "Precision Made Simple",
+        "text_row": "left",
+        "text_row_phone": "center",
+        "description": "Autofocus is a core feature of every CO₂ laser — but it needs to be consistent, reliable, and built to last. With COBRA, it is. Simply place your material, press autofocus, and the machine sets the perfect focal distance every time. No guesswork, no adjustments. Pair that with our patented MagSwitch™ lens holder for fast, tool‑free lens changes. Different focal lengths deliver different levels of detail, and switching between them has never been easier.",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left": 30,
+        "padding_right": 30,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 10,
+        "padding_right_m": 10,
+        "background": "#F5F5F7",
+        "background_mobile": "#F5F5F7",
+        "block_background": "#ffffff",
+        "block_background_phone": "transparent",
+        "subcolor_heading": "#e7310e",
+        "heading_color": "",
+        "color_descript": "#808080",
+        "title_color": "#000000",
+        "descript_color": "#808080"
+      }
+    },
+    "one_image_grid_text_K3LKTj": {
+      "type": "one-image-grid-text",
+      "blocks": {
+        "image_text_column_WgzWyE": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-left",
+            "item_image": "shopify://shop_images/More_features-4_7ece4b70-b9ea-44d2-8f5b-056badaa9cb7.png",
+            "item_title": "Higher Precision Camera",
+            "description": "<p>Preview, align, and perfect designs—ideal for tumblers and detailed projects.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        },
+        "image_text_column_UHpJLi": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-right",
+            "item_image": "shopify://shop_images/More_features-3_63d43719-dbff-46d7-93f6-d15766a5081d.png",
+            "item_title": "GT5c Full Touch Screen Panel",
+            "description": "<p>Embedded touch panel flush with casing, offering a sleek, dust‑resistant, and impact‑resistant design. Responsive and precise touch control ensures <strong>effortless operation and reliable protection</strong>, suitable for diverse complex environments.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        },
+        "image_text_column_Kq7aiD": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-left",
+            "item_image": "shopify://shop_images/More_features-1_c19d9231-17b8-40ef-9ac6-099d31faca5d.png",
+            "item_title": "Through-Feed Door Design",
+            "description": "<p>Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick) enables <strong>easy handling of extra-long materials</strong> and breaks through conventional processing size limitations.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        },
+        "image_text_column_CMrkQK": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-right",
+            "item_image": "shopify://shop_images/lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png",
+            "item_title": "Aerospace-Grade Aluminum",
+            "description": "<p>The gantry is constructed from high-density, integrally extruded aerospace-grade aluminum, and validated through NVH (Noise, Vibration, Harshness) testing to <strong>maintain stability even at high speeds.</strong></p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        },
+        "image_text_column_a4zkcC": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-left",
+            "item_image": "shopify://shop_images/lQLPKdCDvZGk4knNArzNBJywNPs0LLukb2EJpQlShJ3ZAA_1180_700.png",
+            "item_title": "Ball‑Screw Z‑Axis",
+            "description": "<p>The high-precision Ball-Screw Z-axis delivers a remarkable repeat positioning accuracy of ±0.01 mm, <strong>ensuring your focal height remains perfectly consistent</strong> for flawless engraving on every layer.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        },
+        "image_text_column_DTMzxd": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-right",
+            "item_image": "shopify://shop_images/lQLPJwGnrE0lkknNArzNBJywix_ajoxTUYsJpQlShJ3ZAQ_1180_700.png",
+            "item_title": " Synchronized Belt System",
+            "description": "<p>Engineered with an Integrated Synchronous Belt System, Cobra eliminates backlash and torque loss,<strong> providing ultra-smooth motion and rock-solid stability </strong>even during high-speed vertical adjustments.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        },
+        "image_text_column_NzWJBX": {
+          "type": "image-text-column",
+          "settings": {
+            "img_order": "img-left",
+            "item_image": "shopify://shop_images/2A81C3FB-2816-4CCF-90D0-1FFC24A65710.jpg",
+            "item_title": "Upgradable IR Module",
+            "description": "<p>Optional 3W and 5W IR modules are available separately, starting at $599, with simple user installation.</p>",
+            "text_row": "left",
+            "text_row_phone": "center",
+            "text_width": 50,
+            "imgs_width": 50
+          }
+        }
+      },
+      "block_order": [
+        "image_text_column_WgzWyE",
+        "image_text_column_UHpJLi",
+        "image_text_column_Kq7aiD",
+        "image_text_column_CMrkQK",
+        "image_text_column_a4zkcC",
+        "image_text_column_DTMzxd",
+        "image_text_column_NzWJBX"
+      ],
+      "name": "one-image-grid-text",
+      "settings": {
+        "subtitle": "",
+        "title": "Designed Around Your Workflow",
+        "text_row": "left",
+        "text_row_phone": "center",
+        "description": "",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left": 30,
+        "padding_right": 30,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 10,
+        "padding_right_m": 10,
+        "background": "#F5F5F7",
+        "background_mobile": "#F5F5F7",
+        "block_background": "#FFFFFF",
+        "block_background_phone": "transparent",
+        "subcolor_heading": "",
+        "heading_color": "",
+        "color_descript": "",
+        "title_color": "#000000",
+        "descript_color": "#808080"
+      }
+    },
+    "slide_introduction_imgs_fPede8": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "slide_introduction_imgs_A7F89L": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=fdmr7l_crhI",
+            "video_imgs": "shopify://shop_images/comparison.jpg",
+            "subtitle": "",
+            "content": "",
+            "head_title": "",
+            "description": "",
+            "author": "",
+            "video_tags": "01 / 05"
+          }
+        }
+      },
+      "block_order": [
+        "slide_introduction_imgs_A7F89L"
+      ],
+      "name": "Slide-introduction-imgs",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p>Pro-Level Precision on a Glass Tube Laser</p>",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "User Spotlight: Professional Leatherette Results with the Cobra 100W",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "center",
+        "description": "<p>Watch how the Cobra 100W delivers clean, high-detail leatherette engravings that rival expensive RF systems. See the best settings to eliminate charring and boost your production quality.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "<p>All testimonials and comparisons are based on independent third-party user experiences. They do not reflect the views or official claims of OneLaser. Performance may vary depending on usage conditions, materials, and configuration. This content is for informational purposes only.</p>",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 20,
+        "padding_bottm_phone": 20,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 1,
+        "arrange_ipad": 1,
+        "arrange_iphone": 1,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 8,
+        "border_radius_phone_size": 8,
+        "show_pagination": true,
+        "show_sliding_width": false,
+        "show_height_content": true,
+        "slide_center": true,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e7310e",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "#a8a8a8",
+        "img_video_radius": "12px"
+      }
+    },
+    "one_banner_column_CBCgXJ": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_Nf6eKN": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png",
+            "image_phone": "shopify://shop_images/1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_Nf6eKN"
+      ],
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "<p>Behind the Scenes • Quality First</p>",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p>In Active Production Now</p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "",
+        "description_text": "<p>The Cobra Series is currently in full production at our factory. Each unit is meticulously assembled and thoroughly tested to ensure exceptional performance, reliability, and build quality.</p><p>We truly appreciate your patience and support, and we look forward to delivering a machine that exceeds your expectations.</p>",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "",
+        "text_row": "left",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 30,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "#e32402",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_banner_column_DcXgwc": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_GQYMHd": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/lQLPJxhQbiN4_SnNA8DNCWCwm-i4f9JrNxYJpKyBaZhEAA_2400_960.webp",
+            "image_phone": "shopify://shop_images/lQLPJxhQbiN4_SnNA8DNCWCwm-i4f9JrNxYJpKyBaZhEAA_2400_960.webp",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_GQYMHd"
+      ],
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p>US Support Team & Warranty</p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "",
+        "description_text": "<p>When you buy from OneLaser, you’re not just getting a machine — you’re backed by a real team.<br/><br/>From setup and training to long-term support, we’re with you every step of the way. Help is always just a phone call away, with direct access to our local and global teams.<br/><br/>We also offer nationwide on-site service across the U.S., so expert support can reach you wherever you are.<br/>Fast, reliable, and built around your success.<br/></p><p><strong>Limited warranty:</strong> Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions. <a href=\"/pages/warranty-policy\">Read the Warranty Policy.</a></p>",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "",
+        "text_row": "left",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 30,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_list_aH3cYr": {
+      "type": "one-list",
+      "blocks": {
+        "item_war8x8": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/Fit_for_Every_Scenario-1_2x_904862e8-9598-44bf-b5d3-7ab7d57e9a82.png",
+            "item_title": "Large-Format Marking",
+            "item_text": "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick) enables easy handling of extra-long materials and breaks through conventional processing size limitations.",
+            "link_name": "",
+            "link_url": ""
+          }
+        },
+        "item_WL8xXB": {
+          "type": "item",
+          "settings": {
+            "img": "shopify://shop_images/Fit_for_Every_Scenario-2_2x_9fbfd0e0-4f92-4367-b518-13926601685c.png",
+            "item_title": "STEM Education",
+            "item_text": "Across STEM classrooms and makerspaces, Cobra empowers students and educators to prototype, create, and explore, delivering industrial-grade precision for applications from wood engraving to robotics components.",
+            "link_name": "",
+            "link_url": ""
+          }
+        },
+        "item_3gfnVq": {
+          "type": "item",
+          "settings": {
+            "img": "shopify://shop_images/Fit_for_Every_Scenario-3_2x_4dd8140f-3e78-4d4f-a011-3ba779d7523b.png",
+            "item_title": "Workshop",
+            "item_text": "Take your workshop to the next level with the OneLaser Cobra. It excels at precise engraving and batch production on diverse materials — an absolute must for professionals and experts!",
+            "link_name": "",
+            "link_url": ""
+          }
+        },
+        "item_GHaTy3": {
+          "type": "item",
+          "settings": {
+            "img": "shopify://shop_images/Fit_for_Every_Scenario-4_2x_596e8faf-449f-4683-a1bb-d86497dd1143.png",
+            "item_title": "Industrial Part Marking",
+            "item_text": "Require fast, permanent traceability? Cobra provides high-contrast marking on metals and composites — ideal for serial numbers, QR codes, and compliance labeling at scale.",
+            "link_name": "",
+            "link_url": ""
+          }
+        },
+        "item_jExrLB": {
+          "type": "item",
+          "settings": {
+            "img": "shopify://shop_images/Fit_for_Every_Scenario-5_2x_086b8c38-a825-472d-8c58-99b5a3e60820.png",
+            "item_title": "Customization Business",
+            "item_text": "Engrave premium products with exquisite detail — from branded wooden boxes to metal tags. The OneLaser Cobra equips personalization studios to deliver flawless results for a wide range of client requests.",
+            "link_name": "",
+            "link_url": ""
+          }
+        },
+        "item_ztdyEd": {
+          "type": "item",
+          "settings": {
+            "img": "shopify://shop_images/Fit_for_Every_Scenario-6_2x_e339065f-fe4f-4166-8425-26416816f3a0.png",
+            "item_title": "Small-Batch Manufacturing",
+            "item_text": "Scale up without the hassle! Cobra tackles custom and repeat jobs with equal ease — a game-changer for small manufacturers navigating diverse materials and tight deadlines.",
+            "link_name": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_war8x8",
+        "item_WL8xXB",
+        "item_3gfnVq",
+        "item_GHaTy3",
+        "item_jExrLB",
+        "item_ztdyEd"
+      ],
+      "disabled": true,
+      "name": "One List",
+      "settings": {
+        "main_title": "Precise, Powerful, & Fit for Every Scenario",
+        "sub_title": "",
+        "main_button_text": "",
+        "main_button_link": "",
+        "is_dark": true,
+        "mt_pc": 70,
+        "mb_pc": 70,
+        "mt_mb": 50,
+        "mb_mb": 50,
+        "section_background": "#f5f5f7",
+        "heading_color": "#000000",
+        "block_title_color": "#000000",
+        "block_descript_color": "#a6a6a6"
+      }
+    },
+    "one_banner_column_PWJPUH": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_TVK4H3": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp",
+            "image_phone": "shopify://shop_images/Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_TVK4H3"
+      ],
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p>Software Compatibility</p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "Works with LightBurn, RDWorks, and other popular platforms for an easy learning curve.",
+        "description_text": "",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "",
+        "text_row": "flex-start",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 30,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "",
+        "color_heading": "#000000",
+        "color_heading_bold": "",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_banner_column_rVxKja": {
+      "type": "One-Banner-column",
+      "blocks": {
+        "banner_text_YcPfdX": {
+          "type": "Banner-text",
+          "settings": {
+            "image": "shopify://shop_images/Makerboost_a35b9158-59af-4a8b-8a35-89e19490f520.png",
+            "image_phone": "shopify://shop_images/Makerboost_a35b9158-59af-4a8b-8a35-89e19490f520.png",
+            "title": "",
+            "title_text": "",
+            "description": "",
+            "description_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_text_YcPfdX"
+      ],
+      "disabled": true,
+      "name": "One-Banner-column",
+      "settings": {
+        "section_id": "",
+        "subtitle": "",
+        "subtitle_size": 20,
+        "subtitle_phone_size": 14,
+        "title": "<p><strong>MakerBoost：Built by OneLaser. Optimized for Cobra.</strong></p>",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "description": "MakerBoost goes beyond mere compatibility — it’s fully integrated into the Cobra platform, with functions designed exclusively for high-efficiency engraving, batch coding, and intelligent alignment. It provides operators with robust tools through a streamlined interface and automates tasks that previously demanded additional steps.",
+        "description_text": "",
+        "descript_size": 20,
+        "descript_phone_size": 14,
+        "footnote": "Makerboost + Cobra = Quick setup, fewer mistakes, seamless workflow — ready to go instantly.",
+        "text_row": "flex-start",
+        "section_width": "maximum-width",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_left_pc": 0,
+        "padding_bottom": 30,
+        "padding_left_m": 20,
+        "padding_text": 50,
+        "padding_text_pc": 40,
+        "padding_text_m": 30,
+        "padding_textm": 0,
+        "show_builtin_row": true,
+        "builtin_label": "MORE BUILT IN",
+        "spec_icon_color": "#ff4d22",
+        "section_background": "#f5f5f7",
+        "subcolor_heading": "",
+        "color_heading": "rgba(0,0,0,0)",
+        "color_heading_bold": "linear-gradient(90deg, rgba(217, 68, 176, 1) 0.02%, rgba(31, 199, 227, 1) 80.29%)",
+        "color_descript": "#808080",
+        "block_color_heading": "",
+        "block_color_blod": "",
+        "block_color_descript": "",
+        "footenote_color": "#e7310e",
+        "border_color": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "border_radius_pc": 12,
+        "border_radius_phone": 12
+      }
+    },
+    "one_product_compare_RdANTQ": {
+      "type": "one-product-compare",
+      "name": "one-Product-Contrast",
+      "settings": {
+        "title": "Cobra Model Comparison & Specs",
+        "content": "",
+        "show_content": false,
+        "imgs": "shopify://shop_images/Specs.png",
+        "product_list": [],
+        "product_data": "",
+        "download_text": "Download Brochure",
+        "download_url": "https://webforms.pipedrive.com/f/ckzBDiOdWxvKiAs4kk7LLCTIRbPsdg46WE8RFicSySaVdIPVjKrCYkIjSZEgd9bdM7",
+        "section_background": "#f5f5f7"
+      }
+    },
+    "one_faq_AxCJek": {
+      "type": "one-faq",
+      "blocks": {
+        "item_nKACNR": {
+          "type": "item",
+          "settings": {
+            "item_question": "What is the Dual-Laser System?",
+            "item_answer": "The Hydra Dual-Laser System is a cutting-edge dual-power-source laser platform combining a glass CO2 laser tube and an RF metal tube. The design of these two laser tubes optimizes their performance for various laser processing tasks, offering unparalleled cutting versatility and precision."
+          }
+        },
+        "item_EXXKTV": {
+          "type": "item",
+          "settings": {
+            "item_question": "How fast can Hydra engrave?",
+            "item_answer": "The maximum engraving speed is an impressive 1200 mm/s, paired with 3G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects."
+          }
+        },
+        "item_D7gdbC": {
+          "type": "item",
+          "settings": {
+            "item_question": "How fast can Hydra cut?",
+            "item_answer": "This will depend on the model, the glass tube's wattage, and how thick the material is.\nFor example, if you are cutting ⅛” acrylic on the Hydra 9, you can cut this with the glass tube going about 25 mm/s, but with the Hydra 16, you will be able to cut it going 35 mm/s or faster."
+          }
+        },
+        "item_6XpmYD": {
+          "type": "item",
+          "settings": {
+            "item_question": "Can I engrave on metal with Hydra?",
+            "item_answer": "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed laser engraving projects."
+          }
+        },
+        "item_PXwdrr": {
+          "type": "item",
+          "settings": {
+            "item_question": "Can I engrave cups with Hydra?",
+            "item_answer": "Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly engrave cylindrical objects such as cups.\nPro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality rotary attachments."
+          }
+        },
+        "item_XGiJNr": {
+          "type": "item",
+          "settings": {
+            "item_question": "Does the Hydra come with a built-in solenoid?",
+            "item_answer": "Yes, the Hydra comes with a built-in solenoid, allowing automatic control of the air assist system for improved laser cutting and engraving efficiency.\n\nThe solenoid is a crucial component in laser machines for controlling the air assist system. Its function not only enhances the efficiency and quality of cutting and engraving but also optimizes the workflow through automated control.\n\nIf your laser machine does not come equipped with a solenoid, you may need to manually operate the airflow switch, which can increase workload and lead to resource wastage.\n\nChoosing a solenoid can significantly improve productivity and product quality, especially in scenarios involving frequent cutting and engraving tasks."
+          }
+        },
+        "item_nkzQYB": {
+          "type": "item",
+          "settings": {
+            "item_question": "Can I plug Hydra into a regular outlet?",
+            "item_answer": "Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker."
+          }
+        },
+        "item_fmE4iX": {
+          "type": "item",
+          "settings": {
+            "item_question": "Can Hydra fit through a regular door?",
+            "item_answer": "It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers, totaling 40.75″ in height: The top and middle layers combined measure 31.50″. The bottom layer measures 9.25″."
+          }
+        }
+      },
+      "block_order": [
+        "item_nKACNR",
+        "item_EXXKTV",
+        "item_D7gdbC",
+        "item_6XpmYD",
+        "item_PXwdrr",
+        "item_XGiJNr",
+        "item_nkzQYB",
+        "item_fmE4iX"
+      ],
+      "disabled": true,
+      "name": "One Faq",
+      "settings": {
+        "main_title": "FAQs",
+        "descript": "",
+        "text_row": "left",
+        "mt_pc": 50,
+        "mb_pc": 100,
+        "mt_mb": 30,
+        "mb_mb": 30,
+        "show_iconfont": true,
+        "section_background": "#f5f5f7",
+        "section_box_color": "#ffffff",
+        "active_box_color": "#e1e5f0",
+        "active_title_color": "#000000",
+        "block_title_color": "#000000",
+        "block_descript_color": "#000000",
+        "title_color": "#000000",
+        "descript_color": "#000000",
+        "faq_icon_color": "#ffffff"
+      }
+    },
+    "blocks_FT4tCt": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_e9b1873_U4677W": {
+          "type": "ai_gen_block_e9b1873",
+          "settings": {
+            "section_bg_color": "#f5f5f7",
+            "content_width_desktop": 1200,
+            "content_width_mobile": 500,
+            "section_padding_top_desktop": 60,
+            "section_padding_bottom_desktop": 60,
+            "section_padding_top_mobile": 30,
+            "section_padding_bottom_mobile": 30,
+            "title": "Still Have Questions?",
+            "subtitle": "",
+            "description": "",
+            "text_color": "#333333",
+            "header_alignment_desktop": "left",
+            "header_alignment_mobile": "center",
+            "title_font_size_desktop": 36,
+            "title_font_size_mobile": 24,
+            "subtitle_font_size_desktop": 20,
+            "subtitle_font_size_mobile": 16,
+            "description_font_size_desktop": 16,
+            "description_font_size_mobile": 14,
+            "title_subtitle_spacing_desktop": 10,
+            "title_subtitle_spacing_mobile": 10,
+            "subtitle_description_spacing_desktop": 10,
+            "subtitle_description_spacing_mobile": 10,
+            "columns_desktop": 4,
+            "columns_mobile": "2",
+            "column_bg_color": "#ffffff",
+            "column_border_thickness": 1,
+            "column_border_color": "#fb4616",
+            "column_border_radius": 20,
+            "column_padding_desktop": 20,
+            "column_padding_mobile": 10,
+            "column_horizontal_alignment": "center",
+            "column_vertical_alignment": "center",
+            "icon_size_desktop": 80,
+            "icon_size_mobile": 60,
+            "icon_spacing_desktop": 10,
+            "icon_spacing_mobile": 5,
+            "column_title_color": "#333333",
+            "column_description_color": "#666666",
+            "column_title_font_size_desktop": 20,
+            "column_title_font_size_mobile": 14,
+            "column_description_font_size_desktop": 16,
+            "column_description_font_size_mobile": 12,
+            "column_title_spacing_desktop": 10,
+            "column_title_spacing_mobile": 5,
+            "column_1_enabled": true,
+            "column_1_icon": "shopify://shop_images/icons8-_-100.png",
+            "column_1_title": "Phone Number",
+            "column_1_description": "626-800-4130",
+            "column_1_link": "tel:626-800-4130",
+            "column_2_enabled": true,
+            "column_2_icon": "shopify://shop_images/icons8-email-100.png",
+            "column_2_title": "Email",
+            "column_2_description": "sales@1laser.com",
+            "column_2_link": "mailto:sales@1laser.com",
+            "column_3_enabled": true,
+            "column_3_icon": "shopify://shop_images/icons8-document-100.png",
+            "column_3_title": "Get Expert Advice",
+            "column_3_description": "Submit an Inquiry for a Prompt Response",
+            "column_3_link": "https://webforms.pipedrive.com/f/73R8JCxSTUUd2GYnxKzPidB9Jxf9Co2PqEAMOVNs6fAerGDCx9m77MDagx7GTnSPbt",
+            "column_4_enabled": true,
+            "column_4_icon": "shopify://shop_images/icons8-address-100.png",
+            "column_4_title": "Visit Showroom",
+            "column_4_description": "20472 Crescent Bay Dr, Lake Forest, CA 92630",
+            "column_4_link": "",
+            "column_5_enabled": false,
+            "column_5_title": "Feature 5",
+            "column_5_description": "Describe your feature here",
+            "column_5_link": "",
+            "column_6_enabled": false,
+            "column_6_title": "Feature 6",
+            "column_6_description": "Describe your feature here",
+            "column_6_link": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_e9b1873_U4677W"
+      ],
+      "name": "Multi column",
+      "settings": {}
+    },
+    "17822648645462ce97": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_3pDpL8": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "hide_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_3pDpL8"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/lQLPKeHyoW7E0FnNBwjNDwCwn_SeY46MqLwJpieYRHP0AQ_3840_1800.webp",
+            "title": "1,200 mm/s at 2G",
+            "text": "Fast engraving for a glass-tube laser.",
+            "sections": "product_banner_video_36NxDA,one_banner_column_eD6ng8"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/767762bfc00d23242d6c2e361bf9ec0f_5f8093a7-b0df-477d-9064-568a1fd44b6d.webp",
+            "title": "Cleaner cuts and engraving",
+            "text": "Dual air assist that switches automatically.",
+            "sections": "one_banner_column_qH4WfW"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png",
+            "title": "Autofocus and red dot",
+            "text": "Focuses the lens and shows where the job lands.",
+            "sections": "one_image_grid_text_ncQRbb"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/More_features-3_63d43719-dbff-46d7-93f6-d15766a5081d.png",
+            "title": "Camera and pass-through",
+            "text": "Plus touchscreen control for daily jobs.",
+            "sections": "one_image_grid_text_K3LKTj"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp",
+            "title": "Software you already know",
+            "text": "Works with LightBurn and RDWorks.",
+            "sections": "one_banner_column_PWJPUH"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/web.webp",
+            "title": "All features at a glance",
+            "text": "What every Cobra comes with.",
+            "sections": "one_custom_text_img_9rfBXF,one_grid_video_images_T8k4Vd"
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png",
+            "title": "Inside our factory",
+            "text": "See how each machine is built.",
+            "sections": "one_banner_column_CBCgXJ"
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/lQLPJxhQbiN4_SnNA8DNCWCwm-i4f9JrNxYJpKyBaZhEAA_2400_960.webp",
+            "title": "U.S. support and warranty",
+            "text": "A real team behind your machine.",
+            "sections": "one_banner_column_DcXgwc"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6",
+        "card_7",
+        "card_8"
+      ],
+      "settings": {
+        "heading": "Take a closer look",
+        "text": "",
+        "popup_only": ""
+      }
+    }
+  },
+  "order": [
+    "product_list_nav_QWVpUW",
+    "main",
+    "one_grid_video_images_VzAijb",
+    "os26_highlights",
+    "one_grid_video_images_T8k4Vd",
+    "one_custom_text_img_9rfBXF",
+    "slide_introduction_imgs_ebghG7",
+    "product_banner_video_36NxDA",
+    "background_parameters_text_r7mJHw",
+    "product_outdoor_swiper_te4Mjc",
+    "one_banner_column_Apqhhb",
+    "one_banner_column_eD6ng8",
+    "one_banner_column_qH4WfW",
+    "one_image_grid_text_ncQRbb",
+    "one_image_grid_text_K3LKTj",
+    "slide_introduction_imgs_fPede8",
+    "one_banner_column_CBCgXJ",
+    "one_banner_column_DcXgwc",
+    "one_list_aH3cYr",
+    "one_banner_column_PWJPUH",
+    "one_banner_column_rVxKja",
+    "one_product_compare_RdANTQ",
+    "one_faq_AxCJek",
+    "blocks_FT4tCt",
+    "17822648645462ce97"
+  ]
+}

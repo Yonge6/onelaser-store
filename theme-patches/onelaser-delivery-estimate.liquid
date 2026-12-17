@@ -1,0 +1,66 @@
+{% doc %}
+Renders shipping estimates for the selected physical product variant.
+@param {product} product - Product being viewed.
+@param {object} block - Delivery estimate block settings.
+@param {string} section_id - Product section identifier.
+@param {object} [shipping_block] - Optional shipping cost block.
+{% enddoc %}
+{% liquid
+  assign delivery_variant = product.selected_or_first_available_variant
+  assign product_dispatch_estimate = delivery_variant.metafields.custom.preorder_dispatch_estimate.value | default: product.metafields.custom.preorder_dispatch_estimate.value
+  assign dispatch_estimate = product_dispatch_estimate | default: block.settings.preorder_date
+  # a ship date that has gone by is never shown: the customer reads the "to be confirmed" line until the date is updated
+  assign os26_ship_day = dispatch_estimate | date: '%Y%m%d' | plus: 0
+  assign os26_today = 'now' | date: '%Y%m%d' | plus: 0
+  if os26_ship_day > 20000000 and os26_ship_day < os26_today
+    assign dispatch_estimate = blank
+  endif
+  assign is_preorder = false
+  if product_dispatch_estimate != blank or product.metafields.custom.show_pre_sale_tag.value == true
+    assign is_preorder = true
+  endif
+  if delivery_variant.inventory_management != blank and delivery_variant.inventory_quantity <= 0 and delivery_variant.inventory_policy == 'continue'
+    assign is_preorder = true
+  endif
+  if block.settings.mode == 'preorder'
+    assign is_preorder = true
+  elsif block.settings.mode == 'regular'
+    assign is_preorder = false
+  endif
+  assign dispatch_hours = block.settings.dispatch_hours | at_least: 1 | append: ''
+  assign delivery_state = 'regular'
+  assign dispatch_text = block.settings.dispatch_text | replace: '[hours]', dispatch_hours
+  if is_preorder
+    assign delivery_state = 'preorder'
+    if dispatch_estimate != blank
+      assign dispatch_text = block.settings.preorder_text | replace: '[date]', dispatch_estimate
+    else
+      assign dispatch_text = block.settings.preorder_pending
+    endif
+  elsif delivery_variant.available == false
+    assign delivery_state = 'unavailable'
+    assign dispatch_text = block.settings.unavailable_text
+  endif
+%}
+<onelaser-delivery-estimate
+  id="DeliveryEstimate-{{ section_id }}-{{ block.id }}"
+  class="ol-delivery"
+  data-section="{{ section_id }}"
+  data-state="{{ delivery_state }}"
+  aria-live="polite"
+  style="--ol-delivery-bg:{{ block.settings.background }};--ol-delivery-border:{{ block.settings.border_color }};--ol-delivery-text:{{ block.settings.text_color }};--ol-delivery-accent:{{ block.settings.accent_color }}"
+  {% unless block.settings.enabled and delivery_variant.requires_shipping %}hidden{% endunless %}
+  {{ block.shopify_attributes }}
+>
+  <div class="ol-delivery__card">
+    <div class="ol-delivery__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v12H3zM14 10h4l3 4v4h-7M3 10h11"/><circle cx="6.5" cy="18.5" r="2" fill="var(--ol-delivery-bg)"/><circle cx="17.5" cy="18.5" r="2" fill="var(--ol-delivery-bg)"/></svg></div>
+    <div class="ol-delivery__content">
+      {% if block.settings.heading != blank %}<p class="ol-delivery__heading">{{ block.settings.heading | escape }}</p>{% endif %}
+      <p class="ol-delivery__dispatch">{% if is_preorder %}<span class="ol-delivery__badge">{{ block.settings.preorder_label | escape }}</span>{% endif %}{{ dispatch_text | escape }}</p>
+      {% if shipping_block != blank %}
+        {% render 'onelaser-shipping-cost', product: product, block: shipping_block, inline: true %}
+      {% endif %}
+    </div>
+  </div>
+</onelaser-delivery-estimate>
+

@@ -56,3 +56,16 @@ them again without re-reading the draft theme first, since someone may have chan
   `show_rf_power_note` option next to our calculator, and both XRF templates switch off the trade-up card as live does.
   The XRF templates keep our `os26_rf_note` and leave `show_rf_power_note` off, so the note shows once (decision open in
   docs/pre-launch-list.md).
+- 2026-12-16 machine product pages, shorter ("产品购买页 listing 优化，符合美国人的习惯，不要太长"). All 13 machine templates
+  (`product.*.json` here) come from the draft's own files through `scripts/pdp-templates.py`; the files as they were are in
+  `before/`. To redo them on newer team copies: download the draft's templates, run the script on them, compare, upload.
+  - Eight cards "Take a closer look" (`sections/os26-pdp-highlights.liquid`) open the page's long sections in a sheet
+    (`src/shopify/pdp.js`). The sections are still in the template, in their place, and show normally in the theme editor.
+  - Off the page: the side menu (`sticky-anchor-features`, it pointed at sections that are cards now), the configuration
+    box of the buy box, and the theme's and an app's buy bars (hidden in `pdp.css`; ours is the only one).
+  - Sizes and weights in inches and pounds first, metric in brackets. "Ship date" instead of "dispatch".
+  - The Hydra 16 Gen1 feature list showed a Hydra 9; it has its own picture now (`files/hydra-16-gen1-features.jpg`).
+  - `main-product.liquid`, `price.liquid`: short title, "MSRP" and "Save" wording, our rows and buy bar
+    (`snippets/os26-pdp.liquid`). `onelaser-delivery-estimate.liquid`: a ship date that has gone by is not shown; the
+    "to be confirmed" line shows until the team enters a new one.
+  - Guarded by `scripts/check-pdp.mjs` (part of `npm run theme`).

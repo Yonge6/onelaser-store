@@ -1,0 +1,262 @@
+# -*- coding: utf-8 -*-
+"""Short machine product pages: puts the highlight cards (section os26-pdp-highlights) into a product template.
+
+  python3 scripts/pdp-templates.py <folder with the theme's current templates> <output folder>
+
+Reads the team's templates as they are in the draft theme right now and writes the changed copies; nothing is written
+by hand, so it can be run again on a newer copy. What it changes is listed in theme-patches/README.md.
+Every section stays in the template. Sections named by a card open in a popup instead of showing on the page."""
+import io, json, re, sys
+
+HEAD = "/*\n * ------------------------------------------------------------\n * IMPORTANT: The contents of this file are auto-generated.\n *\n * This file may be updated by the Shopify admin theme editor\n * or related systems. Please exercise caution as any changes\n * made to this file may be overwritten.\n * ------------------------------------------------------------\n */\n"
+# A picture is either a file of the shop or "@section:n", the nth picture (from 0) that section already shows.
+HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
+
+HYDRA = dict(
+    heading="Take a closer look",
+    cards=[
+        ("38W Hybrid or 70W Pro", "RF engraving plus glass-tube cutting, or RF only.", HY + "hydra-gen2-38w-hybrid-artworks.webp", "one_tab_feature_Hgg9YY,product_comparison_table_pLLd6f"),
+        ("Sharper detail with RF", "0.07 mm spot and up to 2,000 DPI.", HY + "rf-cleaner-detail-v2.webp", "one_tab_feature_TD6JhT,one_banner_column_wbjLae"),
+        ("2,000 mm/s at 4G", "Actual working speed with AC servo motors.", HY + "speed-motion-hydra-wood-v3.webp", "one_tab_feature_CVRTer"),
+        ("Less setup between jobs", "Autofocus, camera positioning and dual air assist.", HY + "hydra-gen2-autofocus-red-dot-v2.webp", "one_grid_video_images_VMXcfX,product_tech_features_9KBhhB"),
+        ("Room for longer material", "Front-to-back pass-through, plus rotary jobs.", HY + "hydra-gen2-pass-through-v2.webp", "one_grid_video_images_rypbe6,product_tech_features_bhwMCk"),
+        ("Built-in safety", "Enclosed Class 1 design, interlocks and heat alarms.", HY + "hydra-gen2-interlocks-v2.webp", "product_tech_features_MekfAz"),
+        ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
+        ("What you could sell", "Product ideas with price and margin estimates.", HY + "product-engraved-jewelry-box-v2.webp", "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
+    ],
+    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+)
+# Hydra 7 Gen2 comes as the 70W Pro only
+HYDRA7 = dict(HYDRA, cards=[("70W Pro vs. 38W Hybrid", "How the two Gen2 setups compare.", "@one_tab_feature_Hgg9YY:1", HYDRA["cards"][0][3])] + HYDRA["cards"][1:])
+
+XRF1 = dict(
+    heading="Take a closer look",
+    cards=[
+        ("Sharper detail with RF", "Clean small text, photos and fine lines.", "@one_tab_feature_tkerVA:0", "one_tab_feature_tkerVA,one_tab_feature_Yr7Mkq,one_banner_column_rcTPLH"),
+        ("RF or glass tube?", "XRF next to a typical 55W glass-tube desktop.", "@one_tab_feature_tkerVA:2", "product_comparison_table_qmTHYU"),
+        ("1,200 mm/s at true 3G", "Working speed from Leadshine motors.", "@one_tab_feature_66ePpd:0", "one_tab_feature_66ePpd"),
+        ("Less setup between jobs", "Camera, autofocus and touchscreen control.", "@product_tech_features_grLwkz:0", "product_tech_features_grLwkz"),
+        ("Room to grow", "Optional riser base, rotary and conveyor.", "@product_tech_features_GNQcfr:1", "product_tech_features_GNQcfr"),
+        ("Built-in safety", "Class 1 design, lid interlock and heat alarm.", "@product_tech_features_gFab4z:2", "product_tech_features_gFab4z"),
+        ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_7Q4Uqj:1", "product_feature_image_7Q4Uqj"),
+        ("What you could sell", "Product ideas with price and margin estimates.", "@product_opportunities_6GMftq:0", "one_grid_video_images_3NLdAK,product_opportunities_6GMftq"),
+    ],
+    after="one_grid_video_images_eWxBfz", materials="one_material_showcase_tabs_bLB6kd",
+)
+XRF2 = dict(
+    heading="Take a closer look",
+    cards=[
+        ("38W or 70W RF", "Fine detail, or more power for deeper work.", "@one_tab_feature_Hgg9YY:0", "one_tab_feature_Hgg9YY"),
+        ("What is new in Gen2", "Side by side with the first XRF.", "@one_grid_video_images_VMXcfX:0", "product_comparison_table_WkQxih,one_grid_video_images_VMXcfX"),
+        ("Sharper detail with RF", "Clean small text, photos and fine lines.", "@one_tab_feature_TD6JhT:0", "one_tab_feature_TD6JhT"),
+        ("1,200 mm/s at true 3.5G", "Working speed from Leadshine motors.", "@one_tab_feature_CVRTer:0", "one_tab_feature_CVRTer"),
+        ("Less setup between jobs", "Camera, autofocus and touchscreen control.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB"),
+        ("Room to grow", "Optional riser base, rotary and conveyor.", "@product_tech_features_bhwMCk:2", "product_tech_features_bhwMCk"),
+        ("Built-in safety", "Class 1 design, lid interlock and heat alarm.", "@product_tech_features_MekfAz:2", "product_tech_features_MekfAz"),
+        ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
+    ],
+    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+)
+VERTIGO = dict(
+    heading="Take a closer look",
+    cards=[
+        ("Drinkware stands upright", "A built-in rotary, with nothing extra to attach.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB,product_comparison_table_pLLd6f"),
+        ("Fine detail on curves", "A 38W RF metal tube with up to 1,000 DPI.", "@one_tab_feature_TD6JhT:0", "one_tab_feature_TD6JhT,product_tech_features_nim4iB"),
+        ("Simple touchscreen control", "Red-light positioning and real-time updates.", "@product_tech_features_bdtYNT:0", "product_tech_features_bdtYNT"),
+        ("Fits on a counter", "Air-cooled, so there is no water chiller.", "@product_tech_features_eAW7zB:0", "product_tech_features_eAW7zB"),
+        ("Built for daily work", "Isolated electronics and a quick-release lens.", "@product_tech_features_MekfAz:1", "product_tech_features_MekfAz"),
+        ("Software you already know", "LightBurn, RDWorks and MakerBoost.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
+        ("What you could sell", "Product ideas with price and margin estimates.", "@product_opportunities_KPpEnW:0", "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
+        ("All features at a glance", "Everything VertiGo does, on one page.", "@one_grid_video_images_VMXcfX:0", "one_grid_video_images_VMXcfX"),
+    ],
+    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+)
+HYDRA1 = dict(
+    heading="Take a closer look",
+    cards=[
+        ("Two lasers in one machine", "Glass tube for cutting, RF for fine engraving.", "@features_tab_UErd96:0", "features_tab_UErd96"),
+        ("Detail up to 2,000 DPI", "Photo-quality engraving with the RF tube.", "@image_with_text_6FkFzH:0", "image_with_text_YdtzGX,image_with_text_6FkFzH"),
+        ("1,200 mm/s at true 3G", "Faster engraving on full-size jobs.", "@rich_text_bLVAgw:0", "rich_text_bLVAgw"),
+        ("Less setup between jobs", "Camera, autofocus and red-dot positioning.", "@image_with_text_LLJ3Lj:0", "image_with_text_LLJ3Lj,image_with_text_VKBywX,image_banner_qwWTnk,image_with_text_BHHCTa"),
+        ("Room for bigger pieces", "A 1.5-inch pass-through for long material.", "@img_text_1_BriLDe:0", "img_text_1_BriLDe"),
+        ("Built-in safety", "Fume control and a lid interlock.", "@image_banner_h8LezH:0", "image_with_text_d7rFTP,image_with_text_JjWRhY,image_banner_h8LezH"),
+        ("Touchscreen and Wi-Fi", "Run and monitor jobs your way.", "@image_with_text_VKBywX:0", "rich_text_qMh3A6,o_support_bAkhay"),
+        ("Software you already know", "Works with LightBurn and RDWorks.", "@rich_text_6jrBPq:0", "rich_text_6jrBPq"),
+    ],
+    after="rich_text_BgHjDY",
+)
+XT = dict(
+    heading="Take a closer look",
+    cards=[
+        ("Fast for a desktop", "Up to 1,000 mm/s with true 3G acceleration.", "@rich_text_bLVAgw:0", "rich_text_bLVAgw"),
+        ("XT or XRF?", "55W glass tube or 38W RF, side by side.", "@image_with_text_YdtzGX:0", "img_text_1_BriLDe,image_with_text_YdtzGX"),
+        ("Detail up to 1,000 DPI", "Crisp artwork on wood, leather and more.", "@image_with_text_6FkFzH:0", "image_with_text_6FkFzH"),
+        ("Less setup between jobs", "Camera, autofocus and red-dot positioning.", "@image_with_text_LLJ3Lj:0", "image_with_text_LLJ3Lj,image_with_text_VKBywX,image_with_text_BHHCTa,image_banner_qwWTnk"),
+        ("Room for tall tumblers", "The Riser Base add-on fits 40 oz tumblers.", "@image_with_text_7bGECp:0", "image_with_text_7bGECp,rich_text_APWkRM"),
+        ("Long boards, one job", "Add the automatic feeder for long material.", "@image_banner_h8LezH:0", "image_banner_h8LezH"),
+        ("Easier on your workshop", "Fume control and less than 65 dB.", "@image_with_text_KtpDfL:0", "image_with_text_d7rFTP,image_with_text_KtpDfL"),
+        ("Touchscreen and Wi-Fi", "Works with LightBurn and RDWorks.", "@rich_text_6jrBPq:0", "image_banner_Pc9mFb,rich_text_6jrBPq,o_support_bAkhay"),
+    ],
+    after="rich_text_BgHjDY",
+)
+
+# the older Hydra 16 page showed a Hydra 9 in its feature list; same angle, the right machine
+H16_PICTURE = ("features_tab_UErd96", "shopify://shop_images/Hydra-PC__20.jpg", "shopify://shop_images/hydra-16-gen1-features.jpg")
+
+
+def cobra(workflow, factory, support):
+    """The three Cobra pages are the same page with a few section names of their own."""
+    return dict(
+        heading="Take a closer look",
+        cards=[
+            ("1,200 mm/s at 2G", "Fast engraving for a glass-tube laser.", "@product_banner_video_36NxDA:0", "product_banner_video_36NxDA,one_banner_column_eD6ng8"),
+            ("Cleaner cuts and engraving", "Dual air assist that switches automatically.", "@one_banner_column_qH4WfW:0", "one_banner_column_qH4WfW"),
+            ("Autofocus and red dot", "Focuses the lens and shows where the job lands.", "@%s:3" % workflow, "one_image_grid_text_ncQRbb"),
+            ("Camera and pass-through", "Plus touchscreen control for daily jobs.", "@%s:1" % workflow, workflow),
+            ("Software you already know", "Works with LightBurn and RDWorks.", "@one_banner_column_PWJPUH:0", "one_banner_column_PWJPUH"),
+            ("All features at a glance", "What every Cobra comes with.", "@one_custom_text_img_9rfBXF:0", "one_custom_text_img_9rfBXF,one_grid_video_images_T8k4Vd"),
+            ("Inside our factory", "See how each machine is built.", "@%s:0" % factory, factory),
+            ("U.S. support and warranty", "A real team behind your machine.", "@%s:0" % support, support),
+        ],
+        after="one_grid_video_images_VzAijb",
+    )
+
+
+PAGES = {
+    "product.hydra-7-gen2-new20261012.json": HYDRA7,
+    "product.hydra-9-gen2-new202610.json": HYDRA,
+    "product.hydra-13-gen2-new-202610.json": HYDRA,
+    "product.hydra-16-gen2-new-202610.json": HYDRA,
+    "product.xrf-model.json": XRF1,
+    "product.demo-host-detail.json": XRF2,
+    "product.vertigo-new-202610126.json": VERTIGO,
+    "product.hydra-9-new.json": HYDRA1,
+    "product.hydra-16-new.json": dict(HYDRA1, swap=H16_PICTURE),
+    "product.xt-model.json": XT,
+    "product.cobra8.json": cobra("one_image_grid_text_iGz8mD", "one_banner_column_X4ARDj", "one_banner_column_DcXgwc"),
+    "product.cobra-2.json": cobra("one_image_grid_text_PVKUMe", "one_banner_column_DcXgwc", "one_banner_column_FHUnNc"),
+    "product.cobra14.json": cobra("one_image_grid_text_K3LKTj", "one_banner_column_CBCgXJ", "one_banner_column_DcXgwc"),
+}
+
+PLAIN = lambda v: re.sub(r"[^A-Za-z0-9_]", "", v)
+NAV = [("Highlights", "Highlights"), ("Materials", "Materials"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")]
+
+
+def load(path):
+    return json.loads(re.sub(r"^\s*/\*.*?\*/", "", io.open(path, encoding="utf-8").read(), flags=re.S))
+
+
+def picture(sections, ref):
+    if not ref.startswith("@"):
+        return ref
+    key, n = ref[1:].split(":")
+    found = re.findall(r'shopify://shop_images/[^"]+', json.dumps(sections[key], ensure_ascii=False))
+    return list(dict.fromkeys(found))[int(n)]
+
+
+def inches(mm, digits):
+    v = float(mm.replace(",", "")) / 25.4
+    return ("%.*f" % (digits, v)).rstrip("0").rstrip(".")
+
+
+def us_units(sections):
+    """Sizes and weights in inches and pounds first, the metric figure after it. Spot size and accuracy stay in mm."""
+    for s in sections.values():
+        for block in s.get("blocks", {}).values():
+            v = block.get("settings", {})
+            if s["type"] == "Product-specs-accordion" and block["type"] == "row":
+                label, value = v.get("label", ""), v.get("value", "")
+                if label == "Autofocus diameter" or label == "Manual-focus diameter":
+                    if value.endswith("mm") and v.get("value_note", "").endswith("in"):
+                        v["value"], v["value_note"] = v["value_note"], value
+                    continue
+                m = re.match(r"^([\d,]+(?:\.\d+)?(?: × [\d,]+)*) mm( · .*)?$", value)
+                if m and (label.startswith("Hydra") or re.search("size|travel|opening", label)):
+                    digits = 1 if "size" in label else 2
+                    v["value"] = "%s in (%s mm)%s" % (" × ".join(inches(x, digits) for x in m.group(1).split(" × ")), m.group(1), m.group(2) or "")
+            if s["type"] == "Specs":
+                for k, x in v.items():
+                    if isinstance(x, str) and re.search("weight", v.get("label", ""), re.I) and "lb" not in x:
+                        v[k] = re.sub(r"(\d+) ?kg", lambda m: "{:,} lb ({} kg)".format(round(int(m.group(1)) * 2.20462), m.group(1)), x)
+
+
+BOARD = "Create coordinated large, standard and miniature bottles with matching presentation boxes for events, gifting and limited releases."
+
+
+def copy_errors(sections):
+    """The serving board carried the words of the bottle set next to it."""
+    for s in sections.values():
+        for block in s.get("blocks", {}).values():
+            v = block.get("settings", {})
+            if v.get("title") == "Engraved Serving Board Collection" and v.get("detail_description") == BOARD:
+                v["detail_description"] = "Engrave names, dates or a family recipe on boards in several sizes for weddings, housewarmings and local shops."
+                v["guidance"] = "Use a flat engraving setup; material finishing and food-contact treatment are separate workflows."
+
+
+DOORS = ("Practical through-feed door design (front and rear feeding, up to 45mm thickness)", "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick)")
+
+
+def shorten(data, plan):
+    sections, order = data["sections"], data["order"]
+    for key in sections:
+        sections[key] = json.loads(json.dumps(sections[key]).replace(*DOORS))
+    def drop(key):
+        sections.pop(key); order.remove(key)
+    # the second menu bar only pointed at the sections that are cards now
+    for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
+        drop(key)
+    # a template holds 25 sections at most: one the team had already switched off makes room (it stays in the copy in theme-patches/before)
+    if len(order) > 24:
+        off = [k for k in order if sections[k].get("disabled")]
+        drop(off[0])
+    if plan.get("swap"):
+        key, old, new = plan["swap"]
+        sections[key] = json.loads(json.dumps(sections[key]).replace(old, new))
+    blocks, names = {}, []
+    for i, (title, text, image, targets) in enumerate(plan["cards"], 1):
+        for k in targets.split(","):
+            if k not in sections:
+                raise SystemExit("card %r opens section %r, which this template does not have" % (title, k))
+        names.append("card_%d" % i)
+        blocks[names[-1]] = {"type": "card", "settings": {"image": picture(sections, image), "title": title, "text": text, "sections": targets}}
+    sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names,
+                                   "settings": {"heading": plan["heading"], "text": plan.get("text", ""), "popup_only": plan.get("popup_only", "")}}
+    if plan.get("after"):
+        order.insert(order.index(plan["after"]) + 1, "os26_highlights")
+    main = sections["main"]["blocks"]
+    for block in main.values():
+        s = block.get("settings", {})
+        if block["type"] == "delivery_estimate" and s.get("preorder_text") == "Expected dispatch: [date].":
+            s["preorder_text"] = "Estimated ship date: [date]."
+        if block["type"] == "delivery_estimate":
+            for k in ("preorder_pending", "unavailable_text"):
+                s[k] = s.get(k, "").replace("Dispatch timing to be confirmed.", "Ship date to be confirmed.").replace("Dispatch timing will be confirmed when back in stock.", "We'll confirm the ship date once it's back in stock.")
+                if not s[k]:
+                    s.pop(k)
+        if block["type"] == "activities_top":
+            s["show_view_more_btn"] = True  # the description: five lines, then "View More"
+        if block["type"] == "product_configuration":
+            block["disabled"] = True  # repeats the choice and price the buy bar shows
+    # the page menu: one entry for each part that is still on the page
+    us_units(sections)
+    copy_errors(sections)
+    tabs = [k for k in order if sections[k]["type"] == "sticky-tab-nav"]
+    if tabs:
+        if plan.get("materials"):
+            for k, s in sections.items():
+                if s.get("settings", {}).get("section_id") == "ROI & Materials":
+                    s["settings"]["section_id"] = ""
+            sections[plan["materials"]]["settings"]["section_id"] = "Materials"
+        nav = sections[tabs[0]]
+        nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in NAV}
+        nav["block_order"] = list(nav["blocks"])
+    return data
+
+
+if __name__ == "__main__":
+    src, out = sys.argv[1:3]
+    for name, plan in PAGES.items():
+        data = shorten(load("%s/%s" % (src, name)), plan)
+        assert len(data["order"]) <= 25, name
+        io.open("%s/%s" % (out, name), "w", encoding="utf-8").write(HEAD + json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        print(name, len(data["order"]), "sections")

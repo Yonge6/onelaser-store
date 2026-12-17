@@ -51,9 +51,9 @@
             "transit_text": "Estimated transit: [min]–[max] business days after dispatch.",
             "preorder_label": "Pre-order",
             "preorder_date": "December 10, 2026",
-            "preorder_text": "Expected dispatch: [date].",
-            "preorder_pending": "Dispatch timing to be confirmed.",
-            "unavailable_text": "Currently unavailable. Dispatch timing will be confirmed when back in stock.",
+            "preorder_text": "Estimated ship date: [date].",
+            "preorder_pending": "Ship date to be confirmed.",
+            "unavailable_text": "Currently unavailable. We'll confirm the ship date once it's back in stock.",
             "show_peak": true,
             "peak_text": "Transit times are estimates. Peak-season delays may occur.",
             "background": "#f8f9fd",
@@ -107,7 +107,7 @@
           "disabled": true,
           "settings": {
             "activities_top": "<p>⚡ Fast, precise, built to perform.<br/>💰 Black Friday:  The best deal of 2025.<br/>🎁 Limited-time: Free Air Assist included!</p>",
-            "show_view_more_btn": false,
+            "show_view_more_btn": true,
             "limit_text": 5,
             "block_background": "",
             "block_color": ""
@@ -304,64 +304,48 @@
     "sticky_tab_nav_cc3hXD": {
       "type": "sticky-tab-nav",
       "blocks": {
-        "tab_xcVfxK": {
+        "tab_Highlights": {
           "type": "tab",
           "settings": {
-            "title": "Why XRF",
-            "target_id": "lasers"
+            "title": "Highlights",
+            "target_id": "Highlights"
           }
         },
-        "tab_8piqFg": {
+        "tab_Materials": {
           "type": "tab",
           "settings": {
-            "title": "Features",
-            "target_id": "Features"
+            "title": "Materials",
+            "target_id": "Materials"
           }
         },
-        "tab_t44yCj": {
-          "type": "tab",
-          "settings": {
-            "title": "ROI & Materials",
-            "target_id": "ROI & Materials"
-          }
-        },
-        "tab_RapErT": {
+        "tab_Specs": {
           "type": "tab",
           "settings": {
             "title": "Specs",
             "target_id": "Specs"
           }
         },
-        "tab_cC3pmw": {
-          "type": "tab",
-          "settings": {
-            "title": "Compare",
-            "target_id": "Compare"
-          }
-        },
-        "tab_HHFReJ": {
+        "tab_Reviews": {
           "type": "tab",
           "settings": {
             "title": "Reviews",
             "target_id": "Reviews"
           }
         },
-        "tab_fHYEnw": {
+        "tab_FAQS": {
           "type": "tab",
           "settings": {
-            "title": "FAQ & Support",
+            "title": "Support",
             "target_id": "FAQS"
           }
         }
       },
       "block_order": [
-        "tab_xcVfxK",
-        "tab_8piqFg",
-        "tab_t44yCj",
-        "tab_RapErT",
-        "tab_cC3pmw",
-        "tab_HHFReJ",
-        "tab_fHYEnw"
+        "tab_Highlights",
+        "tab_Materials",
+        "tab_Specs",
+        "tab_Reviews",
+        "tab_FAQS"
       ],
       "name": "Sticky Tab Nav",
       "settings": {
@@ -371,74 +355,6 @@
         "bg_color": "#f3f3f3",
         "text_color": "#7d7d7d",
         "active_color": "#ff3b00"
-      }
-    },
-    "sticky_anchor_features_g8KiXL": {
-      "type": "sticky-anchor-features",
-      "blocks": {
-        "tab_YHJNQm": {
-          "type": "tab",
-          "settings": {
-            "title": "RF Precision",
-            "target_id": "RF Precision"
-          }
-        },
-        "tab_YCxHTe": {
-          "type": "tab",
-          "settings": {
-            "title": "Speed & Motion",
-            "target_id": "Speed & Motion"
-          }
-        },
-        "tab_KVriiC": {
-          "type": "tab",
-          "settings": {
-            "title": "Smart Workflow",
-            "target_id": "Smart Workflow"
-          }
-        },
-        "tab_beebTX": {
-          "type": "tab",
-          "settings": {
-            "title": "Business Expansion",
-            "target_id": "Business"
-          }
-        },
-        "tab_EDrjVf": {
-          "type": "tab",
-          "disabled": true,
-          "settings": {
-            "title": "Reliability & Safety",
-            "target_id": "Reliability & Safety"
-          }
-        },
-        "tab_hEE8Dc": {
-          "type": "tab",
-          "settings": {
-            "title": "Software",
-            "target_id": "Software"
-          }
-        }
-      },
-      "block_order": [
-        "tab_YHJNQm",
-        "tab_YCxHTe",
-        "tab_KVriiC",
-        "tab_beebTX",
-        "tab_EDrjVf",
-        "tab_hEE8Dc"
-      ],
-      "name": "sticky-anchor-features",
-      "settings": {
-        "left_offset": 40,
-        "sidebar_width": 200,
-        "header_offset": 300,
-        "mobile_offset_top": 105,
-        "bg_color": "rgba(0,0,0,0)",
-        "bg_color_phone": "#ffffff",
-        "line_color": "#e0e0e0",
-        "text_color": "#000000",
-        "active_color": "#e7310e"
       }
     },
     "one_grid_video_images_eWxBfz": {
@@ -1550,7 +1466,7 @@
       "type": "One-grid-video-images",
       "name": "One-grid-video-images",
       "settings": {
-        "section_id": "ROI & Materials",
+        "section_id": "",
         "subtitle": "",
         "title": "",
         "description": "",
@@ -1967,7 +1883,7 @@
       ],
       "name": "one-material-showcase-tabs",
       "settings": {
-        "section_id": "",
+        "section_id": "Materials",
         "subtitle": "MATERIALS THAT BECOME BUSINESSES",
         "subtitle_size": 12,
         "subtitle_phone_size": 12,
@@ -2167,7 +2083,7 @@
           "type": "row",
           "settings": {
             "label": "Standalone size",
-            "value": "1085 × 725 × 268 mm",
+            "value": "42.7 × 28.5 × 10.6 in (1085 × 725 × 268 mm)",
             "value_note": ""
           }
         },
@@ -2663,7 +2579,8 @@
             "desc_color": "#777777",
             "btn_bg_color": "#e7310e",
             "btn_text_color": "#ffffff"
-          }
+          },
+          "disabled": true
         },
         "feature_card_waFzTY": {
           "type": "feature_card",
@@ -2865,13 +2782,105 @@
         "padding_top": 0,
         "padding_bottom": 60
       }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFDetailProof_EN_v3.webp",
+            "title": "Sharper detail with RF",
+            "text": "Clean small text, photos and fine lines.",
+            "sections": "one_tab_feature_tkerVA,one_tab_feature_Yr7Mkq,one_banner_column_rcTPLH"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_RFLongerLifespan_EN_v3.webp",
+            "title": "RF or glass tube?",
+            "text": "XRF next to a typical 55W glass-tube desktop.",
+            "sections": "product_comparison_table_qmTHYU"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Speed_Motion-wood.webp",
+            "title": "1,200 mm/s at true 3G",
+            "text": "Working speed from Leadshine motors.",
+            "sections": "one_tab_feature_66ePpd"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.jpg",
+            "title": "Less setup between jobs",
+            "text": "Camera, autofocus and touchscreen control.",
+            "sections": "product_tech_features_grLwkz"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionOptionalHeightVariant2_EN_v2.webp",
+            "title": "Room to grow",
+            "text": "Optional riser base, rotary and conveyor.",
+            "sections": "product_tech_features_GNQcfr"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp",
+            "title": "Built-in safety",
+            "text": "Class 1 design, lid interlock and heat alarm.",
+            "sections": "product_tech_features_gFab4z"
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "title": "Software you already know",
+            "text": "LightBurn, RDWorks and MakerBoost AI.",
+            "sections": "product_feature_image_7Q4Uqj"
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_ProductEngravedJewelryBox_EN_v3.webp",
+            "title": "What you could sell",
+            "text": "Product ideas with price and margin estimates.",
+            "sections": "one_grid_video_images_3NLdAK,product_opportunities_6GMftq"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6",
+        "card_7",
+        "card_8"
+      ],
+      "settings": {
+        "heading": "Take a closer look",
+        "text": "",
+        "popup_only": ""
+      }
     }
   },
   "order": [
     "main",
     "sticky_tab_nav_cc3hXD",
-    "sticky_anchor_features_g8KiXL",
     "one_grid_video_images_eWxBfz",
+    "os26_highlights",
     "featured_media_video_UfHUVk",
     "slide_introduction_imgs_FfiPiE",
     "one_tab_feature_tkerVA",

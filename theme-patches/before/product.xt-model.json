@@ -1,0 +1,1639 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_b7WhfM": {
+      "type": "image",
+      "disabled": true,
+      "settings": {
+        "img": "shopify://shop_images/PC_banner.jpg",
+        "mimg": "shopify://shop_images/mobile_banner.jpg",
+        "url": "",
+        "is_richtext": false
+      }
+    },
+    "product_list_nav_aKYf9z": {
+      "type": "product-list-nav",
+      "blocks": {
+        "product_BCgQJV": {
+          "type": "product",
+          "settings": {
+            "product_item": "onelaser-xrf-desktop-laser-machine"
+          }
+        },
+        "product_jKcH4A": {
+          "type": "product",
+          "settings": {
+            "product_item": "onelaser-xt-desktop-laser-machine"
+          }
+        }
+      },
+      "block_order": [
+        "product_BCgQJV",
+        "product_jKcH4A"
+      ],
+      "settings": {
+        "show_btn": true,
+        "btn_text": "Request Quote",
+        "btn_url": "shopify://pages/sales-consultation"
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "shipping_cost": {
+          "type": "shipping_cost",
+          "settings": {
+            "shipping_message": "",
+            "rate_mode": "fixed",
+            "rate_usd": 399
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_UPrL3a": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "custom_text_iqzF89": {
+          "type": "custom_text",
+          "disabled": true,
+          "settings": {
+            "content": "<p><strong>Get a $150 gift card + Free Tech Support</strong><br/><br/></p>",
+            "text_color": "#fb4616",
+            "text_size": 14,
+            "block_mt": 0,
+            "block_mb": 0
+          }
+        },
+        "custom_liquid_ErCUXw": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<p id=\"financing-price\" class=\"fin__a\">\n    Financing For As Low As <span id=\"financing-price-value\">$83.86</span> /Mo.\n    <a href=\"https://www.clicklease.com/partner/onelaser\" target=\"_blank\">Apply Now</a>\n</p>"
+          }
+        },
+        "activities_top_ebiWiA": {
+          "type": "activities_top",
+          "disabled": true,
+          "settings": {
+            "activities_top": "<p>💰 Black Friday :The best deal of 2025.<br/>🎁 Limited-time: Free Air Assist included!<br/>🚀 Ships fast — limited stock, no long waits.</p>",
+            "show_view_more_btn": false,
+            "limit_text": 5,
+            "block_background": "",
+            "block_color": ""
+          }
+        },
+        "countdown_nMJbjE": {
+          "type": "countdown",
+          "disabled": true,
+          "settings": {
+            "title": "Memorial Deals Ending",
+            "count_down_end_date": "20250603",
+            "count_down_end_time": "15:00:00",
+            "section_background": "#0a1c58",
+            "section_time_content_bg": "#ffffff",
+            "section_text_color": "#ffffff",
+            "section_time_content_color": "#0a1c58",
+            "time_zones": "cn"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "selleasy_lb_upsell_addon_block_LQbzbe": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-addon-block/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_custom_btns": false,
+            "cus_bts_background": "",
+            "cus_bts_color": "",
+            "padding_top": 10,
+            "padding_left": 15,
+            "border_radius": 15,
+            "cus_text": "",
+            "cus_link": "shopify://pages/sales-consultation",
+            "activities": "",
+            "show_international_inquiry": false,
+            "international_link": "https://docs.google.com/forms/d/1UotEghfMnTtU7YgVLRO6twHxFOZDHIkqDHPRZsqLPfY/edit"
+          }
+        },
+        "activities_top_wjD4wb": {
+          "type": "activities_top",
+          "settings": {
+            "activities_top": "<ul><li><strong>High-Speed Engraving:</strong> 1000 mm/s engraving speed and 3G acceleration for faster, more efficient work.</li><li><strong>Precision and Accuracy:</strong> 5 MP camera for perfect alignment and 1000 DPI for fine, detailed carvings.</li><li><strong>Effortless Autofocus:</strong> XFocus™ technology automatically adjusts focus for smoother workflow.</li><li><strong>Safe and Enclosed:</strong> Fully enclosed work area to minimize dust and ensure safety.</li><li><strong>Built-in Water Chiller:</strong> Integrated cooling system for consistent performance without the need for an external chiller.</li></ul>",
+            "show_view_more_btn": false,
+            "limit_text": 5,
+            "block_background": "",
+            "block_color": ""
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        },
+        "variant_text_y4VULL": {
+          "type": "variant_text",
+          "settings": {}
+        },
+        "custom_liquid_bJXF4D": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<div class=\"pro_footer__payment\">\n          <p>Safe & Secure Checkout</p>\n            <ul class=\"list list-payment\" role=\"list\">\n              {%- for type in shop.enabled_payment_types -%}\n                <li class=\"list-payment__item\">\n                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}\n                </li>\n              {%- endfor -%}\n            </ul>\n          </div>"
+          }
+        },
+        "checkout_list_EGwNXF": {
+          "type": "checkout_list",
+          "settings": {}
+        },
+        "activities_HJCL8U": {
+          "type": "activities",
+          "disabled": true,
+          "settings": {
+            "activities": "<p><a href=\"https://www.1laser.com/products/onelaser-online-machine-guidance\" target=\"_blank\" title=\"https://www.1laser.com/products/onelaser-online-machine-guidance\"><strong>Unlock FREE ONELASER Online Technical Support & Training</strong></a></p>"
+          }
+        },
+        "complementary_aVhrRF": {
+          "type": "complementary",
+          "disabled": true,
+          "settings": {
+            "block_heading": "Pairs well with",
+            "make_collapsible_row": false,
+            "icon": "none",
+            "product_list_limit": 10,
+            "products_per_page": 3,
+            "pagination_style": "counter",
+            "image_ratio": "square",
+            "enable_quick_add": true
+          }
+        },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "enabled": true,
+            "heading": "Shipping & delivery",
+            "mode": "auto",
+            "dispatch_hours": 24,
+            "dispatch_text": "Ships within [hours] hours.",
+            "transit_min": 5,
+            "transit_max": 7,
+            "transit_text": "Estimated transit: [min]–[max] business days after dispatch.",
+            "preorder_label": "Pre-order",
+            "preorder_date": "",
+            "preorder_text": "Expected dispatch: [date].",
+            "preorder_pending": "Dispatch timing to be confirmed.",
+            "unavailable_text": "Currently unavailable. Dispatch timing will be confirmed when back in stock.",
+            "show_peak": true,
+            "peak_text": "Transit times are estimates. Peak-season delays may occur.",
+            "background": "#f8f9fd",
+            "border_color": "#e3e7ed",
+            "text_color": "#242424",
+            "accent_color": "#23804a"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "judge_me_reviews_preview_badge_UPrL3a",
+        "price",
+        "delivery_estimate",
+        "shipping_cost",
+        "custom_text_iqzF89",
+        "custom_liquid_ErCUXw",
+        "activities_top_ebiWiA",
+        "countdown_nMJbjE",
+        "variant_picker",
+        "selleasy_lb_upsell_addon_block_LQbzbe",
+        "quantity_selector",
+        "buy_buttons",
+        "activities_top_wjD4wb",
+        "description",
+        "variant_text_y4VULL",
+        "custom_liquid_bJXF4D",
+        "checkout_list_EGwNXF",
+        "activities_HJCL8U",
+        "complementary_aVhrRF"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-2",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
+        "cus_text_1": "📞Book A Free Call →",
+        "cus_link_1": "shopify://pages/sales-consultation",
+        "cus_link_background": "#fff0ec",
+        "cus_text_color": "#e7310e",
+        "cus_text_2": "Join Facebook Group →",
+        "cus_link_2": "https://www.facebook.com/groups/onelaserofficial",
+        "cus_link2_background": "#ecf7ff",
+        "cus_text2_color": "#2ea9f8",
+        "show_lins_icont": false,
+        "icon1": "shopify://shop_images/1_fafcdbc6-6f27-4489-ab1a-ae100646b1cb.png",
+        "tcvx1": "<p><a href=\"https://www.1laser.com/pages/laser-engraving-community\" title=\"https://www.1laser.com/pages/laser-engraving-community\">Join Our Maker Community</a></p>",
+        "icon2": "shopify://shop_images/support.png",
+        "tcvx2": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\">100% U.S.-Based Engineers  with Lifetime Support</a></p>",
+        "tcvx3": "",
+        "icon4": "shopify://shop_images/warranty.png",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.\">3/2/1-Year Limited Warranty</a></p>",
+        "tcvx5": "",
+        "icon6": "shopify://shop_images/engineered_in_USA.png",
+        "tcvx6": "<p>Designed, Engineered, and Perfected in the USA!</p>",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_tag": false,
+        "customer_text_show_tags": "Early Bird Price",
+        "show_extra_tag": false,
+        "show_financing": true,
+        "show_origin_size": false,
+        "product_name_tag": "",
+        "event_main_title": "March Madness ONELASER Deals – Save up to $4,000!",
+        "event_sub_title": "",
+        "event_text": "<p><strong>🏀 March Madness Deals – Save up to $4,000! 🏀</strong></p><p>The biggest savings of the season are here! <strong>Unbeatable price drops + automatic checkout savings</strong> on <strong>X Series & Hydra Series machines</strong>—no promo codes needed.</p><p><strong>XT Desktop Laser</strong> – Save <strong>$900</strong></p><p>$4,199 → <strong>$3,399</strong> + <em>Extra $100 Off at Checkout!</em></p><p><strong>XRF Desktop Laser</strong> – Save <strong>$1,154</strong></p><p>$5,199 → <strong>$4,195</strong> + <em>Extra $150 Off!</em></p><p><strong>Hydra 7</strong> – Save <strong>$2,200</strong></p><p>$6,995 → <strong>$4,995</strong> + <em>Extra $200 Off!</em></p><p><strong>Hydra 9</strong> – Save <strong>$2,200</strong></p><p>$8,995 → <strong>$6,995</strong> + <em>Extra $250 Off!</em></p><p><strong>Hydra 13</strong> – Save <strong>$3,100</strong></p><p>$11,595 → <strong>$8,795</strong> + <em>Extra $300 Off!</em></p><p><strong>Hydra 16</strong> – Save <strong>$3,400</strong></p><p>$13,995 → <strong>$10,995</strong> + <em>Extra $400 Off!</em></p><p><strong>Bonus: 6% Off Accessories (Stackable!)</strong></p><p>Add accessories to your order and <strong>save an extra 6%—auto-applied at checkout!</strong></p><p>Example: <strong>Hydra 16 + $10,000 in accessories</strong> = <strong>$4,000 in total savings!</strong></p><ul><li>Enjoy a FREE 45-minute online technical support and training session!</li><li>Receive FREE SVG Files to kickstart your creation!</li></ul><p><strong>Don’t Miss Out – Limited Stock Available!</strong></p><p><strong>No promo codes needed—discounts apply instantly!</strong></p><p><strong>Offer runs March 19 - April 9 only! </strong></p>",
+        "shop_url": "",
+        "terms_text": "<p>Upgrade to smarter laser solutions with savings up to $4,000+!</p>",
+        "change_add_btn_name": "",
+        "just_show_shoppay": false,
+        "more_loan_text": "More Financing Options",
+        "more_loan_btn_text": "Click here",
+        "more_loan_btn_url": "shopify://pages/financing",
+        "switch_section": false,
+        "switch_section_id": ""
+      }
+    },
+    "rich_text_BgHjDY": {
+      "type": "rich-text",
+      "blocks": {
+        "image_ejtqTT": {
+          "type": "image",
+          "settings": {
+            "img": "shopify://shop_images/onelaser_advantage.jpg",
+            "mimg": "shopify://shop_images/onelaser_virtue.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_ejtqTT"
+      ],
+      "settings": {
+        "class": "new__rtext",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 20,
+        "h1_title": false,
+        "scroll_to_form": false,
+        "section_background": ""
+      }
+    },
+    "video_local_ugc_fLcCVF": {
+      "type": "video-local-ugc",
+      "blocks": {
+        "item_YKmJkd": {
+          "type": "item",
+          "settings": {
+            "video": "shopify://files/videos/beardedbuildsco-2025-04-18-VuCsrb.mp4",
+            "author": "Beardedbuildsco",
+            "text": "<p>Full wrap skull tumbler laser engraved on the onelaserhq XRF! Looking super clean!</p>"
+          }
+        },
+        "item_YEY7rT": {
+          "type": "item",
+          "settings": {
+            "video": "shopify://files/videos/triedandtroutsupply-2025-04-18-uHKLQh.mp4",
+            "author": "Triedandtroutsupply",
+            "text": "<p>Waking up to your new laser! OneLaser XRF!</p>"
+          }
+        },
+        "item_RgedjT": {
+          "type": "item",
+          "settings": {
+            "video": "shopify://files/videos/makingathome-2025-04-18-LRCGD0.mp4",
+            "author": "Makingathome",
+            "text": "<p>My mom’s obsessed with flamingos, so I made her a custom pink tumbler wrapped in flamingo silhouettes—plus her last name, so there’s no mistaking who it belongs to! Created using my OneLaser machine.</p>"
+          }
+        },
+        "item_JaxmHG": {
+          "type": "item",
+          "settings": {
+            "video": "shopify://files/videos/craftykari.mp4",
+            "author": "Craftykari_",
+            "text": "<p>I just cut through sublimation acrylic with my OneLaser… and I’m obsessed 😍✨ It’s clear, so you’ll need a CO2 laser to cut it but once it’s cut, you can sublimate any design onto it! 😭💖</p>"
+          }
+        },
+        "item_RE4Ndq": {
+          "type": "item",
+          "settings": {
+            "video": "shopify://files/videos/colby truck.mp4",
+            "author": "Colby truck",
+            "text": "<p>We are live at day 1 of the Merritt Island Boat Show, making hats with OneLaser! 🎉</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_YKmJkd",
+        "item_YEY7rT",
+        "item_RgedjT",
+        "item_JaxmHG",
+        "item_RE4Ndq"
+      ],
+      "settings": {
+        "title": "Why do so many people love OneLaser? Just let them tell you."
+      }
+    },
+    "image_banner_Pc9mFb": {
+      "type": "image-banner",
+      "blocks": {
+        "text_yJ4Ayb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The OneLaser Touch Screen is user-friendly and intuitive, providing accurate motion control, real-time adjustments, and instant status updates.</p>",
+            "text_special": "<p>Give customers details about the banner image(s) or content on the template.</p>",
+            "text_style": "subtitle"
+          }
+        }
+      },
+      "block_order": [
+        "text_yJ4Ayb"
+      ],
+      "custom_css": [
+        ".banner__text {font-size: 28px; line-height: 1.6; color: #fff;}",
+        "p {margin: 0;}",
+        "@media (max-width: 768px) {p {display: none; } .banner--mobile-bottom .banner__box {padding: 0; }}"
+      ],
+      "settings": {
+        "class": "",
+        "head": "\"One\" Touch of Innovation",
+        "page_name": "",
+        "show_bread_crumbs": false,
+        "image": "shopify://shop_images/PC__05.jpg",
+        "image_overlay_opacity": 40,
+        "image_height": "adapt",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true,
+        "use_h1_tag_for_title": false,
+        "show_top_image": false
+      }
+    },
+    "img_text_1_BriLDe": {
+      "type": "img_text-1",
+      "settings": {
+        "he": "OneLaser X Series: \"This Desktop Is NOT A Toy\"",
+        "he_special": "",
+        "img2": "shopify://shop_images/PC__06.jpg",
+        "text1": "<p><strong>XRF Power Option</strong></p><p>High Speed, 3D Photorealistic</p><p>Engraving with 38W RF Laser</p>",
+        "text1_special": "",
+        "text2": "<p><strong>XT Power Option</strong></p><p>Efficient and precise crafting with</p><p>55w DC Glass Tube</p>",
+        "text2_special": "",
+        "text3": "<p><strong>High Productivity</strong></p><p>True 3G Acceleration (29,430mm/s²)</p><p>Speeds reaching up to 1000mm/s on XT</p>",
+        "text3_special": "",
+        "text4": "<p><strong>Work Area</strong></p><p>A 23.6” x 11.8” Bed Size offers endless potential</p><p>to tackle any project size</p>",
+        "text4_special": ""
+      }
+    },
+    "image_with_text_YdtzGX": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_hzpiLA": {
+          "type": "heading",
+          "settings": {
+            "heading": "3D Photorealistic",
+            "heading_size": "h1"
+          }
+        },
+        "text_PJqYxG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Exceptional 0.05mm precision for 3D photorealistic results, powered by a durable RF metal tube rated for up to 30,000 hours (up to 2000 DPI).</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_hzpiLA",
+        "text_PJqYxG"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/3D_Photorealistic.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "image_with_text_d7rFTP": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_KQ9QpY": {
+          "type": "heading",
+          "settings": {
+            "heading": "FumeGuard™",
+            "heading_size": "h1"
+          }
+        },
+        "text_wpatE9": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The industry’s first FumeWatch system, designed to manage harmful fumes and safeguard your home, children, and pets.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_KQ9QpY",
+        "text_wpatE9"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/2_bc82b3d0-972e-4595-94ca-2cd7462b779d.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "rich_text_bLVAgw": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xphPi8": {
+          "type": "heading",
+          "settings": {
+            "heading": "The Fastest of Its Kind, Worldwide",
+            "heading_special": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_pYwMyJ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The XT <a href=\"https://www.1laser.com/collections/x-series\" target=\"_blank\" title=\"Desktop Laser Engraving Cutting Machine\">Desktop Laser Engraving Cutting Machine</a> delivers world-class speed—featuring True 3G Acceleration (29,430 mm/s²) and reaching up to 1000 mm/s. Its advanced DSP motion control system significantly reduces work time and operating costs, far outperforming G-code-driven diode and CO₂ hobby machines that often require upgrading.</p>",
+            "text_special": "",
+            "enable_collapse": false,
+            "collapse_lines": 3
+          }
+        },
+        "image_qwL8yp": {
+          "type": "image",
+          "settings": {
+            "img": "shopify://shop_images/1_3_6b17958e-1616-4a13-8adf-d7dfabb52512.jpg",
+            "mimg": "shopify://shop_images/1_2_1631b29e-7c4b-4ec7-b093-18251f9d3b82.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xphPi8",
+        "text_pYwMyJ",
+        "image_qwL8yp"
+      ],
+      "settings": {
+        "class": "new__rtext2",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 100,
+        "h1_title": false,
+        "scroll_to_form": false,
+        "section_background": ""
+      }
+    },
+    "image_with_text_LLJ3Lj": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_r99YMY": {
+          "type": "heading",
+          "settings": {
+            "heading": "See Clearly, Create Precisely",
+            "heading_size": "h1"
+          }
+        },
+        "text_VryqKH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The 5M high-precision camera captures every detail—enabling remote monitoring, easy contour detection, and flawless alignment.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_r99YMY",
+        "text_VryqKH"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/3.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "image_with_text_6FkFzH": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_nGQ7db": {
+          "type": "heading",
+          "settings": {
+            "heading": "Precision Meets Artistry",
+            "heading_size": "h1"
+          }
+        },
+        "text_XHEkY6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Crafted with exceptional detail at 1000 DPI—each cut is a masterpiece of fine craftsmanship.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_nGQ7db",
+        "text_XHEkY6"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/3_1ef71e94-1506-4cbd-948d-16d00b730f8b.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "image_with_text_7bGECp": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_RGyr6P": {
+          "type": "heading",
+          "settings": {
+            "heading": "Base Boost™",
+            "heading_size": "h1"
+          }
+        },
+        "text_RNcV3d": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Elevate your projects with the <a href=\"https://www.1laser.com/products/onelaser-x-series-riser-base\" target=\"_blank\" title=\"Riser Base add-on\">Riser Base add-on</a>— Ideal for 40 oz. tumblers and larger pieces while keeping your workspace clean, dust-free, and safe.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_RGyr6P",
+        "text_RNcV3d"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/4_9b8c2982-282b-4db3-bedd-5e2bf9c7a30c.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "image_banner_qwWTnk": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_WkPmcT": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Hassle-Free Alignment</p>",
+            "heading_special": "<p>Image banner</p>",
+            "heading_size": "h1"
+          }
+        },
+        "text_imxda4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\" target=\"_blank\" title=\"laser engraving machine\">laser engraving machine</a> ensures precise accuracy without the need for beam alignment, thanks to its industry-leading frame design that provides superior stability and performance.</p>",
+            "text_special": "<p>Give customers details about the banner image(s) or content on the template.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_WkPmcT",
+        "text_imxda4"
+      ],
+      "settings": {
+        "class": "",
+        "head": "",
+        "page_name": "",
+        "show_bread_crumbs": false,
+        "image": "shopify://shop_images/PC__13.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "desktop_content_position": "top-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true,
+        "use_h1_tag_for_title": false,
+        "show_top_image": false
+      }
+    },
+    "image_with_text_BHHCTa": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_XPn9wt": {
+          "type": "heading",
+          "settings": {
+            "heading": "RedDot Enabled",
+            "heading_size": "h1"
+          }
+        },
+        "text_aiTx79": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Red laser positioning delivers reliable, accurate targeting every time—eliminating misalignment and boosting user confidence.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XPn9wt",
+        "text_aiTx79"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/1_a41944b5-ea7b-411e-9bf4-1e6a0d11aeb1.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "image_with_text_VKBywX": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_NnkVER": {
+          "type": "heading",
+          "settings": {
+            "heading": "XFocus™",
+            "heading_size": "h1"
+          }
+        },
+        "text_GDQmyH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Built-in sensing technology with a motorized laser head offers true autofocus, streamlining your workflow for professional-grade results.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_NnkVER",
+        "text_GDQmyH"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/2_304df4ba-eb19-44f0-a049-e14cba0237ba.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "image_banner_h8LezH": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_pjinwP": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Conveyor Feeder</p>",
+            "heading_special": "<p>Image banner</p>",
+            "heading_size": "h1"
+          }
+        },
+        "text_rpUX3g": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Upgrade with the <a href=\"https://www.1laser.com/products/onelaser-automatic-conveyor-feeder\" target=\"_blank\" title=\"automatic feeder\">automatic feeder</a> add-on to effortlessly handle large-scale projects on your desktop laser engraving cutting machine—unlock limitless creative possibilities.</p>",
+            "text_special": "<p>Give customers details about the banner image(s) or content on the template.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pjinwP",
+        "text_rpUX3g"
+      ],
+      "custom_css": [
+        ".banner--desktop-transparent .banner__box {padding-top: 0;}"
+      ],
+      "settings": {
+        "class": "",
+        "head": "",
+        "page_name": "",
+        "show_bread_crumbs": false,
+        "image": "shopify://shop_images/PC__15.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "desktop_content_position": "top-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "scheme-2a9b5a13-2577-422e-84ab-e3bdd57527ba",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": true,
+        "use_h1_tag_for_title": false,
+        "show_top_image": false
+      }
+    },
+    "rich_text_APWkRM": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_XEME6C": {
+          "type": "heading",
+          "settings": {
+            "heading": "Pass-through",
+            "heading_special": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_cXzEb3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Streamline your workflow with straight-through material access up to 6.30″ (with Base Boost Add-On), perfect for laser engraving extra-long pieces with precision and ease.</p>",
+            "text_special": "",
+            "enable_collapse": false,
+            "collapse_lines": 3
+          }
+        },
+        "image_XFdwCC": {
+          "type": "image",
+          "settings": {
+            "img": "shopify://shop_images/PC__16.jpg",
+            "mimg": "shopify://shop_images/17.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XEME6C",
+        "text_cXzEb3",
+        "image_XFdwCC"
+      ],
+      "settings": {
+        "class": "new__rtext3",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 100,
+        "padding_bottom": 0,
+        "h1_title": false,
+        "scroll_to_form": false,
+        "section_background": ""
+      }
+    },
+    "image_with_text_KtpDfL": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_dmp8HA": {
+          "type": "heading",
+          "settings": {
+            "heading": "Performance That Whispers",
+            "heading_size": "h1"
+          }
+        },
+        "text_gDzktk": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The industry-first intelligent noise reduction and energy saving operate below 65 decibels without compromising performance.</p>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dmp8HA",
+        "text_gDzktk"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/xseries_65db.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "change_bg_color": false,
+        "bg_color": "#f2f2f2",
+        "is_community": false
+      }
+    },
+    "rich_text_6jrBPq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xDhfm6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Software",
+            "heading_special": "",
+            "heading_size": "h1"
+          }
+        },
+        "text_XFhWkk": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Compatible with <a href=\"https://www.1laser.com/products/lightburn-software-pro-license-key\" target=\"_blank\" title=\"LightBurn\">LightBurn</a> and RDWorks—supports a wide range of formats: AI, PDF, SC, DXF, HPGL, PLT, RD, SCPRO2, SVG, LBRN, BMP, JPG, JPEG, PNG, GIF, TIF, TIFF, and TGA.</p>",
+            "text_special": "",
+            "enable_collapse": false,
+            "collapse_lines": 3
+          }
+        },
+        "image_xare9C": {
+          "type": "image",
+          "settings": {
+            "img": "shopify://shop_images/Laser_Machine_Sofrware.jpg",
+            "mimg": "shopify://shop_images/Laser_Machine_Sofrware.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xDhfm6",
+        "text_XFhWkk",
+        "image_xare9C"
+      ],
+      "settings": {
+        "class": "new__rtext4",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "h1_title": false,
+        "scroll_to_form": false,
+        "section_background": ""
+      }
+    },
+    "specs_RGdMMU": {
+      "type": "Specs",
+      "blocks": {
+        "item_ayzfUm": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Workspace Area</p>",
+            "value1": "<p>23.6x11.8''</p>",
+            "value2": "<p>23.6x11.8''</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_4CHRTA": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "label": "",
+            "value1": "<p>MEASUREMENTS</p>",
+            "value2": "",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_LhRr8F": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Machine Weight</p>",
+            "value1": "<p>119lbs(54kg)</p>",
+            "value2": "<p>128lbs(58kg)</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_MAnCQD": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Machine Dimensions(L×W×H)</p>",
+            "value1": "<p>43.2x28.5x10.5''</p>",
+            "value2": "<p>43.2x28.5x10.5''</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_pcHD7J": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Exhaust Diameter</p>",
+            "value1": "<p>3.94″</p>",
+            "value2": "<p>3.94″</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_LwjmiP": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Maximum Workpiece Weight</p>",
+            "value1": "<p>20kg</p>",
+            "value2": "<p>20kg</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_i7A3yg": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Laser Source</p>",
+            "value1": "<p>55W CO2 Glass Tube</p>",
+            "value2": "<p>38W RF Metal Tube</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_BaBw6T": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Cooling Method</p>",
+            "value1": "<p>Built-in Water Cooling</p>",
+            "value2": "<p>Built-in Air Cooling</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_QXTDmW": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Max Acceleration</p>",
+            "value1": "<p>3G (29,430mm/s²)</p>",
+            "value2": "<p>3G (29,430mm/s²)</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_MR3ifY": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Max Engraving Speed</p>",
+            "value1": "<p>1000mm/s</p>",
+            "value2": "<p>1200mm/s</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_ramMEG": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Repeat Positioning Accuracy</p>",
+            "value1": "<p>&lt;=0.01mm</p>",
+            "value2": "<p>&lt;=0.01mm</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_pP4bMR": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Laser Dot Size</p>",
+            "value1": "<p>0.25mm</p>",
+            "value2": "<p>0.07mm</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_LKHJNi": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Built-In Memory</p>",
+            "value1": "<p>128MB</p>",
+            "value2": "<p>128MB</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_8KeMeL": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Operating Noise Level</p>",
+            "value1": "<p>＜65dB</p>",
+            "value2": "<p>＜65dB</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_QdVdH4": {
+          "type": "item",
+          "settings": {
+            "label": "<p>3D Photorealistic Engraving</p>",
+            "value1": "<p>×</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_pgMKY3": {
+          "type": "item",
+          "settings": {
+            "label": "<p>FumeGuard™</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_BGrkUX": {
+          "type": "item",
+          "settings": {
+            "label": "<p>XFocus™</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_FaKHY3": {
+          "type": "item",
+          "settings": {
+            "label": "<p>MagSwitch™</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_aC68td": {
+          "type": "item",
+          "settings": {
+            "label": "<p>WiFi Connectivity</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_ALtKUV": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Red Dot Positioning</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_WyQnqd": {
+          "type": "item",
+          "settings": {
+            "label": "<p>High-Precision Camera</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_gg9frX": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Open Door Protection</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_ncpXCJ": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Air Assist Intake</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_aR8x7P": {
+          "type": "item",
+          "settings": {
+            "label": "<p>LightBurn Software</p>",
+            "value1": "<p>Compatible</p>",
+            "value2": "<p>Compatible</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_gY4aEa": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Material Collection Tray</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_eAA9ii": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Honeycomb Table</p>",
+            "value1": "<p>Included</p>",
+            "value2": "<p>Included</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_mnyXFj": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Hassle-Free Alignment</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_deJXJa": {
+          "type": "item",
+          "settings": {
+            "label": "<p>OneTouch+™ Control Panel</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_QLCabR": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Base Boost™</p>",
+            "value1": "<p>Pass-through 6.30″</p>",
+            "value2": "<p>Pass-through 6.30″</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_9e3Uwm": {
+          "type": "item",
+          "settings": {
+            "label": "<p>Auto Conveyor Feeder</p>",
+            "value1": "<p>√</p>",
+            "value2": "<p>√</p>",
+            "value3": "",
+            "value4": "",
+            "show_only_one": false
+          }
+        },
+        "item_QthPjz": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "label": "<p>Firmware Upgrade</p>",
+            "value1": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-LY-Mod5-V7.16.02-20250107_X.upd?v=1755692039\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-LY-Mod5-V7.16.02-20250107_X.upd?v=1755692039\">Mainboard Firmware</a></p>",
+            "value2": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6445G-MOD5-128Mb-V01.09.02_X.rar?v=1755692063\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6445G-MOD5-128Mb-V01.09.02_X.rar?v=1755692063\">Control Panel Firmware</a></p>",
+            "value3": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/FirmwareUpgrade-X-250725.docx?v=1755692067\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/FirmwareUpgrade-X-250725.docx?v=1755692067\"> Installation Guide</a></p>",
+            "value4": "",
+            "show_only_one": false
+          }
+        }
+      },
+      "block_order": [
+        "item_ayzfUm",
+        "item_4CHRTA",
+        "item_LhRr8F",
+        "item_MAnCQD",
+        "item_pcHD7J",
+        "item_LwjmiP",
+        "item_i7A3yg",
+        "item_BaBw6T",
+        "item_QXTDmW",
+        "item_MR3ifY",
+        "item_ramMEG",
+        "item_pP4bMR",
+        "item_LKHJNi",
+        "item_8KeMeL",
+        "item_QdVdH4",
+        "item_pgMKY3",
+        "item_BGrkUX",
+        "item_FaKHY3",
+        "item_aC68td",
+        "item_ALtKUV",
+        "item_WyQnqd",
+        "item_gg9frX",
+        "item_ncpXCJ",
+        "item_aR8x7P",
+        "item_gY4aEa",
+        "item_eAA9ii",
+        "item_mnyXFj",
+        "item_deJXJa",
+        "item_QLCabR",
+        "item_9e3Uwm",
+        "item_QthPjz"
+      ],
+      "settings": {
+        "title": "ONELASER XT & XRF Specs",
+        "title1": "<p>ONELASER XT</p>",
+        "title2": "<p>ONELASER XRF</p>",
+        "title3": "",
+        "title4": "",
+        "show_pdf": true,
+        "show_table": true,
+        "table_text": "Material Cutting Settings",
+        "table_url": "shopify://pages/laser-cutter-engraving-settings-for-different-materials",
+        "show_pro_pdf": false,
+        "pro_pdf_name": "X Series User's Manual",
+        "pro_pdf_url": "",
+        "variant_special": false
+      }
+    },
+    "o_support_bAkhay": {
+      "type": "o-support",
+      "blocks": {
+        "item_Tjwmnj": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/PC__03.jpg",
+            "title": "When Things Heat Up, We Cool Down",
+            "title_sepcial": "",
+            "content1": "<p>Our system instantly detects rising temperatures and automatically halts laser firing to prevent damage—delivering safety, accuracy, and peace of mind.</p>",
+            "content1_sepcial": ""
+          }
+        },
+        "item_9dM3pa": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/WIFI_Connectivity.jpg",
+            "title": "WIFI Connectivity",
+            "title_sepcial": "",
+            "content1": "<p>Operate, adjust, and monitor your machine remotely from anywhere—enhancing flexibility and boosting efficiency with every move.</p>",
+            "content1_sepcial": ""
+          }
+        },
+        "item_BxWd8c": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/PC__11.jpg",
+            "title": "Sealed for Safety",
+            "title_sepcial": "",
+            "content1": "<p>No Covered Lids, No Operation, No Risks.</p>",
+            "content1_sepcial": ""
+          }
+        },
+        "item_cym7Vn": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/PC__17.jpg",
+            "title": "\"One\" Streamlined Beauty",
+            "title_sepcial": "",
+            "content1": "<p>The all-in-one design fully integrates cooling, airflow, and extraction for effortless setup and smooth operation.</p>",
+            "content1_sepcial": ""
+          }
+        },
+        "item_etzWng": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "icon": "shopify://shop_images/PC__19.jpg",
+            "title": "FDA Class 1",
+            "title_sepcial": "",
+            "content1": "<p>Our Class 1 Laser Design Ensure Top-tier performance While Eiminating Any Exposure to Harmful Radiation, Offering A Risk-free Work Environment.</p>",
+            "content1_sepcial": ""
+          }
+        },
+        "item_pYFHQc": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/PC__21.jpg",
+            "title": "Contact Us",
+            "title_sepcial": "",
+            "content1": "<p>Expect a response within 24 hours.</p>",
+            "content1_sepcial": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_Tjwmnj",
+        "item_9dM3pa",
+        "item_BxWd8c",
+        "item_cym7Vn",
+        "item_etzWng",
+        "item_pYFHQc"
+      ],
+      "settings": {
+        "text": "Extra Features",
+        "text_sepcial": "",
+        "icon1": "shopify://shop_images/1_e813e5d3-a226-40ab-949e-61b9bddf8f4e.png",
+        "title_images": "",
+        "content": "<p>Ensure consistent precision with Red Laser Positioning—safe, reliable, and designed to eliminate misalignment every time.</p>",
+        "content_sepcial": "",
+        "img": "shopify://shop_images/Laser-engraver-sales-consultation.jpg",
+        "buttons_text": "",
+        "buttons_url": "",
+        "max_width": 1200,
+        "padding_top": 30,
+        "padding_left_pc": 24,
+        "padding_bottom": 60,
+        "padding_left_m": 24,
+        "background": "#FFFFFF",
+        "btns_background": "#E7310E",
+        "btns_text": "#FFFFFF"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "blocks_eVp6jD": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_e9b1873_HVV6rE": {
+          "type": "ai_gen_block_e9b1873",
+          "settings": {
+            "section_bg_color": "#f5f5f7",
+            "content_width_desktop": 1200,
+            "content_width_mobile": 500,
+            "section_padding_top_desktop": 60,
+            "section_padding_bottom_desktop": 60,
+            "section_padding_top_mobile": 30,
+            "section_padding_bottom_mobile": 30,
+            "title": "Still Have Questions?",
+            "subtitle": "",
+            "description": "",
+            "text_color": "#333333",
+            "header_alignment_desktop": "center",
+            "header_alignment_mobile": "center",
+            "title_font_size_desktop": 36,
+            "title_font_size_mobile": 24,
+            "subtitle_font_size_desktop": 20,
+            "subtitle_font_size_mobile": 16,
+            "description_font_size_desktop": 16,
+            "description_font_size_mobile": 14,
+            "title_subtitle_spacing_desktop": 10,
+            "title_subtitle_spacing_mobile": 10,
+            "subtitle_description_spacing_desktop": 10,
+            "subtitle_description_spacing_mobile": 10,
+            "columns_desktop": 4,
+            "columns_mobile": "2",
+            "column_bg_color": "#ffffff",
+            "column_border_thickness": 1,
+            "column_border_color": "#fb4616",
+            "column_border_radius": 20,
+            "column_padding_desktop": 20,
+            "column_padding_mobile": 10,
+            "column_horizontal_alignment": "center",
+            "column_vertical_alignment": "center",
+            "icon_size_desktop": 80,
+            "icon_size_mobile": 60,
+            "icon_spacing_desktop": 10,
+            "icon_spacing_mobile": 5,
+            "column_title_color": "#333333",
+            "column_description_color": "#666666",
+            "column_title_font_size_desktop": 20,
+            "column_title_font_size_mobile": 14,
+            "column_description_font_size_desktop": 16,
+            "column_description_font_size_mobile": 12,
+            "column_title_spacing_desktop": 10,
+            "column_title_spacing_mobile": 5,
+            "column_1_enabled": true,
+            "column_1_icon": "shopify://shop_images/icons8-_-100.png",
+            "column_1_title": "Phone Number",
+            "column_1_description": "626-800-4130",
+            "column_1_link": "tel:626-800-4130",
+            "column_2_enabled": true,
+            "column_2_icon": "shopify://shop_images/icons8-email-100.png",
+            "column_2_title": "Email",
+            "column_2_description": "sales@1laser.com",
+            "column_2_link": "mailto:sales@1laser.com",
+            "column_3_enabled": true,
+            "column_3_icon": "shopify://shop_images/icons8-document-100.png",
+            "column_3_title": "Get Expert Advice",
+            "column_3_description": "Submit an Inquiry for a Prompt Response",
+            "column_3_link": "https://webforms.pipedrive.com/f/73R8JCxSTUUd2GYnxKzPidB9Jxf9Co2PqEAMOVNs6fAerGDCx9m77MDagx7GTnSPbt",
+            "column_4_enabled": true,
+            "column_4_icon": "shopify://shop_images/icons8-address-100.png",
+            "column_4_title": "Visit Showroom",
+            "column_4_description": "20472 Crescent Bay Dr, Lake Forest, CA 92630",
+            "column_4_link": "",
+            "column_5_enabled": false,
+            "column_5_title": "Feature 5",
+            "column_5_description": "Describe your feature here",
+            "column_5_link": "",
+            "column_6_enabled": false,
+            "column_6_title": "Feature 6",
+            "column_6_description": "Describe your feature here",
+            "column_6_link": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_e9b1873_HVV6rE"
+      ],
+      "name": "Multi column",
+      "settings": {}
+    },
+    "174348980621ce9d50": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_eKTVEh": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_eKTVEh"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "image_b7WhfM",
+    "product_list_nav_aKYf9z",
+    "main",
+    "rich_text_BgHjDY",
+    "video_local_ugc_fLcCVF",
+    "image_banner_Pc9mFb",
+    "img_text_1_BriLDe",
+    "image_with_text_YdtzGX",
+    "image_with_text_d7rFTP",
+    "rich_text_bLVAgw",
+    "image_with_text_LLJ3Lj",
+    "image_with_text_6FkFzH",
+    "image_with_text_7bGECp",
+    "image_banner_qwWTnk",
+    "image_with_text_BHHCTa",
+    "image_with_text_VKBywX",
+    "image_banner_h8LezH",
+    "rich_text_APWkRM",
+    "image_with_text_KtpDfL",
+    "rich_text_6jrBPq",
+    "specs_RGdMMU",
+    "o_support_bAkhay",
+    "related-products",
+    "blocks_eVp6jD",
+    "174348980621ce9d50"
+  ]
+}

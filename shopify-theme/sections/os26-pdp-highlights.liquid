@@ -1,0 +1,73 @@
+{% doc %}
+  "Take a closer look" on a machine's product page: one card per topic. A card opens the page's own long sections in a
+  sheet (src/shopify/pdp.js), so the page stays short and nothing is lost.
+  Each card names the sections it opens by their key in the template file (templates/product.*.json), separated by
+  commas, e.g. "one_tab_feature_TD6JhT". Those sections are left out of the page itself, so the page never jumps.
+  In the theme editor every section shows in its place and can be edited as before.
+{% enddoc %}
+{%- liquid
+  assign hidden = section.settings.popup_only
+  for block in section.blocks
+    assign hidden = hidden | append: ',' | append: block.settings.sections
+  endfor
+  assign hidden = hidden | split: ','
+-%}
+{%- unless request.design_mode -%}
+<style>
+  {%- for key in hidden -%}
+    {%- assign k = key | strip -%}
+    {%- if k != blank %}#MainContent > .shopify-section[id$="__{{ k }}"]{display:none}{% endif -%}
+  {%- endfor -%}
+</style>
+<noscript><style>{%- for key in hidden -%}{%- assign k = key | strip -%}{%- if k != blank %}#MainContent > .shopify-section[id$="__{{ k }}"]{display:block}{% endif -%}{%- endfor -%}</style></noscript>
+{%- endunless -%}
+<div class="os26-hl" id="Highlights">
+  <div class="os26-hl-in">
+    <div class="os26-hl-head">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}
+    </div>
+    <ul class="os26-hl-list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}">
+            <span class="os26-hl-pic">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 600, 900', sizes: '(max-width: 749px) 72vw, 310px', alt: block.settings.title }}
+              {%- endif -%}
+            </span>
+            <span class="os26-hl-text">
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+              <span class="os26-hl-more">See details</span>
+            </span>
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Highlight cards",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Take a closer look" },
+    { "type": "text", "id": "text", "label": "Line under the heading" },
+    { "type": "text", "id": "popup_only", "label": "Sections opened only by a link", "info": "Section keys, separated by commas. Left out of the page, like the cards' sections." }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Picture" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Short line" },
+        { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Highlight cards" }]
+}
+{% endschema %}
