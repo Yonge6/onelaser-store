@@ -38,6 +38,14 @@ for (const name of names) {
   if (hls.some((s) => s.disabled || s.block_order.some((k) => s.blocks[k].disabled))) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
   if (new Set(hls.map((s) => s.settings.anchor || "Highlights")).size !== hls.length) say("two sections of cards share one link name (anchor): the page menu would find only the first");
   // the core points (P0): one grid of tiles, first on the page after the banner, each with its claim in view
+  // the guarantee cards (the user, 12-17): one short line each, "Details" opens the policy; three in one row
+  if (/hydra-\d+-gen2/.test(name)) {
+    for (const [id, b] of Object.entries(sections.one_combination_blocks_JLgdhA?.blocks || {})) {
+      if (b.type !== "feature_card") continue;
+      const words = (b.settings.description || "").replace(/<[^>]+>/g, "").trim();
+      if (words.length > 110) say(`guarantee card ${id} says ${words.length} characters: one short line (110 at most), the full terms are in its "Details" popup (short= in scripts/pdp-templates.py)`);
+    }
+  }
   if (/hydra-\d+-gen2/.test(name)) {
     if (!cores.length) say("the user chose one grid of photo tiles for the core selling points (P0) on the Hydra Gen2 pages");
     const at = order.indexOf("os26_highlights");

@@ -60,7 +60,8 @@ HYDRA = dict(
     # the guarantee cards (the user, 12-17: shorter, more in a popup): one line each on the page; "Details" opens the
     # official refund policy, warranty page or support panel (src/shopify/pdp.js). The full wording stays in theme-patches/before.
     short=[(GUARANTEE, "Take a full 30 days to get to know your Hydra. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "Take a full 30 days to get to know your Hydra. Not the right fit? We'll help you send it back."),
-           (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.", "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year."),
+           (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
+           (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")],
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
@@ -264,12 +265,16 @@ def shorten(data, plan):
         sections[key]["blocks"][block].pop("disabled", None)
         if not FIBER:
             sections[key]["blocks"][block]["disabled"] = True
-    for key, old, new in [x if FIBER else (x[0], x[2], x[1]) for x in plan.get("texts", [])] + plan.get("short", []):
+    swaps = [x if FIBER else (x[0], x[2], x[1]) for x in plan.get("texts", [])] + plan.get("short", [])
+    for key, old, new in swaps:
         raw = json.dumps(sections[key], ensure_ascii=False)
-        if new not in raw:
-            if old not in raw:
-                raise SystemExit("%s no longer says %r: the team changed it, look before replacing" % (key, old))
+        # the old wording first: a new line that is the start of the old one is in the old one too
+        if old in raw:
             sections[key] = json.loads(raw.replace(old, new))
+    # checked after all of them, so an earlier wording of ours (a chain old → older new → new) is fine
+    for key, old, new in swaps:
+        if new not in json.dumps(sections[key], ensure_ascii=False):
+            raise SystemExit("%s no longer says %r: the team changed it, look before replacing" % (key, old))
     blocks, names = {}, []
     for i, card in enumerate([c for c in plan["cards"] if FIBER or isinstance(c, tuple) or not c.get("tag")], 1):
         if isinstance(card, tuple):

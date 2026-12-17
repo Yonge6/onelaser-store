@@ -43,6 +43,8 @@
       return [[mark, el]];
     });
     sheet.showModal();
+    // everything in an open popup loads at once, not only as it is scrolled to
+    for (const img of body.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
     document.documentElement.classList.add("os26-sheet-open");
     body.scrollTop = 0;
     body.focus({ preventScroll: true });
@@ -265,6 +267,62 @@
     if (openPanel(a.dataset.os26Title, panel)) e.preventDefault();
   });
 
+  /* ---------- popups open with their content already there (the user, 12-17: "all popups load slowly") ----------
+     The moment a reader points at, touches or tabs to a card or link, what its popup shows starts loading: the
+     pictures of a card's sections (hidden sections keep their lazy pictures unloaded until shown) and the page a
+     returns / warranty / stories link reads. The few pages of this page's links are also read once the page is idle,
+     and the first pictures of the five core tiles' popups loaded, so the first tap rarely waits. */
+  const eager = (root, max = Infinity) => {
+    let n = 0;
+    for (const img of root.querySelectorAll('img[loading="lazy"]')) { if (n++ >= max) break; img.loading = "eager"; }
+  };
+  const warm = (el) => {
+    const card = el.closest?.("[data-os26-sections]");
+    if (card) return keys(card).map(section).forEach((s) => s && eager(s));
+    const doc = el.closest?.("[data-os26-doc]");
+    if (doc) return readPage(doc.href, doc.dataset.os26Doc).catch(() => {});
+    if (el.closest?.("[data-os26-frame]") && !document.querySelector("link[data-os26-pre]")) {
+      const l = document.createElement("link");
+      l.rel = "preconnect"; l.href = new URL(el.closest("[data-os26-frame]").href).origin; l.dataset.os26Pre = "";
+      document.head.append(l);
+    }
+  };
+  for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, (e) => warm(e.target), { passive: true });
+  const idle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2500));
+  const afterLoad = (fn) => (document.readyState === "complete" ? idle(fn) : window.addEventListener("load", () => idle(fn), { once: true }));
+  afterLoad(() => {
+    const seenUrl = new Set();
+    for (const a of document.querySelectorAll("[data-os26-doc]")) {
+      if (seenUrl.has(a.href)) continue;
+      seenUrl.add(a.href);
+      readPage(a.href, a.dataset.os26Doc).catch(() => {});
+    }
+    for (const card of document.querySelectorAll(".os26-hl-core [data-os26-sections]")) keys(card).map(section).forEach((s) => s && eager(s, 2));
+  });
+
+  /* ---------- a sideways swipe on a trackpad moves a slider (the user, 12-17: "I use a trackpad") ----------
+     The team's sliders (Swiper) only follow a drag; a two-finger sideways swipe now turns them one step, once per swipe. */
+  const sideways = (el, go) => {
+    let sum = 0, quiet = 0;
+    el.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
+      e.preventDefault(); // not the browser's back / forward
+      const now = performance.now();
+      if (now - quiet < 450) { quiet = now; return; } // the rest of the same swipe
+      sum += e.deltaX;
+      if (Math.abs(sum) > 40) { go(sum > 0 ? 1 : -1); sum = 0; quiet = now; }
+    }, { passive: false });
+  };
+  const hookSwipers = (root = document) => {
+    for (const s of root.querySelectorAll(".swiper, .swiper-container")) {
+      if (s.dataset.os26Wheel || !s.swiper) continue;
+      s.dataset.os26Wheel = "1";
+      sideways(s, (d) => (d > 0 ? s.swiper.slideNext() : s.swiper.slidePrev()));
+    }
+  };
+  afterLoad(() => hookSwipers());
+  setTimeout(hookSwipers, 4000); // sliders the team's scripts start late
+
   /* ---------- the big picture: arrows and a count, as in the design draft (desktop; phones swipe) ---------- */
   const gallery = $("media-gallery");
   const thumbs = gallery ? [...gallery.querySelectorAll(".thumbnail-list__item button.thumbnail")] : [];
@@ -296,6 +354,94 @@
       arrow(1, "Next picture", "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"));
     new MutationObserver(paint).observe(rail || gallery, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
     paint();
+  }
+
+  /* ---------- a tap on the big picture shows it full screen (the user, 12-17): arrows, swipe, a tap to look closer ---------- */
+  const shots = gallery ? [...gallery.querySelectorAll(".product__media-list .product__media-item")].filter((li) => li.querySelector("img")) : [];
+  if (shots.length) {
+    const full = (li) => {
+      const img = li.querySelector("img");
+      const best = (img.getAttribute("srcset") || "").split(",").map((s) => s.trim().split(/\s+/)).filter((x) => x[1]).sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0];
+      return { src: best ? best[0] : img.currentSrc || img.src, alt: img.alt || "" };
+    };
+    const box = document.createElement("dialog");
+    box.className = "os26-lightbox";
+    box.setAttribute("aria-label", "Pictures");
+    box.innerHTML = '<span class="os26-lb-count"></span><button type="button" class="os26-lb-x" aria-label="Close">×</button>'
+      + '<div class="os26-lb-stage"><img alt="" draggable="false"></div>'
+      + '<button type="button" class="os26-lb-arrow os26-lb-prev" aria-label="Previous picture"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>'
+      + '<button type="button" class="os26-lb-arrow os26-lb-next" aria-label="Next picture"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>';
+    document.body.append(box);
+    const stage = $(".os26-lb-stage", box);
+    const pic = $("img", box);
+    let at = 0;
+    const pad = (n) => String(n).padStart(2, "0");
+    const show = (i) => {
+      at = (i + shots.length) % shots.length;
+      const { src, alt } = full(shots[at]);
+      stage.classList.remove("os26-lb-zoomed");
+      pic.style.transformOrigin = "";
+      pic.src = src;
+      pic.alt = alt;
+      $(".os26-lb-count", box).textContent = `${pad(at + 1)} / ${pad(shots.length)}`;
+      // the next and previous pictures load while this one is looked at
+      for (const d of [1, -1]) new Image().src = full(shots[(at + d + shots.length) % shots.length]).src;
+    };
+    const step = (d) => show(at + d);
+    $(".os26-lb-prev", box).addEventListener("click", () => step(-1));
+    $(".os26-lb-next", box).addEventListener("click", () => step(1));
+    $(".os26-lb-x", box).addEventListener("click", () => box.close());
+    box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) box.close(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+    sideways(box, (d) => !stage.classList.contains("os26-lb-zoomed") && step(d));
+    box.addEventListener("close", () => document.documentElement.classList.remove("os26-sheet-open"));
+    // a tap on the picture looks closer, at the spot tapped; moving the mouse looks around; another tap steps back
+    const aim = (e) => {
+      const r = pic.getBoundingClientRect();
+      pic.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    };
+    pic.addEventListener("click", (e) => {
+      if (moved) return;
+      const on = !stage.classList.contains("os26-lb-zoomed");
+      if (on) aim(e);
+      stage.classList.toggle("os26-lb-zoomed", on);
+    });
+    pic.addEventListener("mousemove", (e) => stage.classList.contains("os26-lb-zoomed") && aim(e));
+    // swipe to the next picture (not while looking closer)
+    let x0 = null, moved = false;
+    stage.addEventListener("touchstart", (e) => { moved = false; x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    stage.addEventListener("touchmove", (e) => {
+      if (x0 === null) return;
+      const dx = e.touches[0].clientX - x0;
+      if (Math.abs(dx) > 50 && !stage.classList.contains("os26-lb-zoomed")) { moved = true; x0 = null; step(dx < 0 ? 1 : -1); }
+    }, { passive: true });
+    stage.addEventListener("touchend", () => setTimeout(() => (moved = false), 50));
+    const openAt = (i) => {
+      if (box.open) return;
+      show(i);
+      box.showModal();
+      document.documentElement.classList.add("os26-sheet-open");
+    };
+    // the big picture on the page: a click (not the end of a swipe through the pictures) opens it
+    let downX = 0;
+    gallery.addEventListener("pointerdown", (e) => { downX = e.clientX; }, { passive: true });
+    gallery.addEventListener("click", (e) => {
+      const li = e.target.closest(".product__media-list .product__media-item");
+      if (!li || e.target.closest("button, a, video, deferred-media, .os26-media-arrow") || Math.abs(e.clientX - downX) > 8) return;
+      const i = shots.indexOf(li);
+      if (i < 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openAt(i);
+    }, true);
+    for (const li of shots) {
+      li.classList.add("os26-zoom-in");
+      const hint = document.createElement("span");
+      hint.className = "os26-media-zoom";
+      hint.setAttribute("aria-hidden", "true");
+      hint.innerHTML = '<svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Zm112,0a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Z"/></svg>';
+      (li.querySelector(".product-media-container") || li).append(hint);
+    }
   }
 
   /* ---------- the older pages' spec table: first rows, then a button ---------- */

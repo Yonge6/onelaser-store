@@ -2809,7 +2809,7 @@
             "icon": "safety",
             "number_text": "02",
             "title": "3/2/1-Year Limited Warranty",
-            "description": "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.",
+            "description": "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year.",
             "card_bg_color": "#ffffff",
             "card_border_color": "rgba(0,0,0,0)",
             "icon_color": "#e54d26",
