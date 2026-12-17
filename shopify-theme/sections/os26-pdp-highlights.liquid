@@ -5,6 +5,8 @@
   commas, e.g. "one_tab_feature_TD6JhT". Those sections are left out of the page itself, so the page never jumps.
   In the theme editor every section shows in its place and can be edited as before.
 {% enddoc %}
+{%- comment -%} Same condition as the styles and script in snippets/os26-chrome.liquid: without them the sections show as before. {%- endcomment -%}
+{%- if product.type == 'Laser' or request.design_mode -%}
 {%- liquid
   assign hidden = section.settings.popup_only
   for block in section.blocks
@@ -16,10 +18,10 @@
 <style>
   {%- for key in hidden -%}
     {%- assign k = key | strip -%}
-    {%- if k != blank %}#MainContent > .shopify-section[id$="__{{ k }}"]{display:none}{% endif -%}
+    {%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:none}{% endif -%}
   {%- endfor -%}
 </style>
-<noscript><style>{%- for key in hidden -%}{%- assign k = key | strip -%}{%- if k != blank %}#MainContent > .shopify-section[id$="__{{ k }}"]{display:block}{% endif -%}{%- endfor -%}</style></noscript>
+<noscript><style>{%- for key in hidden -%}{%- assign k = key | strip -%}{%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:block}{% endif -%}{%- endfor -%}</style></noscript>
 {%- endunless -%}
 <div class="os26-hl" id="Highlights">
   <div class="os26-hl-in">
@@ -47,6 +49,7 @@
     </ul>
   </div>
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "Highlight cards",

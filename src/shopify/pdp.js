@@ -4,7 +4,8 @@
    tabs, sliders and calculators keep working and the team keeps editing one section in one place. */
 (() => {
   const box = document.querySelector(".os26-pdp .product__info-container");
-  if (!box || (window.Shopify && window.Shopify.designMode)) return;
+  if (window.Shopify && window.Shopify.designMode) return;
+  if (!box || typeof HTMLDialogElement !== "function") return document.documentElement.classList.add("os26-pdp-off");
   const $ = (sel, root = document) => root.querySelector(sel);
   const seen = (el) => !!el && el.getClientRects().length > 0;
 
@@ -59,15 +60,21 @@
     }
   });
   // a link to a part that lives behind a card ("#Speed & Motion") opens that card
-  const hashCard = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+  const hashCard = (hash) => {
+    let id = "";
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return false; } // "#50%"
     const home = id && byAnchor(id);
-    if (!home || seen(home)) return;
+    if (!home || seen(home) || sheet.open) return false;
     const card = [...document.querySelectorAll("[data-os26-sections]")].find((c) => keys(c).some((k) => section(k) === home));
-    if (card) openCard(card);
+    return !!card && open(card.dataset.os26Title, keys(card).map(section), () => document.getElementById(id));
   };
-  window.addEventListener("hashchange", hashCard);
-  hashCard();
+  window.addEventListener("hashchange", () => hashCard(location.hash));
+  // the same link a second time changes no address, so the click itself counts
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link && hashCard(link.getAttribute("href"))) e.preventDefault();
+  });
+  hashCard(location.hash);
 
   /* ---------- add-ons: the app's list opens from one row ---------- */
   const addons = box.querySelector('[id*="selleasy_lb_upsell"]');
@@ -126,7 +133,8 @@
       const b = real();
       const off = !b || b.disabled || b.getAttribute("aria-disabled") === "true";
       buy.disabled = off;
-      buy.textContent = off && b ? b.textContent.trim() : "Add to Cart";
+      const says = b ? b.textContent.trim() : "";
+      buy.textContent = off && says ? says : /pre-?order/i.test(says) ? "Pre-order" : "Add to Cart";
     };
     buy.addEventListener("click", () => real()?.click());
     $(".os26-bar-text", bar).addEventListener("click", () => (box.querySelector("variant-selects") || box).scrollIntoView({ behavior: "smooth", block: "center" }));

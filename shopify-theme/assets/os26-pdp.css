@@ -150,6 +150,9 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
 .os26-fold::after { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
 .os26-fold-btn { display: block; min-height: 48px; margin: 16px auto 32px; padding: 0 28px; border: 1px solid var(--pdp-ink); border-radius: 999px; background: #fff; color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; cursor: pointer; }
 
+/* the script did not load: no cards that open nothing, every section shows on the page */
+.os26-pdp-off .os26-hl { display: none; }
+
 @media (max-width: 989px) { .os26-hl-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 @media (max-width: 749px) {

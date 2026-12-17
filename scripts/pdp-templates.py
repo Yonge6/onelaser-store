@@ -202,12 +202,17 @@ def shorten(data, plan):
         sections[key] = json.loads(json.dumps(sections[key]).replace(*DOORS))
     def drop(key):
         sections.pop(key); order.remove(key)
+    # a template that has the cards already gets them anew from the plan below, in the same place
+    if "os26_highlights" in order:
+        drop("os26_highlights")
     # the second menu bar only pointed at the sections that are cards now
     for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
         drop(key)
     # a template holds 25 sections at most: one the team had already switched off makes room (it stays in the copy in theme-patches/before)
     if len(order) > 24:
         off = [k for k in order if sections[k].get("disabled")]
+        if not off:
+            raise SystemExit("25 sections and none is switched off: no room for the cards")
         drop(off[0])
     if plan.get("swap"):
         key, old, new = plan["swap"]
@@ -255,8 +260,12 @@ def shorten(data, plan):
 
 if __name__ == "__main__":
     src, out = sys.argv[1:3]
+    ready = {}
     for name, plan in PAGES.items():
         data = shorten(load("%s/%s" % (src, name)), plan)
-        assert len(data["order"]) <= 25, name
+        assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
+        ready[name] = data
+    # nothing is written until every page came out right
+    for name, data in ready.items():
         io.open("%s/%s" % (out, name), "w", encoding="utf-8").write(HEAD + json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         print(name, len(data["order"]), "sections")
