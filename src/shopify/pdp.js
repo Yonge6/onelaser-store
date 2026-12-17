@@ -84,7 +84,33 @@
     if (hit?.matches(".tab-item")) hit.click();
     return hit && (hit.closest(PARTS) || hit);
   });
-  const openCard = (card) => open(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part));
+  // sections that are on the page already (the core selling points) are not taken off it: the reader is taken there
+  const onPage = (list) => list.length > 0 && list.every((el) => el && seen(el) && !body.contains(el));
+  const goTo = (list, part) => {
+    const target = (part && list.map(part).find(Boolean)) || list[0];
+    // pictures above it load late and push it down: jump, then hold it in place until the reader moves (as in the sheet)
+    const hold = () => window.scrollBy(0, target.getBoundingClientRect().top - 140);
+    hold();
+    const watch = new ResizeObserver(hold);
+    watch.observe(document.getElementById("MainContent") || document.body);
+    const stop = () => watch.disconnect();
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(type, stop, { once: true, passive: true });
+    setTimeout(stop, 4000);
+    return true;
+  };
+  const show = (title, list, part) => (onPage(list) ? goTo(list, part) : open(title, list, part));
+  const openCard = (card) => show(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part));
+  // an open section that starts at a tab other than its first (Hydra 7 Gen2 has the 70W only) shows that tab
+  // (the section's own tab script binds its clicks once the page is read: wait for it, and once more when all is loaded)
+  const pickTabs = () => {
+    for (const mark of document.querySelectorAll("[data-os26-open][data-os26-part]")) {
+      const find = partOf(mark.dataset.os26Part);
+      keys({ dataset: { os26Sections: mark.dataset.os26Open } }).map(section).filter(Boolean).some(find);
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(pickTabs), { once: true });
+  else setTimeout(pickTabs);
+  if (document.readyState !== "complete") window.addEventListener("load", pickTabs, { once: true });
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
     if (card && openCard(card)) return e.preventDefault();
@@ -92,7 +118,7 @@
     if (row && !sheet.open) {
       const n = Number(row.dataset.os26Part);
       const part = (root) => (n >= 0 ? root.querySelectorAll(".one-block-item")[n] : null);
-      if (open(row.dataset.os26Title, [byAnchor(row.dataset.os26Anchor)], part)) e.preventDefault();
+      if (show(row.dataset.os26Title, [byAnchor(row.dataset.os26Anchor)], part)) e.preventDefault();
     }
   });
   // a link to a part that lives behind a card ("#Speed & Motion") opens that card
@@ -113,7 +139,7 @@
   hashCard(location.hash);
 
   /* ---------- the features picture: its words are small on a phone, so a tap shows it large ---------- */
-  const zoomKeys = ($(".os26-hl")?.dataset.zoom || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const zoomKeys = [...document.querySelectorAll(".os26-hl[data-zoom]")].flatMap((hl) => hl.dataset.zoom.split(",")).map((s) => s.trim()).filter(Boolean);
   for (const key of zoomKeys) {
     const box = $(".main-combination-images", section(key) || undefined);
     const pics = box ? [...box.querySelectorAll("img")] : [];

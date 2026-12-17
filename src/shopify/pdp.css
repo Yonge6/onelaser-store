@@ -104,6 +104,9 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl { padding: 64px 24px; background: #fff; }
 .os26-hl-in { max-width: 1280px; margin: 0 auto; }
 .os26-hl-head { margin-bottom: 28px; }
+.os26-hl:not(:has(.os26-hl-list)) { padding-bottom: 8px; }
+.os26-hl:not(:has(.os26-hl-list)) .os26-hl-head { margin-bottom: 0; }
+.os26-hl:not(:has(.os26-hl-head, .os26-hl-list)) { padding: 0; }
 .os26-hl-head h2 { margin: 0; font: 700 32px/40px Poppins, sans-serif; letter-spacing: 0; color: var(--pdp-ink); }
 .os26-hl-head p { margin: 6px 0 0; font: 400 16px/24px Poppins, sans-serif; color: var(--pdp-soft); }
 .os26-hl-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }

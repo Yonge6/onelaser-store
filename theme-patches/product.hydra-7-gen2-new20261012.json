@@ -390,80 +390,6 @@
         "show_suspension": false
       }
     },
-    "slide_introduction_imgs_KX7WnE": {
-      "type": "Slide-introduction-imgs",
-      "blocks": {
-        "slide_introduction_imgs_i4MFBU": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=vf5KO_kGgmU",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-vf5KO_kGgmU.webp",
-            "subtitle": "",
-            "content": "",
-            "head_title": "",
-            "description": "",
-            "author": "",
-            "video_tags": ""
-          }
-        }
-      },
-      "block_order": [
-        "slide_introduction_imgs_i4MFBU"
-      ],
-      "disabled": true,
-      "name": "Slide introduction imgs",
-      "settings": {
-        "section_id": "",
-        "subtitle": "<p><strong>OFFICIAL Hydra GEN2 FILM</strong></p>",
-        "subtitle_size": 12,
-        "subtitle_phone_size": 12,
-        "title": "Inside a Hydra Gen2 workshop.",
-        "title_size": 48,
-        "title_phone_size": 32,
-        "text_row": "left",
-        "text_row_phone": "left",
-        "description": "<p>See how Revo Reeves of Stitchcraft Interiors uses Hydra 16 Gen2 in his custom automotive interior work today.</p>",
-        "descr_size": 16,
-        "descr_phone_size": 14,
-        "text_links": "",
-        "text_links_size": 14,
-        "text_links_phone_size": 14,
-        "content_note": "",
-        "note_text_row": "center",
-        "note_text_row_phone": "left",
-        "max_width": 1280,
-        "padding_top": 60,
-        "padding_bottm": 60,
-        "padding_left": 40,
-        "padding_right": 40,
-        "padding_top_phone": 40,
-        "padding_bottm_phone": 40,
-        "padding_left_phone": 12,
-        "padding_right_phone": 12,
-        "arrange_pc": 1,
-        "arrange_ipad": 1,
-        "arrange_iphone": 1,
-        "note_size": 16,
-        "note_phone_size": 12,
-        "border_radius_size": 8,
-        "border_radius_phone_size": 8,
-        "show_pagination": true,
-        "show_sliding_width": false,
-        "show_height_content": true,
-        "slide_center": true,
-        "show_loop": false,
-        "show_buttons": true,
-        "background_color": "",
-        "subcolor_heading": "#e7310e",
-        "text_color": "#000000",
-        "description_color": "#6b6b70",
-        "text_links_color": "",
-        "content_bg": "#ffffff",
-        "border_bg": "#dedee3",
-        "note_color": "",
-        "img_video_radius": "12px"
-      }
-    },
     "slide_introduction_imgs_6zAiXQ": {
       "type": "Slide-introduction-imgs",
       "blocks": {
@@ -2945,58 +2871,64 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-speed-motion-hydra-wood-v3.webp",
-            "size": "top",
             "title": "Faster jobs, sharp detail",
-            "text": "AC servo motors reach a true 2,000 mm/s at 4G, so jobs turn around faster.",
-            "sections": "one_tab_feature_CVRTer"
+            "sections": "one_tab_feature_CVRTer",
+            "size": "open"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp",
-            "size": "top",
             "title": "70W RF, ready for fiber",
-            "text": "Engrave and cut with RF now. Add the optional fiber kit later for metal.",
             "sections": "one_tab_feature_Hgg9YY,product_comparison_table_pLLd6f",
-            "part": "70W RF Pro"
+            "part": "70W RF Pro",
+            "size": "open"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-dual-air-assist-v2.webp",
-            "size": "top",
             "title": "Air assist that thinks for you",
-            "text": "Low air for clean engraving, high air for fast cuts. It switches by itself.",
             "sections": "product_tech_features_9KBhhB",
-            "part": "Built-in Airflow"
+            "part": "Built-in Airflow",
+            "size": "open"
           }
         },
         "card_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/hydra-gen2-all-materials-card.jpg",
-            "size": "top",
-            "tag": "Optional fiber kit",
             "title": "Wood, acrylic, leather, metal",
-            "text": "Add the 30W or 50W fiber kit to engrave bare metal.",
-            "sections": "one_grid_video_images_rypbe6,product_tech_features_bhwMCk"
+            "sections": "one_grid_video_images_rypbe6,product_tech_features_bhwMCk",
+            "size": "open"
           }
         },
         "card_5": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/hydra-gen2-fiber-large-metal.jpg",
-            "size": "top",
-            "tag": "Optional fiber kit",
             "title": "Go big on metal",
-            "text": "The fiber beam rides the gantry, so you can go past the usual 12 × 12 in galvo limit.",
             "sections": "product_tech_features_bhwMCk",
-            "part": "All Material Engraving"
+            "part": "All Material Engraving",
+            "size": "open"
           }
-        },
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "popup_only": "",
+        "zoom": "one_grid_video_images_VMXcfX"
+      }
+    },
+    "os26_more": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
         "card_6": {
           "type": "card",
           "settings": {
@@ -3102,11 +3034,6 @@
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4",
-        "card_5",
         "card_6",
         "card_7",
         "card_8",
@@ -3120,10 +3047,10 @@
         "card_16"
       ],
       "settings": {
-        "heading": "Take a closer look",
+        "heading": "More Hydra features",
         "text": "",
         "popup_only": "",
-        "zoom": "one_grid_video_images_VMXcfX"
+        "anchor": "More-features"
       }
     }
   },
@@ -3134,22 +3061,22 @@
     "one_grid_video_images_6dgjaC",
     "os26_highlights",
     "one_grid_video_images_VMXcfX",
-    "slide_introduction_imgs_KX7WnE",
-    "slide_introduction_imgs_6zAiXQ",
-    "one_tab_feature_TD6JhT",
-    "one_tab_feature_Hgg9YY",
-    "one_banner_column_wbjLae",
     "one_tab_feature_CVRTer",
+    "one_tab_feature_Hgg9YY",
+    "product_comparison_table_pLLd6f",
     "product_tech_features_9KBhhB",
     "one_grid_video_images_rypbe6",
     "product_tech_features_bhwMCk",
+    "os26_more",
+    "slide_introduction_imgs_6zAiXQ",
+    "one_tab_feature_TD6JhT",
+    "one_banner_column_wbjLae",
     "product_tech_features_MekfAz",
     "product_feature_image_hJGBQa",
     "one_grid_video_images_prA8hE",
     "product_opportunities_KPpEnW",
     "one_material_showcase_tabs_9DHTic",
     "product_specs_accordion_qmjcgg",
-    "product_comparison_table_pLLd6f",
     "slide_introduction_imgs_mig8DG",
     "feature_card_product_imYk7d",
     "one_combination_blocks_JLgdhA"

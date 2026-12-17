@@ -24,6 +24,9 @@ HYDRA = dict(
     # the team's banner right above the cards already shows the main slogan and its last line, so the cards only add
     # the second line, the one the banner does not carry
     heading="Two lasers. One investment. Zero compromise.",
+    # the user (12-16): the core selling points (P0) are shown open on the page, the team's own sections in full; the
+    # big cards below only name them and which part they start at. The other cards and buttons follow under them.
+    open_top=True, more_heading="More Hydra features",
     cards=[
         dict(size="top", title="Faster jobs, sharp detail", text="AC servo motors reach a true 2,000 mm/s at 4G, so jobs turn around faster.", image=HY + "speed-motion-hydra-wood-v3.webp", sections=SPEED),
         PAIR,
@@ -53,7 +56,7 @@ HYDRA = dict(
     fiber_block=(GROW, "video_content_NGzr9y"),
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
-HYDRA7 = dict(HYDRA, heading="Take a closer look", cards=[HYDRA["cards"][0],
+HYDRA7 = dict(HYDRA, heading="", cards=[HYDRA["cards"][0],
     dict(PAIR, title="70W RF, ready for fiber" if FIBER else "70W RF for fine work", text="Engrave and cut with RF now. Add the optional fiber kit later for metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
     dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else
     dict(c, text="Add the 30W or 50W fiber kit to engrave bare metal.") if c["title"].startswith("Wood") else c for c in HYDRA["cards"][2:]])
@@ -232,16 +235,18 @@ def shorten(data, plan):
     def drop(key):
         sections.pop(key); order.remove(key)
     # a template that has the cards already gets them anew from the plan below, in the same place
-    if "os26_highlights" in order:
-        drop("os26_highlights")
+    for key in ("os26_highlights", "os26_more"):
+        if key in order:
+            drop(key)
     # the second menu bar only pointed at the sections that are cards now
     for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
         drop(key)
     # a template holds 25 sections at most: one the team had already switched off makes room (it stays in the copy in theme-patches/before)
-    if len(order) > 24:
+    room = 2 if plan.get("open_top") else 1
+    while len(order) > 25 - room:
         off = [k for k in order if sections[k].get("disabled")]
         if not off:
-            raise SystemExit("25 sections and none is switched off: no room for the cards")
+            raise SystemExit("%d sections and none is switched off: no room for the cards" % len(order))
         drop(off[0])
     if plan.get("swap"):
         key, old, new = plan["swap"]
@@ -273,12 +278,30 @@ def shorten(data, plan):
     for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):
         if v:
             head[k] = v
-    sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names, "settings": head}
-    if plan.get("after"):
-        order.insert(order.index(plan["after"]) + 1, "os26_highlights")
-    if plan.get("overview"):
-        order.remove(plan["overview"])
-        order.insert(order.index("os26_highlights") + 1, plan["overview"])
+    if plan.get("open_top"):
+        # the big cards' sections show open on the page, in the cards' order, right under the heading and the team's
+        # all-features picture; the other cards and buttons follow in a second section
+        tops = [n for n in names if blocks[n]["settings"].get("size") == "top"]
+        for n in tops:
+            s = blocks[n]["settings"]
+            blocks[n]["settings"] = {k: s[k] for k in ("title", "sections", "part") if s.get(k)}
+            blocks[n]["settings"]["size"] = "open"
+        rest = [n for n in names if n not in tops]
+        sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in tops}, "block_order": tops, "settings": head}
+        sections["os26_more"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in rest}, "block_order": rest, "settings": {"heading": plan["more_heading"], "text": "", "popup_only": "", "anchor": "More-features"}}
+        opened = list(dict.fromkeys(k.strip() for n in tops for k in blocks[n]["settings"]["sections"].split(",")))
+        overview = [plan["overview"]] if plan.get("overview") else []
+        for k in opened + overview:
+            order.remove(k)
+        at = order.index(plan["after"]) + 1
+        order[at:at] = ["os26_highlights"] + overview + opened + ["os26_more"]
+    else:
+        sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names, "settings": head}
+        if plan.get("after"):
+            order.insert(order.index(plan["after"]) + 1, "os26_highlights")
+        if plan.get("overview"):
+            order.remove(plan["overview"])
+            order.insert(order.index("os26_highlights") + 1, plan["overview"])
     main = sections["main"]["blocks"]
     for block in main.values():
         s = block.get("settings", {})
@@ -315,8 +338,8 @@ if __name__ == "__main__":
     for name, plan in PAGES.items():
         data = load("%s/%s" % (src, name))
         # the cards are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
-        ours, theirs = [d["sections"].get("os26_highlights") for d in (load("%s/../theme-patches/%s" % (os.path.dirname(os.path.abspath(__file__)), name)), data)]
-        if theirs and ours != theirs:
+        ours, theirs = [[d["sections"].get(k) for k in ("os26_highlights", "os26_more")] for d in (load("%s/../theme-patches/%s" % (os.path.dirname(os.path.abspath(__file__)), name)), data)]
+        if any(theirs) and ours != theirs:
             raise SystemExit("%s: the cards were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
         data = shorten(data, plan)
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name

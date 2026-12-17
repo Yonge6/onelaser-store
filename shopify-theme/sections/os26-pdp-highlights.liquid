@@ -6,22 +6,38 @@
   Three sizes, by how much the point matters: big cards, small cards with a picture, and plain buttons.
   The team's "features at a glance" picture is never put behind a card: it stays on the page (setting "zoom" only lets
   a phone show it large).
+  A fourth size, "open", is for the core selling points: its sections stay open on the page (the template puts them
+  right under this section), even when another card opens a part of them; a card whose sections are all on the page
+  takes the reader there instead of opening a popup. The other cards then go in a second section of this type.
   In the theme editor every section shows in its place and can be edited as before.
 {% enddoc %}
 {%- comment -%} Same condition as the styles and script in snippets/os26-chrome.liquid: without them the sections show as before. {%- endcomment -%}
 {%- if product.type == 'Laser' or request.design_mode -%}
 {%- liquid
   assign hidden = section.settings.popup_only
+  assign shown = ''
   for block in section.blocks
-    assign hidden = hidden | append: ',' | append: block.settings.sections
+    if block.settings.size == 'open'
+      assign shown = shown | append: ',' | append: block.settings.sections
+    else
+      assign hidden = hidden | append: ',' | append: block.settings.sections
+    endif
   endfor
   assign hidden = hidden | split: ','
+  assign shown = shown | split: ','
 -%}
 {%- unless request.design_mode -%}
 <style>
   {%- for key in hidden -%}
     {%- assign k = key | strip -%}
     {%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:none}{% endif -%}
+  {%- endfor -%}
+</style>
+{%- comment -%} another section of this type may name them too: open wins {%- endcomment -%}
+<style>
+  {%- for key in shown -%}
+    {%- assign k = key | strip -%}
+    {%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:block !important}{% endif -%}
   {%- endfor -%}
 </style>
 <noscript><style>{%- for key in hidden -%}{%- assign k = key | strip -%}{%- if k != blank %}html:not(.os26-pdp-off) #MainContent > .shopify-section[id$="__{{ k }}"]{display:block}{% endif -%}{%- endfor -%}</style></noscript>
@@ -35,13 +51,20 @@
   endfor
 -%}
 {%- capture go -%}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
-<div class="os26-hl{% if tops > 0 %} os26-hl--tiers{% endif %}" id="Highlights" data-zoom="{{ section.settings.zoom | escape }}">
+<div class="os26-hl{% if tops > 0 %} os26-hl--tiers{% endif %}" id="{{ section.settings.anchor | default: 'Highlights' | escape }}" data-zoom="{{ section.settings.zoom | escape }}">
   <div class="os26-hl-in">
+    {%- if section.settings.heading != blank -%}
     <div class="os26-hl-head">
       <h2>{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.lead != blank %}<p class="os26-hl-lead">{{ section.settings.lead | escape }}</p>{% endif -%}
       {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}
     </div>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.size == 'open' and block.settings.part != blank -%}
+        <span hidden data-os26-open="{{ block.settings.sections | escape }}" data-os26-part="{{ block.settings.part | escape }}"></span>
+      {%- endif -%}
+    {%- endfor -%}
     {%- assign tiers = 'top,,line' | split: ',' -%}
     {%- for tier in tiers -%}
       {%- capture cards -%}
@@ -86,6 +109,7 @@
     { "type": "text", "id": "lead", "label": "Second slogan line" },
     { "type": "text", "id": "text", "label": "Line under the heading" },
     { "type": "text", "id": "zoom", "label": "Pictures that open large on a phone", "info": "Section keys, separated by commas." },
+    { "type": "text", "id": "anchor", "label": "Link name (id)", "info": "Empty: Highlights. A second section of this type needs another." },
     { "type": "text", "id": "popup_only", "label": "Sections opened only by a link", "info": "Section keys, separated by commas. Left out of the page, like the cards' sections." }
   ],
   "blocks": [
@@ -93,7 +117,7 @@
       "type": "card",
       "name": "Card",
       "settings": [
-        { "type": "select", "id": "size", "label": "How much it matters", "default": "card", "options": [{ "value": "top", "label": "Big card" }, { "value": "card", "label": "Card" }, { "value": "line", "label": "Button without a picture" }] },
+        { "type": "select", "id": "size", "label": "How much it matters", "default": "card", "options": [{ "value": "open", "label": "Shown open on the page" }, { "value": "top", "label": "Big card" }, { "value": "card", "label": "Card" }, { "value": "line", "label": "Button without a picture" }] },
         { "type": "image_picker", "id": "image", "label": "Picture" },
         { "type": "text", "id": "tag", "label": "Small label", "info": "For example: Optional kit" },
         { "type": "text", "id": "title", "label": "Title" },

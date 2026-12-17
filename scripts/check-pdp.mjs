@@ -26,15 +26,31 @@ for (const name of names) {
   for (const k of order) if (!sections[k]) say(`the order names "${k}", which is not in the file`);
   const hl = sections.os26_highlights;
   if (!hl || !order.includes("os26_highlights")) { say("the highlight cards (os26_highlights) are missing, so every long section shows on the page"); continue; }
-  const cards = hl.block_order.map((k) => hl.blocks[k].settings);
+  // every section of cards on the page; "open" blocks are core selling points shown open, the others are cards
+  const hls = order.filter((k) => sections[k].type === "os26-pdp-highlights").map((k) => sections[k]);
+  const blocks = hls.flatMap((s) => s.block_order.map((k) => s.blocks[k].settings));
+  const opens = blocks.filter((c) => c.size === "open");
+  const cards = blocks.filter((c) => c.size !== "open");
   const tier = (n) => cards.filter((c) => (c.size || "card") === n).length;
-  if (tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
-    say(`${tier("top")} big and ${tier("card")} small cards; the rows are made for 8 equal cards, or for 5 big (3 without the fiber kit) and 6 small ones`);
-  if (hl.disabled || hl.block_order.some((k) => hl.blocks[k].disabled)) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
+  if (opens.length ? ![3, 5].includes(opens.length) || tier("card") !== 6 || tier("top") : tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
+    say(`${opens.length} open, ${tier("top")} big and ${tier("card")} small cards; made for 8 equal cards, or 5 core points (3 without the fiber kit) open or as big cards and 6 small ones`);
+  if (hls.some((s) => s.disabled || s.block_order.some((k) => s.blocks[k].disabled))) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
+  if (new Set(hls.map((s) => s.settings.anchor || "Highlights")).size !== hls.length) say("two sections of cards share one link name (anchor): the page menu would find only the first");
+  // the core points (P0) show open: their sections on the page, right under the first cards' section, in the cards' order
+  const openKeys = [...new Set(opens.flatMap((c) => c.sections.split(",").map((k) => k.trim())))];
+  if (openKeys.length) {
+    const at = order.indexOf("os26_highlights");
+    const next = order.slice(at + 1).filter((k) => !OVERVIEWS.test(JSON.stringify(sections[k]))).slice(0, openKeys.length);
+    if (next.join() !== openKeys.join()) say(`the core points' sections must follow the heading in their order: ${openKeys.join(", ")}`);
+    for (const k of openKeys) if (sections[k]?.disabled) say(`core point section "${k}" is switched off`);
+    const popupOnly = hls.flatMap((s) => (s.settings.popup_only || "").split(",")).map((k) => k.trim());
+    for (const k of openKeys) if (popupOnly.includes(k)) say(`core point section "${k}" is also hidden as "popup only"`);
+  }
+  if (/hydra-\d+-gen2/.test(name) && opens.length === 0) say("the user wants the core selling points (P0) shown open on the Hydra Gen2 pages, not behind cards");
   const opened = new Set();
-  for (const c of cards) {
-    if (c.size !== "line" && !c.image?.startsWith("shopify://shop_images/")) say(`card "${c.title}" has no picture`);
-    if (c.title.length > (tier("top") ? 34 : 27)) say(`card title "${c.title}" is too long and breaks into three lines on a phone`);
+  for (const c of [...opens, ...cards]) {
+    if (c.size !== "line" && c.size !== "open" && !c.image?.startsWith("shopify://shop_images/")) say(`card "${c.title}" has no picture`);
+    if (c.title.length > (tier("top") || opens.length ? 34 : 27) && c.size !== "open") say(`card title "${c.title}" is too long and breaks into three lines on a phone`);
     const words = JSON.stringify(c.sections.split(",").map((k) => ({ ...sections[k], blocks: Object.values(sections[k]?.blocks || {}).filter((b) => !b.disabled) })));
     if (c.part && !words.includes(`"${c.part}`)) say(`card "${c.title}" opens at "${c.part}", and no heading there starts with these words`);
     // a heading inside a tab that is not the open one is hidden: only the tab's own name switches to it
@@ -43,7 +59,7 @@ for (const name of names) {
     for (const k of c.sections.split(",")) {
       if (!sections[k] || !order.includes(k)) say(`card "${c.title}" opens "${k}", which this page does not have`);
       else if (sections[k].disabled) say(`card "${c.title}" opens "${k}", which is switched off`);
-      if (opened.has(k) && !c.part) say(`"${k}" is opened by two cards: the second one needs the "part" it is about`);
+      if (opened.has(k) && !c.part && !openKeys.includes(k)) say(`"${k}" is opened by two cards: the second one needs the "part" it is about`);
       opened.add(k);
       // the team's one picture with every feature must be in plain view
       if (OVERVIEWS.test(JSON.stringify(sections[k] || ""))) say(`card "${c.title}" hides the all-features picture ("${k}"): it stays on the page`);
@@ -56,14 +72,14 @@ for (const name of names) {
   if (/hydra-\d+-gen2/.test(name)) {
     const { heading, lead = "", text: line = "" } = hl.settings;
     const two = "Two lasers. One investment. Zero compromise.";
-    if (heading !== (name.includes("hydra-7") ? "Take a closer look" : two) || lead || line)
-      say(`the cards' heading is "${heading}": Hydra 9, 13 and 16 take the official "${two}" alone, Hydra 7 (one laser) "Take a closer look"`);
+    if (heading !== (name.includes("hydra-7") ? "" : two) || lead || line)
+      say(`the heading over the core points is "${heading}": Hydra 9, 13 and 16 take the official "${two}" alone, Hydra 7 (one laser) none`);
     if (!order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
   }
   const shown = JSON.stringify(order.filter((k) => !sections[k].disabled).map((k) => sections[k]));
   for (const [pic, said] of Object.entries(BANNER_WORDS)) {
     if (!shown.includes(pic)) continue;
-    const head = [hl.settings.heading, hl.settings.lead, hl.settings.text].join(" ").toLowerCase().replace(/[₂:]/g, (c) => (c === "₂" ? "2" : ""));
+    const head = hls.flatMap((s) => [s.settings.heading, s.settings.lead, s.settings.text]).join(" ").toLowerCase().replace(/[₂:]/g, (c) => (c === "₂" ? "2" : ""));
     for (const w of said) if (head.includes(w)) say(`the cards' heading repeats "${w}", which the banner picture ${pic} already shows`);
   }
   const main = Object.values(sections.main.blocks);

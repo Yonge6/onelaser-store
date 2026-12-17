@@ -72,7 +72,12 @@ them again without re-reading the draft theme first, since someone may have chan
     a phone can tap it to see it large (setting "zoom").
   - Hydra Gen2 (four pages): the team's banner above the cards already shows the main slogan and its last line, so the
     cards' heading is only "Two lasers. One investment. Zero compromise." (Hydra 7 Gen2, one laser: "Take a closer look").
-    Then the selling points by the team's priority: P0 big cards, P1 cards, the rest plain buttons. `BANNER_WORDS` in
+    Then the selling points by the team's priority. P0 (the five core points) is shown open: the team's own sections in
+    full, right under the heading and the all-features picture (card size "open"). P1 cards and the other buttons follow
+    in a second section, "More Hydra features" (`os26_more`); a card whose section is open on the page jumps there
+    instead of opening a popup. To make room (25 sections at most) the generator drops the section the team had
+    switched off, `slide_introduction_imgs_KX7WnE`. On phones the page is about 22 screens (it was 12 with P0 behind
+    cards, 32 before any of this). `BANNER_WORDS` in
     `scripts/check-pdp.mjs` lists the words printed in such pictures, so a heading never says them a second time.
     The fiber kit's texts, which the team had switched off, are on again as an optional kit; `FIBER = False` in
     `scripts/pdp-templates.py` and one run takes them off all four pages.
