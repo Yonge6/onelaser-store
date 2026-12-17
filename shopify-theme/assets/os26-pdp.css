@@ -8,18 +8,18 @@
 .os26-pdp .product__info-container > * { order: 60; margin: 0; max-width: none; }
 .os26-pdp .product__info-container > .product__title { order: 1; margin: 0; }
 .os26-pdp .product__info-container > [id*="judge_me_reviews"] { order: 2; }
-.os26-pdp .product__info-container > [id^="price-"] { order: 3; margin-top: 14px; }
-.os26-pdp .product__info-container > .ol-options { order: 4; margin-top: 6px; }
-.os26-pdp .product__info-container > .feature-description-wrapper { order: 5; margin-top: 16px; }
+.os26-pdp .product__info-container > [id^="price-"] { order: 3; margin-top: 20px; }
+.os26-pdp .product__info-container > .ol-options { order: 4; margin-top: 0; }
+.os26-pdp .product__info-container > .feature-description-wrapper { order: 2; margin-top: 16px; }
 .os26-pdp .product__info-container > variant-selects { order: 6; margin-top: 18px; }
 .os26-pdp .product__info-container > .os26-pdp-which { order: 7; }
 .os26-pdp .product__info-container > .os26-rf-note { order: 8; margin-top: 10px; }
 .os26-pdp .product__info-container > .ol-delivery,
 .os26-pdp .product__info-container > .ol-shipping-cost { order: 9; margin-top: 16px; }
-.os26-pdp .product__info-container > div:has(> product-form) { order: 10; margin-top: 16px; }
-.os26-pdp .product__info-container > .ol-mobile-product-actions { order: 11; margin-top: 10px; }
-.os26-pdp .product__info-container > .os26-pdp-rows { order: 12; margin-top: 18px; }
-.os26-pdp .product__info-container > [id*="selleasy_lb_upsell"] { order: 13; }
+.os26-pdp .product__info-container > div:has(> product-form) { order: 11; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--pdp-line); }
+.os26-pdp .product__info-container > .ol-mobile-product-actions { order: 12; margin-top: 10px; }
+.os26-pdp .product__info-container > .os26-pdp-rows { order: 13; margin-top: 18px; }
+.os26-pdp .product__info-container > [id*="selleasy_lb_upsell"] { order: 10; margin-top: 16px; }
 .os26-pdp .product__info-container > .activities-top-box { order: 14; margin-top: 18px; }
 .os26-pdp .product__info-container > .pro_footer__payment { order: 15; margin-top: 18px; }
 .os26-pdp .product-Ecomgle__separator,
@@ -29,25 +29,34 @@
 /* one buy bar, ours: the theme's own one moves itself to the end of the page, and an app adds a third */
 body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !important; }
 
-.os26-pdp .product__title h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: 0; color: var(--pdp-ink); }
+.os26-pdp .product__title h1 { margin: 0; font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -.02em; color: var(--pdp-ink); }
 
-/* price, list price and saving on one line */
-.os26-pdp .product__info-container .price__sale.custom_final_msrp_price { align-items: baseline; flex-flow: row wrap; gap: 4px 12px; padding: 0; border: 0; background: none; }
-.os26-pdp .product__info-container .price--on-sale .price__sale.custom_final_msrp_price { display: flex; }
+/* price, as in the design draft (yonge6.github.io/hydra-gen2-listing, the user 12-17): between two lines, the final
+   price in red with its saving under it, the MSRP struck through beside it; each with a small label */
+.os26-pdp .product__info-container .price { position: relative; display: block; padding: 20px 0; border-top: 1px solid var(--pdp-line); border-bottom: 1px solid var(--pdp-line); }
+.os26-pdp .product__info-container .price__container { display: block; margin: 0; }
+.os26-pdp .product__info-container .price--on-sale .price__sale.custom_final_msrp_price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; padding: 0; border: 0; background: none; }
 .os26-pdp .product__info-container .price-block-left,
-.os26-pdp .product__info-container .price-block-right { display: contents; }
-.os26-pdp .product__info-container .price-block-left .price-block-label,
-.os26-pdp .product__info-container .price__regular .price-block-label { display: none; }
+.os26-pdp .product__info-container .price-block-right,
+.os26-pdp .product__info-container .price__regular { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.os26-pdp .product__info-container .price-block-right { padding-left: 24px; border-left: 1px solid var(--pdp-line); }
+/* on sale, the theme shows the sale block instead of the plain price */
+.os26-pdp .product__info-container .price--on-sale .price__regular { display: none !important; }
+.os26-pdp .product__info-container .price:not(.price--on-sale) .price__sale { display: none !important; }
+.os26-pdp .product__info-container .price-block-label { display: block !important; order: 0; margin: 0; font-size: 12px !important; line-height: 16px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pdp-soft); }
 .os26-pdp .product__info-container .price .price-item--last,
-.os26-pdp .product__info-container .price__regular .price-item { margin: 0; font-size: 32px !important; line-height: 40px !important; font-weight: 700; color: var(--pdp-ink) !important; }
-.os26-pdp .product__info-container .price-block-right .price-block-label { order: 2; margin: 0 -8px 0 0; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
-.os26-pdp .product__info-container .price-block-right > span { order: 3; }
-.os26-pdp .product__info-container .price-block-right s.price-item { font-size: 16px; line-height: 24px; font-weight: 400; color: var(--pdp-soft); }
-.os26-pdp .product__info-container .custom_save_badge__price { order: 4; position: static; margin: 0; padding: 2px 10px; border: 0; border-radius: 999px; background: #fdebe6; color: #b3260b; font-size: 14px; line-height: 20px; font-weight: 600; }
+.os26-pdp .product__info-container .price__regular .price-item { margin: 0; font-size: 32px !important; line-height: 40px !important; font-weight: 700; letter-spacing: -.02em; color: var(--pdp-brand) !important; }
+.os26-pdp .product__info-container .price-block-right > span { order: 1; }
+.os26-pdp .product__info-container .price-block-right s.price-item { font-size: 24px !important; line-height: 40px !important; font-weight: 700; color: var(--pdp-soft) !important; text-decoration: line-through; text-decoration-thickness: 1px; }
+.os26-pdp .product__info-container .custom_save_badge__price { order: 2; position: static; margin: 0; padding: 4px 8px; border: 0; border-radius: 6px; background: var(--pdp-brand); color: #fff; font-size: 12px !important; line-height: 16px !important; font-weight: 700; }
+.os26-pdp .product__info-container .price__badge-sold-out { display: none; }
+.os26-pdp .product__info-container .price--sold-out .price__badge-sold-out { position: static; display: inline-block; margin-top: 12px; padding: 4px 10px; border: 1px solid var(--pdp-line); border-radius: 999px; background: #f5f5f7; color: var(--pdp-soft); font-size: 12px; line-height: 16px; font-weight: 600; }
 
-/* monthly price: one line, the plans stay one tap away */
-.os26-pdp .ol-options__finance { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
+/* monthly price, as in the draft: large on the left, the plans link on the right */
+.os26-pdp .ol-options__finance { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 16px 0 0; }
 .os26-pdp .ol-options__finance > p { margin: 0; }
+.os26-pdp .ol-options__payment-summary { font-size: 20px !important; line-height: 28px !important; font-weight: 700 !important; color: var(--pdp-ink) !important; }
+.os26-pdp .ol-options__finance-link { font-size: 14px !important; line-height: 20px !important; font-weight: 600; color: #0b7fc0 !important; }
 .os26-pdp .ol-options__current-plan { display: none; }
 
 .os26-pdp .feature-description-wrapper ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
@@ -67,7 +76,20 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 /* one Add to Cart, in one color: the preorder app's only plan needs no choice, its date is in the shipping card */
 .os26-pdp #spb__payment-plan-container:has(#spb__payment-plan > :only-child) { display: none !important; }
 .os26-pdp #spb__pre-order-button,
-.os26-pdp .product-form__submit.button--primary { min-height: 52px; border-radius: 999px !important; background: var(--pdp-brand) !important; font-size: 16px !important; font-weight: 600; }
+/* the buttons, as in the draft: a round quantity control beside a big Add to Cart, then the express checkout, then
+   "More payment options" as a quiet blue link */
+.os26-pdp .product-form__buttons .new_buttonsss { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.os26-pdp .product-form__buttons .product-form__quantity { margin: 0; }
+.os26-pdp .product-form__buttons .price-per-item__container, .os26-pdp .product-form__buttons quantity-input.quantity { width: 100%; height: 100%; }
+.os26-pdp .product-form__buttons quantity-input.quantity { min-height: 54px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; overflow: hidden; }
+.os26-pdp .product-form__buttons quantity-input.quantity::before, .os26-pdp .product-form__buttons quantity-input.quantity::after { display: none; }
+.os26-pdp .product-form__buttons .quantity__input { font-size: 16px !important; font-weight: 700; color: var(--pdp-ink); }
+.os26-pdp .product-form__submit.button--primary { min-height: 54px; margin: 0; border-radius: 999px !important; background: var(--pdp-brand) !important; font-size: 16px !important; font-weight: 600; }
+.os26-pdp .product-form__submit.button--primary:hover { background: #d92d0d !important; }
+.os26-pdp .product-form__buttons .shopify-payment-button { margin-top: 10px; }
+.os26-pdp shopify-accelerated-checkout { --shopify-accelerated-checkout-button-block-size: 54px; --shopify-accelerated-checkout-button-border-radius: 10px; --shopify-accelerated-checkout-inline-alignment: center; }
+.os26-pdp .shopify-payment-button__more-options { display: inline-flex !important; align-items: center; justify-content: center; gap: 4px; margin-top: 12px; color: #0b7fc0 !important; font-size: 14px !important; line-height: 20px !important; font-weight: 600; text-decoration: none !important; }
+.os26-pdp .shopify-payment-button__more-options::after { content: "↗"; font-size: 14px; }
 
 .os26-pdp-which { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--pdp-brand); font: 500 14px/20px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
@@ -309,6 +331,11 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-pdp .product__info-container > [id^="price-"] { margin-top: 8px; }
   .os26-pdp .product__info-container .price .price-item--last,
   .os26-pdp .product__info-container .price__regular .price-item { font-size: 24px !important; line-height: 32px !important; }
+  .os26-pdp .product__info-container .price { padding: 14px 0; }
+  .os26-pdp .product__info-container .price-block-right { padding-left: 16px; }
+  .os26-pdp .product__info-container .price-block-right s.price-item { font-size: 18px !important; line-height: 32px !important; }
+  .os26-pdp .ol-options__finance { padding-top: 12px; }
+  .os26-pdp .ol-options__payment-summary { font-size: 16px !important; line-height: 24px !important; }
   .os26-pdp .product__info-container > .feature-description-wrapper { order: 11; margin-top: 18px; }
   .os26-pdp .product-form__input--pill label, .os26-pdp variant-selects label { min-height: 0; }
 
