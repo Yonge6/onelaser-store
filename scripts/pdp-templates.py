@@ -54,7 +54,7 @@ HYDRA = dict(
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
 HYDRA7 = dict(HYDRA, lead="", cards=[HYDRA["cards"][0],
-    dict(PAIR, title="70W RF, ready for fiber" if FIBER else "70W RF for fine work", text="Engrave and cut with RF now. Add the optional fiber kit later for metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="Premium detail")] + [
+    dict(PAIR, title="70W RF, ready for fiber" if FIBER else "70W RF for fine work", text="Engrave and cut with RF now. Add the optional fiber kit later for metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [
     dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else
     dict(c, text="Add the 30W or 50W fiber kit to engrave bare metal.") if c["title"].startswith("Wood") else c for c in HYDRA["cards"][2:]])
 

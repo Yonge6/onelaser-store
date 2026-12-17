@@ -33,6 +33,9 @@ for (const name of names) {
     if (c.title.length > (tier("top") ? 34 : 27)) say(`card title "${c.title}" is too long and breaks into three lines on a phone`);
     const words = JSON.stringify(c.sections.split(",").map((k) => ({ ...sections[k], blocks: Object.values(sections[k]?.blocks || {}).filter((b) => !b.disabled) })));
     if (c.part && !words.includes(`"${c.part}`)) say(`card "${c.title}" opens at "${c.part}", and no heading there starts with these words`);
+    // a heading inside a tab that is not the open one is hidden: only the tab's own name switches to it
+    const inTab = c.part && c.sections.split(",").flatMap((k) => Object.values(sections[k]?.blocks || {})).find((b) => !b.disabled && b.settings?.tab_title && b.settings.title?.startsWith(c.part) && !b.settings.tab_title.startsWith(c.part));
+    if (inTab) say(`card "${c.title}" opens at a heading hidden in a tab: use the tab's name, "${inTab.settings.tab_title}", as its part`);
     for (const k of c.sections.split(",")) {
       if (!sections[k] || !order.includes(k)) say(`card "${c.title}" opens "${k}", which this page does not have`);
       else if (sections[k].disabled) say(`card "${c.title}" opens "${k}", which is switched off`);
