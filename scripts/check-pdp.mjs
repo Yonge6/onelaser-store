@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const fails = [];
+// the team's pictures that show every feature of a machine at once
+const OVERVIEWS = /feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738/;
 const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
 if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine templates, expected 13: run scripts/pdp-templates.py`);
@@ -21,18 +23,35 @@ for (const name of names) {
   const hl = sections.os26_highlights;
   if (!hl || !order.includes("os26_highlights")) { say("the highlight cards (os26_highlights) are missing, so every long section shows on the page"); continue; }
   const cards = hl.block_order.map((k) => hl.blocks[k].settings);
-  if (cards.length !== 8) say(`${cards.length} cards; two rows of four need 8`);
+  const tier = (n) => cards.filter((c) => (c.size || "card") === n).length;
+  if (tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
+    say(`${tier("top")} big and ${tier("card")} small cards; the rows are made for 8 equal cards, or for 5 big (3 without the fiber kit) and 6 small ones`);
   if (hl.disabled || hl.block_order.some((k) => hl.blocks[k].disabled)) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
   const opened = new Set();
   for (const c of cards) {
-    if (!c.image?.startsWith("shopify://shop_images/")) say(`card "${c.title}" has no picture`);
-    if (c.title.length > 27) say(`card title "${c.title}" is over 27 characters and breaks into three lines on a phone`);
+    if (c.size !== "line" && !c.image?.startsWith("shopify://shop_images/")) say(`card "${c.title}" has no picture`);
+    if (c.title.length > (tier("top") ? 34 : 27)) say(`card title "${c.title}" is too long and breaks into three lines on a phone`);
+    const words = JSON.stringify(c.sections.split(",").map((k) => ({ ...sections[k], blocks: Object.values(sections[k]?.blocks || {}).filter((b) => !b.disabled) })));
+    if (c.part && !words.includes(`"${c.part}`)) say(`card "${c.title}" opens at "${c.part}", and no heading there starts with these words`);
     for (const k of c.sections.split(",")) {
       if (!sections[k] || !order.includes(k)) say(`card "${c.title}" opens "${k}", which this page does not have`);
       else if (sections[k].disabled) say(`card "${c.title}" opens "${k}", which is switched off`);
-      if (opened.has(k)) say(`"${k}" is opened by two cards; the sheet can hold it once`);
+      if (opened.has(k) && !c.part) say(`"${k}" is opened by two cards: the second one needs the "part" it is about`);
       opened.add(k);
+      // the team's one picture with every feature must be in plain view
+      if (OVERVIEWS.test(JSON.stringify(sections[k] || ""))) say(`card "${c.title}" hides the all-features picture ("${k}"): it stays on the page`);
     }
+  }
+  for (const k of Object.keys(sections)) {
+    if (!OVERVIEWS.test(JSON.stringify(sections[k]))) continue;
+    if (sections[k].disabled || !order.includes(k)) say(`the all-features picture ("${k}") is switched off or left out`);
+  }
+  if (/hydra-\d+-gen2/.test(name)) {
+    const { heading, lead = "", text: line } = hl.settings;
+    if (heading !== "Hydra: The Endgame of Industrial CO2 Lasers.") say("the main slogan is not the official one, word for word");
+    if (line !== "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.") say("the slogan's last line is not the official one, word for word");
+    if (lead !== (name.includes("hydra-7") ? "" : "Two lasers. One investment. Zero compromise.")) say("the second slogan line is the official one on Hydra 9, 13 and 16, and left out on Hydra 7, which has one laser");
+    if (!order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
   }
   const main = Object.values(sections.main.blocks);
   if (main.some((b) => b.type === "product_configuration" && !b.disabled)) say("the configuration box is on again; it repeats the choice and price of the buy bar");
@@ -40,6 +59,11 @@ for (const name of names) {
   if (/through-feed/.test(text)) say('says "through-feed": the word used on every other page is "pass-through"');
 }
 if (/Hydra-PC__20\.jpg/.test(read("theme-patches/product.hydra-16-new.json"))) fails.push("product.hydra-16-new.json shows the Hydra 9 (Hydra-PC__20.jpg): use hydra-16-gen1-features.jpg");
+
+// search engines know the machines by their titles: the name stays as the team typed it
+if (!read("theme-patches/main-product.liquid").includes("<h1>{{ product.title | escape }}</h1>")) fails.push("main-product.liquid changes the product's title: the h1 is product.title and nothing else");
+const rows = read("shopify-theme/snippets/os26-pdp.liquid");
+if (!/href="\/policies\/refund-policy">/.test(rows)) fails.push("os26-pdp.liquid: the returns line must go straight to the official policy, the page's own text names another fee");
 
 const css = read("src/shopify/pdp.css");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");

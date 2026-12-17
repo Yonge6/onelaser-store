@@ -6,28 +6,57 @@
 Reads the team's templates as they are in the draft theme right now and writes the changed copies; nothing is written
 by hand, so it can be run again on a newer copy. What it changes is listed in theme-patches/README.md.
 Every section stays in the template. Sections named by a card open in a popup instead of showing on the page."""
-import io, json, re, sys
+import io, json, os, re, sys
 
 HEAD = "/*\n * ------------------------------------------------------------\n * IMPORTANT: The contents of this file are auto-generated.\n *\n * This file may be updated by the Shopify admin theme editor\n * or related systems. Please exercise caution as any changes\n * made to this file may be overwritten.\n * ------------------------------------------------------------\n */\n"
 # A picture is either a file of the shop or "@section:n", the nth picture (from 0) that section already shows.
 HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 
+# The selling points of Hydra Gen2 and how much each one matters (P0 = big card, P1 = card, the rest = button) come from
+# the team's workbook "[Hydra+G2] 卖点参数发布汇总"; the three slogan lines are the official ones, word for word.
+# The fiber kit (two of the P0 points) is not in the store yet, and the team had switched its texts off. True shows it as
+# an optional kit "ask us about availability"; False takes every word about it off the four pages again.
+FIBER = True
+SPEED, RF, SOURCES, DETAIL = "one_tab_feature_CVRTer", "one_tab_feature_TD6JhT", "one_tab_feature_Hgg9YY", "one_banner_column_wbjLae"
+FLOW, GROW, SAFE = "product_tech_features_9KBhhB", "product_tech_features_bhwMCk", "product_tech_features_MekfAz"
+PAIR = dict(size="top", title="Pick your laser setup", text="38W RF plus a glass tube for thick cuts, or 70W RF%s." % (", which takes an optional fiber kit" if FIBER else " for the finest detail"), image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections=SOURCES + ",product_comparison_table_pLLd6f")
 HYDRA = dict(
-    heading="Take a closer look",
+    heading="Hydra: The Endgame of Industrial CO2 Lasers.",
+    lead="Two lasers. One investment. Zero compromise.",
+    text="Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.",
     cards=[
-        ("38W Hybrid or 70W Pro", "RF engraving plus glass-tube cutting, or RF only.", HY + "hydra-gen2-38w-hybrid-artworks.webp", "one_tab_feature_Hgg9YY,product_comparison_table_pLLd6f"),
-        ("Sharper detail with RF", "0.07 mm spot and up to 2,000 DPI.", HY + "rf-cleaner-detail-v2.webp", "one_tab_feature_TD6JhT,one_banner_column_wbjLae"),
-        ("2,000 mm/s at 4G", "Actual working speed with AC servo motors.", HY + "speed-motion-hydra-wood-v3.webp", "one_tab_feature_CVRTer"),
-        ("Less setup between jobs", "Autofocus, camera positioning and dual air assist.", HY + "hydra-gen2-autofocus-red-dot-v2.webp", "one_grid_video_images_VMXcfX,product_tech_features_9KBhhB"),
-        ("Room for longer material", "Front-to-back pass-through, plus rotary jobs.", HY + "hydra-gen2-pass-through-v2.webp", "one_grid_video_images_rypbe6,product_tech_features_bhwMCk"),
-        ("Built-in safety", "Enclosed Class 1 design, interlocks and heat alarms.", HY + "hydra-gen2-interlocks-v2.webp", "product_tech_features_MekfAz"),
-        ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
-        ("What you could sell", "Product ideas with price and margin estimates.", HY + "product-engraved-jewelry-box-v2.webp", "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
+        dict(size="top", title="Faster jobs, sharp detail", text="AC servo motors reach a true 2,000 mm/s at 4G, so jobs turn around faster.", image=HY + "speed-motion-hydra-wood-v3.webp", sections=SPEED),
+        PAIR,
+        dict(size="top", title="Air assist that thinks for you", text="Low air for clean engraving, high air for fast cuts. It switches by itself.", image=HY + "hydra-gen2-dual-air-assist-v2.webp", sections=FLOW, part="Built-in Airflow"),
+        dict(size="top", tag="Optional fiber kit", title="Wood, acrylic, leather, metal", text="Add the 30W or 50W fiber kit to a 70W model to engrave bare metal.", image="shopify://shop_images/hydra-gen2-all-materials-card.jpg", sections="one_grid_video_images_rypbe6," + GROW),
+        dict(size="top", tag="Optional fiber kit", title="Go big on metal", text="The fiber beam rides the gantry, so you can go past the usual 12 × 12 in galvo limit.", image="shopify://shop_images/hydra-gen2-fiber-large-metal.jpg", sections=GROW, part="All Material Engraving"),
+        dict(title="Photo-sharp engraving", text="A 0.07 mm spot and up to 2,000 DPI hold hair, shading and tiny text.", image=HY + "rf-cleaner-detail-v2.webp", sections=RF + "," + DETAIL, part="Cleaner Detail"),
+        dict(title="Less upkeep with RF", text="The RF source is air-cooled and rated for 20,000 to 30,000 hours.", image=HY + "hydra-rf-precision-detail-v2.webp", sections=RF, part="Longer Lifespan"),
+        dict(title="Deeper cuts, same wattage", text="Adjustable RF pulses cut up to 1.85× deeper than a glass tube of equal wattage.", image=HY + "hydra-gen2-70w-deep-engraving.webp", sections=RF, part="Faster Response"),
+        dict(title="Protects your lens", text="Tracks lens temperature live and warns you before heat or dirt ruins it.", image=HY + "hydra-gen2-lens-protection-v2.webp", sections=SAFE, part="Real-Time Lens Protection"),
+        dict(title="Steady at full speed", text="A no-alignment design, on a frame tuned to keep vibration down.", image=HY + "hydra-gen2-autofocus-red-dot-v2.webp", sections=SAFE, part="No-alignment"),
+        dict(title="Runs without a computer", text="Preview, start and check jobs right on the GT5 touchscreen.", image=HY + "hydra-gen2-gt5-control-v2.webp", sections=FLOW, part="Supercharged GT5"),
+        dict(size="line", title="Autofocus and red dot", sections=FLOW, part="Autofocus"),
+        dict(size="line", title="Long material and rotary", sections=GROW, part="Go Longer"),
+        dict(size="line", title="Safety and fume control", sections=SAFE, part="Detect. Alert."),
+        dict(size="line", title="LightBurn and other software", sections="product_feature_image_hJGBQa"),
+        dict(size="line", title="What you could sell", sections="one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
     ],
     after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+    # the team's "all features" picture: always on the page, right under the cards
+    overview="one_grid_video_images_VMXcfX",
+    texts=[
+        (GROW, "1 Hydra. 2 Technologies. ∞ Possibilities", "1 Hydra. 3 Technologies. ∞ Possibilities"),
+        (GROW, "within a single workflow on LightBurn and MakerBoost.\"", "within a single workflow on LightBurn and MakerBoost. Or choose the 70W RF tube and add the optional Q-Switch Fiber module for metal. The 38W Hybrid does not take the fiber module.\""),
+        (GROW, "metal engraving and marking on compatible Hydra Gen2 configurations.</p>", "metal engraving and marking on compatible Hydra Gen2 configurations. The beam travels with the gantry, so the work is not held to the usual 300 × 300 mm (12 × 12 in) field of a galvo marker. Ask our team about availability.</p>"),
+    ],
+    fiber_block=(GROW, "video_content_NGzr9y"),
 )
-# Hydra 7 Gen2 comes as the 70W Pro only
-HYDRA7 = dict(HYDRA, cards=[("70W Pro vs. 38W Hybrid", "How the two Gen2 setups compare.", "@one_tab_feature_Hgg9YY:1", HYDRA["cards"][0][3])] + HYDRA["cards"][1:])
+# Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
+HYDRA7 = dict(HYDRA, lead="", cards=[HYDRA["cards"][0],
+    dict(PAIR, title="70W RF, ready for fiber" if FIBER else "70W RF for fine work", text="Engrave and cut with RF now. Add the optional fiber kit later for metal." if FIBER else "One air-cooled source engraves fine detail and cuts.", image=HY + "hydra-gen2-70w-deep-engraving.webp", part="Premium detail")] + [
+    dict(c, image=HY + "hydra-gen2-faster-response-v3.webp") if c["title"] == "Deeper cuts, same wattage" else
+    dict(c, text="Add the 30W or 50W fiber kit to engrave bare metal.") if c["title"].startswith("Wood") else c for c in HYDRA["cards"][2:]])
 
 XRF1 = dict(
     heading="Take a closer look",
@@ -47,7 +76,7 @@ XRF2 = dict(
     heading="Take a closer look",
     cards=[
         ("38W or 70W RF", "Fine detail, or more power for deeper work.", "@one_tab_feature_Hgg9YY:0", "one_tab_feature_Hgg9YY"),
-        ("What is new in Gen2", "Side by side with the first XRF.", "@one_grid_video_images_VMXcfX:0", "product_comparison_table_WkQxih,one_grid_video_images_VMXcfX"),
+        ("What is new in Gen2", "Side by side with the first XRF.", "@one_grid_video_images_VMXcfX:0", "product_comparison_table_WkQxih"),
         ("Sharper detail with RF", "Clean small text, photos and fine lines.", "@one_tab_feature_TD6JhT:0", "one_tab_feature_TD6JhT"),
         ("1,200 mm/s at true 3.5G", "Working speed from Leadshine motors.", "@one_tab_feature_CVRTer:0", "one_tab_feature_CVRTer"),
         ("Less setup between jobs", "Camera, autofocus and touchscreen control.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB"),
@@ -55,21 +84,21 @@ XRF2 = dict(
         ("Built-in safety", "Class 1 design, lid interlock and heat alarm.", "@product_tech_features_MekfAz:2", "product_tech_features_MekfAz"),
         ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
     ],
-    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic", overview="one_grid_video_images_VMXcfX",
 )
 VERTIGO = dict(
     heading="Take a closer look",
     cards=[
-        ("Drinkware stands upright", "A built-in rotary, with nothing extra to attach.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB,product_comparison_table_pLLd6f"),
+        ("Drinkware stands upright", "A built-in rotary, with nothing extra to attach.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB"),
+        ("Why a vertical laser?", "VertiGo next to a flatbed with a rotary.", "@one_tab_feature_TD6JhT:1", "product_comparison_table_pLLd6f"),
         ("Fine detail on curves", "A 38W RF metal tube with up to 1,000 DPI.", "@one_tab_feature_TD6JhT:0", "one_tab_feature_TD6JhT,product_tech_features_nim4iB"),
         ("Simple touchscreen control", "Red-light positioning and real-time updates.", "@product_tech_features_bdtYNT:0", "product_tech_features_bdtYNT"),
         ("Fits on a counter", "Air-cooled, so there is no water chiller.", "@product_tech_features_eAW7zB:0", "product_tech_features_eAW7zB"),
         ("Built for daily work", "Isolated electronics and a quick-release lens.", "@product_tech_features_MekfAz:1", "product_tech_features_MekfAz"),
         ("Software you already know", "LightBurn, RDWorks and MakerBoost.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
         ("What you could sell", "Product ideas with price and margin estimates.", "@product_opportunities_KPpEnW:0", "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
-        ("All features at a glance", "Everything VertiGo does, on one page.", "@one_grid_video_images_VMXcfX:0", "one_grid_video_images_VMXcfX"),
     ],
-    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic",
+    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic", overview="one_grid_video_images_VMXcfX",
 )
 HYDRA1 = dict(
     heading="Take a closer look",
@@ -109,16 +138,16 @@ def cobra(workflow, factory, support):
     return dict(
         heading="Take a closer look",
         cards=[
-            ("1,200 mm/s at 2G", "Fast engraving for a glass-tube laser.", "@product_banner_video_36NxDA:0", "product_banner_video_36NxDA,one_banner_column_eD6ng8"),
+            ("1,200 mm/s at 2G", "Fast engraving for a glass-tube laser.", "@product_banner_video_36NxDA:0", "product_banner_video_36NxDA"),
+            ("Shorter job times", "DSP path planning with smoother, faster moves.", "@one_banner_column_eD6ng8:0", "one_banner_column_eD6ng8"),
             ("Cleaner cuts and engraving", "Dual air assist that switches automatically.", "@one_banner_column_qH4WfW:0", "one_banner_column_qH4WfW"),
             ("Autofocus and red dot", "Focuses the lens and shows where the job lands.", "@%s:3" % workflow, "one_image_grid_text_ncQRbb"),
             ("Camera and pass-through", "Plus touchscreen control for daily jobs.", "@%s:1" % workflow, workflow),
             ("Software you already know", "Works with LightBurn and RDWorks.", "@one_banner_column_PWJPUH:0", "one_banner_column_PWJPUH"),
-            ("All features at a glance", "What every Cobra comes with.", "@one_custom_text_img_9rfBXF:0", "one_custom_text_img_9rfBXF,one_grid_video_images_T8k4Vd"),
             ("Inside our factory", "See how each machine is built.", "@%s:0" % factory, factory),
             ("U.S. support and warranty", "A real team behind your machine.", "@%s:0" % support, support),
         ],
-        after="one_grid_video_images_VzAijb",
+        after="one_grid_video_images_VzAijb", zoom="one_grid_video_images_T8k4Vd",
     )
 
 
@@ -217,17 +246,39 @@ def shorten(data, plan):
     if plan.get("swap"):
         key, old, new = plan["swap"]
         sections[key] = json.loads(json.dumps(sections[key]).replace(old, new))
+    if plan.get("fiber_block"):
+        key, block = plan["fiber_block"]
+        sections[key]["blocks"][block].pop("disabled", None)
+        if not FIBER:
+            sections[key]["blocks"][block]["disabled"] = True
+    for key, old, new in [x if FIBER else (x[0], x[2], x[1]) for x in plan.get("texts", [])]:
+        raw = json.dumps(sections[key], ensure_ascii=False)
+        if new not in raw:
+            if old not in raw:
+                raise SystemExit("%s no longer says %r: the team changed it, look before replacing" % (key, old))
+            sections[key] = json.loads(raw.replace(old, new))
     blocks, names = {}, []
-    for i, (title, text, image, targets) in enumerate(plan["cards"], 1):
-        for k in targets.split(","):
+    for i, card in enumerate([c for c in plan["cards"] if FIBER or isinstance(c, tuple) or not c.get("tag")], 1):
+        if isinstance(card, tuple):
+            card = dict(zip(("title", "text", "image", "sections"), card))
+        for k in card["sections"].split(","):
             if k not in sections:
-                raise SystemExit("card %r opens section %r, which this template does not have" % (title, k))
+                raise SystemExit("card %r opens section %r, which this template does not have" % (card["title"], k))
         names.append("card_%d" % i)
-        blocks[names[-1]] = {"type": "card", "settings": {"image": picture(sections, image), "title": title, "text": text, "sections": targets}}
-    sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names,
-                                   "settings": {"heading": plan["heading"], "text": plan.get("text", ""), "popup_only": plan.get("popup_only", "")}}
+        if card.get("image"):
+            card = dict({"image": ""}, **card)
+            card["image"] = picture(sections, card["image"])
+        blocks[names[-1]] = {"type": "card", "settings": card}
+    head = {"heading": plan["heading"], "text": plan.get("text", ""), "popup_only": plan.get("popup_only", "")}
+    for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):
+        if v:
+            head[k] = v
+    sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names, "settings": head}
     if plan.get("after"):
         order.insert(order.index(plan["after"]) + 1, "os26_highlights")
+    if plan.get("overview"):
+        order.remove(plan["overview"])
+        order.insert(order.index("os26_highlights") + 1, plan["overview"])
     main = sections["main"]["blocks"]
     for block in main.values():
         s = block.get("settings", {})
@@ -262,7 +313,12 @@ if __name__ == "__main__":
     src, out = sys.argv[1:3]
     ready = {}
     for name, plan in PAGES.items():
-        data = shorten(load("%s/%s" % (src, name)), plan)
+        data = load("%s/%s" % (src, name))
+        # the cards are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
+        ours, theirs = [d["sections"].get("os26_highlights") for d in (load("%s/../theme-patches/%s" % (os.path.dirname(os.path.abspath(__file__)), name)), data)]
+        if theirs and ours != theirs:
+            raise SystemExit("%s: the cards were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
+        data = shorten(data, plan)
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
         ready[name] = data
     # nothing is written until every page came out right

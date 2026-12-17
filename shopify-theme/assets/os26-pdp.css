@@ -30,7 +30,6 @@
 body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !important; }
 
 .os26-pdp .product__title h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: 0; color: var(--pdp-ink); }
-.os26-pdp .product__title h1 .os26-pdp-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--pdp-soft); }
 
 /* price, list price and saving on one line */
 .os26-pdp .product__info-container .price__sale.custom_final_msrp_price { align-items: baseline; flex-flow: row wrap; gap: 4px 12px; padding: 0; border: 0; background: none; }
@@ -106,6 +105,31 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl-text p { margin: 0; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-soft); }
 .os26-hl-more { margin-top: auto; padding-top: 8px; font: 600 14px/20px Poppins, sans-serif; color: var(--pdp-brand); }
 
+.os26-hl-tag { align-self: flex-start; margin-bottom: 4px; padding: 2px 10px; border-radius: 999px; background: #fdebe6; color: #b3260b; font: 600 12px/16px Poppins, sans-serif; }
+
+/* with big cards (Hydra Gen2): two and three big ones, then the next points small, then plain buttons */
+.os26-hl-head .os26-hl-lead { margin-top: 8px; font: 600 20px/28px Poppins, sans-serif; color: var(--pdp-ink); }
+.os26-hl--tiers .os26-hl-head p:last-child { max-width: 760px; }
+.os26-hl-top { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.os26-hl-top > li { grid-column: span 2; }
+.os26-hl-top:has(> :nth-child(4)) > li:nth-child(-n+2) { grid-column: span 3; }
+.os26-hl-top .os26-hl-pic { aspect-ratio: 16 / 9; }
+.os26-hl-top > li:nth-child(-n+2) h3 { font-size: 20px; line-height: 28px; }
+.os26-hl-top ~ .os26-hl-list { margin-top: 16px; }
+.os26-hl-top + .os26-hl-list:not(.os26-hl-line) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-card { flex-direction: row; align-items: stretch; }
+.os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-pic { flex: none; width: 120px; aspect-ratio: auto; }
+.os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-text { padding: 14px 16px; }
+.os26-hl-top + .os26-hl-list:not(.os26-hl-line) h3 { font-size: 16px; line-height: 24px; }
+.os26-hl-line { display: flex; flex-wrap: wrap; gap: 10px; }
+.os26-hl-line .os26-hl-card { flex-direction: row; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px 8px 18px; border-radius: 999px; font: 500 14px/20px Poppins, sans-serif; }
+.os26-hl-line .os26-hl-card:hover { background: #ececef; }
+.os26-hl-line svg { flex: none; width: 14px; height: 14px; color: #9a9aa1; }
+
+/* the team's "all features" picture: as they made it; on a phone a tap shows it large, to read sideways */
+.os26-zoom { display: none; }
+.os26-zoom-big img { display: block; max-width: none; }
+
 /* ---------- the sheet: holds the team's own sections while it is open ---------- */
 dialog.os26-sheet { width: min(1120px, calc(100vw - 48px)); max-width: none; height: min(88vh, 900px); max-height: none; margin: auto; padding: 0; overflow: hidden; border: 0; border-radius: 24px; background: #fff; color: var(--pdp-ink); box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .5); }
 dialog.os26-sheet[open] { display: flex; flex-direction: column; animation: os26-sheet-in .28s cubic-bezier(.2, .8, .2, 1); }
@@ -136,7 +160,7 @@ body:has(.os26-pdp) #os26-layer .ai-pill { left: auto; right: 12px; width: 56px;
 body:has(.os26-pdp) #os26-layer .ai-pill.hide { transform: translateY(20px); }
 body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area-inset-bottom)); }
 
-.os26-hl-card:focus-visible, .os26-fold-btn:focus-visible, .os26-pdp-row:focus-visible, .os26-pdp-which:focus-visible, .os26-bar button:focus-visible, .os26-sheet-x:focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
+.os26-hl-card:focus-visible, .os26-zoom:focus-visible, .os26-fold-btn:focus-visible, .os26-pdp-row:focus-visible, .os26-pdp-which:focus-visible, .os26-bar button:focus-visible, .os26-sheet-x:focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
 
 /* add-ons come last in the list of rows: what they open sits right under them */
 .os26-pdp-rows { display: flex; flex-direction: column; }
@@ -157,8 +181,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
 
 @media (max-width: 749px) {
   /* first screen on a phone: machine, name, price, monthly price; the buy bar is there from the start */
-  .os26-pdp .product__title h1 { font-size: 24px; line-height: 32px; }
-  .os26-pdp .product__title h1 .os26-pdp-sub { margin-top: 2px; font-size: 14px; line-height: 20px; }
+  .os26-pdp .product__title h1 { font-size: 20px; line-height: 28px; }
   .os26-pdp .product__info-container > [id^="price-"] { margin-top: 8px; }
   .os26-pdp .product__info-container .price .price-item--last,
   .os26-pdp .product__info-container .price__regular .price-item { font-size: 24px !important; line-height: 32px !important; }
@@ -180,6 +203,29 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-list { display: flex; gap: 12px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
   .os26-hl-list::-webkit-scrollbar { display: none; }
   .os26-hl-list > li { flex: 0 0 72%; scroll-snap-align: start; }
+
+  /* big cards stay in view, one under the other: the first as a whole, the rest with the picture at the side */
+  .os26-hl-head .os26-hl-lead { font-size: 16px; line-height: 24px; }
+  .os26-hl-top { flex-direction: column; gap: 10px; padding-bottom: 0; overflow: visible; }
+  .os26-hl-top > li:nth-child(1n) { flex: none; }
+  .os26-hl-top > li:nth-child(1n) h3 { font-size: 16px; line-height: 24px; }
+  .os26-hl-top > li:nth-child(n+2) .os26-hl-card { flex-direction: row; }
+  .os26-hl-top > li:nth-child(n+2) .os26-hl-pic { flex: none; width: 116px; aspect-ratio: auto; }
+  .os26-hl-top > li:nth-child(n+2) .os26-hl-more { display: none; }
+  .os26-hl-top .os26-hl-text { padding: 12px 14px; }
+  .os26-hl-top + .os26-hl-list:not(.os26-hl-line) { display: flex; }
+  .os26-hl-top + .os26-hl-list:not(.os26-hl-line) > li { flex: 0 0 60%; }
+  .os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-card { flex-direction: column; }
+  .os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-pic { width: 100%; aspect-ratio: 16 / 10; }
+  .os26-hl-line { flex-wrap: nowrap; gap: 8px; }
+  .os26-hl-line .os26-hl-card { white-space: nowrap; }
+  .os26-hl-line > li { flex: none; }
+
+  .os26-zoomable { position: relative; }
+  .os26-zoom { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 8px; border: 0; background: none; }
+  .os26-zoom span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--pdp-ink); font: 500 12px/16px Poppins, sans-serif; }
+  .os26-zoom-big { overflow-x: auto; background: #151515; }
+  .os26-zoom-big img { width: auto; height: calc(100dvh - 120px); }
 
   dialog.os26-sheet { width: 100vw; height: calc(100dvh - 40px); margin: auto 0 0; border-radius: 20px 20px 0 0; }
   .os26-sheet-head { padding: 8px 8px 8px 16px; }

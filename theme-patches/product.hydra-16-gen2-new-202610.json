@@ -1315,11 +1315,10 @@
       "blocks": {
         "video_content_NGzr9y": {
           "type": "video_content",
-          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/29d0ddc1f4344870a95524f7c6dc7201.HD-1080p-7.2Mbps-67097782.mp4",
             "title": "All Material Engraving? YES!!!",
-            "description": "<p>This optional Q-Switch Fiber upgrade kit unlocks high-speed metal engraving and marking on compatible Hydra Gen2 configurations.</p>",
+            "description": "<p>This optional Q-Switch Fiber upgrade kit unlocks high-speed metal engraving and marking on compatible Hydra Gen2 configurations. The beam travels with the gantry, so the work is not held to the usual 300 × 300 mm (12 × 12 in) field of a galvo marker. Ask our team about availability.</p>",
             "features": "Optional upgrade\n30W / 50W Q-Switch\nCompatible 70W RF configurations",
             "title_color": "#111111",
             "description_color": "#555555",
@@ -1474,10 +1473,10 @@
         "subheading": "BUSINESS EXPANSION",
         "subtitle_size": 12,
         "subtitle_phone_size": 12,
-        "heading": "1 Hydra. 2 Technologies. ∞ Possibilities",
+        "heading": "1 Hydra. 3 Technologies. ∞ Possibilities",
         "header_size": 48,
         "header_phone_size": 32,
-        "description": "Users can configure a 38W RF high-speed engraving tube paired with a high-power glass CO₂ tube, enabling our patented multi-laser intelligent switching within a single workflow on LightBurn and MakerBoost.",
+        "description": "Users can configure a 38W RF high-speed engraving tube paired with a high-power glass CO₂ tube, enabling our patented multi-laser intelligent switching within a single workflow on LightBurn and MakerBoost. Or choose the 70W RF tube and add the optional Q-Switch Fiber module for metal. The 38W Hybrid does not take the fiber module.",
         "banner_image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
         "banner_title": "Go Longer. Cut Bigger.",
         "banner_desc": "A practical pass-through door design (front-to-back feeding) allows effortless handling of long materials, breaking traditional size limits and enabling larger, more flexible production workflows.",
@@ -2946,72 +2945,157 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-38w-hybrid-artworks.webp",
-            "title": "38W Hybrid or 70W Pro",
-            "text": "RF engraving plus glass-tube cutting, or RF only.",
-            "sections": "one_tab_feature_Hgg9YY,product_comparison_table_pLLd6f"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-speed-motion-hydra-wood-v3.webp",
+            "size": "top",
+            "title": "Faster jobs, sharp detail",
+            "text": "AC servo motors reach a true 2,000 mm/s at 4G, so jobs turn around faster.",
+            "sections": "one_tab_feature_CVRTer"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-rf-cleaner-detail-v2.webp",
-            "title": "Sharper detail with RF",
-            "text": "0.07 mm spot and up to 2,000 DPI.",
-            "sections": "one_tab_feature_TD6JhT,one_banner_column_wbjLae"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-38w-hybrid-artworks.webp",
+            "size": "top",
+            "title": "Pick your laser setup",
+            "text": "38W RF plus a glass tube for thick cuts, or 70W RF, which takes an optional fiber kit.",
+            "sections": "one_tab_feature_Hgg9YY,product_comparison_table_pLLd6f"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-speed-motion-hydra-wood-v3.webp",
-            "title": "2,000 mm/s at 4G",
-            "text": "Actual working speed with AC servo motors.",
-            "sections": "one_tab_feature_CVRTer"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-dual-air-assist-v2.webp",
+            "size": "top",
+            "title": "Air assist that thinks for you",
+            "text": "Low air for clean engraving, high air for fast cuts. It switches by itself.",
+            "sections": "product_tech_features_9KBhhB",
+            "part": "Built-in Airflow"
           }
         },
         "card_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp",
-            "title": "Less setup between jobs",
-            "text": "Autofocus, camera positioning and dual air assist.",
-            "sections": "one_grid_video_images_VMXcfX,product_tech_features_9KBhhB"
+            "image": "shopify://shop_images/hydra-gen2-all-materials-card.jpg",
+            "size": "top",
+            "tag": "Optional fiber kit",
+            "title": "Wood, acrylic, leather, metal",
+            "text": "Add the 30W or 50W fiber kit to a 70W model to engrave bare metal.",
+            "sections": "one_grid_video_images_rypbe6,product_tech_features_bhwMCk"
           }
         },
         "card_5": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
-            "title": "Room for longer material",
-            "text": "Front-to-back pass-through, plus rotary jobs.",
-            "sections": "one_grid_video_images_rypbe6,product_tech_features_bhwMCk"
+            "image": "shopify://shop_images/hydra-gen2-fiber-large-metal.jpg",
+            "size": "top",
+            "tag": "Optional fiber kit",
+            "title": "Go big on metal",
+            "text": "The fiber beam rides the gantry, so you can go past the usual 12 × 12 in galvo limit.",
+            "sections": "product_tech_features_bhwMCk",
+            "part": "All Material Engraving"
           }
         },
         "card_6": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-interlocks-v2.webp",
-            "title": "Built-in safety",
-            "text": "Enclosed Class 1 design, interlocks and heat alarms.",
-            "sections": "product_tech_features_MekfAz"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-rf-cleaner-detail-v2.webp",
+            "title": "Photo-sharp engraving",
+            "text": "A 0.07 mm spot and up to 2,000 DPI hold hair, shading and tiny text.",
+            "sections": "one_tab_feature_TD6JhT,one_banner_column_wbjLae",
+            "part": "Cleaner Detail"
           }
         },
         "card_7": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
-            "title": "Software you already know",
-            "text": "LightBurn, RDWorks and MakerBoost AI.",
-            "sections": "product_feature_image_hJGBQa"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-rf-precision-detail-v2.webp",
+            "title": "Less upkeep with RF",
+            "text": "The RF source is air-cooled and rated for 20,000 to 30,000 hours.",
+            "sections": "one_tab_feature_TD6JhT",
+            "part": "Longer Lifespan"
           }
         },
         "card_8": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-product-engraved-jewelry-box-v2.webp",
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp",
+            "title": "Deeper cuts, same wattage",
+            "text": "Adjustable RF pulses cut up to 1.85× deeper than a glass tube of equal wattage.",
+            "sections": "one_tab_feature_TD6JhT",
+            "part": "Faster Response"
+          }
+        },
+        "card_9": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp",
+            "title": "Protects your lens",
+            "text": "Tracks lens temperature live and warns you before heat or dirt ruins it.",
+            "sections": "product_tech_features_MekfAz",
+            "part": "Real-Time Lens Protection"
+          }
+        },
+        "card_10": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp",
+            "title": "Steady at full speed",
+            "text": "A no-alignment design, on a frame tuned to keep vibration down.",
+            "sections": "product_tech_features_MekfAz",
+            "part": "No-alignment"
+          }
+        },
+        "card_11": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp",
+            "title": "Runs without a computer",
+            "text": "Preview, start and check jobs right on the GT5 touchscreen.",
+            "sections": "product_tech_features_9KBhhB",
+            "part": "Supercharged GT5"
+          }
+        },
+        "card_12": {
+          "type": "card",
+          "settings": {
+            "size": "line",
+            "title": "Autofocus and red dot",
+            "sections": "product_tech_features_9KBhhB",
+            "part": "Autofocus"
+          }
+        },
+        "card_13": {
+          "type": "card",
+          "settings": {
+            "size": "line",
+            "title": "Long material and rotary",
+            "sections": "product_tech_features_bhwMCk",
+            "part": "Go Longer"
+          }
+        },
+        "card_14": {
+          "type": "card",
+          "settings": {
+            "size": "line",
+            "title": "Safety and fume control",
+            "sections": "product_tech_features_MekfAz",
+            "part": "Detect. Alert."
+          }
+        },
+        "card_15": {
+          "type": "card",
+          "settings": {
+            "size": "line",
+            "title": "LightBurn and other software",
+            "sections": "product_feature_image_hJGBQa"
+          }
+        },
+        "card_16": {
+          "type": "card",
+          "settings": {
+            "size": "line",
             "title": "What you could sell",
-            "text": "Product ideas with price and margin estimates.",
             "sections": "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"
           }
         }
@@ -3024,12 +3108,22 @@
         "card_5",
         "card_6",
         "card_7",
-        "card_8"
+        "card_8",
+        "card_9",
+        "card_10",
+        "card_11",
+        "card_12",
+        "card_13",
+        "card_14",
+        "card_15",
+        "card_16"
       ],
       "settings": {
-        "heading": "Take a closer look",
-        "text": "",
-        "popup_only": ""
+        "heading": "Hydra: The Endgame of Industrial CO2 Lasers.",
+        "text": "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.",
+        "popup_only": "",
+        "lead": "Two lasers. One investment. Zero compromise.",
+        "zoom": "one_grid_video_images_VMXcfX"
       }
     }
   },
@@ -3039,9 +3133,9 @@
     "sticky_tab_nav_BfN6Xk",
     "one_grid_video_images_6dgjaC",
     "os26_highlights",
+    "one_grid_video_images_VMXcfX",
     "slide_introduction_imgs_KX7WnE",
     "slide_introduction_imgs_6zAiXQ",
-    "one_grid_video_images_VMXcfX",
     "one_tab_feature_TD6JhT",
     "one_tab_feature_Hgg9YY",
     "one_banner_column_wbjLae",

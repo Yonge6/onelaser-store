@@ -33,8 +33,18 @@
     // sliders and tabs measured themselves while hidden
     window.dispatchEvent(new Event("resize"));
     for (const s of body.querySelectorAll(".swiper, .swiper-container")) s.swiper?.update();
+    // pictures above the part load late and push it down: hold it in place until the reader moves
     const target = part && part(body);
-    if (target) body.scrollTop = target.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
+    if (target) {
+      const hold = () => { body.scrollTop += target.getBoundingClientRect().top - body.getBoundingClientRect().top - 16; };
+      hold();
+      const watch = new ResizeObserver(hold);
+      for (const el of body.children) watch.observe(el);
+      const stop = () => watch.disconnect();
+      for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) sheet.addEventListener(type, stop, { once: true, passive: true });
+      sheet.addEventListener("close", stop, { once: true });
+      setTimeout(stop, 4000);
+    }
     return true;
   }
   sheet.addEventListener("close", () => {
@@ -48,7 +58,15 @@
   });
 
   const keys = (el) => (el.dataset.os26Sections || "").split(",").map((s) => s.trim()).filter(Boolean);
-  const openCard = (card) => open(card.dataset.os26Title, keys(card).map(section));
+  // a card about one part of a section names that part's own heading; a part on a tab gets its tab opened
+  const PARTS = ".tech-showcase__card, .tech-showcase__video-block, .tech-showcase__banner, .tech-showcase__bottom-wrapper, .main-tab-header";
+  const partOf = (words) => words && ((root) => {
+    const has = (el) => el.textContent.replace(/\s+/g, " ").trim().startsWith(words);
+    const hit = [...root.querySelectorAll(".tab-item, h2, h3, h4, .tech-showcase__badge")].find(has);
+    if (hit?.matches(".tab-item")) hit.click();
+    return hit && (hit.closest(PARTS) || hit);
+  });
+  const openCard = (card) => open(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part));
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
     if (card && openCard(card)) return e.preventDefault();
@@ -75,6 +93,31 @@
     if (link && hashCard(link.getAttribute("href"))) e.preventDefault();
   });
   hashCard(location.hash);
+
+  /* ---------- the features picture: its words are small on a phone, so a tap shows it large ---------- */
+  const zoomKeys = ($(".os26-hl")?.dataset.zoom || "").split(",").map((s) => s.trim()).filter(Boolean);
+  for (const key of zoomKeys) {
+    const box = $(".main-combination-images", section(key) || undefined);
+    const pics = box ? [...box.querySelectorAll("img")] : [];
+    const pic = pics.find(seen) || pics.at(-1);
+    if (!pic) continue;
+    const spot = document.createElement("button");
+    spot.type = "button";
+    spot.className = "os26-zoom";
+    spot.innerHTML = "<span>Tap to zoom in</span>";
+    box.classList.add("os26-zoomable");
+    box.append(spot);
+    spot.addEventListener("click", () => {
+      const big = document.createElement("div");
+      big.className = "os26-zoom-big";
+      const img = new Image();
+      img.alt = pic.alt;
+      img.src = pic.src.replace(/([?&]width=)\d+/, "$12000");
+      big.append(img);
+      box.append(big);
+      if (open("All features at a glance", [big])) sheet.addEventListener("close", () => setTimeout(() => big.remove()), { once: true });
+    });
+  }
 
   /* ---------- add-ons: the app's list opens from one row ---------- */
   const addons = box.querySelector('[id*="selleasy_lb_upsell"]');
@@ -123,6 +166,7 @@
     const buy = $(".os26-bar-buy", bar);
     const price = $("b", bar);
     const name = $("span", bar);
+    const own = buy.textContent.trim(); // "Add to Cart" in the store's language
     // the preorder app swaps the theme's button for its own; whichever the buyer can see is the real one
     const real = () => [$("#spb__pre-order-button", box), $('button[name="add"]', box)].find(seen);
     const refresh = () => {
@@ -134,7 +178,9 @@
       const off = !b || b.disabled || b.getAttribute("aria-disabled") === "true";
       buy.disabled = off;
       const says = b ? b.textContent.trim() : "";
-      buy.textContent = off && says ? says : /pre-?order/i.test(says) ? "Pre-order" : "Add to Cart";
+      // the preorder app's button is told by its id: its words change with the store's language
+      const pre = b?.id === "spb__pre-order-button" || /pre-?order/i.test(says);
+      buy.textContent = !says ? own : off ? says : pre ? (/pre-?order/i.test(says) ? "Pre-order" : says) : own;
     };
     buy.addEventListener("click", () => real()?.click());
     $(".os26-bar-text", bar).addEventListener("click", () => (box.querySelector("variant-selects") || box).scrollIntoView({ behavior: "smooth", block: "center" }));

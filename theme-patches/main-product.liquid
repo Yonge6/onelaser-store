@@ -487,7 +487,7 @@
                 </p>
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
-                  <h1>{% if product.type == 'Laser' %}{% render 'os26-pdp', product: product, part: 'title' %}{% else %}{{ product.title | escape }}{% endif %}</h1>
+                  <h1>{{ product.title | escape }}</h1>
                   <a href="{{ product.url }}" class="product__title">
                     <h2 class="h1">
                       {{ product.title | escape }}
@@ -1522,7 +1522,7 @@
                 {% render 'one-group-buying-product', block: block %}
             {%- endcase -%}
           {%- endfor -%}
-          {%- if product.type == 'Laser' -%}{% render 'os26-pdp', product: product, part: 'rows' %}{%- endif -%}
+          {%- if product.type == 'Laser' -%}{% render 'os26-pdp', product: product %}{%- endif -%}
           <a href="{{ product.url }}" class="link product__view-details animate-arrow">
             {{ 'products.product.view_full_details' | t }}
             {{- 'icon-arrow.svg' | inline_asset_content -}}

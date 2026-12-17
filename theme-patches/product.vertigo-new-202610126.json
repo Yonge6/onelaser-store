@@ -2561,10 +2561,19 @@
             "image": "shopify://shop_images/vertigo-vertical-motion-animated-20261020.webp",
             "title": "Drinkware stands upright",
             "text": "A built-in rotary, with nothing extra to attach.",
-            "sections": "product_tech_features_9KBhhB,product_comparison_table_pLLd6f"
+            "sections": "product_tech_features_9KBhhB"
           }
         },
         "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-rf-speed-comparison-20261021.webp",
+            "title": "Why a vertical laser?",
+            "text": "VertiGo next to a flatbed with a rotary.",
+            "sections": "product_comparison_table_pLLd6f"
+          }
+        },
+        "card_3": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/vertigo-rf-detail-logo-20261020.webp",
@@ -2573,7 +2582,7 @@
             "sections": "one_tab_feature_TD6JhT,product_tech_features_nim4iB"
           }
         },
-        "card_3": {
+        "card_4": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/vertigo-workflow-positioning-animated-20261021.webp",
@@ -2582,7 +2591,7 @@
             "sections": "product_tech_features_bdtYNT"
           }
         },
-        "card_4": {
+        "card_5": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/vertigo-footprint-checkout-side-20261022.webp",
@@ -2591,7 +2600,7 @@
             "sections": "product_tech_features_eAW7zB"
           }
         },
-        "card_5": {
+        "card_6": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/vertigo-lens-abstract-20261021.webp",
@@ -2600,7 +2609,7 @@
             "sections": "product_tech_features_MekfAz"
           }
         },
-        "card_6": {
+        "card_7": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
@@ -2609,22 +2618,13 @@
             "sections": "product_feature_image_hJGBQa"
           }
         },
-        "card_7": {
+        "card_8": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/home-project-vertigo-mountain-rambler.webp",
             "title": "What you could sell",
             "text": "Product ideas with price and margin estimates.",
             "sections": "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"
-          }
-        },
-        "card_8": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
-            "title": "All features at a glance",
-            "text": "Everything VertiGo does, on one page.",
-            "sections": "one_grid_video_images_VMXcfX"
           }
         }
       },
@@ -2641,7 +2641,8 @@
       "settings": {
         "heading": "Take a closer look",
         "text": "",
-        "popup_only": ""
+        "popup_only": "",
+        "zoom": "one_grid_video_images_VMXcfX"
       }
     }
   },
@@ -2651,8 +2652,8 @@
     "sticky_tab_nav_BfN6Xk",
     "one_grid_video_images_6dgjaC",
     "os26_highlights",
-    "slide_introduction_imgs_KX7WnE",
     "one_grid_video_images_VMXcfX",
+    "slide_introduction_imgs_KX7WnE",
     "one_tab_feature_TD6JhT",
     "product_tech_features_nim4iB",
     "product_tech_features_9KBhhB",

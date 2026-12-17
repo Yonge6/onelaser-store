@@ -1605,10 +1605,19 @@
             "image": "shopify://shop_images/lQLPKeHyoW7E0FnNBwjNDwCwn_SeY46MqLwJpieYRHP0AQ_3840_1800.webp",
             "title": "1,200 mm/s at 2G",
             "text": "Fast engraving for a glass-tube laser.",
-            "sections": "product_banner_video_36NxDA,one_banner_column_eD6ng8"
+            "sections": "product_banner_video_36NxDA"
           }
         },
         "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/DSP_5f57c37d-209d-444f-a0cf-31f47dafc10c.webp",
+            "title": "Shorter job times",
+            "text": "DSP path planning with smoother, faster moves.",
+            "sections": "one_banner_column_eD6ng8"
+          }
+        },
+        "card_3": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/767762bfc00d23242d6c2e361bf9ec0f_5f8093a7-b0df-477d-9064-568a1fd44b6d.webp",
@@ -1617,7 +1626,7 @@
             "sections": "one_banner_column_qH4WfW"
           }
         },
-        "card_3": {
+        "card_4": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png",
@@ -1626,7 +1635,7 @@
             "sections": "one_image_grid_text_ncQRbb"
           }
         },
-        "card_4": {
+        "card_5": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/More_features-3_63d43719-dbff-46d7-93f6-d15766a5081d.png",
@@ -1635,22 +1644,13 @@
             "sections": "one_image_grid_text_iGz8mD"
           }
         },
-        "card_5": {
+        "card_6": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp",
             "title": "Software you already know",
             "text": "Works with LightBurn and RDWorks.",
             "sections": "one_banner_column_PWJPUH"
-          }
-        },
-        "card_6": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/web.webp",
-            "title": "All features at a glance",
-            "text": "What every Cobra comes with.",
-            "sections": "one_custom_text_img_9rfBXF,one_grid_video_images_T8k4Vd"
           }
         },
         "card_7": {
@@ -1685,7 +1685,8 @@
       "settings": {
         "heading": "Take a closer look",
         "text": "",
-        "popup_only": ""
+        "popup_only": "",
+        "zoom": "one_grid_video_images_T8k4Vd"
       }
     }
   },

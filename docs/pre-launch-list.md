@@ -158,6 +158,17 @@
   11. 配件页的规格只取自商品文字和现有模板的规格表（PiBurn 重量、尺寸）。OneLaser 冷水机的参数表是一张图，新页没抄；FiltraBox Expand X-3 没写风量、尺寸和重量。培训和 LightBurn 按退款政策显示“售出不退”。
   9. Heritage 和 No-Foam 的“Available Colors”介绍图写了店里没有的颜色名（Maroon、Indigo、Seafoam Green 等），请团队改图；闪粉亚克力的颜色图也写了店里没有的名字（Royal Blue、Dark Purple、Lime Green，店里叫 Blue、Purple、Green），镜面亚克力的写着“and more”，其实只有 3 色，这两张新页也没放；No-Foam 的“Perfect For”图里有整条皮带、Metallic 的有整件皮夹克，12″×20″ 的板做不出来，新页没放。
 
+- [ ] **Hydra Gen2 的光纤升级套件（12-16）。** 卖点文件把它列为 P0，草稿的四个 Gen2 页已按“可选套件，库存和到货请咨询”写上；但店里还没有这个商品，正式店里团队把这些文字都关着。上线前要用户确认套件能卖；不能卖就把 `scripts/pdp-templates.py` 里的 `FIBER` 改成 `False` 跑一遍，四页一起撤下。
+- [ ] **Hydra 7 Gen2 的第二句标语（12-16）。** 它只有一支激光，“Two lasers. One investment. Zero compromise.” 没放在这一页，另外三款都有。用户若要四页一致再加。
+
+- [ ] **12-16 审查整条分支时拦下的 6 条（都不在机器商品页上）：**
+  1. `src/shopify/cart.js` 加购时库存不够：Shopify 会先加进剩下的那几件再报错，购物车抽屉仍显示旧小计，和结账金额对不上。
+  2. `src/shopify/cart.js` 加购超时后改了数量再点“立即购买”：会按上一次的数量进结账。
+  3. `src/pages/Supply.jsx` 一次加多种颜色：第一种成功就弹出购物车，这时去结账会漏掉后面的颜色。
+  4. `src/pages/Supply.jsx` 带规格的链接（`?variant=`）：页面接管后规格被换成默认的，会买错（样板页，商品还没换模板）。
+  5. `src/pages/Contact.jsx` 草稿店的联系表单会真的发进客服系统：验收时不要提交，或先改成预览不发送。
+  6. `docs/launch-steps.md` 的整体回退会一起撤掉 12-14 已单独上线的博客，也不会把 XRF Gen2 改回原来的状态和分类：回退步骤要拆开写。
+
 ## 四、上线前在草稿店实际走一遍
 
 自动检查只覆盖了本地构建和模拟。下面这些要在草稿店（待上线版本，194680389666）里用真实页面点一遍：

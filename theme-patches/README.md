@@ -65,7 +65,16 @@ them again without re-reading the draft theme first, since someone may have chan
     box of the buy box, and the theme's and an app's buy bars (hidden in `pdp.css`; ours is the only one).
   - Sizes and weights in inches and pounds first, metric in brackets. "Ship date" instead of "dispatch".
   - The Hydra 16 Gen1 feature list showed a Hydra 9; it has its own picture now (`files/hydra-16-gen1-features.jpg`).
-  - `main-product.liquid`: short title, our rows and buy bar (`snippets/os26-pdp.liquid`). `price.liquid`: machine
+  - `main-product.liquid`: our rows and buy bar (`snippets/os26-pdp.liquid`). The h1 is the team's `product.title`, untouched (SEO). `price.liquid`: machine
     prices in whole dollars, without cents and currency code. `onelaser-delivery-estimate.liquid`: a ship date that has gone by is not shown; the
     "to be confirmed" line shows until the team enters a new one.
+  - The team's one picture with every feature (Hydra Gen2, XRF Gen2, VertiGo, Cobra) always stays on the page as they made it;
+    a phone can tap it to see it large (setting "zoom").
+  - Hydra Gen2 (four pages): the three official slogan lines as text, word for word, then the selling points by the team's
+    priority: P0 big cards, P1 cards, the rest plain buttons. Hydra 7 Gen2 has one laser, so it leaves out "Two lasers. …".
+    The fiber kit's texts, which the team had switched off, are on again as an optional kit; `FIBER = False` in
+    `scripts/pdp-templates.py` and one run takes them off all four pages.
+  - The script stops when the cards were edited in the theme editor: bring those edits into its plan first.
+  - Pictures added to Shopify Files: `files/hydra-gen2-fiber-large-metal.jpg` (frame of the team's fiber video) and
+    `files/hydra-gen2-all-materials-card.jpg` (part of the all-materials banner).
   - Guarded by `scripts/check-pdp.mjs` (part of `npm run theme`).
