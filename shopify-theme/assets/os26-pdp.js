@@ -21,11 +21,27 @@
   const section = (key) => document.querySelector(`.shopify-section[id$="__${CSS.escape(key)}"]`);
   const byAnchor = (id) => document.getElementById(id)?.closest(".shopify-section");
 
+  // put every moved section back and drop the popups' own content; on close, and again before each opening, because the
+  // close event comes late (or, in a tab in the background, not at all) and a quick second tap must not find the old one
+  function restore() {
+    for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
+    homes = [];
+    for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big")) el.remove();
+  }
   function open(title, sections, part) {
     const list = sections.filter(Boolean);
     if (!list.length) return false;
+    if (sheet.open) sheet.close();
+    restore();
     $("#os26-sheet-title", sheet).textContent = title;
-    homes = list.map((el) => { const mark = document.createComment("os26-sheet"); el.before(mark); body.append(el); return [mark, el]; });
+    // a section of the page goes back to its place on close; a popup's own content (not on the page yet) is just shown
+    homes = list.flatMap((el) => {
+      if (!el.isConnected) return body.append(el), [];
+      const mark = document.createComment("os26-sheet");
+      el.before(mark);
+      body.append(el);
+      return [[mark, el]];
+    });
     sheet.showModal();
     document.documentElement.classList.add("os26-sheet-open");
     body.scrollTop = 0;
@@ -49,12 +65,14 @@
   }
   sheet.addEventListener("close", () => {
     for (const v of body.querySelectorAll("video")) v.pause();
-    for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
-    homes = [];
+    restore();
     document.documentElement.classList.remove("os26-sheet-open");
   });
   sheet.addEventListener("click", (e) => {
-    if (e.target === sheet || e.target.closest(".os26-sheet-x")) sheet.close();
+    if (e.target === sheet || e.target.closest(".os26-sheet-x")) {
+      sheet.close();
+      restore(); // at once: the close event may come later
+    }
   });
 
   const keys = (el) => (el.dataset.os26Sections || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -114,30 +132,51 @@
       img.alt = pic.alt;
       img.src = pic.src.replace(/([?&]width=)\d+/, "$12000");
       big.append(img);
-      box.append(big);
-      if (open("All features at a glance", [big])) sheet.addEventListener("close", () => setTimeout(() => big.remove()), { once: true });
+      if (!open("All features at a glance", [big])) big.remove();
     });
   }
 
-  /* ---------- add-ons: the app's list opens from one row ---------- */
-  const addons = box.querySelector('[id*="selleasy_lb_upsell"]');
-  const addonsRow = $("[data-os26-addons]", box);
-  if (addons && addonsRow) {
-    const count = $("small", addonsRow);
-    const refresh = () => {
-      const cards = addons.querySelectorAll("lb-product-card").length;
-      addonsRow.hidden = !cards;
-      const picked = addons.querySelectorAll('input[type="checkbox"]:checked').length;
-      count.textContent = picked ? `${picked} selected` : `${cards} popular add-ons`;
-    };
-    new MutationObserver(refresh).observe(addons, { childList: true, subtree: true });
-    addons.addEventListener("change", refresh);
-    addonsRow.addEventListener("click", () => {
-      const on = addons.classList.toggle("os26-open");
-      addonsRow.setAttribute("aria-expanded", String(on));
+  /* ---------- returns, warranty, support: one popup each ---------- */
+  // returns and warranty show the official pages' own words, read on the tap, so they always say what the policy says
+  const pages = new Map();
+  const readPage = (url, sel) => {
+    if (!pages.has(url)) pages.set(url, fetch(url, { credentials: "same-origin" }).then((r) => (r.ok ? r.text() : Promise.reject(r.status))));
+    return pages.get(url).then((html) => {
+      const part = new DOMParser().parseFromString(html, "text/html").querySelector(sel);
+      if (!part || !part.textContent.trim()) throw new Error("no text");
+      part.querySelectorAll("script, style, iframe, form, noscript").forEach((el) => el.remove());
+      return document.importNode(part, true);
     });
-    refresh();
-  }
+  };
+  const openPanel = (title, panel) => {
+    if (!open(title, [panel])) return panel.remove(), false;
+    return true;
+  };
+  document.addEventListener("click", (e) => {
+    const row = e.target.closest("[data-os26-doc], [data-os26-help]");
+    if (!row || sheet.open || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const panel = document.createElement("div");
+    panel.className = "os26-doc";
+    if (row.hasAttribute("data-os26-help")) {
+      const tpl = $("template.os26-help", box);
+      if (!tpl) return;
+      panel.append(tpl.content.cloneNode(true));
+    } else {
+      panel.innerHTML = '<p class="os26-doc-wait">Loading…</p>';
+      readPage(row.href, row.dataset.os26Doc).then(
+        (part) => panel.replaceChildren(part, more(row)),
+        () => { if (sheet.open) location.href = row.href; } // the page could not be read: go to it instead
+      );
+    }
+    if (openPanel(row.dataset.os26Title, panel)) e.preventDefault();
+  });
+  const more = (row) => {
+    const a = document.createElement("a");
+    a.className = "os26-doc-more";
+    a.href = row.href;
+    a.textContent = "Open the full page";
+    return a;
+  };
 
   /* ---------- the older pages' spec table: first rows, then a button ---------- */
   for (const table of document.querySelectorAll('.shopify-section[id*="__specs_"] .table__boix')) {

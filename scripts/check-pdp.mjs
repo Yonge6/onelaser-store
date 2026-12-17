@@ -76,7 +76,12 @@ if (/Hydra-PC__20\.jpg/.test(read("theme-patches/product.hydra-16-new.json"))) f
 // search engines know the machines by their titles: the name stays as the team typed it
 if (!read("theme-patches/main-product.liquid").includes("<h1>{{ product.title | escape }}</h1>")) fails.push("main-product.liquid changes the product's title: the h1 is product.title and nothing else");
 const rows = read("shopify-theme/snippets/os26-pdp.liquid");
-if (!/href="\/policies\/refund-policy">/.test(rows)) fails.push("os26-pdp.liquid: the returns line must go straight to the official policy, the page's own text names another fee");
+// the lines' popups show the official pages themselves: the product page's own text names another return fee
+if (!/refund-policy[^>]*data-os26-doc="\.shopify-policy__body"/.test(rows)) fails.push("os26-pdp.liquid: the returns line must open the official refund policy's own text (data-os26-doc), the page's own text names another fee");
+if (!/warranty-policy[^>]*data-os26-doc=/.test(rows)) fails.push("os26-pdp.liquid: the warranty line must open the official warranty page's own text (data-os26-doc)");
+if (/data-os26-anchor="FAQS"/.test(rows)) fails.push("os26-pdp.liquid: a line opens the page's guarantee section, whose return fee differs from the policy; open the policy page (data-os26-doc)");
+// the user wants the add-ons list open on the page, never folded behind a line
+if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("src/shopify/pdp.css"))) fails.push("the add-ons list is folded again; it stays open on the page");
 
 const css = read("src/shopify/pdp.css");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");

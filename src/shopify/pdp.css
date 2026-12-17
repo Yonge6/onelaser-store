@@ -79,10 +79,21 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-pdp-row > span { flex: 1; min-width: 0; }
 .os26-pdp-row small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--pdp-soft); }
 .os26-pdp-row .os26-pdp-go { width: 16px; height: 16px; color: #9a9aa1; transition: transform .2s; }
-.os26-pdp-row[aria-expanded="true"] .os26-pdp-go { transform: rotate(90deg); }
 .os26-pdp-row:hover .os26-pdp-go { color: var(--pdp-brand); }
+/* the popups of the returns, warranty and support lines */
+.os26-doc { padding: 20px 20px 32px; max-width: 760px; margin: 0 auto; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-ink); }
+.os26-doc :is(h1, h2, h3, h4) { margin: 20px 0 8px; font: 600 16px/24px Poppins, sans-serif; }
+.os26-doc :is(h1, h2, h3, h4):first-child { margin-top: 0; }
+.os26-doc :is(p, li) { margin: 0 0 8px; font-size: 14px; line-height: 20px; }
+.os26-doc :is(ul, ol) { margin: 0 0 12px; padding-left: 20px; }
+.os26-doc a { color: var(--pdp-brand); }
+.os26-doc img { max-width: 100%; height: auto; }
+.os26-doc-wait { color: var(--pdp-soft); }
+.os26-doc-more { display: inline-block; margin-top: 16px; font-weight: 600; }
+.os26-doc .os26-help > p { margin-bottom: 12px; }
+.os26-doc .os26-help .os26-pdp-row { color: var(--pdp-ink); }
+.os26-doc .os26-help .os26-pdp-row:first-of-type { border-top: 1px solid var(--pdp-line); }
 /* "Frequently bought together" (Selleasy app) opens from its row */
-html:not(.shopify-design-mode) .os26-pdp [id*="selleasy_lb_upsell"]:not(.os26-open) { display: none; }
 .os26-pdp .pro_footer__payment > p { margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--pdp-soft); }
 
 /* the old theme spaces every letter; the store's type does not (docs/ui-spec.md) */
@@ -164,7 +175,6 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
 
 /* add-ons come last in the list of rows: what they open sits right under them */
 .os26-pdp-rows { display: flex; flex-direction: column; }
-.os26-pdp-rows > [data-os26-addons] { order: 9; }
 /* the older pages' sections count on the window for their side margin; the sheet has to give them one */
 @media (min-width: 750px) { .os26-sheet .s_page-width { padding-inline: 40px; } }
 :is(#MainContent, .os26-sheet) .product-card-title .card-num { flex: none; white-space: nowrap; }
