@@ -89,10 +89,48 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-doc a { color: var(--pdp-brand); }
 .os26-doc img { max-width: 100%; height: auto; }
 .os26-doc-wait { color: var(--pdp-soft); }
+.os26-doc-page img { width: 100%; height: auto; border-radius: 12px; }
 .os26-doc-more { display: inline-block; margin-top: 16px; font-weight: 600; }
 .os26-doc .os26-help > p { margin-bottom: 12px; }
 .os26-doc .os26-help .os26-pdp-row { color: var(--pdp-ink); }
 .os26-doc .os26-help .os26-pdp-row:first-of-type { border-top: 1px solid var(--pdp-line); }
+/* another site's form (the brochure), whole, in a frame */
+.os26-sheet-body:has(.os26-doc--frame) { display: flex; overflow: hidden; }
+.os26-doc--frame { flex: 1; max-width: none; margin: 0; padding: 0; background: #f5f5f7; }
+.os26-doc--frame iframe { display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .2s; }
+.os26-doc--frame.os26-ready iframe { opacity: 1; }
+
+/* the guarantee cards: a short line and "Details", the whole card opens it */
+.os26-card-link { position: relative; transition: box-shadow .2s, transform .2s; }
+.os26-card-link:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .07); transform: translateY(-2px); }
+.os26-card-more { display: inline-block; margin-top: 12px; color: var(--pdp-brand); font: 600 14px/20px Poppins, sans-serif; text-decoration: none; }
+.os26-card-more::after { content: ""; position: absolute; inset: 0; }
+.os26-card-more::before { content: "› "; float: right; margin-left: 4px; }
+
+/* the pictures and the four lines under them, as in the design draft (yonge6.github.io/hydra-gen2-listing) */
+body:has(.os26-pdp) media-gallery .product__media-list .product-media-container { overflow: hidden; border-radius: 24px; background: #f5f5f7; }
+.os26-viewer { position: relative; }
+.os26-media-count { position: absolute; z-index: 3; top: 20px; right: 22px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .86); color: var(--pdp-ink); font: 700 12px/16px Poppins, sans-serif; letter-spacing: .08em; pointer-events: none; }
+.os26-media-arrow { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(17, 17, 17, .14); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--pdp-ink); opacity: .48; cursor: pointer; transform: translateY(-50%); transition: opacity .18s; }
+.os26-viewer:hover .os26-media-arrow, .os26-media-arrow:focus-visible { opacity: 1; }
+.os26-media-arrow--prev { left: 18px; }
+.os26-media-arrow--next { right: 18px; }
+body:has(.os26-pdp) media-gallery .thumbnail-slider { align-items: center; margin-top: 18px; }
+body:has(.os26-pdp) media-gallery .thumbnail-list { display: flex !important; gap: 10px; }
+body:has(.os26-pdp) media-gallery .thumbnail-list__item { flex: 0 0 70px; width: 70px; }
+body:has(.os26-pdp) media-gallery .thumbnail-list__item .thumbnail { width: 70px; height: 70px; padding: 5px; border: 1px solid transparent; border-radius: 6px; background: #f5f5f7; box-shadow: none; }
+body:has(.os26-pdp) media-gallery .thumbnail-list__item .thumbnail img { object-fit: contain; mix-blend-mode: multiply; }
+body:has(.os26-pdp) media-gallery .thumbnail-list__item .thumbnail[aria-current] { border-color: var(--pdp-ink); background: #fff; }
+body:has(.os26-pdp) media-gallery .icontext__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+body:has(.os26-pdp) media-gallery .icontext__item { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; column-gap: 10px; min-width: 0; min-height: 76px; margin: 0; padding: 12px 34px 12px 14px; border: 1px solid transparent; border-radius: 18px; background: #f5f5f7; transition: border-color .18s, background-color .18s, transform .18s, box-shadow .18s; }
+body:has(.os26-pdp) media-gallery .icontext__item > img { width: 28px; height: 28px; object-fit: contain; opacity: .7; }
+body:has(.os26-pdp) media-gallery .icontext__item p { margin: 0; }
+body:has(.os26-pdp) media-gallery .icontext__item a { color: var(--pdp-ink); text-decoration: none; }
+body:has(.os26-pdp) media-gallery .icontext__item a::after { content: ""; position: absolute; inset: 0; }
+body:has(.os26-pdp) media-gallery .icontext__item strong { font: 700 14px/20px Poppins, sans-serif !important; }
+body:has(.os26-pdp) media-gallery .icontext__item strong br { display: none; }
+body:has(.os26-pdp) media-gallery .icontext__item > svg { position: absolute; top: 11px; right: 11px; width: 15px; height: 15px; color: #8a8a90; }
+body:has(.os26-pdp) media-gallery .icontext__item:hover { border-color: #d2d2d7; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .07); transform: translateY(-2px); }
 /* "Frequently bought together" (Selleasy app) opens from its row */
 .os26-pdp .pro_footer__payment > p { margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--pdp-soft); }
 
@@ -275,6 +313,13 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-line .os26-hl-card { white-space: nowrap; }
   .os26-hl-line > li { flex: none; }
 
+  .os26-media-count, .os26-media-arrow { display: none; }
+  body:has(.os26-pdp) media-gallery .product__media-list .product-media-container { border-radius: 16px; }
+  body:has(.os26-pdp) media-gallery .icontext__list { gap: 8px; margin: 12px 16px 0; }
+  body:has(.os26-pdp) media-gallery .icontext__item { grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; min-height: 64px; padding: 10px 28px 10px 12px; border-radius: 14px; }
+  body:has(.os26-pdp) media-gallery .icontext__item > img { width: 24px; height: 24px; }
+  body:has(.os26-pdp) media-gallery .icontext__item strong { font-size: 12px !important; line-height: 16px !important; }
+  body:has(.os26-pdp) media-gallery .icontext__item > svg { top: 8px; right: 8px; }
   .os26-zoomable { position: relative; }
   .os26-zoom { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-end; padding: 8px; border: 0; background: none; }
   .os26-zoom span { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--pdp-ink); font: 500 12px/16px Poppins, sans-serif; }

@@ -19,6 +19,7 @@ HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 FIBER = True
 SPEED, RF, SOURCES, DETAIL = "one_tab_feature_CVRTer", "one_tab_feature_TD6JhT", "one_tab_feature_Hgg9YY", "one_banner_column_wbjLae"
 FLOW, GROW, SAFE = "product_tech_features_9KBhhB", "product_tech_features_bhwMCk", "product_tech_features_MekfAz"
+GUARANTEE = "one_combination_blocks_JLgdhA"
 VIDEO = "https://www.1laser.com/cdn/shop/videos/c/vp/"
 PAIR = dict(size="top", claim="Hybrid or Pro", title="38W RF + glass DC, or 70W RF.", text="38W RF for detail, a glass DC tube for thick cuts, or one 70W RF tube for production engraving and cutting.", image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections=SOURCES + ",product_comparison_table_pLLd6f")
 HYDRA = dict(
@@ -56,6 +57,11 @@ HYDRA = dict(
         (GROW, "metal engraving and marking on compatible Hydra Gen2 configurations.</p>", "metal engraving and marking on compatible Hydra Gen2 configurations. The beam travels with the gantry, so the work is not held to the usual 300 × 300 mm (12 × 12 in) field of a galvo marker. Ask our team about availability.</p>"),
     ],
     fiber_block=(GROW, "video_content_NGzr9y"),
+    # the guarantee cards (the user, 12-17: shorter, more in a popup): one line each on the page; "Details" opens the
+    # official refund policy, warranty page or support panel (src/shopify/pdp.js). The full wording stays in theme-patches/before.
+    short=[(GUARANTEE, "Take a full 30 days to get to know your Hydra. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "Take a full 30 days to get to know your Hydra. Not the right fit? We'll help you send it back."),
+           (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.", "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year."),
+           (GUARANTEE, "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")],
 )
 # Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
 HYDRA7 = dict(HYDRA, heading=HYDRA["text"], text="", cards=[HYDRA["cards"][0],
@@ -258,7 +264,7 @@ def shorten(data, plan):
         sections[key]["blocks"][block].pop("disabled", None)
         if not FIBER:
             sections[key]["blocks"][block]["disabled"] = True
-    for key, old, new in [x if FIBER else (x[0], x[2], x[1]) for x in plan.get("texts", [])]:
+    for key, old, new in [x if FIBER else (x[0], x[2], x[1]) for x in plan.get("texts", [])] + plan.get("short", []):
         raw = json.dumps(sections[key], ensure_ascii=False)
         if new not in raw:
             if old not in raw:

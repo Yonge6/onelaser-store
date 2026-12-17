@@ -174,6 +174,8 @@
       const part = new DOMParser().parseFromString(html, "text/html").querySelector(sel);
       if (!part || !part.textContent.trim()) throw new Error("no text");
       part.querySelectorAll("script, style, iframe, form, noscript").forEach((el) => el.remove());
+      // a whole page's content keeps no id of its own: the product page has a #MainContent already
+      if (part.id) { part.removeAttribute("id"); part.classList.add("os26-doc-page"); }
       return document.importNode(part, true);
     });
   };
@@ -206,6 +208,95 @@
     a.textContent = "Open the full page";
     return a;
   };
+
+  /* ---------- the page's other links to our own pages open in a popup too, never a new tab (the user, 12-17) ---------- */
+  const POLICY = { doc: ".shopify-policy__body", warranty: ".shopify-section[id$='__main'] .rte" };
+  const asDoc = (a, title, sel) => { a.dataset.os26Doc = sel; a.dataset.os26Title = title; a.removeAttribute("target"); };
+  const asHelp = (a, title) => { a.setAttribute("data-os26-help", ""); a.dataset.os26Title = title; a.removeAttribute("target"); };
+  const asFrame = (a, title) => { a.setAttribute("data-os26-frame", ""); a.dataset.os26Title = title; a.removeAttribute("target"); };
+  // a call with an engineer: the site's own booking popup with its live calendar (src/shopify/entry.jsx, "book")
+  const asBook = (a) => { a.setAttribute("data-os26-book", ""); a.removeAttribute("target"); };
+  const isCall = (a) => /\/pages\/sales-consultation/.test(a.getAttribute("href"));
+  const words = (el) => (el?.textContent || "").replace(/\s+/g, " ").trim();
+  // "Choose the next step": a call with an engineer opens the booking popup; customer stories show that page's own
+  // content (its videos play in the popup). The shop forbids its pages inside a frame (frame-ancestors 'none').
+  for (const card of document.querySelectorAll(".decision-card")) {
+    card.querySelectorAll('a[href^="/pages/"]').forEach((a) => (isCall(a) ? asBook(a) : asDoc(a, words(card.querySelector(".decision-card__title")), "#MainContent")));
+  }
+  // the four lines under the pictures: the call page in a frame, support and warranty like the buy box's own lines
+  for (const a of document.querySelectorAll(".icontext__item a[href]")) {
+    const href = a.getAttribute("href");
+    if (isCall(a)) asBook(a);
+    else if (/\/pages\/warranty-policy/.test(href)) asDoc(a, words(a), POLICY.warranty);
+    else if (/\/pages\/contact-us/.test(href)) asHelp(a, words(a));
+    else if (/^https?:/.test(href) && !href.includes(location.hostname)) asFrame(a, words(a)); // the brochure form, another site
+  }
+  // the guarantee cards: a short line on the page (the template), the official page's words in the popup
+  for (const card of document.querySelectorAll("#FAQS .feature-card-inner")) {
+    const title = words(card.querySelector(".feature-card-title"));
+    const a = document.createElement("a");
+    a.className = "os26-card-more";
+    a.textContent = "Details";
+    if (/money-back|return/i.test(title)) { a.href = "/policies/refund-policy"; asDoc(a, title, POLICY.doc); }
+    else if (/warranty/i.test(title)) { a.href = "/pages/warranty-policy"; asDoc(a, title, POLICY.warranty); }
+    else if (/support|engineer/i.test(title)) { a.href = "/pages/contact-us"; asHelp(a, title); }
+    else continue;
+    card.classList.add("os26-card-link");
+    (card.querySelector(".feature-card-content") || card).append(a);
+  }
+  // another site's form (the brochure) in a frame: the shop's own pages may not be framed, that site's form may
+  document.addEventListener("click", (e) => {
+    const call = e.target.closest("[data-os26-book]");
+    // without the site's script (class os26-on) the link goes to the booking page as before
+    if (!call || e.metaKey || e.ctrlKey || e.shiftKey || !document.documentElement.classList.contains("os26-on")) return;
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "book" } }));
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-os26-frame]");
+    if (!a || sheet.open || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const panel = document.createElement("div");
+    panel.className = "os26-doc os26-doc--frame";
+    const frame = document.createElement("iframe");
+    frame.title = a.dataset.os26Title;
+    frame.src = a.href;
+    frame.addEventListener("load", () => panel.classList.add("os26-ready"));
+    panel.append(frame);
+    if (openPanel(a.dataset.os26Title, panel)) e.preventDefault();
+  });
+
+  /* ---------- the big picture: arrows and a count, as in the design draft (desktop; phones swipe) ---------- */
+  const gallery = $("media-gallery");
+  const thumbs = gallery ? [...gallery.querySelectorAll(".thumbnail-list__item button.thumbnail")] : [];
+  const viewer = gallery && $("slider-component[id^='GalleryViewer']", gallery);
+  if (viewer && thumbs.length > 1) {
+    const rail = thumbs[0].closest("ul");
+    const at = () => Math.max(0, thumbs.findIndex((b) => b.hasAttribute("aria-current")));
+    const pad = (n) => String(n).padStart(2, "0");
+    const count = document.createElement("span");
+    count.className = "os26-media-count";
+    const paint = () => { count.textContent = `${pad(at() + 1)} / ${pad(thumbs.length)}`; };
+    const step = (d) => {
+      const b = thumbs[(at() + d + thumbs.length) % thumbs.length];
+      b.click();
+      rail?.scrollTo({ left: b.parentElement.offsetLeft - rail.offsetLeft - 80, behavior: "smooth" });
+    };
+    const arrow = (d, label, path) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `os26-media-arrow os26-media-arrow--${d < 0 ? "prev" : "next"}`;
+      b.setAttribute("aria-label", label);
+      b.innerHTML = `<svg viewBox="0 0 256 256" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`;
+      b.addEventListener("click", () => step(d));
+      return b;
+    };
+    viewer.classList.add("os26-viewer");
+    viewer.append(count,
+      arrow(-1, "Previous picture", "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"),
+      arrow(1, "Next picture", "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"));
+    new MutationObserver(paint).observe(rail || gallery, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    paint();
+  }
 
   /* ---------- the older pages' spec table: first rows, then a button ---------- */
   for (const table of document.querySelectorAll('.shopify-section[id*="__specs_"] .table__boix')) {

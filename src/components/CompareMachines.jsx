@@ -174,20 +174,32 @@ export function CompareSheet({ handle = null, picks, onPicks, onClose }) {
   );
 }
 
-/* On a machine's page: one band with a button instead of the whole table (the table made the page much longer). The
-   sheet opens with this machine first, then its own line, then the other lines' flagships (startSet). */
+/* On a machine's page: one band with a button instead of the whole table (the table made the page much longer), as
+   wide as the page's other sections. It shows the machines the sheet will open with: this machine first, then its own
+   line, then the other lines' flagships (startSet); a tap on any of them opens the sheet too. */
 export function CompareEntry({ handle, dark = false }) {
   const list = useMemo(comparable, []);
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
   if (!here || list.length < 2) return null;
+  const start = startSet(list, handle);
+  const show = start.slice(0, 3).map((h) => list.find((m) => m.handle === h));
+  const go = () => setPicks(start);
   return (
     <section className={`cm-entry${dark ? " dark" : ""}`}>
-      <div>
+      <div className="cm-entry-text">
         <h2>{t("Compare models")}</h2>
         <p>{tf("Put {name} side by side with any other OneLaser machine.", { name: here.name })}</p>
       </div>
-      <button type="button" onClick={() => setPicks(startSet(list, handle))}>{t("Compare models")} →</button>
+      <button type="button" className="cm-entry-row" onClick={go} aria-label={t("Compare models")}>
+        {show.map((m, i) => (
+          <span key={m.handle} className={i ? "cm-entry-m" : "cm-entry-m here"}>
+            <span className="cm-entry-pic"><img src={img(frontImg(m), 320)} alt="" loading="lazy" /></span>
+            <b>{m.name.replace(/™/g, "")}</b>
+          </span>
+        ))}
+      </button>
+      <button type="button" className="cm-entry-go" onClick={go}>{t("Compare models")} →</button>
       {picks && <CompareSheet handle={handle} picks={picks} onPicks={setPicks} onClose={() => setPicks(null)} />}
     </section>
   );
