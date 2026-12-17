@@ -65,7 +65,7 @@ them again without re-reading the draft theme first, since someone may have chan
     box of the buy box, and the theme's and an app's buy bars (hidden in `pdp.css`; ours is the only one).
   - Sizes and weights in inches and pounds first, metric in brackets. "Ship date" instead of "dispatch".
   - The Hydra 16 Gen1 feature list showed a Hydra 9; it has its own picture now (`files/hydra-16-gen1-features.jpg`).
-  - `main-product.liquid`, `price.liquid`: short title, "MSRP" and "Save" wording, our rows and buy bar
-    (`snippets/os26-pdp.liquid`). `onelaser-delivery-estimate.liquid`: a ship date that has gone by is not shown; the
+  - `main-product.liquid`: short title, our rows and buy bar (`snippets/os26-pdp.liquid`). `price.liquid`: machine
+    prices in whole dollars, without cents and currency code. `onelaser-delivery-estimate.liquid`: a ship date that has gone by is not shown; the
     "to be confirmed" line shows until the team enters a new one.
   - Guarded by `scripts/check-pdp.mjs` (part of `npm run theme`).
