@@ -726,5 +726,14 @@
  "Will the work look pro?": "Un rendu pro ?",
  "Is it safe and reliable?": "Est-elle sûre et fiable ?",
  "Will it fit my workflow?": "Adaptée à mon flux de travail ?",
+ "Calculated at checkout": "Calculé au paiement",
+ "Subtotal before freight": "Sous-total hors fret",
+ "Your selected machine × {0}.": "La machine choisie × {0}.",
+ "Subtotal before freight (machine and required items)": "Sous-total hors fret (machine et éléments obligatoires)",
+ "The chiller price didn't load. Close this and try again, or ask us.": "Le prix du refroidisseur n'a pas pu se charger. Fermez et réessayez, ou contactez-nous.",
+ "Adds to your cart": "Ajouté au panier",
+ "Add to cart": "Ajouter au panier",
+ "Adding…": "Ajout en cours…",
+ "We couldn't add that to your cart. Try again, or ask us.": "Impossible de l'ajouter au panier. Réessayez ou contactez-nous.",
  "Tap to zoom in": "Touchez pour agrandir"
 }

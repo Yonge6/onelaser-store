@@ -726,5 +726,14 @@
  "Will the work look pro?",
  "Is it safe and reliable?",
  "Will it fit my workflow?",
+ "Calculated at checkout",
+ "Subtotal before freight",
+ "Your selected machine × {0}.",
+ "Subtotal before freight (machine and required items)",
+ "The chiller price didn't load. Close this and try again, or ask us.",
+ "Adds to your cart",
+ "Add to cart",
+ "Adding…",
+ "We couldn't add that to your cart. Try again, or ask us.",
  "Tap to zoom in"
 ]

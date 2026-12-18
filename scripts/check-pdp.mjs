@@ -18,6 +18,16 @@ const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
 if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine templates, expected 13: run scripts/pdp-templates.py`);
 
+// gpt-review (12-18, blocked): the cost box and the "what you need" list once added a price still on screen from the
+// last option, counted one machine whatever the quantity, and took a chiller price that failed to load as $0. Both now
+// share one count in src/shopify/pdp.js: the variant the form adds, its price from the store, times the quantity, and no
+// subtotal while a required price is unknown.
+{
+  const js = read("src/shopify/pdp.js");
+  if (/usdIn\(priceShown\(\)\)/.test(js)) fails.push("src/shopify/pdp.js: a total is counted from the price on screen, which lags behind a switch; count it from the store's variant price (count())");
+  if (!/input\[name="quantity"\]/.test(js)) fails.push("src/shopify/pdp.js: the totals ignore the quantity; multiply by input[name=\"quantity\"]");
+  if (/chillerPrice \|\| 0|chiller \|\| 0\)/.test(js)) fails.push("src/shopify/pdp.js: a chiller price that did not load counts as $0; show no subtotal until it is known");
+}
 for (const name of names) {
   const say = (m) => fails.push(`${name}: ${m}`);
   const text = read(`theme-patches/${name}`);
@@ -88,7 +98,8 @@ for (const name of names) {
     if (!cores.length) say("the user chose one grid of photo tiles for the core selling points (P0) on the Hydra Gen2 pages");
     const at = order.indexOf("os26_highlights");
     if (cores.some((c) => !hl.block_order.some((k) => hl.blocks[k].settings === c))) say("the core tiles belong in the first section of cards (os26_highlights)");
-    if (!OVERVIEWS.test(JSON.stringify(sections[order[at + 1]])) || order[at + 2] !== "os26_more") say("after the core tiles come the all-features picture and then the other cards (os26_more)");
+    // the user (12-18, "上移一个模块"): the all-features picture comes right before the core tiles, the other cards right after them
+    if (!OVERVIEWS.test(JSON.stringify(sections[order[at - 1]])) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
   }
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);

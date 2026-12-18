@@ -368,8 +368,8 @@ def shorten(data, plan):
         if v:
             head[k] = v
     if plan.get("grid"):
-        # the big cards become the core tiles of one grid under the heading; then the team's all-features picture, then
-        # the other cards and buttons in a second section
+        # the team's all-features picture first (the user, 12-18: "上移一个模块", above the core tiles), then the big cards
+        # as the core tiles of one grid under the heading, then the other cards in a second section
         tops = [n for n in names if blocks[n]["settings"].get("size") == "top"]
         for n in tops:
             blocks[n]["settings"]["size"] = "core"
@@ -380,7 +380,7 @@ def shorten(data, plan):
         for k in overview:
             order.remove(k)
         at = order.index(plan["after"]) + 1
-        order[at:at] = ["os26_highlights"] + overview + ["os26_more"]
+        order[at:at] = overview + ["os26_highlights", "os26_more"]
     else:
         sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": blocks, "block_order": names, "settings": head}
         if plan.get("after"):

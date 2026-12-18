@@ -90,5 +90,14 @@ for (const lang of ["zh", "es", "fr", "de", "ja"]) for (const file of [`src/loca
    "Safe & Secure Checkout". A new page must not show less than the live one. */
 if ((training.trust || []).length < 6 || !training.secure) fails.push('src/data/supplies.js: the training product lost what its live page shows under the button (trust: the six promises with the store\'s icons; secure: "Safe & Secure Checkout")');
 if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/secure && <li>/.test(supply)) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
+/* On the old theme's pages (product pages) our popups sit in places whose reset ("all: revert", outranking class rules)
+   would also undo the booking app's own calendar styles: no grid, past days not greyed, time slots as plain text, unlike
+   the home page (the user, 12-18). The calendar stays out of the reset in all three of its parts. */
+{
+  const scope = read("scripts/scope-chrome-css.mjs");
+  const reset = scope.slice(scope.indexOf("const RESET"), scope.indexOf("`;", scope.indexOf("const RESET")));
+  if (!/export const BOOKING = "\.appointo-modal-content";/.test(scope) || (reset.match(/\$\{BOOKING\} \*/g) || []).length < 3)
+    fails.push('scripts/scope-chrome-css.mjs: the reset must leave the booking calendar (BOOKING = ".appointo-modal-content") alone, in the element rule and both ::before / ::after rules, or the calendar loses its own styles on product pages');
+}
 if (fails.length) { console.error(`\n[booking popup] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-booking-popup.mjs)`); process.exit(1); }
 console.log(`booking popup: ${rules.filter((s) => s.includes(SHARED)).length} calendar rules shared with the free-call card, card rules in place; ${booked.length} booked product(s): one booking button, every other add leads to the booking, every store picture shown`);

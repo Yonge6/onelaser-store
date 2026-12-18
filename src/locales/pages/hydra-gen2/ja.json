@@ -726,5 +726,14 @@
  "Will the work look pro?": "仕上がりはプロ級？",
  "Is it safe and reliable?": "安全で信頼できる？",
  "Will it fit my workflow?": "自分の作業に合う？",
+ "Calculated at checkout": "チェックアウト時に計算",
+ "Subtotal before freight": "小計（配送料別）",
+ "Your selected machine × {0}.": "選択した本体 × {0}。",
+ "Subtotal before freight (machine and required items)": "小計（本体・必須品、配送料別）",
+ "The chiller price didn't load. Close this and try again, or ask us.": "チラーの価格を読み込めませんでした。閉じてもう一度お試しいただくか、お問い合わせください。",
+ "Adds to your cart": "カートに追加される金額",
+ "Add to cart": "カートに入れる",
+ "Adding…": "追加中…",
+ "We couldn't add that to your cart. Try again, or ask us.": "カートに追加できませんでした。もう一度お試しいただくか、お問い合わせください。",
  "Tap to zoom in": "タップして拡大"
 }

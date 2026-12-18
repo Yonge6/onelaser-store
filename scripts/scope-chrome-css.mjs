@@ -23,10 +23,15 @@ const SCOPE = `:is(${PLACES.join(", ")})`;
    otherwise are marked important in scopeChromeCss so they still win.
    The Christmas campaign layout forces "font-style: normal !important" on everything ("body.xmas26 *"): slanted tags
    get their default back here, and our own font-style rules are marked important the same way. */
+/* The booking calendar (Appointo) inside the "book a call" popup brings its own stylesheet, written for the old theme's
+   pages: our reset would take it away (":is(#id) …" outranks its class rules), leaving a calendar without its grid, past
+   days and time buttons (the user, 12-18: "首页有这个样式"). It is left as its app draws it; our own rules for it still
+   apply on top. scripts/check-booking-popup.mjs keeps it out of the reset. */
+export const BOOKING = ".appointo-modal-content";
 const RESET = `/* Written by scripts/scope-chrome-css.mjs. Do not edit by hand. */
 ${PLACES.join(", ")} { all: initial; display: block; }
 #os26-layer { display: contents; }
-${SCOPE} :where(*:not(svg, svg *, img, picture, source, video)), ${SCOPE} :where(*:not(svg *))::before, ${SCOPE} :where(*:not(svg *))::after { all: revert; }
+${SCOPE} :where(*:not(svg, svg *, img, picture, source, video, ${BOOKING}, ${BOOKING} *)), ${SCOPE} :where(*:not(svg *, ${BOOKING} *))::before, ${SCOPE} :where(*:not(svg *, ${BOOKING} *))::after { all: revert; }
 ${SCOPE} :where(img, video) { width: revert; height: revert; max-width: revert; object-fit: revert; object-position: revert; border-style: revert; vertical-align: revert; }
 ${SCOPE} *::before, ${SCOPE} *::after { box-sizing: content-box !important; }
 ${SCOPE} :where(i, em, cite, var, dfn, address) { font-style: italic !important; }

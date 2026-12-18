@@ -295,17 +295,56 @@
     rotary: "multi-function-rotary-axis-57-motor",
     lightburn: "lightburn-software-pro-license-key",
   };
-  const priceOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => (p ? p.price / 100 : null), () => null);
+  // a part's price and the variant to put in the cart (the first one in stock; none when it is sold out)
+  const infoOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => (p ? { price: p.price / 100, id: (p.variants || []).find((v) => v.available)?.id || null } : null), () => null);
+  const priceOf = (handle) => infoOf(handle).then((i) => (i ? i.price : null));
   const deliveryBox = box.querySelector(".ol-delivery");
   const hydraGen2 = /\/products\/hydra-\d+-gen-2/.test(location.pathname);
+  /* One count for the box and the list (gpt-review 12-18): the machine's price comes from the store by the variant the
+     form will add (never the price on screen, which lags a moment behind a switch), times the quantity; a Hybrid's
+     chiller is required, one per machine. A price the store has not given yet (still loading, or failed) is no price:
+     no subtotal is shown until it is known, and a failed one is asked for again. Freight is the page's own flat rate for
+     one machine; for more than one it is left to checkout. */
+  const variantId = () => box.querySelector('form[action*="/cart/add"] input[name="id"]')?.value || "";
+  const quantity = () => Math.max(1, parseInt(box.querySelector('input[name="quantity"]')?.value, 10) || 1);
+  let product = null; // the store's own record of this product: variants with id, title and price
+  const productOnce = (() => { let p; return () => (p ||= fetch(location.pathname.replace(/\/$/, "") + ".js").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { product = j; if (!j) p = null; return j; })); })();
+  const known = {}; // part handle -> price, once the store gave it
+  const asking = {};
+  const ask = (handle, then) => {
+    if (handle in known || asking[handle]) return;
+    asking[handle] = priceOf(handle).then((n) => {
+      if (n != null) known[handle] = n;
+      else setTimeout(() => { delete asking[handle]; ask(handle, then); }, 4000); // failed: ask again shortly
+      if (n != null) delete asking[handle];
+      then();
+    });
+  };
+  const count = (then) => {
+    // the options ticked right now (they change on the click; the form's variant id follows a moment later)
+    const picked = [...box.querySelectorAll("variant-selects input:checked")].map((i) => i.value);
+    const v = product?.variants?.find((x) => picked.length && picked.every((p) => (x.options || []).includes(p)))
+      || product?.variants?.find((x) => String(x.id) === variantId());
+    if (!v) { productOnce().then((j) => j && then()); return null; }
+    const qty = quantity();
+    const hybrid = /hybrid/i.test(v.title || "");
+    const chiller = hydraGen2 && hybrid ? (PARTS_OF.chiller in known ? known[PARTS_OF.chiller] : (ask(PARTS_OF.chiller, then), null)) : 0;
+    const sEl = freightShown();
+    const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
+    const machine = (v.price / 100) * qty;
+    const ready = chiller != null && s != null;
+    return { title: v.title, qty, hybrid, machine, chiller: chiller == null ? null : chiller * qty, freight: qty > 1 ? null : s, ready,
+      sum: ready ? machine + chiller * qty + (qty > 1 ? 0 : s) : null };
+  };
   if (deliveryBox && freightShown()) {
     const total = document.createElement("div");
     total.className = "os26-total";
+    total.hidden = true;
     total.innerHTML = '<p class="os26-total-head">Cost to get up and running</p>'
       + '<p class="os26-total-row"><span>Machine</span><b data-k="m"></b></p>'
       + '<p class="os26-total-row"><span>Freight shipping</span><b data-k="s"></b></p>'
       + '<p class="os26-total-row" data-row="c" hidden><span>Water chiller (Hybrid)</span><b data-k="c"></b></p>'
-      + '<p class="os26-total-row os26-total-sum"><span>Subtotal</span><b data-k="t"></b></p>'
+      + '<p class="os26-total-row os26-total-sum"><span data-k="tl">Subtotal</span><b data-k="t"></b></p>'
       + '<p class="os26-total-note"><span>Tax is calculated at checkout.</span></p>';
     if (hydraGen2) {
       const more = document.createElement("button");
@@ -314,67 +353,125 @@
       more.textContent = "See what you need to run it";
       total.querySelector(".os26-total-note").append(more);
     }
-    let chillerPrice = null; // read once from the store, only when a Hybrid is chosen
     const paint = () => {
-      const isHybrid = /hybrid/i.test(box.querySelector("variant-selects input:checked")?.value || "");
-      if (hydraGen2 && isHybrid && chillerPrice === null) {
-        chillerPrice = 0;
-        priceOf(PARTS_OF.chiller).then((n) => { chillerPrice = n || 0; paint(); });
-      }
-      const c = hydraGen2 && isHybrid ? chillerPrice || 0 : 0;
-      const m = usdIn(priceShown());
-      const sEl = freightShown();
-      const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
-      total.hidden = m == null || s == null;
+      const c = count(paint);
+      // nothing shown until every required price is known: never a subtotal that is short
+      total.hidden = !c || !c.ready;
       if (total.hidden) return;
       const put = (k, v) => { const b = total.querySelector('[data-k="' + k + '"]'); if (b.textContent !== v) b.textContent = v; };
-      put("m", usd(m));
-      put("s", s ? usd(s) : "Free");
-      total.querySelector('[data-row="c"]').hidden = !c;
-      if (c) put("c", usd(c));
-      put("t", usd(m + s + c));
+      put("m", (c.qty > 1 ? c.qty + " × " : "") + usd(c.machine / c.qty));
+      put("s", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free");
+      total.querySelector('[data-row="c"]').hidden = !c.chiller;
+      if (c.chiller) put("c", usd(c.chiller));
+      put("tl", c.freight == null ? "Subtotal before freight" : "Subtotal");
+      put("t", usd(c.sum));
     };
     deliveryBox.after(total);
     paint();
-    const watch = new MutationObserver(() => requestAnimationFrame(paint));
+    const later = () => requestAnimationFrame(paint);
+    const watch = new MutationObserver(later);
     for (const el of [box.querySelector('[id^="price-"]'), deliveryBox]) if (el) watch.observe(el, { subtree: true, childList: true, characterData: true });
+    // the variant id and the quantity are form values: a change to them is not a change to the page
+    box.addEventListener("change", later);
+    box.addEventListener("input", later);
+    box.addEventListener("click", (e) => { if (e.target.closest("quantity-input button, variant-selects")) setTimeout(paint, 60); });
   }
   document.addEventListener("click", async (e) => {
-    if (!e.target.closest(".os26-total-more") || sheet.open) return;
-    const panel = document.createElement("div");
-    panel.className = "os26-doc os26-needs";
-    const picked = box.querySelector("variant-selects input:checked")?.value || "";
-    const hybrid = /hybrid/i.test(picked);
-    const machine = usdIn(priceShown()) || 0;
-    const freight = usdIn(freightShown()) ?? 0;
-    const [chiller, filter, rotary, lightburn] = await Promise.all(Object.values(PARTS_OF).map(priceOf));
-    const rows = [
-      [picked || words($("h1", box)), "Your selected machine.", usd(machine), "Required"],
-      hybrid
-        ? ["Cooling", "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", chiller ? usd(chiller) : "", "Required"]
-        : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in"],
-      ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included"],
-      ["Indoor filtration", "Can't vent outdoors? Filter fumes indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Optional"],
-      ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary) : "", "Optional"],
-      ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn) : "", "Optional"],
-      ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", freight ? usd(freight) : "Free", "Required"],
-    ];
-    panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
-      + '<p class="os26-needs-sum"><span>Subtotal (machine, required items and freight)</span><b></b></p><p class="os26-needs-note">Optional items cost extra. Tax is calculated at checkout.</p>';
-    const ul = panel.querySelector("ul");
-    for (const [title, text, price, tag] of rows) {
-      const li = document.createElement("li");
-      li.innerHTML = '<span class="os26-needs-what"><b></b><small></small></span><span class="os26-needs-price"><b></b><em></em></span>';
-      li.querySelector(".os26-needs-what b").textContent = title;
-      li.querySelector(".os26-needs-what small").textContent = text;
-      li.querySelector(".os26-needs-price b").textContent = price;
-      const em = li.querySelector(".os26-needs-price em");
-      em.textContent = tag;
-      em.dataset.tag = tag.toLowerCase().replace(/\s+/g, "-");
-      ul.append(li);
-    }
-    panel.querySelector(".os26-needs-sum b").textContent = usd(machine + freight + (hybrid ? chiller || 0 : 0));
-    openPanel("What you need to run it", panel, "read");
+    const btn = e.target.closest(".os26-total-more");
+    if (!btn || sheet.open || btn.disabled) return;
+    btn.disabled = true;
+    try {
+      await productOnce();
+      const [chillerInfo, ...others] = await Promise.all([PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf));
+      if (chillerInfo) known[PARTS_OF.chiller] = chillerInfo.price;
+      let c = count(() => {});
+      if (c?.hybrid && c.chiller == null) c = count(() => {});
+      if (!c || sheet.open) return;
+      const [filterInfo, rotaryInfo, lightburnInfo] = others;
+      const [filter, rotary, lightburn] = others.map((i) => i?.price ?? null);
+      // what can go into the cart from here (the user, 12-18: "在这里就可以加购物车"): the machine always, a Hybrid's
+      // chiller ticked (one per machine; an owner who has one unticks it), the optional parts when ticked. The FiltraBox
+      // stays out: which model fits is a question for us.
+      const pick = (info, on, qty) => (info?.id ? { id: info.id, price: info.price, on, qty } : null);
+      const panel = document.createElement("div");
+      panel.className = "os26-doc os26-needs";
+      const rows = [
+        [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required", { machine: true }],
+        c.hybrid
+          ? ["Cooling", "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required", pick(chillerInfo, true, c.qty)]
+          : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in"],
+        ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included"],
+        ["Indoor filtration", "Can't vent outdoors? Filter fumes indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Optional"],
+        ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary) : "", "Optional", pick(rotaryInfo, false, 1)],
+        ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn) : "", "Optional", pick(lightburnInfo, false, 1)],
+        ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required"],
+      ];
+      panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
+        + '<p class="os26-needs-sum"><span></span><b></b></p><p class="os26-needs-note">Optional items cost extra. Tax is calculated at checkout.</p>'
+        + '<div class="os26-needs-buy"><span class="os26-needs-buy-sum"><small>Adds to your cart</small><b></b></span><button type="button" class="os26-needs-add">Add to cart</button><p class="os26-needs-err" role="alert" hidden></p></div>';
+      const ul = panel.querySelector("ul");
+      const picks = [];
+      for (const [title, text, price, tag, buy] of rows) {
+        const li = document.createElement("li");
+        li.innerHTML = '<span class="os26-needs-tick"></span><span class="os26-needs-what"><b></b><small></small></span><span class="os26-needs-price"><b></b><em></em></span>';
+        if (buy) {
+          const box2 = document.createElement("input");
+          box2.type = "checkbox";
+          box2.checked = !!(buy.machine || buy.on);
+          box2.disabled = !!buy.machine; // the machine is what is bought
+          box2.setAttribute("aria-label", title);
+          li.querySelector(".os26-needs-tick").append(box2);
+          if (!buy.machine) picks.push({ ...buy, box: box2 });
+          li.classList.add("os26-needs-can");
+          li.addEventListener("click", (ev) => { if (!buy.machine && ev.target !== box2 && !ev.target.closest("a")) { box2.checked = !box2.checked; box2.dispatchEvent(new Event("change", { bubbles: true })); } });
+        }
+        li.querySelector(".os26-needs-what b").textContent = title;
+        li.querySelector(".os26-needs-what small").textContent = text;
+        li.querySelector(".os26-needs-price b").textContent = price;
+        const em = li.querySelector(".os26-needs-price em");
+        em.textContent = tag;
+        em.dataset.tag = tag.toLowerCase().replace(/\s+/g, "-");
+        ul.append(li);
+      }
+      const sum = panel.querySelector(".os26-needs-sum");
+      if (c.ready) {
+        sum.querySelector("span").textContent = c.freight == null ? "Subtotal before freight (machine and required items)" : "Subtotal (machine, required items and freight)";
+        sum.querySelector("b").textContent = usd(c.sum);
+      } else {
+        // a required price did not load: no total rather than a short one
+        sum.querySelector("span").textContent = "The chiller price didn't load. Close this and try again, or ask us.";
+        sum.querySelector("b").remove();
+      }
+      // the cart: the ticked parts go in first, then the machine through the page's own Add to Cart, which keeps the
+      // store's gift offer and opens the cart drawer with everything in it
+      const addBtn = panel.querySelector(".os26-needs-add"), err = panel.querySelector(".os26-needs-err");
+      const adds = () => picks.filter((x) => x.box.checked);
+      const paintBuy = () => { panel.querySelector(".os26-needs-buy-sum b").textContent = usd(c.machine + adds().reduce((n, x) => n + x.price * x.qty, 0)); };
+      panel.addEventListener("change", paintBuy);
+      paintBuy();
+      const machineForm = box.querySelector('product-form form[action*="/cart/add"]');
+      if (!machineForm || box.querySelector('product-form [type="submit"]')?.disabled) addBtn.closest(".os26-needs-buy").hidden = true; // sold out, or no form
+      addBtn.addEventListener("click", async () => {
+        addBtn.disabled = true;
+        err.hidden = true;
+        const label = addBtn.textContent;
+        addBtn.textContent = "Adding…";
+        try {
+          const items = adds().map((x) => ({ id: x.id, quantity: x.qty }));
+          if (items.length) {
+            const r = await fetch((window.Shopify?.routes?.root || "/") + "cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items }) });
+            if (!r.ok) throw new Error((await r.json().catch(() => ({}))).description || "");
+          }
+          sheet.close();
+          restore();
+          box.querySelector('product-form [type="submit"]').click();
+        } catch (x) {
+          err.textContent = "We couldn't add that to your cart. Try again, or ask us." + (x.message ? " (" + x.message + ")" : "");
+          err.hidden = false;
+        } finally { addBtn.disabled = false; addBtn.textContent = label; }
+      });
+      openPanel("What you need to run it", panel, "read");
+    } finally { btn.disabled = false; }
   });
 
   /* ---------- one block instead of two that repeat each other (the user, 12-17) ----------

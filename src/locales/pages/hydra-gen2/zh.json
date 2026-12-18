@@ -726,5 +726,14 @@
  "Will the work look pro?": "做出来够专业吗？",
  "Is it safe and reliable?": "安全可靠吗？",
  "Will it fit my workflow?": "适合我的工作流程吗？",
+ "Calculated at checkout": "结账时计算",
+ "Subtotal before freight": "小计（不含运费）",
+ "Your selected machine × {0}.": "你选的机器 × {0}。",
+ "Subtotal before freight (machine and required items)": "小计（机器和必需项，不含运费）",
+ "The chiller price didn't load. Close this and try again, or ask us.": "水冷机价格没有加载出来。请关闭后重试，或直接问我们。",
+ "Adds to your cart": "加入购物车的金额",
+ "Add to cart": "加入购物车",
+ "Adding…": "正在加入…",
+ "We couldn't add that to your cart. Try again, or ask us.": "没能加入购物车。请再试一次，或直接问我们。",
  "Tap to zoom in": "点击放大"
 }

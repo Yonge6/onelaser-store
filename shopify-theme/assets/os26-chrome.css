@@ -1,7 +1,7 @@
 /* Written by scripts/scope-chrome-css.mjs. Do not edit by hand. */
 #os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs { all: initial; display: block; }
 #os26-layer { display: contents; }
-:is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(*:not(svg, svg *, img, picture, source, video)), :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(*:not(svg *))::before, :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(*:not(svg *))::after { all: revert; }
+:is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(*:not(svg, svg *, img, picture, source, video, .appointo-modal-content, .appointo-modal-content *)), :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(*:not(svg *, .appointo-modal-content *))::before, :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(*:not(svg *, .appointo-modal-content *))::after { all: revert; }
 :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(img, video) { width: revert; height: revert; max-width: revert; object-fit: revert; object-position: revert; border-style: revert; vertical-align: revert; }
 :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) *::before, :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) *::after { box-sizing: content-box !important; }
 :is(#os26-header, #os26-footer, #os26-layer, #os26-compare, #os26-revs) :where(i, em, cite, var, dfn, address) { font-style: italic !important; }
