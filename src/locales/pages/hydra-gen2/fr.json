@@ -731,14 +731,6 @@
  "Your selected machine × {0}.": "La machine choisie × {0}.",
  "Subtotal before freight (machine and required items)": "Sous-total hors fret (machine et éléments obligatoires)",
  "The chiller price didn't load. Close this and try again, or ask us.": "Le prix du refroidisseur n'a pas pu se charger. Fermez et réessayez, ou contactez-nous.",
- "Adds to your cart": "Ajouté au panier",
- "Add to cart": "Ajouter au panier",
- "Adding…": "Ajout en cours…",
- "We couldn't add that to your cart. Try again, or ask us.": "Impossible de l'ajouter au panier. Réessayez ou contactez-nous.",
  "All": "Toutes",
- "We couldn't check your cart. Check it before trying again.": "Impossible de vérifier votre panier. Vérifiez-le avant de réessayer.",
- "We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.": "Impossible de confirmer l'ajout des pièces. Patientez un instant puis réessayez : seul ce qui manque sera ajouté.",
- "The machine or quantity on the page changed. Check it and try again.": "La machine ou la quantité sur la page a changé. Vérifiez puis réessayez.",
- "The chiller is sold out right now. Ask us when it will be back.": "Le refroidisseur est en rupture pour le moment. Demandez-nous quand il reviendra.",
  "Tap to zoom in": "Touchez pour agrandir"
 }

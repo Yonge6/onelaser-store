@@ -731,14 +731,6 @@
  "Your selected machine × {0}.": "La máquina elegida × {0}.",
  "Subtotal before freight (machine and required items)": "Subtotal sin envío (máquina y artículos obligatorios)",
  "The chiller price didn't load. Close this and try again, or ask us.": "No se pudo cargar el precio del enfriador. Cierra y vuelve a intentarlo, o pregúntanos.",
- "Adds to your cart": "Se añade al carrito",
- "Add to cart": "Agregar al carrito",
- "Adding…": "Agregando…",
- "We couldn't add that to your cart. Try again, or ask us.": "No pudimos agregarlo al carrito. Inténtalo de nuevo o pregúntanos.",
  "All": "Todas",
- "We couldn't check your cart. Check it before trying again.": "No pudimos revisar tu carrito. Revísalo antes de volver a intentarlo.",
- "We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.": "No pudimos confirmar que se agregaron las piezas. Espera un momento y vuelve a intentarlo: solo se agregará lo que falte.",
- "The machine or quantity on the page changed. Check it and try again.": "La máquina o la cantidad de la página cambió. Revísala y vuelve a intentarlo.",
- "The chiller is sold out right now. Ask us when it will be back.": "El enfriador está agotado por ahora. Pregúntanos cuándo volverá.",
  "Tap to zoom in": "Toca para ampliar"
 }
