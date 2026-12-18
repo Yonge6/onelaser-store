@@ -1432,6 +1432,8 @@ ul { list-style: none; }
 .irv-score em { font-style: normal; font-size: 14px; line-height: 20px; color: #76767f; }
 .irv-score:hover em { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
 .irv-row { gap: 24px; align-items: stretch; padding-bottom: 6px; padding-top: 4px; }
+.irv-note { max-width: 760px; margin: 12px 0 0; font-size: 18px; line-height: 26px; color: #76767f; }
+@media (max-width: 760px) { .irv-note { font-size: 16px; line-height: 24px; } }
 .irv-row figure { flex: none; width: 416px; scroll-snap-align: start; }
 .irv-row blockquote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
 .irv-head .ih-arrows { margin-left: auto; margin-bottom: 4px; } .irv-head .irv-score { margin-left: auto; } .irv-head .irv-score + .ih-arrows { margin-left: 0; }

@@ -288,6 +288,14 @@
   const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const priceShown = () => [...box.querySelectorAll('[id^="price-"] .price-item--last, [id^="price-"] .price__regular .price-item')].find(seen);
   const freightShown = () => box.querySelector(".ol-shipping-cost__value");
+  // the list itself: the store's prices, read when it opens (Hydra Gen2)
+  const PARTS_OF = {
+    chiller: "onelaser-industrial-chiller-for-hydra-laser-engraver",
+    filter: "filtrabox-micro",
+    rotary: "multi-function-rotary-axis-57-motor",
+    lightburn: "lightburn-software-pro-license-key",
+  };
+  const priceOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => (p ? p.price / 100 : null), () => null);
   const deliveryBox = box.querySelector(".ol-delivery");
   const hydraGen2 = /\/products\/hydra-\d+-gen-2/.test(location.pathname);
   if (deliveryBox && freightShown()) {
@@ -296,6 +304,7 @@
     total.innerHTML = '<p class="os26-total-head">Cost to get up and running</p>'
       + '<p class="os26-total-row"><span>Machine</span><b data-k="m"></b></p>'
       + '<p class="os26-total-row"><span>Freight shipping</span><b data-k="s"></b></p>'
+      + '<p class="os26-total-row" data-row="c" hidden><span>Water chiller (Hybrid)</span><b data-k="c"></b></p>'
       + '<p class="os26-total-row os26-total-sum"><span>Subtotal</span><b data-k="t"></b></p>'
       + '<p class="os26-total-note"><span>Tax is calculated at checkout.</span></p>';
     if (hydraGen2) {
@@ -305,7 +314,14 @@
       more.textContent = "See what you need to run it";
       total.querySelector(".os26-total-note").append(more);
     }
+    let chillerPrice = null; // read once from the store, only when a Hybrid is chosen
     const paint = () => {
+      const isHybrid = /hybrid/i.test(box.querySelector("variant-selects input:checked")?.value || "");
+      if (hydraGen2 && isHybrid && chillerPrice === null) {
+        chillerPrice = 0;
+        priceOf(PARTS_OF.chiller).then((n) => { chillerPrice = n || 0; paint(); });
+      }
+      const c = hydraGen2 && isHybrid ? chillerPrice || 0 : 0;
       const m = usdIn(priceShown());
       const sEl = freightShown();
       const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
@@ -314,21 +330,15 @@
       const put = (k, v) => { const b = total.querySelector('[data-k="' + k + '"]'); if (b.textContent !== v) b.textContent = v; };
       put("m", usd(m));
       put("s", s ? usd(s) : "Free");
-      put("t", usd(m + s));
+      total.querySelector('[data-row="c"]').hidden = !c;
+      if (c) put("c", usd(c));
+      put("t", usd(m + s + c));
     };
     deliveryBox.after(total);
     paint();
     const watch = new MutationObserver(() => requestAnimationFrame(paint));
     for (const el of [box.querySelector('[id^="price-"]'), deliveryBox]) if (el) watch.observe(el, { subtree: true, childList: true, characterData: true });
   }
-  // the list itself: the store's prices, read when it opens (Hydra Gen2)
-  const PARTS_OF = {
-    chiller: "onelaser-industrial-chiller-for-hydra-laser-engraver",
-    filter: "filtrabox-micro",
-    rotary: "multi-function-rotary-axis-57-motor",
-    lightburn: "lightburn-software-pro-license-key",
-  };
-  const priceOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => (p ? p.price / 100 : null), () => null);
   document.addEventListener("click", async (e) => {
     if (!e.target.closest(".os26-total-more") || sheet.open) return;
     const panel = document.createElement("div");
@@ -341,15 +351,16 @@
     const rows = [
       [picked || words($("h1", box)), "Your selected machine.", usd(machine), "Required"],
       hybrid
-        ? ["Cooling", "The glass CO₂ tube requires a water chiller. Ask us if your package includes one.", chiller ? usd(chiller) : "", "Hybrid only"]
+        ? ["Cooling", "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", chiller ? usd(chiller) : "", "Required"]
         : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in"],
-      ["Ventilation", "Vent fumes outdoors, or filter them indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Choose one"],
+      ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included"],
+      ["Indoor filtration", "Can't vent outdoors? Filter fumes indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Optional"],
       ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary) : "", "Optional"],
       ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn) : "", "Optional"],
       ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", freight ? usd(freight) : "Free", "Required"],
     ];
     panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
-      + '<p class="os26-needs-sum"><span>Subtotal (machine + freight)</span><b></b></p><p class="os26-needs-note">Ventilation, a water chiller for the Hybrid, and optional items cost extra. Tax is calculated at checkout.</p>';
+      + '<p class="os26-needs-sum"><span>Subtotal (machine, required items and freight)</span><b></b></p><p class="os26-needs-note">Optional items cost extra. Tax is calculated at checkout.</p>';
     const ul = panel.querySelector("ul");
     for (const [title, text, price, tag] of rows) {
       const li = document.createElement("li");
@@ -362,7 +373,7 @@
       em.dataset.tag = tag.toLowerCase().replace(/\s+/g, "-");
       ul.append(li);
     }
-    panel.querySelector(".os26-needs-sum b").textContent = usd(machine + freight);
+    panel.querySelector(".os26-needs-sum b").textContent = usd(machine + freight + (hybrid ? chiller || 0 : 0));
     openPanel("What you need to run it", panel, "read");
   });
 

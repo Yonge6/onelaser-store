@@ -776,11 +776,55 @@ function QuoteReel() {
   );
 }
 
+/* "What owners say": the score of the owners' reviews, the rotating featured quote and the row of reviews (Judge.me
+   homeReviews and Trustpilot, word for word). On the home page, and on a machine page that has no reviews of its own
+   yet (src/components/PdpReviews.jsx), where `note` says so above the reviews. `onScore` opens the reviews dialog; without
+   it the score is plain text. */
+export function OwnerReviews({ onScore, note }) {
+  const rv = useDragScroll();
+  const rvSlide = (dir) => rv.current?.scrollBy({ left: dir * rv.current.clientWidth * 0.8, behavior: "smooth" });
+  const score = (
+    <>
+      <span className="irv-stars" aria-hidden="true">★★★★★</span>
+      <b>{homeReviews.average}</b>
+      <em>{t("out of 5")} · {homeReviews.count} {t("machine reviews")}</em>
+    </>
+  );
+  return (
+    <section className="ih-block irv iowners">
+      <div className="ih-wrap">
+        <p className="ist-kicker">{t("Real owner reviews")}</p>
+        <div className="irv-head">
+          <h2 className="ih-h2">{t("What owners say.")}</h2>
+          {/* 4.92 is the Judge.me owner average, so it opens the dialog about those reviews (same number); Trustpilot is a
+              separate source with its own score and is labelled as such below and inside that dialog. */}
+          {onScore ? <button type="button" className="irv-score" onClick={onScore}>{score}</button> : <p className="irv-score">{score}</p>}
+        </div>
+        {note && <p className="irv-note">{note}</p>}
+        <QuoteReel />
+        <div className="ih-arrows irv-arrows">
+          <button type="button" aria-label={t("Previous")} onClick={() => rvSlide(-1)}><Icon name="chevron" size={16} /></button>
+          <button type="button" aria-label={t("Next")} onClick={() => rvSlide(1)}><Icon name="chevron" size={16} /></button>
+        </div>
+      </div>
+      <div className="ih-scroller irv-row" ref={rv}>
+          {/* reviews already shown in the big quote above are marked "irv-dup": hidden on wide screens, shown on phones,
+              where the big quote is left out */}
+          {[...homeReviews.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))].map((r) => (
+            <figure key={r.product + r.name} className={QUOTES.some((x) => x.name === r.name) ? "irv-dup" : undefined}>
+              <span className="irv-stars" aria-label={`${r.rating || 5} / 5`}>{"★".repeat(r.rating || 5)}</span>
+              <blockquote>“{r.text}”</blockquote>
+              <figcaption><b>{r.name}</b><span>{r.product} · {r.date}</span></figcaption>
+            </figure>
+          ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [reviewsOpen, setReviewsOpen] = useState(false);
   const [dlg, setDlg] = useState(null); // promise / next-step dialogs, so the visitor stays on the home page
-  const rv = useDragScroll();
-  const rvSlide = (dir) => rv.current?.scrollBy({ left: dir * rv.current.clientWidth * 0.8, behavior: "smooth" });
   const toFinder = () => {
     window.dispatchEvent(new Event("onelaser:finder")); // switches the product tabs back to a machine tab
     setTimeout(() => document.querySelector(".fx")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
@@ -798,40 +842,10 @@ export default function Home() {
 
       <OwnerReel />
 
-      {/* Owners: real words on top, what they make below */}
-      <section className="ih-block irv iowners">
-        <div className="ih-wrap">
-          <p className="ist-kicker">{t("Real owner reviews")}</p>
-          <div className="irv-head">
-            <h2 className="ih-h2">{t("What owners say.")}</h2>
-            {/* 4.92 is the Judge.me owner average, so it opens the dialog about those reviews (same number); Trustpilot is a
-                separate source with its own score and is labelled as such below and inside that dialog. */}
-            <button type="button" className="irv-score" onClick={() => setDlg("reviews")}>
-              <span className="irv-stars" aria-hidden="true">★★★★★</span>
-              <b>{homeReviews.average}</b>
-              <em>{t("out of 5")} · {homeReviews.count} {t("machine reviews")}</em>
-            </button>
-          </div>
-          <QuoteReel />
-          <div className="ih-arrows irv-arrows">
-            <button type="button" aria-label={t("Previous")} onClick={() => rvSlide(-1)}><Icon name="chevron" size={16} /></button>
-            <button type="button" aria-label={t("Next")} onClick={() => rvSlide(1)}><Icon name="chevron" size={16} /></button>
-          </div>
-        </div>
-        <div className="ih-scroller irv-row" ref={rv}>
-            {/* reviews already shown in the big quote above are marked "irv-dup": hidden on wide screens, shown on phones,
-                where the big quote is left out */}
-            {[...homeReviews.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))].map((r) => (
-              <figure key={r.product + r.name} className={QUOTES.some((x) => x.name === r.name) ? "irv-dup" : undefined}>
-                <span className="irv-stars" aria-label={`${r.rating || 5} / 5`}>{"★".repeat(r.rating || 5)}</span>
-                <blockquote>“{r.text}”</blockquote>
-                <figcaption><b>{r.name}</b><span>{r.product} · {r.date}</span></figcaption>
-              </figure>
-            ))}
-        </div>
-        {/* Trustpilot dialog: still reachable from the owner-reviews dialog's Trustpilot button */}
-        {reviewsOpen && <ReviewsDialog onClose={() => setReviewsOpen(false)} />}
-      </section>
+      {/* Owners: real words on top, what they make below (OwnerReviews, also on machine pages without reviews) */}
+      <OwnerReviews onScore={() => setDlg("reviews")} />
+      {/* Trustpilot dialog: still reachable from the owner-reviews dialog's Trustpilot button */}
+      {reviewsOpen && <ReviewsDialog onClose={() => setReviewsOpen(false)} />}
 
       {/* Next step: talk to a specialist. The live store's closing block, redrawn: why on the left, how on the right.
           Booking opens the time picker over the page (popupLink); the phone number is the other way in. */}
