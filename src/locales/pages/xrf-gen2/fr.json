@@ -633,5 +633,6 @@
  "Product image": "Image du produit",
  "Quantity": "Quantité",
  "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "Prenez {0} jours entiers pour découvrir votre XRF. S’il ne vous convient pas, contactez-nous. Nous vous aiderons à le retourner simplement, sans souci. Nous préférons que vous trouviez la machine idéale plutôt que de garder un modèle qui ne vous convient pas. (Les retours qui ne sont pas dus à un dommage ou à un défaut entraînent des frais de restockage de {1} % ; les frais d’expédition aller et retour ne sont pas remboursés.)",
- "{0}-Day Returns.": "Retours sous {0} jours."
+ "{0}-Day Returns.": "Retours sous {0} jours.",
+ "Lifetime support · ({0}) {1}-{2}": "Assistance à vie · ({0}) {1}-{2}"
 }

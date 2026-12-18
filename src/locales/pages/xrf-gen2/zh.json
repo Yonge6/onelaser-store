@@ -633,5 +633,6 @@
  "Product image": "商品图片",
  "Quantity": "数量",
  "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "你有整整 {0} 天可以了解 XRF。如果觉得不合适，联系我们即可。我们会帮你轻松退回，不必有顾虑。我们希望你找到最适合的机器，而不是留下不合适的机器。（非质量问题退货收取 {1}% 的重新入库费，原运费和退货运费不退。）",
- "{0}-Day Returns.": "{0} 天退货。"
+ "{0}-Day Returns.": "{0} 天退货。",
+ "Lifetime support · ({0}) {1}-{2}": "终身支持 · ({0}) {1}-{2}"
 }

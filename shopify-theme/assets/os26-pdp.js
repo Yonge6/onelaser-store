@@ -280,6 +280,57 @@
     else if (/\/pages\/contact-us/.test(href)) asHelp(a, words(a));
     else if (/^https?:/.test(href) && !href.includes(location.hostname)) asFrame(a, words(a)); // the brochure form, another site
   }
+  /* ---------- one block instead of two that repeat each other (the user, 12-17) ----------
+     The team's four lines under the pictures (call, brochure, support, warranty) and the buy box's three lines
+     (returns, warranty, support) become one block: the two things to do as buttons, the three promises as cards.
+     Under the pictures on a computer; on a phone, where the pictures have no room for it, under the buttons. */
+  const tileList = document.querySelector("media-gallery .icontext__list");
+  const rowList = document.querySelector(".os26-pdp .os26-pdp-rows");
+  if (tileList && rowList) {
+    const tileLink = (re) => [...tileList.querySelectorAll(".icontext__item a[href]")].find((a) => re.test(a.getAttribute("href")));
+    const rowLink = (re) => [...rowList.querySelectorAll("a.os26-pdp-row")].find((a) => re.test(a.getAttribute("href")));
+    const own = (el) => [...(el?.childNodes || [])].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join(" ").replace(/\s+/g, " ").trim();
+    const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    const block = document.createElement("div");
+    block.className = "os26-assure";
+    const acts = document.createElement("div");
+    acts.className = "os26-assure-acts";
+    const act = (a, cls, icon) => {
+      if (!a) return;
+      const b = a.cloneNode(false); // keeps what it opens (booking popup, brochure form)
+      b.className = `os26-assure-btn ${cls}`;
+      b.removeAttribute("title");
+      b.innerHTML = `${svg(icon)}<span></span>`;
+      b.querySelector("span").textContent = words(a);
+      acts.append(b);
+    };
+    act(tileLink(/sales-consultation/), "os26-assure-btn--main", "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2");
+    act(tileLink(/pipedrive|brochure/), "", "M12 4v11m0 0-4-4m4 4 4-4M5 19h14");
+    const list = document.createElement("div");
+    list.className = "os26-assure-list";
+    const card = (a, title, sub) => {
+      if (!a) return;
+      const c = a.cloneNode(false); // keeps its popup (policy text, warranty page, support card)
+      c.className = "os26-assure-item";
+      c.innerHTML = '<span class="os26-assure-ic"></span><b></b><small></small>';
+      const icon = a.querySelector("svg:not(.os26-pdp-go)");
+      if (icon) c.firstChild.append(icon.cloneNode(true));
+      c.querySelector("b").textContent = title;
+      c.querySelector("small").textContent = sub;
+      list.append(c);
+    };
+    const returns = rowLink(/refund-policy/), warranty = rowLink(/warranty/), support = rowLink(/contact-us/);
+    card(returns, own(returns?.querySelector("span")), words(returns?.querySelector("small")));
+    card(warranty, words(tileLink(/warranty/)) || own(warranty?.querySelector("span")), words(warranty?.querySelector("small")));
+    card(support, own(support?.querySelector("span")), "Lifetime support · (626) 800-4130");
+    block.append(acts, list);
+    const phone = matchMedia("(max-width: 749px)");
+    const place = () => (phone.matches ? rowList.before(block) : tileList.before(block));
+    place();
+    phone.addEventListener("change", place);
+    document.documentElement.classList.add("os26-assured");
+  }
+
   // the guarantee cards: a short line on the page (the template), the official page's words in the popup
   for (const card of document.querySelectorAll("#FAQS .feature-card-inner")) {
     const title = words(card.querySelector(".feature-card-title"));

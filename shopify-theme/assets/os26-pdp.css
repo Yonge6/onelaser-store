@@ -84,7 +84,7 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-pdp .product-form__buttons quantity-input.quantity { min-height: 54px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; overflow: hidden; }
 .os26-pdp .product-form__buttons quantity-input.quantity::before, .os26-pdp .product-form__buttons quantity-input.quantity::after { display: none; }
 .os26-pdp .product-form__buttons .quantity__input { font-size: 16px !important; font-weight: 700; color: var(--pdp-ink); }
-.os26-pdp .product-form__submit.button--primary { min-height: 54px; margin: 0; border-radius: 999px !important; background: var(--pdp-brand) !important; font-size: 16px !important; font-weight: 600; }
+.os26-pdp .product-form__submit.button--primary { width: 100% !important; max-width: none; min-height: 54px; margin: 0; border-radius: 999px !important; background: var(--pdp-brand) !important; font-size: 16px !important; font-weight: 600; }
 .os26-pdp .product-form__submit.button--primary:hover { background: #d92d0d !important; }
 .os26-pdp .product-form__buttons .shopify-payment-button { margin-top: 10px; }
 .os26-pdp shopify-accelerated-checkout { --shopify-accelerated-checkout-button-block-size: 54px; --shopify-accelerated-checkout-button-border-radius: 10px; --shopify-accelerated-checkout-inline-alignment: center; }
@@ -172,6 +172,26 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-card-more::before { content: "› "; float: right; margin-left: 4px; }
 
 /* the pictures and the four lines under them, as in the design draft (yonge6.github.io/hydra-gen2-listing) */
+/* the call, the brochure and the three promises in one block (src/shopify/pdp.js): the repeated lines are hidden */
+html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os26-pdp-rows, html.os26-assured .os26-pdp .ol-mobile-product-actions { display: none !important; }
+.os26-assure { display: grid; gap: 12px; margin-top: 20px; }
+.os26-pdp .product__info-container > .os26-assure { order: 13; margin-top: 16px; }
+.os26-assure-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.os26-assure-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--pdp-ink); border-radius: 999px; background: #fff; color: var(--pdp-ink) !important; font: 600 16px/24px Poppins, sans-serif !important; text-decoration: none !important; transition: background-color .15s, color .15s; }
+.os26-assure-btn svg { flex: none; width: 20px; height: 20px; }
+.os26-assure-btn:hover { background: #f5f5f7; }
+.os26-assure-btn--main { background: var(--pdp-ink); color: #fff !important; }
+.os26-assure-btn--main:hover { background: #2c2c30; }
+.os26-assure-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.os26-assure-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px; border: 1px solid transparent; border-radius: 16px; background: #f5f5f7; color: var(--pdp-ink) !important; text-decoration: none !important; transition: background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+.os26-assure-item:hover { border-color: #d2d2d7; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .07); transform: translateY(-2px); }
+.os26-assure-ic { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: #eef7fd; color: #0b7fc0; }
+.os26-assure-ic svg { width: 20px; height: 20px; }
+.os26-assure-item b { font: 600 14px/20px Poppins, sans-serif; }
+.os26-assure-item small { font: 400 12px/16px Poppins, sans-serif; color: var(--pdp-soft); }
+.os26-assure :is(a):focus { outline: none; }
+.os26-assure :is(a):focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
+
 /* a tap on the big picture: full screen */
 .os26-zoom-in { cursor: zoom-in; }
 .os26-media-zoom { position: absolute; z-index: 3; right: 18px; bottom: 18px; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(17, 17, 17, .14); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--pdp-ink); opacity: .72; pointer-events: none; transition: opacity .18s, transform .18s; }
@@ -361,7 +381,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-pdp .product__info-container .price-block-right s.price-item { font-size: 18px !important; line-height: 32px !important; }
   .os26-pdp .ol-options__finance { padding-top: 12px; }
   .os26-pdp .ol-options__payment-summary { font-size: 16px !important; line-height: 24px !important; }
-  .os26-pdp .product__info-container > .feature-description-wrapper { order: 11; margin-top: 18px; }
+  .os26-pdp .product__info-container > .feature-description-wrapper { order: 12; margin-top: 18px; }
   .os26-pdp .product-form__input--pill label, .os26-pdp variant-selects label { min-height: 0; }
 
   /* the size picker stays at the top of the page instead of following the reader */
@@ -416,6 +436,13 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-line > li { flex: none; }
 
   .os26-media-count, .os26-media-arrow { display: none; }
+  .os26-assure-list { grid-template-columns: 1fr; gap: 8px; }
+  .os26-assure-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 12px 14px; }
+  .os26-assure-ic { grid-row: 1 / 3; margin: 0; }
+  .os26-assure-item:hover { transform: none; }
+  .os26-assure-btn { gap: 6px; min-height: 44px; padding: 0 10px; font-size: 14px !important; line-height: 20px !important; white-space: nowrap; }
+  .os26-assure-btn { padding: 0 8px; }
+  .os26-assure-btn svg { display: none; }
   .os26-answer { padding: 20px 16px 4px; }
   .os26-answer-lead { font-size: 16px; line-height: 24px; }
   .os26-answer-facts li { padding: 4px 12px; font-size: 12px; line-height: 16px; }
