@@ -67,12 +67,15 @@
     sec.after(more);
     return true;
   };
-  function open(title, sections, part, card) {
+  /* Each popup has the size of what it shows (the user, 12-17: "popups are rough, they must fit the page"): the
+     page's own sections wide, a policy or story at reading width, the support choices as a small card, a form tall. */
+  function open(title, sections, part, card, size = "") {
     const list = sections.filter(Boolean);
     if (!list.length) return false;
     if (sheet.open) sheet.close();
     restore();
     $("#os26-sheet-title", sheet).textContent = title;
+    sheet.dataset.size = size;
     const head = answer(card);
     if (head) body.append(head);
     // a section of the page goes back to its place on close; a popup's own content (not on the page yet) is just shown
@@ -225,8 +228,8 @@
       return document.importNode(part, true);
     });
   };
-  const openPanel = (title, panel) => {
-    if (!open(title, [panel])) return panel.remove(), false;
+  const openPanel = (title, panel, size) => {
+    if (!open(title, [panel], null, null, size)) return panel.remove(), false;
     return true;
   };
   document.addEventListener("click", (e) => {
@@ -239,13 +242,13 @@
       if (!tpl) return;
       panel.append(tpl.content.cloneNode(true));
     } else {
-      panel.innerHTML = '<p class="os26-doc-wait">Loading…</p>';
+      panel.innerHTML = '<div class="os26-doc-wait" role="status" aria-label="Loading…"><i></i><i></i><i></i><i></i><i></i></div>';
       readPage(row.href, row.dataset.os26Doc).then(
         (part) => panel.replaceChildren(part, more(row)),
         () => { if (sheet.open) location.href = row.href; } // the page could not be read: go to it instead
       );
     }
-    if (openPanel(row.dataset.os26Title, panel)) e.preventDefault();
+    if (openPanel(row.dataset.os26Title, panel, row.hasAttribute("data-os26-help") ? "compact" : "read")) e.preventDefault();
   });
   const more = (row) => {
     const a = document.createElement("a");
@@ -314,7 +317,7 @@
     out.rel = "noopener";
     out.textContent = "Open the form in a new tab";
     panel.append(frame, out);
-    if (openPanel(a.dataset.os26Title, panel)) e.preventDefault();
+    if (openPanel(a.dataset.os26Title, panel, "form")) e.preventDefault();
   });
 
   /* ---------- popups open with their content already there (the user, 12-17: "all popups load slowly") ----------
