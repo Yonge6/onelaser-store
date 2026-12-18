@@ -295,7 +295,7 @@
     rotary: "multi-function-rotary-axis-57-motor",
     lightburn: "lightburn-software-pro-license-key",
   };
-  // a part's price and the variant to put in the cart (the first one in stock; none when it is sold out)
+  // a part's price, and whether it can be bought now (id: the first variant in stock; none when it is sold out)
   const infoOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => {
     if (!p) return null;
     const v = (p.variants || []).find((x) => x.available);
@@ -408,7 +408,7 @@
       const rows = [
         [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required"],
         c.hybrid
-          ? ["Cooling", "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required"]
+          ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required"]
           : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in"],
         ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included"],
         ["Indoor filtration", "Can't vent outdoors? Filter fumes indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Optional"],
