@@ -130,9 +130,10 @@ if (!/dataset\.os26En \|\| el\.textContent/.test(read("src/shopify/pdp.js")) || 
 // .os26-fold is the older pages' folded spec table (first rows, then a button); a popup must never hide or unfold it
 if (/\.os26-fold\s*\{[^}]*display:\s*none/.test(css) || /classList\.(add|remove)\("os26-fold"\)[\s\S]{0,40}sib|querySelectorAll\("\.os26-fold"\)/.test(read("src/shopify/pdp.js")))
   fails.push("a popup uses .os26-fold, the older pages' spec-table fold: give the popup's own folding its own class (os26-part-off)");
-// one type for every section, as on the home page (the user, 12-17): section titles 48px (phone 32px), intros 16px
-if (!/\.tech-showcase__title, \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title\) \{ font-size: 48px !important/.test(css))
-  fails.push("pdp.css: every section title of a machine page takes the home page's 48px (32px on a phone): keep the shared title rule");
+// one type for every section, as on the new home page (?view=os26; the user, 12-17): section titles 40px semibold
+// (phone 24px), intros 18px (phone 16px)
+if (!/\.tech-showcase__title, \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title\) \{ font-size: 40px !important; line-height: 48px !important; font-weight: 600/.test(css))
+  fails.push("pdp.css: every section title of a machine page takes the new home page's 40px semibold (24px on a phone): keep the shared title rule");
 if (!/--pdp-accent: #38bdf8/.test(css) || !/\.os26-hl-claim \{[^}]*color: var\(--pdp-accent\)/.test(css)) fails.push("pdp.css: the core tiles' claim (.os26-hl-claim) must use the secondary blue, --pdp-accent: #38bdf8");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");
 if (!css.includes(".official-package__monthly")) fails.push("pdp.css no longer hides the monthly price without interest (.official-package__monthly)");
