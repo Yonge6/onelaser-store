@@ -312,6 +312,26 @@
   const pickVariant = (variants, picked, formId) => (variants || []).find((x) => picked.length && picked.length === (x.options || []).length && picked.every((p, i) => x.options[i] === p))
     || (picked.length ? null : (variants || []).find((x) => String(x.id) === String(formId))) || null;
   const stillToAdd = (want, before, now) => want.map((w) => ({ id: w.id, quantity: w.qty - Math.max(0, (now[w.id] || 0) - (before[w.id] || 0)) })).filter((x) => x.quantity > 0);
+  /* The cart before an unfinished purchase, kept per item: an item already counted keeps its first "before" when the
+     buyer ticks something else and tries again (or reloads the page), a new item is counted from the cart now. */
+  const mergeBefore = (before, ids, now) => { const b = { ...(before || {}) }; for (const id of ids) if (!(id in b)) b[id] = now[id] || 0; return b; };
+  /* One try of a purchase. io: before (kept from an unfinished try, or null), cart() -> { variantId: qty } or null,
+     addParts(items) -> "ok" | "unknown" | "failed", buyMachine(qty) -> true when the page's own button was pressed for
+     exactly qty machines, save(before or null). Answers what happened; nothing is sent when the cart cannot be read. */
+  const runPurchase = async (plan, io) => {
+    const now = await io.cart();
+    if (!now) return "no-cart";
+    const before = mergeBefore(io.before, [plan.machine.id, ...plan.parts.map((p) => p.id)], now);
+    io.save(before);
+    const parts = stillToAdd(plan.parts, before, now);
+    if (parts.length) {
+      const r = await io.addParts(parts);
+      if (r !== "ok") return r;
+    }
+    const machine = stillToAdd([plan.machine], before, now)[0]?.quantity || 0;
+    if (!machine) { io.save(null); return "done"; }
+    return (await io.buyMachine(machine)) ? "machine" : "page-changed";
+  };
   /* </cart-math> */
   const deliveryBox = box.querySelector(".ol-delivery");
   const hydraGen2 = /\/products\/hydra-\d+-gen-2/.test(location.pathname);
@@ -324,7 +344,11 @@
   const quantity = () => Math.max(1, parseInt(box.querySelector('input[name="quantity"]')?.value, 10) || 1);
   let product = null; // the store's own record of this product: variants with id, title and price
   const productOnce = (() => { let p; return () => (p ||= fetch(location.pathname.replace(/\/$/, "") + ".js").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { product = j; if (!j) p = null; return j; })); })();
-  let needsBuy = null; // a purchase started from the "what you need" list: { sig, before }, until the cart shows it all
+  // the cart before a purchase started from the "what you need" list, until the cart shows all of it; kept in the tab
+  // so a reload and a new try still add only what is missing
+  const BEFORE_KEY = "os26-needs-before:" + location.pathname;
+  const needsBefore = () => { try { const k = JSON.parse(sessionStorage.getItem(BEFORE_KEY) || "null"); return k && Date.now() - k.at < 36e5 ? k.before : null; } catch { return null; } };
+  const keepBefore = (before) => { try { if (before) sessionStorage.setItem(BEFORE_KEY, JSON.stringify({ before, at: Date.now() })); else sessionStorage.removeItem(BEFORE_KEY); } catch { /* private mode: kept for this page only */ } };
   const known = {}; // part handle -> price, once the store gave it
   const asking = {};
   const tries = {};
@@ -443,7 +467,7 @@
           li.querySelector(".os26-needs-tick").append(box2);
           if (!buy.machine) picks.push({ ...buy, box: box2 });
           li.classList.add("os26-needs-can");
-          li.addEventListener("click", (ev) => { if (!buy.machine && ev.target !== box2 && !ev.target.closest("a")) { box2.checked = !box2.checked; box2.dispatchEvent(new Event("change", { bubbles: true })); } });
+          li.addEventListener("click", (ev) => { if (!buy.machine && !box2.disabled && ev.target !== box2 && !ev.target.closest("a")) { box2.checked = !box2.checked; box2.dispatchEvent(new Event("change", { bubbles: true })); } });
         }
         li.querySelector(".os26-needs-what b").textContent = title;
         li.querySelector(".os26-needs-what small").textContent = text;
@@ -479,65 +503,74 @@
         err.lastChild.textContent = detail;
         err.hidden = false;
       };
-      if (noChiller) { addBtn.disabled = true; say("The chiller price didn't load. Close this and try again, or ask us."); }
+      if (noChiller) { addBtn.disabled = true; say(chillerInfo ? "The chiller is sold out right now. Ask us when it will be back." : "The chiller price didn't load. Close this and try again, or ask us."); }
       const root = window.Shopify?.routes?.root || "/";
-      const cartNow = () => fetch(root + "cart.js", { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+      // every request gives up after 10 s, so the popup never stays locked
+      const fetchT = (url, opts = {}) => { const ac = new AbortController(); const id = setTimeout(() => ac.abort(), 10000); return fetch(url, { ...opts, signal: ac.signal }).finally(() => clearTimeout(id)); };
+      const cartNow = () => fetchT(root + "cart.js", { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((j) => {
         if (!j) return null;
         const n = {};
         for (const l of j.items || []) n[l.variant_id] = (n[l.variant_id] || 0) + l.quantity;
         return n;
       }, () => null);
+      const lock = (on) => {
+        if (on) sheet.dataset.os26Busy = "1"; else delete sheet.dataset.os26Busy;
+        panel.classList.toggle("os26-needs-busy", on);
+        for (const x of picks) x.box.disabled = on; // what is being bought cannot change while it is added
+      };
       addBtn.addEventListener("click", async () => {
         if (sheet.dataset.os26Busy || noChiller) return;
-        // what was confirmed here, fixed now: machine, quantity and parts cannot change while it is added
+        // what was confirmed here, fixed now
         const plan = { machine: { id: c.id, qty: c.qty }, parts: adds().map((x) => ({ id: x.id, qty: x.qty })) };
-        const sig = JSON.stringify(plan);
-        sheet.dataset.os26Busy = "1"; // the popup stays open and the page behind it stays as it is
+        lock(true);
         addBtn.disabled = true;
         err.hidden = true;
         const label = addBtn.textContent;
         addBtn.textContent = "Adding…";
         let leave = false;
         try {
-          // the same purchase tried again continues where it stopped: only what the cart does not show yet is added
-          if (!needsBuy || needsBuy.sig !== sig) {
-            const before = await cartNow();
-            if (!before) { say("We couldn't check your cart. Check it before trying again."); return; }
-            needsBuy = { sig, before };
+          const r = await runPurchase(plan, {
+            before: needsBefore(),
+            cart: cartNow,
+            save: keepBefore,
+            addParts: async (items) => {
+              let res = null;
+              try { res = await fetchT(root + "cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items }) }); } catch { res = null; }
+              if (!res || res.status >= 500) return "unknown";
+              if (!res.ok) { say("We couldn't add that to your cart. Try again, or ask us.", (await res.json().catch(() => ({}))).description || ""); return "failed"; }
+              return "ok";
+            },
+            // the machine through the page's own button (the store's gift offer, the cart drawer): only the variant
+            // confirmed here, and only as many as the cart is still missing
+            buyMachine: async (qty) => {
+              const form = box.querySelector('product-form form[action*="/cart/add"]');
+              if (String(form?.querySelector('input[name="id"]')?.value) !== String(plan.machine.id) || !canBuy()) return false;
+              const q = box.querySelector('input[name="quantity"]');
+              if (quantity() !== qty) {
+                if (!q) return false;
+                q.value = String(qty);
+                q.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+              if (quantity() !== qty) return false;
+              leave = true;
+              lock(false);
+              sheet.close();
+              restore();
+              buyButton().click();
+              // done once the cart shows the machines; until then a new try adds only what is missing
+              setTimeout(async () => { const after = await cartNow(); const b = needsBefore(); if (after && b && !stillToAdd([plan.machine], b, after).length) keepBefore(null); }, 4000);
+              return true;
+            },
+          });
+          if (r === "done") { leave = true; location.assign(root + "cart"); }
+          else if (r === "no-cart") say("We couldn't check your cart. Check it before trying again.");
+          else if (r === "unknown") {
+            say("We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.");
+            await new Promise((ok) => setTimeout(ok, 5000)); // a late answer lands before the next try reads the cart
           }
-          const now = await cartNow();
-          if (!now) { say("We couldn't check your cart. Check it before trying again."); return; }
-          const parts = stillToAdd(plan.parts, needsBuy.before, now);
-          if (parts.length) {
-            let r = null;
-            try { r = await fetch(root + "cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: parts }) }); } catch { r = null; }
-            if (!r || r.status >= 500) {
-              // no answer: it may still have gone in. The next try reads the cart first and adds only what is missing.
-              say("We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.");
-              await new Promise((ok) => setTimeout(ok, 3000));
-              return;
-            }
-            if (!r.ok) { say("We couldn't add that to your cart. Try again, or ask us.", (await r.json().catch(() => ({}))).description || ""); return; }
-          }
-          if (!stillToAdd([plan.machine], needsBuy.before, now).length) { needsBuy = null; leave = true; location.assign(root + "cart"); return; }
-          // the machine through the page's own button (the store's gift offer, the cart drawer), only if the page still
-          // holds what was confirmed here
-          const form = box.querySelector('product-form form[action*="/cart/add"]');
-          if (String(form?.querySelector('input[name="id"]')?.value) !== String(plan.machine.id) || quantity() !== plan.machine.qty || !canBuy()) {
-            say("The machine or quantity on the page changed. Check it and try again.");
-            return;
-          }
-          leave = true;
-          delete sheet.dataset.os26Busy;
-          sheet.close();
-          restore();
-          buyButton().click();
-          // done once the cart shows the machine; until then a new try adds only what is missing
-          const mine = needsBuy;
-          setTimeout(async () => { const after = await cartNow(); if (after && needsBuy === mine && !stillToAdd([plan.machine], mine.before, after).length) needsBuy = null; }, 4000);
+          else if (r === "page-changed") say("The machine or quantity on the page changed. Check it and try again.");
         } finally {
-          delete sheet.dataset.os26Busy;
-          if (!leave) { addBtn.disabled = false; addBtn.textContent = label; }
+          if (!leave) { lock(false); addBtn.disabled = false; addBtn.textContent = label; }
         }
       });
       openPanel("What you need to run it", panel, "read");

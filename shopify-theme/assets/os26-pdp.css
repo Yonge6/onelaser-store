@@ -248,6 +248,7 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-needs-list { margin: 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--pdp-line); }
 .os26-needs-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start; gap: 16px; margin: 0 !important; padding: 16px 0; border-bottom: 1px solid var(--pdp-line); }
 .os26-needs-list li.os26-needs-can { cursor: pointer; }
+.os26-needs-busy .os26-needs-list li.os26-needs-can { cursor: progress; }
 .os26-needs-tick { padding-top: 2px; }
 .os26-needs-tick input { width: 20px; height: 20px; margin: 0; accent-color: var(--pdp-ink); cursor: pointer; }
 .os26-needs-tick input:disabled { cursor: default; opacity: 1; }
