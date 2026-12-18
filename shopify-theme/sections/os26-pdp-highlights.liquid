@@ -12,6 +12,11 @@
   with its claim, title and line; "Details" opens its sections like any card. A tile may play a video of the shop
   (setting "video", a link to the shop's own file) over its picture once it scrolls into view. The other cards then go
   in a second section of this type.
+  A core tile may carry its proof (settings "proof", "proof_by", "proof_video"): an owner's own words, word for word from
+  a real review (scripts/check-pdp.mjs holds them to src/data/site.js), or one of the page's test videos, named by its
+  YouTube id; a tap plays that video in the team's own player, or goes to the owner reviews.
+  Cards may be sorted into a few buyer questions (setting "group"): the section then shows one question at a time, with
+  a tab for each, in the order the cards come (src/shopify/pdp.js; without the script every card shows).
   In the theme editor every section shows in its place and can be edited as before.
 {% enddoc %}
 {%- comment -%} Same condition as the styles and script in snippets/os26-chrome.liquid: without them the sections show as before. {%- endcomment -%}
@@ -40,6 +45,18 @@
     endif
   endfor
 -%}
+{%- liquid
+  assign groups = ''
+  for block in section.blocks
+    if block.settings.group != blank
+      assign g = '|' | append: block.settings.group | append: '|'
+      unless groups contains g
+        assign groups = groups | append: g
+      endunless
+    endif
+  endfor
+  assign groups = groups | split: '||' | join: '|' | remove_first: '|' | split: '|'
+-%}
 {%- capture go -%}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
 {%- comment -%} The spot for the store reviews on a machine page with none of its own (src/components/PdpReviews.jsx,
   mounted by src/shopify/entry.jsx, which moves it after the videos). Once per page: not in the second section. {%- endcomment -%}
@@ -53,6 +70,11 @@
       {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}
     </div>
     {%- endif -%}
+    {%- if groups.size > 1 -%}
+    <div class="os26-hl-tabs" role="tablist" hidden>
+      {%- for g in groups -%}{%- if g != blank -%}<button type="button" role="tab" data-os26-group="{{ g | escape }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ g | escape }}</button>{%- endif -%}{%- endfor -%}
+    </div>
+    {%- endif -%}
     {%- assign tiers = 'core,top,,line' | split: ',' -%}
     {%- for tier in tiers -%}
       {%- capture cards -%}
@@ -60,7 +82,7 @@
           {%- assign size = block.settings.size | default: '' -%}
           {%- if size == 'card' %}{% assign size = '' %}{% endif -%}
           {%- if size != tier %}{% continue %}{% endif -%}
-          <li {{ block.shopify_attributes }}>
+          <li {{ block.shopify_attributes }}{% if block.settings.group != blank %} data-os26-group="{{ block.settings.group | escape }}"{% endif %}>
             <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}{% if block.settings.lead != blank %} data-os26-lead="{{ block.settings.lead | escape }}"{% endif %}{% if block.settings.facts != blank %} data-os26-facts="{{ block.settings.facts | escape }}"{% endif %}>
               {%- if tier == 'line' -%}
                 <span>{{ block.settings.title | escape }}</span>{{ go }}
@@ -95,6 +117,13 @@
                 </span>
               {%- endif -%}
             </button>
+            {%- if tier == 'core' and block.settings.proof != blank -%}
+              {%- if block.settings.proof_video != blank -%}
+                <button type="button" class="os26-hl-proof" data-os26-proof-video="{{ block.settings.proof_video | escape }}"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span><b>{{ block.settings.proof | escape }}</b> <small>{{ block.settings.proof_by | escape }}</small></span></button>
+              {%- else -%}
+                <button type="button" class="os26-hl-proof" data-os26-proof="reviews"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 9.5C2 6.5 3.6 4.4 6.4 3.5l.5 1C5.3 5.1 4.6 6.1 4.5 7.4H7V13H2zm7 0c0-3 1.6-5.1 4.4-6l.5 1c-1.6.6-2.3 1.6-2.4 2.9H14V13H9z"/></svg><span><b>{{ block.settings.proof | escape }}</b> <small>{{ block.settings.proof_by | escape }}</small></span></button>
+              {%- endif -%}
+            {%- endif -%}
           </li>
         {%- endfor -%}
       {%- endcapture -%}
@@ -128,6 +157,10 @@
         { "type": "text", "id": "claim", "label": "Big short claim", "info": "Core tiles only. For example: Up to 3× faster" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "text", "label": "Short line" },
+        { "type": "text", "id": "proof", "label": "Proof: an owner's words or a video's name", "info": "Core tiles only. An owner's words exactly as in their review (… for a cut), or the name of one of the page's test videos." },
+        { "type": "text", "id": "proof_by", "label": "Proof: who says it", "info": "For example: Emily R., Hydra 16 owner. For a video: its channel." },
+        { "type": "text", "id": "proof_video", "label": "Proof: YouTube id of a test video on this page", "info": "Empty: a tap goes to the owner reviews." },
+        { "type": "text", "id": "group", "label": "Buyer question (tab)", "info": "Cards with the same question share a tab. Empty on every card: no tabs." },
         { "type": "url", "id": "video", "label": "Video over the picture", "info": "Core tiles only: a link to an .mp4 file of the shop. Plays without sound once the tile is in view." },
         { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." },
         { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top. The popup then shows only that part, with a button for the rest." },

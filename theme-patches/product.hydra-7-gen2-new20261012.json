@@ -2881,6 +2881,9 @@
             "text": "Closed-loop AC servo motors keep detail sharp at full speed, job after job.",
             "lead": "Closed-loop AC servo motors verify every move, so you can run at full speed without losing detail or skipping steps.",
             "facts": "2,000 mm/s engraving|4G acceleration|Closed-loop servo control",
+            "proof": "Independent review",
+            "proof_by": "Make or Break Shop",
+            "proof_video": "y0YUu-4rx7A",
             "video": "https://www.1laser.com/cdn/shop/videos/c/vp/e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4",
             "sections": "one_tab_feature_CVRTer"
           }
@@ -2895,6 +2898,9 @@
             "text": "An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
             "lead": "Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
             "facts": "70W RF tube|Air-cooled, no chiller|Engraves and cuts",
+            "proof": "RF vs glass tube cut tests",
+            "proof_by": "Wrico Goods",
+            "proof_video": "ZQ_VhgOepXE",
             "sections": "one_tab_feature_Hgg9YY",
             "part": "70W RF Pro"
           }
@@ -2909,6 +2915,8 @@
             "text": "Airflow switches on its own between engraving and cutting. No knob to turn.",
             "lead": "Gentle air keeps engraving clean; strong air speeds up cuts and keeps them safe. Hydra adjusts airflow for you.",
             "facts": "Switches automatically|Low air for engraving|High air for cutting",
+            "proof": "“The airflow control … no more annoying burn marks.”",
+            "proof_by": "Emily R., Hydra 16 (Gen1) owner",
             "sections": "product_tech_features_9KBhhB",
             "part": "Built-in Airflow"
           }
@@ -2923,6 +2931,8 @@
             "text": "Rated for 20,000–30,000 hours with no chiller for the RF tube—fewer swaps and less downtime.",
             "lead": "A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
             "facts": "Rated 20,000–30,000 hours|No chiller for the RF tube|Sealed, low maintenance",
+            "proof": "“I like having the RF tube … not having any water cooling.”",
+            "proof_by": "David F, OneLaser XRF owner, on Trustpilot",
             "sections": "one_tab_feature_TD6JhT",
             "part": "Longer Lifespan"
           }
@@ -2937,6 +2947,8 @@
             "text": "A focused RF beam captures fine hair, shading, and tiny text.",
             "lead": "The RF beam focuses to a 0.07 mm spot—fine enough for photos, smooth gradients, and tiny text.",
             "facts": "0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
+            "proof": "“Smooth, solid, relatively quiet, accurate.”",
+            "proof_by": "James Kirk, OneLaser XRF owner",
             "sections": "one_tab_feature_TD6JhT,one_banner_column_wbjLae",
             "part": "Cleaner Detail"
           }
@@ -2964,6 +2976,7 @@
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-material-acrylic-production-v2.webp",
             "title": "What you can make and sell",
+            "group": "Will it pay for itself?",
             "text": "Materials, finished pieces, and product ideas with price and margin estimates.",
             "lead": "See what you can make from each material, plus product ideas with sample price and margin estimates.",
             "facts": "Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
@@ -2975,6 +2988,7 @@
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-faster-response-v3.webp",
             "title": "Deeper cuts, same wattage",
+            "group": "Will it pay for itself?",
             "text": "Adjustable RF pulses cut up to 1.85× deeper than a glass tube of the same wattage.",
             "lead": "At a lower pulse rate each pulse carries more energy, so RF cuts deeper than a glass tube of equal wattage.",
             "facts": "Up to 1.85× deeper|Variable-PWM RF|Engraves and cuts with one tube",
@@ -2985,13 +2999,14 @@
         "card_8": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp",
-            "title": "Protects your lens",
-            "text": "Watches lens temperature live and warns you before heat or dirt ruins it.",
-            "lead": "A sensor monitors lens temperature while you work and alerts you before overheating or dirt can burn it.",
-            "facts": "Live lens temperature|Warns before damage|Longer life for your optics",
-            "sections": "product_tech_features_MekfAz",
-            "part": "Real-Time Lens Protection"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp",
+            "title": "Runs without a computer",
+            "group": "Will it pay for itself?",
+            "text": "Preview, start and check jobs on the 5-inch GT5 touchscreen.",
+            "lead": "Load a file, preview it, and run it from the machine; a job interrupted by a power outage picks up where it left off.",
+            "facts": "5-inch touchscreen + keypad|1 GB job storage|Resumes after a power outage",
+            "sections": "product_tech_features_9KBhhB",
+            "part": "Supercharged GT5"
           }
         },
         "card_9": {
@@ -2999,6 +3014,7 @@
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-speed-motion-hydra-slate-v3.webp",
             "title": "Steady at full speed",
+            "group": "Will the work look pro?",
             "text": "No mirror alignment, on a frame tuned to keep vibration down.",
             "lead": "Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
             "facts": "No mirror alignment|Vibration-tuned frame|Stress-tested structure",
@@ -3009,20 +3025,9 @@
         "card_10": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp",
-            "title": "Runs without a computer",
-            "text": "Preview, start and check jobs on the 5-inch GT5 touchscreen.",
-            "lead": "Load a file, preview it, and run it from the machine; a job interrupted by a power outage picks up where it left off.",
-            "facts": "5-inch touchscreen + keypad|1 GB job storage|Resumes after a power outage",
-            "sections": "product_tech_features_9KBhhB",
-            "part": "Supercharged GT5"
-          }
-        },
-        "card_11": {
-          "type": "card",
-          "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp",
             "title": "Camera, autofocus, red dot",
+            "group": "Will the work look pro?",
             "text": "Place your design on screen, let the machine autofocus, and check it with the red dot.",
             "lead": "Less setup between jobs: the camera helps you place your design, the Z-axis sets focus, and the red dot confirms the spot.",
             "facts": "Camera-assisted placement|Automatic focus|Red-dot positioning",
@@ -3030,23 +3035,25 @@
             "part": "Autofocus"
           }
         },
-        "card_12": {
+        "card_11": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
-            "title": "Long stock and rotary",
-            "text": "Pass-through doors for long boards, a port for the optional rotary, and a body that breaks down into 3 parts.",
-            "lead": "Feed long material front to back, add the optional 4-pin rotary for cups and bottles, and move the machine in three parts.",
-            "facts": "Front-to-back pass-through|4-pin rotary port|3-part body fits doorways",
-            "sections": "product_tech_features_bhwMCk",
-            "part": "Go Longer"
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp",
+            "title": "Protects your lens",
+            "group": "Is it safe and reliable?",
+            "text": "Watches lens temperature live and warns you before heat or dirt ruins it.",
+            "lead": "A sensor monitors lens temperature while you work and alerts you before overheating or dirt can burn it.",
+            "facts": "Live lens temperature|Warns before damage|Longer life for your optics",
+            "sections": "product_tech_features_MekfAz",
+            "part": "Real-Time Lens Protection"
           }
         },
-        "card_13": {
+        "card_12": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-interlocks-v2.webp",
             "title": "Safety built in",
+            "group": "Is it safe and reliable?",
             "text": "FDA Class 1 enclosure, lid and side interlocks, and smoke and overheat alarms.",
             "lead": "The laser stops when a cover opens, electronics stay sealed off from smoke, and sensors warn of heat and particles.",
             "facts": "FDA Class 1|Lid and side interlocks|PM2.5 and heat alarms",
@@ -3054,11 +3061,25 @@
             "part": "Fully Enclosed"
           }
         },
+        "card_13": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
+            "title": "Long stock and rotary",
+            "group": "Will it fit my workflow?",
+            "text": "Pass-through doors for long boards, a port for the optional rotary, and a body that breaks down into 3 parts.",
+            "lead": "Feed long material front to back, add the optional 4-pin rotary for cups and bottles, and move the machine in three parts.",
+            "facts": "Front-to-back pass-through|4-pin rotary port|3-part body fits doorways",
+            "sections": "product_tech_features_bhwMCk",
+            "part": "Go Longer"
+          }
+        },
         "card_14": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
             "title": "Works with your software",
+            "group": "Will it fit my workflow?",
             "text": "Supports LightBurn, MakerBoost AI, and RDWorks on Windows and macOS.",
             "lead": "Keep the software you know, or start with MakerBoost AI—built for Hydra with ready-to-use settings.",
             "facts": "LightBurn|MakerBoost AI|Windows and macOS",

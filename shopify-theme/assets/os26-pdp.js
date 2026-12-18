@@ -549,6 +549,30 @@
     paint();
   }
 
+  /* ---------- the feature cards by buyer question: one tab at a time (the user, 12-18) ---------- */
+  const qtabs = document.querySelector("#More-features .os26-hl-tabs");
+  if (qtabs && row) {
+    const pickQ = (g) => {
+      for (const b of qtabs.children) b.setAttribute("aria-selected", String(b.dataset.os26Group === g));
+      for (const li of row.children) li.hidden = li.dataset.os26Group !== g;
+      row.scrollLeft = 0;
+      row.dispatchEvent(new Event("scroll")); // the arrows look again
+    };
+    qtabs.addEventListener("click", (e) => { const b = e.target.closest("[data-os26-group]"); if (b) pickQ(b.dataset.os26Group); });
+    qtabs.hidden = false;
+    pickQ(qtabs.querySelector("[data-os26-group]").dataset.os26Group);
+  }
+
+  /* ---------- a core tile's proof: the owner reviews, or the test video in the team's own player ---------- */
+  document.addEventListener("click", (e) => {
+    const p = e.target.closest(".os26-hl-proof");
+    if (!p) return;
+    const id = p.dataset.os26ProofVideo;
+    const play = id && [...document.querySelectorAll(".video-popup-trigger[data-video-src]")].find((v) => v.dataset.videoSrc.includes(id));
+    if (play) { play.click(); return; }
+    (document.querySelector("#os26-revs .irv") || document.getElementById("os26-revs"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   /* ---------- test videos and owner stories: one block, two tabs (the page plan, 12-17) ---------- */
   const reels = [...document.querySelectorAll('#MainContent > .shopify-section[id*="__slide_introduction_imgs_"]')].filter(seen);
   if (reels.length === 2 && reels[0].nextElementSibling === reels[1]) {

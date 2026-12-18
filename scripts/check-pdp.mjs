@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { homeReviews, trustpilot } from "../src/data/site.js";
 
 const fails = [];
 // the team's pictures that show every feature of a machine at once
@@ -45,6 +46,31 @@ for (const name of names) {
       if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
       else if (facts.some((f) => f.length > 40)) say(`card "${c.title}": a fact is longer than 40 characters, it is a chip, not a sentence`);
     }
+    // the user (12-18, "按推荐改"): every core point shows its proof on the tile. Proof is an owner's words exactly as in
+    // a real review of the store (src/data/site.js; "…" marks a cut) by the owner the line names, or one of this page's
+    // own test videos, named by its YouTube id. Nothing else counts: no words made up, none moved to another person.
+    const REVIEWS = [...homeReviews.items, ...trustpilot.items];
+    const flat = (s) => s.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
+    for (const c of cores) {
+      if (!c.proof || !c.proof_by) { say(`core tile "${c.title}" shows no proof: give it an owner's words (proof, proof_by) or a test video (proof_video)`); continue; }
+      if (c.proof_video) {
+        if (!JSON.stringify(sections).includes(`youtube.com/watch?v=${c.proof_video}`)) say(`core tile "${c.title}": video ${c.proof_video} is not one of this page's test videos`);
+        continue;
+      }
+      const by = REVIEWS.filter((r) => c.proof_by.startsWith(r.name + ","));
+      if (!by.length) say(`core tile "${c.title}": "${c.proof_by}" names no reviewer of src/data/site.js (start with the name as written there, then a comma)`);
+      else if (!flat(c.proof).split("…").map((s) => s.trim()).filter(Boolean).every((part) => by.some((r) => flat(r.text).includes(part))))
+        say(`core tile "${c.title}": "${c.proof}" is not word for word in ${by[0].name}'s review; quote it exactly, "…" for a cut`);
+      if (c.proof.length > 90) say(`core tile "${c.title}": the proof is ${c.proof.length} characters; keep it under 90, it sits on a photo`);
+    }
+    // the nine feature cards by buyer question: 3 or 4 questions, 2 or 3 cards each, the cards of one question together
+    const qs = cards.map((c) => c.group || "");
+    const runs = qs.filter((q, i) => q !== qs[i - 1]);
+    const sizes = [...new Set(qs)].map((q) => qs.filter((x) => x === q).length);
+    if (qs.some((q) => !q)) say("a feature card has no buyer question (group): the cards show one question at a time");
+    else if (runs.length !== new Set(qs).size) say("the cards of one buyer question are not next to each other: the tabs follow the card order");
+    else if (![3, 4].includes(sizes.length) || sizes.some((n) => n < 2 || n > 3)) say(`buyer questions hold ${sizes.join(", ")} cards: the plan is 3 or 4 questions of 2 or 3 cards`);
+    for (const q of new Set(qs)) if (q.length > 26) say(`buyer question "${q}" is too long for a tab on a phone`);
   } else if (cores.length ? ![3, 5].includes(cores.length) || tier("card") !== 6 || tier("top") : tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
     say(`${cores.length} core tiles, ${tier("top")} big and ${tier("card")} small cards; made for 8 equal cards, or 5 core points (3 without the fiber kit) as tiles or big cards and 6 small ones`);
   if (hls.some((s) => s.disabled || s.block_order.some((k) => s.blocks[k].disabled))) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
