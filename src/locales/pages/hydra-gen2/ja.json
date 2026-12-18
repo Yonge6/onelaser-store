@@ -735,5 +735,9 @@
  "Add to cart": "カートに入れる",
  "Adding…": "追加中…",
  "We couldn't add that to your cart. Try again, or ask us.": "カートに追加できませんでした。もう一度お試しいただくか、お問い合わせください。",
+ "All": "すべて",
+ "We couldn't check your cart. Check it before trying again.": "カートを確認できませんでした。もう一度試す前にカートをご確認ください。",
+ "We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.": "パーツが追加されたか確認できませんでした。少し待ってからもう一度お試しください。不足分だけが追加されます。",
+ "The machine or quantity on the page changed. Check it and try again.": "ページ上の機種または数量が変わりました。確認してからもう一度お試しください。",
  "Tap to zoom in": "タップして拡大"
 }

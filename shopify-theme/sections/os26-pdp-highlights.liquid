@@ -15,8 +15,9 @@
   A core tile may carry its proof (settings "proof", "proof_by", "proof_video"): an owner's own words, word for word from
   a real review (scripts/check-pdp.mjs holds them to src/data/site.js), or one of the page's test videos, named by its
   YouTube id; a tap plays that video in the team's own player, or goes to the owner reviews.
-  Cards may be sorted into a few buyer questions (setting "group"): the section then shows one question at a time, with
-  a tab for each, in the order the cards come (src/shopify/pdp.js; without the script every card shows).
+  Cards may be sorted into a few buyer questions (setting "group"): the section then has a tab "All" (every card, the
+  first one shown) and one tab per question, in the order the cards come (src/shopify/pdp.js; without the script every
+  card shows).
   In the theme editor every section shows in its place and can be edited as before.
 {% enddoc %}
 {%- comment -%} Same condition as the styles and script in snippets/os26-chrome.liquid: without them the sections show as before. {%- endcomment -%}
@@ -72,7 +73,8 @@
     {%- endif -%}
     {%- if groups.size > 1 -%}
     <div class="os26-hl-tabs" role="tablist" hidden>
-      {%- for g in groups -%}{%- if g != blank -%}<button type="button" role="tab" data-os26-group="{{ g | escape }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ g | escape }}</button>{%- endif -%}{%- endfor -%}
+      <button type="button" role="tab" data-os26-group="" aria-selected="true">All</button>
+      {%- for g in groups -%}{%- if g != blank -%}<button type="button" role="tab" data-os26-group="{{ g | escape }}" aria-selected="false">{{ g | escape }}</button>{%- endif -%}{%- endfor -%}
     </div>
     {%- endif -%}
     {%- assign tiers = 'core,top,,line' | split: ',' -%}

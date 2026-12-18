@@ -735,5 +735,9 @@
  "Add to cart": "In den Warenkorb",
  "Adding…": "Wird hinzugefügt…",
  "We couldn't add that to your cart. Try again, or ask us.": "Das konnten wir nicht in den Warenkorb legen. Bitte erneut versuchen oder uns fragen.",
+ "All": "Alle",
+ "We couldn't check your cart. Check it before trying again.": "Wir konnten Ihren Warenkorb nicht prüfen. Bitte prüfen Sie ihn, bevor Sie es erneut versuchen.",
+ "We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.": "Wir konnten nicht bestätigen, dass die Teile hinzugefügt wurden. Warten Sie kurz und versuchen Sie es erneut: Nur Fehlendes wird hinzugefügt.",
+ "The machine or quantity on the page changed. Check it and try again.": "Maschine oder Menge auf der Seite haben sich geändert. Bitte prüfen und erneut versuchen.",
  "Tap to zoom in": "Zum Vergrößern tippen"
 }

@@ -735,5 +735,9 @@
  "Add to cart",
  "Adding…",
  "We couldn't add that to your cart. Try again, or ask us.",
+ "All",
+ "We couldn't check your cart. Check it before trying again.",
+ "We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.",
+ "The machine or quantity on the page changed. Check it and try again.",
  "Tap to zoom in"
 ]

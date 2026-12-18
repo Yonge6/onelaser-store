@@ -116,7 +116,9 @@
     restore();
     document.documentElement.classList.remove("os26-sheet-open");
   });
+  sheet.addEventListener("cancel", (e) => { if (sheet.dataset.os26Busy) e.preventDefault(); }); // Esc while adding to the cart
   sheet.addEventListener("click", (e) => {
+    if (sheet.dataset.os26Busy) return; // adding to the cart: the popup stays until it is done
     if (e.target === sheet || e.target.closest(".os26-sheet-x")) {
       sheet.close();
       restore(); // at once: the close event may come later
@@ -296,8 +298,21 @@
     lightburn: "lightburn-software-pro-license-key",
   };
   // a part's price and the variant to put in the cart (the first one in stock; none when it is sold out)
-  const infoOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => (p ? { price: p.price / 100, id: (p.variants || []).find((v) => v.available)?.id || null } : null), () => null);
+  const infoOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => {
+    if (!p) return null;
+    const v = (p.variants || []).find((x) => x.available);
+    return { price: (v || p).price / 100, id: v?.id || null };
+  }, () => null);
   const priceOf = (handle) => infoOf(handle).then((i) => (i ? i.price : null));
+  /* <cart-math> Plain functions, run on their own by scripts/check-needs-cart.mjs (gpt-review 12-18, blocked twice).
+     pickVariant: the variant the ticked options name, in their order (or the form's, while nothing is ticked); null when
+       none matches, and then nothing is counted or drawn again until the choice changes.
+     stillToAdd: what of a purchase is not in the cart yet, from the cart before it started and the cart now, so a
+       second try after a failed or unanswered one adds only what is missing, never the same part twice. */
+  const pickVariant = (variants, picked, formId) => (variants || []).find((x) => picked.length && picked.length === (x.options || []).length && picked.every((p, i) => x.options[i] === p))
+    || (picked.length ? null : (variants || []).find((x) => String(x.id) === String(formId))) || null;
+  const stillToAdd = (want, before, now) => want.map((w) => ({ id: w.id, quantity: w.qty - Math.max(0, (now[w.id] || 0) - (before[w.id] || 0)) })).filter((x) => x.quantity > 0);
+  /* </cart-math> */
   const deliveryBox = box.querySelector(".ol-delivery");
   const hydraGen2 = /\/products\/hydra-\d+-gen-2/.test(location.pathname);
   /* One count for the box and the list (gpt-review 12-18): the machine's price comes from the store by the variant the
@@ -309,23 +324,27 @@
   const quantity = () => Math.max(1, parseInt(box.querySelector('input[name="quantity"]')?.value, 10) || 1);
   let product = null; // the store's own record of this product: variants with id, title and price
   const productOnce = (() => { let p; return () => (p ||= fetch(location.pathname.replace(/\/$/, "") + ".js").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { product = j; if (!j) p = null; return j; })); })();
+  let needsBuy = null; // a purchase started from the "what you need" list: { sig, before }, until the cart shows it all
   const known = {}; // part handle -> price, once the store gave it
   const asking = {};
+  const tries = {};
   const ask = (handle, then) => {
     if (handle in known || asking[handle]) return;
+    tries[handle] = (tries[handle] || 0) + 1;
     asking[handle] = priceOf(handle).then((n) => {
-      if (n != null) known[handle] = n;
-      else setTimeout(() => { delete asking[handle]; ask(handle, then); }, 4000); // failed: ask again shortly
-      if (n != null) delete asking[handle];
-      then();
+      if (n != null) { known[handle] = n; delete asking[handle]; then(); return; }
+      // failed: asked again a few times; after that the box stays hidden until the list is opened (which asks again)
+      if (tries[handle] < 3) setTimeout(() => { delete asking[handle]; ask(handle, then); }, 4000);
+      else delete asking[handle];
     });
   };
   const count = (then) => {
     // the options ticked right now (they change on the click; the form's variant id follows a moment later)
     const picked = [...box.querySelectorAll("variant-selects input:checked")].map((i) => i.value);
-    const v = product?.variants?.find((x) => picked.length && picked.every((p) => (x.options || []).includes(p)))
-      || product?.variants?.find((x) => String(x.id) === variantId());
-    if (!v) { productOnce().then((j) => j && then()); return null; }
+    // not loaded yet: load, then count again; loaded but no variant matches: nothing, until the choice changes
+    if (!product) { productOnce().then((j) => j && then()); return null; }
+    const v = pickVariant(product.variants, picked, variantId());
+    if (!v) return null;
     const qty = quantity();
     const hybrid = /hybrid/i.test(v.title || "");
     const chiller = hydraGen2 && hybrid ? (PARTS_OF.chiller in known ? known[PARTS_OF.chiller] : (ask(PARTS_OF.chiller, then), null)) : 0;
@@ -333,7 +352,7 @@
     const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
     const machine = (v.price / 100) * qty;
     const ready = chiller != null && s != null;
-    return { title: v.title, qty, hybrid, machine, chiller: chiller == null ? null : chiller * qty, freight: qty > 1 ? null : s, ready,
+    return { id: v.id, title: v.title === "Default Title" ? "" : v.title, qty, hybrid, machine, chiller: chiller == null ? null : chiller * qty, freight: qty > 1 ? null : s, ready,
       sum: ready ? machine + chiller * qty + (qty > 1 ? 0 : s) : null };
   };
   if (deliveryBox && freightShown()) {
@@ -386,6 +405,7 @@
       if (chillerInfo) known[PARTS_OF.chiller] = chillerInfo.price;
       let c = count(() => {});
       if (c?.hybrid && c.chiller == null) c = count(() => {});
+      const noChiller = c?.hybrid && !chillerInfo?.id; // required, but it cannot be put in the cart from here now
       if (!c || sheet.open) return;
       const [filterInfo, rotaryInfo, lightburnInfo] = others;
       const [filter, rotary, lightburn] = others.map((i) => i?.price ?? null);
@@ -449,26 +469,76 @@
       const paintBuy = () => { panel.querySelector(".os26-needs-buy-sum b").textContent = usd(c.machine + adds().reduce((n, x) => n + x.price * x.qty, 0)); };
       panel.addEventListener("change", paintBuy);
       paintBuy();
-      const machineForm = box.querySelector('product-form form[action*="/cart/add"]');
-      if (!machineForm || box.querySelector('product-form [type="submit"]')?.disabled) addBtn.closest(".os26-needs-buy").hidden = true; // sold out, or no form
+      // the page's own buy button, the one the buyer can see (the preorder app swaps in its own)
+      const buyButton = () => [$("#spb__pre-order-button", box), $('button[name="add"]', box)].find(seen);
+      const canBuy = () => { const b = buyButton(); return b && !b.disabled && b.getAttribute("aria-disabled") !== "true"; };
+      if (!canBuy()) addBtn.closest(".os26-needs-buy").hidden = true; // sold out
+      const say = (line, detail = "") => {
+        err.innerHTML = "<span></span> <small></small>"; // the fixed line and the store's own words apart: the line is translated
+        err.firstChild.textContent = line;
+        err.lastChild.textContent = detail;
+        err.hidden = false;
+      };
+      if (noChiller) { addBtn.disabled = true; say("The chiller price didn't load. Close this and try again, or ask us."); }
+      const root = window.Shopify?.routes?.root || "/";
+      const cartNow = () => fetch(root + "cart.js", { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((j) => {
+        if (!j) return null;
+        const n = {};
+        for (const l of j.items || []) n[l.variant_id] = (n[l.variant_id] || 0) + l.quantity;
+        return n;
+      }, () => null);
       addBtn.addEventListener("click", async () => {
+        if (sheet.dataset.os26Busy || noChiller) return;
+        // what was confirmed here, fixed now: machine, quantity and parts cannot change while it is added
+        const plan = { machine: { id: c.id, qty: c.qty }, parts: adds().map((x) => ({ id: x.id, qty: x.qty })) };
+        const sig = JSON.stringify(plan);
+        sheet.dataset.os26Busy = "1"; // the popup stays open and the page behind it stays as it is
         addBtn.disabled = true;
         err.hidden = true;
         const label = addBtn.textContent;
         addBtn.textContent = "Adding…";
+        let leave = false;
         try {
-          const items = adds().map((x) => ({ id: x.id, quantity: x.qty }));
-          if (items.length) {
-            const r = await fetch((window.Shopify?.routes?.root || "/") + "cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items }) });
-            if (!r.ok) throw new Error((await r.json().catch(() => ({}))).description || "");
+          // the same purchase tried again continues where it stopped: only what the cart does not show yet is added
+          if (!needsBuy || needsBuy.sig !== sig) {
+            const before = await cartNow();
+            if (!before) { say("We couldn't check your cart. Check it before trying again."); return; }
+            needsBuy = { sig, before };
           }
+          const now = await cartNow();
+          if (!now) { say("We couldn't check your cart. Check it before trying again."); return; }
+          const parts = stillToAdd(plan.parts, needsBuy.before, now);
+          if (parts.length) {
+            let r = null;
+            try { r = await fetch(root + "cart/add.js", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ items: parts }) }); } catch { r = null; }
+            if (!r || r.status >= 500) {
+              // no answer: it may still have gone in. The next try reads the cart first and adds only what is missing.
+              say("We couldn't confirm the parts were added. Wait a moment, then try again: only what's missing will be added.");
+              await new Promise((ok) => setTimeout(ok, 3000));
+              return;
+            }
+            if (!r.ok) { say("We couldn't add that to your cart. Try again, or ask us.", (await r.json().catch(() => ({}))).description || ""); return; }
+          }
+          if (!stillToAdd([plan.machine], needsBuy.before, now).length) { needsBuy = null; leave = true; location.assign(root + "cart"); return; }
+          // the machine through the page's own button (the store's gift offer, the cart drawer), only if the page still
+          // holds what was confirmed here
+          const form = box.querySelector('product-form form[action*="/cart/add"]');
+          if (String(form?.querySelector('input[name="id"]')?.value) !== String(plan.machine.id) || quantity() !== plan.machine.qty || !canBuy()) {
+            say("The machine or quantity on the page changed. Check it and try again.");
+            return;
+          }
+          leave = true;
+          delete sheet.dataset.os26Busy;
           sheet.close();
           restore();
-          box.querySelector('product-form [type="submit"]').click();
-        } catch (x) {
-          err.textContent = "We couldn't add that to your cart. Try again, or ask us." + (x.message ? " (" + x.message + ")" : "");
-          err.hidden = false;
-        } finally { addBtn.disabled = false; addBtn.textContent = label; }
+          buyButton().click();
+          // done once the cart shows the machine; until then a new try adds only what is missing
+          const mine = needsBuy;
+          setTimeout(async () => { const after = await cartNow(); if (after && needsBuy === mine && !stillToAdd([plan.machine], mine.before, after).length) needsBuy = null; }, 4000);
+        } finally {
+          delete sheet.dataset.os26Busy;
+          if (!leave) { addBtn.disabled = false; addBtn.textContent = label; }
+        }
       });
       openPanel("What you need to run it", panel, "read");
     } finally { btn.disabled = false; }
@@ -649,15 +719,17 @@
   /* ---------- the feature cards by buyer question: one tab at a time (the user, 12-18) ---------- */
   const qtabs = document.querySelector("#More-features .os26-hl-tabs");
   if (qtabs && row) {
+    // "All" (the user, 12-18: "前面加一个 所有") has an empty group and shows every card in the sideways row
     const pickQ = (g) => {
       for (const b of qtabs.children) b.setAttribute("aria-selected", String(b.dataset.os26Group === g));
-      for (const li of row.children) li.hidden = li.dataset.os26Group !== g;
+      for (const li of row.children) li.hidden = !!g && li.dataset.os26Group !== g;
+      row.dataset.q = g ? "one" : "all";
       row.scrollLeft = 0;
       row.dispatchEvent(new Event("scroll")); // the arrows look again
     };
     qtabs.addEventListener("click", (e) => { const b = e.target.closest("[data-os26-group]"); if (b) pickQ(b.dataset.os26Group); });
     qtabs.hidden = false;
-    pickQ(qtabs.querySelector("[data-os26-group]").dataset.os26Group);
+    pickQ("");
   }
 
   /* ---------- a core tile's proof: the owner reviews, or the test video in the team's own player ---------- */
