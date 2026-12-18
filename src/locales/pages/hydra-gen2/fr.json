@@ -471,7 +471,6 @@
  "Optional {0} / {1} / {2} / {3} in": "En option {0} / {1} / {2} / {3} po",
  "Hybrid cooling": "Refroidissement Hybrid",
  "Confirm suitable chiller and package inclusions": "Vérifiez le refroidisseur adapté et le contenu du pack",
- "{0}-Day Money-Back Guarantee.": "Garantie de remboursement de {0} jours.",
  "Take a full {0} days to get to know your Hydra. Not the right fit? We'll help you send it back.": "Prenez {0} jours entiers pour découvrir votre Hydra. Elle ne vous convient pas ? Nous vous aidons à la renvoyer.",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "Pièces mécaniques : {0} ans. Électrique : {1} ans. Optique et source laser : {2} an.",
  "One Support. Real engineers. Real experience.": "Un service d’assistance unique. De vrais ingénieurs, avec une vraie expérience.",
@@ -680,5 +679,6 @@
  "More payment options": "Plus d'options de paiement",
  "Users can configure a {0}W RF high-speed engraving tube paired with a high-power glass CO₂ tube, enabling our patented multi-laser intelligent switching within a single workflow on LightBurn and MakerBoost.": "Vous pouvez associer un tube RF de gravure haute vitesse de {0} W à un tube en verre CO₂ haute puissance, avec notre commutation intelligente multilaser brevetée au sein d'un même flux de travail dans LightBurn et MakerBoost.",
  "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Retour possible sous {0} jours après la livraison. Retours hors défaut : frais de restockage de {1} % ; l’expédition n’est pas remboursée.",
+ "{0}-Day Returns.": "Retours sous {0} jours.",
  "Tap to zoom in": "Touchez pour agrandir"
 }

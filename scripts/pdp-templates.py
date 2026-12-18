@@ -295,6 +295,9 @@ FEE = [
      "(Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded.)"),
     ("Refunds less a 3% payment processing fee and round-trip shipping costs.",
      "Non-defect returns: 25% restocking fee; shipping both ways is not refunded."),
+    # with a 25% fee it is not a money-back guarantee (the user, 12-17: "Change it")
+    ("30-Day Money-Back Guarantee.", "30-Day Returns."),
+    ("30-Day Money-Back Guarantee", "30-Day Returns"),
 ]
 DOORS = ("Practical through-feed door design (front and rear feeding, up to 45mm thickness)", "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick)")
 

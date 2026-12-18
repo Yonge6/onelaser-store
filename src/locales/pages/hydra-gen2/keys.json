@@ -471,7 +471,6 @@
  "Optional {0} / {1} / {2} / {3} in",
  "Hybrid cooling",
  "Confirm suitable chiller and package inclusions",
- "{0}-Day Money-Back Guarantee.",
  "Take a full {0} days to get to know your Hydra. Not the right fit? We'll help you send it back.",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.",
  "One Support. Real engineers. Real experience.",
@@ -680,5 +679,6 @@
  "More payment options",
  "Users can configure a {0}W RF high-speed engraving tube paired with a high-power glass CO₂ tube, enabling our patented multi-laser intelligent switching within a single workflow on LightBurn and MakerBoost.",
  "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.",
+ "{0}-Day Returns.",
  "Tap to zoom in"
 ]

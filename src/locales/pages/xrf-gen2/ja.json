@@ -507,7 +507,6 @@
  "Have an old laser? Get up to {0} in XRF trade-up credit.": "お使いのレーザー加工機はありますか？XRF への買い替え時に、下取りで最大 {0} の割引を受けられます。",
  "Tell OneLaser what you own today and get a trade-up response by email—usually within {0} hours.": "現在お持ちの機種を OneLaser にお知らせください。通常 {0} 時間以内に下取りについてメールでご連絡します。",
  "Check my trade-up value": "下取り額を確認",
- "{0}-Day Money-Back Guarantee.": "{0} 日間返金保証。",
  "We built it to last. We back it to prove it.": "長く使えるように作り、その品質を保証で裏付けています。",
  "Every XRF is backed by our {0}-{1}-{2} warranty: three years on the frame and structure, two years on electronics, and one year on the laser source — among the strongest coverage in its class. It's not fine print; it's what confidence in our own build quality looks like.": "すべての XRF に {0}-{1}-{2} 保証が付きます。フレームと構造部は三年、電子部品は二年、レーザー光源は一年で、同クラスでも手厚い保証です。細則に隠れた話ではなく、製造品質への自信の表れです。",
  "One Support. Real engineers. Real experience.": "ひとつのサポート窓口。現場経験を持つエンジニア。",
@@ -633,5 +632,6 @@
  "Product": "商品",
  "Product image": "商品画像",
  "Quantity": "数量",
- "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "XRF をじっくりお試しいただける期間は、まるまる {0} 日間です。用途に合わなければ、ご連絡ください。気兼ねなく、手間をかけずに返品できるようお手伝いします。合わない機種を使い続けるより、ぴったりの機種を見つけていただきたいと考えています。（破損・不良以外の返品には {1}% の再入庫手数料がかかり、往路・復路の送料は返金されません。）"
+ "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "XRF をじっくりお試しいただける期間は、まるまる {0} 日間です。用途に合わなければ、ご連絡ください。気兼ねなく、手間をかけずに返品できるようお手伝いします。合わない機種を使い続けるより、ぴったりの機種を見つけていただきたいと考えています。（破損・不良以外の返品には {1}% の再入庫手数料がかかり、往路・復路の送料は返金されません。）",
+ "{0}-Day Returns.": "{0}日間の返品。"
 }

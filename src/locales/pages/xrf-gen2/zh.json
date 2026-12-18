@@ -507,7 +507,6 @@
  "Have an old laser? Get up to {0} in XRF trade-up credit.": "有旧激光机？换购 XRF 最高可抵 {0}。",
  "Tell OneLaser what you own today and get a trade-up response by email—usually within {0} hours.": "告诉 OneLaser 你现在用的设备，通常会在 {0} 小时内收到换购邮件回复。",
  "Check my trade-up value": "查看我的旧机折抵金额",
- "{0}-Day Money-Back Guarantee.": "{0} 天退款保证。",
  "We built it to last. We back it to prove it.": "我们按耐用标准打造，用质保兑现承诺。",
  "Every XRF is backed by our {0}-{1}-{2} warranty: three years on the frame and structure, two years on electronics, and one year on the laser source — among the strongest coverage in its class. It's not fine print; it's what confidence in our own build quality looks like.": "每台 XRF 均享 {0}-{1}-{2} 质保：机架与结构三年、电子部件两年、激光源一年。保障力度位居同类产品前列。这是明示的承诺，体现了我们对自身制造质量的信心。",
  "One Support. Real engineers. Real experience.": "统一支持团队，工程师亲自解答，实操经验丰富。",
@@ -633,5 +632,6 @@
  "Product": "商品",
  "Product image": "商品图片",
  "Quantity": "数量",
- "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "你有整整 {0} 天可以了解 XRF。如果觉得不合适，联系我们即可。我们会帮你轻松退回，不必有顾虑。我们希望你找到最适合的机器，而不是留下不合适的机器。（非质量问题退货收取 {1}% 的重新入库费，原运费和退货运费不退。）"
+ "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "你有整整 {0} 天可以了解 XRF。如果觉得不合适，联系我们即可。我们会帮你轻松退回，不必有顾虑。我们希望你找到最适合的机器，而不是留下不合适的机器。（非质量问题退货收取 {1}% 的重新入库费，原运费和退货运费不退。）",
+ "{0}-Day Returns.": "{0} 天退货。"
 }

@@ -21,6 +21,7 @@ for (const name of names) {
   const say = (m) => fails.push(`${name}: ${m}`);
   const text = read(`theme-patches/${name}`);
   // the user (12-17): the return fee is the refund policy's 25% restocking fee, never the old 3% processing fee
+  if (/money[- ]back/i.test(text)) say("promises money back: with the policy's 25% restocking fee it is \"30-Day Returns\" (FEE in scripts/pdp-templates.py)");
   if (/processing fee|3% payment/i.test(text)) say("states the old 3% return fee: the refund policy charges a 25% restocking fee (FEE in scripts/pdp-templates.py)");
   const { sections, order } = JSON.parse(text.replace(/^\s*\/\*[\s\S]*?\*\//, ""));
   if (order.length > 25) say(`${order.length} sections, Shopify allows 25: switch one off and drop it in pdp-templates.py`);

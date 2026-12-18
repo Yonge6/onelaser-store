@@ -507,7 +507,6 @@
  "Have an old laser? Get up to {0} in XRF trade-up credit.": "Vous avez une ancienne machine laser ? Obtenez jusqu’à {0} de crédit de reprise à l’achat d’un XRF.",
  "Tell OneLaser what you own today and get a trade-up response by email—usually within {0} hours.": "Indiquez à OneLaser quelle machine vous possédez. Vous recevrez une réponse par e-mail concernant sa reprise, généralement sous {0} heures.",
  "Check my trade-up value": "Estimer la valeur de reprise de ma machine",
- "{0}-Day Money-Back Guarantee.": "Garantie de remboursement de {0} jours.",
  "We built it to last. We back it to prove it.": "Nous l’avons conçue pour durer. Notre garantie en témoigne.",
  "Every XRF is backed by our {0}-{1}-{2} warranty: three years on the frame and structure, two years on electronics, and one year on the laser source — among the strongest coverage in its class. It's not fine print; it's what confidence in our own build quality looks like.": "Chaque XRF bénéficie de notre garantie {0}-{1}-{2} : trois ans sur le châssis et la structure, deux ans sur l’électronique et un an sur la source laser. C’est l’une des meilleures couvertures de sa catégorie. Nous l’affichons clairement, car nous avons confiance dans notre qualité de fabrication.",
  "One Support. Real engineers. Real experience.": "Un service d’assistance unique. De vrais ingénieurs, avec une vraie expérience.",
@@ -633,5 +632,6 @@
  "Product": "Produit",
  "Product image": "Image du produit",
  "Quantity": "Quantité",
- "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "Prenez {0} jours entiers pour découvrir votre XRF. S’il ne vous convient pas, contactez-nous. Nous vous aiderons à le retourner simplement, sans souci. Nous préférons que vous trouviez la machine idéale plutôt que de garder un modèle qui ne vous convient pas. (Les retours qui ne sont pas dus à un dommage ou à un défaut entraînent des frais de restockage de {1} % ; les frais d’expédition aller et retour ne sont pas remboursés.)"
+ "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "Prenez {0} jours entiers pour découvrir votre XRF. S’il ne vous convient pas, contactez-nous. Nous vous aiderons à le retourner simplement, sans souci. Nous préférons que vous trouviez la machine idéale plutôt que de garder un modèle qui ne vous convient pas. (Les retours qui ne sont pas dus à un dommage ou à un défaut entraînent des frais de restockage de {1} % ; les frais d’expédition aller et retour ne sont pas remboursés.)",
+ "{0}-Day Returns.": "Retours sous {0} jours."
 }

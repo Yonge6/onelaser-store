@@ -471,7 +471,6 @@
  "Optional {0} / {1} / {2} / {3} in": "オプション：{0} / {1} / {2} / {3}インチ",
  "Hybrid cooling": "Hybridの冷却",
  "Confirm suitable chiller and package inclusions": "適切なチラーと同梱内容をご確認ください",
- "{0}-Day Money-Back Guarantee.": "{0} 日間返金保証。",
  "Take a full {0} days to get to know your Hydra. Not the right fit? We'll help you send it back.": "まるまる{0}日間、Hydraをじっくりお試しください。合わなければ、返品をお手伝いします。",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "機械部品：{0}年。電気部品：{1}年。光学部品とレーザー源：{2}年。",
  "One Support. Real engineers. Real experience.": "ひとつのサポート窓口。現場経験を持つエンジニア。",
@@ -680,5 +679,6 @@
  "More payment options": "その他のお支払い方法",
  "Users can configure a {0}W RF high-speed engraving tube paired with a high-power glass CO₂ tube, enabling our patented multi-laser intelligent switching within a single workflow on LightBurn and MakerBoost.": "{0}W RF高速彫刻管と高出力CO₂ガラス管を組み合わせて構成でき、当社特許のマルチレーザー・インテリジェント切替により、LightBurnとMakerBoostの1つのワークフロー内で作業できます。",
  "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "お届けから {0} 日以内に返品できます。破損・不良以外の返品は {1}% の再入庫手数料がかかり、送料は返金されません。",
+ "{0}-Day Returns.": "{0}日間の返品。",
  "Tap to zoom in": "タップして拡大"
 }
