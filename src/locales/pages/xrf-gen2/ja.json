@@ -634,5 +634,10 @@
  "Quantity": "数量",
  "Take a full {0} days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a {1}% restocking fee; original and return shipping are not refunded.)": "XRF をじっくりお試しいただける期間は、まるまる {0} 日間です。用途に合わなければ、ご連絡ください。気兼ねなく、手間をかけずに返品できるようお手伝いします。合わない機種を使い続けるより、ぴったりの機種を見つけていただきたいと考えています。（破損・不良以外の返品には {1}% の再入庫手数料がかかり、往路・復路の送料は返金されません。）",
  "{0}-Day Returns.": "{0}日間の返品。",
- "Lifetime support · ({0}) {1}-{2}": "生涯サポート · ({0}) {1}-{2}"
+ "Lifetime support · ({0}) {1}-{2}": "生涯サポート · ({0}) {1}-{2}",
+ "Cost to get up and running": "稼働までにかかる費用",
+ "Machine": "本体",
+ "Freight shipping": "貨物配送料",
+ "Free": "無料",
+ "Tax is calculated at checkout.": "税金はチェックアウト時に計算されます。"
 }

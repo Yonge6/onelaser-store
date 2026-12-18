@@ -2818,4 +2818,6 @@ export default {
   "Revolutionary Performance at Remarkable Price!": "性能出众，价格实在！",
   "Designed, Engineered, and Perfected in the USA!": "在美国设计、研发并打磨！",
   "Book": "预约",
+  "What OneLaser owners say.": "OneLaser 机主怎么说。",
+  "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "{name} 的页面上还没有买家评价。以下是其他 OneLaser 机器的机主评价，每条都注明了对应的机型。",
 };

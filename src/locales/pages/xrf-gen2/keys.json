@@ -634,5 +634,10 @@
  "Product",
  "Product image",
  "Quantity",
- "Lifetime support · ({0}) {1}-{2}"
+ "Lifetime support · ({0}) {1}-{2}",
+ "Cost to get up and running",
+ "Machine",
+ "Freight shipping",
+ "Free",
+ "Tax is calculated at checkout."
 ]

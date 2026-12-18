@@ -27,6 +27,8 @@ import Assistant from "../components/Assistant.jsx";
 import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
 import { CompareEntry } from "../components/CompareMachines.jsx";
+import { homeReviews } from "../data/site.js";
+import PdpReviews from "../components/PdpReviews.jsx";
 import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { linkView, previewView } from "./view.js";
@@ -146,6 +148,18 @@ function start() {
   mount("os26-assistant", () => <Assistant product={product} />);
   /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
   if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} />);
+  /* A machine page with no owner reviews of its own: the store's, said as they are (src/components/PdpReviews.jsx),
+     after the videos and before the specs. */
+  const ownReviews = handle && homeReviews.machines.some((m) => m.handle === decodeURIComponent(handle));
+  const revSpot = document.getElementById("os26-revs"); // an empty place in sections/os26-pdp-highlights.liquid
+  if (handle && !ownReviews && revSpot && document.querySelector(".os26-pdp")) {
+    const at = document.querySelector('#MainContent > .shopify-section[id*="__product_specs_accordion_"]') || document.querySelector("#MainContent > .shopify-section:has(#FAQS)");
+    if (at) {
+      at.before(revSpot);
+      const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/™/g, "").trim();
+      mount("os26-revs", () => <PdpReviews name={title} />);
+    }
+  }
   document.documentElement.classList.add("os26-on");
   liftOverAppBars(); // a store app's bar pinned to the bottom pushes our floating buttons up (src/shopify/dock.js)
   if (document.querySelector(".os26-pdp")) warmBooking(); // a machine page: its call popup opens with the calendar ready

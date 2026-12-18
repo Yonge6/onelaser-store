@@ -280,6 +280,92 @@
     else if (/\/pages\/contact-us/.test(href)) asHelp(a, words(a));
     else if (/^https?:/.test(href) && !href.includes(location.hostname)) asFrame(a, words(a)); // the brochure form, another site
   }
+  /* ---------- the total to get running, and what the machine needs on day one ----------
+     From marketing's page (the user, 12-17: "三点都加"). The total adds the price and the freight the page itself shows,
+     so it follows the chosen option; "What you need to run it" lists the rest with the store's live prices (Hydra Gen2:
+     the facts below are the Hydra Gen2 ones). */
+  const usdIn = (el) => { const m = (el?.textContent || "").match(/\$\s?([\d,]+(?:\.\d+)?)/); return m ? Number(m[1].replace(/,/g, "")) : null; };
+  const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const priceShown = () => [...box.querySelectorAll('[id^="price-"] .price-item--last, [id^="price-"] .price__regular .price-item')].find(seen);
+  const freightShown = () => box.querySelector(".ol-shipping-cost__value");
+  const deliveryBox = box.querySelector(".ol-delivery");
+  const hydraGen2 = /\/products\/hydra-\d+-gen-2/.test(location.pathname);
+  if (deliveryBox && freightShown()) {
+    const total = document.createElement("div");
+    total.className = "os26-total";
+    total.innerHTML = '<p class="os26-total-head">Cost to get up and running</p>'
+      + '<p class="os26-total-row"><span>Machine</span><b data-k="m"></b></p>'
+      + '<p class="os26-total-row"><span>Freight shipping</span><b data-k="s"></b></p>'
+      + '<p class="os26-total-row os26-total-sum"><span>Subtotal</span><b data-k="t"></b></p>'
+      + '<p class="os26-total-note"><span>Tax is calculated at checkout.</span></p>';
+    if (hydraGen2) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "os26-total-more";
+      more.textContent = "See what you need to run it";
+      total.querySelector(".os26-total-note").append(more);
+    }
+    const paint = () => {
+      const m = usdIn(priceShown());
+      const sEl = freightShown();
+      const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
+      total.hidden = m == null || s == null;
+      if (total.hidden) return;
+      const put = (k, v) => { const b = total.querySelector('[data-k="' + k + '"]'); if (b.textContent !== v) b.textContent = v; };
+      put("m", usd(m));
+      put("s", s ? usd(s) : "Free");
+      put("t", usd(m + s));
+    };
+    deliveryBox.after(total);
+    paint();
+    const watch = new MutationObserver(() => requestAnimationFrame(paint));
+    for (const el of [box.querySelector('[id^="price-"]'), deliveryBox]) if (el) watch.observe(el, { subtree: true, childList: true, characterData: true });
+  }
+  // the list itself: the store's prices, read when it opens (Hydra Gen2)
+  const PARTS_OF = {
+    chiller: "onelaser-industrial-chiller-for-hydra-laser-engraver",
+    filter: "filtrabox-micro",
+    rotary: "multi-function-rotary-axis-57-motor",
+    lightburn: "lightburn-software-pro-license-key",
+  };
+  const priceOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => (p ? p.price / 100 : null), () => null);
+  document.addEventListener("click", async (e) => {
+    if (!e.target.closest(".os26-total-more") || sheet.open) return;
+    const panel = document.createElement("div");
+    panel.className = "os26-doc os26-needs";
+    const picked = box.querySelector("variant-selects input:checked")?.value || "";
+    const hybrid = /hybrid/i.test(picked);
+    const machine = usdIn(priceShown()) || 0;
+    const freight = usdIn(freightShown()) ?? 0;
+    const [chiller, filter, rotary, lightburn] = await Promise.all(Object.values(PARTS_OF).map(priceOf));
+    const rows = [
+      [picked || words($("h1", box)), "Your selected machine.", usd(machine), "Required"],
+      hybrid
+        ? ["Cooling", "The glass CO₂ tube requires a water chiller. Ask us if your package includes one.", chiller ? usd(chiller) : "", "Hybrid only"]
+        : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in"],
+      ["Ventilation", "Vent fumes outdoors, or filter them indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Choose one"],
+      ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary) : "", "Optional"],
+      ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn) : "", "Optional"],
+      ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", freight ? usd(freight) : "Free", "Required"],
+    ];
+    panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
+      + '<p class="os26-needs-sum"><span>Subtotal (machine + freight)</span><b></b></p><p class="os26-needs-note">Ventilation, a water chiller for the Hybrid, and optional items cost extra. Tax is calculated at checkout.</p>';
+    const ul = panel.querySelector("ul");
+    for (const [title, text, price, tag] of rows) {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="os26-needs-what"><b></b><small></small></span><span class="os26-needs-price"><b></b><em></em></span>';
+      li.querySelector(".os26-needs-what b").textContent = title;
+      li.querySelector(".os26-needs-what small").textContent = text;
+      li.querySelector(".os26-needs-price b").textContent = price;
+      const em = li.querySelector(".os26-needs-price em");
+      em.textContent = tag;
+      em.dataset.tag = tag.toLowerCase().replace(/\s+/g, "-");
+      ul.append(li);
+    }
+    panel.querySelector(".os26-needs-sum b").textContent = usd(machine + freight);
+    openPanel("What you need to run it", panel, "read");
+  });
+
   /* ---------- one block instead of two that repeat each other (the user, 12-17) ----------
      The team's four lines under the pictures (call, brochure, support, warranty) and the buy box's three lines
      (returns, warranty, support) become one block: the two things to do as buttons, the three promises as cards.

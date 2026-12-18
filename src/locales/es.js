@@ -2818,4 +2818,6 @@ export default {
   "Revolutionary Performance at Remarkable Price!": "¡Rendimiento revolucionario a un precio notable!",
   "Designed, Engineered, and Perfected in the USA!": "¡Diseñado, desarrollado y perfeccionado en EE. UU.!",
   "Book": "Reservar",
+  "What OneLaser owners say.": "Lo que dicen los dueños de OneLaser.",
+  "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "La {name} aún no tiene reseñas de dueños en su página. Esto es lo que dicen los dueños de otras máquinas OneLaser, cada uno sobre la máquina que compró.",
 };

@@ -2818,4 +2818,6 @@ export default {
   "Revolutionary Performance at Remarkable Price!": "革新的な性能を、驚きの価格で！",
   "Designed, Engineered, and Perfected in the USA!": "米国で設計・開発・仕上げ！",
   "Book": "予約",
+  "What OneLaser owners say.": "OneLaserオーナーの声。",
+  "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "{name}のページにはまだオーナーレビューがありません。以下は他のOneLaserマシンのオーナーの声で、それぞれ購入した機種を記載しています。",
 };

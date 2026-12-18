@@ -207,6 +207,52 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-assure :is(a):focus { outline: none; }
 .os26-assure :is(a):focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
 
+/* the total to get running (under the delivery box) and the list of what the machine needs (a popup) */
+.os26-pdp .product__info-container > .os26-total { order: 9; margin-top: 12px; }
+.os26-total { padding: 16px 20px; border: 1px solid var(--pdp-line); border-radius: 16px; background: #fff; }
+.os26-total[hidden] { display: none; }
+.os26-total p { margin: 0; }
+.os26-total-head { margin-bottom: 8px !important; color: var(--pdp-soft); font: 700 12px/16px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.os26-total-row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-ink); }
+.os26-total-row b { font-weight: 600; }
+.os26-total-sum { margin-top: 6px !important; padding-top: 10px; border-top: 1px solid var(--pdp-line); font-size: 16px; line-height: 24px; }
+.os26-total-sum b { font-size: 18px; line-height: 26px; font-weight: 700; }
+.os26-total-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px !important; color: var(--pdp-soft); font: 400 12px/16px Poppins, sans-serif; }
+.os26-total-more { padding: 0; border: 0; background: none; color: #0b7fc0; font: 600 12px/16px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.os26-needs-lead { margin: 0 0 20px !important; color: var(--pdp-soft); }
+.os26-needs-list { margin: 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--pdp-line); }
+.os26-needs-list li { display: flex; justify-content: space-between; gap: 20px; margin: 0 !important; padding: 16px 0; border-bottom: 1px solid var(--pdp-line); }
+.os26-needs-what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.os26-needs-what b { color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; }
+.os26-needs-what small { color: var(--pdp-soft); font: 400 14px/20px Poppins, sans-serif; }
+.os26-needs-price { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+.os26-needs-price b { color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; }
+.os26-needs-price em { padding: 2px 8px; border-radius: 999px; background: #f0f0f3; color: var(--pdp-soft); font: 600 12px/16px Poppins, sans-serif; font-style: normal; }
+.os26-needs-price em[data-tag="required"] { background: #fdebe6; color: #b3260b; }
+.os26-needs-price em[data-tag="built-in"] { background: #e8f6ee; color: #1a7f45; }
+.os26-needs-sum { display: flex; justify-content: space-between; margin: 16px 0 4px !important; color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; }
+.os26-needs-sum b { font-size: 20px; line-height: 28px; }
+.os26-needs-note { margin: 0 !important; color: var(--pdp-soft); font-size: 14px !important; line-height: 20px !important; }
+
+/* store reviews, said as they are (src/components/PdpReviews.jsx): no reviews on this machine's page yet, the owners of
+   other OneLaser machines, each naming the machine; the same figures as the home page */
+.os26-revs { padding: 64px 24px; background: #fff; }
+.os26-revs-in { max-width: 1280px; margin: 0 auto; }
+.os26-revs-kicker { margin: 0 0 8px; color: var(--pdp-brand); font: 700 12px/16px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.os26-revs-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.os26-revs-head h2 { margin: 0; color: var(--pdp-ink); font: 600 40px/48px Poppins, sans-serif; letter-spacing: -.01em; }
+.os26-revs-score { display: flex; align-items: baseline; gap: 8px; margin: 0; color: var(--pdp-soft); font: 400 14px/20px Poppins, sans-serif; }
+.os26-revs-score b { color: var(--pdp-ink); font: 700 32px/40px Poppins, sans-serif; }
+.os26-revs-stars { color: #f5a623; letter-spacing: 2px; }
+.os26-revs-note { max-width: 760px; margin: 12px 0 24px; color: var(--pdp-soft); font: 400 18px/26px Poppins, sans-serif; }
+.os26-revs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.os26-revs-row figure { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 20px; border-radius: 16px; background: #f5f5f7; }
+.os26-revs-row blockquote { display: -webkit-box; margin: 0; overflow: hidden; color: var(--pdp-ink); font: 400 14px/20px Poppins, sans-serif; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.os26-revs-row figcaption { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; align-items: center; margin-top: auto; }
+.os26-revs-av { display: grid; grid-row: 1 / 3; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e4e4e8; color: var(--pdp-ink); font: 600 14px/20px Poppins, sans-serif; }
+.os26-revs-row figcaption b { color: var(--pdp-ink); font: 600 14px/20px Poppins, sans-serif; }
+.os26-revs-row figcaption small { color: var(--pdp-soft); font: 400 12px/16px Poppins, sans-serif; }
+
 /* a tap on the big picture: full screen */
 .os26-zoom-in { cursor: zoom-in; }
 .os26-media-zoom { position: absolute; z-index: 3; right: 18px; bottom: 18px; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(17, 17, 17, .14); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--pdp-ink); opacity: .72; pointer-events: none; transition: opacity .18s, transform .18s; }
@@ -451,6 +497,12 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-line > li { flex: none; }
 
   .os26-media-count, .os26-media-arrow { display: none; }
+  .os26-revs { padding: 40px 16px; }
+  .os26-revs-head h2 { font-size: 24px; line-height: 32px; }
+  .os26-revs-note { font-size: 16px; line-height: 24px; }
+  .os26-revs-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .os26-revs-row figure { flex: 0 0 80%; scroll-snap-align: start; }
+  .os26-needs-list li { gap: 12px; }
   :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.os26-hl-head h2, .main-container-heding .h2, .main-container-heding .h2 p, .main-container-heding .heading, .tech-showcase__title, .spec-title, .feature-block__title, .Slide-introduction--heading .title, .cmp-title) { font-size: 24px !important; line-height: 32px !important; }
   :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.os26-hl-head > p, .main-container-heding .description, .main-container-heding .description p, .tech-showcase__desc, .spec-desc, .cmp-desc, .Slide-introduction--heading .description p) { font-size: 16px !important; line-height: 24px !important; }
   :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.block-title, .tech-showcase__banner-title, .tech-showcase__card-title, .feature-card-title) { font-size: 20px !important; line-height: 28px !important; }

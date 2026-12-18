@@ -41,6 +41,9 @@
   endfor
 -%}
 {%- capture go -%}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
+{%- comment -%} The spot for the store reviews on a machine page with none of its own (src/components/PdpReviews.jsx,
+  mounted by src/shopify/entry.jsx, which moves it after the videos). Once per page: not in the second section. {%- endcomment -%}
+{%- unless section.settings.anchor == 'More-features' -%}<div id="os26-revs"></div>{%- endunless -%}
 <div class="os26-hl{% if tops > 0 %} os26-hl--tiers{% endif %}" id="{{ section.settings.anchor | default: 'Highlights' | escape }}" data-zoom="{{ section.settings.zoom | escape }}">
   <div class="os26-hl-in">
     {%- if section.settings.heading != blank -%}
