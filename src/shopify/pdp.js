@@ -17,6 +17,7 @@
   document.body.append(sheet);
   const body = $(".os26-sheet-body", sheet);
   let homes = [];
+  let moved = []; // parts of a section a card put first, with the mark of their place
   // "key" of a section in the template ("one_tab_feature_TD6JhT") → its element on the page
   const section = (key) => document.querySelector(`.shopify-section[id$="__${CSS.escape(key)}"]`);
   const byAnchor = (id) => document.getElementById(id)?.closest(".shopify-section");
@@ -24,11 +25,12 @@
   // put every moved section back and drop the popups' own content; on close, and again before each opening, because the
   // close event comes late (or, in a tab in the background, not at all) and a quick second tap must not find the old one
   function restore() {
+    for (const [mark, el] of moved.reverse()) mark.replaceWith(el);
+    moved = [];
     for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
     homes = [];
-    for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer, .os26-unfold")) el.remove();
-    // os26-part-off, not os26-fold: that one folds the older pages' long spec tables and must stay
-    for (const el of document.querySelectorAll(".os26-part-off")) el.classList.remove("os26-part-off");
+    for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer")) el.remove();
+
   }
   /* A card's popup answers first: its sentence and key facts (settings "lead" and "facts" of the card), then only the
      part of the team's section the card is about; the rest of that section folds away behind one button. */
@@ -49,22 +51,20 @@
   };
   // the part alone: every sibling on the way from the part up to its section folds away
   const FOLDABLE = ".tech-showcase__card, .tech-showcase__video-block, .tech-showcase__banner, .tech-showcase__bottom-wrapper";
+  /* The whole section shows, open (the user, 12-17: "展开"), with the part the card is about first: on the way up from
+     the part to its section, each piece moves to the front of its row, still inside the section (so it keeps its
+     look), and goes back to its place when the popup closes. */
   const focusOn = (target) => {
     const sec = target.closest(".shopify-section");
     if (!sec || !target.matches(FOLDABLE)) return false;
     for (let el = target; el && el !== sec; el = el.parentElement) {
-      for (const sib of el.parentElement.children) if (sib !== el && !sib.matches("style, script")) sib.classList.add("os26-part-off");
+      const first = [...el.parentElement.children].find((c) => !c.matches("style, script, link"));
+      if (!first || first === el) continue;
+      const mark = document.createComment("os26-part");
+      el.before(mark);
+      moved.push([mark, el]);
+      el.parentElement.insertBefore(el, first);
     }
-    const more = document.createElement("button");
-    more.type = "button";
-    more.className = "os26-unfold";
-    more.textContent = "See full details";
-    more.addEventListener("click", () => {
-      for (const el of sec.querySelectorAll(".os26-part-off")) el.classList.remove("os26-part-off");
-      more.remove();
-      window.dispatchEvent(new Event("resize"));
-    });
-    sec.after(more);
     return true;
   };
   /* Each popup has the size of what it shows (the user, 12-17: "popups are rough, they must fit the page"): the

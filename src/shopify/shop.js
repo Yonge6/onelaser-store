@@ -63,6 +63,25 @@ const keptParts = new Map();
 export const keepPart = (name, node) => { keptParts.set(name, node); };
 export const takePart = (name) => { const n = keptParts.get(name) || null; keptParts.delete(name); return n; };
 
+/* The free-call calendar (Appointo, product "sales-consultation-call"). The booking app chooses what to book from the
+   address bar: on any /products/ page it books that page's product and ignores the calendar's own product, so the
+   free-call popup stayed empty on every machine page (found 12-17). For the moment it reads the address, the address
+   is the booking page's, then the page's own again; nothing loads and the buy buttons are left alone. */
+export function drawBookingCalendar() {
+  if (!W || typeof window.onRefreshAppointoWidget !== "function") return false;
+  const here = location.pathname + location.search + location.hash;
+  const away = /\/products\//.test(location.pathname);
+  try {
+    if (away) history.replaceState(history.state, "", CONSULT_URL + location.search + location.hash);
+    window.onRefreshAppointoWidget();
+    return true;
+  } catch {
+    return false; // the calendar then stays on its loading line; the help line has the phone
+  } finally {
+    if (away) history.replaceState(history.state, "", here);
+  }
+}
+
 export const shopAssetName = (name) => `os26-${name.replace(/\//g, "-")}`;
 /* shopData().files gives each asset's address with its version (snippets/os26-assets.liquid, written by the build), so a
    replaced picture is never served from an old cached copy. */

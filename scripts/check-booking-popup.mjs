@@ -19,6 +19,11 @@ import { ACCESSORIES } from "../src/data/supplies.js";
 const css = readFileSync("src/shopify/shop.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const SHARED = ":is(.cs-book-shop, :where(#appointo-modal))";
 const fails = [];
+// the free-call calendar is drawn only through drawBookingCalendar (src/shopify/shop.js): called directly on a machine
+// page, the booking app books that machine and the popup stays empty
+for (const f of ["src/pages/Consult.jsx", "src/shopify/entry.jsx"]) {
+  if (/onRefreshAppointoWidget/.test(readFileSync(f, "utf8"))) fails.push(`${f} calls the booking app directly: use drawBookingCalendar() from src/shopify/shop.js, or the calendar stays empty on product pages`);
+}
 const rules = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].map((m) => m[1].trim());
 for (const sel of rules) {
   if (!/\.cs-book-shop\b/.test(sel) || !/appointo|vanilla-calendar/.test(sel)) continue;

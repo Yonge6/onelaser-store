@@ -27,7 +27,7 @@ import Assistant from "../components/Assistant.jsx";
 import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
 import { CompareEntry } from "../components/CompareMachines.jsx";
-import { OLD_PAGE, collectionKey, keepPart, layer, shopData } from "./shop.js";
+import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
@@ -101,6 +101,25 @@ function mount(id, draw) {
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
 }
 
+/* The booking calendar comes from the booking app's server, which can take many seconds to answer (9 s measured on
+   12-17; the user: "the popup loads very slowly"). On a machine page it is drawn out of sight once the page is idle,
+   and the booking popup takes it as it is (StoreBooking in src/pages/Consult.jsx, takePart("booking")). */
+function warmBooking() {
+  const draw = () => {
+    if (document.querySelector(".tdlg-book")) return; // someone opened the popup first: it draws its own
+    const held = document.createElement("div");
+    held.setAttribute("aria-hidden", "true");
+    held.style.cssText = "position:absolute;left:-10000px;top:0;width:520px;height:1px;overflow:hidden;visibility:hidden;pointer-events:none";
+    held.innerHTML = '<div class="appointo-custom-btn" data-appointo-product-handle="sales-consultation-call" type="embed"></div>';
+    document.body.append(held);
+    keepPart("booking", held);
+    drawBookingCalendar(); // the free call's calendar, not this machine (src/shopify/shop.js)
+  };
+  const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(draw, { timeout: 3000 }) : setTimeout(draw, 1500));
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+}
+
 function start() {
   const d = shopData();
   const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
@@ -129,6 +148,7 @@ function start() {
   if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} />);
   document.documentElement.classList.add("os26-on");
   liftOverAppBars(); // a store app's bar pinned to the bottom pushes our floating buttons up (src/shopify/dock.js)
+  if (document.querySelector(".os26-pdp")) warmBooking(); // a machine page: its call popup opens with the calendar ready
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
 }

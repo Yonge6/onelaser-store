@@ -171,6 +171,10 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-card-more::after { content: ""; position: absolute; inset: 0; }
 .os26-card-more::before { content: "› "; float: right; margin-left: 4px; }
 
+/* the bar of sizes above the page (Hydra 7 Gen2 … Hydra 16 Gen1): in the middle of the page (the user, 12-17) */
+body:has(.os26-pdp) .product-list-nav .main-container { justify-content: center; }
+body:has(.os26-pdp) .product-list-nav .product-list { margin-inline: auto; }
+
 /* the pictures and the four lines under them, as in the design draft (yonge6.github.io/hydra-gen2-listing) */
 /* the call, the brochure and the three promises in one block (src/shopify/pdp.js): the repeated lines are hidden */
 html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os26-pdp-rows, html.os26-assured .os26-pdp .ol-mobile-product-actions { display: none !important; }

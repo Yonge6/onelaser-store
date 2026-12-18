@@ -4,7 +4,7 @@ import { img } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
-import { SHOP, keepPart, takePart } from "../shopify/shop.js";
+import { SHOP, drawBookingCalendar, keepPart, takePart } from "../shopify/shop.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
@@ -357,7 +357,7 @@ function StoreBooking() {
     if (pre && drawn()) { setReady(true); return keepIt; } // already showing (and maybe in use): never drawn again
     const seen = new MutationObserver(() => { if (drawn()) { setReady(true); seen.disconnect(); } });
     seen.observe(el, { childList: true, subtree: true });
-    const draw = () => { try { window.onRefreshAppointoWidget?.(); } catch { /* the calendar then stays on its loading line; the help line has the phone */ } };
+    const draw = () => drawBookingCalendar(); // also on a machine page (src/shopify/shop.js)
     draw();
     const again = setTimeout(() => { if (!drawn()) draw(); }, 1500); // the app's script may still be arriving when the card first shows
     return () => { seen.disconnect(); clearTimeout(again); keepIt(); };
