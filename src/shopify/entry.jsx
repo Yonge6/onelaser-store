@@ -162,7 +162,8 @@ function start() {
   const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
   mount("os26-assistant", () => <Assistant product={product} />);
   /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
-  if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} />);
+  const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
+  if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} talk={talks} />);
   /* A machine page with no owner reviews of its own: the store's, said as they are (src/components/PdpReviews.jsx),
      after the videos and before the specs. */
   const ownReviews = handle && homeReviews.machines.some((m) => m.handle === decodeURIComponent(handle));

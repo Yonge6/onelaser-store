@@ -19,6 +19,7 @@ import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap }
 import { layer } from "../shopify/shop.js";
 import { COMPARE_EXTRA, COMPARE_LINES } from "../data/site.js";
 import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
+import TalkBand from "./TalkBand.jsx";
 import { Icon, Link } from "./ui.jsx";
 
 const WORDS = new Set(SPEC_WORDS);
@@ -199,7 +200,8 @@ export function bandWords(show) {
    (the user, 12-20: "需要优化，你看下怎么设计更好"; before: three small pictures and a button). Each card: the picture,
    the bed drawn to one scale inside the largest bed of the row, who it is for, the price. A tap on another machine opens
    the comparison with this one and that one in the first two columns; the button opens it as it is. */
-export function CompareEntry({ handle, dark = false }) {
+/** talk: the "Not ready to order yet?" band under it; off where the page has a block of its own for that (XRF, VertiGo). */
+export function CompareEntry({ handle, dark = false, talk = !dark }) {
   const list = useMemo(comparable, []);
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
@@ -239,6 +241,7 @@ export function CompareEntry({ handle, dark = false }) {
           return <li key={m.handle}>{at ? <div className="cm-entry-m here">{card}</div> : <button type="button" className="cm-entry-m" aria-haspopup="dialog" aria-label={tf("Compare {a} with {b}", { a: plain(here), b: plain(m) })} onClick={() => go(m.handle)}>{card}</button>}</li>;
         })}
       </ul>
+      {talk && <TalkBand />}
       {picks && <CompareSheet handle={handle} picks={picks} onPicks={setPicks} onClose={() => setPicks(null)} />}
     </section>
   );

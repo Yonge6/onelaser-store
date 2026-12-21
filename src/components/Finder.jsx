@@ -3,8 +3,9 @@ import { createPortal } from "react-dom";
 import { t } from "../i18n.js";
 import { asset, byHandle, lockScroll, money as usdText, monthlyText, popupLink, useFocusTrap, isTopDialog } from "../lib.js";
 import { AddButton, Icon, Link } from "./ui.jsx";
+import TalkBand from "./TalkBand.jsx";
 import { contact, promo, saleOn } from "../data/site.js";
-import { SHOP, CONSULT_URL, SHOP_COPY, cur, layer, lowestOption } from "../shopify/shop.js";
+import { SHOP, cur, layer, lowestOption } from "../shopify/shop.js";
 
 /* In the store every price carries the visitor's currency label, as on the cards ("$4,499 USD"). */
 const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
@@ -384,16 +385,16 @@ function FinderResult({ answers, ranked }) {
         )}
         <p className="fr-fine">{pick.fine}</p>
       </div>
-      <div className="fr-lead">
+      {SHOP ? <TalkBand /> : <div className="fr-lead">
         <div>
           <h3>{t("Not ready to order yet?")}</h3>
-          <p>{SHOP ? t(SHOP_COPY.finderLead) : fill(t("Get a written quote for the {name} with your answers attached, or talk it through with a laser expert."), { name: top.name })}</p>
+          <p>{fill(t("Get a written quote for the {name} with your answers attached, or talk it through with a laser expert."), { name: top.name })}</p>
         </div>
         <div className="fr-lead-btns">
-          {SHOP ? <a {...popupLink("book", {}, CONSULT_URL)} className="fx-quote"><Icon name="calendar" size={16} />{t("Book a free call")}</a> : <button type="button" className="fx-quote" onClick={() => setLead("quote")}><Icon name="mail" size={16} />{t("Email me a written quote")}</button>}
+          <button type="button" className="fx-quote" onClick={() => setLead("quote")}><Icon name="mail" size={16} />{t("Email me a written quote")}</button>
           <a href={`tel:${contact.tel}`} className="fx-call"><Icon name="phone" size={16} />{t("Talk to a laser expert")}</a>
         </div>
-      </div>
+      </div>}
       {lead && <LeadDialog mode={lead} product={top} lines={lines} onClose={() => setLead(null)} />}
     </section>
   );
