@@ -281,6 +281,8 @@ export function Header({ path }) {
                       })}
                       {!SHOP && <Link to="/compare" className="mnav-soft">{t("Compare all machines")}</Link>}
                       <button type="button" className="mnav-soft" onClick={openFinder}>{t("Help me choose")}</button>
+                      {/* the Accessories menu is a menu of its own here */}
+                      <div className="mnav-links">{n.more.filter(([, url]) => url !== "/collections/accessories").map(([label, url]) => <Go key={label} url={url} onClick={() => setMobile(false)}>{t(label)}<Icon name="chevron" size={14} /></Go>)}</div>
                     </div>
                   ) : n.groups ? (
                     <div className="mnav-machines">

@@ -15,6 +15,10 @@ need(/if theme\.role != 'main' and product\.type != 'Refurbished machine'[^%]*-%
 need(/os26-refurb-check/.test(data) && /os26_refurb == 'none'[^]*display:none/.test(data), "os26-data: the menu link must stay hidden while no refurbished machine can be bought");
 need(/product\.type == 'Refurbished machine' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: a refurbished machine opened with another template must be sent to its own, or it can be bought while unfinished");
 {
+  const menu = readFileSync("src/components/Chrome.jsx", "utf8"), phone = menu.slice(menu.indexOf('className="mnav-machines"'));
+  need((phone.match(/n\.more(\.filter|\.map)/g) || []).length >= 2 && /mnav-links a\[href\*="\/collections\/refurbished"\]/.test(data), "Chrome.jsx: the phone menu's Lasers part must list n.more too (Refurbished is there), and os26-data must hide it there while nothing is on sale");
+}
+{
   const bot = readFileSync("src/components/Assistant.jsx", "utf8"), start = bot.indexOf("function reply(raw, product)");
   const own = bot.indexOf('has(s, ["refurb"])', start), first = bot.indexOf("lookup(s, quickAnswers", start), help = bot.indexOf("need a chiller", start);
   need(own > start && own < first && own < help && bot.slice(own, first).includes('view === "os26-refurb"'), "Assistant.jsx reply(): the refurbished answer (final sale, shorter warranty) must come before every other answer, or shoppers are promised 30-day returns");
