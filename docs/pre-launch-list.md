@@ -233,3 +233,5 @@
 - GPT 审查 12-21 的建议，未做：
   - 商品多起来以后核对：搜索每页 100 条、分类起价只看前 100 件商品。
   - `scripts/check-launch.mjs` 只看用没用新模板，不看搜索、全部分类、404 的正文是否为空；`scripts/check-team-pages.mjs` 缺一份修改前的样本。
+  - 配件是否适配要按规格判断：反射镜支架的 "X Series Only" 规格选了 Hydra Gen1 仍显示适配；PiBurn OMNI 底部对比区和上方提示不一致；激光管选了机型没有提示该买 C100 / C130 / C150 哪一款（`VERSION_FOR`，`src/data/supplies.js`）。
+  - 搜索命中 Hydra 13 Pro 时，切割评分仍按 Hybrid 算（`src/pages/Collection.jsx`）。
