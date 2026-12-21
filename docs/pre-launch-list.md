@@ -223,10 +223,15 @@
 
 ### 全站检查（2026-12-21，要团队确认）
 
-- **`/pages/engineer-1-on-1-feedback`（$25 优惠券页）写着"Leave a 5-star rating"才给券。** 用奖励换五星好评，违反 Trustpilot 规则，美国 FTC 的评价新规也不允许。建议改成"写一条真实评价就给券"，不提星级。文字在表单应用（Globo 98910）里，由团队改。
+- **`/pages/engineer-1-on-1-feedback`（$25 优惠券页）写着"Leave a 5-star rating"才给券。** 用奖励换五星好评，违反 Trustpilot 规则，美国 FTC 的评价新规也不允许。Trustpilot 不接受任何用奖励换来的评价，只去掉"五星"两个字也不行：发券要和写评价完全分开（例如做完 1 对 1 支持就给券），五种语言的文案一起改。文字在表单应用（Globo 98910）里，由团队改。
 - `/pages/machine-comparison`（Why OneLaser）：和"Brand A / Brand B"对比的数字没有出处，XRF 起价还写着 $4,295，"The New King of Desktop Lasers""10x / 5x / 10"也和现在的官方口号、规格不一致。这次只换了样式，内容要重写或下线。
 - `/pages/trade-up`、`/pages/education`：机器卡还是一代 XRF / Hydra 9 的旧标语，没有 Cobra 和 Hydra Gen2。
 - `/pages/user-manual`：没有 Cobra 的说明书，拿到文件后加上。
 - Hydra Gen2 分类页的搜索标题里 "Hydrid System" 应为 "Hybrid System"（后台 SEO 字段）。
 - XRF Gen2 页没有运费说明和发货时间两块。
 - 博客封面是同一套红黑模板，图里的小字在手机上看不清；由 Trung 决定要不要重做。
+- GPT 审查 12-21 的建议，未做：
+  - "帮我选机器"的说明写着会考虑预算，实际 6 道题里没有预算题：改文案或加一题（`src/pages/HelpChoose.jsx`、`src/pages/Collection.jsx`，五种语言）。
+  - 搜索结果点进商品时没带上匹配到的规格（搜荧光红亚克力，打开的可能是默认颜色）：保留店铺给的商品地址（`shopify-theme/sections/os26-search.liquid`）。
+  - 商品多起来以后核对：搜索每页 100 条、分类起价只看前 100 件商品。
+  - `scripts/check-launch.mjs` 只看用没用新模板，不看搜索、全部分类、404 的正文是否为空；`scripts/check-team-pages.mjs` 缺一份修改前的样本。
