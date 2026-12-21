@@ -870,5 +870,6 @@
  "Each slow pulse carries more energy, so RF cuts up to {0}× deeper than a glass tube of the same wattage.": "脉冲放慢后，每一下的能量更高，RF 的切割深度最高可达同功率玻璃管的 {0} 倍。",
  "Fast pulses keep detail fine": "脉冲快，刻得更细",
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "脉冲又快又小，高速雕刻时细线条和明暗过渡依然清晰。",
- "Saved": "已省"
+ "Saved": "已省",
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。"
 }

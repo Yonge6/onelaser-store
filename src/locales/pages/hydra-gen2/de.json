@@ -870,5 +870,6 @@
  "Each slow pulse carries more energy, so RF cuts up to {0}× deeper than a glass tube of the same wattage.": "Jeder langsame Puls trägt mehr Energie. So schneidet RF bis zu {0}-mal tiefer als eine Glasröhre gleicher Leistung.",
  "Fast pulses keep detail fine": "Schnelle Pulse halten Details fein",
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "Schnelle, kleine Pulse halten feine Linien und weiche Schattierungen, auch bei hohem Gravurtempo.",
- "Saved": "Gespart"
+ "Saved": "Gespart",
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an."
 }

@@ -3049,5 +3049,5 @@ export default {
   "Lower 48 states": "48 estados contiguos",
   "No shipping needed": "No requiere envío",
   "Outside the lower 48? Call {phone} for a shipping quote.": "¿Fuera de los 48 estados contiguos? Llama al {phone} para cotizar el envío.",
-  "Your pre-order wasn't added. Please try again in a minute, or call {phone}.": "No se añadió tu preventa. Inténtalo de nuevo en un minuto o llama al {phone}.",
+  "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "No pudimos añadir esta preventa. Si el envío es fuera de los 48 estados contiguos, llama al {phone} y lo organizamos.",
 };

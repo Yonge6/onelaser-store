@@ -206,6 +206,16 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-group-item--words:nth-last-child(1 of .os26-group-item--words):nth-child(1 of .os26-group-item--words) { grid-column: 1 / -1; }
 .os26-group:has(> :nth-child(3 of .os26-group-item--words)) > .os26-group-item--words { grid-column: span 2; }
 dialog.os26-sheet:has(.os26-group) { height: min(92vh, 1000px); }
+/* one picture in the popup: two thirds of the full height, whole and with no empty bands, so two thirds of the width too;
+   its words stand beside it, and the popup is only as tall as what it holds */
+.os26-group--one .os26-group-pic { cursor: default; }
+@media (min-width: 750px) {
+  .os26-group--one { row-gap: 32px; }
+  .os26-group--one .os26-group-item:has(.os26-group-pic) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+  .os26-group--one .os26-group-item:has(.os26-group-pic) > div { display: block; margin: 0; }
+  .os26-group--one .os26-group-item:has(.os26-group-pic) p { margin-top: 12px; padding: 0; font-size: 16px; line-height: 24px; }
+  dialog.os26-sheet:has(.os26-group--one) { height: fit-content; max-height: min(92vh, 1000px); }
+}
 /* the proof under the facts: an owner's words, or a test video with its picture; the video plays in place */
 .os26-proof { display: flex; align-items: center; gap: 16px; width: 100%; margin: 20px 0 0; padding: 16px 20px; border: 0; border-radius: 16px; background: var(--pdp-bg); color: var(--pdp-ink); text-align: left; }
 .os26-proof-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }

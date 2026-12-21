@@ -220,8 +220,11 @@
     const box = document.createElement("div");
     box.className = "os26-group";
     box.append(...[...src.children].map((el) => el.cloneNode(true)));
-    // each picture opens in the page's full-screen viewer, by click or by key
-    for (const pic of box.querySelectorAll(".os26-group-pic")) {
+    // Several pictures: each opens in the page's full-screen viewer, by click or by key. One picture only: it is large
+    // enough as it is, no magnifier, two thirds as high with its words beside it (the user, 12-21; pdp.css).
+    const pics = box.querySelectorAll(".os26-group-pic");
+    box.classList.toggle("os26-group--one", pics.length === 1);
+    if (pics.length > 1) for (const pic of pics) {
       pic.tabIndex = 0;
       pic.setAttribute("role", "button");
       pic.setAttribute("aria-label", "Tap to zoom in");
@@ -551,6 +554,7 @@
   const SAY = {
     refused: "We couldn't add everything. Please check your cart.",
     unknown: "We couldn't confirm what was added. Please check your cart before trying again.",
+    none: "Nothing was added. Try again with fewer add-ons. Outside the lower 48 states? Call (626) 800-4130.",
     "no-cart": "We couldn't load your cart. Please try again.",
     changed: "Your cart changed, so we updated this list. Please check it and try again.",
   };
@@ -697,8 +701,11 @@
         needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, (await cartItems()) || items, ticked, "changed");
         return;
       }
-      tell(end);
-      if (end === "no-cart") { // nothing was sent: the button may be pressed again
+      /* The store said no and the cart holds nothing of it: the way on is this list, not an empty cart (the user, 12-21) */
+      const now = end === "refused" ? await cartItems() : null, holds = now && heldIn(now);
+      const none = !!holds && want.every((w) => (holds[w.id] || 0) <= (held[w.id] || 0));
+      tell(none ? "none" : end);
+      if (end === "no-cart" || none) { // nothing was sent, or nothing went in: the button may be pressed again
         for (const x of extras) if (x.input) x.input.disabled = false;
         add.disabled = false;
         add.textContent = "Add selected to cart";
@@ -1130,7 +1137,7 @@
     };
     // a feature popup's pictures
     const large = (e) => {
-      const spot = e.target.closest?.(".os26-group-pic");
+      const spot = e.target.closest?.(".os26-group:not(.os26-group--one) .os26-group-pic");
       if (!spot || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
       e.preventDefault();
       const list = [...body.querySelectorAll(".os26-group-pic")];

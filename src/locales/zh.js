@@ -3049,5 +3049,5 @@ export default {
   "Lower 48 states": "美国本土 48 州",
   "No shipping needed": "无需运送",
   "Outside the lower 48? Call {phone} for a shipping quote.": "不在美国本土 48 州？致电 {phone} 获取运费报价。",
-  "Your pre-order wasn't added. Please try again in a minute, or call {phone}.": "预订没有加入购物车。请稍等一分钟再试，或致电 {phone}。",
+  "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "预订没能加入购物车。如果要送到美国本土 48 州以外，请致电 {phone}，我们来安排。",
 };

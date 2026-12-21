@@ -870,5 +870,6 @@
  "Each slow pulse carries more energy, so RF cuts up to {0}× deeper than a glass tube of the same wattage.": "Chaque impulsion lente porte plus d'énergie : le RF coupe jusqu'à {0} fois plus profond qu'un tube en verre de même puissance.",
  "Fast pulses keep detail fine": "Les impulsions rapides gardent les détails fins",
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "Des impulsions rapides et courtes gardent des lignes fines et des dégradés doux, même à grande vitesse.",
- "Saved": "Économisé"
+ "Saved": "Économisé",
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Rien n'a été ajouté. Réessayez avec moins d'accessoires. Hors des {0} États contigus ? Appelez le ({1}) {2}-{3}."
 }

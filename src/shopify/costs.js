@@ -1,8 +1,11 @@
 /* Shipping and sales tax under the cart's total (the user, 12-20: "运费和税没有看见有展示"): on the store's cart page, in
    the old theme's cart drawer (oldtheme.js loads this) and in the redesign's own drawer (components/CartDrawer.jsx).
-   - Shipping is the store's own answer for this cart (/cart/shipping_rates.json), never a figure kept here. The store
-     charges the same in all lower 48 states (checked in 11 of them, 12-20), so one address there stands for all; Alaska,
-     Hawaii and the territories get no rate from the store and are quoted by phone, as the machine pages say.
+   - Shipping is the store's own answer for these items, never a figure kept here, asked with a cart made only for the
+     question (Storefront API). NEVER ask with the buyer's cart (/cart/shipping_rates.json): the address asked about stays
+     on that cart, and one the store does not ship to empties it and makes every later add "already sold out" (it
+     happened to the user, 12-21).
+   - The store charges the same in all lower 48 states (checked in 11 of them, 12-20), so one address there stands for
+     all; Alaska, Hawaii and the territories get no rate and are quoted by phone, as the machine pages say.
    - Sales tax needs the buyer's address, and the store gives it only at checkout: it is named, with no figure.
    - No answer, or a cart in another currency than the page: "Calculated at checkout", and no total of ours.
    The theme's own total stays as it is, a figure the drawer is checked against (oldtheme.js, drawerMatchesCart): it is
@@ -11,7 +14,10 @@ import { onLang, t, tf } from "../i18n.js";
 import { PAGES, oldPageKey } from "./pagetext.js";
 import { cur } from "./shop.js";
 
-const PROBE = "shipping_address[zip]=90001&shipping_address[country]=United+States&shipping_address[province]=California";
+const WHERE = { countryCode: "US", provinceCode: "CA", zip: "90001" };
+const ASK = `fragment D on Cart { deliveryGroups(first: 20, withCarrierRates: true) { nodes { deliveryOptions { estimatedCost { amount currencyCode } } } } }
+mutation ($lines: [CartLineInput!]!, $to: [CartSelectableAddressInput!]) { cartCreate(input: { lines: $lines, delivery: { addresses: $to } }) { cart { id ...D @defer } userErrors { message } } }`;
+const API = "/api/2026-10/graphql.json";
 const KEEP = 10 * 60 * 1000;
 const KEY = "os26-cart-shipping";
 const root = () => window.Shopify?.routes?.root || "/";
@@ -24,10 +30,26 @@ export const cartKey = (cart) => (cart.items || []).map((i) => `${i.variant_id}x
 const known = new Map(); // cart key → { cents, at }
 try { for (const [k, v] of JSON.parse(sessionStorage.getItem(KEY) || "[]")) known.set(k, v); } catch { /* blocked */ }
 
-/** The cheapest rate (cents) in the store's answer, the one checkout starts with; null when it holds none. */
-export function cheapest(answer, currency = cur()) {
-  const all = (answer?.shipping_rates || []).filter((r) => r.currency === currency).map((r) => Math.round(Number(r.price) * 100)).filter((n) => Number.isFinite(n) && n >= 0);
-  return all.length ? Math.min(...all) : null;
+/** The deliveries (shipments) in the store's answer, which comes in parts: the rates follow the cart. */
+export function groupsIn(text) {
+  const found = [];
+  const look = (v) => {
+    if (!v || typeof v !== "object") return;
+    if (Array.isArray(v.deliveryGroups?.nodes)) found.push(...v.deliveryGroups.nodes);
+    else Object.values(v).forEach(look);
+  };
+  for (const line of text.split(/\r?\n/)) if (line.startsWith("{")) { try { look(JSON.parse(line)); } catch { /* not a whole part */ } }
+  return found;
+}
+/** Their cost together (cents): the cheapest option of each, the one checkout starts with. null when one has no rate. */
+export function costOf(groups, currency = cur()) {
+  let sum = 0;
+  for (const g of groups) {
+    const all = (g.deliveryOptions || []).filter((o) => o.estimatedCost?.currencyCode === currency).map((o) => Math.round(Number(o.estimatedCost.amount) * 100)).filter((n) => Number.isFinite(n) && n >= 0);
+    if (!all.length) return null;
+    sum += Math.min(...all);
+  }
+  return groups.length ? sum : null;
 }
 
 /** Shipping of a cart (/cart.js) to the lower 48, in cents; null when the store does not say. */
@@ -38,8 +60,16 @@ export async function shippingOf(cart) {
   const had = known.get(key);
   if (had && Date.now() - had.at < KEEP) return had.cents;
   try {
-    const r = await fetch(`${root()}cart/shipping_rates.json?${PROBE}`, { headers: json, cache: "no-store" });
-    const cents = r.ok ? cheapest(await r.json()) : null;
+    const lines = cart.items.map((i) => {
+      const plan = i.selling_plan_allocation?.selling_plan?.id;
+      return { merchandiseId: `gid://shopify/ProductVariant/${i.variant_id}`, quantity: i.quantity, ...(plan && { sellingPlanId: `gid://shopify/SellingPlan/${plan}` }) };
+    });
+    const r = await fetch(API, { // "omit": no cookie goes out or comes back, so the buyer's own cart is not part of it
+      method: "POST", credentials: "omit", cache: "no-store",
+      headers: { "Content-Type": "application/json", Accept: "multipart/mixed; deferSpec=20220824, application/json" },
+      body: JSON.stringify({ query: ASK, variables: { lines, to: [{ selected: true, oneTimeUse: true, address: { deliveryAddress: WHERE } }] } }),
+    });
+    const cents = r.ok ? costOf(groupsIn(await r.text())) : null;
     if (cents == null) return null;
     known.set(key, { cents, at: Date.now() });
     try { sessionStorage.setItem(KEY, JSON.stringify([...known].slice(-5))); } catch { /* full or blocked */ }

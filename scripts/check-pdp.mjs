@@ -276,6 +276,14 @@ if ((script.match(/os26-pdp-off/g) || []).length < 2 || !section.includes("html:
   fails.push("sections may be hidden only where the script that opens them runs (product.type == 'Laser', class os26-pdp-off when it fails)");
 
 /* Run on its own output the generator must change nothing: the draft's templates are its output already. */
+// a popup with one picture: no magnifier, no full screen, two thirds as high with its words beside it (the user, 12-21)
+{
+  const js = read("src/shopify/pdp.js"), css = read("src/shopify/pdp.css");
+  if (!/toggle\("os26-group--one", pics\.length === 1\)/.test(js) || !/if \(pics\.length > 1\) for \(const pic of pics\)/.test(js)) fails.push("pdp.js: a popup with one picture must carry the class os26-group--one and get no magnifier (groupOf)");
+  if (!js.includes(".os26-group:not(.os26-group--one) .os26-group-pic")) fails.push("pdp.js: the only picture of a popup must not open full screen");
+  if (!/\.os26-group--one \.os26-group-item:has\(\.os26-group-pic\) \{[^}]*grid-template-columns: minmax\(0, 2fr\) minmax\(0, 1fr\)/.test(css)) fails.push("pdp.css: the only picture of a popup takes two thirds of the width, so it is two thirds as high without being cut");
+}
+
 const dir = mkdtempSync(join(tmpdir(), "os26-pdp-"));
 try {
   execFileSync("python3", ["-I", "scripts/pdp-templates.py", "theme-patches", dir], { stdio: "pipe" });

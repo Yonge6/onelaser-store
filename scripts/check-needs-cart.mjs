@@ -70,7 +70,8 @@ const sends = js.match(/cart\/add/g).length - (js.match(/form\[action\*="\/cart\
 if (sends !== 1) fails.push(`src/shopify/pdp.js names cart/add ${sends} times outside the page's form: the needs list sends one request, in addAll`);
 if ((js.match(/\baddAll\b/g) || []).length !== 2 || (js.match(/\bbuyOnce\(/g) || []).length !== 1 || (js.match(/\bio\.add\(/g) || []).length !== 1) fails.push("src/shopify/pdp.js: addAll goes to the store only through buyOnce, called in one place (the button), and buyOnce asks once: no second try");
 if (!/needsPanel\(panel, c, \{[^}]*\}, first \|\| \[\], new Set\(\), ""\)/.test(js) || /checked = true/.test(js)) fails.push("src/shopify/pdp.js: the needs list opens with no extra ticked (new Set())");
-if (!/else add\.replaceWith\(toCart\(\)\)/.test(js)) fails.push('src/shopify/pdp.js: after a refused or unanswered request the button becomes "View cart"; it must not be pressed again');
+if (!/const none = !!holds && want\.every\(/.test(js) || !/if \(end === "no-cart" \|\| none\)/.test(js)) fails.push("src/shopify/pdp.js: when the store refused and the cart holds nothing of the list, say so and let the button be pressed again, never lead to an empty cart");
+if (!/else add\.replaceWith\(toCart\(\)\)/.test(js)) fails.push('src/shopify/pdp.js: after an unanswered request, or a refused one with part of the list in the cart, the button becomes "View cart"; it must not be pressed again');
 // gpt-review 12-20 (blocked): a page reloaded while the add was on its way could buy the machine again
 if (!/const addAll = \(items\) => \(unsure\(true\), Promise\.race\(/.test(js) || !/if \(end !== "unknown"\) unsure\(false\); return end;/.test(js)) fails.push("src/shopify/pdp.js: addAll must mark the add as unsure before the request leaves, and clear the mark only on an answer");
 // gpt-review 12-20 (blocked): with the popup closed while its add was on the way, the page's own button bought a second machine
