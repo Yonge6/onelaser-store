@@ -32,5 +32,36 @@ for (const page of dirs) {
     if (extra.length) bad.push(`${page}/${code}.json has ${extra.length} pieces not in keys.json (first: "${extra[0].slice(0, 60)}")`);
   }
 }
+/* Our own words on the machine pages (cards, their popups, videos, the four points, the spec list) are in the page's list, so
+   later copy cannot stay English for readers of another language (gpt-review 12-21). The template's file → its list. */
+const LIST = [[/hydra-\d+-gen2/, "hydra-gen2"], [/xrf-model|demo-host/, "xrf-gen2"], [/vertigo/, "vertigo"], [/hydra-(9|16)-new/, "hydra-gen1"], [/cobra/, "cobra"]];
+const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
+const patches = new URL("../theme-patches/", import.meta.url);
+let words = 0;
+for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test(x))) {
+  const list = LIST.find(([re]) => re.test(f))?.[1];
+  if (!list) continue; // the XT page keeps its English words, as before
+  const keys = new Set(JSON.parse(fs.readFileSync(new URL(`${list}/keys.json`, root), "utf8")));
+  const { sections } = JSON.parse(fs.readFileSync(new URL(f, patches), "utf8").replace(/^\s*\/\*[\s\S]*?\*\//, ""));
+  const say = [];
+  for (const x of Object.values(sections)) {
+    if (x.disabled) continue;
+    const blocks = Object.values(x.blocks || {}).filter((b) => !b.disabled).map((b) => b.settings || {});
+    if (x.type === "os26-pdp-highlights") {
+      say.push(x.settings.heading, x.settings.text);
+      for (const c of blocks) say.push(c.title, c.text, c.lead, c.group, c.claim, ...(c.facts || "").split("|"), ...(c.items || "").split("\n").flatMap((l) => l.split("|").slice(1, 3)));
+    }
+    if (x.type === "Slide-introduction-imgs") say.push(x.settings.title, x.settings.description, ...blocks.flatMap((c) => [c.subtitle, c.content]));
+    if (x.type === "Product-specs-accordion") say.push(...blocks.flatMap((c) => [c.group_title, c.label, c.value, c.value_note]));
+  }
+  for (const t of say) {
+    const plain = (t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    let n = 0;
+    const key = plain.replace(NUM, () => `{${n++}}`);
+    if (!/\b(?!mm|in|lb|kg|dB|macOS|dpi)[a-z]{2,}/.test(plain)) continue; // figures, units and names read the same everywhere
+    words++;
+    if (!keys.has(key)) bad.push(`${f}: "${plain.slice(0, 80)}" is not in src/locales/pages/${list}: add it to keys.json and to the five languages`);
+  }
+}
 if (bad.length) { console.error(`page text:\n  - ${bad.slice(0, 30).join("\n  - ")}${bad.length > 30 ? `\n  … ${bad.length - 30} more` : ""}`); process.exit(1); }
-console.log(`page text: ${dirs.length} page(s), ${total} pieces, complete in ${LANGS.length} languages`);
+console.log(`page text: ${dirs.length} page(s), ${total} pieces, complete in ${LANGS.length} languages; ${words} lines of the machine pages have theirs`);

@@ -15,13 +15,21 @@ export const PAGES = {
   "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
   "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
   "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
+  // the pages made after the Hydra Gen2 one (12-21); both XRF pages, both first Hydras and the three Cobras share a list
+  "onelaser-xrf-desktop-laser-machine": "xrf-gen2",
+  "vertigo-vertical-laser-engraver": "vertigo",
+  "onelaser-hydra-9-laser-engraving-machine": "hydra-gen1",
+  "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube": "hydra-gen1",
+  "cobra-8-90w-co2-laser-engraver-cutter": "cobra",
+  "cobra-10-100w-co2-laser-engraver-cutter": "cobra",
+  "cobra-14-130w-co2-laser-engraver-cutter": "cobra",
   "/cart": "cart", // the store's cart page
 };
 
 /** This page's place in PAGES: a product's handle, or "/cart". */
 export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/cart\/?$/.test(window.location.pathname) ? "/cart" : ""));
 
-const SKIP = ".os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper";
+const SKIP = ".os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
 const HEADS = ".tab-item, h2, h3, h4, .tech-showcase__badge";
 const ATTRS = ["placeholder"];
