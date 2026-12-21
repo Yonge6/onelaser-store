@@ -35,6 +35,14 @@ export function preorderIn(body) {
   return item?.id && (item.plan || planOf(item.id)) ? item : null;
 }
 
+/** The same request with the pre-order plan it left out. */
+function withPlan(body, plan) {
+  if (typeof body !== "string") { body.set("selling_plan", plan); return body; }
+  const b = JSON.parse(body);
+  (b.items ? b.items[0] : b).selling_plan = plan;
+  return JSON.stringify(b);
+}
+
 const soldOut = async (r) => {
   if (r?.status !== 422) return false;
   const e = await r.clone().json().catch(() => ({}));
@@ -43,7 +51,8 @@ const soldOut = async (r) => {
 
 const REFUSED = "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.";
 /* The theme's product form locks its button after any refusal, so a second click did nothing. */
-const unlock = () => document.querySelectorAll('product-form [type="submit"][aria-disabled="true"]').forEach((b) => {
+const unlock = (id) => document.querySelectorAll('product-form [type="submit"][aria-disabled="true"]').forEach((b) => {
+  if (String(b.form?.elements?.id?.value || "") !== String(id)) return; // this request's button, no other product's
   b.removeAttribute("aria-disabled");
   const said = b.querySelector(".sold-out-message");
   if (said) { said.classList.add("hidden"); b.querySelector("span.hidden:not(.sold-out-message)")?.classList.remove("hidden"); }
@@ -56,12 +65,13 @@ export function guardPreorders() {
   const own = window.fetch;
   window.fetch = async function (input, init) {
     const url = typeof input === "string" ? input : input?.url || String(input || "");
-    if (!ADD.test(url) || !preorderIn(init?.body)) return own.call(this, input, init);
-    const r = await own.call(this, input, init);
+    const item = ADD.test(url) ? preorderIn(init?.body) : null;
+    if (!item) return own.call(this, input, init);
+    const r = await own.call(this, input, item.plan ? init : { ...init, body: withPlan(init.body, planOf(item.id)) });
     if (!(await soldOut(r))) return r;
     const english = OLD_PAGE() && !PAGES[oldPageKey()]; // a page without a word list stays English
     const say = english ? REFUSED.replace("{phone}", PHONE) : tf(REFUSED, { phone: PHONE });
-    setTimeout(unlock, 300);
+    setTimeout(() => unlock(item.id), 300);
     return new Response(JSON.stringify({ status: 422, message: say, description: say }), { status: 422, headers: { "Content-Type": "application/json" } });
   };
 }

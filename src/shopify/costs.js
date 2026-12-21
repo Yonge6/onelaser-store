@@ -16,7 +16,7 @@ import { cur } from "./shop.js";
 
 const WHERE = { countryCode: "US", provinceCode: "CA", zip: "90001" };
 const ASK = `fragment D on Cart { deliveryGroups(first: 20, withCarrierRates: true) { nodes { deliveryOptions { estimatedCost { amount currencyCode } } } } }
-mutation ($lines: [CartLineInput!]!, $to: [CartSelectableAddressInput!]) { cartCreate(input: { lines: $lines, delivery: { addresses: $to } }) { cart { id ...D @defer } userErrors { message } } }`;
+mutation ($lines: [CartLineInput!]!, $codes: [String!], $to: [CartSelectableAddressInput!]) { cartCreate(input: { lines: $lines, discountCodes: $codes, delivery: { addresses: $to } }) { cart { id ...D @defer } userErrors { message } } }`;
 const API = "/api/2026-10/graphql.json";
 const KEEP = 10 * 60 * 1000;
 const KEY = "os26-cart-shipping";
@@ -24,8 +24,10 @@ const root = () => window.Shopify?.routes?.root || "/";
 const json = { Accept: "application/json" };
 export const PHONE = "(626) 800-4130";
 
-/** What the shipping of a cart depends on: its lines. */
-export const cartKey = (cart) => (cart.items || []).map((i) => `${i.variant_id}x${i.quantity}`).sort().join(",");
+const codesOf = (cart) => (cart.discount_codes || []).filter((d) => d.applicable !== false && d.code).map((d) => d.code);
+/** What the shipping of a cart depends on: its lines, and what they cost now. A discount can take a cart below the
+    free-shipping line without a change to its lines (gpt-review 12-21, blocked). */
+export const cartKey = (cart) => [(cart.items || []).map((i) => `${i.variant_id}x${i.quantity}`).sort().join(","), cart.total_price, cart.currency || "", codesOf(cart).sort().join(",")].join("|");
 
 const known = new Map(); // cart key → { cents, at }
 try { for (const [k, v] of JSON.parse(sessionStorage.getItem(KEY) || "[]")) known.set(k, v); } catch { /* blocked */ }
@@ -45,7 +47,8 @@ export function groupsIn(text) {
 export function costOf(groups, currency = cur()) {
   let sum = 0;
   for (const g of groups) {
-    const all = (g.deliveryOptions || []).filter((o) => o.estimatedCost?.currencyCode === currency).map((o) => Math.round(Number(o.estimatedCost.amount) * 100)).filter((n) => Number.isFinite(n) && n >= 0);
+    const all = (g.deliveryOptions || []).filter((o) => o.estimatedCost?.currencyCode === currency && o.estimatedCost.amount != null && o.estimatedCost.amount !== "") // no price is not "free"
+      .map((o) => Math.round(Number(o.estimatedCost.amount) * 100)).filter((n) => Number.isFinite(n) && n >= 0);
     if (!all.length) return null;
     sum += Math.min(...all);
   }
@@ -67,7 +70,7 @@ export async function shippingOf(cart) {
     const r = await fetch(API, { // "omit": no cookie goes out or comes back, so the buyer's own cart is not part of it
       method: "POST", credentials: "omit", cache: "no-store",
       headers: { "Content-Type": "application/json", Accept: "multipart/mixed; deferSpec=20220824, application/json" },
-      body: JSON.stringify({ query: ASK, variables: { lines, to: [{ selected: true, oneTimeUse: true, address: { deliveryAddress: WHERE } }] } }),
+      body: JSON.stringify({ query: ASK, variables: { lines, codes: codesOf(cart), to: [{ selected: true, oneTimeUse: true, address: { deliveryAddress: WHERE } }] } }),
     });
     const cents = r.ok ? costOf(groupsIn(await r.text())) : null;
     if (cents == null) return null;
@@ -115,6 +118,7 @@ export function cartCosts() {
   const sayf = (s, v) => (own ? tf(s, v) : s.replace(/\{(\w+)\}/g, (_, k) => v[k]));
   const open = (foot) => !d || !d.contains(foot) || d.classList.contains("active"); // a closed drawer asks the store nothing
   const feet = () => [...document.querySelectorAll(FOOTS)].filter((f) => f.querySelector(".totals__total-value") && open(f));
+  const same = (f, cart) => Number((f.querySelector(".totals__total-value")?.textContent || "").replace(/\D/g, "")) === cart.total_price;
   let last = 0;
   let shown = null;
   const put = (foot, cart, ship) => {
@@ -145,13 +149,13 @@ export function cartCosts() {
     const cart = await fetch(`${root()}cart.js`, { headers: json, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (mine !== last || !cart) return;
     // only under the total this cart has: a drawer that still shows the cart before is redrawn by the theme, and comes back here
-    const same = (f) => Number(f.querySelector(".totals__total-value").textContent.replace(/\D/g, "")) === cart.total_price;
-    const mineToo = () => feet().filter((f) => cart.item_count && same(f));
+    const mineToo = () => feet().filter((f) => cart.item_count && same(f, cart));
     mineToo().forEach((f) => put(f, cart, undefined));
     const ship = await shippingOf(cart);
     if (mine !== last) return;
     shown = { cart, ship };
-    mineToo().forEach((f) => put(f, cart, ship));
+    // a drawer closed meanwhile gets its figure too: it would show "…" when it is opened again
+    [...document.querySelectorAll(FOOTS)].filter((f) => cart.item_count && f.querySelector(".os26-costs") && same(f, cart)).forEach((f) => put(f, cart, ship));
   };
   let timer = 0;
   const soon = () => {
@@ -160,6 +164,9 @@ export function cartCosts() {
   };
   for (const el of [d, page]) if (el) new MutationObserver(soon).observe(el, { childList: true, subtree: true });
   if (d) new MutationObserver(soon).observe(d, { attributes: true, attributeFilter: ["class"] });
-  onLang(() => { if (shown) feet().forEach((f) => { clear(f); put(f, shown.cart, shown.ship); }); });
+  onLang(() => { // an older cart's figures are never drawn again: that foot is asked for anew
+    for (const f of document.querySelectorAll(FOOTS)) { if (!f.querySelector(".os26-costs")) continue; clear(f); if (shown && same(f, shown.cart)) put(f, shown.cart, shown.ship); }
+    soon();
+  });
   soon();
 }

@@ -72,6 +72,7 @@ export default function CartDrawer() {
           <p className="cd-sum"><span>{shown.count === 1 ? t("Subtotal (1 item)") : tf("Subtotal ({n} items)", { n: shown.count })}</span><b>{usd(shown.subtotal)}</b></p>
           {cost ? (
             <>
+              {ship.of.items_subtotal_price > ship.of.total_price && <p className="cd-cost"><span>{t("Discount")}</span><b>−{usd((ship.of.items_subtotal_price - ship.of.total_price) / 100)}</b></p>}
               <p className="cd-cost"><span>{t("Shipping")}{cost.where && <small>{cost.where}</small>}</span><b>{cost.shipping}</b></p>
               <p className="cd-cost"><span>{t("Sales tax")}</span><b>{cost.tax}</b></p>
               {cost.total && <p className="cd-sum cd-all"><span>{t("Total before tax")}</span><b>{cost.total}</b></p>}

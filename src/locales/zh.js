@@ -3050,4 +3050,5 @@ export default {
   "No shipping needed": "无需运送",
   "Outside the lower 48? Call {phone} for a shipping quote.": "不在美国本土 48 州？致电 {phone} 获取运费报价。",
   "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "预订没能加入购物车。如果要送到美国本土 48 州以外，请致电 {phone}，我们来安排。",
+  "Discount": "优惠",
 };

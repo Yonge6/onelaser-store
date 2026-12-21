@@ -3050,4 +3050,5 @@ export default {
   "No shipping needed": "Aucune livraison requise",
   "Outside the lower 48? Call {phone} for a shipping quote.": "Hors des 48 États contigus ? Appelez le {phone} pour un devis de livraison.",
   "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "Impossible d'ajouter cette précommande. Pour une livraison hors des 48 États contigus, appelez le {phone} et nous l'organisons.",
+  "Discount": "Remise",
 };

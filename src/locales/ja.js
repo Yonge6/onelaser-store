@@ -3050,4 +3050,5 @@ export default {
   "No shipping needed": "配送不要",
   "Outside the lower 48? Call {phone} for a shipping quote.": "米国本土48州以外への送料は {phone} までお問い合わせください。",
   "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "予約商品をカートに追加できませんでした。米国本土48州以外への配送は {phone} までお電話ください。手配いたします。",
+  "Discount": "割引",
 };

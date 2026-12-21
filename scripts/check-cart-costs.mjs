@@ -36,6 +36,11 @@ await lines("refused (too many requests)", { ok: false }, cart(5), [AT, AT, null
 await lines("a cart not in dollars", rates(["499.0"]), cart(6, { currency: "CAD" }), [AT, AT, null]);
 await lines("nothing to ship", null, cart(7, { requires_shipping: false }), ["No shipping needed", AT, "$9,999.00"]);
 asked = 0; await lines("asked once per cart", null, cart(1), ["$499.00", AT, "$10,498.00"]); is("asked again", asked, 0);
+// a discount changes the price, not the lines: free shipping kept from before would be wrong (gpt-review 12-21, blocked)
+await lines("free over the line", rates(["0.0"]), cart(20, { total_price: 10797 }), ["Free", AT, "$107.97"]);
+await lines("a code takes it below: asked again", rates(["12.0"]), cart(20, { total_price: 9797, discount_codes: [{ code: "TEN", applicable: true }] }), ["$12.00", AT, "$109.97"]);
+is("the code goes with the question", JSON.parse(last.init.body).variables.codes, ["TEN"]);
+await lines("a rate without a price is not free", rates([""], [null]), cart(21), [AT, AT, null]);
 // never with the buyer's own cart: an address asked about stays on it and can empty it (12-21)
 reply = rates(["499.0"]); await shippingOf({ ...cart(10), items: [{ variant_id: 10, quantity: 2, selling_plan_allocation: { selling_plan: { id: 77 } } }] });
 is("asked without the buyer's cookies", last.init.credentials, "omit");
