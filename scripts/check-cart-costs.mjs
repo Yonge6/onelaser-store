@@ -45,6 +45,7 @@ is("the code goes with the question", JSON.parse(last.init.body).variables.codes
 goods = 10797; await lines("a member's price the question's cart does not get", rates(["0.0"]), cart(22, { total_price: 9797 }), [AT, AT, null]); goods = null;
 warnings = [{ message: "code refused" }]; await lines("the store warned", rates(["0.0"]), cart(23), [AT, AT, null]); warnings = [];
 await lines("a rate without a price is not free", rates([""], [null]), cart(21), [AT, AT, null]);
+window.__OS26__ = { signedIn: true }; await lines("a signed-in customer (may ship free where others do not)", rates(["12.0"]), cart(30), [AT, AT, null]); window.__OS26__ = {};
 // never with the buyer's own cart: an address asked about stays on it and can empty it (12-21)
 reply = rates(["499.0"]); await shippingOf({ ...cart(10), items: [{ variant_id: 10, quantity: 2, selling_plan_allocation: { selling_plan: { id: 77 } } }] });
 is("asked without the buyer's cookies", last.init.credentials, "omit");

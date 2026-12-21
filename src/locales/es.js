@@ -3055,4 +3055,5 @@ export default {
   "Opening checkout\u2026": "Abriendo el pago…",
   "Ships within {n} business days": "Se envía en {n} días hábiles",
   "Or pay faster with": "O paga más rápido con",
+  "{wait} of {all}, ships within {n} business days": "{wait} de {all}, se envía en {n} días hábiles",
 };

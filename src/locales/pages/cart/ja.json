@@ -16,5 +16,6 @@
  "Items total": "商品合計",
  "Pre-order": "予約注文",
  "Ships within {0} business days": "{0}営業日以内に発送",
- "Or pay faster with": "または簡単決済"
+ "Or pay faster with": "または簡単決済",
+ "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送"
 }

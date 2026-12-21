@@ -17,12 +17,26 @@ const ADD = /\/cart\/add(\.js)?(\?|$)/;
 
 /** The name of the note on the line, as the order shows it. */
 export const NOTE = "Pre-order";
-/** The note of an option on pre-order ("Ships within 30 business days"), or null when it sells from stock. */
+/** What the page knows of an option that goes on selling: { words: "Ships within 30 business days", left: in stock }, or null. */
+export function stockOf(id) {
+  for (const p of Object.values(shopData().live || {})) for (const v of p.v || []) if (String(v[0]) === String(id)) return v[5] ? { words: v[5], left: Number(v[6]) || 0 } : null;
+  return null;
+}
+/** The note of an option that is out of stock, or null when it sells from stock. */
 export function noteOf(id) {
   const own = typeof window !== "undefined" && window.OneLaserPreorderNote?.(id);
   if (own) return own;
-  for (const p of Object.values(shopData().live || {})) for (const v of p.v || []) if (String(v[0]) === String(id)) return v[5] || null;
-  return null;
+  const s = stockOf(id);
+  return s && s.left <= 0 ? s.words : null;
+}
+/** The syncX plan of an option, or a plan like it: the only kind the note takes the place of. */
+const syncx = (item) => { const d = item?.selling_plan_allocation?.selling_plan?.description || ""; return /"displayCondition":/.test(d) ? d : ""; };
+/** The ship words of such a plan: its message, or its date while that is still to come. */
+export function planWords(d) {
+  const say = /"deliveryMessage":"([^"\\]+)"/.exec(d)?.[1];
+  if (say) return say;
+  const day = new Date(/"deliveryDate":"([^"]+)"/.exec(d)?.[1] || "");
+  return day > new Date() ? `Ships by ${day.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" })}` : "Yes";
 }
 
 /** The single pre-order item an add request asks for (its id), or null (several items, or none on pre-order). */
@@ -38,11 +52,14 @@ export function preorderIn(body) {
   return id && noteOf(id) ? id : null;
 }
 
+/** Another plan than the pre-order one, chosen on purpose: that line keeps it. */
+const other = (id, plan) => { const own = window.OneLaserPreorderPlans?.[id]; return !!(plan && own && String(plan) !== String(own)); };
+
 /** The same request, each item on pre-order with its note and without the app's plan. */
 export function withNotes(body) {
   if (typeof FormData !== "undefined" && body instanceof FormData) {
     const note = body.get("id") && noteOf(body.get("id"));
-    if (note) { body.delete("selling_plan"); body.set(`properties[${NOTE}]`, note); }
+    if (note && !other(body.get("id"), body.get("selling_plan"))) { body.delete("selling_plan"); body.set(`properties[${NOTE}]`, note); }
     return body;
   }
   if (typeof body !== "string") return body;
@@ -51,7 +68,7 @@ export function withNotes(body) {
     let changed = false;
     for (const it of Array.isArray(b.items) ? b.items : [b]) {
       const note = it?.id && noteOf(it.id);
-      if (note) { delete it.selling_plan; it.properties = { ...it.properties, [NOTE]: note }; changed = true; }
+      if (note && !other(it.id, it.selling_plan)) { delete it.selling_plan; it.properties = { ...it.properties, [NOTE]: note }; changed = true; }
     }
     return changed ? JSON.stringify(b) : body;
   } catch { return body; }
@@ -91,26 +108,53 @@ export function guardPreorders() {
   };
 }
 
-/** A cart filled before 12-21 holds its pre-orders with the app's plan, and so without express buttons (the user,
-    12-21: "4个快速结算按钮不见了"). Each such line is changed once, as the page loads: the same item, quantity and price,
-    the note in place of the plan. Another kind of plan (a subscription) is left alone. Resolves true when a line changed. */
-export async function noteOldPreorders(ask = (url, o) => window.fetch(url, o)) {
-  const root = window.Shopify?.routes?.root || "/";
-  const json = { "Content-Type": "application/json", Accept: "application/json" };
+/** The first line of a cart whose note is not right, as { line, item, note }, or null. Right is:
+    - out of stock: the option's words, "Ships within 30 business days";
+    - more in the cart than in stock: how many of them wait, "1 of 2, ships within 30 business days" (gpt-review 12-21,
+      blocked: the whole order looked like one from stock); lines of the same option use the stock up in their order;
+    - all in stock: none;
+    - with the app's plan (a cart from before 12-21, which gets no express buttons): the note in its place.
+    An option the page knows nothing of keeps what it has. */
+export function wrongNote(cart) {
+  const used = new Map();
+  for (const [i, item] of (cart.items || []).entries()) {
+    const id = item.variant_id, s = stockOf(id), plan = syncx(item);
+    if (item.selling_plan_allocation && !plan) continue; // a subscription, or another app's plan
+    const has = item.properties?.[NOTE] || null;
+    let note = plan ? planWords(plan) : has;
+    if (s) {
+      const from = Math.max(0, s.left - (used.get(id) || 0));
+      const wait = Math.max(0, item.quantity - from);
+      used.set(id, (used.get(id) || 0) + item.quantity);
+      note = !wait ? null : wait === item.quantity ? s.words : `${wait} of ${item.quantity}${s.words === "Yes" ? "" : `, ${s.words[0].toLowerCase()}${s.words.slice(1)}`}`;
+    }
+    if (plan || note !== has) return { line: i + 1, item, note };
+  }
+  return null;
+}
+
+/** Puts the notes of a cart right, one line at a time, each on the cart the store has just answered with. Same items,
+    quantities and prices. Resolves to { cart, changed }; a line the store will not change ends it, with nothing lost. */
+export async function settleNotes(cart, ask = (url, o) => window.fetch(url, o)) {
+  const url = `${window.Shopify?.routes?.root || "/"}cart/change.js`;
   let changed = false;
   try {
-    const r = await ask(`${root}cart.js`, { headers: json, cache: "no-store" });
-    if (!r.ok) return false;
-    for (const item of (await r.json()).items || []) {
-      const words = item.selling_plan_allocation?.selling_plan?.description || "";
-      if (!/"displayCondition":/.test(words)) continue; // syncX writes this on its pre-order plans
-      const note = /"deliveryMessage":"([^"\\]+)"/.exec(words)?.[1] || "Yes";
-      const a = await ask(`${root}cart/change.js`, { method: "POST", headers: json, body: JSON.stringify({ id: item.key, quantity: item.quantity, selling_plan: null, properties: { ...item.properties, [NOTE]: note } }) });
-      if (!a.ok) return changed; // the line stays as it was; checkout works with it
+    for (let turn = 0; turn < 20; turn += 1) {
+      const w = wrongNote(cart);
+      if (!w) break;
+      const properties = { ...w.item.properties };
+      if (w.note || properties[NOTE] != null) properties[NOTE] = w.note || ""; // the store takes no property away: an empty one is not shown
+      // by line number, as Shopify asks for a change of selling plan
+      const r = await ask(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ line: w.line, quantity: w.item.quantity, properties, ...(w.item.selling_plan_allocation && { selling_plan: null }) }) });
+      const next = r.ok ? await r.json() : null;
+      if (!next?.items || next.item_count !== cart.item_count) return { cart: next?.items ? next : cart, changed };
+      const again = wrongNote(next);
+      if (again && again.line === w.line && again.item.variant_id === w.item.variant_id) return { cart: next, changed }; // taken, but not kept: do not ask for ever
+      cart = next;
       changed = true;
     }
-  } catch { /* no answer: the cart is as it was, or the next page looks again */ }
-  return changed;
+  } catch { /* no answer: the next look at the cart tries again */ }
+  return { cart, changed };
 }
 
 /** The pre-order button (syncX app) submits the product form itself. "Frequently bought together" (Selleasy app) puts

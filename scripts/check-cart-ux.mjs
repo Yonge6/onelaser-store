@@ -16,8 +16,10 @@ const { shipsOf, shipWords, withoutGiftReads } = await import(pathToFileURL(out)
 const fails = [];
 const is = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
 const plan = (description) => ({ selling_plan_allocation: { selling_plan: { name: "Preorder", description } } });
-is("a pre-order's ship time", shipsOf(plan('{"deliveryMessage":"Ships within 30 business days","x":1}')), "Ships within 30 business days");
-is("a pre-order without one", shipsOf(plan("")), "");
+is("a pre-order's ship time", shipsOf(plan('{"displayCondition":"OUT_OF_STOCK","deliveryMessage":"Ships within 30 business days"}')), "Ships within 30 business days");
+is("a pre-order without one", shipsOf(plan('{"displayCondition":"OUT_OF_STOCK"}')), "");
+is("a subscription", shipsOf(plan("Every month")), null);
+is("part of a line", shipWords("1 of 2, ships within 30 business days", (s, v) => [s, v.wait, v.all, v.n].join("|")), "{wait} of {all}, ships within {n} business days|1|2|30");
 is("an item in stock", shipsOf({}), null);
 is("the note on the line", shipsOf({ properties: { "Pre-order": "Ships within 30 business days" } }), "Ships within 30 business days");
 is("the usual words", shipWords("Ships within 30 business days", (s, v) => `${s}|${v.n}`), "Ships within {n} business days|30");

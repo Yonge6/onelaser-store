@@ -2941,7 +2941,7 @@
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-material-acrylic-production-v2.webp",
             "title": "What you can make and sell",
-            "group": "Will it pay for itself?",
+            "group": "Materials and projects",
             "text": "Materials, finished pieces, and product ideas with price and margin estimates.",
             "lead": "See what you can make from each material, plus product ideas with sample price and margin estimates.",
             "facts": "Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
@@ -2952,7 +2952,7 @@
           "type": "card",
           "settings": {
             "title": "Deeper cuts, same wattage",
-            "group": "Will it pay for itself?",
+            "group": "Materials and projects",
             "text": "Slow the pulse to cut deep, speed it up for fine detail.",
             "lead": "One RF laser does both jobs. You set how fast it pulses to match the work.",
             "facts": "Up to 1.85× deeper than glass|Fine detail at full speed|One laser for both jobs",
@@ -2964,9 +2964,22 @@
         "card_8": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
+            "title": "Long, tall and round pieces",
+            "group": "Materials and projects",
+            "text": "Pass-through doors, a bed that drops, and a port for the optional rotary.",
+            "lead": "Take the jobs that don't lie flat inside the bed.",
+            "facts": "0.8 in front-to-back opening|8.9 in bed travel|4-pin rotary port",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Feed long boards straight through | Doors at the front and back let stock run through the machine. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for tall pieces | The bed travels 8.9 in (225 mm), enough for thin sheet or a finished box.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\n | A bed for heavy stock | The work bed holds up to 65 lb (30 kg)."
+          }
+        },
+        "card_9": {
+          "type": "card",
+          "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp",
             "title": "Runs without a computer",
-            "group": "Will it pay for itself?",
+            "group": "Ease of use",
             "text": "Start jobs at the touchscreen, and finish them after a power cut.",
             "lead": "Load a job, preview it and run it from the machine. Your computer is free for the next design.",
             "facts": "5 in touchscreen + keypad|Resumes after a power outage|Wi-Fi, Ethernet or USB",
@@ -2974,25 +2987,12 @@
             "items": "OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp | Everything at the GT5 panel | Preview files, change settings, start jobs and check faults on a 5 in touchscreen with real keys beside it. It has 1 GB of memory, about half of it for your files.\n | Power cut? Pick up where you stopped | When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap.\n | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer."
           }
         },
-        "card_9": {
-          "type": "card",
-          "settings": {
-            "title": "Steady at full speed",
-            "group": "Will the work look pro?",
-            "text": "No mirror alignment, on a frame tuned to keep vibration down.",
-            "lead": "Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
-            "facts": "No mirror alignment|Vibration-tuned frame|Fatigue and stress tested",
-            "image_asset": "os26-hydra-frame.webp",
-            "sections": "",
-            "items": "os26-hydra-frame.webp | Tuned to run smooth | The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first.\n | No mirrors to align | The optics are fixed in place, so alignment isn't on your to-do list before a job.\n | Tested harder than daily work | The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down."
-          }
-        },
         "card_10": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp",
             "title": "Camera, autofocus, red dot",
-            "group": "Will the work look pro?",
+            "group": "Ease of use",
             "text": "Place your design on screen, let the machine focus, and check the spot.",
             "lead": "Less setup and less wasted material: see it, focus it, check it, then press start.",
             "facts": "HD camera in the lid|Automatic focus|Red-dot positioning",
@@ -3003,21 +3003,21 @@
         "card_11": {
           "type": "card",
           "settings": {
-            "title": "Catches trouble early",
-            "group": "Is it safe and reliable?",
-            "text": "Watches the lens, the rail and the air, and warns you before damage.",
-            "lead": "Built-in sensors watch the parts that cost money, and the air you breathe.",
-            "facts": "Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
-            "image_asset": "os26-hydra-lens.webp",
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "title": "Works with your software",
+            "group": "Ease of use",
+            "text": "LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
+            "lead": "Keep the software you know, or let MakerBoost AI suggest the settings.",
+            "facts": "LightBurn and RDWorks|MakerBoost AI|Windows and macOS",
             "sections": "",
-            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\n | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
+            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. Hydra takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It recognizes your Hydra, suggests settings for the laser, material and thickness, and reads registration marks for repeat jobs."
           }
         },
         "card_12": {
           "type": "card",
           "settings": {
             "title": "Safety built in",
-            "group": "Is it safe and reliable?",
+            "group": "Safety and reliability",
             "text": "FDA Class 1 enclosure, with interlocks on the lid and side panels.",
             "lead": "The beam stays inside: the laser won't fire while the lid or a side panel is open.",
             "facts": "FDA Class 1|Lid and side interlocks|Sealed electronics",
@@ -3029,34 +3029,47 @@
         "card_13": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
-            "title": "Long, tall and round pieces",
-            "group": "Will it fit my workflow?",
-            "text": "Pass-through doors, a bed that drops, and a port for the optional rotary.",
-            "lead": "Take the jobs that don't lie flat inside the bed.",
-            "facts": "0.8 in front-to-back opening|8.9 in bed travel|4-pin rotary port",
+            "title": "Catches trouble early",
+            "group": "Safety and reliability",
+            "text": "Watches the lens, the rail and the air, and warns you before damage.",
+            "lead": "Built-in sensors watch the parts that cost money, and the air you breathe.",
+            "facts": "Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
+            "image_asset": "os26-hydra-lens.webp",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Feed long boards straight through | Doors at the front and back let stock run through the machine. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for tall pieces | The bed travels 8.9 in (225 mm), enough for thin sheet or a finished box.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\n | A bed for heavy stock | The work bed holds up to 65 lb (30 kg)."
+            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\n | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
           }
         },
         "card_14": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
-            "title": "Works with your software",
-            "group": "Will it fit my workflow?",
-            "text": "LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
-            "lead": "Keep the software you know, or let MakerBoost AI suggest the settings.",
-            "facts": "LightBurn and RDWorks|MakerBoost AI|Windows and macOS",
+            "title": "Steady at full speed",
+            "group": "Safety and reliability",
+            "text": "No mirror alignment, on a frame tuned to keep vibration down.",
+            "lead": "Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
+            "facts": "No mirror alignment|Vibration-tuned frame|Fatigue and stress tested",
+            "image_asset": "os26-hydra-frame.webp",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. Hydra takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It recognizes your Hydra, suggests settings for the laser, material and thickness, and reads registration marks for repeat jobs."
+            "items": "os26-hydra-frame.webp | Tuned to run smooth | The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first.\n | No mirrors to align | The optics are fixed in place, so alignment isn't on your to-do list before a job.\n | Tested harder than daily work | The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down."
           }
         },
         "card_15": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-workspace-sizes-v2.webp",
+            "title": "More Sizes · More Possibilities",
+            "group": "Size and setup",
+            "text": "Four working areas, from 27.6 × 19.7 in up to 63 × 39.4 in.",
+            "lead": "Choose the size that fits your business and scale with confidence.",
+            "facts": "700 × 500 mm to 1,600 × 1,000 mm|Small batches to large formats|One platform in every size",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-workspace-sizes-v2.webp | From 700×500 mm up to 1600×1000 mm | The Hydra Gen2 Series offers a full range of working-area options—from 700×500 mm up to 1600×1000 mm—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows."
+          }
+        },
+        "card_16": {
+          "type": "card",
+          "settings": {
             "title": "Fits through the door",
-            "group": "Will it fit my workflow?",
+            "group": "Size and setup",
             "text": "The body comes apart in three sections, then levels with a built-in gauge.",
             "lead": "Getting a machine this size into the shop is part of the plan.",
             "facts": "Three-section body|Built-in level|Fan, duct and air pump included",
@@ -3076,7 +3089,8 @@
         "card_12",
         "card_13",
         "card_14",
-        "card_15"
+        "card_15",
+        "card_16"
       ],
       "settings": {
         "heading": "More Hydra features",

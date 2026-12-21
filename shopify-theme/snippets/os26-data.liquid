@@ -75,6 +75,7 @@ window.__OS26__ = {
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
   currency: {{ cart.currency.iso_code | json }},
+  signedIn: {% if customer %}true{% else %}false{% endif %},
   cart: { planned: {{ os26_cart_planned }}, refurb: {{ os26_cart_refurb | json }}, count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
   live: {
     {%- for os26_set in os26_sets -%}

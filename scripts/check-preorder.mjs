@@ -17,8 +17,8 @@ const no = (text = "The product 'X' is already sold out.") => new Response(JSON.
 const yes = () => new Response("{}", { status: 200 });
 let answers = [], sent = 0, body = null;
 globalThis.document = { querySelectorAll: () => [], querySelector: () => null, getElementById: () => null, documentElement: {} };
-globalThis.window = { location: { pathname: "/collections/x" }, __OS26__: { live: { m: { v: [[11, "Pro", 1, 0, true, "Ships within 30 business days"], [12, "Hybrid", 1, 0, true]] } } }, fetch: async (u, o) => { sent += 1; body = o.body; return answers.length > 1 ? answers.shift() : answers[0].clone(); } };
-const { guardPreorders, noteOf, noteOldPreorders, preorderWithExtras } = await import(pathToFileURL(out).href);
+globalThis.window = { location: { pathname: "/collections/x" }, __OS26__: { live: { m: { v: [[11, "Pro", 1, 0, true, "Ships within 30 business days", 0], [12, "Hybrid", 1, 0, true], [13, "Last one", 1, 0, true, "Ships within 30 business days", 1]] } } }, fetch: async (u, o) => { sent += 1; body = o.body; return answers.length > 1 ? answers.shift() : answers[0].clone(); } };
+const { guardPreorders, noteOf, planWords, preorderWithExtras, settleNotes } = await import(pathToFileURL(out).href);
 guardPreorders();
 const fails = [];
 const is = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
@@ -62,20 +62,40 @@ const cart = readFileSync("src/shopify/cart.js", "utf8"), data = readFileSync("s
 if (!/^guardPreorders\(\)/m.test(cart)) fails.push("cart.js must call guardPreorders()");
 if (!/addEventListener\("click", preorderWithExtras, true\)/.test(cart)) fails.push("cart.js must send the pre-order button through the theme's own add button (preorderWithExtras)");
 if (!/properties: \{ \[NOTE\]: noteOf\(id\) \}/.test(cart)) fails.push("cart.js: the add request must carry the option's note (noteOf)");
-if (!/inventory_quantity <= 0 and v\.selling_plan_allocations\.size > 0[^]*os26_note \| json/.test(data)) fails.push("os26-product-data.liquid must give the note of an option on pre-order");
 for (const f of ["src/shopify/cart.js", "src/shopify/pdp.js"]) if (/selling_plan:/.test(readFileSync(f, "utf8"))) fails.push(`${f}: an add must not carry a selling plan: the store then draws no express buttons`);
-// a cart from before the note: its pre-order lines are changed, nothing else in it
+// the notes of a whole cart (settleNotes), against a store that behaves as Shopify's does: a change names its line, a plan
+// goes only with "selling_plan": null, a property that is not sent stays (tried on the real store, 12-21)
 {
-  const plan = (description) => ({ selling_plan_allocation: { selling_plan: { name: "x", description } } });
-  const items = [{ key: "a", quantity: 1, properties: {} }, { key: "b", quantity: 2, properties: { c: "d" }, ...plan(`{"displayCondition":"OUT_OF_STOCK","deliveryMessage":"${SHIPS}"}`) }, { key: "e", quantity: 1, ...plan("Every month") }];
-  const sentTo = [];
-  const shop = (ok) => async (url, o) => { if (/change/.test(url)) { sentTo.push(JSON.parse(o.body)); return { ok }; } return { ok: true, json: async () => ({ items }) }; };
-  is("old pre-order lines changed", await noteOldPreorders(shop(true)), true);
-  is("only those, with the same quantity", sentTo, [{ id: "b", quantity: 2, selling_plan: null, properties: { c: "d", "Pre-order": SHIPS } }]);
-  is("a refused change", await noteOldPreorders(shop(false)), false);
-  is("no answer", await noteOldPreorders(async () => { throw new Error("offline"); }), false);
+  const synced = { selling_plan_allocation: { selling_plan: { name: "x", description: `{"displayCondition":"OUT_OF_STOCK","deliveryMessage":"${SHIPS}"}` } } };
+  const line = (variant_id, quantity, more = {}) => ({ variant_id, quantity, properties: {}, ...more });
+  const store = (items, { deaf = false, refuse = false } = {}) => {
+    const cart = { items, item_count: items.reduce((n, i) => n + i.quantity, 0) }, asked = [];
+    return { cart, asked, ask: async (url, o) => {
+      const b = JSON.parse(o.body); asked.push(b);
+      if (refuse || !/cart\/change\.js$/.test(url) || !(b.line >= 1) || "id" in b) return { ok: false };
+      if (!deaf) cart.items = cart.items.map((it, n) => { if (n !== b.line - 1) return it; const { selling_plan_allocation: plan, ...rest } = it; return { ...rest, ...(plan && b.selling_plan !== null && { selling_plan_allocation: plan }), quantity: b.quantity, properties: { ...it.properties, ...b.properties } }; });
+      return { ok: true, json: async () => structuredClone(cart) };
+    } };
+  };
+  const settle = async (name, items, want, changed = true, how) => {
+    const s = store(structuredClone(items), how), done = await settleNotes(structuredClone(s.cart), s.ask);
+    is(name, [done.changed, done.cart.items.map((i) => [i.quantity, i.properties["Pre-order"] || null, !!i.selling_plan_allocation])], [changed, want]);
+    return s.asked.length;
+  };
+  await settle("an old line with the plan", [line(12, 1), line(11, 2, synced)], [[1, null, false], [2, SHIPS, false]]);
+  await settle("an option the page does not know keeps the plan's words", [line(99, 1, synced)], [[1, SHIPS, false]]);
+  await settle("more than in stock", [line(13, 2)], [[2, "1 of 2, ships within 30 business days", false]]);
+  await settle("two lines share the stock", [line(13, 1, { properties: { a: "b" } }), line(13, 1)], [[1, null, false], [1, SHIPS, false]]);
+  await settle("back within the stock", [line(13, 1, { properties: { "Pre-order": "1 of 2, ships within 30 business days" } })], [[1, null, false]]);
+  is("nothing to do asks nothing", await settle("all right", [line(13, 1), line(11, 1, { properties: { "Pre-order": SHIPS } })], [[1, null, false], [1, SHIPS, false]], false), 0);
+  await settle("a subscription is left alone", [line(11, 1, { selling_plan_allocation: { selling_plan: { name: "m", description: "Every month" } } })], [[1, null, true]], false);
+  await settle("a refused change", [line(11, 1, synced)], [[1, null, true]], false, { refuse: true });
+  is("a change that is not kept is asked for once", await settle("not kept", [line(11, 1, synced)], [[1, null, true]], false, { deaf: true }), 1);
 }
-if (!/cart: \{ planned: \{\{ os26_cart_planned \}\}/.test(readFileSync("shopify-theme/snippets/os26-data.liquid", "utf8")) || !/shopData\(\)\.cart\?\.planned/.test(cart) || !/Date\.now\(\) - tried > /.test(cart)) fails.push("cart.js must change old pre-order lines once (planned in os26-data.liquid, the mark os26-noted)");
+is("a date still to come", planWords('{"displayCondition":"x","deliveryDate":"2099-03-03T20:00:00Z"}'), "Ships by Mar 3, 2099");
+is("a date gone by", planWords('{"displayCondition":"x","deliveryDate":"2020-03-03T20:00:00Z"}'), "Yes");
+if (!/settleNotes\(cart\)/.test(readFileSync("src/shopify/costs.js", "utf8")) || !/settleNotes\(c\)/.test(readFileSync("src/components/CartDrawer.jsx", "utf8")) || !/settleNotes\(cart\)/.test(cart)) fails.push("the notes must be settled when a page loads (cart.js) and after every change of the cart (costs.js, CartDrawer.jsx)");
+if (!/inventory_policy == 'continue'[^]*deliveryDate[^]*os26_note \| json \}\},\{\{ v\.inventory_quantity/.test(data)) fails.push("os26-product-data.liquid must give the ship words (message or date) and how many are left");
 // the guard of the machine pages and the campaign page, run as it is
 {
   const guard = readFileSync("theme-patches/preorder-selling-plan-guard.liquid", "utf8");

@@ -7,7 +7,7 @@
    Kept by scripts/check-cart-ux.mjs. */
 import { t, tf } from "../i18n.js";
 import { PAGES, oldPageKey } from "./pagetext.js";
-import { NOTE } from "./preorder.js";
+import { NOTE, planWords } from "./preorder.js";
 import { COLLECTION_URL } from "./shop.js";
 
 const ADDS = '#spb__pre-order-button, product-form button[name="add"], .os26-bar-buy';
@@ -91,14 +91,17 @@ function checkoutFeedback() {
 export function shipsOf(item) {
   const note = item?.properties?.[NOTE];
   if (note) return note === "Yes" ? "" : note;
-  const plan = item?.selling_plan_allocation?.selling_plan;
-  if (!plan) return null;
-  return (/"deliveryMessage":"((?:[^"\\]|\\.)*)"/.exec(plan.description || "")?.[1] || "").trim();
+  const plan = item?.selling_plan_allocation?.selling_plan?.description || "";
+  if (!/"displayCondition":/.test(plan)) return null; // none, or a subscription
+  const words = planWords(plan);
+  return words === "Yes" ? "" : words;
 }
 /** That message in the page's language when it is the usual one; any other stays as the campaign has it. */
 export function shipWords(msg, sayf = tf) {
   const m = /^Ships within (\d+) business days\.?$/i.exec(msg);
-  return m ? sayf("Ships within {n} business days", { n: m[1] }) : msg;
+  if (m) return sayf("Ships within {n} business days", { n: m[1] });
+  const part = /^(\d+) of (\d+), ships within (\d+) business days\.?$/i.exec(msg);
+  return part ? sayf("{wait} of {all}, ships within {n} business days", { wait: part[1], all: part[2], n: part[3] }) : msg;
 }
 
 /** Marks the pre-orders among the drawn lines (they are drawn in the cart's order). Written in English like the rest of
@@ -136,6 +139,7 @@ function payBar() {
     const all = foot.querySelector(".os26-cost-total b"), goods = foot.querySelector(".totals__total-value");
     if (bar.dataset.all !== String(!!all)) { bar.dataset.all = String(!!all); bar.querySelector("small").textContent = all ? "Total before tax" : "Items total"; }
     bar.querySelector("b").textContent = (all || goods)?.textContent.trim() || "";
+    bar.querySelector("button").disabled = !!foot.querySelector("#checkout")?.disabled; // while the page holds its own button, this one too
     const on = !empty && !seen;
     bar.classList.toggle("on", on);
     document.documentElement.classList.toggle("os26-paybar-on", on);
@@ -143,6 +147,7 @@ function payBar() {
   const io = new IntersectionObserver(([x]) => { seen = x.isIntersecting; draw(); });
   const main = foot.querySelector("#checkout");
   if (main) io.observe(main);
+  if (main) new MutationObserver(draw).observe(main, { attributes: true, attributeFilter: ["disabled"] });
   new MutationObserver(draw).observe(foot, { childList: true, subtree: true });
   const items = document.querySelector("cart-items");
   if (items) new MutationObserver(draw).observe(items, { attributes: true, attributeFilter: ["class"] });

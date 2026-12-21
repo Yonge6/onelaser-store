@@ -12,8 +12,10 @@
    shown as "Items total" and ours goes under it. Kept by scripts/check-cart-costs.mjs. */
 import { onLang, t, tf } from "../i18n.js";
 import { PAGES, oldPageKey } from "./pagetext.js";
-import { cur } from "./shop.js";
+import { cur, shopData } from "./shop.js";
+import { settleNotes } from "./preorder.js";
 import { markPreorders } from "./cartux.js";
+import { refillDrawer } from "./oldtheme.js";
 
 const WHERE = { countryCode: "US", provinceCode: "CA", zip: "90001" };
 const ASK = `fragment D on Cart { deliveryGroups(first: 20, withCarrierRates: true) { nodes { deliveryOptions { estimatedCost { amount currencyCode } } } } }
@@ -65,6 +67,7 @@ export function costOf(groups, currency = cur()) {
 export async function shippingOf(cart) {
   if (cart.currency && cart.currency !== cur()) return null; // the prices on this page are in another currency
   if (cart.requires_shipping === false) return 0;
+  if (shopData().signedIn) return null; // a customer may ship free where nobody else does, and the question cannot tell (gpt-review 12-21, blocked)
   const key = cartKey(cart);
   const had = known.get(key);
   if (had && Date.now() - had.at < KEEP) return had.cents;
@@ -154,7 +157,7 @@ export function cartCosts() {
     foot.classList.remove("os26-has-costs", "os26-costs-known");
   };
   // a foot with no lines yet, or with those of another total
-  const due = (f) => f.querySelector(".os26-costs")?.dataset.for !== f.querySelector(".totals__total-value").textContent.replace(/\D/g, "");
+  const due = (f) => { const box = f.querySelector(".os26-costs"); return !box || Number(box.dataset.for) !== Number(f.querySelector(".totals__total-value").textContent.replace(/\D/g, "")); };
   const draw = async () => {
     const todo = feet().filter(due);
     if (!todo.length) return;
@@ -166,6 +169,8 @@ export function cartCosts() {
     const mineToo = () => feet().filter((f) => cart.item_count && same(f, cart));
     mineToo().forEach((f) => put(f, cart, undefined));
     markPreorders(cart);
+    const notes = await settleNotes(cart); // a changed quantity may go past the stock, or back under it
+    if (notes.changed) { if (page) window.location.reload(); else refillDrawer(); return; }
     const ship = await shippingOf(cart);
     if (mine !== last) return;
     shown = { cart, ship };

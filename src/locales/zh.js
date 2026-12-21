@@ -3055,4 +3055,5 @@ export default {
   "Opening checkout\u2026": "正在打开结算…",
   "Ships within {n} business days": "{n} 个工作日内发货",
   "Or pay faster with": "或用快捷支付",
+  "{wait} of {all}, ships within {n} business days": "{all} 台中有 {wait} 台，{n} 个工作日内发货",
 };

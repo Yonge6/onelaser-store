@@ -16,5 +16,6 @@
  "Items total",
  "Pre-order",
  "Ships within {0} business days",
- "Or pay faster with"
+ "Or pay faster with",
+ "{0} of {1}, ships within {2} business days"
 ]

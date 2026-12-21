@@ -7,6 +7,7 @@ import { useCart } from "../cart.jsx";
 import { SHOP, layer } from "../shopify/shop.js";
 import { costLines, shippingOf } from "../shopify/costs.js";
 import { shipWords, shipsOf } from "../shopify/cartux.js";
+import { settleNotes } from "../shopify/preorder.js";
 import { Icon, usd } from "./ui.jsx";
 
 /* The cart sliding in from the right after "Add to Cart" on the redesign's own pages, as the old theme's drawer does on
@@ -35,6 +36,7 @@ export default function CartDrawer() {
         if (!c) return;
         setCart({ ...fromStore(c), raw: c });
         setShip({ of: c });
+        settleNotes(c).then((n) => n.changed && setCart((now) => (now?.raw === c ? { ...fromStore(n.cart), raw: c } : now))); // more than in stock: the line says how many wait
         shippingOf(c).then((cents) => setShip((s) => (s?.of === c ? { of: c, cents } : s)));
       }
       setOpen(true);

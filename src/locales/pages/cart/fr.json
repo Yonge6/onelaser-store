@@ -16,5 +16,6 @@
  "Items total": "Total des articles",
  "Pre-order": "Précommande",
  "Ships within {0} business days": "Expédition sous {0} jours ouvrés",
- "Or pay faster with": "Ou payez plus vite avec"
+ "Or pay faster with": "Ou payez plus vite avec",
+ "{0} of {1}, ships within {2} business days": "{0} sur {1}, expédition sous {2} jours ouvrés"
 }

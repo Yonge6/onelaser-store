@@ -103,7 +103,7 @@ for (const name of names) {
   // the Hydra Gen2 pages (re-planned 12-17, approved by the user): 5 core tiles and 10 feature cards in one format, no
   // plain buttons; every card's popup answers first: a sentence (lead) and up to three facts (facts, separated by |)
   if (/hydra-\d+-gen2/.test(name)) {
-    if (cores.length !== 5 || tier("card") !== 10 || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 10 cards, no buttons`);
+    if (cores.length !== 5 || tier("card") !== 11 || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 11 cards, no buttons`);
     for (const c of blocks) {
       const facts = (c.facts || "").split("|").filter((f) => f.trim());
       if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
@@ -132,7 +132,7 @@ for (const name of names) {
     const sizes = [...new Set(qs)].map((q) => qs.filter((x) => x === q).length);
     if (qs.some((q) => !q)) say("a feature card has no buyer question (group): the cards show one question at a time");
     else if (runs.length !== new Set(qs).size) say("the cards of one buyer question are not next to each other: the tabs follow the card order");
-    else if (![3, 4].includes(sizes.length) || sizes.some((n) => n < 2 || n > 3)) say(`buyer questions hold ${sizes.join(", ")} cards: the plan is 3 or 4 questions of 2 or 3 cards`);
+    else if (![3, 4].includes(sizes.length) || sizes.some((n) => n < 2 || n > 3)) say(`the tabs hold ${sizes.join(", ")} cards: the plan is 3 or 4 tabs of 2 or 3 cards`);
     for (const q of new Set(qs)) if (q.length > 26) say(`buyer question "${q}" is too long for a tab on a phone`);
   } else if (cores.length ? ![3, 5].includes(cores.length) || tier("card") !== 6 || tier("top") : tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
     say(`${cores.length} core tiles, ${tier("top")} big and ${tier("card")} small cards; made for 8 equal cards, or 5 core points (3 without the fiber kit) as tiles or big cards and 6 small ones`);
@@ -280,8 +280,9 @@ if ((script.match(/os26-pdp-off/g) || []).length < 2 || !section.includes("html:
 {
   const js = read("src/shopify/pdp.js"), css = read("src/shopify/pdp.css");
   if (!/toggle\("os26-group--one", pics\.length === 1\)/.test(js) || !/if \(pics\.length > 1\) for \(const pic of pics\)/.test(js)) fails.push("pdp.js: a popup with one picture must carry the class os26-group--one and get no magnifier (groupOf)");
+  if (!/\.os26-assure \{[^}]*width: 100%/.test(css)) fails.push("pdp.css: the block under the pictures (.os26-assure) keeps the pictures' width in every language");
   if (!js.includes(".os26-group:not(.os26-group--one) .os26-group-pic")) fails.push("pdp.js: the only picture of a popup must not open full screen");
-  if (!/\.os26-group--one \.os26-group-item:has\(\.os26-group-pic\) \{[^}]*grid-template-columns: minmax\(0, 2fr\) minmax\(0, 1fr\)/.test(css)) fails.push("pdp.css: the only picture of a popup takes two thirds of the width, so it is two thirds as high without being cut");
+  if (!/\.os26-group \.os26-group-item:has\(\.os26-group-pic\) \{[^}]*grid-template-columns: minmax\(0, 2fr\) minmax\(0, 1fr\)/.test(css)) fails.push("pdp.css: every picture of a feature popup takes two thirds of the width, so it is two thirds as high without being cut");
 }
 
 const dir = mkdtempSync(join(tmpdir(), "os26-pdp-"));

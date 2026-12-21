@@ -644,5 +644,6 @@
  "Ships within {0} business days": "Se envía en {0} días hábiles",
  "Shipping and returns": "Envío y devoluciones",
  "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3} para cotizar el envío.",
- "Or pay faster with": "O paga más rápido con"
+ "Or pay faster with": "O paga más rápido con",
+ "{0} of {1}, ships within {2} business days": "{0} de {1}, se envía en {2} días hábiles"
 }

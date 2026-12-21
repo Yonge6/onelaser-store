@@ -644,5 +644,6 @@
  "Ships within {0} business days": "{0} 个工作日内发货",
  "Shipping and returns": "配送与退货说明",
  "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "不在美国本土 {0} 州？致电 ({1}) {2}-{3} 获取运费报价。",
- "Or pay faster with": "或用快捷支付"
+ "Or pay faster with": "或用快捷支付",
+ "{0} of {1}, ships within {2} business days": "{1} 台中有 {0} 台，{2} 个工作日内发货"
 }

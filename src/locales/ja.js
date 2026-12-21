@@ -3055,4 +3055,5 @@ export default {
   "Opening checkout\u2026": "チェックアウトを開いています…",
   "Ships within {n} business days": "{n}営業日以内に発送",
   "Or pay faster with": "または簡単決済",
+  "{wait} of {all}, ships within {n} business days": "{all}点中{wait}点は{n}営業日以内に発送",
 };

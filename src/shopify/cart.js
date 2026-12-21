@@ -5,7 +5,7 @@ import { bridgeOldTheme, oldDrawerAnswers, refillDrawer } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
 import { cartCosts } from "./costs.js";
 import { cartUx } from "./cartux.js";
-import { NOTE, guardPreorders, noteOf, noteOldPreorders, preorderWithExtras } from "./preorder.js";
+import { NOTE, guardPreorders, noteOf, preorderWithExtras, settleNotes, stockOf } from "./preorder.js";
 import { bookingUrl, isBooked } from "../data/supplies.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
@@ -223,19 +223,13 @@ if (OLD_PAGE()) cartUx(); // says at once that an add or Check out is under way;
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
 if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals
 bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too
-/* Pre-orders put in the cart before 12-21 (preorder.js). The cart page is drawn anew once; the mark keeps a cart that
-   cannot be changed from reloading it again. */
-if (shopData().cart?.planned) {
-  const MARK = "os26-noted";
-  const tried = Number(box?.getItem?.(MARK) || 0);
-  if (Date.now() - tried > 10 * 60 * 1000) {
-    try { box?.setItem(MARK, String(Date.now())); } catch { /* storage blocked: then the page is not reloaded either */ }
-    noteOldPreorders().then((changed) => {
-      if (!changed) return;
-      if (!onCartPage()) refillDrawer();
-      else if (box?.getItem?.(MARK)) window.location.reload();
-    });
-  }
+/* The pre-order notes of the cart this page was drawn with (preorder.js). Later changes: costs.js, CartDrawer.jsx. */
+if (shopData().cart?.planned || (shopData().cart?.lines || []).some(([id]) => stockOf(id))) {
+  within(refresh(), LIMIT).then((cart) => cart && settleNotes(cart)).then((done) => {
+    if (!done?.changed) return;
+    if (onCartPage()) window.location.reload(); // settled now: the page drawn anew finds nothing to change
+    else refillDrawer();
+  });
 }
 const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };
