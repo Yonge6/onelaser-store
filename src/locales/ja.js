@@ -3035,4 +3035,6 @@ export default {
   "Talk to Our Team": "スタッフに相談する",
   "Commercial Credit Application": "事業者向け融資のお申し込み",
   "See all financing options": "分割払いの全プランを見る",
+  "Email {address}": "{address} にメールする",
+  "Call {number}": "{number} に電話する",
 };

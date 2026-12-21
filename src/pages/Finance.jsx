@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { MAIL, PHONE, storePic } from "../data/supportPages.js";
 import { Crumb, External, Faq, Kicker } from "./supportParts.jsx";
@@ -14,7 +14,7 @@ const APPLY = {
   fcb: "https://kraftengineeringcorp.firstcitizensef.com/",
   cl: "https://www.clicklease.com/partner/onelaser",
 };
-const SHOP_ALL = "/collections/laser-engraving-cutting-marking-machines";
+const SHOP_ALL = "/collections/machines"; // every machine; the store has it under a longer address (COLLECTION_URL, src/shopify/shop.js)
 const LOGO = {
   shop: ["Group16.png", "Shop Pay"],
   loan: ["8f9dc9b3c44f0a725719dc9a3ea24977_0c2608bd-ca8d-4085-9a5e-10bd33b5083c.svg", "OneLaser Business Financing Services"],
@@ -79,7 +79,7 @@ const DETAIL = {
     go: () => t("Start your ClickLease application"),
     links: [[() => t("See the Hydra series"), "https://www.1laser.com/collections/hydra-series"]],
     facts: [[() => t("Down payment is optional"), () => t("If you make one, it's paid to OneLaser and lowers the amount financed.")], [() => t("Prices are final"), () => t("Your lease is based on the order total on our invoice.")], [() => t("After you sign"), () => t("The invoice can't change. Cancelling a shipped order means a restocking fee.")]],
-    steps: [[() => t("Apply"), () => t("Use our ClickLease link.")], [() => t("Get approved"), () => t("A OneLaser rep emails next steps.")], [() => t("Build your quote"), () => t("Pick products with your rep.")], [() => t("Sign"), () => t("ClickLease sends the contract.")], [() => t("Final review"), () => t("ClickLease reviews your documents.")], [() => t("We ship"), () => t("Once funds are released.")]],
+    steps: [[() => t("Apply now"), () => t("Use our ClickLease link.")], [() => t("Get approved"), () => t("A OneLaser rep emails next steps.")], [() => t("Build your quote"), () => t("Pick products with your rep.")], [() => t("Sign"), () => t("ClickLease sends the contract.")], [() => t("Final review"), () => t("ClickLease reviews your documents.")], [() => t("We ship"), () => t("Once funds are released.")]],
   },
 };
 const FAQ = [
@@ -153,7 +153,7 @@ export default function Finance() {
             <tr key={id}>
               <th scope="row"><Logo id={id} /><span>{name()}</span></th>
               {cells.map((c, i) => <td key={i} data-col={COLS[i]()}>{say(c)}</td>)}
-              <td className="fin-table-go"><Go id={id} className="ih-btn line">{id === "shop" ? t("Shop now") : t("Apply")}</Go></td>
+              <td className="fin-table-go"><Go id={id} className="ih-btn line">{id === "shop" ? t("Shop now") : t("Apply now")}</Go></td>
             </tr>
           ))}</tbody>
         </table>
@@ -195,8 +195,8 @@ export default function Finance() {
             <p>{t("Email our sales team with the machine you're looking at. We'll recommend the right financing option and send you a quote.")}</p>
           </div>
           <div className="sup-cta">
-            <a className="ih-btn dark inf-red" href={`mailto:${MAIL.sales}?subject=Financing%20question`}>{t("Email")} {MAIL.sales}</a>
-            <a className="ih-btn ghost" href={PHONE.href}>{t("Call")} {PHONE.text}</a>
+            <a className="ih-btn dark inf-red" href={`mailto:${MAIL.sales}?subject=Financing%20question`}>{tf("Email {address}", { address: MAIL.sales })}</a>
+            <a className="ih-btn ghost" href={PHONE.href}>{tf("Call {number}", { number: PHONE.text })}</a>
           </div>
         </div>
       </section>

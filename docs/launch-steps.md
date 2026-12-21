@@ -17,13 +17,13 @@
    - 从首页点进分类、商品、购物车，一直走到结账页。
    - 在销售咨询页和首页的预约弹窗里各走一遍预约。
    - 手机和电脑尺寸各看一次。
-6. 记下 `src/shopify/shop.js` 里 `COLLECTION_URL` 列出的每个分类，以及销售咨询页，现在用的是哪个模板，回退时要用。
+6. 记下 `src/shopify/shop.js` 里 `COLLECTION_URL` 列出的每个分类，现在用的是哪个模板，回退时要用。单独的页面原来用什么模板，见下面"页面模板对照表"（2026-12-20 读自正式店，发布前再核一遍）。
 7. 发布前，把没改过的文件和正式店逐个对比（大小和校验码），确认没有被旧副本覆盖。
 
 ## 发布
 
 8. 由你在 Shopify 后台手动发布草稿主题，不用工具代发。发布后到第 9 步做完之前，分类页和咨询页还是旧版页面，只是换上了新页头和页脚，可以正常买东西。
-9. 发布后马上在后台改模板：第 6 步记下的每个分类改成 `collection.os26`，销售咨询页改成 `page.os26`；分期付款改成 `page.os26-financing`，付款方式改成 `page.os26-payment`，关于我们改成 `page.os26-about`，贷款申请改成 `page.os26-loan`。其他分类和页面不动。
+9. 发布后马上在后台改模板：第 6 步记下的每个分类改成 `collection.os26`，其他页面按"页面模板对照表"改成新模板。表里没有的分类和页面不动。
    政策类页面和帮助中心不用改模板，草稿发布后自动是新版。
 10. 运行 `node scripts/check-launch.mjs --live --launched`：每个网址都要打 ✓，而且要停在原地址、显示对应类型的页面。跳到首页也算失败。
 11. 用内置浏览器打开正式店，不带 `?view=`：
@@ -52,9 +52,25 @@
 ## 回退
 
 - 首页：把 `index.legacy.json` 的内容写回 `index.json`。
-- 分类页和咨询页：把模板改回第 6 步记下的原值。
+- 分类页：把模板改回第 6 步记下的原值。
+- 单独的页面：**换回旧主题不会自动换回页面模板**，要按"页面模板对照表"逐个改回原模板。改完打开 /pages/onelaser-loan-form，确认贷款申请表单显示出来、能填；再打开 /pages/financing 和 /pages/contact-us 各看一眼。
 - 博客：把博客模板改回默认；分类页重新勾上"隐藏此页面"。文章的分类标签、摘要、主分类字段不用退（旧版页面不显示它们）。
 - 整个主题：在后台重新发布上一个正式主题（194429550626）。
+
+## 页面模板对照表
+
+| 页面 | 新模板 | 原模板（回退用） |
+|---|---|---|
+| /pages/sales-consultation | `page.os26` | `page.sale` |
+| /pages/financing | `page.os26-financing` | `page.financing-v3` |
+| /pages/payment-methods | `page.os26-payment` | `page.payment-methods` |
+| /pages/about-us | `page.os26-about` | `page.about-us-v2` |
+| /pages/onelaser-loan-form | `page.os26-loan` | `page.ascentium-loan-form` |
+| /pages/contact-us | `page.os26-contact` | `page.contact` |
+| /pages/laser-engraving-community | `page.os26-community` | `page.community` |
+| /pages/testimonials | `page.os26-stories` | `page.user-testimonial` |
+| /pages/onelaser-rewards | `page.os26-rewards` | `page.onelaser-loyalty-program` |
+| /pages/partners | `page.os26-partners` | `page.partner` |
 
 ## 激光参数页（发布后做，要你确认）
 

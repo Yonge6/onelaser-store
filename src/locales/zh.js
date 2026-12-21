@@ -3035,4 +3035,6 @@ export default {
   "Talk to Our Team": "联系我们的团队",
   "Commercial Credit Application": "企业信贷申请",
   "See all financing options": "查看所有分期方案",
+  "Email {address}": "发邮件到 {address}",
+  "Call {number}": "致电 {number}",
 };

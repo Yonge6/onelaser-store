@@ -3035,4 +3035,6 @@ export default {
   "Talk to Our Team": "Mit unserem Team sprechen",
   "Commercial Credit Application": "Kreditantrag für Unternehmen",
   "See all financing options": "Alle Finanzierungsmöglichkeiten ansehen",
+  "Email {address}": "E-Mail an {address}",
+  "Call {number}": "{number} anrufen",
 };

@@ -18,20 +18,29 @@ const launched = process.argv.includes("--launched");
 const ORIGIN = "https://www.1laser.com";
 
 const collections = [...new Set(Object.values(COLLECTION_URL).filter((u) => u.startsWith("/collections/")))];
+/* Pages whose template is switched in the admin at the launch: address, new template, the one to go back to (docs/launch-steps.md). */
+const PAGE_TEMPLATES = [
+  ["/pages/sales-consultation", "os26", "sale"],
+  ["/pages/financing", "os26-financing", "financing-v3"],
+  ["/pages/payment-methods", "os26-payment", "payment-methods"],
+  ["/pages/about-us", "os26-about", "about-us-v2"],
+  ["/pages/onelaser-loan-form", "os26-loan", "ascentium-loan-form"],
+  ["/pages/contact-us", "os26-contact", "contact"],
+  ["/pages/laser-engraving-community", "os26-community", "community"],
+  ["/pages/testimonials", "os26-stories", "user-testimonial"],
+  ["/pages/onelaser-rewards", "os26-rewards", "onelaser-loyalty-program"],
+  ["/pages/partners", "os26-partners", "partner"],
+];
 const pages = [
   ["/", "new", "index"],
   ...collections.map((u) => [u, "new", "collection"]),
-  ["/pages/sales-consultation", "new", "page"],
-  ["/pages/financing", "new", "page"],
-  ["/pages/payment-methods", "new", "page"],
-  ["/pages/about-us", "new", "page"],
-  ["/pages/onelaser-loan-form", "new", "page"],
+  ...PAGE_TEMPLATES.map(([path, view]) => [path, "new", "page", view]),
   ["/products/vertigo-vertical-laser-engraver", "old", "product"],
   ["/cart", "old", "cart"],
   ["/pages/xmas26", "old", "page"],
 ];
 /* What one address shows. Returns { mark, state, fail } (fail null when fine). */
-export function judge({ path, want, kind, status, html, finalPath, theme, launched }) {
+export function judge({ path, want, kind, status, html, finalPath, theme, launched, view }) {
   const servedTheme = (html.match(/Shopify\.theme = \{[^}]*"id":(\d+)/) || [])[1];
   if (theme && servedTheme !== theme) return { mark: "✗", state: "other theme", fail: `served by theme ${servedTheme || "?"}, not ${theme} (preview not applied)` };
   if (status !== 200) return { mark: "✗", state: `HTTP ${status}`, fail: `HTTP ${status}` };
@@ -43,6 +52,7 @@ export function judge({ path, want, kind, status, html, finalPath, theme, launch
   const state = isNew ? "new page" : chrome ? "old page, new menu" : "old page, OLD menu";
   if (!chrome) return { mark: "✗", state, fail: "the new menu and footer are missing (layout not wired to snippets/os26-chrome.liquid)" };
   if (want === "new" && !isNew) return { mark: "·", state, fail: launched ? "still the old page at its plain address" : null };
+  if (want === "new" && isNew && view && !html.includes(`view: ${JSON.stringify(view)}`)) return { mark: "✗", state, fail: `drawn with another template than ${view}` };
   if (want === "old" && isNew) return { mark: "✗", state, fail: "drawn as a new page, which the redesign does not have for it" };
   return { mark: "✓", state, fail: null };
 }
@@ -61,6 +71,8 @@ if (process.argv.includes("--self-test")) {
     ["collection not switched yet, before launch", { path: "/collections/x", want: "new", kind: "collection", status: 200, html: html("collection", OLD), finalPath: "/collections/x" }, "·"],
     ["collection not switched yet, after launch", { path: "/collections/x", want: "new", kind: "collection", status: 200, html: html("collection", OLD), finalPath: "/collections/x", launched: true }, "✗!"],
     ["404", { path: "/collections/x", want: "new", kind: "collection", status: 404, html: html("404", OLD), finalPath: "/collections/x" }, "✗"],
+    ["credit application given the about us template", { path: "/pages/x", want: "new", kind: "page", status: 200, html: html("page", NEW + ' view: "os26-about"'), finalPath: "/pages/x", view: "os26-loan" }, "✗"],
+    ["credit application with its own template", { path: "/pages/x", want: "new", kind: "page", status: 200, html: html("page", NEW + ' view: "os26-loan"'), finalPath: "/pages/x", view: "os26-loan" }, "✓"],
     ["published theme answered instead of the preview", { path: "/", want: "new", kind: "index", status: 200, html: html("index", NEW).replace(T, "1"), finalPath: "/" }, "✗"],
   ];
   const bad = [];
@@ -88,11 +100,11 @@ async function open(url) {
 }
 const fails = [];
 const rows = [];
-for (const [path, want, kind] of pages) {
+for (const [path, want, kind, view] of pages) {
   const url = `${ORIGIN}${path}${theme ? `?preview_theme_id=${theme}` : ""}`;
   let answer = { status: 0, html: "", finalPath: "" };
   try { answer = await open(url); } catch (e) { answer.status = String(e.message || e); }
-  const r = judge({ path, want, kind, theme, launched, ...answer });
+  const r = judge({ path, want, kind, view, theme, launched, ...answer });
   rows.push(`${r.mark} ${path.padEnd(58)} ${r.state}`);
   if (r.fail) fails.push(`${path}: ${r.fail}`);
 }

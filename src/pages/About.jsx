@@ -73,7 +73,7 @@ export default function About() {
           <h2>{t("OneLaser Machines: Designed to Perform, Built to Last")}</h2>
           <p>{t("Our flagship lines embody our philosophy:")}</p>
           <ul>{BUILT.map((m, i) => <li key={i}>{m()}</li>)}</ul>
-          <Link to="/collections/laser-engraving-cutting-marking-machines" className="ih-btn dark inf-red">{t("Explore Our Machines")}</Link>
+          <Link to="/collections/machines" className="ih-btn dark inf-red">{t("Explore Our Machines")}</Link>
         </div>
       </section>
 
