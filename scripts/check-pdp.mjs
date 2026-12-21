@@ -26,8 +26,8 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   for (const f of ["src/App.jsx", "src/shopify/entry.jsx"]) if (!/p\.kind === "trustpilot"\) return <ReviewsDialog/.test(read(f)) || !/onTrustpilot=/.test(read(f))) fails.push(`${f}: the reviews popup's Trustpilot button opens nothing (Popup: onTrustpilot, kind "trustpilot")`);
 }
 
-// the user (12-20): the reviews section of a Hydra page is Hydra owners only, no XRF, VertiGo or Cobra, in the section, its
-// popup and the assistant's answer. And everywhere: a large quote is word for word in that person's own review.
+// the user (12-20): the reviews section of a Hydra page is Hydra owners only, no XRF, VertiGo or Cobra, in the section and its
+// popup. And everywhere: a large quote is word for word in that person's own review.
 {
   const hydra = reviewSet(reviewSeries("hydra-9-gen-2-70w-rf-co2-dual-laser-machine"));
   for (const r of [...hydra.items, ...hydra.quotes, ...hydra.machines.map((m) => ({ name: "score", product: m.name }))]) if (!/^Hydra/.test(r.product)) fails.push(`src/data/site.js, reviewSets.hydra: ${r.name} is about ${r.product}; a Hydra page shows Hydra owners only`);

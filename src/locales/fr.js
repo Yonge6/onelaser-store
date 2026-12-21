@@ -2828,8 +2828,6 @@ export default {
   "What OneLaser owners say.": "Ce qu'en disent les propriétaires OneLaser.",
   "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "La {name} n'a pas encore d'avis de propriétaires sur sa page. Voici ce que disent les propriétaires d'autres machines OneLaser, chacun à propos de la machine achetée.",
   "{n} Hydra reviews": "{n} avis Hydra",
-  "Across all our machines, owners rate us {avg} out of 5 from {n} reviews.": "Toutes machines confondues, les propriétaires nous donnent {avg} sur 5 sur {n} avis.",
-  "Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:": "Les propriétaires de Hydra donnent à leurs machines {avg} sur 5 sur {n} avis. Voici ce qu'en disent quelques-uns, avec la machine achetée par chacun :",
   "Which size fits your shop?": "Quelle taille pour votre atelier ?",
   "Every {line} runs at the same speed and resolution. Pick by bed size.": "Toutes les {line} ont la même vitesse et la même résolution. Choisissez selon la surface de travail.",
   "Compare all specs": "Comparer toutes les caractéristiques",

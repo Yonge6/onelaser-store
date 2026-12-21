@@ -2828,8 +2828,6 @@ export default {
   "What OneLaser owners say.": "OneLaser 机主怎么说。",
   "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "{name} 的页面上还没有买家评价。以下是其他 OneLaser 机器的机主评价，每条都注明了对应的机型。",
   "{n} Hydra reviews": "{n} 条 Hydra 评价",
-  "Across all our machines, owners rate us {avg} out of 5 from {n} reviews.": "我们所有机器合起来，机主在 {n} 条评价里平均打 {avg} 分（满分 5 分）。",
-  "Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:": "Hydra 机主在 {n} 条评价里平均打 {avg} 分（满分 5 分）。下面是几位机主的原话，附上他们买的机器：",
   "Which size fits your shop?": "哪个尺寸适合你？",
   "Every {line} runs at the same speed and resolution. Pick by bed size.": "{line} 全系速度和分辨率都一样，按工作台大小来选。",
   "Compare all specs": "对比全部参数",

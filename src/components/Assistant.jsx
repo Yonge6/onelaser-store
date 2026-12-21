@@ -10,7 +10,7 @@ const NOT_IN_STORE = /^\/compare\b/;
 import { useCart } from "../cart.jsx";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { M, STEPS, rank } from "./finderRules.js";
-import { contact, faq as storeFaq, homeFaq, homeReviews, reviewSeries, reviewSet, promo, saleOn } from "../data/site.js";
+import { contact, faq as storeFaq, homeFaq, homeReviews, promo, saleOn } from "../data/site.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./Finder.jsx";
 
@@ -177,9 +177,7 @@ const productChips = (p) => (p.kind === "machine"
   : ["Is it on sale?", "Which machines work with it?", "Show me laser machines", "Talk to a person"]);
 
 /* Owner reviews: Judge.me averages per product page (site.js, read 2026-11-18). Gen2, Cobra and VertiGo pages have none yet,
-   so for those we say so and show reviews of other OneLaser machines (on a Hydra, of Hydra owners only, with the whole
-   store's figure said first: which of the two was asked for is never guessed), labelled with
-   the machine they are about. */
+   so for those we say so and show reviews of other OneLaser machines, labelled with the machine they are about. */
 const REVIEW_STATS = Object.fromEntries(homeReviews.machines.map((m) => [m.handle, [m.avg, m.count, m.name, m.url]]));
 function reviewsReply(p) {
   const own = p && REVIEW_STATS[p.handle];
@@ -187,10 +185,9 @@ function reviewsReply(p) {
     const quotes = homeReviews.items.filter((r) => r.product === own[2] || r.product.startsWith(own[2])).slice(0, 3);
     return { text: tx("Owners rate the {name} {avg} out of 5 from {n} reviews. In their words:", { name: short(p), avg: own[0], n: own[1] }), quotes, links: [["Read all reviews", own[3]]], src: ["Owner reviews on 1laser.com (Judge.me)"] };
   }
-  const set = reviewSet(p && reviewSeries(p.handle));
   return {
-    text: set.machines !== homeReviews.machines ? [tx("Across all our machines, owners rate us {avg} out of 5 from {n} reviews.", { avg: homeReviews.average, n: homeReviews.count }), tx("Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count })] : [p && tx("The {name} has no owner reviews on its page yet.", { name: short(p) }), tx("OneLaser owners rate us {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count })],
-    quotes: set.items.slice(0, 3), links: set.machines.slice(0, 2).map((m) => [tx("{name} reviews", { name: m.name }), m.url]), src: ["Owner reviews on 1laser.com (Judge.me)"],
+    text: [p && tx("The {name} has no owner reviews on its page yet.", { name: short(p) }), tx("OneLaser owners rate us {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: homeReviews.average, n: homeReviews.count })],
+    quotes: homeReviews.items.slice(0, 3), links: homeReviews.machines.slice(0, 2).map((m) => [tx("{name} reviews", { name: m.name }), m.url]), src: ["Owner reviews on 1laser.com (Judge.me)"],
   };
 }
 const ROWS = ["Laser source", "Work area", "Max engraving speed", "Max resolution"];
