@@ -1615,7 +1615,7 @@ export default {
   "Hydra · Industrial": "Hydra 産業用",
   "All-day runs, larger batches": "終日稼働、大きめのロット",
   "An RF laser (a sealed metal tube) makes a very small, sharp spot, so it's best for fine engraving and photos, and it's air-cooled. A glass tube gives more power for the money, so it's best for cutting thicker wood and acrylic, and it needs a water chiller.": "RFレーザー（密閉型の金属管）は非常に小さくシャープなスポットを作るため、精細な彫刻や写真に最適で、空冷です。ガラス管は価格の割に出力が高く、厚めの木材やアクリルの切断に最適ですが、水冷のチラーが必要です。",
-  "Answer a few quick questions about what you make, your space and your budget. We'll match you to a machine.": "作りたいもの、設置スペース、ご予算について簡単な質問にお答えください。最適な機種をご提案します。",
+  "Answer a few quick questions about what you make, how big it is and how much you run. We'll match you to a machine.": "作るもの、サイズ、生産量について簡単な質問にお答えください。最適な機種をご提案します。",
   "Answer four quick questions about what you make, and we'll suggest a machine.": "作りたいものについて4つの簡単な質問にお答えいただくと、マシンをご提案します。",
   "Answer two questions to see your match": "2つの質問に答えて、あなたに合う機種を見る",
   "You'll see your match after the last question.": "最後の質問に答えると、あなたに合う機種が表示されます。",

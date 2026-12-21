@@ -49,3 +49,8 @@ export function startPrice(products, filter, cents) {
 }
 /** A review's date as a number to sort by: "May 2026" (our pages) or "Nov 2, 2026" (Trustpilot). */
 export const reviewTime = (date) => Date.parse(/^[A-Za-z]+ \d{4}$/.test(date) ? date.replace(" ", " 1, ") : date) || 0;
+/** The color or version a search matched, from the address the store gives with the find ("…?_pos=7&variant=676…"), or null. */
+export const matchedOption = (product, url) => {
+  const id = /[?&]variant=(\d+)/.exec(url || "")?.[1];
+  return (id && product.variants.length > 1 && product.variants.find((v) => v.id === id)) || null;
+};

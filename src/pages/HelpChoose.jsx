@@ -25,7 +25,7 @@ export default function HelpChoose() {
           <div className="hc-text">
             <Crumb here={t("Help me choose")} />
             <h1>{t("Find the laser that fits your work")}</h1>
-            <p className="sup-lead">{t("Answer a few quick questions about what you make, your space and your budget. We'll match you to a machine.")}</p>
+            <p className="sup-lead">{t("Answer a few quick questions about what you make, how big it is and how much you run. We'll match you to a machine.")}</p>
             <ul className="hc-points">
               {[["clock", t("Takes about 30 seconds")], ["check", t("No email needed")], ["headset", t("Our engineers can double-check your pick")]].map(([icon, text]) => <li key={icon}><Icon name={icon} size={20} />{text}</li>)}
             </ul>

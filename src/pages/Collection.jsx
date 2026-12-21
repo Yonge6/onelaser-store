@@ -114,10 +114,12 @@ function FitMeter({ handle }) {
   );
 }
 
-export function Card({ product }) {
+/* option: the one color or version this card is about (a search that matched it): its picture, price and stock, and "Add to
+   cart" adds that one. `to` is then the store's address of it. */
+export function Card({ product, option = null, to = `/products/${product.handle}` }) {
   const machine = product.kind === "machine";
-  const to = `/products/${product.handle}`;
-  const pics = useMemo(() => [...new Set([machine ? frontImg(product) : product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine]);
+  const sale = option || product;
+  const pics = useMemo(() => [...new Set([machine ? frontImg(product) : option?.image || product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
   const { at, armed, on } = usePicTurns(pics.length);
   return (
     <article className="il-card" {...on}>
@@ -126,6 +128,7 @@ export function Card({ product }) {
         {armed && <span className="il-card-dots">{pics.map((u, n) => <i key={u} className={n === at ? "on" : undefined} />)}</span>}
       </Link>
       <h3><Link to={to}>{product.name}</Link></h3>
+      {option?.title && <p className="il-match">{option.title}</p>}
       {machine && (
         <ul className="il-specs">
           {glanceRows(product, { full: false }).slice(0, 2).map(([icon, value, label]) => <li key={label}><Icon name={icon} size={15} /><span><b>{t(value)}</b> {t(label)}</span></li>)}
@@ -137,12 +140,12 @@ export function Card({ product }) {
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">
         {/* the price as the home page's cards show it (.ih-card-price): "From" small, the price red, the old price struck */}
-        <span className="il-price">{product.priceVaries && <span>{t("From")}</span>}<b>{money(product.price)}</b>{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}
+        <span className="il-price">{!option && product.priceVaries && <span>{t("From")}</span>}<b>{money(sale.price)}</b>{sale.compareAt > sale.price && <s>{money(sale.compareAt)}</s>}
           {/* the saving stands with the price (the user, 12-20: "和价钱放一起"), as on the home page's cards */}
-          {(!product.available || product.compareAt > product.price) && <i className="ih-card-break" aria-hidden="true" />}
-          {!product.available ? <em className="out">{t("Out of stock")}</em> : product.compareAt > product.price && <em>{t("Save")} {money(product.compareAt - product.price)}</em>}</span>
+          {(!sale.available || sale.compareAt > sale.price) && <i className="ih-card-break" aria-hidden="true" />}
+          {!sale.available ? <em className="out">{t("Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>
         <div className="ih-card-btns">
-          <AddButton product={product} className="ih-btn line sm" drop="up" />
+          <AddButton product={product} option={option} className="ih-btn line sm" drop="up" />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
         </div>
       </div>
@@ -286,7 +289,7 @@ export default function Collection({ handle, search, shop }) {
             /* the two ways to choose, side by side: the finder's 4 questions, or the spec table under the list */
             <div className="ih-finder il-finder">
               <span className="ih-finder-ico"><Icon name="sparkle" size={22} /></span>
-              <span className="ih-finder-text"><b>{t("Not sure which laser fits?")}</b><em>{t("Answer a few quick questions about what you make, your space and your budget. We'll match you to a machine.")}</em></span>
+              <span className="ih-finder-text"><b>{t("Not sure which laser fits?")}</b><em>{t("Answer a few quick questions about what you make, how big it is and how much you run. We'll match you to a machine.")}</em></span>
               <span className="il-finder-btns">
                 <button type="button" className="ih-btn line sm" onClick={goCompare}>{t("Compare models")} ↓</button>
                 <button type="button" className="ih-btn dark sm" onClick={goToFinder}>{t("Find my machine")}</button>

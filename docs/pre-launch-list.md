@@ -231,7 +231,5 @@
 - XRF Gen2 页没有运费说明和发货时间两块。
 - 博客封面是同一套红黑模板，图里的小字在手机上看不清；由 Trung 决定要不要重做。
 - GPT 审查 12-21 的建议，未做：
-  - "帮我选机器"的说明写着会考虑预算，实际 6 道题里没有预算题：改文案或加一题（`src/pages/HelpChoose.jsx`、`src/pages/Collection.jsx`，五种语言）。
-  - 搜索结果点进商品时没带上匹配到的规格（搜荧光红亚克力，打开的可能是默认颜色）：保留店铺给的商品地址（`shopify-theme/sections/os26-search.liquid`）。
   - 商品多起来以后核对：搜索每页 100 条、分类起价只看前 100 件商品。
   - `scripts/check-launch.mjs` 只看用没用新模板，不看搜索、全部分类、404 的正文是否为空；`scripts/check-team-pages.mjs` 缺一份修改前的样本。

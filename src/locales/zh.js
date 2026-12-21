@@ -1615,7 +1615,7 @@ export default {
   "Hydra · Industrial": "Hydra 工业级",
   "All-day runs, larger batches": "整天开机，批量更大",
   "An RF laser (a sealed metal tube) makes a very small, sharp spot, so it's best for fine engraving and photos, and it's air-cooled. A glass tube gives more power for the money, so it's best for cutting thicker wood and acrylic, and it needs a water chiller.": "RF 激光（密封金属管）光斑很小、很锐利，最适合精细雕刻和照片，而且是风冷。玻璃管同样的钱功率更大，最适合切较厚的木板和亚克力，但需要冷水机。",
-  "Answer a few quick questions about what you make, your space and your budget. We'll match you to a machine.": "回答几个简单问题：做什么、场地多大、预算多少。我们帮你配一台机器。",
+  "Answer a few quick questions about what you make, how big it is and how much you run. We'll match you to a machine.": "回答几个简单问题：做什么、作品多大、产量多少。我们帮你配一台机器。",
   "Answer four quick questions about what you make, and we'll suggest a machine.": "回答四个简单问题，说说你做什么，我们帮你推荐一台机器。",
   "Answer two questions to see your match": "回答两个问题，看看哪台适合你",
   "You'll see your match after the last question.": "答完最后一题，就能看到适合你的机器。",

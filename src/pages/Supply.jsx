@@ -289,7 +289,7 @@ function Accessory({ product }) {
   const { add } = useCart();
   const [machine, setMachine0] = useState(mine);
   const setMachine = (k) => { setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
-  const [picked, setPicked] = useState(null);
+  const [picked, setPicked] = useState(() => (SHOP ? new URLSearchParams(window.location.search).get("variant") : null)); // a version the address names (a search find, a shared link)
   const [qty, setQty] = useState(1);
   const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);

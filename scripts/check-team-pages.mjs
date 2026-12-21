@@ -12,7 +12,8 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import postcss from "postcss";
-import { LIST_LEAD, LIST_PICS, reviewTime, startPrice } from "../src/data/listPages.js";
+import { LIST_LEAD, LIST_PICS, matchedOption, reviewTime, startPrice } from "../src/data/listPages.js";
+import { STEPS } from "../src/components/finderRules.js";
 import { COLLECTION_URL, hasOwnCollection } from "../src/shopify/shop.js";
 
 const fails = [];
@@ -59,6 +60,18 @@ for (const k of Object.keys(COLLECTION_URL).filter(hasOwnCollection)) {
   for (const u of Object.entries(COLLECTION_URL).filter(([k, v]) => hasOwnCollection(k) && v.startsWith("/collections/") && !["machines", "accessories", "materials", "previous-generation"].includes(k)).map(([, v]) => v.replace("/collections/", ""))) if (!read("shopify-theme/sections/os26-info.liquid").includes(u)) fails.push(`sections/os26-info.liquid: os26_cols lacks "${u}", so its card would guess the "From" price`);
 }
 if (!(reviewTime("Nov 2, 2026") > reviewTime("Oct 2026") && reviewTime("Nov 2026") < reviewTime("Nov 2, 2026") && reviewTime("May 2025") > 0)) fails.push("src/data/listPages.js: reviewTime puts the reviews in the wrong order");
+/* A search that matched a color shows, opens and adds that color (review finding 12-21) */
+{
+  const red = { id: "676", title: "Fluorescent Red" }, p = { variants: [{ id: "1", title: "Clear" }, red] };
+  if (matchedOption(p, "/products/x?_pos=7&_ss=r&variant=676") !== red || matchedOption(p, "/products/x?_pos=7") || matchedOption({ variants: [red] }, "/products/x?variant=676")) fails.push("src/data/listPages.js: matchedOption must give the option the address names, and only where there is a choice");
+  if (!/\{\{ r\.handle \| json \}\}, \{\{ r\.url \| json \}\}/.test(read("shopify-theme/sections/os26-search.liquid"))) fails.push("sections/os26-search.liquid must hand over each product's own address (r.url), or the matched color is lost");
+  if (!/<Card [^>]*to=\{url\} option=\{matchedOption\(p, url\)\}/.test(read("src/pages/Search.jsx"))) fails.push("src/pages/Search.jsx: the card needs to={url} and option={matchedOption(p, url)}");
+  const asks = read("src/pages/Supply.jsx").match(/\.get\("variant"\)/g) || [];
+  if (asks.length < 2) fails.push('src/pages/Supply.jsx: the material and the accessory page must both open on the option in the address (?variant=)');
+}
+/* What the finder says it asks about must be among its questions: it promised to weigh the budget, which it never asks */
+if (!STEPS.some((x) => x.id === "budget")) for (const f of ["src/pages/HelpChoose.jsx", "src/pages/Collection.jsx"]) for (const [, said] of read(f).matchAll(/t\("(Answer [^"]*questions[^"]*)"\)/g)) if (/budget|price/i.test(said)) fails.push(`${f}: "${said.slice(0, 80)}…" speaks of a budget; the finder has no such question (STEPS in src/components/finderRules.js)`);
+
 /* the pages' word list must not be empty: they would stay English */
 if (JSON.parse(read("src/locales/pages/team-pages/keys.json")).length < 500) fails.push("src/locales/pages/team-pages/keys.json is (nearly) empty: the team's pages would stay English in every language");
 if (fails.length) { console.error(`\n[team pages] ${fails.length} problem(s):\n  ${fails.slice(0, 30).join("\n  ")}\n(see the notes at the top of scripts/check-team-pages.mjs)`); process.exit(1); }

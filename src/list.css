@@ -86,6 +86,7 @@
 .sr .rv-tabs button.on { background: #262629; }
 .sr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sr .il-card { border: 1px solid var(--line); }
+.il-match { margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
 .sr-guides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 .sr-guides a { display: grid; gap: 12px; }
 .sr-guides img { width: 100%; height: auto; border-radius: 12px; background: var(--page); }

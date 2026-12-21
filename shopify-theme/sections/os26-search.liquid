@@ -1,14 +1,14 @@
 {% comment %}
   The store's search results in the 2026 redesign (templates/search.json, layout os26). The store searches; the list goes
   to assets/os26-app.js (src/pages/Search.jsx), which draws products, guides and pages in tabs. The plain list below is
-  what shows before the script starts. Left out: the free call (a $0 product), refurbished machines (their own page
+  what shows before the script starts. A product's address is the store's own: it names the color or version the words matched. Left out: the free call (a $0 product), refurbished machines (their own page
   carries the terms) and anything without a price. More than 100 finds go on on the next page.
 {% endcomment %}
 {%- paginate search.results by 100 -%}
 <script>
   window.__OS26__.search = {
     q: {{ search.terms | json }}, page: {{ paginate.current_page }}, pages: {{ paginate.pages }}, prev: {{ paginate.previous.url | json }}, next: {{ paginate.next.url | json }},
-    products: [{%- for r in search.results -%}{%- if r.object_type == 'product' and r.price > 0 and r.type != 'Refurbished machine' -%}{{ r.handle | json }},{%- endif -%}{%- endfor -%}],
+    products: [{%- for r in search.results -%}{%- if r.object_type == 'product' and r.price > 0 and r.type != 'Refurbished machine' -%}[{{ r.handle | json }}, {{ r.url | json }}],{%- endif -%}{%- endfor -%}],
     articles: [{%- for r in search.results -%}{%- if r.object_type == 'article' -%}{ t: {{ r.title | json }}, u: {{ r.url | json }}, i: {% if r.image %}{{ r.image | image_url: width: 1200 | json }}{% else %}null{% endif %} },{%- endif -%}{%- endfor -%}],
     infos: [{%- for r in search.results -%}{%- if r.object_type == 'page' -%}{ t: {{ r.title | json }}, u: {{ r.url | json }} },{%- endif -%}{%- endfor -%}]
   };

@@ -1615,7 +1615,7 @@ export default {
   "Hydra · Industrial": "Hydra · Industrie",
   "All-day runs, larger batches": "Ganztägiger Betrieb, größere Serien",
   "An RF laser (a sealed metal tube) makes a very small, sharp spot, so it's best for fine engraving and photos, and it's air-cooled. A glass tube gives more power for the money, so it's best for cutting thicker wood and acrylic, and it needs a water chiller.": "Ein RF-Laser (eine versiegelte Metallröhre) erzeugt einen sehr kleinen, scharfen Punkt und ist daher ideal für feine Gravuren und Fotos; er ist luftgekühlt. Eine Glasröhre bietet mehr Leistung fürs Geld und eignet sich am besten zum Schneiden von dickerem Holz und Acryl; sie braucht einen Wasserkühler.",
-  "Answer a few quick questions about what you make, your space and your budget. We'll match you to a machine.": "Beantworten Sie ein paar kurze Fragen zu dem, was Sie herstellen, Ihrem Platz und Ihrem Budget. Wir finden die passende Maschine.",
+  "Answer a few quick questions about what you make, how big it is and how much you run. We'll match you to a machine.": "Beantworten Sie ein paar kurze Fragen: was Sie herstellen, wie groß es ist und wie viel Sie produzieren. Wir finden die passende Maschine.",
   "Answer four quick questions about what you make, and we'll suggest a machine.": "Beantworten Sie vier kurze Fragen zu dem, was Sie herstellen, und wir schlagen Ihnen eine Maschine vor.",
   "Answer two questions to see your match": "Beantworten Sie zwei Fragen, um Ihre passende Maschine zu sehen",
   "You'll see your match after the last question.": "Ihre passende Maschine sehen Sie nach der letzten Frage.",

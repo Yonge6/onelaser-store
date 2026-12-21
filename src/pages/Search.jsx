@@ -3,11 +3,12 @@ import { t, tf } from "../i18n.js";
 import { byHandle, go, img } from "../lib.js";
 import { shopData, SHOP } from "../shopify/shop.js";
 import { Icon, Link } from "../components/ui.jsx";
+import { matchedOption } from "../data/listPages.js";
 import { Card } from "./Collection.jsx";
 import "../list.css";
 
 /* The store's search results: /search?q=… (templates/search.json, sections/os26-search.liquid lists what the store found:
-   shopData().search = { q, page, pages, prev, next, products: [handle], articles: [{ t, u, i }], infos: [{ t, u }] }). */
+   shopData().search = { q, page, pages, prev, next, products: [[handle, address]], articles: [{ t, u, i }], infos: [{ t, u }] }). */
 export function SearchField({ q = "" }) {
   return (
     <form className="sr-field" action="/search" role="search" onSubmit={SHOP ? undefined : (e) => { e.preventDefault(); go(`/search?q=${encodeURIComponent(e.currentTarget.elements.q.value)}`); }}>
@@ -23,7 +24,7 @@ const TRY = [["Tumblers", "tumbler"], ["Rotary", "rotary"], ["Acrylic", "acrylic
 
 export default function Search() {
   const s = shopData().search || { q: "", products: [], articles: [], infos: [] };
-  const items = s.products.map((h) => byHandle[h]).filter(Boolean);
+  const items = s.products.map(([h, url]) => [byHandle[h], url]).filter(([p]) => p);
   const tabs = [["products", t("Products"), items.length], ["articles", t("Guides"), s.articles.length], ["infos", t("Pages"), s.infos.length]].filter(([, , n]) => n);
   const [tab, setTab] = useState("");
   const on = tab || tabs[0]?.[0];
@@ -37,7 +38,7 @@ export default function Search() {
         </div>
       </section>
       <section className="container sup-sec">
-        {on === "products" && <div className="il-grid sr-grid">{items.map((p) => <Card key={p.handle} product={p} />)}</div>}
+        {on === "products" && <div className="il-grid sr-grid">{items.map(([p, url]) => <Card key={p.handle} product={p} to={url} option={matchedOption(p, url)} />)}</div>}
         {on === "articles" && <ul className="sr-guides">{s.articles.map((a) => <li key={a.u}><a href={a.u}>{a.i && <img src={img(a.i, 600)} alt="" width="600" height="400" loading="lazy" />}<b>{a.t}</b></a></li>)}</ul>}
         {on === "infos" && <ul className="sr-pages">{s.infos.map((a) => <li key={a.u}><a href={a.u}>{a.t}<Icon name="arrow" size={18} /></a></li>)}</ul>}
         {s.pages > 1 && (
