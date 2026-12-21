@@ -140,7 +140,7 @@
                           <img src="{{ file | asset_url }}" alt="" loading="lazy" width="1200" height="800">
                         {%- else -%}
                           {%- assign shop_file = images[file] -%}
-                          {%- if shop_file != blank %}{{ shop_file | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 600, 900, 1200, 1400', sizes: '(max-width: 749px) 92vw, 600px', alt: '' }}{% endif -%}
+                          {%- if shop_file != blank %}{{ shop_file | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '400, 700, 1040, 1500, 2000', sizes: '(max-width: 749px) 92vw, 1040px', alt: '' }}{% endif -%}
                         {%- endif -%}
                       </span>
                     {%- endif -%}

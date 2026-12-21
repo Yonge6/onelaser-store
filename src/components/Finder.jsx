@@ -23,13 +23,13 @@ const rank = (a) => rankAll(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price |
 
 /* Idle state of the finder preview: one photo of each machine at work (public/assets/finder-scene-*.jpg, cut to 4:3
    around the machine from the pictures of the Christmas sale page; the VertiGo one keeps its owner in the frame).
-   Every 3 s a laser head sweeps across and brings the next machine in, with its name and three key specs from the
-   catalog. Pure CSS, so photo, laser and label share one clock. */
+   Every 3 s a laser head sweeps across and brings the next machine in, with its name on the picture. No specs: the
+   picture has the room (the user, 12-20: "去掉参数展示，把图展示区域可以变大"). Pure CSS, so photo, laser and label share one clock. */
 const SHAPES = [
-  { name: "XRF", art: "xrf", specs: [["Laser", "38W RF"], ["Work area", "23.6 × 11.8 in"], ["Speed", "1,200 mm/s"]] },
-  { name: "Cobra", art: "cobra", specs: [["Laser", "90–130W CO₂"], ["Work area", "up to 55 × 35 in"], ["Speed", "1,200 mm/s"]] },
-  { name: "Hydra Gen2", art: "hydra", specs: [["Laser", "70W RF / hybrid"], ["Work area", "up to 63 × 39 in"], ["Speed", "2,000 mm/s · 4G"]] },
-  { name: "VertiGo", art: "vertigo", specs: [["Laser", "38W RF"], ["Fits", "Ø 16–230 mm"], ["Speed", "800 mm/s"]] },
+  { name: "XRF", art: "xrf" },
+  { name: "Cobra", art: "cobra" },
+  { name: "Hydra Gen2", art: "hydra" },
+  { name: "VertiGo", art: "vertigo" },
 ];
 const DUR = 12; // whole cycle; each machine gets a quarter
 
@@ -46,7 +46,6 @@ export function MachineMorph() {
         {SHAPES.map((x, n) => (
           <div key={x.name} className="fx-ms-item" style={{ animationDelay: `${(n * DUR) / SHAPES.length}s` }}>
             <b>{x.name}</b>
-            <dl>{x.specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}</dl>
           </div>
         ))}
       </div>

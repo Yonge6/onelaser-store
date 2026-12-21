@@ -60,6 +60,7 @@ else {
   same(toAdd(H16, heldFrom([H13, COOLER], 22, 16)), H16, "another Hybrid and its chiller in the cart: this one needs its own");
   same(toAdd(H16, heldFrom([{ ...H13, variant_title: "Hydra 13 Pro - 70W RF" }, COOLER], 22, 16)), [{ id: 16, quantity: 1 }], "a Pro in the cart needs no chiller: the one there is free");
   same(toAdd(H16, heldFrom([{ variant_id: 5, quantity: 2, handle: "cobra-10-100w-co2-laser-engraver-cutter" }, { ...COOLER, quantity: 3 }], 22, 16)), [{ id: 16, quantity: 1 }], "two Cobras and three chillers: one is free");
+  same(toAdd(H16, heldFrom([{ variant_id: 77, quantity: 1, handle: "cw-5200-industrial-water-chiller" }], 22, 16)), [{ id: 16, quantity: 1 }], "a CW-5200 in the cart cools this machine: no second chiller");
   same(toAdd(H16, heldFrom([{ variant_id: 16, quantity: 1, handle: "hydra-16-gen-2-x", variant_title: "Hybrid" }, COOLER], 22, 16)), [], "this machine and its chiller in the cart already");
   same(toAdd([HYDRA], { 11: 5 }), [], "more in the cart than asked for: nothing to add, nothing taken away");
   same([[200, { items: [] }], [200, { status: 422, errors: "x" }], [422, { status: 422 }], [503, null], [200, null]].map(([a, b]) => answerOf(a, b)), ["ok", "refused", "refused", "unknown", "unknown"], "what the store's answers mean");
@@ -70,6 +71,8 @@ if (sends !== 1) fails.push(`src/shopify/pdp.js names cart/add ${sends} times ou
 if ((js.match(/\baddAll\b/g) || []).length !== 2 || (js.match(/\bbuyOnce\(/g) || []).length !== 1 || (js.match(/\bio\.add\(/g) || []).length !== 1) fails.push("src/shopify/pdp.js: addAll goes to the store only through buyOnce, called in one place (the button), and buyOnce asks once: no second try");
 if (!/needsPanel\(panel, c, \{[^}]*\}, first \|\| \[\], new Set\(\), ""\)/.test(js) || /checked = true/.test(js)) fails.push("src/shopify/pdp.js: the needs list opens with no extra ticked (new Set())");
 if (!/else add\.replaceWith\(toCart\(\)\)/.test(js)) fails.push('src/shopify/pdp.js: after a refused or unanswered request the button becomes "View cart"; it must not be pressed again');
+// gpt-review 12-20 (blocked): a page reloaded while the add was on its way could buy the machine again
+if (!/const addAll = \(items\) => \(unsure\(true\), Promise\.race\(/.test(js) || !/if \(end !== "unknown"\) unsure\(false\); return end;/.test(js)) fails.push("src/shopify/pdp.js: addAll must mark the add as unsure before the request leaves, and clear the mark only on an answer");
 // gpt-review 12-20 (blocked): with the popup closed while its add was on the way, the page's own button bought a second machine
 if (!/sheet\.addEventListener\("cancel", \(e\) => \{ if \(buying\) e\.preventDefault\(\); \}\)/.test(js) || !/closest\("\.os26-sheet-x"\)\) \{\n\s*if \(buying\) return;/.test(js)) fails.push("src/shopify/pdp.js: the popup must not close (cross, backdrop, Esc) while an add is on its way (buying)");
 if (!/\|\| !unsure\(\)\) return;\n\s*e\.preventDefault\(\);\n\s*e\.stopImmediatePropagation\(\);/.test(js)) fails.push("src/shopify/pdp.js: after an unanswered add the page's own buy buttons (BUY) must lead to the cart for as long as unsure() holds");

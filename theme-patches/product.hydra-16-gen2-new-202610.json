@@ -1209,7 +1209,8 @@
         "block_color_descript": "",
         "show_slide": false,
         "show_suspension": false
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_bhwMCk": {
       "type": "product-tech-features",
@@ -1638,7 +1639,8 @@
         "block_color_descript": "",
         "show_slide": false,
         "show_suspension": false
-      }
+      },
+      "disabled": true
     },
     "product_opportunities_KPpEnW": {
       "type": "Product-opportunities",
@@ -2943,7 +2945,7 @@
             "text": "Materials, finished pieces, and product ideas with price and margin estimates.",
             "lead": "See what you can make from each material, plus product ideas with sample price and margin estimates.",
             "facts": "Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
-            "sections": "one_grid_video_images_rypbe6,one_material_showcase_tabs_9DHTic,one_grid_video_images_prA8hE,product_opportunities_KPpEnW"
+            "sections": "one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"
           }
         },
         "card_7": {
@@ -3001,27 +3003,27 @@
         "card_11": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp",
             "title": "Catches trouble early",
             "group": "Is it safe and reliable?",
             "text": "Watches the lens, the rail and the air, and warns you before damage.",
             "lead": "Built-in sensors watch the parts that cost money, and the air you breathe.",
             "facts": "Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
+            "image_asset": "os26-hydra-lens.webp",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nOneLaser-Hydra_Gen2-hydra-gen2-environment-monitoring-v3.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\n | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
+            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\n | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
           }
         },
         "card_12": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-interlocks-v2.webp",
             "title": "Safety built in",
             "group": "Is it safe and reliable?",
             "text": "FDA Class 1 enclosure, with interlocks on the lid and side panels.",
             "lead": "The beam stays inside: the laser won't fire while the lid or a side panel is open.",
             "facts": "FDA Class 1|Lid and side interlocks|Sealed electronics",
+            "image_asset": "os26-hydra-interlocks.webp",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-interlocks-v2.webp | Open a cover and it won't fire | Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design.\n | Smoke stays off the electronics | The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life.\n | Status you can see | An LED light shows the machine's status without walking over to the panel."
+            "items": "os26-hydra-interlocks.webp | Open a cover and it won't fire | Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design.\n | Smoke stays off the electronics | The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life.\n | Status you can see | An LED light shows the machine's status without walking over to the panel."
           }
         },
         "card_13": {

@@ -16,6 +16,7 @@
   sheet.setAttribute("aria-labelledby", "os26-sheet-title");
   document.body.append(sheet);
   const body = $(".os26-sheet-body", sheet);
+  const LENS = '<span class="os26-media-zoom" aria-hidden="true"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Zm112,0a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Z"/></svg></span>'; // "this picture opens large"
   let buying = false; // the needs list is adding to the cart: the popup stays until the answer is here
   let homes = [];
   let moved = []; // parts of a section a card put first, with the mark of their place
@@ -219,6 +220,13 @@
     const box = document.createElement("div");
     box.className = "os26-group";
     box.append(...[...src.children].map((el) => el.cloneNode(true)));
+    // each picture opens in the page's full-screen viewer, by click or by key
+    for (const pic of box.querySelectorAll(".os26-group-pic")) {
+      pic.tabIndex = 0;
+      pic.setAttribute("role", "button");
+      pic.setAttribute("aria-label", "Tap to zoom in");
+      pic.insertAdjacentHTML("beforeend", LENS);
+    }
     return [box];
   };
   const contents = (card) => [...keys(card).map(section), ...groupOf(card)];
@@ -405,16 +413,18 @@
        the list was drawn with, and then asks the store ONE time for everything together; whatever comes back, it never asks
        again (three review rounds in December were lost to retry rules). answerOf: what the store's answer means. */
   /* heldFrom: what the cart holds, by variant, for a purchase of one machine. A chiller cools one glass tube: those that
-     belong to the cart's other glass machines (another size's Hybrid, a first-generation Hydra, a Cobra) are not free. */
+     belong to the cart's other glass machines (another size's Hybrid, a first-generation Hydra, a Cobra) are not free. The
+     CW-5200 does the same work ("for CO2 glass laser tubes", up to 150W) and counts as one (gpt-review 12-20). */
   const heldFrom = (items, chillerId, machineId) => {
     const held = {};
-    let others = 0;
+    let others = 0, coolers = 0;
     for (const i of items || []) {
+      if (i.variant_id === chillerId || i.handle === "cw-5200-industrial-water-chiller") coolers += i.quantity;
       held[i.variant_id] = (held[i.variant_id] || 0) + i.quantity;
       const glass = /^cobra-\d|^onelaser-hydra-(9|16)-/.test(i.handle || "") || (/^hydra-\d+-gen-2/.test(i.handle || "") && /hybrid/i.test(i.variant_title || ""));
       if (glass && i.variant_id !== machineId) others += i.quantity;
     }
-    if (held[chillerId]) held[chillerId] = Math.max(0, held[chillerId] - others);
+    if (chillerId) held[chillerId] = Math.max(0, coolers - others);
     return held;
   };
   const toAdd = (want, held) => want.map((w) => ({ ...w, quantity: w.quantity - (held[w.id] || 0) })).filter((w) => w.quantity > 0);
@@ -525,17 +535,19 @@
     new Promise((done) => setTimeout(done, 8000, null)),
   ]).catch(() => null);
   // through the team's own gift rules when they are there; the pre-order plan is added by the theme's guard, and named here too
-  const addAll = (items) => Promise.race([
+  const addAll = (items) => (unsure(true), Promise.race([
     Promise.resolve().then(() => (window.OneLaserGiftCart?.mutate || window.fetch.bind(window))(ROOT + "cart/add.js", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ items: items.map((i) => { const plan = window.OneLaserPreorderPlans?.[i.id]; return plan ? { ...i, selling_plan: plan } : i; }) }),
     })).then(async (r) => answerOf(r.status, await r.json().catch(() => null))),
     new Promise((done) => setTimeout(done, 25000, "unknown")),
-  ]).catch(() => "unknown");
+  ]).catch(() => "unknown").then((end) => { if (end !== "unknown") unsure(false); return end; }));
   // no answer came: for two minutes, on any page of this tab, the list only leads to the cart (the add may still arrive)
   const WAIT = "os26-needs-unsure";
-  const unsure = (on) => { try { if (on) sessionStorage.setItem(WAIT, String(Date.now())); return Date.now() - Number(sessionStorage.getItem(WAIT) || 0) < 120000; } catch { return on; } };
+  // The mark is set before the request leaves and taken off only when the answer is here, so a page reloaded in between
+  // cannot buy the same machine a second time (gpt-review 12-20)
+  const unsure = (on) => { try { if (on) sessionStorage.setItem(WAIT, String(Date.now())); if (on === false) sessionStorage.removeItem(WAIT); return Date.now() - Number(sessionStorage.getItem(WAIT) || 0) < 120000; } catch { return on; } };
   const SAY = {
     refused: "We couldn't add everything. Please check your cart.",
     unknown: "We couldn't confirm what was added. Please check your cart before trying again.",
@@ -681,7 +693,6 @@
       const end = await buyOnce(want, held, { cart: () => cartItems().then((l) => l && heldIn(l)), add: addAll });
       if (end === "ok" || end === "nothing") { location.assign(ROOT + "cart"); return; } // "buying" stays on until the page is left
       buying = false;
-      if (end === "unknown") unsure(true);
       if (end === "changed") {
         needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, (await cartItems()) || items, ticked, "changed");
         return;
@@ -1067,18 +1078,18 @@
     document.body.append(box);
     const stage = $(".os26-lb-stage", box);
     const pic = $("img", box);
-    let at = 0;
+    let at = 0, set = shots; // the pictures it goes through: the machine's, or those of an open popup
     const pad = (n) => String(n).padStart(2, "0");
     const show = (i) => {
-      at = (i + shots.length) % shots.length;
-      const { src, alt } = full(shots[at]);
+      at = (i + set.length) % set.length;
+      const { src, alt } = full(set[at]);
       stage.classList.remove("os26-lb-zoomed");
       pic.style.transformOrigin = "";
       pic.src = src;
       pic.alt = alt;
-      $(".os26-lb-count", box).textContent = `${pad(at + 1)} / ${pad(shots.length)}`;
+      $(".os26-lb-count", box).textContent = `${pad(at + 1)} / ${pad(set.length)}`;
       // the next and previous pictures load while this one is looked at
-      for (const d of [1, -1]) new Image().src = full(shots[(at + d + shots.length) % shots.length]).src;
+      for (const d of [1, -1]) new Image().src = full(set[(at + d + set.length) % set.length]).src;
     };
     const step = (d) => show(at + d);
     $(".os26-lb-prev", box).addEventListener("click", () => step(-1));
@@ -1087,7 +1098,7 @@
     box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) box.close(); });
     box.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
     sideways(box, (d) => !stage.classList.contains("os26-lb-zoomed") && step(d));
-    box.addEventListener("close", () => document.documentElement.classList.remove("os26-sheet-open"));
+    box.addEventListener("close", () => { if (!sheet.open) document.documentElement.classList.remove("os26-sheet-open"); }); // a popup may be under it
     // a tap on the picture looks closer, at the spot tapped; moving the mouse looks around; another tap steps back
     const aim = (e) => {
       const r = pic.getBoundingClientRect();
@@ -1109,12 +1120,24 @@
       if (Math.abs(dx) > 50 && !stage.classList.contains("os26-lb-zoomed")) { moved = true; x0 = null; step(dx < 0 ? 1 : -1); }
     }, { passive: true });
     stage.addEventListener("touchend", () => setTimeout(() => (moved = false), 50));
-    const openAt = (i) => {
+    const openAt = (i, list = shots) => {
       if (box.open) return;
+      set = list;
+      box.classList.toggle("os26-lb-one", set.length < 2);
       show(i);
       box.showModal();
       document.documentElement.classList.add("os26-sheet-open");
     };
+    // a feature popup's pictures
+    const large = (e) => {
+      const spot = e.target.closest?.(".os26-group-pic");
+      if (!spot || (e.type === "keydown" && e.key !== "Enter" && e.key !== " ")) return;
+      e.preventDefault();
+      const list = [...body.querySelectorAll(".os26-group-pic")];
+      openAt(list.indexOf(spot), list);
+    };
+    body.addEventListener("click", large);
+    body.addEventListener("keydown", large);
     // the big picture on the page: a click (not the end of a swipe through the pictures) opens it
     let downX = 0;
     gallery.addEventListener("pointerdown", (e) => { downX = e.clientX; }, { passive: true });
@@ -1129,11 +1152,7 @@
     }, true);
     for (const li of shots) {
       li.classList.add("os26-zoom-in");
-      const hint = document.createElement("span");
-      hint.className = "os26-media-zoom";
-      hint.setAttribute("aria-hidden", "true");
-      hint.innerHTML = '<svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Zm112,0a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Z"/></svg>';
-      (li.querySelector(".product-media-container") || li).append(hint);
+      (li.querySelector(".product-media-container") || li).insertAdjacentHTML("beforeend", LENS);
     }
   }
 

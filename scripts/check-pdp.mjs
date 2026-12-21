@@ -194,6 +194,8 @@ for (const name of names) {
     for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
     films.forEach((f, i) => { if (!/^HYDRA (7|9|13|16)( GEN[12])? · /.test(f.subtitle) || !f.video_imgs.includes(ids[i])) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
     if (size === "7" && ids.includes("ZQ_VhgOepXE")) say("the Hydra 7 has no glass tube: the glass-tube cutting test does not belong here");
+    // printed in the picture, so no search of the words finds it: "we developed the new Q-Switch Fiber 30W / 50W Upgrade Kit"
+    if (order.some((k) => !sections[k].disabled && JSON.stringify(sections[k]).includes("hydra-all-material-banner"))) say("the banner hydra-all-material-banner sells the fiber kit, which is not for sale yet");
     if (/fiber|metal marking/i.test(told)) say("the fiber kit is not for sale yet: no word about it");
   }
   const opened = new Set();

@@ -62,9 +62,9 @@ def hydra(n):
     load = "44 lb (20 kg)" if seven else "65 lb (30 kg)"
     pair = PAIR if not seven else dict(PAIR, claim="70W RF Pro", title="One RF tube engraves and cuts.", text="An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
         lead="Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
-        facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", image=CUT_70W,
+        facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", image=RUN_RF,
         proof="“Handles everything I throw at it, no hiccups.”", proof_by="Chris J., Hydra 9 (Gen1) owner", proof_video="", sections="",
-        items=[(CUT_70W, "One laser for the whole job", "The 70W RF tube engraves fine shading and relief, then cuts the piece out. There is no second laser to set up and no water to manage.")])
+        items=[(RUN_RF, "One laser for the whole job", "The 70W RF tube engraves fine shading and relief, then cuts the piece out. There is no second laser to set up and no water to manage.")])
     return dict(
     # plain words for American shop owners, not another slogan (the user, 12-20: "文案优化下，要符合美国人习惯"; Gemini's
     # copy review): the banner and the picture above already carry the slogans, and "two lasers" is not true of the Pro
@@ -105,12 +105,12 @@ def hydra(n):
         dict(title="What you can make and sell", group="Will it pay for itself?", text="Materials, finished pieces, and product ideas with price and margin estimates.",
              lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
              facts="Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
-             image="@one_material_showcase_tabs_9DHTic:0", sections="one_grid_video_images_rypbe6,one_material_showcase_tabs_9DHTic,one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
+             image="@one_material_showcase_tabs_9DHTic:0", sections="one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"),
         dict(title="Deeper cuts, same wattage", group="Will it pay for itself?", text="Adjust the pulse for depth and swap the lens for the material.",
              lead="Two ways to get more out of the watts you paid for: tune the RF pulse and pick the right lens.",
              facts="Up to 1.85× deeper than glass|1.5 to 4 in lenses|2.5 in lens included",
-             image=RUN_RF if seven else CUT_70W, sections="", items=[
-                 (RUN_RF if seven else CUT_70W, "Slow the pulse, cut deeper", "Fast pulses keep high-speed engraving fine. Slower pulses each carry more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage."),
+             image=CUT_70W, sections="", items=[
+                 (CUT_70W, "Slow the pulse, cut deeper", "Fast pulses keep high-speed engraving fine. Slower pulses each carry more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage."),
                  ("gallery-03-optics-set.webp", "Swap the lens for the job", "Hydra Gen2 takes lenses from 1.5 to 4 in, and the whole lens assembly swaps quickly. Short lenses suit fine detail, long ones thicker stock. The 2.5 in lens comes with the machine; the others are optional.")]),
         dict(title="Runs without a computer", group="Will it pay for itself?", text="Start jobs at the touchscreen, and finish them after a power cut.",
              lead="Load a job, preview it and run it from the machine. Your computer is free for the next design.",
@@ -135,15 +135,15 @@ def hydra(n):
         dict(title="Catches trouble early", group="Is it safe and reliable?", text="Watches the lens, the rail and the air, and warns you before damage.",
              lead="Built-in sensors watch the parts that cost money, and the air you breathe.",
              facts="Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
-             image=HY + "hydra-gen2-lens-protection-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-lens-protection-v2.webp", "It looks after the lens", "A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns."),
-                 (HY + "hydra-gen2-environment-monitoring-v3.webp", "Too hot? The laser stops", "If it gets too hot under the rail, an alarm sounds and the laser shuts off."),
+             image_asset="os26-hydra-lens.webp", sections="", items=[
+                 ("os26-hydra-lens.webp", "It looks after the lens", "A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns."),
+                 ("os26-hydra-rail.webp", "Too hot? The laser stops", "If it gets too hot under the rail, an alarm sounds and the laser shuts off."),
                  ("", "It checks the air too", "A built-in PM2.5 monitor keeps track of fine smoke particles in the room.")]),
         dict(title="Safety built in", group="Is it safe and reliable?", text="FDA Class 1 enclosure, with interlocks on the lid and side panels.",
              lead="The beam stays inside: the laser won't fire while the lid or a side panel is open.",
              facts="FDA Class 1|Lid and side interlocks|Sealed electronics",
-             image=HY + "hydra-gen2-interlocks-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-interlocks-v2.webp", "Open a cover and it won't fire", "Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design."),
+             image_asset="os26-hydra-interlocks.webp", sections="", items=[
+                 ("os26-hydra-interlocks.webp", "Open a cover and it won't fire", "Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design."),
                  ("", "Smoke stays off the electronics", "The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life."),
                  ("", "Status you can see", "An LED light shows the machine's status without walking over to the panel.")]),
         dict(title="Long, tall and round pieces", group="Will it fit my workflow?", text="Pass-through doors, a bed that drops, and a port for the optional rotary.",
@@ -176,7 +176,9 @@ def hydra(n):
     move=[("slide_introduction_imgs_mig8DG", "slide_introduction_imgs_6zAiXQ")],
     anchors={"slide_introduction_imgs_6zAiXQ": "Reviews", "slide_introduction_imgs_mig8DG": "Owner-stories"},
     # the next-step cards, and the team's sections whose features the cards' own popups now tell, each once
-    off=["feature_card_product_imYk7d", RF, DETAIL, FLOW, GROW, SAFE, "product_feature_image_hJGBQa"]
+    off=["feature_card_product_imYk7d", RF, DETAIL, FLOW, GROW, SAFE, "product_feature_image_hJGBQa",
+         "one_grid_video_images_rypbe6",  # this banner's words sell the fiber kit, which is not for sale yet
+         "one_grid_video_images_prA8hE"]  # the product ideas right below it, once more in small print
         # Pro only: no Hybrid to set up, and the Pro vs. Hybrid table has nothing to compare here
         + (["product_comparison_table_pLLd6f", SOURCES] if seven else []),
     nav=[("Highlights", "Highlights"), ("Features", "More-features"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")],
@@ -511,10 +513,10 @@ if __name__ == "__main__":
     ready = {}
     for name, plan in PAGES.items():
         data = load("%s/%s" % (src, name))
-        # the cards are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
-        ours, theirs = [[d["sections"].get(k) for k in ("os26_highlights", "os26_more")] for d in (load("%s/../theme-patches/%s" % (os.path.dirname(os.path.abspath(__file__)), name)), data)]
+        # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
+        ours, theirs = [[d["sections"].get(k) for k in ["os26_highlights", "os26_more"] + list(plan.get("videos", {}))] for d in (load("%s/../theme-patches/%s" % (os.path.dirname(os.path.abspath(__file__)), name)), data)]
         if any(theirs) and ours != theirs:
-            raise SystemExit("%s: the cards were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
+            raise SystemExit("%s: the cards or the videos were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
         data = shorten(data, plan)
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
         ready[name] = data

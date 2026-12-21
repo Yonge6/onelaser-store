@@ -39,6 +39,7 @@
     {%- if request.page_type == 'policy' or request.path contains '/policies/' or request.path contains '/pages/warranty-policy' or request.path contains '/pages/policies' or os26_doc_pages contains page.handle -%}
       {{ 'os26-doc.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
+    {%- if request.page_type == 'cart' -%}{{ 'os26-cart.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}
       {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}
       {{ 'os26-pdp.css' | asset_url | stylesheet_tag }}

@@ -21,8 +21,8 @@
 .lset-powers b { font-size: 20px; line-height: 28px; font-weight: 700; white-space: nowrap; }
 .lset-powers b span { margin-left: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--muted); }
 .lset-powers small { font-size: 12px; line-height: 16px; color: var(--muted); }
-.lset-powers button[aria-pressed="true"] { background: var(--title); border-color: var(--title); color: #fff; }
-.lset-powers button[aria-pressed="true"] b span, .lset-powers button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.78); }
+.lset-powers button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; } /* brand red (the user, 12-20: "品牌红") */
+.lset-powers button[aria-pressed="true"] b span, .lset-powers button[aria-pressed="true"] small { color: rgba(255, 255, 255, 0.92); }
 
 .lset-body { padding-top: 32px; }
 .lset-fit { display: none; }

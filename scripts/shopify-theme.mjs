@@ -50,6 +50,8 @@ for (const f of ["pdp.css", "pdp.js"]) cpSync(join("src/shopify", f), join(out, 
 /* Policies and terms (snippets/ol-shipping-policy.liquid), and the Help Center under the name the team's kb- sections load. */
 cpSync("src/shopify/doc.css", join(out, "os26-doc.css"));
 cpSync("src/shopify/kb.css", join(out, "kb-help-center.css"));
+/* The store's cart page (/cart). */
+cpSync("src/shopify/cart.css", join(out, "os26-cart.css"));
 /* Languages other than English: one file each, fetched when a visitor picks that language (src/shopify/lang.js). */
 for (const code of ["zh", "ja", "es", "fr", "de"]) {
   const dict = (await import(pathToFileURL(resolve(`src/locales/${code}.js`)).href)).default;

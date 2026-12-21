@@ -105,7 +105,7 @@ function FitMeter({ handle }) {
     <div className="il-fit" role="img" aria-label={tf("Engraving {a} of 5, cutting {b} of 5", { a: fit.engrave, b: fit.cut })} title={t("Worked out from the published specs: resolution and laser type for engraving, laser power for cutting.")}>
       <span className="il-fit-row"><span>{t("Engraving")}</span>{bar(fit.engrave)}</span>
       <span className="il-fit-row"><span>{t("Cutting")}</span>{bar(fit.cut)}</span>
-      <em className={fit.lean === "Engraves and cuts" ? "both" : undefined}>{t(fit.lean)}</em>
+      <em>{t(fit.lean)}</em>
     </div>
   );
 }
@@ -121,9 +121,6 @@ function Card({ product }) {
         {pics.map((u, n) => (n === 0 || armed) && <img key={u} src={img(u, 500)} alt="" loading={n ? undefined : "lazy"} className={n === at ? "on" : undefined} />)}
         {armed && <span className="il-card-dots">{pics.map((u, n) => <i key={u} className={n === at ? "on" : undefined} />)}</span>}
       </Link>
-      <p className="il-card-tag">
-        {!product.available ? <span>{t("Out of stock")}</span> : product.compareAt ? <b>{t("Save")} {money(product.compareAt - product.price)}</b> : null}
-      </p>
       <h3><Link to={to}>{product.name}</Link></h3>
       {machine && (
         <ul className="il-specs">
@@ -136,7 +133,10 @@ function Card({ product }) {
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">
         {/* the price as the home page's cards show it (.ih-card-price): "From" small, the price red, the old price struck */}
-        <span className="il-price">{product.priceVaries && <span>{t("From")}</span>}<b>{money(product.price)}</b>{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}</span>
+        <span className="il-price">{product.priceVaries && <span>{t("From")}</span>}<b>{money(product.price)}</b>{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}
+          {/* the saving stands with the price (the user, 12-20: "和价钱放一起"), as on the home page's cards */}
+          {(!product.available || product.compareAt > product.price) && <i className="ih-card-break" aria-hidden="true" />}
+          {!product.available ? <em className="out">{t("Out of stock")}</em> : product.compareAt > product.price && <em>{t("Save")} {money(product.compareAt - product.price)}</em>}</span>
         <div className="ih-card-btns">
           <AddButton product={product} className="ih-btn line sm" drop="up" />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
