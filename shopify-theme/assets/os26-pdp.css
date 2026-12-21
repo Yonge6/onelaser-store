@@ -918,6 +918,8 @@ details[open] > .spec-accordion-header .os26-spec-peek { visibility: hidden; }
   /* the two team pictures follow each other without a white strip */
   body:has(.os26-pdp) #MainContent [class*="one_grid_video_images"]:has(> .main-container.overall-width .os26-zoomable) { padding-top: 0 !important; }
   .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 32px; line-height: 40px; white-space: nowrap; }
+  /* a longer language wraps instead of running out of the tile */
+  html:not([lang="en"]) .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 24px; line-height: 32px; white-space: normal; }
   .os26-spec-peek { display: none; }
   body:has(.os26-pdp) #FAQS .one-block-item[class*="block-feature_card"] .one-block-inner { padding: 20px !important; }
   body:has(.os26-pdp) #FAQS .feature-card-inner { min-height: 0 !important; }
