@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Footer, Header } from "../components/Chrome.jsx";
-import Home, { TrustDialog } from "../pages/Home.jsx";
+import Home, { ReviewsDialog, TrustDialog } from "../pages/Home.jsx";
 import Collection from "../pages/Collection.jsx";
 import Supply from "../pages/Supply.jsx";
 import Consult, { Booking } from "../pages/Consult.jsx";
@@ -32,7 +32,7 @@ import Assistant from "../components/Assistant.jsx";
 import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
 import { CompareEntry } from "../components/CompareMachines.jsx";
-import { homeReviews } from "../data/site.js";
+import { homeReviews, reviewSeries } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
 import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
@@ -43,8 +43,8 @@ import { alignOldType } from "./oldtype.js";
 import { translateOldPage } from "./pagetext.js";
 import { langReady, useLang } from "../i18n.js";
 
-/* Popups over the page: "finder" (Find my machine), "financing" (payment estimate) and "book" (the store's own booking
-   calendar, as on the booking page). */
+/* Popups over the page: "finder" (Find my machine), "financing" (payment estimate), "book" (the store's own booking
+   calendar, as on the booking page), "reviews" (behind the owners' score) and "trustpilot" (from there). */
 function Popup() {
   const [p, setP0] = useState(null);
   /* On the booking page the calendar is already on the page (and may be in use): "book" goes there instead of opening
@@ -63,7 +63,8 @@ function Popup() {
     return () => { window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); };
   }, []);
   if (!p) return null;
-  return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <div className="tdlg-book"><Booking /></div> : null}</TrustDialog>;
+  if (p.kind === "trustpilot") return <ReviewsDialog onClose={() => setP(null)} />;
+  return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onTrustpilot={() => setP({ kind: "trustpilot" })} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <div className="tdlg-book"><Booking /></div> : null}</TrustDialog>;
 }
 
 /* Links between the new pages keep "?view=os26" during a theme preview, and only then (src/shopify/view.js). */
@@ -171,7 +172,7 @@ function start() {
     if (at) {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/™/g, "").trim();
-      mount("os26-revs", () => <PdpReviews name={title} />);
+      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} />);
     }
   }
   document.documentElement.classList.add("os26-on");

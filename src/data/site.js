@@ -497,6 +497,59 @@ export const homeReviews = {
   ],
 };
 
+/* Every Hydra review, for the Hydra pages (the user, 12-20: "只要是Hydra的评价都放上来，不管是1代还是2代，不管7、9、13、16").
+   Word for word from the Judge.me widgets, read 2026-12-20: Hydra 9 has 20, Hydra 16 has 4, no other Hydra page has one yet.
+   Two signs the widget shows broken are put right (’ and —); "…" marks the one text the widget itself cuts off in a word.
+   Not here, because they are not about owning the machine: three written during the presale, before it shipped (Samuel Martin,
+   John Taylor, David Johnson), three about a "laser service" (Jonathan Reed, Aaron Collins, Kevin), and the second copy of
+   Taran Hooks's. They stay counted in the score, which is the two pages' own figures, weighted, as above. */
+const HYDRA_REVIEWS = [
+  { name: "Mary Dick", product: "Hydra 9", date: "Nov 2026", verified: true, text: "Really upped my small business game with this machine! Once you material test you are basically setup,burn and assemble in repeat." },
+  ...homeReviews.items.filter((r) => /^Hydra/.test(r.product)),
+  { name: "Marcus Lane", product: "Hydra 9", date: "Apr 2025", verified: false, text: "The level of detail the Hydra 9 can get with the RF tube is INSANE IN THA MEMBRANE!" },
+  { name: "Taran Hooks", product: "Hydra 9", date: "Mar 2025", verified: true, text: "Been loving it so far! It has fit in perfect for my wife's and I's businesses." },
+  { name: "Garry C", product: "Hydra 9", date: "Mar 2025", verified: false, text: "The dual-laser system (100W CO2 + 38W RF) is revolutionary! Seamlessly switching between engraving and cutting in one job via LightBurn saves me hours. The massive 900x600mm bed handles full sheets of acrylic effortlessly. Industrial build quality at half the price of competitors!" },
+  { name: "Roy Brown", product: "Hydra 9", date: "Feb 2025", rating: 4, verified: false, text: "Hydra’s modular design saved my back—disassembled it through a standard door! Dual-laser engraving (RF for details + CO2 for deep cuts) on uneven materials? Flawless. Only wish the exhaust fan had a quiet mode for late-night projects." },
+  { name: "Ben Murphy", product: "Hydra 9", date: "Mar 2025", verified: false, text: "Love the auto-leveling Z-axis and magnetic bed pins—no more alignment headaches for repeat cuts. The touchscreen interface is pro-level, and the pass-through door lets me engrave long boards. Perfect for small-batch production!" },
+  { name: "Mark", product: "Hydra 16", date: "Mar 2025", verified: false, text: "Pre-ordered this beast, and it did not disappoint. …" },
+  { name: "Tony Lee", product: "Hydra 9", date: "Mar 2025", verified: false, text: "The 3G acceleration and 1200mm/s speed crush intricate designs without blurring. Upgrading later with the RF tube is genius—future-proofing at its best. Way more value than Thunder or OM Tech at this price!" },
+  { name: "Eric Dawson", product: "Hydra 9", date: "Apr 2025", verified: false, text: "Alright so the laser is unboxed. No visible damage. It is packaged pretty well. The only suggestion I have for future orders is to pad the void as well…where my fingers are in the picture and also the door edge…the copper colored part. As I said mine looks great but this area I could see causing problems in shipping for some orders and it’s very easy to pad that area. Hope this helps." },
+  { name: "Olivia M.", product: "Hydra 9", date: "Mar 2025", verified: false, text: "I usually find 'easy lens switching' a lie, but this? Actually easy." },
+  { name: "Brandon Mitchell", product: "Hydra 9", date: "Apr 2025", verified: false, text: "Huge shout out to Sakura Huang for the major help! On the new Hydra 9 I noticed I was getting a lot of debris..." },
+  { name: "Megan S.", product: "Hydra 9", date: "Feb 2025", verified: false, text: "The QuickSwitch lens swap is actually as easy as they say." },
+  { name: "Chris J.", product: "Hydra 9", date: "Mar 2025", verified: false, text: "Handles everything I throw at it, no hiccups." },
+  { name: "Daniel R.", product: "Hydra 9", date: "Feb 2025", verified: false, text: "Love it!" },
+  { name: "Tyler B.", product: "Hydra 9", date: "Feb 2025", verified: false, text: "Makes a big difference." },
+];
+const hydraRated = REVIEWED.filter((m) => /^Hydra/.test(m.name));
+const hydraTotal = hydraRated.reduce((n, m) => n + m.count, 0);
+/* The large quotes that change by themselves in "What owners say": lines of the reviews above and of Trustpilot, word for word. */
+const HOME_QUOTES = [
+  { name: "Thomas M Eichhorn", product: "XRF 38W", q: "If I had the funds, I would replace several of the other lasers I have with OneLasers." },
+  { name: "James Kirk", product: "XRF 38W", q: "Smooth, solid, relatively quiet, accurate. I love it! Puts the joy back into creating." },
+  { name: "Jason Olsen", product: "XRF · Trustpilot", q: "Tech support is not only here in America but the team is dedicated and passionate and it shows!" },
+  { name: "Chris Vaughn", product: "Hydra 9", q: "So much faster and reliable to cut! Really stoked on my purchase with this machine." },
+  { name: "David F", product: "XRF · Trustpilot", q: "I like having the RF tube because I'm able to run the laser at higher power and not having any water cooling." },
+  { name: "Emily R.", product: "Hydra 16", q: "Needed a laser that could keep up with my growing business, and this one delivers." },
+  { name: "Guills785", product: "Trustpilot", q: "No doubt this have to be one of the best laser in the market for sure. I don't regret it one second." },
+];
+export const reviewSets = {
+  hydra: {
+    machines: hydraRated, count: hydraTotal, average: (hydraRated.reduce((s, m) => s + Number(m.avg) * m.count, 0) / hydraTotal).toFixed(2), items: HYDRA_REVIEWS,
+    quotes: [
+      { name: "Mary Dick", product: "Hydra 9", q: "Really upped my small business game with this machine!" },
+      { name: "Chris Vaughn", product: "Hydra 9", q: "So much faster and reliable to cut! Really stoked on my purchase with this machine." },
+      { name: "Emily R.", product: "Hydra 16", q: "Needed a laser that could keep up with my growing business, and this one delivers." },
+      { name: "Marcus Lane", product: "Hydra 9", q: "The level of detail the Hydra 9 can get with the RF tube is INSANE IN THA MEMBRANE!" },
+      { name: "Taran Hooks", product: "Hydra 9", q: "Been loving it so far! It has fit in perfect for my wife's and I's businesses." },
+    ],
+  },
+};
+/** Whose reviews a page shows: a Hydra page Hydra owners', every other place the whole store's
+    (a machine's address says "hydra-9"; a lens or chiller for a Hydra is not one). */
+export const reviewSeries = (handle) => (/(^|-)hydra-\d/.test(handle || "") ? "hydra" : "");
+export const reviewSet = (series) => reviewSets[series] || { ...homeReviews, quotes: HOME_QUOTES };
+
 // Trustpilot snapshot for the "Read all reviews" dialog. Read from https://www.trustpilot.com/review/1laser.com on 2026-11-18.
 // score, count and the star distribution are the real profile figures (all ratings). `items` is a selection of the recent 4 and
 // 5-star reviews, copied word for word; long ones are cut at a sentence end and marked with "…". Refresh this by hand from time to time.

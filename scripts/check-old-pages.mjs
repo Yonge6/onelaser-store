@@ -6,6 +6,7 @@
    2. Policies and terms (src/shopify/doc.css) and the Help Center (src/shopify/kb.css): the pages' own markup stays the
       team's, so every class their old stylesheet knew (theme-patches/before/) still has a rule in ours.
    3. Policy pages have one main heading: snippets/ol-shipping-policy.liquid takes the store's own hidden one out.
+   4. The financing page's OneLaser loan examples are above the subsidy's $10,000 and their payments are worked out right.
    Fix: a sentence is missing → put it back (or, when the team changed the page, --write and bring the page in line);
         a class is missing → give it a rule. */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -18,6 +19,8 @@ const TURNED = [
   ["Learn more: OneLaser Financing Options", ["OneLaser Financing Options"]], // a button
   ["Apply Use our ClickLease link.", ["Apply now Use our ClickLease link."]], // "Apply" alone is the coupon button's word and is translated as such
 ];
+/* A figure we show differently on purpose: [as the old page has it, as ours has it]. The subsidy asks for more than $10,000. */
+const CORRECTED = [["$10,000 machine with the OneLaser loan", "$12,000 machine with the OneLaser loan"], ["$198", "$238"]];
 /* Left out on purpose: the banner of the partner programme that stood over the payment methods. */
 const LEFT_OUT = ["OneLaser_Partners_desktop.jpg"];
 const fails = [];
@@ -36,6 +39,7 @@ function read(html) {
   const figures = text.flatMap((x, i) => (i && /[$%]/.test(x) && x.length < 40 ? [`${words(text[i - 1])} ${words(x)}`] : []));
   return { together: [...new Set([...rows, ...figures])], text: [...new Set(text)], links: [...new Set(links)], pictures: [...new Set(pictures)] };
 }
+const ours = (s, page) => page !== "financing" ? s : CORRECTED.reduce((x, [a, b]) => x.replaceAll(a, b).replaceAll(words(a), words(b)), s);
 const path = (u) => u.replace(/^https?:\/\/(www\.)?1laser\.com/, "").replace(/\?.*$/, "").replace(/\/$/, "") || "/";
 
 if (process.argv.includes("--live") || process.argv.includes("--write")) {
@@ -70,11 +74,20 @@ for (const [k, old] of Object.entries(list)) {
   const html = readFileSync(`shopify-theme/snippets/os26-pre-${k}.liquid`, "utf8");
   const flat = ` ${words(html)} `;
   const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => path(unescape(m[1])));
-  for (const x of old.text) { count++; const to = TURNED.find(([a]) => x.startsWith(a))?.[1] || [x]; if (!to.every((p) => flat.includes(` ${words(p)} `))) fails.push(`${PAGES[k]}: the new page no longer says "${x.slice(0, 160)}"`); }
-  for (const x of old.together) { count++; if (!flat.includes(` ${x} `)) fails.push(`${PAGES[k]}: these no longer stand together on the new page: "${x.slice(0, 200)}"`); }
+  for (const x of old.text) { count++; const to = TURNED.find(([a]) => x.startsWith(a))?.[1] || [ours(x, k)]; if (!to.every((p) => flat.includes(` ${words(p)} `))) fails.push(`${PAGES[k]}: the new page no longer says "${x.slice(0, 160)}"`); }
+  for (const x of old.together) { count++; if (!flat.includes(` ${ours(x, k)} `)) fails.push(`${PAGES[k]}: these no longer stand together on the new page: "${x.slice(0, 200)}"`); }
   for (const x of old.links) { count++; if (!links.includes(path(x))) fails.push(`${PAGES[k]}: the new page has no link to ${x}`); }
   for (const x of old.pictures) { if (LEFT_OUT.includes(x)) continue; count++; if (!html.includes(x)) fails.push(`${PAGES[k]}: the new page does not show ${x}`); }
   if (old.form && !readFileSync("shopify-theme/sections/os26-info.liquid", "utf8").includes(old.form)) fails.push(`${PAGES[k]}: the form is not the old page's (${old.form})`);
+}
+
+/* A loan example must be one the subsidy is open to, with the payment its own terms give (60 months at 7% APR). */
+const loans = [...readFileSync("src/pages/Finance.jsx", "utf8").matchAll(/t\("\$([\d,]+) machine with the OneLaser loan"\), "\$([\d,]+)"/g)].map((m) => m.slice(1).map((n) => +n.replace(/,/g, "")));
+if (loans.length !== 2) fails.push(`src/pages/Finance.jsx: ${loans.length} OneLaser loan examples found, 2 expected (MONTHLY)`);
+for (const [price, pay] of loans) {
+  const due = Math.round((price * 0.07 / 12) / (1 - (1 + 0.07 / 12) ** -60));
+  if (price <= 10000) fails.push(`src/pages/Finance.jsx: the loan example of $${price} gets no subsidy (it asks for more than $10,000); take a dearer machine`);
+  if (pay !== due) fails.push(`src/pages/Finance.jsx: $${price} over 60 months at 7% APR is $${due} a month, not $${pay}`);
 }
 
 const classes = (css) => new Set([...css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\{[^{}]*\}/g, " ").matchAll(/\.(-?[a-z][\w-]*)/gi)].map((m) => m[1]));

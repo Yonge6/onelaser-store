@@ -10,7 +10,7 @@ const NOT_IN_STORE = /^\/compare\b/;
 import { useCart } from "../cart.jsx";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { M, STEPS, rank } from "./finderRules.js";
-import { contact, faq as storeFaq, homeFaq, homeReviews, promo, saleOn } from "../data/site.js";
+import { contact, faq as storeFaq, homeFaq, homeReviews, reviewSeries, reviewSet, promo, saleOn } from "../data/site.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./Finder.jsx";
 
@@ -177,7 +177,8 @@ const productChips = (p) => (p.kind === "machine"
   : ["Is it on sale?", "Which machines work with it?", "Show me laser machines", "Talk to a person"]);
 
 /* Owner reviews: Judge.me averages per product page (site.js, read 2026-11-18). Gen2, Cobra and VertiGo pages have none yet,
-   so for those we say so and show reviews of other OneLaser machines, labelled with the machine they are about. */
+   so for those we say so and show reviews of other OneLaser machines (on a Hydra, of Hydra owners only), labelled with
+   the machine they are about. */
 const REVIEW_STATS = Object.fromEntries(homeReviews.machines.map((m) => [m.handle, [m.avg, m.count, m.name, m.url]]));
 function reviewsReply(p) {
   const own = p && REVIEW_STATS[p.handle];
@@ -185,9 +186,10 @@ function reviewsReply(p) {
     const quotes = homeReviews.items.filter((r) => r.product === own[2] || r.product.startsWith(own[2])).slice(0, 3);
     return { text: tx("Owners rate the {name} {avg} out of 5 from {n} reviews. In their words:", { name: short(p), avg: own[0], n: own[1] }), quotes, links: [["Read all reviews", own[3]]], src: ["Owner reviews on 1laser.com (Judge.me)"] };
   }
+  const set = reviewSet(p && reviewSeries(p.handle));
   return {
-    text: [p && tx("The {name} has no owner reviews on its page yet.", { name: short(p) }), tx("OneLaser owners rate us {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: homeReviews.average, n: homeReviews.count })],
-    quotes: homeReviews.items.slice(0, 3), links: homeReviews.machines.slice(0, 2).map((m) => [tx("{name} reviews", { name: m.name }), m.url]), src: ["Owner reviews on 1laser.com (Judge.me)"],
+    text: set.machines !== homeReviews.machines ? tx("Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count }) : [p && tx("The {name} has no owner reviews on its page yet.", { name: short(p) }), tx("OneLaser owners rate us {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count })],
+    quotes: set.items.slice(0, 3), links: set.machines.slice(0, 2).map((m) => [tx("{name} reviews", { name: m.name }), m.url]), src: ["Owner reviews on 1laser.com (Judge.me)"],
   };
 }
 const ROWS = ["Laser source", "Work area", "Max engraving speed", "Max resolution"];
@@ -219,7 +221,7 @@ function productReply(s, p) {
   if (has(s, ["ship", "deliver", "return", "refund", "warranty"])) return null; // store-wide answers, even on a product page ("how much is shipping")
   // "Compare Cobra and Hydra by work area" on a Cobra page is a cross-series question, answered by the general rules
   if (has(s, ["compare", " vs", "versus", "difference", " or "]) && ["xrf", "cobra", "hydra", "vertigo"].some((k) => k !== p.series && s.includes(k))) return null;
-  if (has(s, ["review", "owners say", "customers say", "people say", "rating", "reliable", "worth it"])) return { ...reviewsReply(p), next: ["Key specs", "Is it on sale?", "Talk to a person"] };
+  if (has(s, ["review", "owners say", "customers say", "people say", "rating", "reliable", "worth it"])) return { ...reviewsReply(/\b(all|every) (your |the )?machines?\b|\b(in total|overall|altogether|all together)\b|\bonelaser (have|get|has)\b/.test(s) ? null : p), next: ["Key specs", "Is it on sale?", "Talk to a person"] };
   if (has(s, ["best for", "good for", "what can", "use it", "made for", "who is"])) return { text: [tx("{name}:", { name: short(p) }), p.tagline, tx("Best for: {what}.", { what: p.bestFor ? { tpl: p.bestFor } : { tpl: "see the product details" } })], src: ["Product page"], next: ["Key specs", "What do owners say?", "Which accessories fit?"] };
   if (has(s, ["compare", "other size", "bigger", "smaller", " vs", "difference"])) {
     const sib = siblings(p).filter((x) => x.handle !== p.handle);

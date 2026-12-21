@@ -37,3 +37,5 @@ export const draw = () => ({
   // the cart drawer's additions (scripts/shopify-theme.mjs writes snippets/os26-cart-*.liquid from these)
   drawer: { addOns, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: SHOP_COPY.returnsPromise, process: SHIP_DAYS.process, finalSale: DRAWER_FINAL_SALE },
 });
+
+export { reply } from "../components/Assistant.jsx"; // for scripts/check-reviews-answer.mjs

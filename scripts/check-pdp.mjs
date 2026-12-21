@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { homeReviews, trustpilot } from "../src/data/site.js";
+import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 
 const fails = [];
 // the team's pictures that show every feature of a machine at once
@@ -17,6 +17,27 @@ const OVERVIEWS = /feature-overview-v1\.webp|FeatureOverviewCapabilities|feature
 const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
 if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine templates, expected 13: run scripts/pdp-templates.py`);
+
+// the user (12-20): the owners' score opens the same reviews popup on a machine page as on the home page. One section, one
+// popup (openPopup), and the popup on every kind of page knows "reviews" and the Trustpilot list behind it.
+{
+  const owners = /export function OwnerReviews[\s\S]*?\n}\n/.exec(read("src/pages/Home.jsx"))?.[0] || "";
+  if (!/<button [^\n]*className="irv-score"[^\n]*onClick=\{\(\) => openPopup\("reviews"/.test(owners)) fails.push('src/pages/Home.jsx, OwnerReviews: the score must be a button that opens the reviews popup (openPopup("reviews")) wherever the section stands');
+  for (const f of ["src/App.jsx", "src/shopify/entry.jsx"]) if (!/p\.kind === "trustpilot"\) return <ReviewsDialog/.test(read(f)) || !/onTrustpilot=/.test(read(f))) fails.push(`${f}: the reviews popup's Trustpilot button opens nothing (Popup: onTrustpilot, kind "trustpilot")`);
+}
+
+// the user (12-20): the reviews section of a Hydra page is Hydra owners only, no XRF, VertiGo or Cobra, in the section, its
+// popup and the assistant's answer. And everywhere: a large quote is word for word in that person's own review.
+{
+  const hydra = reviewSet(reviewSeries("hydra-9-gen-2-70w-rf-co2-dual-laser-machine"));
+  for (const r of [...hydra.items, ...hydra.quotes, ...hydra.machines.map((m) => ({ name: "score", product: m.name }))]) if (!/^Hydra/.test(r.product)) fails.push(`src/data/site.js, reviewSets.hydra: ${r.name} is about ${r.product}; a Hydra page shows Hydra owners only`);
+  for (const [set, items] of [[hydra, hydra.items], [reviewSet(""), [...homeReviews.items, ...trustpilot.items]]]) for (const x of set.quotes) if (!items.some((r) => r.name === x.name && r.text.replace(/\s+\./g, ".").includes(x.q.replace(/[.!]$/, "")))) fails.push(`src/data/site.js: the large quote "${x.q}" is not word for word in ${x.name}'s review`);
+  if (!/<PdpReviews [^>]*series=\{reviewSeries\(handle\)\}/.test(read("src/shopify/entry.jsx"))) fails.push("src/shopify/entry.jsx: PdpReviews needs series={reviewSeries(handle)}, or a Hydra page shows the reviews of other machines");
+  if (!/if \(series === "hydra"\) return <OwnerReviews series=\{series\} \/>;/.test(read("src/components/PdpReviews.jsx"))) fails.push("src/components/PdpReviews.jsx: a Hydra page shows its reviews without a line above them (the user, 12-20)");
+  if (!/openPopup\("reviews", \{ series \}\)/.test(read("src/pages/Home.jsx")) || !/const own = reviewSet\(start\?\.series\)/.test(read("src/pages/Home.jsx"))) fails.push("src/pages/Home.jsx: the reviews popup must show the same owners as the section it was opened from (series)");
+  const css = read("src/shopify/pdp.css").replace(/@media \(max-width: 749px\)[\s\S]*/, "");
+  if (!/#os26-layer \.ai-pill, body:has\(\.os26-pdp\) #os26-header \.to-top \{ right: \d+px; \}/.test(css) || (css.match(/\.(?:ai-pill|to-top) \{[^}]*\bright:/g) || []).length !== 1) fails.push('src/shopify/pdp.css: the assistant button and "back to top" stand on one line: one rule sets "right" for both');
+}
 
 // gpt-review (12-18, blocked): the cost box and the "what you need" list once added a price still on screen from the
 // last option, counted one machine whatever the quantity, and took a chiller price that failed to load as $0. Both now

@@ -1447,7 +1447,7 @@ ul { list-style: none; }
 .irv .fd-links { margin-top: 32px; }
 @media (max-width: 1180px) { .irv-row { gap: 16px; } .irv-row figure { width: 340px; padding: 24px; } }
 @media (max-width: 860px) {
-  .irv-score { margin: 0; } .irv-score b { font-size: 20px; line-height: 28px; }
+  .irv-head .irv-score { margin: 0; } .irv-score b { font-size: 20px; line-height: 28px; }
   .irv-row { gap: 12px; margin-top: 20px; } .irv-row figure { width: 82%; padding: 20px; border-radius: 16px; }
   .irv-row blockquote { font-size: 16px; line-height: 24px; }
 }

@@ -6,7 +6,8 @@ import { Crumb, External, Faq, Kicker } from "./supportParts.jsx";
 import "../info.css";
 
 /* Financing: #/pages/financing here, the same address in the store (template page.os26-financing). Every option, term,
-   rate, figure, step and answer is the live page's (section onelaser-financing-v3, read 2026-12-20), in its words.
+   rate, figure, step and answer is the live page's (section onelaser-financing-v3, read 2026-12-20), in its words, except
+   the first loan example: $12,000, as the subsidy asks for more than $10,000 (the live page shows it at exactly $10,000).
    When the team changes a term, change it here too: scripts/check-old-pages.mjs --live compares the two. */
 
 const APPLY = {
@@ -32,7 +33,7 @@ const OPTIONS = [
 ];
 const MONTHLY = [
   [() => t("$800 order with Shop Pay"), "$72", () => t("12 monthly payments at 15% APR. Or pay in 4 interest-free payments of $200.")],
-  [() => t("$10,000 machine with the OneLaser loan"), "$198", () => t("60 months at 7% APR, after OneLaser covers 5 points of a 12% lender rate. Plus 3 months payment-free.")],
+  [() => t("$12,000 machine with the OneLaser loan"), "$238", () => t("60 months at 7% APR, after OneLaser covers 5 points of a 12% lender rate. Plus 3 months payment-free.")],
   [() => t("$20,000 machine with the OneLaser loan"), "$396", () => t("Same example terms. A busy machine can pay for itself with a few extra jobs a month.")],
 ];
 const STEPS = [

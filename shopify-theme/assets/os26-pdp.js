@@ -376,10 +376,11 @@
     if (!infos.has(handle)) infos.set(handle, readInfo(handle).then((i) => { if (!i) infos.delete(handle); return i; }));
     return infos.get(handle);
   };
+  const small = (src) => { if (!src) return ""; const u = new URL(src, location.href); u.searchParams.set("width", "192"); return u.href; }; // a 64px picture, sharp on a phone
   const readInfo = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => {
     if (!p) return null;
     const v = (p.variants || []).find((x) => x.available);
-    return { price: (v || p).price / 100, id: v?.id || null };
+    return { price: (v || p).price / 100, id: v?.id || null, pic: small(p.featured_image) };
   }, () => null);
   const priceOf = (handle) => infoOf(handle).then((i) => (i ? i.price : null));
   /* <cart-math> Plain function, run on its own by scripts/check-needs-cart.mjs (gpt-review 12-18).
@@ -430,7 +431,9 @@
       sum: ready ? machine + chiller * qty + (qty > 1 ? 0 : s) : null };
   };
   // the needs list's prices, asked for before the list is opened
-  const needsReady = () => { if (document.querySelector(".os26-total-more")) { productOnce(); Object.values(PARTS_OF).forEach(infoOf); } };
+  const load = (src) => { if (src) new Image().src = src; };
+  const machinePic = () => { const c = count(() => {}); const v = (product?.variants || []).find((x) => x.id === c?.id); return small(v?.featured_image?.src || product?.featured_image); };
+  const needsReady = () => { if (document.querySelector(".os26-total-more")) { productOnce().then(() => load(machinePic())); Object.values(PARTS_OF).forEach((h) => infoOf(h).then((i) => load(i?.pic))); } };
   if (deliveryBox && freightShown()) {
     const total = document.createElement("div");
     total.className = "os26-total";
@@ -487,23 +490,34 @@
       const [filter, rotary, lightburn] = others.map((i) => i?.price ?? null);
       const panel = document.createElement("div");
       panel.className = "os26-doc os26-needs";
+      // the last entry is the row's picture: the product's own, or a drawing for what is no product of ours
+      const [filterPic, rotaryPic, lightburnPic] = others.map((i) => i?.pic || "");
+      const COOL = "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5", AIR = "M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2", FREIGHT = "M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5M6.5 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM17 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z";
       const rows = [
-        [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required"],
+        [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required", machinePic()],
         c.hybrid
-          ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required"]
-          : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in"],
-        ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included"],
-        ["Indoor filtration", "Can't vent outdoors? Filter fumes indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Optional"],
-        ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary) : "", "Optional"],
-        ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn) : "", "Optional"],
-        ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required"],
+          ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required", chillerInfo?.pic || COOL]
+          : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in", COOL],
+        ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included", AIR],
+        ["Indoor filtration", "Can't vent outdoors? Filter fumes indoors with a FiltraBox.", filter ? "FiltraBox from " + usd(filter) : "", "Optional", filterPic],
+        ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary) : "", "Optional", rotaryPic],
+        ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn) : "", "Optional", lightburnPic],
+        ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
       ];
       panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
         + '<p class="os26-needs-sum"><span></span><b></b></p><p class="os26-needs-note">Optional items cost extra. Tax is calculated at checkout.</p>';
       const ul = panel.querySelector("ul");
-      for (const [title, text, price, tag] of rows) {
+      for (const [title, text, price, tag, pic] of rows) {
         const li = document.createElement("li");
-        li.innerHTML = '<span class="os26-needs-what"><b></b><small></small></span><span class="os26-needs-price"><b></b><em></em></span>';
+        li.innerHTML = '<span class="os26-needs-pic"></span><span class="os26-needs-what"><b></b><small></small></span><span class="os26-needs-price"><b></b><em></em></span>';
+        const spot = li.querySelector(".os26-needs-pic");
+        if (/^https:/.test(pic)) {
+          const img = document.createElement("img");
+          img.src = pic;
+          img.alt = ""; // the row's title says it
+          img.width = img.height = 64;
+          spot.append(img);
+        } else if (pic) spot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + pic + '"/></svg>';
         li.querySelector(".os26-needs-what b").textContent = title;
         li.querySelector(".os26-needs-what small").textContent = text;
         li.querySelector(".os26-needs-price b").textContent = price;

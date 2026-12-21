@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, trustpilot, shortSlogans, wallMoreFilms } from "../data/site.js";
+import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, reviewSet, trustpilot, shortSlogans, wallMoreFilms } from "../data/site.js";
 import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
@@ -338,22 +338,23 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
       </>
     );
   } else if (kind === "reviews") {
+    const own = reviewSet(start?.series); // opened on a Hydra page: Hydra owners only, and no Trustpilot (its reviews are about other machines)
     body = (
       <>
-        <Head title={<span className="tdlg-score"><b>{homeReviews.average}</b><span className="tdlg-stars" aria-hidden="true">★★★★★</span></span>} sub={`${t("Average of")} ${homeReviews.count} ${t("owner reviews on 1laser.com product pages (Judge.me).")}`} />
+        <Head title={<span className="tdlg-score"><b>{own.average}</b><span className="tdlg-stars" aria-hidden="true">★★★★★</span></span>} sub={`${t("Average of")} ${own.count} ${t("owner reviews on 1laser.com product pages (Judge.me).")}`} />
         {/* where the average comes from: each machine's own score, linked to that machine's review section on 1laser.com */}
         <ul className="tdlg-rated">
-          {homeReviews.machines.map((m) => (
+          {own.machines.map((m) => (
             <li key={m.handle}><Link href={m.url}><b>{m.name}</b><span className="tdlg-stars sm" aria-hidden="true">★</span><em>{m.avg}</em><small>{m.count} {t("reviews")}</small><Icon name="arrow" size={14} /></Link></li>
           ))}
         </ul>
         <div className="tdlg-qhead"><b>{t("In their words")}</b><span><button type="button" aria-label={t("Previous")} onClick={() => quotes.current?.scrollBy({ left: -300, behavior: "smooth" })}><Icon name="chevron" size={16} /></button><button type="button" aria-label={t("Next")} onClick={() => quotes.current?.scrollBy({ left: 300, behavior: "smooth" })}><Icon name="chevron" size={16} /></button></span></div>
         <ul className="tdlg-quotes row" ref={quotes}>
-          {homeReviews.items.map((r) => <li key={r.name}><span className="tdlg-stars sm" aria-hidden="true">★★★★★</span><p>“{r.text}”</p><small>{r.name} · {r.product} · {r.date}</small></li>)}
+          {own.items.map((r) => <li key={r.name}><span className="tdlg-stars sm" aria-label={`${r.rating || 5} / 5`}>{"★".repeat(r.rating || 5)}</span><p>“{r.text}”</p><small>{r.name} · {r.product} · {r.date}</small></li>)}
         </ul>
-        <div className="tdlg-links">
+        {!start?.series && <div className="tdlg-links">
           <button type="button" className="tdlg-more ghost" onClick={onTrustpilot}>{t("Trustpilot")}: {trustpilot.score} · {trustpilot.count} {t("reviews")} <Icon name="arrow" size={16} /></button>
-        </div>
+        </div>}
       </>
     );
   } else if (kind === "company") {
@@ -728,21 +729,12 @@ export function ReviewsDialog({ onClose }) {
 }
 
 
-/* Featured owner quotes: seven lines picked from the real reviews in site.js (Judge.me homeReviews and Trustpilot), word for word. They rotate every
+/* Featured owner quotes (site.js, reviewSet): lines of the real reviews, word for word. They rotate every
    few seconds (paused while the pointer or focus is on them, and not at all with reduced motion); the dots pick one. */
-const QUOTES = [
-  { name: "Thomas M Eichhorn", product: "XRF 38W", q: "If I had the funds, I would replace several of the other lasers I have with OneLasers." },
-  { name: "James Kirk", product: "XRF 38W", q: "Smooth, solid, relatively quiet, accurate. I love it! Puts the joy back into creating." },
-  { name: "Jason Olsen", product: "XRF · Trustpilot", q: "Tech support is not only here in America but the team is dedicated and passionate and it shows!" },
-  { name: "Chris Vaughn", product: "Hydra 9", q: "So much faster and reliable to cut! Really stoked on my purchase with this machine." },
-  { name: "David F", product: "XRF · Trustpilot", q: "I like having the RF tube because I'm able to run the laser at higher power and not having any water cooling." },
-  { name: "Emily R.", product: "Hydra 16", q: "Needed a laser that could keep up with my growing business, and this one delivers." },
-  { name: "Guills785", product: "Trustpilot", q: "No doubt this have to be one of the best laser in the market for sure. I don't regret it one second." },
-];
 
 /* Split a quote for the word-by-word reveal: on spaces for Latin text, in pairs of characters for Chinese / Japanese. */
 const words = (s) => (/\s/.test(s) ? s.split(/(?<=\s)/) : s.match(/.{1,2}/gu) || [s]);
-function QuoteReel() {
+function QuoteReel({ quotes: QUOTES, items }) {
   const [i, setI] = useState(0);
   const touch = useRef(null); // swipe left / right on phones
   const [hold, setHold] = useState(false);
@@ -753,7 +745,7 @@ function QuoteReel() {
   }, [i, hold]);
   const r = QUOTES[i];
   // stars from the same review the quote is taken from (Trustpilot ones can be 4 stars)
-  const stars = [...homeReviews.items, ...trustpilot.items].find((x) => x.name === r.name)?.rating || 5;
+  const stars = items.find((x) => x.name === r.name)?.rating || 5;
   return (
     <blockquote className="iowners-quote" onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; setHold(true); }} onTouchEnd={(e) => { const s = touch.current; touch.current = null; setHold(false); if (!s) return; const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) setI((n) => (n + (dx < 0 ? 1 : QUOTES.length - 1)) % QUOTES.length); }} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} aria-live="polite">
       <span className="iowners-mark" aria-hidden="true">“</span>
@@ -778,16 +770,19 @@ function QuoteReel() {
 
 /* "What owners say": the score of the owners' reviews, the rotating featured quote and the row of reviews (Judge.me
    homeReviews and Trustpilot, word for word). On the home page, and on a machine page that has no reviews of its own
-   yet (src/components/PdpReviews.jsx), where `note` says so above the reviews. `onScore` opens the reviews dialog; without
-   it the score is plain text. */
-export function OwnerReviews({ onScore, note }) {
+   yet (src/components/PdpReviews.jsx), where `note` says so above the reviews. The score opens the reviews dialog on both:
+   the page's one Popup draws it (openPopup), so no page can show the score without it. `series` "hydra": Hydra owners only, in the
+   section and in its dialog. */
+export function OwnerReviews({ note, series = "" }) {
+  const own = reviewSet(series);
+  const rows = series ? own.items : [...own.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))];
   const rv = useDragScroll();
   const rvSlide = (dir) => rv.current?.scrollBy({ left: dir * rv.current.clientWidth * 0.8, behavior: "smooth" });
   const score = (
     <>
       <span className="irv-stars" aria-hidden="true">★★★★★</span>
-      <b>{homeReviews.average}</b>
-      <em>{t("out of 5")} · {homeReviews.count} {t("machine reviews")}</em>
+      <b>{own.average}</b>
+      <em>{t("out of 5")} · {series === "hydra" ? tf("{n} Hydra reviews", { n: own.count }) : `${own.count} ${t("machine reviews")}`}</em>
     </>
   );
   return (
@@ -798,10 +793,10 @@ export function OwnerReviews({ onScore, note }) {
           <h2 className="ih-h2">{t("What owners say.")}</h2>
           {/* 4.92 is the Judge.me owner average, so it opens the dialog about those reviews (same number); Trustpilot is a
               separate source with its own score and is labelled as such below and inside that dialog. */}
-          {onScore ? <button type="button" className="irv-score" onClick={onScore}>{score}</button> : <p className="irv-score">{score}</p>}
+          <button type="button" className="irv-score" aria-haspopup="dialog" onClick={() => openPopup("reviews", { series })}>{score}</button>
         </div>
         {note && <p className="irv-note">{note}</p>}
-        <QuoteReel />
+        <QuoteReel quotes={own.quotes} items={rows} />
         <div className="ih-arrows irv-arrows">
           <button type="button" aria-label={t("Previous")} onClick={() => rvSlide(-1)}><Icon name="chevron" size={16} /></button>
           <button type="button" aria-label={t("Next")} onClick={() => rvSlide(1)}><Icon name="chevron" size={16} /></button>
@@ -810,8 +805,8 @@ export function OwnerReviews({ onScore, note }) {
       <div className="ih-scroller irv-row" ref={rv}>
           {/* reviews already shown in the big quote above are marked "irv-dup": hidden on wide screens, shown on phones,
               where the big quote is left out */}
-          {[...homeReviews.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))].map((r) => (
-            <figure key={r.product + r.name} className={QUOTES.some((x) => x.name === r.name) ? "irv-dup" : undefined}>
+          {rows.map((r) => (
+            <figure key={r.product + r.name} className={own.quotes.some((x) => x.name === r.name) ? "irv-dup" : undefined}>
               <span className="irv-stars" aria-label={`${r.rating || 5} / 5`}>{"★".repeat(r.rating || 5)}</span>
               <blockquote>“{r.text}”</blockquote>
               <figcaption><b>{r.name}</b><span>{r.product} · {r.date}</span></figcaption>
@@ -823,8 +818,6 @@ export function OwnerReviews({ onScore, note }) {
 }
 
 export default function Home() {
-  const [reviewsOpen, setReviewsOpen] = useState(false);
-  const [dlg, setDlg] = useState(null); // promise / next-step dialogs, so the visitor stays on the home page
   const toFinder = () => {
     window.dispatchEvent(new Event("onelaser:finder")); // switches the product tabs back to a machine tab
     setTimeout(() => document.querySelector(".fx")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
@@ -843,9 +836,7 @@ export default function Home() {
       <OwnerReel />
 
       {/* Owners: real words on top, what they make below (OwnerReviews, also on machine pages without reviews) */}
-      <OwnerReviews onScore={() => setDlg("reviews")} />
-      {/* Trustpilot dialog: still reachable from the owner-reviews dialog's Trustpilot button */}
-      {reviewsOpen && <ReviewsDialog onClose={() => setReviewsOpen(false)} />}
+      <OwnerReviews />
 
       {/* Next step: talk to a specialist. The live store's closing block, redrawn: why on the left, how on the right.
           Booking opens the time picker over the page (popupLink); the phone number is the other way in. */}
@@ -876,7 +867,6 @@ export default function Home() {
         </div>
       </section>
 
-      {dlg && <TrustDialog kind={dlg} onClose={() => setDlg(null)} onTrustpilot={() => { setDlg(null); setReviewsOpen(true); }} onBook={SHOP ? () => { setDlg(null); openPopup("book"); } : undefined} />}
     </div>
   );
 }

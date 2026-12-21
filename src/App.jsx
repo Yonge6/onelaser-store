@@ -2,7 +2,7 @@ import { CartProvider } from "./cart.jsx";
 import { useRoute } from "./lib.js";
 import { useLang } from "./i18n.js";
 import { Footer, Header } from "./components/Chrome.jsx";
-import Home, { TrustDialog } from "./pages/Home.jsx";
+import Home, { ReviewsDialog, TrustDialog } from "./pages/Home.jsx";
 import Collection from "./pages/Collection.jsx";
 import Product from "./pages/Product.jsx";
 import Supply from "./pages/Supply.jsx";
@@ -92,7 +92,8 @@ function Page({ path, query }) {
 /* Popups over the current page, so the visitor never loses their place:
    - "finder": "Find my machine" in the header, the listing banner, the assistant (same finder card as the home page);
    - "financing": the payment estimate, started on the cart total or a machine ({ h, amount });
-   - "book": the free-call time picker from the booking page.
+   - "book": the free-call time picker from the booking page;
+   - "reviews": the owners' reviews behind the score, and "trustpilot" from there.
    Opened with openPopup() (lib.js); a link to another page inside closes it, even one pointing at the page underneath. */
 function Popup({ path }) {
   const [p, setP] = useState(null);
@@ -106,9 +107,10 @@ function Popup({ path }) {
   useEffect(() => setP(null), [path]);
   if (!p) return null;
   const close = () => setP(null);
+  if (p.kind === "trustpilot") return <ReviewsDialog onClose={close} />;
   return (
     <div onClickCapture={(e) => e.target.closest?.('a[href^="#/"]:not([data-popup])') && setTimeout(close)}>
-      <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={close} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <BookPopup /> : p.kind === "policy" ? <PolicyBody page={p.page} /> : null}</TrustDialog>
+      <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={close} onTrustpilot={() => setP({ kind: "trustpilot" })} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <BookPopup /> : p.kind === "policy" ? <PolicyBody page={p.page} /> : null}</TrustDialog>
     </div>
   );
 }
