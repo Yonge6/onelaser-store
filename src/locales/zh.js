@@ -3109,4 +3109,5 @@ export default {
   "We can't find that page": "找不到这个页面",
   "What owners say": "用户怎么说",
   "{n} reviews": "{n} 条评价",
+  "This version doesn't fit {machine}. Pick {version}.": "这个规格不适用于 {machine}，请选 {version}。",
 };

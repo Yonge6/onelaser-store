@@ -24,7 +24,9 @@ const TRY = [["Tumblers", "tumbler"], ["Rotary", "rotary"], ["Acrylic", "acrylic
 
 export default function Search() {
   const s = shopData().search || { q: "", products: [], articles: [], infos: [] };
-  const items = s.products.map(([h, url]) => [byHandle[h], url]).filter(([p]) => p);
+  const found = s.products.map((x) => [].concat(x)).map(([h, url]) => [byHandle[h], url]).filter(([p]) => p);
+  // products whose color or version is what was searched for come first ("fluorescent red" listed six lasers before the red sheet); the rest stay in the store's order
+  const items = [...found.filter(([p, url]) => matchedOption(p, url)), ...found.filter(([p, url]) => !matchedOption(p, url))];
   const tabs = [["products", t("Products"), items.length], ["articles", t("Guides"), s.articles.length], ["infos", t("Pages"), s.infos.length]].filter(([, , n]) => n);
   const [tab, setTab] = useState("");
   const on = tab || tabs[0]?.[0];

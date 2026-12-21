@@ -289,7 +289,9 @@ function Accessory({ product }) {
   const { add } = useCart();
   const [machine, setMachine0] = useState(mine);
   const setMachine = (k) => { setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
-  const [picked, setPicked] = useState(() => (SHOP ? new URLSearchParams(window.location.search).get("variant") : null)); // a version the address names (a search find, a shared link)
+  const [picked, setPicked0] = useState(() => (SHOP ? new URLSearchParams(window.location.search).get("variant") : null)); // a version the address names (a search find, a shared link)
+  // the address follows the choice, so a reload or a shared link shows the same version
+  const setPicked = (v) => { setPicked0(v); if (SHOP) { const u = new URL(window.location.href); if (v) u.searchParams.set("variant", v); else u.searchParams.delete("variant"); window.history.replaceState(window.history.state, "", u); } };
   const [qty, setQty] = useState(1);
   const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -299,7 +301,8 @@ function Accessory({ product }) {
   // every picture the store has for this product (window.__OS26__.product.images), as the live page shows them
   const pics = own().handle === product.handle && own().images?.length ? own().images : product.images;
   const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...pics].filter(Boolean))];
-  const fit = fitOf(product.handle, machine);
+  const other = !!forMine && variant.id !== forMine.id; // made for this machine, but in another version than the one shown
+  const fit = other ? "no" : fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
   const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty); setQty(1); setBusy(false); if (ok !== false && ok !== null && thenCheckout === true) go("/checkout"); };
@@ -328,7 +331,7 @@ function Accessory({ product }) {
           <div className="ip-label"><span>{t("Which machine do you have?")}</span></div>
           <div className="su-types" role="group" aria-label={t("Which machine do you have?")}>{MACHINE_FITS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === machine} className={k === machine ? "on" : ""} onClick={() => { setMachine(k === machine ? "" : k); setPicked(null); }}>{t(l)}</button>)}</div>
           <div aria-live="polite">{fit && <p className={`su-fit ${fit}`}><Icon name={fit === "yes" ? "check" : fit === "no" ? "close" : "help"} size={20} /><span>
-            {fit === "yes" ? tf("Fits your {machine}.", { machine: t(label) }) : fit === "no" ? tf("Doesn't fit {machine}.", { machine: t(label) }) : tf("We're not sure about {machine}. Ask us before you order.", { machine: t(label) })}
+            {other ? tf("This version doesn't fit {machine}. Pick {version}.", { machine: t(label), version: forMine.title }) : fit === "yes" ? tf("Fits your {machine}.", { machine: t(label) }) : fit === "no" ? tf("Doesn't fit {machine}.", { machine: t(label) }) : tf("We're not sure about {machine}. Ask us before you order.", { machine: t(label) })}
             {fit === "no" && machine === "vertigo" && r && ` ${t("VertiGo already has a rotary built in.")}`}
             {fit !== "yes" && <> <Link to="/pages/sales-consultation">{t("Ask an expert")}</Link></>}
           </span></p>}</div></>}

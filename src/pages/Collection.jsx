@@ -119,7 +119,7 @@ function FitMeter({ handle }) {
 export function Card({ product, option = null, to = `/products/${product.handle}` }) {
   const machine = product.kind === "machine";
   const sale = option || product;
-  const pics = useMemo(() => [...new Set([machine ? frontImg(product) : option?.image || product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
+  const pics = useMemo(() => [...new Set([option?.image || (machine ? frontImg(product) : product.images[0]), ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
   const { at, armed, on } = usePicTurns(pics.length);
   return (
     <article className="il-card" {...on}>

@@ -3109,4 +3109,5 @@ export default {
   "We can't find that page": "Diese Seite finden wir nicht",
   "What owners say": "Das sagen Besitzer",
   "{n} reviews": "{n} Bewertungen",
+  "This version doesn't fit {machine}. Pick {version}.": "Diese Version passt nicht zu {machine}. Wählen Sie {version}.",
 };
