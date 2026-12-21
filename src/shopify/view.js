@@ -54,7 +54,8 @@ export const PAGE_VIEW = {
    "accessory" or "". Kept by scripts/check-view-links.mjs. */
 export function linkView(pathname, view, kindOf) {
   if (!view) return "";
-  const own = PAGE_VIEW[(pathname || "").replace(/\/$/, "")];
+  pathname = (pathname || "").replace(/(.)\/$/, "$1");
+  const own = PAGE_VIEW[pathname];
   if (own) return view === "os26" ? own : "";
   const product = /\/products\/([^/?#]+)\/?$/.exec(pathname || "");
   if (product) {

@@ -63,10 +63,10 @@ function Popup() {
 }
 
 /* Links between the new pages keep "?view=os26" during a theme preview, and only then (src/shopify/view.js). */
-const VIEW_KEY = "os26-view";
+const VIEW_KEY = `os26-view:${window.Shopify?.theme?.id || ""}`; // one theme's own: a draft looked at never follows the visitor to the published store
 const supplyKind = (handle) => (MATERIALS[handle] ? "material" : ROTARIES[handle] || ACCESSORIES[handle] ? "accessory" : "");
 const remembered = () => { try { return sessionStorage.getItem(VIEW_KEY) || ""; } catch { return ""; } };
-const draft = !!window.Shopify?.theme && window.Shopify.theme.role !== "main"; // a theme preview of an unpublished theme
+const draft = !!window.Shopify?.theme && window.Shopify.theme.role !== "main" && !window.Shopify.designMode; // a preview of an unpublished theme, not the theme editor
 {
   const to = draftView({ pathname: window.location.pathname, search: window.location.search, oldPage: OLD_PAGE(), draft, editor: !!window.Shopify?.designMode, kindOf: supplyKind });
   if (to) {

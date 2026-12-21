@@ -253,7 +253,6 @@
     const link = e.target.closest('a[href^="#"]');
     if (link && hashCard(link.getAttribute("href"))) e.preventDefault();
   });
-  hashCard(location.hash);
 
   /* ---------- the features picture: its words are small on a phone, so a tap shows it large ---------- */
   const zoomKeys = [...document.querySelectorAll(".os26-hl[data-zoom]")].flatMap((hl) => hl.dataset.zoom.split(",")).map((s) => s.trim()).filter(Boolean);
@@ -686,7 +685,7 @@
       }
     }
   };
-  for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, (e) => warm(e.target), { passive: true });
+  for (const type of frugal ? ["touchstart"] : ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, (e) => warm(e.target), { passive: true });
   const idle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2500));
   const afterLoad = (fn) => (document.readyState === "complete" ? idle(fn) : window.addEventListener("load", () => idle(fn), { once: true }));
   // a picture that is asked for now, at the lowest priority; done when it is here and ready to paint, or after 8 s
@@ -1025,4 +1024,7 @@
     settle();
     for (const ms of [600, 1500, 3500]) setTimeout(settle, ms); // the preorder app draws its button late
   }
+
+  // a link to a card's part ("#Speed & Motion") opens it on arrival: last, once everything a popup uses is there
+  hashCard(location.hash);
 })();

@@ -47,6 +47,9 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (!/const said = proof\(card\);/.test(js)) fails.push("src/shopify/pdp.js: the popups no longer show the card's proof (proof(card) in answer())");
   if (!/if \(card \? show\(row\.dataset\.os26Title, keys\(card\)/.test(js)) fails.push('src/shopify/pdp.js: "Pro or Hybrid? See the difference" must open everything its tile opens, not the table alone (the user, 12-20)');
   if (!/if \(frugal\) return;/.test(js)) fails.push("src/shopify/pdp.js: popups are fetched ahead even for visitors who asked for less data (saveData): keep the frugal check");
+  // gpt-review 12-20 (blocked): called in the middle of the script, it opened a popup before the parts below it existed and
+  // stopped the whole script (no buy bar, no totals) for anyone arriving with "#Speed & Motion"
+  if (!/\n  hashCard\(location\.hash\);\n\}\)\(\);\s*$/.test(js) || js.split("\n  hashCard(location.hash);").length !== 2) fails.push("src/shopify/pdp.js: hashCard(location.hash) must be the script's very last statement: it opens a popup, which uses everything above it");
   const cut = css.match(/^(?!\s*(?:\/\*|\*)).*,[ \t]*\n\s*\/\*.*$/m);
   if (cut && /^[.#:@a-z]/i.test(cut[0]) && !cut[0].split("\n")[0].includes("{")) fails.push(`src/shopify/pdp.css: a comment starts in the middle of a selector list, after "${cut[0].split("\n")[0].trim()}": that selector takes the next rule. End the list or move the comment`);
 }

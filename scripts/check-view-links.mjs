@@ -68,6 +68,7 @@ if (!/linkView\(u\.pathname, view, supplyKind\)/.test(entry)) fails.push("src/sh
 for (const [what, input, want] of [
   ["draft home", { pathname: "/", search: "" }, "os26"],
   ["draft call page", { pathname: "/pages/sales-consultation", search: "?a=1" }, "os26"],
+  ["draft call page, slash at the end", { pathname: "/pages/sales-consultation/", search: "" }, "os26"],
   ["draft listing", { pathname: "/collections/hydra-series", search: "" }, "os26"],
   ["draft machine page stays", { pathname: "/products/hydra-9", search: "" }, ""],
   ["published home", { pathname: "/", search: "", draft: false }, ""],

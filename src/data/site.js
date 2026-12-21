@@ -287,9 +287,10 @@ export const fits = {
   "multi-function-rotary-axis-57-motor": FLOOR_AND_DESKTOP, // "Compatible with all OneLaser laser engravers, including the XRF, Hydra, and Cobra series"
   "piburn-omni-for-onelaser": FLOOR_AND_DESKTOP, // versions "X Series (XRF)" and "Hydra/Cobra Series"
   "piburn-v-for-onelaser": FLOOR_AND_DESKTOP, // ASK: "designed to work with OneLaser laser engravers"; mapped like the rotary axis (VertiGo has its own rotary)
+  "piburn-lite-for-onelaser": FLOOR_AND_DESKTOP, // ASK: "designed to work with OneLaser laser engravers", the PiBurn V's slimmer version
   "piburn-grip-for-onelaser": FLOOR_AND_DESKTOP, // ASK: same wording as the PiBurn V
   "piburn-grip-lite-for-onelaser": FLOOR_AND_DESKTOP, // ASK: "ideal for smaller laser machines", no model named
-  "piburn-galvo-grip-rotary": [], // "for Fiber and UV Lasers": none of the CO2 machines above
+  "piburn-galvo-grip-a-chuck-rotary-for-onelaser": [], // "for Fiber and UV Lasers": none of the CO2 machines above
   "onelaser-industrial-chiller-for-hydra-laser-engraver": GLASS, // "Chiller For Hydra & Cobra Glass Tube Laser System"
   "cw-5200-industrial-water-chiller": GLASS, // "for CO2 glass laser tubes", "up to 150W CO2"
   "co2-glass-laser-tube": ["hg2hy", "hg1"], // versions "For Hydra 9 / 13 / 16 Gen1/2 Dual Laser System"
