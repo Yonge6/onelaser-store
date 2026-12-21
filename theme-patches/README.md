@@ -104,3 +104,10 @@ them again without re-reading the draft theme first, since someone may have chan
   launch. Kept by scripts/check-preorder.mjs.
 - 2026-12-21 `cart-drawer.liquid`: the warranty badge follows the machines in the cart (`os26-cart-warranty`), not the theme
   setting "12-Month Warranty".
+- 2026-12-21 Every machine page but the XT follows the Hydra Gen2 page (the user: "全部机器 你都改一下", "XT 可以不要改了";
+  docs/machine-page-sample.md). Plans in `scripts/pdp-plans.py`, put in by `follow()` in `scripts/pdp-templates.py`. The
+  first Hydra 9 / 16 and the Cobra pages: the old picture-and-text sections are gone from the template (what they say is in
+  the cards and the spec list; the originals are in `theme-patches/before`), the spec table or picture is a spec list with
+  this machine's figures, the old folding FAQ is the newer pages' question list, word for word. Video covers
+  `OneLaser-machine-video-<YouTube id>.jpg` are in the shop's files. The review app's list stays in the template and opens in
+  a popup. XRF Gen2: the owner reviews of the first XRF are still not quoted in its cards.

@@ -210,3 +210,13 @@
 - 预订发货文字里如果出现引号或反斜杠，会弄坏商品页那段脚本：在 syncX 里改发货文字时不要用这两种符号（`theme-patches/preorder-selling-plan-guard.liquid`）。
 - 点商品页的"立即购买"会跳过购物车：现货只剩 1 台却买 2 台时，这种订单没有"1 of 2"备注。
 - 四个快捷支付各点一次，确认打开的付款页对（不用真的付款）。
+
+### 其他机器页面（2026-12-21，要团队确认）
+
+- 初代 XRF 的摄像头是 500 万还是 1200 万像素：团队同一页写了两个数，图上印的是 12MP。新文案没写数字。
+- 初代 XRF 页"速度"弹窗里团队原来的文字写着位置反馈电机、轻 20% 的激光头、Hydra 同款轴；XRF Gen2 页说这些是 Gen2 才有的。要统一。
+- 一代 Hydra 9 的机身长度：规格表同时列了 59.05 in 和 74.8 in，要确认在售的这台是哪个。
+- 一代 Hydra 是否随机带排风扇：清单里现在写"自行安排"。
+- Selleasy 里一代 Hydra 9 / 16 和 Hydra 9 Gen2 都推荐 $299 的外接气辅控制器，页面写的是自带自动气辅，建议撤掉。
+- XRF Gen2 页的团队整图标题 "Features That Makes XRF Gen2 Stands Out"、VertiGo 整图 "Features That Make VertiGo Stands Out" 有语法错误，应为 "Stand Out"。
+- Hydra 一代两页共用的整图上是 Hydra 9 的机身。

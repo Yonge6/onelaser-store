@@ -38,15 +38,29 @@
 - 图里带说明字的，在弹窗里占满宽度（条目末尾写 `| wide`）。
 - 付款前要让人知道的条件（全额付款、预订不能取消、25% 退货费）写在能看到的地方。
 
-## 怎么套到另一台机器
+## 已经照它改的页面（2026-12-21）
 
-1. 在 `scripts/pdp-templates.py` 给这台机器写一份方案（照 `hydra(n)`），不要直接改 `theme-patches/*.json`。
-2. 规格表照 `own_specs` 的做法，只留本机的数字。
+XRF、XRF Gen2、VertiGo、一代 Hydra 9 和 16、Cobra 8 / 10 / 14。XT 按用户要求不改，保持原来的 8 张卡片。
+
+每台机器的方案在 `scripts/pdp-plans.py`：五个核心卖点、分类卡片、视频、规格、四条要点。改文案和图片改这里，再跑生成脚本，不要直接改 `theme-patches/*.json`。
+
+- 没有本机评价的（Cobra、VertiGo、XRF Gen2）不引用任何人的话，用视频代替。
+- 视频不够 6 个就有几个放几个（Cobra 一共 3 个），每个标明拍的是哪台。
+- Cobra 8 和 14 不能用带"COBRA 10"字样的画面。
+- "开机需要准备什么"清单每台都有（`NEEDS`，`src/shopify/pdp.js`）。玻璃管要水冷的机器（Cobra、一代 Hydra、Gen2 Hybrid）把冷水机算进费用。
+- 评价应用自己的列表收进弹窗，页面上只放首页样式的评价。
+
+团队资料互相矛盾、所以没写进新文案的：初代 XRF 的摄像头像素（同一页写了 500 万和 1200 万），"轻 20% 的激光头、带位置反馈的电机"（XRF Gen2 页说这是 Gen2 才有的），VertiGo 的 30,000 小时（团队自己注明未确认）。
+
+## 怎么套到新机器
+
+1. 在 `scripts/pdp-plans.py` 写一份方案，照现有的写；`flow` 是页面从上到下的顺序。
+2. 在 `scripts/check-pdp.mjs` 的 `FAMILY` 里登记，并在 `NEVER` 里写上这台机器不能说的话。
 3. 图放 `public/assets/<机器>/`，优先用真实素材。
 4. 新文字补五种语言（`src/locales/pages/`）。
 5. 跑 `npm run theme`、`npm run build`，再在草稿里看电脑和手机。
 
-守着这些规则的检查：`check-pdp.mjs`（顺序、标题、规格、视频、图片、字数）、`check-popups.mjs`（弹窗）、`check-page-text.mjs`（翻译）、`check-type-scale.mjs`（字号）。
+守着这些规则的检查：`check-pdp.mjs`（顺序、标题、规格、视频、图片、字数、不能说的话）、`check-needs-cart.mjs`（清单和冷水机）、`check-popups.mjs`（弹窗）、`check-page-text.mjs`（翻译）、`check-type-scale.mjs`（字号）。
 
 ## 每台机器都要单独核对
 
