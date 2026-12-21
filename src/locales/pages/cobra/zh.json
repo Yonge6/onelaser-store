@@ -361,7 +361,7 @@
  "Exhaust fan": "抽风机",
  "Optional": "可选",
  "{0}-Day Returns.": "{0} 天退货。",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "签收后 {0} 天内可退货。非质量问题退货收取 {1}% 重新入库费，运费不退。",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "签收后 {0} 天内可退。非质量问题收 {1}% 重新入库费，运费不退。租赁或融资购买的机器不能退款。",
  "{0}-Year Limited Warranty.": "{0} 年有限质保。",
  "Mechanical and electrical parts: {0} year. Optical lenses are not covered.": "机械和电气部件保修 {0} 年。光学镜片不在保修范围内。",
  "One Support. Real engineers. Real experience.": "统一支持团队，工程师亲自解答，实操经验丰富。",
@@ -547,6 +547,7 @@
  "What warranty and return coverage does it include?": "保修和退货是怎么规定的？",
  "Mechanical parts and electrical components: {0} year. Optical lenses are not covered by the warranty. See the": "机械部件和电气部件：{0} 年。光学镜片不在保修范围内。详见",
  "Warranty Policy": "保修政策",
- "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. See the": "收货后 {0} 天内可以退货。如果不是因为损坏或质量问题退货，会收取 {1}% 的重新上架费，运费不退。详见",
- "Refund Policy": "退款政策"
+ "Refund Policy": "退款政策",
+ "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "收货后 {0} 天内可以退货。如果不是因为损坏或质量问题退货，会收取 {1}% 的重新上架费，运费不退。租赁或融资购买的设备不能退货退款。详见",
+ ".": "。"
 }

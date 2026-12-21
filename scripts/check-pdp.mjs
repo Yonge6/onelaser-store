@@ -97,11 +97,13 @@ for (const name of names) {
   // the user (12-17): the return fee is the refund policy's 25% restocking fee, never the old 3% processing fee
   if (/money[- ]back/i.test(text)) say("promises money back: with the policy's 25% restocking fee it is \"30-Day Returns\" (FEE in scripts/pdp-templates.py)");
   if (/processing fee|3% payment/i.test(text)) say("states the old 3% return fee: the refund policy charges a 25% restocking fee (FEE in scripts/pdp-templates.py)");
+  // Refund Policy: "Returns and refunds cannot be issued for leased or financed equipment" (gpt-review 12-21, blocked): wherever the return is promised
+  if (!/xt-model/.test(name)) for (const m of text.matchAll(/"[^"\n]*25% restocking fee[^"\n]*"/g)) if (!/leased or financed/i.test(m[0])) say(`a return promise leaves out the policy's exception for leased or financed equipment: ${m[0].slice(0, 80)}… (scripts/pdp-templates.py)`);
   const { sections, order } = JSON.parse(text.replace(/^\s*\/\*[\s\S]*?\*\//, ""));
   /* The user (12-21): "Good answers before you commit" is on every machine page but the XT's, which stays as it was. */
   if (!/xt-model/.test(name)) {
     const lists = order.map((k) => sections[k]).filter((s) => s.type === "product-feature-faq" && !s.disabled);
-    const asked = lists.flatMap((s) => Object.values(s.blocks || {})).filter((b) => b.type === "faq_item" && !b.disabled).map((b) => b.settings);
+    const asked = lists.flatMap((s) => (s.block_order || []).map((k) => s.blocks[k])).filter((b) => b.type === "faq_item" && !b.disabled).map((b) => b.settings);
     if (lists.length !== 1 || lists[0].settings.title !== "Good answers before you commit." || asked.length < 7) say(`needs one question list "Good answers before you commit." with 7 questions or more, has ${lists.length} with ${asked.length} (scripts/pdp-faq.py)`);
     if (asked.some((q) => !q.question?.trim() || !q.answer?.replace(/<[^>]+>/g, "").trim())) say("a question in the list has no answer");
     const words = asked.map((q) => `${q.question} ${q.answer}`).join(" ").replace(/<[^>]+>/g, " ");
@@ -109,6 +111,8 @@ for (const name of names) {
     if (/cobra/.test(name) && /Hydra|\bRF\b/.test(words)) say("the Cobra's answers speak of the Hydra or of an RF tube");
     if (/hydra-\d+-gen2/.test(name) && /1200 mm\/s|3G|31\.50|9\.25″/.test(words)) say("the answers give a first Hydra's figures (1200 mm/s, 3G, 31.50″ / 9.25″)");
     if (/hydra-(13|16)/.test(name) && /gen2/.test(name) && !/loading dock/.test(words)) say("must say that this size needs a loading dock or a forklift (Shipping Policy)");
+    // Refund Policy: "Returns and refunds cannot be issued for leased or financed equipment" (gpt-review 12-21, blocked)
+    if (/return it within/i.test(words) && !/leased or financed/i.test(words)) say("promises a return without the policy's exception for leased or financed equipment");
     if (/12 mm acrylic|10 mm wood/.test(words)) say("says how thick it cuts: that figure is not confirmed for this machine (scripts/pdp-faq.py)");
   }
   if (order.length > 25) say(`${order.length} sections, Shopify allows 25: switch one off and drop it in pdp-templates.py`);

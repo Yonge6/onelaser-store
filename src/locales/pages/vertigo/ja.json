@@ -340,7 +340,7 @@
  "Optical power sources: {0} months. Optical lens and reflective mirror: {1} month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions.": "光源は{0}か月、光学レンズと反射ミラーは{1}か月の保証です。ご注文の出荷完了日から適用されます。保証範囲と対象外の項目は保証ポリシーをご確認ください。",
  "Returns": "返品",
  "{0}-Day Returns": "{0}日間返品可能",
- "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded.": "破損・不良以外の返品には{0}%の再入庫手数料がかかり、往復の送料は返金されません。",
+ "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines.": "破損・不良以外の返品には{0}%の再入庫手数料がかかり、往復の送料は返金されません。リースやファイナンスで購入した機器は返金できません。",
  "OneLaser knowledge base and U.S. support": "OneLaserのナレッジベースと米国拠点のサポート",
  "Included Items": "同梱品",
  "Power cable / USB cable": "電源コード / USBケーブル",
@@ -355,7 +355,7 @@
  "USB drive / labels / stickers": "USBメモリ / ラベル / ステッカー",
  "Confirm final bundle contents at checkout": "セットの最終的な内容は購入手続き時にご確認ください",
  "{0}-Day Returns.": "{0}日間の返品。",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "お届けから {0} 日以内に返品できます。破損・不良以外の返品は {1}% の再入庫手数料がかかり、送料は返金されません。",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "お届けから{0}日以内。破損・不良以外は{1}%の再入庫手数料、送料は返金なし。リース・ファイナンス購入は返金不可。",
  "{0}-Year Limited Warranty.": "{0}年限定保証。",
  "Mechanical and electrical: {0} year. Laser source: {1} months. Lens and mirror: {2} month.": "機械部品・電気部品は{0}年、レーザー光源は{1}か月、レンズとミラーは{2}か月です。",
  "One Support. Real engineers. Real experience.": "ひとつのサポート窓口。現場経験を持つエンジニア。",
@@ -627,5 +627,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "追加できたか確認できませんでした。もう一度試す前にカートをご確認ください。",
  "We couldn't load your cart. Please try again.": "カートを読み込めませんでした。もう一度お試しください。",
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
+ ".": "。"
 }

@@ -463,7 +463,7 @@
  "Air assist": "Luftunterstützung",
  "Built-in solenoid": "Integriertes Magnetventil",
  "{0}-Day Returns.": "{0} Tage Rückgabe.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Rückgabe innerhalb von {0} Tagen nach Lieferung. Rückgaben ohne Mangel: {1}% Wiedereinlagerungsgebühr; Versand wird nicht erstattet.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} Tage ab Lieferung. Ohne Mangel: {1} % Wiedereinlagerungsgebühr, keine Versanderstattung. Geleast oder finanziert: keine Erstattung.",
  "{0}/{1}/{2}-Year Limited Warranty.": "{0}/{1}/{2} Jahre eingeschränkte Garantie.",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "Mechanische Teile: {0} Jahre. Elektrik: {1} Jahre. Optik und Laserquelle: {2} Jahr.",
  "One Support. Real engineers. Real experience.": "Ein Supportteam. Echte Ingenieure mit echter Erfahrung.",
@@ -487,7 +487,7 @@
  "engrave cylindrical objects": "zylindrische Gegenstände gravieren",
  "such as cups.": "– zum Beispiel Tassen.",
  "Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality": "Profi-Tipp: Wir empfehlen die PiBurn-Drehachse besonders. Sie ist ein ausgezeichnetes Produkt eines bewährten US-Spezialisten für hochwertige",
- "rotary attachments": "Drehachsen.",
+ "rotary attachments": "Drehachsen",
  "Does the Hydra come with a built-in solenoid?": "Hat die Hydra ein eingebautes Magnetventil?",
  "Yes, the Hydra comes with a built-in solenoid, allowing automatic control of the air assist system for improved laser cutting and engraving efficiency.": "Ja, die Hydra hat ein integriertes Magnetventil. Es steuert die Luftunterstützung automatisch und macht das Laserschneiden und -gravieren effizienter.",
  "The solenoid is a crucial component in laser machines for controlling the air assist system. Its function not only enhances the efficiency and quality of cutting and engraving but also optimizes the workflow through automated control.": "Das Magnetventil ist ein zentrales Bauteil zur Steuerung der Luftunterstützung in Lasermaschinen. Es verbessert die Effizienz und Qualität beim Schneiden und Gravieren und optimiert durch die automatische Steuerung auch den Arbeitsablauf.",
@@ -672,5 +672,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "Wir konnten nicht bestätigen, was hinzugefügt wurde. Bitte prüfe zuerst deinen Warenkorb.",
  "We couldn't load your cart. Please try again.": "Dein Warenkorb konnte nicht geladen werden. Bitte versuche es erneut.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Dein Warenkorb hat sich geändert, deshalb haben wir die Liste aktualisiert. Bitte prüfe sie und versuche es erneut.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
+ ".": "."
 }

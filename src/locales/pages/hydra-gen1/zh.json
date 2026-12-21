@@ -463,7 +463,7 @@
  "Air assist": "气辅",
  "Built-in solenoid": "内置电磁阀",
  "{0}-Day Returns.": "{0} 天退货。",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "签收后 {0} 天内可退货。非质量问题退货收取 {1}% 重新入库费，运费不退。",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "签收后 {0} 天内可退。非质量问题收 {1}% 重新入库费，运费不退。租赁或融资购买的机器不能退款。",
  "{0}/{1}/{2}-Year Limited Warranty.": "{0}/{1}/{2} 年有限质保。",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "机械部件 {0} 年，电气部件 {1} 年，光学件和激光器 {2} 年。",
  "One Support. Real engineers. Real experience.": "统一支持团队，工程师亲自解答，实操经验丰富。",
@@ -672,5 +672,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "没能确认是否加入成功，请先查看购物车再试。",
  "We couldn't load your cart. Please try again.": "购物车没有加载出来，请再试一次。",
  "Your cart changed, so we updated this list. Please check it and try again.": "购物车有变动，清单已更新，请核对后再试。",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
+ ".": "。"
 }

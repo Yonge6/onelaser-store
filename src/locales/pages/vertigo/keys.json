@@ -340,7 +340,7 @@
  "Optical power sources: {0} months. Optical lens and reflective mirror: {1} month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions.",
  "Returns",
  "{0}-Day Returns",
- "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded.",
+ "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines.",
  "OneLaser knowledge base and U.S. support",
  "Included Items",
  "Power cable / USB cable",
@@ -355,7 +355,7 @@
  "USB drive / labels / stickers",
  "Confirm final bundle contents at checkout",
  "{0}-Day Returns.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.",
  "{0}-Year Limited Warranty.",
  "Mechanical and electrical: {0} year. Laser source: {1} months. Lens and mirror: {2} month.",
  "One Support. Real engineers. Real experience.",
@@ -627,5 +627,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.",
  "We couldn't load your cart. Please try again.",
  "Your cart changed, so we updated this list. Please check it and try again.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
+ "."
 ]

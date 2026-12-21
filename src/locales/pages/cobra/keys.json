@@ -361,7 +361,7 @@
  "Exhaust fan",
  "Optional",
  "{0}-Day Returns.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.",
  "{0}-Year Limited Warranty.",
  "Mechanical and electrical parts: {0} year. Optical lenses are not covered.",
  "One Support. Real engineers. Real experience.",
@@ -547,6 +547,7 @@
  "What warranty and return coverage does it include?",
  "Mechanical parts and electrical components: {0} year. Optical lenses are not covered by the warranty. See the",
  "Warranty Policy",
- "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. See the",
- "Refund Policy"
+ "Refund Policy",
+ "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the",
+ "."
 ]

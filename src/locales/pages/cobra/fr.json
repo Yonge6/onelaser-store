@@ -361,7 +361,7 @@
  "Exhaust fan": "Ventilateur d’extraction",
  "Optional": "En option",
  "{0}-Day Returns.": "Retours sous {0} jours.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Retour possible sous {0} jours après la livraison. Retours hors défaut : frais de restockage de {1} % ; l’expédition n’est pas remboursée.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} jours après la livraison. Hors défaut : {1} % de frais de restockage, livraison non remboursée. Location ou financement : aucun remboursement.",
  "{0}-Year Limited Warranty.": "Garantie limitée de {0} an.",
  "Mechanical and electrical parts: {0} year. Optical lenses are not covered.": "Pièces mécaniques et électriques garanties {0} an. Les lentilles optiques ne sont pas couvertes.",
  "One Support. Real engineers. Real experience.": "Un service d’assistance unique. De vrais ingénieurs, avec une vraie expérience.",
@@ -547,6 +547,7 @@
  "What warranty and return coverage does it include?": "Quelles sont les conditions de garantie et de retour ?",
  "Mechanical parts and electrical components: {0} year. Optical lenses are not covered by the warranty. See the": "Pièces mécaniques et composants électriques : {0} an. Les lentilles optiques ne sont pas couvertes par la garantie. Voir la",
  "Warranty Policy": "Politique de garantie",
- "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. See the": "Vous pouvez la retourner dans les {0} jours suivant la livraison. Pour tout retour non lié à un dommage ou un défaut, des frais de remise en stock de {1} % s'appliquent et la livraison n'est pas remboursée. Voir la",
- "Refund Policy": "Politique de remboursement"
+ "Refund Policy": "Politique de remboursement",
+ "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Vous pouvez la retourner dans les {0} jours suivant la livraison. Pour tout retour non lié à un dommage ou un défaut, des frais de remise en stock de {1} % s'appliquent et la livraison n'est pas remboursée. Le matériel loué ou financé ne peut être ni retourné ni remboursé. Voir la",
+ ".": "."
 }

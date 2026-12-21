@@ -361,7 +361,7 @@
  "Exhaust fan": "Extractor",
  "Optional": "Opcional",
  "{0}-Day Returns.": "Devoluciones en {0} días.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Devuélvela dentro de los {0} días posteriores a la entrega. Devoluciones sin defecto: cargo por reposición del {1}%; el envío no se reembolsa.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} días desde la entrega. Sin defecto: cargo del {1}% por reposición, sin reembolso del envío. Arrendadas o financiadas: sin reembolso.",
  "{0}-Year Limited Warranty.": "Garantía limitada de {0} años.",
  "Mechanical and electrical parts: {0} year. Optical lenses are not covered.": "Las piezas mecánicas y eléctricas tienen {0} año de garantía. Las lentes ópticas no están cubiertas.",
  "One Support. Real engineers. Real experience.": "Un solo servicio de soporte. Ingenieros de verdad, con experiencia real.",
@@ -547,6 +547,7 @@
  "What warranty and return coverage does it include?": "¿Qué garantía y condiciones de devolución incluye?",
  "Mechanical parts and electrical components: {0} year. Optical lenses are not covered by the warranty. See the": "Piezas mecánicas y componentes eléctricos: {0} año. Las lentes ópticas no están cubiertas por la garantía. Consulta la",
  "Warranty Policy": "Política de garantía",
- "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. See the": "Puedes devolverla dentro de los {0} días posteriores a la entrega. En devoluciones que no se deban a daños o defectos se cobra un {1}% por reposición y no se reembolsa el envío. Consulta la",
- "Refund Policy": "Política de reembolsos"
+ "Refund Policy": "Política de reembolsos",
+ "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Puedes devolverla dentro de los {0} días posteriores a la entrega. En devoluciones que no se deban a daños o defectos se cobra un {1}% por reposición y no se reembolsa el envío. Los equipos en arrendamiento o financiados no admiten devolución ni reembolso. Consulta la",
+ ".": "."
 }

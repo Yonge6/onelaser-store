@@ -1130,7 +1130,7 @@
             "icon": "correct",
             "number_text": "01",
             "title": "30-Day Returns.",
-            "description": "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+            "description": "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.",
             "card_bg_color": "#ffffff",
             "card_border_color": "rgba(0,0,0,0)",
             "icon_color": "#e54d26",
@@ -1289,7 +1289,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What warranty and return coverage does it include?",
-            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty. See the <a href=\"https://www.1laser.com/pages/warranty-policy\">Warranty Policy</a>.</p><p>You can return it within 30 days of delivery. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. See the <a href=\"https://www.1laser.com/policies/refund-policy\">Refund Policy</a>.</p>"
+            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty. See the <a href=\"https://www.1laser.com/pages/warranty-policy\">Warranty Policy</a>.</p><p>You can return it within 30 days of delivery. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the <a href=\"https://www.1laser.com/policies/refund-policy\">Refund Policy</a>.</p>"
           }
         }
       },

@@ -463,7 +463,7 @@
  "Air assist": "Asistencia de aire",
  "Built-in solenoid": "Solenoide integrado",
  "{0}-Day Returns.": "Devoluciones en {0} días.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Devuélvela dentro de los {0} días posteriores a la entrega. Devoluciones sin defecto: cargo por reposición del {1}%; el envío no se reembolsa.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} días desde la entrega. Sin defecto: cargo del {1}% por reposición, sin reembolso del envío. Arrendadas o financiadas: sin reembolso.",
  "{0}/{1}/{2}-Year Limited Warranty.": "Garantía limitada de {0}/{1}/{2} años.",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "Piezas mecánicas: {0} años. Eléctricas: {1} años. Óptica y fuente láser: {2} año.",
  "One Support. Real engineers. Real experience.": "Un solo servicio de soporte. Ingenieros de verdad, con experiencia real.",
@@ -672,5 +672,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "No pudimos confirmar qué se añadió. Revisa tu carrito antes de volver a intentarlo.",
  "We couldn't load your cart. Please try again.": "No pudimos cargar tu carrito. Inténtalo de nuevo.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Tu carrito cambió y actualizamos la lista. Revísala e inténtalo de nuevo.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}.",
+ ".": "."
 }

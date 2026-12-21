@@ -1,6 +1,7 @@
 # "Good answers before you commit." on the pages that had no question list: the four Hydra Gen2 and the three Cobra pages
 # (the user, 12-21: "补上", then "你先看下 线上页面 尽量用线上的"). The answers are the store's own, read 2026-12-21; where they come from:
 #   HYDRA1    the question list of the first Hydra's live page (word for word; heights and tube life are Gen2's figures)
+#   BLOG      /blogs/topic/best-home-laser-engraving-machine (the outlet)
 #   70W       the live theme's template "hydra-70w-landing-page" (no product uses it today)
 #   GEN2      the live Hydra Gen2 pages            COBRA   the live Cobra pages
 #   MANUAL    /blogs/knowledge/onelaser-cobra-user-manual and /blogs/knowledge/hydra-gen-2
@@ -14,13 +15,15 @@ SHIPPING, WARRANTY, REFUND = A("/policies/shipping-policy", "Shipping Policy"), 
 KEY = "product_feature_faq_os26"
 p = lambda *lines: "".join("<p>%s</p>" % x for x in lines)
 # POLICY. The refund policy's 25%, not the 3% the live machine pages still name (the user, 12-17)
-RETURNS = "You can return it within 30 days of delivery. For returns not related to damage or defects, a 25%% restocking fee applies, and shipping isn't refunded. See the %s." % REFUND
+RETURNS = "You can return it within 30 days of delivery. For returns not related to damage or defects, a 25%% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the %s." % REFUND
 TRUCK = p("It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.",
           "Freight cost and delivery time are shown next to the buy button. Details are in the %s." % SHIPPING)
 # HYDRA1
 METAL = ("Can I engrave on metal with Hydra?", '<p>You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed <a href="https://www.1laser.com/blogs/topic/laser-engraving-projects" title="laser engraving projects">laser engraving projects</a>.</p>')
 CUPS = ("Can I engrave cups with Hydra?", '<p>Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly <a href="https://www.1laser.com/blogs/topic/laser-engraving-tumbler" target="_blank" title="engrave cylindrical objects">engrave cylindrical objects</a> such as cups.  <br/><br/><em>Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality </em><a href="https://www.1laser.com/collections/laser-rotary-attachments" target="_blank" title="rotary attachments"><em>rotary attachments</em></a><em>.</em></p>')
-OUTLET = ("Can I plug Hydra into a regular outlet?", "<p>Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.</p>")
+# Not HYDRA1's "Yes! … at least a 15 AMP breaker": the store's own article says the Hydra comes with a 20A plug and recommends a
+# dedicated 20A circuit (/blogs/topic/best-home-laser-engraving-machine; gpt-review 12-21)
+OUTLET = ("What outlet does Hydra need?", p("It runs on 110V. For long-term use, OneLaser recommends installing a dedicated 20A circuit.", "Check the plug and your circuit with us before delivery."))
 DOOR = ("Can Hydra fit through a regular door?", "<p>It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers: The top and middle layers combined measure 31.9″. The bottom layer measures 11.2″.</p>")
 # 70W
 MATERIALS = ("What materials can the 70W RF tube cut or engrave?", p("Hydra 70W works on wood, acrylic, leather, glass, coated metals, rubber, and more. The 70W RF tube offers cleaner and deeper engraving on dense materials than glass CO₂ tubes."))

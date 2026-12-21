@@ -2819,7 +2819,7 @@
             "icon": "correct",
             "number_text": "01",
             "title": "30-Day Returns.",
-            "description": "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+            "description": "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.",
             "card_bg_color": "#ffffff",
             "card_border_color": "rgba(0,0,0,0)",
             "icon_color": "#e54d26",
@@ -3223,8 +3223,8 @@
         "faq_item_7": {
           "type": "faq_item",
           "settings": {
-            "question": "Can I plug Hydra into a regular outlet?",
-            "answer": "<p>Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.</p>"
+            "question": "What outlet does Hydra need?",
+            "answer": "<p>It runs on 110V. For long-term use, OneLaser recommends installing a dedicated 20A circuit.</p><p>Check the plug and your circuit with us before delivery.</p>"
           }
         },
         "faq_item_8": {
@@ -3245,7 +3245,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What warranty and return coverage does it include?",
-            "answer": "<p>Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. See the <a href=\"https://www.1laser.com/pages/warranty-policy\">Warranty Policy</a>.</p><p>You can return it within 30 days of delivery. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. See the <a href=\"https://www.1laser.com/policies/refund-policy\">Refund Policy</a>.</p>"
+            "answer": "<p>Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. See the <a href=\"https://www.1laser.com/pages/warranty-policy\">Warranty Policy</a>.</p><p>You can return it within 30 days of delivery. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the <a href=\"https://www.1laser.com/policies/refund-policy\">Refund Policy</a>.</p>"
           }
         }
       },

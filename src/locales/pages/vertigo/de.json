@@ -340,7 +340,7 @@
  "Optical power sources: {0} months. Optical lens and reflective mirror: {1} month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions.": "Optische Strahlquellen: {0} Monate. Optische Linse und Umlenkspiegel: {1} Monat. Die Frist beginnt mit der Erfüllung der Bestellung. Umfang und Ausschlüsse finden Sie in den Garantiebedingungen.",
  "Returns": "Rückgabe",
  "{0}-Day Returns": "{0} Tage Rückgaberecht",
- "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded.": "Rückgabe ohne Mangel: {0} % Wiedereinlagerungsgebühr. Hin- und Rückversand werden nicht erstattet.",
+ "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines.": "Rückgabe ohne Mangel: {0} % Wiedereinlagerungsgebühr. Hin- und Rückversand werden nicht erstattet. Keine Erstattung für geleaste oder finanzierte Maschinen.",
  "OneLaser knowledge base and U.S. support": "OneLaser-Wissensdatenbank und Support aus den USA",
  "Included Items": "Lieferumfang",
  "Power cable / USB cable": "Netzkabel / USB-Kabel",
@@ -355,7 +355,7 @@
  "USB drive / labels / stickers": "USB-Stick / Etiketten / Aufkleber",
  "Confirm final bundle contents at checkout": "Endgültigen Lieferumfang an der Kasse prüfen",
  "{0}-Day Returns.": "{0} Tage Rückgabe.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Rückgabe innerhalb von {0} Tagen nach Lieferung. Rückgaben ohne Mangel: {1}% Wiedereinlagerungsgebühr; Versand wird nicht erstattet.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} Tage ab Lieferung. Ohne Mangel: {1} % Wiedereinlagerungsgebühr, keine Versanderstattung. Geleast oder finanziert: keine Erstattung.",
  "{0}-Year Limited Warranty.": "Eingeschränkte {0}-Jahres-Garantie.",
  "Mechanical and electrical: {0} year. Laser source: {1} months. Lens and mirror: {2} month.": "Mechanik und Elektrik: {0} Jahr. Laserquelle: {1} Monate. Linse und Spiegel: {2} Monat.",
  "One Support. Real engineers. Real experience.": "Ein Supportteam. Echte Ingenieure mit echter Erfahrung.",
@@ -627,5 +627,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "Wir konnten nicht bestätigen, was hinzugefügt wurde. Bitte prüfe zuerst deinen Warenkorb.",
  "We couldn't load your cart. Please try again.": "Dein Warenkorb konnte nicht geladen werden. Bitte versuche es erneut.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Dein Warenkorb hat sich geändert, deshalb haben wir die Liste aktualisiert. Bitte prüfe sie und versuche es erneut.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
+ ".": "."
 }

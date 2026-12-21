@@ -463,7 +463,7 @@
  "Air assist": "Assistance d’air",
  "Built-in solenoid": "Électrovanne intégrée",
  "{0}-Day Returns.": "Retours sous {0} jours.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Retour possible sous {0} jours après la livraison. Retours hors défaut : frais de restockage de {1} % ; l’expédition n’est pas remboursée.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} jours après la livraison. Hors défaut : {1} % de frais de restockage, livraison non remboursée. Location ou financement : aucun remboursement.",
  "{0}/{1}/{2}-Year Limited Warranty.": "Garantie limitée {0}/{1}/{2} ans.",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "Pièces mécaniques : {0} ans. Électrique : {1} ans. Optique et source laser : {2} an.",
  "One Support. Real engineers. Real experience.": "Un service d’assistance unique. De vrais ingénieurs, avec une vraie expérience.",
@@ -672,5 +672,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "Nous n'avons pas pu confirmer l'ajout. Vérifiez votre panier avant de réessayer.",
  "We couldn't load your cart. Please try again.": "Nous n'avons pas pu charger votre panier. Veuillez réessayer.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Votre panier a changé, la liste a été mise à jour. Vérifiez-la et réessayez.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Rien n'a été ajouté. Réessayez avec moins d'accessoires. Hors des {0} États contigus ? Appelez le ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Rien n'a été ajouté. Réessayez avec moins d'accessoires. Hors des {0} États contigus ? Appelez le ({1}) {2}-{3}.",
+ ".": "."
 }

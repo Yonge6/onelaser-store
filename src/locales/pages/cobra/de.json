@@ -361,7 +361,7 @@
  "Exhaust fan": "Abluftventilator",
  "Optional": "Optional",
  "{0}-Day Returns.": "{0} Tage Rückgabe.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Rückgabe innerhalb von {0} Tagen nach Lieferung. Rückgaben ohne Mangel: {1}% Wiedereinlagerungsgebühr; Versand wird nicht erstattet.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} Tage ab Lieferung. Ohne Mangel: {1} % Wiedereinlagerungsgebühr, keine Versanderstattung. Geleast oder finanziert: keine Erstattung.",
  "{0}-Year Limited Warranty.": "Eingeschränkte {0}-Jahres-Garantie.",
  "Mechanical and electrical parts: {0} year. Optical lenses are not covered.": "Für mechanische und elektrische Teile gilt eine Garantie von {0} Jahr. Optische Linsen sind ausgeschlossen.",
  "One Support. Real engineers. Real experience.": "Ein Supportteam. Echte Ingenieure mit echter Erfahrung.",
@@ -547,6 +547,7 @@
  "What warranty and return coverage does it include?": "Welche Garantie- und Rückgabebedingungen gelten?",
  "Mechanical parts and electrical components: {0} year. Optical lenses are not covered by the warranty. See the": "Mechanische Teile und elektrische Komponenten: {0} Jahr. Optische Linsen sind nicht von der Garantie abgedeckt. Siehe",
  "Warranty Policy": "Garantiebedingungen",
- "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. See the": "Sie können sie innerhalb von {0} Tagen nach Lieferung zurückgeben. Bei Rückgaben ohne Schaden oder Mangel fällt eine Wiedereinlagerungsgebühr von {1} % an, der Versand wird nicht erstattet. Siehe",
- "Refund Policy": "Erstattungsrichtlinie"
+ "Refund Policy": "Erstattungsrichtlinie",
+ "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Sie können sie innerhalb von {0} Tagen nach Lieferung zurückgeben. Bei Rückgaben ohne Schaden oder Mangel fällt eine Wiedereinlagerungsgebühr von {1} % an, der Versand wird nicht erstattet. Geleaste oder finanzierte Geräte sind von Rückgabe und Erstattung ausgeschlossen. Siehe",
+ ".": "."
 }

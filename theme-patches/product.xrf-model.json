@@ -1396,7 +1396,7 @@
             "icon": "correct",
             "number_text": "01",
             "title": "30-Day Returns.",
-            "description": "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+            "description": "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.",
             "card_bg_color": "#ffffff",
             "card_border_color": "rgba(0,0,0,0)",
             "icon_color": "#e54d26",

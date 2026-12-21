@@ -227,8 +227,8 @@ def hydra(n):
     fiber_block=(GROW, "video_content_NGzr9y"),
     # the guarantee cards (the user, 12-17: shorter, more in a popup): one line each on the page; "Details" opens the
     # official refund policy, warranty page or support panel (src/shopify/pdp.js). The full wording stays in theme-patches/before.
-    short=[(GUARANTEE, "Take a full 30 days to get to know your Hydra. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."),
-           (GUARANTEE, "Take a full 30 days to get to know your Hydra. Not the right fit? We'll help you send it back.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."),
+    short=[(GUARANTEE, "Take a full 30 days to get to know your Hydra. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds."),
+           (GUARANTEE, "Take a full 30 days to get to know your Hydra. Not the right fit? We'll help you send it back.", "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds."),
            (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")],
@@ -358,7 +358,7 @@ FEE = [
     ("(Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)",
      "(Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded.)"),
     ("Refunds less a 3% payment processing fee and round-trip shipping costs.",
-     "Non-defect returns: 25% restocking fee; shipping both ways is not refunded."),
+     "Non-defect returns: 25% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines."),
     # with a 25% fee it is not a money-back guarantee (the user, 12-17: "Change it")
     ("30-Day Money-Back Guarantee.", "30-Day Returns."),
     ("30-Day Money-Back Guarantee", "30-Day Returns"),
@@ -421,14 +421,19 @@ def shorten(data, plan):
             drop(key)
     # the question list is written anew at the end of the page; its place is that of the switched-off picture that showed the
     # product ideas a second time (it stays in the copy in theme-patches/before)
-    for key in (FAQS.KEY, "one_grid_video_images_prA8hE"):
-        if plan.get("faq") and key in order:
-            drop(key)
+    twice = "one_grid_video_images_prA8hE"
+    if plan.get("faq") and twice in order:
+        kept = load(HERE + "/../theme-patches/before/" + plan["name"])["sections"].get(twice, {})
+        if {k: v for k, v in sections[twice].items() if k != "disabled"} != {k: v for k, v in kept.items() if k != "disabled"}:
+            raise SystemExit("%s: the team changed %s, which makes room for the question list: look before dropping it" % (plan["name"], twice))
+        drop(twice)
+    if plan.get("faq") and FAQS.KEY in order:
+        drop(FAQS.KEY)
     # the second menu bar only pointed at the sections that are cards now
     for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
         drop(key)
     # a template holds 25 sections at most: one the team had already switched off makes room (it stays in the copy in theme-patches/before)
-    room = 2 if plan.get("grid") else 1
+    room = (2 if plan.get("grid") else 1) + (1 if plan.get("faq") else 0)
     while len(order) > 25 - room:
         off = [k for k in order if sections[k].get("disabled")]
         if not off:
@@ -594,7 +599,7 @@ def follow(data, plan, sample):
         sections[trust]["blocks"] = {k: b for k, b in sections[trust]["blocks"].items() if b["type"] == "feature_card"}
         sections[trust]["block_order"] = [k for k in sections[trust]["block_order"] if k in sections[trust]["blocks"]]
     for b in sections[trust]["blocks"].values():
-        words = {"correct": ("30-Day Returns.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."),
+        words = {"correct": ("30-Day Returns.", "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds."),
                  "safety": (PLANS.WARRANTY[kind][0] + ".", PLANS.WARRANTY[kind][1]),
                  "star": ("One Support. Real engineers. Real experience.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")}.get(b["settings"].get("icon"))
         if b["type"] == "feature_card" and words:
@@ -679,12 +684,18 @@ if __name__ == "__main__":
     ready = {}
     sample = load("%s/%s" % (src, SAMPLE))
     for name, plan in PAGES.items():
+        if plan:
+            plan["name"] = name
         data = load("%s/%s" % (src, name))
         if plan is None:  # a page that stays as it is
             ready[name] = data
             continue
         # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
         ours, theirs = [[d["sections"].get(k) for k in rebuilt(plan)] + [ours_in_main(d, plan)] for d in (load("%s/../theme-patches/%s" % (HERE, name)), data)]
+        # a template from before the question list (12-21) has none yet: nothing of the team's can be lost there
+        if plan.get("faq") and FAQS.KEY not in data["sections"]:
+            at = rebuilt(plan).index(FAQS.KEY)
+            ours[at] = None
         if any(theirs) and ours != theirs:
             raise SystemExit("%s: the cards, videos, spec list, promises, page menu or buy box points were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
         data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)

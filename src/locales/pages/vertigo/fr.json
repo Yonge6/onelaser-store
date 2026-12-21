@@ -340,7 +340,7 @@
  "Optical power sources: {0} months. Optical lens and reflective mirror: {1} month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions.": "Sources optiques : {0} mois. Lentille optique et miroir réfléchissant : {1} mois. La garantie prend effet à l’exécution de la commande. Consultez les conditions de garantie pour connaître la couverture et les exclusions.",
  "Returns": "Retours",
  "{0}-Day Returns": "Retours sous {0} jours",
- "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded.": "Retour hors défaut : {0} % de frais de restockage. Les frais de port aller et retour ne sont pas remboursés.",
+ "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines.": "Retour hors défaut : {0} % de frais de restockage. Les frais de port aller et retour ne sont pas remboursés. Pas de remboursement pour les machines louées ou financées.",
  "OneLaser knowledge base and U.S. support": "Base de connaissances OneLaser et assistance aux États-Unis",
  "Included Items": "Éléments inclus",
  "Power cable / USB cable": "Câble d’alimentation / câble USB",
@@ -355,7 +355,7 @@
  "USB drive / labels / stickers": "Clé USB / étiquettes / autocollants",
  "Confirm final bundle contents at checkout": "Vérifiez le contenu définitif du pack au paiement",
  "{0}-Day Returns.": "Retours sous {0} jours.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "Retour possible sous {0} jours après la livraison. Retours hors défaut : frais de restockage de {1} % ; l’expédition n’est pas remboursée.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "{0} jours après la livraison. Hors défaut : {1} % de frais de restockage, livraison non remboursée. Location ou financement : aucun remboursement.",
  "{0}-Year Limited Warranty.": "Garantie limitée de {0} an.",
  "Mechanical and electrical: {0} year. Laser source: {1} months. Lens and mirror: {2} month.": "Pièces mécaniques et électriques : {0} an. Source laser : {1} mois. Lentille et miroir : {2} mois.",
  "One Support. Real engineers. Real experience.": "Un service d’assistance unique. De vrais ingénieurs, avec une vraie expérience.",
@@ -627,5 +627,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "Nous n'avons pas pu confirmer l'ajout. Vérifiez votre panier avant de réessayer.",
  "We couldn't load your cart. Please try again.": "Nous n'avons pas pu charger votre panier. Veuillez réessayer.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Votre panier a changé, la liste a été mise à jour. Vérifiez-la et réessayez.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Rien n'a été ajouté. Réessayez avec moins d'accessoires. Hors des {0} États contigus ? Appelez le ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Rien n'a été ajouté. Réessayez avec moins d'accessoires. Hors des {0} États contigus ? Appelez le ({1}) {2}-{3}.",
+ ".": "."
 }

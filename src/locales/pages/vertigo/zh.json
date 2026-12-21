@@ -340,7 +340,7 @@
  "Optical power sources: {0} months. Optical lens and reflective mirror: {1} month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions.": "激光源保修 {0} 个月，光学透镜和反射镜保修 {1} 个月。保修期从订单履行之日起算，保障范围和除外条款请见保修政策。",
  "Returns": "退货",
  "{0}-Day Returns": "{0} 天退货",
- "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded.": "非质量问题退货收取 {0}% 重新入库费，往返运费均不退还。",
+ "Non-defect returns: {0}% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines.": "非质量问题退货收取 {0}% 重新入库费，往返运费均不退还。租赁或融资购买的机器不能退款。",
  "OneLaser knowledge base and U.S. support": "OneLaser 知识库和美国本土支持",
  "Included Items": "随附物品",
  "Power cable / USB cable": "电源线 / USB 线",
@@ -355,7 +355,7 @@
  "USB drive / labels / stickers": "U 盘 / 标签 / 贴纸",
  "Confirm final bundle contents at checkout": "结账时请确认套装最终包含的物品",
  "{0}-Day Returns.": "{0} 天退货。",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "签收后 {0} 天内可退货。非质量问题退货收取 {1}% 重新入库费，运费不退。",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "签收后 {0} 天内可退。非质量问题收 {1}% 重新入库费，运费不退。租赁或融资购买的机器不能退款。",
  "{0}-Year Limited Warranty.": "{0} 年有限质保。",
  "Mechanical and electrical: {0} year. Laser source: {1} months. Lens and mirror: {2} month.": "机械与电气部件保修 {0} 年，激光源保修 {1} 个月，透镜和反射镜保修 {2} 个月。",
  "One Support. Real engineers. Real experience.": "统一支持团队，工程师亲自解答，实操经验丰富。",
@@ -627,5 +627,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "没能确认是否加入成功，请先查看购物车再试。",
  "We couldn't load your cart. Please try again.": "购物车没有加载出来，请再试一次。",
  "Your cart changed, so we updated this list. Please check it and try again.": "购物车有变动，清单已更新，请核对后再试。",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
+ ".": "。"
 }

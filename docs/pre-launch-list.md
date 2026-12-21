@@ -235,8 +235,9 @@
   - `scripts/check-launch.mjs` 只看用没用新模板，不看搜索、全部分类、404 的正文是否为空；`scripts/check-team-pages.mjs` 缺一份修改前的样本。
   - 配件是否适配要按规格判断：反射镜支架的 "X Series Only" 规格选了 Hydra Gen1 仍显示适配；PiBurn OMNI 底部对比区和上方提示不一致；激光管选了机型没有提示该买 C100 / C130 / C150 哪一款（`VERSION_FOR`，`src/data/supplies.js`）。
   - 搜索命中 Hydra 13 Pro 时，切割评分仍按 Hybrid 算（`src/pages/Collection.jsx`）。
+- 退货：机器页的保障卡和问答都补了政策里的例外"租赁或融资购买的机器不能退款"（XT 页没动）。
 - 机器页问答（2026-12-21，`scripts/pdp-faq.py`）要团队确认：
   - 70W 能切多厚：正式店的 Hydra 70W 落地页模板写着"12 mm 亚克力、10 mm 木板一次切透"（现在没有商品用这个页面）。Hydra Gen2 能不能这么写？确认前没写数字。
   - Cobra 随不随机带排风扇：说明书的装箱清单里有，规格表写 Optional，页面写"不含"。确认前问答里没提。
-  - Hydra Gen2 供电：说明书写 110V（出厂定制），规格表写 110V / 220V。问答用了正式店的原话"110-120V、15 安断路器"。
+  - Hydra 供电：说明书写 110V（出厂定制），规格表写 110V / 220V。正式店的机器页写"普通插座、15 安断路器就行"，正式店的文章（`/blogs/topic/best-home-laser-engraving-machine`）却写 Hydra 是 20 安插头、长期用要单独拉一路 20 安。Gen2 的问答按文章写，并请顾客到货前确认；Hydra 9 / 16 第一代页面保留团队原文"15 安"，请工程师给出每个型号的准确说法。
   - Cobra 的激光管保不保：保修政策只写了机械和电气 1 年、镜片不保，没提激光管。

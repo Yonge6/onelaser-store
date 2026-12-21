@@ -463,7 +463,7 @@
  "Air assist",
  "Built-in solenoid",
  "{0}-Day Returns.",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.",
  "{0}/{1}/{2}-Year Limited Warranty.",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.",
  "One Support. Real engineers. Real experience.",
@@ -672,5 +672,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.",
  "We couldn't load your cart. Please try again.",
  "Your cart changed, so we updated this list. Please check it and try again.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
+ "."
 ]

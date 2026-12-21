@@ -870,7 +870,7 @@
  "{0} in": "{0}インチ",
  "Lid interlock / heat alarm": "上ぶたのインターロック / 過熱警報",
  "Top-cover camera / RedDot™": "上ぶたのカメラ / RedDot™",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "お届けから {0} 日以内に返品できます。破損・不良以外の返品は {1}% の再入庫手数料がかかり、送料は返金されません。",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "お届けから{0}日以内。破損・不良以外は{1}%の再入庫手数料、送料は返金なし。リース・ファイナンス購入は返金不可。",
  "{0}/{1}/{2}-Year Limited Warranty.": "{0}/{1}/{2}年の限定保証。",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "機械部品：{0}年。電気部品：{1}年。光学部品とレーザー源：{2}年。",
  "Talk to U.S.-based engineers who have built, tuned and repaired these machines.": "このマシンを組み立て、調整し、修理してきた米国拠点のエンジニアに相談できます。",

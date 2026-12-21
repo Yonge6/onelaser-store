@@ -463,7 +463,7 @@
  "Air assist": "エアアシスト",
  "Built-in solenoid": "電磁弁内蔵",
  "{0}-Day Returns.": "{0}日間の返品。",
- "Return it within {0} days of delivery. Non-defect returns: {1}% restocking fee; shipping isn't refunded.": "お届けから {0} 日以内に返品できます。破損・不良以外の返品は {1}% の再入庫手数料がかかり、送料は返金されません。",
+ "{0} days from delivery. Non-defect: {1}% restocking fee, no shipping refund. Leased or financed: no refunds.": "お届けから{0}日以内。破損・不良以外は{1}%の再入庫手数料、送料は返金なし。リース・ファイナンス購入は返金不可。",
  "{0}/{1}/{2}-Year Limited Warranty.": "{0}/{1}/{2}年の限定保証。",
  "Mechanical parts: {0} years. Electrical: {1} years. Optics and laser source: {2} year.": "機械部品：{0}年。電気部品：{1}年。光学部品とレーザー源：{2}年。",
  "One Support. Real engineers. Real experience.": "ひとつのサポート窓口。現場経験を持つエンジニア。",
@@ -481,13 +481,13 @@
  "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "例えば、厚さ⅛ inのアクリルをカットする場合、Hydra {0}のガラス管では約{1} mm/s、Hydra {2}では{3} mm/s以上でカットできます。",
  "Can I engrave on metal with Hydra?": "Hydraで金属に彫刻できますか？",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "現在、Hydraでは表面処理のない金属に直接彫刻できません。塗装、アルマイト処理、コーティングを施した金属には彫刻できます。コーティングや表面処理により、その下の金属にレーザーで効果的にマーキングできるので、細かな",
- "laser engraving projects": "レーザー彫刻に適しています。",
+ "laser engraving projects": "レーザー彫刻に適しています",
  "Can I engrave cups with Hydra?": "Hydraでカップに彫刻できますか？",
  "Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a {0}-pin aviation-style plug to effortlessly": "はい、もちろんです！Hydraにはロータリーアタッチメント用の接続口があります。ロータリーに{0}ピンの航空用プラグが付いていることをご確認ください。これで",
  "engrave cylindrical objects": "円筒形のものに手軽に彫刻できます。",
  "such as cups.": "カップなどがその例です。",
  "Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality": "プロのヒント：特におすすめなのはPiBurnロータリーです。信頼できる米国企業の優れた製品で、このメーカーの専門は高品質な",
- "rotary attachments": "ロータリーアタッチメントです。",
+ "rotary attachments": "ロータリーアタッチメントです",
  "Does the Hydra come with a built-in solenoid?": "Hydraに電磁弁は内蔵されていますか？",
  "Yes, the Hydra comes with a built-in solenoid, allowing automatic control of the air assist system for improved laser cutting and engraving efficiency.": "はい。Hydraは電磁弁を内蔵し、エアアシストを自動制御することでレーザーカットと彫刻の効率を高めます。",
  "The solenoid is a crucial component in laser machines for controlling the air assist system. Its function not only enhances the efficiency and quality of cutting and engraving but also optimizes the workflow through automated control.": "電磁弁は、レーザー加工機のエアアシストを制御する重要な部品です。カットや彫刻の効率と品質を高め、自動制御で作業工程も最適化します。",
@@ -672,5 +672,6 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "追加できたか確認できませんでした。もう一度試す前にカートをご確認ください。",
  "We couldn't load your cart. Please try again.": "カートを読み込めませんでした。もう一度お試しください。",
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
+ ".": "。"
 }
