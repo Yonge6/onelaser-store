@@ -1851,7 +1851,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 /* the beds of one row are drawn to one scale: the outline is the largest of them */
 .cm-entry-bed { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .cm-entry-bed svg { flex: none; overflow: visible; }
-.cm-entry-bed .all { fill: #e8f6fe; stroke: #c7c7cc; stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.cm-entry-bed .all { fill: #e8f6fe; stroke: #38bdf8; stroke-width: 1; vector-effect: non-scaling-stroke; } /* a solid blue line (the user, 12-21) */
 .cm-entry-bed .own { fill: #38bdf8; }
 .cm-entry-bed > span { display: grid; min-width: 0; }
 .cm-entry-bed small { font-size: 12px; line-height: 16px; color: #6e6e73; }
