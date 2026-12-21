@@ -3,5 +3,7 @@
   (prices in cents).
   @param {product} p
   @param {string} kind - machine, accessory or material
+  Nothing for a refurbished machine: it is bought only on its own page (sections/os26-refurb-item.liquid), never with a
+  one-tap Add from a listing, a search or the assistant.
 {% enddoc %}
-{{ p.handle | json }}:{t:{{ p.title | json }},a:{{ p.available | json }},k:{{ kind | json }},i:{% if p.featured_image %}{{ p.featured_image | image_url: width: 800 | json }}{% else %}null{% endif %},v:[{%- for v in p.variants -%}[{{ v.id }},{{ v.title | json }},{{ v.price }},{{ v.compare_at_price | default: 0 }},{{ v.available | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]},
+{%- unless p.type == 'Refurbished machine' -%}{{ p.handle | json }}:{t:{{ p.title | json }},a:{{ p.available | json }},k:{{ kind | json }},i:{% if p.featured_image %}{{ p.featured_image | image_url: width: 800 | json }}{% else %}null{% endif %},v:[{%- for v in p.variants -%}[{{ v.id }},{{ v.title | json }},{{ v.price }},{{ v.compare_at_price | default: 0 }},{{ v.available | json }}]{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]},{%- endunless -%}

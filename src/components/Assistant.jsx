@@ -239,13 +239,24 @@ function productReply(s, p) {
   return null;
 }
 
-/** Preset replies. Returns { text, cards?, links?, chips? }. */
-function reply(raw, product) {
-  const s = raw.toLowerCase();
-  /* Refurbished machines have their own terms: never the new machines' warranty or the 30-day returns. On their pages
-     (template os26-refurb) every such question is about them; elsewhere the question has to name them. */
-  if (has(s, ["refurb"]) || (shopData().view === "os26-refurb" && has(s, ["return", "refund", "exchange", "warranty", "guarantee"])))
-    return { text: ["Refurbished machines are final sale: they can't be returned or exchanged.", "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page."], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: [], next: ["Talk to a person"] };
+const SHIPPING = "Machines ship by freight: the rate and delivery date are confirmed after we review your address. For other items, shipping is calculated at checkout.";
+const REFURB_TERMS = ["Refurbished machines are final sale: they can't be returned or exchanged.", "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page."];
+const TERMS = ["return", "refund", "exchange", "warranty", "guarantee"], DELIVERY = ["ship", "deliver"];
+
+/** Preset replies. Returns { text, cards?, links?, chips? }.
+    Refurbished machines have their own terms: never the new machines' warranty or the 30-day returns.
+    - A question that names them, or any on their own pages (template os26-refurb): only their terms, and the shipping
+      line without the new machines' returns and warranty that the general answer adds.
+    - One in the cart (snippets/os26-data.liquid): their terms come first, the usual answer about everything else after. */
+export function reply(raw, product) {
+  const s = raw.toLowerCase(), d = shopData();
+  const named = has(s, ["refurb"]), own = named || d.view === "os26-refurb", terms = has(s, TERMS), delivery = has(s, DELIVERY);
+  if (own && (named || terms || delivery))
+    return { text: [...(terms || !delivery ? REFURB_TERMS : []), ...(delivery ? [SHIPPING] : [])], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: [], next: ["Talk to a person"] };
+  const a = usualReply(s, product);
+  return d.cart?.refurb && (terms || delivery) ? { ...a, text: [...REFURB_TERMS, ...[].concat(a.text)] } : a;
+}
+function usualReply(s, product) {
   if (!product && has(s, ["need a chiller", "chiller"]) && has(s, ["need", "do i"])) return { text: "Only for Cobra and Hydra Hybrid: their glass tubes are water-cooled. XRF, VertiGo, Hydra 7 Gen2 and Hydra Pro use air-cooled RF lasers, so they need no chiller.", cards: products.filter((p) => p.category === "cooling"), src: ["Product specs"], next: ["Which accessories fit?", "Talk to a person"] };
   if (product) {
     const hit = lookup(s, quickAnswers(product).map(([q, ans]) => [q, typeof ans === "string" ? ans : { ...ans }]));
@@ -264,7 +275,7 @@ function reply(raw, product) {
   if (has(s, ["financ", "monthly", "per month", "pay over", "installment", "loan", "lease", "afford"]))
     return { text: ["Yes. You can pay over time with Shop Pay Installments, Affirm or ClickLease, subject to approval.", "Buying for a business? Loans can start at $0 down, with terms up to 60 months."], links: [["Estimate my monthly payment", "/pages/financing"]], src: ["OneLaser financing page"], next: ["Which laser fits me?", SALE.ask] };
   if (has(s, ["ship", "deliver", "return", "refund", "warranty", "guarantee"]))
-    return { text: ((x) => (has(s, ["ship", "deliver"]) ? [x[2], x[1], x[0]] : has(s, ["return", "refund"]) ? [x[1], x[0], x[2]] : x))([faq("What warranty"), faq("Can I return"), "Machines ship by freight: the rate and delivery date are confirmed after we review your address. For other items, shipping is calculated at checkout."]), links: [["Read the warranty policy", "https://www.1laser.com/pages/warranty-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+    return { text: ((x) => (has(s, ["ship", "deliver"]) ? [x[2], x[1], x[0]] : has(s, ["return", "refund"]) ? [x[1], x[0], x[2]] : x))([faq("What warranty"), faq("Can I return"), SHIPPING]), links: [["Read the warranty policy", "https://www.1laser.com/pages/warranty-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
   if (has(s, ["review", "owners say", "customers say", "rating", "reliable", "worth it"])) return { ...reviewsReply(null), next: ["Which laser fits me?", SALE.ask] };
   if (has(s, ["software", "lightburn", "mac", "windows"]))
     return { text: faq("Which software"), cards: list(["lightburn-software-pro-license-key"]) };

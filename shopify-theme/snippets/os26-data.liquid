@@ -36,6 +36,12 @@
 {%- if request.page_type == 'product' and product.type == 'Refurbished machine' and template.suffix != 'os26-refurb' -%}
 <style>#MainContent{visibility:hidden}</style><script>location.replace({{ product.url | append: '?view=os26-refurb' | json }})</script>
 {%- endif -%}
+{%- comment -%} The same for their list: the general listing page has one-tap Add buttons and says nothing about final sale {%- endcomment -%}
+{%- if request.page_type == 'collection' and collection.handle == 'refurbished' and template.suffix != 'os26-refurb' -%}
+<style>#MainContent{visibility:hidden}</style><script>location.replace({{ collection.url | append: '?view=os26-refurb' | json }})</script>
+{%- endif -%}
+{%- assign os26_cart_refurb = false -%}
+{%- for i in cart.items -%}{%- if i.product.type == 'Refurbished machine' -%}{%- assign os26_cart_refurb = true -%}{%- endif -%}{%- endfor -%}
 {%- comment -%} Refurbished machines: the menu link shows only while one can be bought. A draft theme always shows it; with
   nothing to list yet it leads to the sample page (src/shopify/entry.jsx). {%- endcomment -%}
 {%- assign os26_refurb = 'none' -%}
@@ -55,7 +61,7 @@ window.__OS26__ = {
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
   currency: {{ cart.currency.iso_code | json }},
-  cart: { count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
+  cart: { refurb: {{ os26_cart_refurb | json }}, count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
   live: {
     {%- for os26_set in os26_sets -%}
       {%- assign os26_pair = os26_set | split: ':' -%}

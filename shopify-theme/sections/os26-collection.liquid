@@ -17,6 +17,7 @@
   <h1 class="il-sr">{{ collection.title }}</h1>
   <div class="il-body"><div class="il-main"><div class="il-grid">
     {%- for p in collection.products -%}
+      {%- if p.type == 'Refurbished machine' -%}{%- continue -%}{%- endif -%}
       <article class="il-card">
         <a href="{{ p.url }}" class="il-card-media" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="{{ 500 | divided_by: p.featured_image.aspect_ratio | round }}">{% endif %}</a>
         <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
