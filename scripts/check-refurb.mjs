@@ -41,15 +41,15 @@ need(/product\.type == 'Refurbished machine' and template\.suffix != 'os26-refur
   const NEW = /30 days|30-day|3-year|3 years/i, FINAL = /final sale/i;
   const page = { view: "os26-refurb" }, only = { cart: { refurb: "only" } }, mixed = { cart: { refurb: "mixed" } };
   for (const q of ["How much is shipping?", "When will it be delivered?", "Can I return this machine?", "Shipping and returns", "What warranty do I get?", "What warranties are included?", "Can I get a refund or exchange?",
-    "What is your policy on sending it back?", "Can I ship it back?", "Money back?", "What if I don't like it?", "Is it covered if it breaks?", "这台能退吗", "质保多久"]) {
+    "What is your policy on sending it back?", "Can I ship it back?", "Money back?", "What if I don't like it?", "Is it covered if it breaks?", "这台能退吗", "翻新机可以退吗，运费谁出？", "质保多久"]) {
     const a = ask(q, page), o = ask(q, only), m = ask(q, mixed), u = ask(q, {});
     for (const [where, x] of [["on a refurbished page", a], ["with only a refurbished machine in the cart", o]]) {
       need(!NEW.test(x), `assistant ${where}, "${q}": promises the new machines' terms ("${x}")`);
       if (/shipping|deliver/i.test(q)) need(/freight/.test(x), `assistant ${where}, "${q}": does not answer about shipping ("${x}")`);
       if (/return|warrant|refund|back|退|质保/i.test(q)) need(FINAL.test(x), `assistant ${where}, "${q}": does not say final sale ("${x}")`);
     }
-    if (NEW.test(m)) need(FINAL.test(m) && /everything else/.test(m) && m.search(FINAL) < m.search(/everything else/) && m.search(/everything else/) < m.search(NEW), `assistant with a mixed cart, "${q}": refurbished terms first, the rest marked as being for everything else ("${m}")`);
-    need(!FINAL.test(u), `assistant without any refurbished machine, "${q}": must answer as usual ("${u}")`);
+    if (NEW.test(m)) need(FINAL.test(m) && /For new machines:/.test(m) && m.search(FINAL) < m.search(/For new machines:/) && m.search(/For new machines:/) < m.search(NEW), `assistant with a mixed cart, "${q}": refurbished terms first, the usual ones marked as being for new machines ("${m}")`);
+    if (!q.includes("翻新")) need(!FINAL.test(u), `assistant without any refurbished machine, "${q}": must answer as usual ("${u}")`);
   }
   need(FINAL.test(ask("Can I return a refurbished machine?", {})) && FINAL.test(ask("Can I ship a refurbished machine back?", {})), "assistant: a question that names refurbished machines must get their terms on any page");
 }

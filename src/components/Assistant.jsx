@@ -113,7 +113,7 @@ const WORDS = [
   [/分期|月供|贷款|付款方式|financ|mensual|cuota|mensualité|crédit|finanzier|raten|monatlich|分割|ローン|月々/i, " monthly "],
   [/保修|质保|garant|保証/i, " warranty "],
   [/翻新|reacondicionad|reconditionn|generalüberholt|整備済/i, " refurb "],
-  [/退货|退款|能退|可退|想退|要退|换货|devoluc|retour|rückgabe|返品/i, " return "],
+  [/退货|退款|能退|可退|可以退|想退|要退|退吗|退不退|换货|devoluc|retour|rückgabe|返品/i, " return "],
   [/运费|配送|发货|物流|envío|livraison|versand|lieferung|配送|送料/i, " ship "],
   [/人工|客服|专家|电话|真人|humano|persona|experto|humain|conseiller|mensch|berater|担当者|オペレーター|電話|専門/i, " human "],
   [/评价|口碑|评论|reseña|opinion|avis|bewertung|レビュー|評価|口コミ/i, " review "],
@@ -241,7 +241,7 @@ function productReply(s, p) {
 
 const SHIPPING = "Machines ship by freight: the rate and delivery date are confirmed after we review your address. For other items, shipping is calculated at checkout.";
 const REFURB_TERMS = ["Refurbished machines are final sale: they can't be returned or exchanged.", "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page."];
-const ALL_ELSE = "For everything else we sell:";
+const FOR_NEW = "For new machines:"; // the usual answers are about machines: software and training are final sale too
 /* What a question about returns or warranty looks like, and what an answer with the new machines' terms looks like. */
 const TERMS = /return|refund|exchange|warrant|guarant|money back|\b(send|sending|ship|shipping|take|taking|give|giving|bring|bringing)\b.{0,40}\bback\b/;
 const NEW_TERMS = /30[- ]days?\b|\breturns?\b|refund|warrant|\d[- ]years?\b/i;
@@ -252,7 +252,7 @@ const plain = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(p
     is checked (NEW_TERMS), not only the question, so an unusual wording cannot get a new machine's promise through.
     - About a refurbished machine (it is named, the page is theirs, or the cart holds nothing else and no other product is
       being looked at): their terms only.
-    - Refurbished and other things in play: their terms first, then the usual answer, marked as being for the rest.
+    - Refurbished and other things in play: their terms first, then the usual answer, marked as being for new machines.
     What the cart holds ("only", "mixed" or "") comes from snippets/os26-data.liquid and is kept fresh by shopify/cart.js. */
 export function reply(raw, product) {
   const s = raw.toLowerCase(), d = shopData(), cart = d.cart?.refurb || "";
@@ -263,7 +263,7 @@ export function reply(raw, product) {
   const otherNamed = has(s, ["new machine", "xrf", "cobra", "hydra", "vertigo"]);
   if (named || d.view === "os26-refurb" || (cart === "only" && !product && !otherNamed))
     return { text: [...(terms || !delivery ? REFURB_TERMS : []), ...(has(s, ["ship", "deliver"]) ? [SHIPPING] : [])], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: [], next: ["Talk to a person"] };
-  return cart ? { ...a, text: [...REFURB_TERMS, ALL_ELSE, ...[].concat(a.text)] } : a;
+  return cart ? { ...a, text: [...REFURB_TERMS, FOR_NEW, ...[].concat(a.text)] } : a;
 }
 function usualReply(s, product) {
   if (!product && has(s, ["need a chiller", "chiller"]) && has(s, ["need", "do i"])) return { text: "Only for Cobra and Hydra Hybrid: their glass tubes are water-cooled. XRF, VertiGo, Hydra 7 Gen2 and Hydra Pro use air-cooled RF lasers, so they need no chiller.", cards: products.filter((p) => p.category === "cooling"), src: ["Product specs"], next: ["Which accessories fit?", "Talk to a person"] };
