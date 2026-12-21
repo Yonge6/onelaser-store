@@ -16,7 +16,7 @@ const js = readFileSync("src/shopify/pdp.js", "utf8");
 const at = js.indexOf("/* <cart-math>"), end = js.indexOf("/* </cart-math> */");
 if (at < 0 || end < at) fails.push('src/shopify/pdp.js has no "<cart-math>" block (pickVariant): keep it there, where it can be run on its own');
 else {
-  const { pickVariant, toAdd, buyOnce, answerOf, heldFrom } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf, heldFrom };")();
+  const { pickVariant, toAdd, buyOnce, answerOf, heldFrom, coolerCost } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf, heldFrom, coolerCost };")();
   const V = [
     { id: 1, options: ["Hydra 13 Pro - 70W RF"] },
     { id: 2, options: ["Hydra 13 Hybrid - 38W RF + 130W DC"] },
@@ -62,9 +62,16 @@ else {
   same(toAdd(H16, heldFrom([{ variant_id: 5, quantity: 2, handle: "cobra-10-100w-co2-laser-engraver-cutter" }, { ...COOLER, quantity: 3 }], 22, 16)), [{ id: 16, quantity: 1 }], "two Cobras and three chillers: one is free");
   same(toAdd(H16, heldFrom([{ variant_id: 77, quantity: 1, handle: "cw-5200-industrial-water-chiller" }], 22, 16)), [{ id: 16, quantity: 1 }], "a CW-5200 in the cart cools this machine: no second chiller");
   same(toAdd(H16, heldFrom([{ variant_id: 16, quantity: 1, handle: "hydra-16-gen-2-x", variant_title: "Hybrid" }, COOLER], 22, 16)), [], "this machine and its chiller in the cart already");
+  // gpt-review 12-21 (blocked): a chiller in the cart is counted at its own price, a missing one at the store's
+  const CW = { variant_id: 77, quantity: 1, handle: "cw-5200-industrial-water-chiller", final_price: 55900 }, COBRA = { variant_id: 5, quantity: 1, handle: "cobra-10-100w-co2-laser-engraver-cutter" };
+  same(coolerCost([CW], 22, 8, 1, 699), 559, "a CW-5200 in the cart: its price, not a new chiller's");
+  same(coolerCost([CW], 22, 8, 2, 699), 1258, "two machines, one CW-5200 in the cart: one of each price");
+  same(coolerCost([COBRA, CW], 22, 8, 1, 699), 699, "the CW-5200 in the cart cools the Cobra there: this machine needs a new one");
+  same(coolerCost([], 22, 8, 1, 699), 699, "an empty cart: the store's price");
   same(toAdd([HYDRA], { 11: 5 }), [], "more in the cart than asked for: nothing to add, nothing taken away");
   same([[200, { items: [] }], [200, { status: 422, errors: "x" }], [422, { status: 422 }], [503, null], [200, null]].map(([a, b]) => answerOf(a, b)), ["ok", "refused", "refused", "unknown", "unknown"], "what the store's answers mean");
 }
+if (!/const cooling = !c\.hybrid \|\|/.test(js) || !/usd\(c\.sum - c\.chiller \+ cooling \+/.test(js)) fails.push("src/shopify/pdp.js: the list's subtotal counts the chiller by coolerCost (what the cart holds at its own price)");
 // one way in: a single request, in a single place, from the one button; extras start unticked
 const sends = js.match(/cart\/add/g).length - (js.match(/form\[action\*="\/cart\/add"\]/g) || []).length;
 if (sends !== 1) fails.push(`src/shopify/pdp.js names cart/add ${sends} times outside the page's form: the needs list sends one request, in addAll`);

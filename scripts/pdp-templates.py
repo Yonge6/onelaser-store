@@ -500,6 +500,21 @@ SAMPLE = "product.hydra-9-gen2-new202610.json"  # new sections take their looks 
 NOTE = "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery."
 
 
+def rebuilt(plan):
+    """Sections written anew from the plan at every run: an edit made to them in the theme editor would be lost, so the
+    script stops when the draft's copy differs from ours (gpt-review 12-21, blocked: only "videos" was looked at)."""
+    keys = ["os26_highlights", "os26_more", *plan.get("videos", {}), *plan.get("reels", {})]
+    if plan.get("flow"):
+        keys += [plan["trust"][0], plan["specs"], *(k for k in plan["flow"] if k.startswith("sticky_tab_nav") or k.endswith("_os26"))]
+    return list(dict.fromkeys(keys))
+
+
+def ours_in_main(data, plan):
+    """The same for our parts of the buy box: the four points and the four lines under the pictures."""
+    main = data["sections"]["main"]
+    return [main["blocks"].get("os26_points"), {k: main["settings"].get(k) for k in plan.get("tiles") or {}}] if "os26_points" in main["blocks"] else None
+
+
 def follow(data, plan, sample):
     """Another machine's page after the Hydra Gen2 one (docs/machine-page-sample.md). plan["flow"] is the page from top to
     bottom; every other section must be one a card opens, switched off, or in plan["drop"]. A dropped section stays in the
@@ -633,9 +648,9 @@ if __name__ == "__main__":
             ready[name] = data
             continue
         # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
-        ours, theirs = [[d["sections"].get(k) for k in ["os26_highlights", "os26_more"] + list(plan.get("videos", {}))] for d in (load("%s/../theme-patches/%s" % (HERE, name)), data)]
+        ours, theirs = [[d["sections"].get(k) for k in rebuilt(plan)] + [ours_in_main(d, plan)] for d in (load("%s/../theme-patches/%s" % (HERE, name)), data)]
         if any(theirs) and ours != theirs:
-            raise SystemExit("%s: the cards or the videos were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
+            raise SystemExit("%s: the cards, videos, spec list, promises, page menu or buy box points were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
         data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
         ready[name] = data

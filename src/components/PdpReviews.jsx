@@ -10,6 +10,7 @@ import { t, tf } from "../i18n.js";
    series have no reviews of their own yet, so their pages show the store's. Mounted by src/shopify/entry.jsx into #os26-revs, styled like the home page
    (scripts/scope-chrome-css.mjs PLACES). */
 export default function PdpReviews({ name, series, list = false }) {
-  if (series) return <><OwnerReviews series={series} />{list && <p className="os26-revs-all"><button type="button" data-os26-judge="">{t("See every review or write your own")}</button></p>}</>;
-  return <OwnerReviews note={tf("The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.", { name })} />;
+  const all = list && <p className="os26-revs-all"><button type="button" data-os26-judge="">{t("See every review or write your own")}</button></p>;
+  if (series) return <><OwnerReviews series={series} />{all}</>;
+  return <><OwnerReviews note={tf("The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.", { name })} />{all}</>;
 }

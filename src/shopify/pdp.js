@@ -444,6 +444,14 @@
     if (chillerId) held[chillerId] = Math.max(0, coolers - others);
     return held;
   };
+  /* coolerCost: what the chillers for this purchase come to. Those in the cart already keep the price they are in the cart
+     with (the cart's other glass machines take theirs first); only the missing ones are counted at the store's price
+     (gpt-review 12-21, blocked: a cheaper CW-5200 in the cart was counted as a new OneLaser chiller). */
+  const coolerCost = (items, chillerId, machineId, need, price) => {
+    const units = (items || []).filter((i) => i.variant_id === chillerId || i.handle === "cw-5200-industrial-water-chiller").flatMap((i) => Array(i.quantity).fill((i.final_price ?? i.price ?? price * 100) / 100));
+    const free = units.slice(units.length - Math.min(units.length, heldFrom(items, chillerId, machineId)[chillerId] || 0)).slice(0, need);
+    return free.reduce((n, x) => n + x, 0) + (need - free.length) * price;
+  };
   const toAdd = (want, held) => want.map((w) => ({ ...w, quantity: w.quantity - (held[w.id] || 0) })).filter((w) => w.quantity > 0);
   const buyOnce = async (want, drawnWith, io) => {
     const held = await io.cart();
@@ -610,6 +618,7 @@
     const heldIn = (list) => heldFrom(list, chillerInfo?.id, c.id);
     const held = heldIn(items);
     const inCart = (id, n) => (held[id] || 0) >= n;
+    const cooling = !c.hybrid || c.chiller == null || !chillerInfo?.id ? c.chiller : coolerCost(items, chillerInfo.id, c.id, c.qty, c.chiller / c.qty);
     const part = (info) => info?.id && { id: info.id, quantity: 1, each: info.price };
     const machine = { id: c.id, quantity: c.qty };
     const chiller = c.hybrid && chillerInfo?.id ? { id: chillerInfo.id, quantity: c.qty } : null;
@@ -619,7 +628,7 @@
     const rows = [
       [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required", machinePic(), machine],
       c.hybrid
-        ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required", chillerInfo?.pic || COOL, chiller]
+        ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", cooling != null ? usd(cooling) : "", "Required", chillerInfo?.pic || COOL, chiller]
         : ["Cooling", needs.cool || "The RF tube is air-cooled. Nothing to add.", "$0", "Built in", COOL],
       ["Ventilation", ...needs.vent, AIR],
       ["Indoor filtration", "Can't vent outdoors? The " + FILTER_NAME[PARTS_OF.filter] + " filters fumes indoors.", filter ? usd(filter.price) : "", "Optional", filter?.pic || AIR, part(filter)],
@@ -686,7 +695,7 @@
     const total = () => {
       if (!c.ready) return;
       sum.querySelector("span").textContent = c.freight == null ? "Subtotal before freight (selected items)" : "Subtotal (selected items + freight)";
-      sum.querySelector("b").textContent = usd(c.sum + chosen().reduce((n, x) => n + x.buy.each, 0));
+      sum.querySelector("b").textContent = usd(c.sum - c.chiller + cooling + chosen().reduce((n, x) => n + x.buy.each, 0));
     };
     if (c.ready) total();
     else { // a required price did not load: no total rather than a short one, and nothing to buy here
@@ -1297,6 +1306,11 @@
     settle();
     for (const ms of [600, 1500, 3500]) setTimeout(settle, ms); // the preorder app draws its button late
   }
+
+  // an old link to the reviews ("#judgeme_product_reviews") leads to the block that shows them now
+  const toReviews = () => { if (location.hash === "#judgeme_product_reviews" && document.documentElement.classList.contains("os26-revs-on")) document.getElementById("os26-revs")?.scrollIntoView({ block: "start" }); };
+  window.addEventListener("hashchange", toReviews);
+  afterLoad(toReviews);
 
   // a link to a card's part ("#Speed & Motion") opens it on arrival: last, once everything a popup uses is there
   hashCard(location.hash);
