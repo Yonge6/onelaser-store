@@ -11,6 +11,7 @@ need(form > 0 && guard > 0 && !item.slice(guard, form).includes("endif"), "os26-
 need(final > 0 && final < form, "os26-refurb-item: the final-sale line must stand above the buy button");
 need(/if rf_todo != blank -%}\s*\{%- continue/.test(list) && /unless p\.available -%}\s*\{%- continue/.test(list), "os26-refurb: sold and unfinished machines must be left out of the list");
 need(/if rf_n == 0 and rf_draft/.test(list) && /if theme\.role != 'main' -%}\{%- assign rf_draft = true/.test(list), "os26-refurb: sample machines may be printed only when theme.role is not 'main'");
+need(/if theme\.role != 'main' and product\.type != 'Refurbished machine'[^%]*-%}\s*\{%- assign rf_sample = section/.test(item), "os26-refurb-item: the sample may be shown only when theme.role is not 'main'");
 need(/os26-refurb-check/.test(data) && /os26_refurb == 'none'[^]*display:none/.test(data), "os26-data: the menu link must stay hidden while no refurbished machine can be bought");
 for (const w of ["price{%", "serial number", "condition", "warranty length", "below the new machine", "stock of exactly 1"]) need(todo.includes(w), `os26-refurb-check: no longer checks "${w.replace("{%", "")}"`);
 for (const [f, s] of [["os26-refurb", list], ["os26-refurb-item", item]]) {

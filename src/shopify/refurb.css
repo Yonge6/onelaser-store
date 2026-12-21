@@ -39,7 +39,7 @@
 .rf-terms { display: grid; gap: 4px; margin: 24px 0 16px; padding: 16px; border-radius: var(--radius); background: var(--page); }
 .rf-terms b { font-weight: 600; }
 .rf-add { width: 100%; height: 56px; border-radius: 999px; background: #ed6b1a; color: #fff; font-size: 16px; line-height: 24px; font-weight: 700; }
-.rf-add:hover { background: #d65c10; }
+.rf-add:hover { background: #d65c10; } .rf-add:disabled { background: #ed6b1a; opacity: .45; cursor: not-allowed; }
 .rf-wait { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
 .rf-note { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .rf-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }

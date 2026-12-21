@@ -4,6 +4,8 @@
   - The final-sale line stands right above the button, so nobody buys without having seen it.
   - No button while something is missing (snippets/os26-refurb-check.liquid) or once the machine is sold.
   - A picture whose alt text starts with "Model photo" is labelled as such: it is not this machine.
+  - Sample (block, draft theme only): opened on any other product with ?view=os26-refurb, it shows the block's machine
+    with a dead button, because Shopify cannot preview an unpublished product in a draft theme.
   - "As is" is not used: the machine comes with a written warranty.
 {% endcomment %}
 {%- assign rf = product.metafields.refurb -%}
@@ -11,25 +13,38 @@
 {%- assign rf_days = rf.warranty_days.value -%}
 {%- capture rf_todo -%}{%- render 'os26-refurb-check', p: product -%}{%- endcapture -%}
 {%- assign rf_todo = rf_todo | strip -%}
+{%- assign rf_title = product.title -%}{%- assign rf_serial = rf.serial.value -%}{%- assign rf_condition = rf.condition.value -%}
+{%- assign rf_work = rf.work_done.value -%}{%- assign rf_included = rf.included.value -%}{%- assign rf_about = product.description -%}
+{%- assign rf_sample = false -%}
+{%- if theme.role != 'main' and product.type != 'Refurbished machine' and section.blocks.size > 0 -%}
+  {%- assign rf_sample = section.blocks.first.settings -%}
+  {%- assign rf_title = rf_sample.name -%}{%- assign rf_serial = rf_sample.serial -%}{%- assign rf_condition = rf_sample.condition -%}
+  {%- assign rf_work = rf_sample.work_done | newline_to_br | split: '<br />' -%}{%- assign rf_included = rf_sample.included | newline_to_br | split: '<br />' -%}{%- assign rf_about = rf_sample.about | escape -%}
+{%- endif -%}
 {%- assign rf_new = false -%}
-{%- if rf.new_handle.value != blank -%}{%- assign rf_new = all_products[rf.new_handle.value] -%}{%- endif -%}
+{%- assign rf_new_handle = rf_sample.new_handle | default: rf.new_handle.value -%}
+{%- if rf_new_handle != blank -%}{%- assign rf_new = all_products[rf_new_handle] -%}{%- endif -%}
 <div class="rf container">
-  <nav class="ob-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/collections/refurbished">Refurbished</a> › <span aria-current="page">{{ product.title | escape }}</span></nav>
+  <nav class="ob-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/collections/refurbished">Refurbished</a> › <span aria-current="page">{{ rf_title | escape }}</span></nav>
   <div class="rf-item">
     <div class="rf-photos" tabindex="0" role="group" aria-label="Photos">
+      {%- if rf_sample -%}
+        <figure><img src="{{ rf_sample.picture | escape }}" alt="" fetchpriority="high"><figcaption>Stock photo of this model, not this exact machine</figcaption></figure>
+      {%- else -%}
       {%- for im in product.images -%}
         <figure id="rf-photo-{{ forloop.index }}">
           <img src="{{ im | image_url: width: 1400 }}" alt="{{ im.alt | default: product.title | escape }}" width="1400" height="{{ 1400 | divided_by: im.aspect_ratio | round }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
           {%- if im.alt contains 'Model photo' -%}<figcaption>Stock photo of this model, not this exact machine</figcaption>{%- endif -%}
         </figure>
       {%- endfor -%}
+      {%- endif -%}
     </div>
     <div class="rf-buy">
       <span class="rf-tag">Refurbished</span>
-      <h1>{{ product.title | escape }}</h1>
-      {%- if rf.serial.value != blank -%}<p class="rf-serial">Serial #{{ rf.serial.value | escape }}. Only one available.</p>{%- endif -%}
+      <h1>{{ rf_title | escape }}</h1>
+      {%- if rf_serial != blank -%}<p class="rf-serial">Serial #{{ rf_serial | escape }}. Only one available.</p>{%- endif -%}
       {%- if product.available or rf_todo != blank -%}
-        <p class="rf-price">{% if product.price > 0 %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p>
+        <p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p>
         {%- if rf_new and rf_new.price > 0 -%}
           <p class="rf-new">Compare to new: <a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a>{% if rf_new.price_varies %}, starting at{% else %},{% endif %} {{ rf_new.price | money_without_trailing_zeros }}</p>
         {%- endif -%}
@@ -37,7 +52,10 @@
           <li><b>Final sale.</b> No returns or exchanges.</li>
           <li>{% if rf_days != blank %}<b>{{ rf_days }}-day limited warranty.</b>{% else %}<b>Limited warranty.</b> Length to be set.{% endif %}</li>
         </ul>
-        {%- if rf_todo == blank -%}
+        {%- if rf_sample -%}
+          <button type="button" class="rf-add" disabled>Add to Cart</button>
+          <p class="rf-note">Sample page. Nothing can be bought here.</p>
+        {%- elsif rf_todo == blank -%}
           {%- form 'product', product, class: 'rf-form' -%}
             <input type="hidden" name="id" value="{{ rf_v.id }}">
             <input type="hidden" name="quantity" value="1">
@@ -56,12 +74,12 @@
   </div>
   <div class="rf-facts">
     <section><h2>Condition</h2>
-      <p><b>{{ rf.condition.value | default: 'To be confirmed' | escape }}</b></p>
-      {%- if rf.condition_note.value != blank -%}<p>{{ rf.condition_note.value | escape }}</p>{%- endif -%}
+      <p><b>{{ rf_condition | default: 'To be confirmed' | escape }}</b></p>
+      {%- if rf.condition_note.value != blank and rf_sample == false -%}<p>{{ rf.condition_note.value | escape }}</p>{%- endif -%}
     </section>
-    {%- if rf.work_done.value != blank -%}<section><h2>What we did</h2><ul>{%- for x in rf.work_done.value -%}<li>{{ x | escape }}</li>{%- endfor -%}</ul></section>{%- endif -%}
-    {%- if rf.included.value != blank -%}<section><h2>What’s included</h2><ul>{%- for x in rf.included.value -%}<li>{{ x | escape }}</li>{%- endfor -%}</ul></section>{%- endif -%}
-    {%- if product.description != blank -%}<section><h2>About this model</h2><div>{{ product.description }}</div></section>{%- endif -%}
+    {%- if rf_work != blank -%}<section><h2>What we did</h2><ul>{%- for x in rf_work -%}<li>{{ x | strip | escape }}</li>{%- endfor -%}</ul></section>{%- endif -%}
+    {%- if rf_included != blank -%}<section><h2>What’s included</h2><ul>{%- for x in rf_included -%}<li>{{ x | strip | escape }}</li>{%- endfor -%}</ul></section>{%- endif -%}
+    {%- if rf_about != blank -%}<section><h2>About this model</h2><div>{{ rf_about }}</div></section>{%- endif -%}
     <section><h2>Warranty and returns</h2>
       <p>{% if rf_days != blank %}This machine has a {{ rf_days }}-day limited warranty. {% endif %}The longer warranty on new machines does not apply, and refurbished machines can’t be returned or exchanged.</p>
       <p>Check the machine when it arrives. If it was damaged in shipping, send photos to <a href="mailto:cs@1laser.com">cs@1laser.com</a> right away.</p>
@@ -69,5 +87,20 @@
   </div>
 </div>
 {% schema %}
-{ "name": "OS26 refurbished machine", "settings": [] }
+{
+  "name": "OS26 refurbished machine",
+  "settings": [],
+  "blocks": [
+    { "type": "sample", "name": "Sample (draft theme only)", "limit": 1, "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "serial", "label": "Serial number" },
+      { "type": "text", "id": "condition", "label": "Condition" },
+      { "type": "textarea", "id": "work_done", "label": "What we did, one per line" },
+      { "type": "textarea", "id": "included", "label": "What is included, one per line" },
+      { "type": "textarea", "id": "about", "label": "About this model" },
+      { "type": "text", "id": "picture", "label": "Picture address" },
+      { "type": "text", "id": "new_handle", "label": "New machine to compare with (handle)" }
+    ] }
+  ]
+}
 {% endschema %}
