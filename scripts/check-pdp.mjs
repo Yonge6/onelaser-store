@@ -35,6 +35,18 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (!/sheet\.addEventListener\("close", \(\) => \{\s*if \(sheet\.open\) return;/.test(js)) fails.push('src/shopify/pdp.js: the sheet\'s "close" handler must start with "if (sheet.open) return;", or a popup opened right after another one is emptied');
   if (!/\.Slide-introduction--heading-wrapper"\);\s*if \(head\) head\.after\(bar\)/.test(js) || /reels\[0\]\.before\(bar\)/.test(js)) fails.push("src/shopify/pdp.js: the video tabs must stand inside the block they switch (after its heading), not above it, where they sit on the line between two colours (the user, 12-20)");
   if (!/card\.closest\("\.one-block-inner"\) \|\| card\)\.classList\.add\("os26-card-link"\)/.test(js)) fails.push("src/shopify/pdp.js: os26-card-link belongs on the white card (.one-block-inner), not on the words inside it, or only the words move (the user, 12-20)");
+  // the user (12-20: "所有弹窗预加载，静默加载"): after the page is up, everything a popup shows is fetched before the click
+  for (const [re, what] of [[/querySelectorAll\("\[data-os26-frame\]"\)\.forEach\(formSheet\)/, "the brochure form"], [/\n    needsReady\(\);/, "the needs list's prices"], [/querySelectorAll\("\.os26-hl-card\[data-os26-sections\]"\)[\s\S]{0,900}fetchPic/, "every card's pictures"], [/readPage\(a\.href, a\.dataset\.os26Doc\)/, "the policy pages"]])
+    if (!re.test(js)) fails.push(`src/shopify/pdp.js no longer fetches ${what} ahead of the click (afterLoad): popups must open with their content there`);
+  if (/document\.querySelectorAll\("\.os26-doc/.test(js)) fails.push("src/shopify/pdp.js: closing a popup clears .os26-doc on the whole page and so empties the form's popup that waits ready: clear inside the sheet's body only");
+  if (/os26-hl-proof/.test(js + css + read("shopify-theme/sections/os26-pdp-highlights.liquid"))) fails.push("a proof (owner's words, test video) lies over a tile's picture again (os26-hl-proof): the user wants it in the popup (12-20)");
+  // the user (12-20): "按图的比例固定高度，图不能裁剪，图上下不能留空"
+  if (!/\.main-background-image img \{ width: 100% !important; height: auto !important;[^}]*object-fit: contain !important/.test(css) || !/\.product-card-img img \{[^}]*height: auto !important; object-fit: contain !important/.test(css)) fails.push("src/shopify/pdp.css: a card's picture must keep its own shape (height: auto, object-fit: contain): it is cut or leaves a band otherwise");
+  if (!/\n    fitCards\(body\);/.test(js)) fails.push("src/shopify/pdp.js: popups must run fitCards(body) when they open: words taller than their picture leave an empty band under it");
+  if (!/#MainContent a\[href\*="webforms\.pipedrive\.com"\]/.test(js) || !/#MainContent a\[href\*="\/pages\/sales-consultation"\]/.test(js)) fails.push("src/shopify/pdp.js: every brochure or advice form and every free-call link of a machine's page opens a popup, not a page (the user, 12-20)");
+  if (!/const said = proof\(card\);/.test(js)) fails.push("src/shopify/pdp.js: the popups no longer show the card's proof (proof(card) in answer())");
+  if (!/if \(card \? show\(row\.dataset\.os26Title, keys\(card\)/.test(js)) fails.push('src/shopify/pdp.js: "Pro or Hybrid? See the difference" must open everything its tile opens, not the table alone (the user, 12-20)');
+  if (!/if \(frugal\) return;/.test(js)) fails.push("src/shopify/pdp.js: popups are fetched ahead even for visitors who asked for less data (saveData): keep the frugal check");
   const cut = css.match(/^(?!\s*(?:\/\*|\*)).*,[ \t]*\n\s*\/\*.*$/m);
   if (cut && /^[.#:@a-z]/i.test(cut[0]) && !cut[0].split("\n")[0].includes("{")) fails.push(`src/shopify/pdp.css: a comment starts in the middle of a selector list, after "${cut[0].split("\n")[0].trim()}": that selector takes the next rule. End the list or move the comment`);
 }
@@ -66,7 +78,7 @@ for (const name of names) {
       if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
       else if (facts.some((f) => f.length > 40)) say(`card "${c.title}": a fact is longer than 40 characters, it is a chip, not a sentence`);
     }
-    // the user (12-18, "按推荐改"): every core point shows its proof on the tile. Proof is an owner's words exactly as in
+    // the user (12-18, "按推荐改"): every core point shows its proof, since 12-20 in its popup. Proof is an owner's words exactly as in
     // a real review of the store (src/data/site.js; "…" marks a cut) by the owner the line names, or one of this page's
     // own test videos, named by its YouTube id. Nothing else counts: no words made up, none moved to another person.
     const REVIEWS = [...homeReviews.items, ...trustpilot.items];
@@ -81,7 +93,7 @@ for (const name of names) {
       if (!by.length) say(`core tile "${c.title}": "${c.proof_by}" names no reviewer of src/data/site.js (start with the name as written there, then a comma)`);
       else if (!flat(c.proof).split("…").map((s) => s.trim()).filter(Boolean).every((part) => by.some((r) => flat(r.text).includes(part))))
         say(`core tile "${c.title}": "${c.proof}" is not word for word in ${by[0].name}'s review; quote it exactly, "…" for a cut`);
-      if (c.proof.length > 90) say(`core tile "${c.title}": the proof is ${c.proof.length} characters; keep it under 90, it sits on a photo`);
+      if (c.proof.length > 90) say(`core tile "${c.title}": the proof is ${c.proof.length} characters; keep it under 90, it is one line of the popup`);
     }
     // the nine feature cards by buyer question: 3 or 4 questions, 2 or 3 cards each, the cards of one question together
     const qs = cards.map((c) => c.group || "");
@@ -140,9 +152,10 @@ for (const name of names) {
   }
   if (/hydra-\d+-gen2/.test(name)) {
     const { heading, lead = "", text: line = "" } = hl.settings;
-    const two = "Two lasers. One investment. Zero compromise.";
-    if (lead || (name.includes("hydra-7") ? heading.includes("Two lasers") || line : heading !== two))
-      say(`the heading over the core points is "${heading}": Hydra 9, 13 and 16 take the official "${two}" (a plain line may follow), Hydra 7 (one laser) never says two lasers`);
+    // the user (12-20): plain words an American shop owner would use, true for the one-laser Pro too, and no slogan here
+    // (the banner and the all-features picture right above carry them)
+    if (lead || /two lasers/i.test(heading + line) || /^(\S+ ){0,3}\S+\. (\S+ ){0,3}\S+\. /.test(heading) || heading.length > 40 || !line || line.length > 90)
+      say(`the heading over the core points is "${heading}" / "${line}": one plain heading (40 characters at most) and one line (90), no slogan and no "two lasers" (HYDRA in scripts/pdp-templates.py)`);
     if (!order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
   }
   const shown = JSON.stringify(order.filter((k) => !sections[k].disabled).map((k) => sections[k]));
@@ -179,8 +192,8 @@ if (/\.os26-fold\s*\{[^}]*display:\s*none/.test(css) || /classList\.(add|remove)
   fails.push("a popup uses .os26-fold, the older pages' spec-table fold: give the popup's own folding its own class (os26-part-off)");
 // one type for every section, as on the new home page (?view=os26; the user, 12-17): section titles 40px semibold
 // (phone 24px), intros 18px (phone 16px)
-if (!/\.tech-showcase__title, \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title\) \{ font-size: 40px !important; line-height: 48px !important; font-weight: 600/.test(css))
-  fails.push("pdp.css: every section title of a machine page takes the new home page's 40px semibold (24px on a phone): keep the shared title rule");
+if (!/\.tech-showcase__title, \.spec-header \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title\) \{ font-size: 40px !important; line-height: 48px !important; font-weight: 600/.test(css))
+  fails.push("pdp.css: every section title of a machine page (.spec-title only inside .spec-header: the figures in .spec-item share its name and are 24px) takes the new home page's 40px semibold (24px on a phone): keep the shared title rule");
 if (!/--pdp-accent: #38bdf8/.test(css) || !/\.os26-hl-claim \{[^}]*color: var\(--pdp-accent\)/.test(css)) fails.push("pdp.css: the core tiles' claim (.os26-hl-claim) must use the secondary blue, --pdp-accent: #38bdf8");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");
 if (!css.includes(".official-package__monthly")) fails.push("pdp.css no longer hides the monthly price without interest (.official-package__monthly)");

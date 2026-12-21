@@ -14,7 +14,7 @@
   in a second section of this type.
   A core tile may carry its proof (settings "proof", "proof_by", "proof_video"): an owner's own words, word for word from
   a real review (scripts/check-pdp.mjs holds them to src/data/site.js), or one of the page's test videos, named by its
-  YouTube id; a tap plays that video in the team's own player, or goes to the owner reviews.
+  YouTube id. It shows in the tile's popup, under the key facts (the user, 12-20), not over the picture.
   Cards may be sorted into a few buyer questions (setting "group"): the section then has a tab "All" (every card, the
   first one shown) and one tab per question, in the order the cards come (src/shopify/pdp.js; without the script every
   card shows).
@@ -85,7 +85,7 @@
           {%- if size == 'card' %}{% assign size = '' %}{% endif -%}
           {%- if size != tier %}{% continue %}{% endif -%}
           <li {{ block.shopify_attributes }}{% if block.settings.group != blank %} data-os26-group="{{ block.settings.group | escape }}"{% endif %}>
-            <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}{% if block.settings.lead != blank %} data-os26-lead="{{ block.settings.lead | escape }}"{% endif %}{% if block.settings.facts != blank %} data-os26-facts="{{ block.settings.facts | escape }}"{% endif %}>
+            <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}{% if block.settings.lead != blank %} data-os26-lead="{{ block.settings.lead | escape }}"{% endif %}{% if block.settings.facts != blank %} data-os26-facts="{{ block.settings.facts | escape }}"{% endif %}{% if block.settings.proof != blank %} data-os26-proof="{{ block.settings.proof | escape }}" data-os26-proof-by="{{ block.settings.proof_by | escape }}"{% if block.settings.proof_video != blank %} data-os26-proof-video="{{ block.settings.proof_video | escape }}"{% endif %}{% endif %}>
               {%- if tier == 'line' -%}
                 <span>{{ block.settings.title | escape }}</span>{{ go }}
               {%- elsif tier == 'core' -%}
@@ -119,13 +119,6 @@
                 </span>
               {%- endif -%}
             </button>
-            {%- if tier == 'core' and block.settings.proof != blank -%}
-              {%- if block.settings.proof_video != blank -%}
-                <button type="button" class="os26-hl-proof" data-os26-proof-video="{{ block.settings.proof_video | escape }}"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span><b>{{ block.settings.proof | escape }}</b> <small>{{ block.settings.proof_by | escape }}</small></span></button>
-              {%- else -%}
-                <button type="button" class="os26-hl-proof" data-os26-proof="reviews"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 9.5C2 6.5 3.6 4.4 6.4 3.5l.5 1C5.3 5.1 4.6 6.1 4.5 7.4H7V13H2zm7 0c0-3 1.6-5.1 4.4-6l.5 1c-1.6.6-2.3 1.6-2.4 2.9H14V13H9z"/></svg><span><b>{{ block.settings.proof | escape }}</b> <small>{{ block.settings.proof_by | escape }}</small></span></button>
-              {%- endif -%}
-            {%- endif -%}
           </li>
         {%- endfor -%}
       {%- endcapture -%}
@@ -161,7 +154,7 @@
         { "type": "text", "id": "text", "label": "Short line" },
         { "type": "text", "id": "proof", "label": "Proof: an owner's words or a video's name", "info": "Core tiles only. An owner's words exactly as in their review (… for a cut), or the name of one of the page's test videos." },
         { "type": "text", "id": "proof_by", "label": "Proof: who says it", "info": "For example: Emily R., Hydra 16 owner. For a video: its channel." },
-        { "type": "text", "id": "proof_video", "label": "Proof: YouTube id of a test video on this page", "info": "Empty: a tap goes to the owner reviews." },
+        { "type": "text", "id": "proof_video", "label": "Proof: YouTube id of a test video on this page", "info": "Empty: the proof is an owner's words." },
         { "type": "text", "id": "group", "label": "Buyer question (tab)", "info": "Cards with the same question share a tab. Empty on every card: no tabs." },
         { "type": "url", "id": "video", "label": "Video over the picture", "info": "Core tiles only: a link to an .mp4 file of the shop. Plays without sound once the tile is in view." },
         { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." },

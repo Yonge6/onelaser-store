@@ -29,7 +29,7 @@
     moved = [];
     for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
     homes = [];
-    for (const el of document.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer")) el.remove();
+    for (const el of body.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer")) el.remove(); // this sheet's only: the form waits in its own
 
   }
   /* A card's popup answers first: its sentence and key facts (settings "lead" and "facts" of the card), then only the
@@ -47,7 +47,46 @@
       for (const f of facts) { const li = document.createElement("li"); li.textContent = f; ul.append(li); }
       box.append(ul);
     }
+    const said = proof(card);
+    if (said) box.append(said);
     return box;
+  };
+  /* The proof of a core point, in its popup (the user, 12-20: off the tiles): an owner's words with the way to all the
+     reviews, or one of the page's test videos, played right here (the team's player would open under the popup). */
+  const proof = (card) => {
+    const { os26Proof: text, os26ProofBy: by, os26ProofVideo: id } = card?.dataset || {};
+    if (!text) return null;
+    const fig = document.createElement(id ? "button" : "figure");
+    fig.className = `os26-proof os26-proof--${id ? "video" : "words"}`;
+    fig.innerHTML = id
+      ? '<span class="os26-proof-pic"><img alt=""><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="os26-proof-text"><b></b><small></small></span>'
+      : '<span class="os26-proof-text"><b></b><small></small></span><button type="button" class="os26-proof-all">See all owner reviews</button>';
+    $("b", fig).textContent = text;
+    $("small", fig).textContent = by || "";
+    if (id) {
+      const own = [...document.querySelectorAll(".video-popup-trigger[data-video-src]")].find((v) => v.dataset.videoSrc.includes(id));
+      const pic = own?.querySelector("img");
+      $("img", fig).src = pic?.currentSrc || pic?.src || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      fig.type = "button";
+      fig.addEventListener("click", () => {
+        const film = document.createElement("iframe");
+        film.className = "os26-proof-film";
+        film.title = text;
+        film.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        film.allowFullscreen = true;
+        film.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+        fig.replaceWith(film);
+        body.focus({ preventScroll: true });
+      });
+    } else {
+      $("button", fig).addEventListener("click", () => {
+        sheet.close();
+        restore();
+        document.documentElement.classList.remove("os26-sheet-open");
+        (document.querySelector("#os26-revs .irv") || document.getElementById("os26-revs"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    return fig;
   };
   // the part alone: every sibling on the way from the part up to its section folds away
   const FOLDABLE = ".tech-showcase__card, .tech-showcase__video-block, .tech-showcase__banner, .tech-showcase__bottom-wrapper";
@@ -69,6 +108,26 @@
   };
   /* Each popup has the size of what it shows (the user, 12-17: "popups are rough, they must fit the page"): the
      page's own sections wide, a policy or story at reading width, the support choices as a small card, a form tall. */
+  /* Cards with a picture and its words: the picture sets the height (src/shopify/pdp.css). In a section where the words
+     of any tab do not fit beside their picture, all its cards take the words under the picture: no gap, no jump from tab
+     to tab. The tabs that are out of sight are shown for the measuring and hidden again before anything is painted. */
+  const fitCards = (root) => {
+    if (matchMedia("(max-width: 749px)").matches) return;
+    for (const sec of root.matches?.(".shopify-section") ? [root] : root.querySelectorAll(".shopify-section")) {
+      const texts = [...sec.querySelectorAll(".main-content-grid > .main-background-image + .main-background-text")];
+      if (!texts.length || !sec.getClientRects().length) continue;
+      sec.classList.remove("os26-under");
+      const wraps = [...sec.querySelectorAll(".main-content-grid-wrap")].filter((w) => !w.getClientRects().length).map((w) => [w, w.getAttribute("style")]);
+      for (const [w] of wraps) w.style.setProperty("display", "block", "important");
+      const over = texts.some((el) => {
+        const pic = el.previousElementSibling.getBoundingClientRect(), own = el.getBoundingClientRect();
+        // side by side, and the words need more than the picture's height
+        return own.left >= pic.right - 2 && pic.height > 40 && own.height > pic.height + 1;
+      });
+      for (const [w, was] of wraps) was === null ? w.removeAttribute("style") : w.setAttribute("style", was);
+      sec.classList.toggle("os26-under", over);
+    }
+  };
   function open(title, sections, part, card, size = "") {
     const list = sections.filter(Boolean);
     if (!list.length) return false;
@@ -87,11 +146,11 @@
       return [[mark, el]];
     });
     sheet.showModal();
-    // everything in an open popup loads at once, not only as it is scrolled to
-    for (const img of body.querySelectorAll('img[loading="lazy"]')) img.loading = "eager";
+    eager(body); // everything in an open popup loads at once, not only as it is scrolled to
     document.documentElement.classList.add("os26-sheet-open");
     body.scrollTop = 0;
     body.focus({ preventScroll: true });
+    fitCards(body);
     // sliders and tabs measured themselves while hidden
     window.dispatchEvent(new Event("resize"));
     for (const s of body.querySelectorAll(".swiper, .swiper-container")) s.swiper?.update();
@@ -172,7 +231,11 @@
     if (row && !sheet.open) {
       const n = Number(row.dataset.os26Part);
       const part = (root) => (n >= 0 ? root.querySelectorAll(".one-block-item")[n] : null);
-      if (show(row.dataset.os26Title, [byAnchor(row.dataset.os26Anchor)], part)) e.preventDefault();
+      const home = byAnchor(row.dataset.os26Anchor);
+      // "Pro or Hybrid? See the difference" opens all there is on it, as the tile on the same subject does: the answer,
+      // the table, both setups and the cut test (the user, 12-20), not the table alone
+      const card = home && !(n >= 0) && [...document.querySelectorAll(".os26-hl-card[data-os26-sections]")].find((c) => keys(c).some((k) => section(k) === home));
+      if (card ? show(row.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part), card) : show(row.dataset.os26Title, [home], part)) e.preventDefault();
     }
   });
   // a link to a part that lives behind a card ("#Speed & Motion") opens that card
@@ -282,6 +345,17 @@
     else if (/\/pages\/contact-us/.test(href)) asHelp(a, words(a));
     else if (/^https?:/.test(href) && !href.includes(location.hostname)) asFrame(a, words(a)); // the brochure form, another site
   }
+  // the same two things wherever else a machine's page links to them (the user, 12-20: "用弹窗"): the shop's forms (brochure,
+  // advice) and the free call. The lenders' application pages stay links: a bank's site may not be framed.
+  for (const a of document.querySelectorAll('#MainContent a[href*="webforms.pipedrive.com"]')) {
+    if (!a.hasAttribute("data-os26-frame")) asFrame(a, words($("span", a)) || words(a) || "Contact us");
+    const arrow = a.matches(".spec-download-btn") && $("svg path", a); // "↗" said a new page opens; it downloads
+    if (arrow) arrow.setAttribute("d", "M7 1.5v7.5M7 9 3.8 5.8M7 9l3.2-3.2M2 12.5h10");
+  }
+  for (const a of document.querySelectorAll('#MainContent a[href*="/pages/sales-consultation"]')) {
+    if (!a.hasAttribute("data-os26-book")) asBook(a);
+    a.removeAttribute("target");
+  }
   /* ---------- the total to get running, and what the machine needs on day one ----------
      From marketing's page (the user, 12-17: "三点都加"). The total adds the price and the freight the page itself shows,
      so it follows the chosen option; "What you need to run it" lists the rest with the store's live prices (Hydra Gen2:
@@ -298,7 +372,12 @@
     lightburn: "lightburn-software-pro-license-key",
   };
   // a part's price, and whether it can be bought now (id: the first variant in stock; none when it is sold out)
-  const infoOf = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => {
+  const infos = new Map(); // handle -> its answer, read once (a failed one is asked again)
+  const infoOf = (handle) => {
+    if (!infos.has(handle)) infos.set(handle, readInfo(handle).then((i) => { if (!i) infos.delete(handle); return i; }));
+    return infos.get(handle);
+  };
+  const readInfo = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => {
     if (!p) return null;
     const v = (p.variants || []).find((x) => x.available);
     return { price: (v || p).price / 100, id: v?.id || null };
@@ -351,6 +430,8 @@
     return { id: v.id, title: v.title === "Default Title" ? "" : v.title, qty, hybrid, machine, chiller: chiller == null ? null : chiller * qty, freight: qty > 1 ? null : s, ready,
       sum: ready ? machine + chiller * qty + (qty > 1 ? 0 : s) : null };
   };
+  // the needs list's prices, asked for before the list is opened
+  const needsReady = () => { if (document.querySelector(".os26-total-more")) { productOnce(); Object.values(PARTS_OF).forEach(infoOf); } };
   if (deliveryBox && freightShown()) {
     const total = document.createElement("div");
     total.className = "os26-total";
@@ -520,11 +601,24 @@
     // without the site's script (class os26-on) the link goes to the booking page as before
     if (!call || e.metaKey || e.ctrlKey || e.shiftKey || !document.documentElement.classList.contains("os26-on")) return;
     e.preventDefault();
+    if (sheet.open) { sheet.close(); restore(); } // the call's popup would open under this one
     window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "book" } }));
   });
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-os26-frame]");
-    if (!a || sheet.open || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  /* The form comes from another site and is slow to draw itself, so its popup is a dialog of its own, made ahead with
+     the form in it (a frame that is moved starts over) and kept: a click only shows it, with whatever was typed. */
+  const forms = new Map(); // form address -> its dialog
+  const formSheet = (a) => {
+    if (forms.has(a.href)) return forms.get(a.href);
+    const d = document.createElement("dialog");
+    d.className = "os26-sheet os26-form-sheet";
+    d.dataset.size = "form";
+    d.setAttribute("aria-label", a.dataset.os26Title);
+    d.append($(".os26-sheet-head", sheet).cloneNode(true), document.createElement("div"));
+    const title = $("p", d), inside = d.lastChild;
+    title.removeAttribute("id");
+    title.textContent = a.dataset.os26Title;
+    inside.className = "os26-sheet-body";
+    inside.tabIndex = -1;
     const panel = document.createElement("div");
     panel.className = "os26-doc os26-doc--frame";
     const frame = document.createElement("iframe");
@@ -538,41 +632,102 @@
     out.rel = "noopener";
     out.textContent = "Open the form in a new tab";
     panel.append(frame, out);
-    if (openPanel(a.dataset.os26Title, panel, "form")) e.preventDefault();
+    inside.append(panel);
+    d.inert = true; // drawn but out of sight and out of reach until it is opened (src/shopify/pdp.css)
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest(".os26-sheet-x")) d.close(); });
+    d.addEventListener("close", () => {
+      if (d.open) return;
+      d.inert = true;
+      if (!sheet.open) document.documentElement.classList.remove("os26-sheet-open");
+    });
+    document.body.append(d);
+    forms.set(a.href, d);
+    return d;
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-os26-frame]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const d = formSheet(a); // from inside another popup it opens over it, and that one is there again after
+    if (d.open) return;
+    d.inert = false;
+    d.showModal();
+    d.lastChild.focus({ preventScroll: true }); // as the other popups: the content, not the cross
+    document.documentElement.classList.add("os26-sheet-open");
   });
 
   /* ---------- popups open with their content already there (the user, 12-17: "all popups load slowly") ----------
      The moment a reader points at, touches or tabs to a card or link, what its popup shows starts loading: the
      pictures of a card's sections (hidden sections keep their lazy pictures unloaded until shown) and the page a
-     returns / warranty / stories link reads. The few pages of this page's links are also read once the page is idle,
-     and the first pictures of the five core tiles' popups loaded, so the first tap rarely waits. */
-  const eager = (root, max = Infinity) => {
-    let n = 0;
-    for (const img of root.querySelectorAll('img[loading="lazy"]')) { if (n++ >= max) break; img.loading = "eager"; }
-  };
+     returns / warranty / stories link reads.
+     And before that (the user, 12-20: "所有弹窗预加载，静默加载"): once the page itself is up and idle, everything a
+     popup can show is fetched quietly, one thing after another so it never competes with the page: the policy pages, the
+     prices of the needs list, the brochure form, then each card's pictures from the top of the page down. A visitor who
+     asked for less data, or is on a very slow line, keeps loading on the tap only. */
+  const net = navigator.connection;
+  const frugal = !!net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || ""));
+  // a popup is 1120px wide at most: its pictures are asked for at that size, not at the whole screen's
+  const popupSize = (img) => { if (img.srcset && /^(|auto|100vw)$/.test(img.sizes.trim())) img.sizes = "(max-width: 749px) 100vw, 1000px"; };
+  const eager = (root) => { for (const img of root.querySelectorAll('img[loading="lazy"]')) { popupSize(img); img.loading = "eager"; } };
   const warm = (el) => {
     const card = el.closest?.("[data-os26-sections]");
-    if (card) return keys(card).map(section).forEach((s) => s && eager(s));
+    if (card) keys(card).map(section).forEach((s) => s && eager(s));
     const doc = el.closest?.("[data-os26-doc]");
     if (doc) return readPage(doc.href, doc.dataset.os26Doc).catch(() => {});
-    if (el.closest?.("[data-os26-frame]") && !document.querySelector("link[data-os26-pre]")) {
-      const l = document.createElement("link");
-      l.rel = "preconnect"; l.href = new URL(el.closest("[data-os26-frame]").href).origin; l.dataset.os26Pre = "";
-      document.head.append(l);
+    const form = el.closest?.("[data-os26-frame]");
+    if (form) return void formSheet(form);
+    if (el.closest?.(".os26-total-more")) return needsReady();
+    // a video plays in the team's own player: be connected to it before the click
+    if (el.closest?.(".video-popup-trigger, .Slide-introduction-absolute, [data-os26-proof-video], .os26-proof--video") && !document.querySelector("link[data-os26-pre]")) {
+      for (const href of ["https://www.youtube.com", "https://i.ytimg.com", "https://www.google.com"]) {
+        const l = document.createElement("link");
+        l.rel = "preconnect"; l.href = href; l.dataset.os26Pre = "";
+        document.head.append(l);
+      }
     }
   };
   for (const type of ["pointerover", "touchstart", "focusin"]) document.addEventListener(type, (e) => warm(e.target), { passive: true });
   const idle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2500));
   const afterLoad = (fn) => (document.readyState === "complete" ? idle(fn) : window.addEventListener("load", () => idle(fn), { once: true }));
-  afterLoad(() => {
-    const seenUrl = new Set();
+  // a picture that is asked for now, at the lowest priority; done when it is here and ready to paint, or after 8 s
+  const fetchPic = (img) => {
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    popupSize(img);
+    img.fetchPriority = "low";
+    img.loading = "eager";
+    return Promise.race([img.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 8000))]);
+  };
+  afterLoad(async () => {
+    if (frugal) return;
+    const phone = matchMedia("(max-width: 749px)").matches;
+    const step = () => new Promise((ok) => idle(ok));
+    const read = new Set();
     for (const a of document.querySelectorAll("[data-os26-doc]")) {
-      if (seenUrl.has(a.href)) continue;
-      seenUrl.add(a.href);
+      if (read.has(a.href)) continue;
+      read.add(a.href);
       readPage(a.href, a.dataset.os26Doc).catch(() => {});
     }
-    for (const card of document.querySelectorAll(".os26-hl-core [data-os26-sections]")) keys(card).map(section).forEach((s) => s && eager(s, 2));
+    needsReady();
+    await step();
+    document.querySelectorAll("[data-os26-frame]").forEach(formSheet);
+    for (const card of document.querySelectorAll(".os26-hl-card[data-os26-sections]")) {
+      await step();
+      // many pictures come twice, one for phones and one for computers: only this screen's
+      const all = keys(card).map(section).filter(Boolean).flatMap((s) => [...s.querySelectorAll('img[loading="lazy"]')]).filter((i) => {
+        const other = i.closest(phone ? ".hide-phone" : ".hide-pc");
+        return !other || !other.parentElement.querySelector(phone ? ".hide-pc" : ".hide-phone");
+      });
+      const pics = phone ? all.slice(0, 3) : all; // on a phone what the popup opens on; the rest once the card is touched
+      for (let i = 0; i < pics.length; i += 3) await Promise.all(pics.slice(i, i + 3).map(fetchPic)); // three at a time
+    }
   });
+
+  // the same cards on the page itself, and when the window or the language changes
+  const fitAll = () => { fitCards(document.getElementById("MainContent")); if (sheet.open) fitCards(body); };
+  afterLoad(fitAll);
+  let fitting = 0;
+  window.addEventListener("resize", (e) => { if (!e.isTrusted) return; clearTimeout(fitting); fitting = setTimeout(fitAll, 150); });
+  new MutationObserver(() => { clearTimeout(fitting); fitting = setTimeout(fitAll, 400); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   /* ---------- a sideways swipe on a trackpad moves a slider (the user, 12-17: "I use a trackpad") ----------
      The team's sliders (Swiper) only follow a drag; a two-finger sideways swipe now turns them one step, once per swipe. */
@@ -649,16 +804,6 @@
     qtabs.hidden = false;
     pickQ("");
   }
-
-  /* ---------- a core tile's proof: the owner reviews, or the test video in the team's own player ---------- */
-  document.addEventListener("click", (e) => {
-    const p = e.target.closest(".os26-hl-proof");
-    if (!p) return;
-    const id = p.dataset.os26ProofVideo;
-    const play = id && [...document.querySelectorAll(".video-popup-trigger[data-video-src]")].find((v) => v.dataset.videoSrc.includes(id));
-    if (play) { play.click(); return; }
-    (document.querySelector("#os26-revs .irv") || document.getElementById("os26-revs"))?.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
 
   /* ---------- test videos and owner stories: one block, two tabs (the page plan, 12-17) ---------- */
   const reels = [...document.querySelectorAll('#MainContent > .shopify-section[id*="__slide_introduction_imgs_"]')].filter(seen);

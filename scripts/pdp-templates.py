@@ -33,10 +33,10 @@ PAIR = dict(size="top", claim="Pro or Hybrid", title="70W RF, or 38W RF + glass 
 # the materials showcase and the product ideas into its popup; test videos and owner stories share one block (tabs,
 # src/shopify/pdp.js); the "next step" cards are switched off (each of them is elsewhere on the page).
 HYDRA = dict(
-    # the team's banner right above the cards already shows the main slogan and its last line, so the cards only add
-    # the second line, the one the banner does not carry
-    heading="Two lasers. One investment. Zero compromise.",
-    text="Five reasons shops move up to Hydra.",
+    # plain words for American shop owners, not another slogan (the user, 12-20: "文案优化下，要符合美国人习惯"; Gemini's
+    # copy review): the banner and the picture above already carry the slogans, and "two lasers" is not true of the Pro
+    heading="Why shops pick Hydra Gen2",
+    text="Five things that matter when orders start stacking up.",
     grid=True, more_heading="More Hydra features",
     cards=[
         dict(size="top", claim="2,000 mm/s · 4G", title="Real production speed.", text="Closed-loop AC servo motors keep detail sharp at full speed, job after job.",
@@ -120,8 +120,8 @@ HYDRA = dict(
            (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")],
 )
-# Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box, so the line "Two lasers. One investment." stays off it
-HYDRA7 = dict(HYDRA, heading=HYDRA["text"], text="", cards=[HYDRA["cards"][0],
+# Hydra 7 Gen2 comes as the 70W Pro only: one laser in the box
+HYDRA7 = dict(HYDRA, cards=[HYDRA["cards"][0],
     dict(PAIR, claim="70W RF Pro", title="One RF tube engraves and cuts.", text="An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
          lead="Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
          facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", sections=SOURCES, image=HY + "hydra-gen2-70w-deep-engraving.webp", part="70W RF Pro")] + [

@@ -43,7 +43,7 @@
           "settings": {
             "enabled": true,
             "heading": "Shipping & delivery",
-            "mode": "auto",
+            "mode": "regular",
             "dispatch_hours": 24,
             "dispatch_text": "Ships within [hours] hours.",
             "transit_min": 5,
