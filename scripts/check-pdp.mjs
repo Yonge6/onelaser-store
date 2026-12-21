@@ -28,6 +28,14 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (!/input\[name="quantity"\]/.test(js)) fails.push("src/shopify/pdp.js: the totals ignore the quantity; multiply by input[name=\"quantity\"]");
   if (/chillerPrice \|\| 0|chiller \|\| 0\)/.test(js)) fails.push("src/shopify/pdp.js: a chiller price that did not load counts as $0; show no subtotal until it is known");
 }
+// 12-20: a popup opened right after another was closed came up blank (the first one's late "close" event emptied it), and
+// the pre-order button took the layout of the rule after a comment that stood in the middle of a selector list.
+{
+  const js = read("src/shopify/pdp.js"), css = read("src/shopify/pdp.css");
+  if (!/sheet\.addEventListener\("close", \(\) => \{\s*if \(sheet\.open\) return;/.test(js)) fails.push('src/shopify/pdp.js: the sheet\'s "close" handler must start with "if (sheet.open) return;", or a popup opened right after another one is emptied');
+  const cut = css.match(/^(?!\s*(?:\/\*|\*)).*,[ \t]*\n\s*\/\*.*$/m);
+  if (cut && /^[.#:@a-z]/i.test(cut[0]) && !cut[0].split("\n")[0].includes("{")) fails.push(`src/shopify/pdp.css: a comment starts in the middle of a selector list, after "${cut[0].split("\n")[0].trim()}": that selector takes the next rule. End the list or move the comment`);
+}
 for (const name of names) {
   const say = (m) => fails.push(`${name}: ${m}`);
   const text = read(`theme-patches/${name}`);

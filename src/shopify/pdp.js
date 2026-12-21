@@ -12,7 +12,7 @@
   /* ---------- sheet ---------- */
   const sheet = document.createElement("dialog");
   sheet.className = "os26-sheet";
-  sheet.innerHTML = '<div class="os26-sheet-head"><p id="os26-sheet-title"></p><button type="button" class="os26-sheet-x" aria-label="Close">×</button></div><div class="os26-sheet-body" tabindex="-1"></div>';
+  sheet.innerHTML = '<div class="os26-sheet-head"><p id="os26-sheet-title"></p><button type="button" class="os26-sheet-x" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="os26-sheet-body" tabindex="-1"></div>';
   sheet.setAttribute("aria-labelledby", "os26-sheet-title");
   document.body.append(sheet);
   const body = $(".os26-sheet-body", sheet);
@@ -112,12 +112,14 @@
     return true;
   }
   sheet.addEventListener("close", () => {
+    if (sheet.open) return; // the event of an earlier close, late: another popup is open already and keeps its content
     for (const v of body.querySelectorAll("video")) v.pause();
     restore();
     document.documentElement.classList.remove("os26-sheet-open");
   });
   sheet.addEventListener("click", (e) => {
     if (e.target === sheet || e.target.closest(".os26-sheet-x")) {
+      for (const v of body.querySelectorAll("video")) v.pause();
       sheet.close();
       restore(); // at once: the close event may come later
     }
@@ -590,6 +592,18 @@
   afterLoad(() => hookSwipers());
   setTimeout(hookSwipers, 4000); // sliders the team's scripts start late
 
+  /* ---------- the quantity: the number slides in from the side it was changed from ---------- */
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".os26-pdp quantity-input button");
+    const n = b?.closest("quantity-input").querySelector("input");
+    if (!n || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const was = n.value;
+    requestAnimationFrame(() => {
+      if (n.value === was && b.name === "minus") return; // already at the least
+      n.animate([{ transform: `translateY(${b.name === "plus" ? 10 : -10}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    });
+  }, true);
+
   /* ---------- the feature cards' row: arrows on a computer (a trackpad or a swipe scrolls it too) ---------- */
   const row = document.querySelector("#More-features .os26-hl-list");
   const rowHead = document.querySelector("#More-features .os26-hl-head");
@@ -718,7 +732,7 @@
     const box = document.createElement("dialog");
     box.className = "os26-lightbox";
     box.setAttribute("aria-label", "Pictures");
-    box.innerHTML = '<span class="os26-lb-count"></span><button type="button" class="os26-lb-x" aria-label="Close">×</button>'
+    box.innerHTML = '<span class="os26-lb-count"></span><button type="button" class="os26-lb-x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
       + '<div class="os26-lb-stage"><img alt="" draggable="false"></div>'
       + '<button type="button" class="os26-lb-arrow os26-lb-prev" aria-label="Previous picture"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></button>'
       + '<button type="button" class="os26-lb-arrow os26-lb-next" aria-label="Next picture"><svg viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></svg></button>';
