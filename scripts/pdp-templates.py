@@ -28,7 +28,7 @@ VIDEO = "https://www.1laser.com/cdn/shop/videos/c/vp/"
 # popup only; those sections are switched off, and what they say is here, in the workbook's facts. Not carried over: "Smart
 # Air Assist, optional accessory" (Hydra Gen2's dual air is built in; the line came from the XRF page).
 # A picture is a file of the shop or, "os26-...", of the theme; {n} is the machine's number.
-CUT_70W, RUN_RF = HY + "hydra-gen2-70w-deep-engraving.webp", HY + "hydra-gen2-faster-response-v3.webp"
+RUN_RF = HY + "hydra-gen2-faster-response-v3.webp"
 BOTH = ("", "Both lasers, one job", "On the Hybrid, RF engraves and the glass tube cuts in the same job. LightBurn and MakerBoost switch between them for you. The switching is our own patented design.")
 PAIR = dict(size="top", claim="Pro or Hybrid", title="70W RF, or 38W RF + glass CO₂.", text="Pro engraves and cuts with one 70W RF tube. Hybrid pairs 38W RF with a glass CO₂ tube for thick cuts.",
             lead="Same Hydra platform either way: the difference is the laser setup and how it is cooled.",
@@ -106,12 +106,12 @@ def hydra(n):
              lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
              facts="Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
              image="@one_material_showcase_tabs_9DHTic:0", sections="one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"),
-        dict(title="Deeper cuts, same wattage", group="Will it pay for itself?", text="Adjust the pulse for depth and swap the lens for the material.",
-             lead="Two ways to get more out of the watts you paid for: tune the RF pulse and pick the right lens.",
-             facts="Up to 1.85× deeper than glass|1.5 to 4 in lenses|2.5 in lens included",
-             image=CUT_70W, sections="", items=[
-                 (CUT_70W, "Slow the pulse, cut deeper", "Fast pulses keep high-speed engraving fine. Slower pulses each carry more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage."),
-                 ("gallery-03-optics-set.webp", "Swap the lens for the job", "Hydra Gen2 takes lenses from 1.5 to 4 in, and the whole lens assembly swaps quickly. Short lenses suit fine detail, long ones thicker stock. The 2.5 in lens comes with the machine; the others are optional.")]),
+        dict(title="Deeper cuts, same wattage", group="Will it pay for itself?", text="Slow the pulse to cut deep, speed it up for fine detail.",
+             lead="One RF laser does both jobs. You set how fast it pulses to match the work.",
+             facts="Up to 1.85× deeper than glass|Fine detail at full speed|One laser for both jobs",
+             image_asset="os26-hydra-cut.webp", sections="", items=[
+                 ("os26-hydra-cut.webp", "Slow pulses cut deeper", "Each slow pulse carries more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage."),
+                 ("os26-hydra-fine.webp", "Fast pulses keep detail fine", "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.")]),
         dict(title="Runs without a computer", group="Will it pay for itself?", text="Start jobs at the touchscreen, and finish them after a power cut.",
              lead="Load a job, preview it and run it from the machine. Your computer is free for the next design.",
              facts="5 in touchscreen + keypad|Resumes after a power outage|Wi-Fi, Ethernet or USB",

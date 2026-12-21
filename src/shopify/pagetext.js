@@ -15,9 +15,13 @@ export const PAGES = {
   "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
   "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
   "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": "hydra-gen2",
+  "/cart": "cart", // the store's cart page
 };
 
-const SKIP = "#os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper";
+/** This page's place in PAGES: a product's handle, or "/cart". */
+export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/cart\/?$/.test(window.location.pathname) ? "/cart" : ""));
+
+const SKIP = ".os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper";
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
 const HEADS = ".tab-item, h2, h3, h4, .tech-showcase__badge";
 const ATTRS = ["placeholder"];
@@ -74,8 +78,7 @@ function sweep(root) {
 
 export function translateOldPage() {
   if (typeof document === "undefined") return;
-  const handle = decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || "");
-  const page = PAGES[handle];
+  const page = PAGES[oldPageKey()];
   if (!page) return;
   let pending = new Set();
   let frame = 0;

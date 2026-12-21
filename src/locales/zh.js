@@ -3045,4 +3045,9 @@ export default {
   "See all financing options": "查看所有分期方案",
   "Email {address}": "发邮件到 {address}",
   "Call {number}": "致电 {number}",
+  "Items total": "商品合计",
+  "Lower 48 states": "美国本土 48 州",
+  "No shipping needed": "无需运送",
+  "Outside the lower 48? Call {phone} for a shipping quote.": "不在美国本土 48 州？致电 {phone} 获取运费报价。",
+  "Your pre-order wasn't added. Please try again in a minute, or call {phone}.": "预订没有加入购物车。请稍等一分钟再试，或致电 {phone}。",
 };

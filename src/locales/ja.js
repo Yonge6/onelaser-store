@@ -3045,4 +3045,9 @@ export default {
   "See all financing options": "分割払いの全プランを見る",
   "Email {address}": "{address} にメールする",
   "Call {number}": "{number} に電話する",
+  "Items total": "商品合計",
+  "Lower 48 states": "米国本土48州",
+  "No shipping needed": "配送不要",
+  "Outside the lower 48? Call {phone} for a shipping quote.": "米国本土48州以外への送料は {phone} までお問い合わせください。",
+  "Your pre-order wasn't added. Please try again in a minute, or call {phone}.": "予約商品をカートに追加できませんでした。1分ほど待って再度お試しいただくか、{phone} までお電話ください。",
 };

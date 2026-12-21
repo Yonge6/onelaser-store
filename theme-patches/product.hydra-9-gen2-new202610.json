@@ -2965,14 +2965,14 @@
         "card_7": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp",
             "title": "Deeper cuts, same wattage",
             "group": "Will it pay for itself?",
-            "text": "Adjust the pulse for depth and swap the lens for the material.",
-            "lead": "Two ways to get more out of the watts you paid for: tune the RF pulse and pick the right lens.",
-            "facts": "Up to 1.85× deeper than glass|1.5 to 4 in lenses|2.5 in lens included",
+            "text": "Slow the pulse to cut deep, speed it up for fine detail.",
+            "lead": "One RF laser does both jobs. You set how fast it pulses to match the work.",
+            "facts": "Up to 1.85× deeper than glass|Fine detail at full speed|One laser for both jobs",
+            "image_asset": "os26-hydra-cut.webp",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp | Slow the pulse, cut deeper | Fast pulses keep high-speed engraving fine. Slower pulses each carry more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage.\ngallery-03-optics-set.webp | Swap the lens for the job | Hydra Gen2 takes lenses from 1.5 to 4 in, and the whole lens assembly swaps quickly. Short lenses suit fine detail, long ones thicker stock. The 2.5 in lens comes with the machine; the others are optional."
+            "items": "os26-hydra-cut.webp | Slow pulses cut deeper | Each slow pulse carries more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage.\nos26-hydra-fine.webp | Fast pulses keep detail fine | Quick, small pulses hold fine lines and smooth shading, even at high engraving speed."
           }
         },
         "card_8": {

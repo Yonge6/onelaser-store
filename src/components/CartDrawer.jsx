@@ -5,6 +5,7 @@ import { go, img, isTopDialog, lockScroll, useFocusTrap } from "../lib.js";
 import { dialogOpen } from "../dialogs.js";
 import { useCart } from "../cart.jsx";
 import { SHOP, layer } from "../shopify/shop.js";
+import { costLines, shippingOf } from "../shopify/costs.js";
 import { Icon, usd } from "./ui.jsx";
 
 /* The cart sliding in from the right after "Add to Cart" on the redesign's own pages, as the old theme's drawer does on
@@ -21,6 +22,7 @@ export default function CartDrawer() {
   const local = useCart();
   const [open, setOpen] = useState(false);
   const [cart, setCart] = useState(null);
+  const [ship, setShip] = useState(null); // { of: the store's cart, cents }
   const box = useRef(null);
   useEffect(() => {
     window.__os26Drawer = true; // shopify/cart.js: the drawer answers an add, no message needed
@@ -29,7 +31,9 @@ export default function CartDrawer() {
       if (SHOP) {
         const c = e.detail?.cart?.items ? e.detail.cart : await fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (!c) return;
-        setCart(fromStore(c));
+        setCart({ ...fromStore(c), raw: c });
+        setShip({ of: c });
+        shippingOf(c).then((cents) => setShip((s) => (s?.of === c ? { of: c, cents } : s)));
       }
       setOpen(true);
     };
@@ -47,6 +51,7 @@ export default function CartDrawer() {
   if (!open) return null;
   const shown = SHOP ? cart : { count: local.count, subtotal: local.subtotal, items: local.items.map((i) => ({ key: i.variantId, name: i.product.name, option: i.variant.title, qty: i.qty, total: i.total, pic: i.variant.image || i.product.images[0] })).reverse() };
   if (!shown) return null;
+  const cost = SHOP && ship ? costLines(ship.of, ship.cents) : null;
   return createPortal(
     <div className="cd-wrap" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
       <aside ref={box} className="cd" role="dialog" aria-modal="true" aria-label={t("Your cart")}>
@@ -65,7 +70,14 @@ export default function CartDrawer() {
         </ul>
         <div className="cd-foot">
           <p className="cd-sum"><span>{shown.count === 1 ? t("Subtotal (1 item)") : tf("Subtotal ({n} items)", { n: shown.count })}</span><b>{usd(shown.subtotal)}</b></p>
-          <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>
+          {cost ? (
+            <>
+              <p className="cd-cost"><span>{t("Shipping")}{cost.where && <small>{cost.where}</small>}</span><b>{cost.shipping}</b></p>
+              <p className="cd-cost"><span>{t("Sales tax")}</span><b>{cost.tax}</b></p>
+              {cost.total && <p className="cd-sum cd-all"><span>{t("Total before tax")}</span><b>{cost.total}</b></p>}
+              {cost.note && <p className="cd-tax">{cost.note}</p>}
+            </>
+          ) : <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>}
           <div className="cd-btns">
             <button type="button" className="buy" onClick={() => go("/cart")}>{t("View cart")}</button>
             <button type="button" className="buy-now" onClick={() => go("/checkout")}>{t("Checkout")}</button>

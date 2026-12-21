@@ -1,0 +1,1 @@
+window.__OS26_PAGETEXT__=Object.assign(window.__OS26_PAGETEXT__||{},{"cart:zh":{"Your cart":"购物车","Continue shopping":"继续购物","Estimated total":"预估总额","Check out":"去结算","Order special instructions":"订单备注","Preorder":"预订","Your cart is empty":"购物车是空的"}});

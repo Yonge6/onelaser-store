@@ -1,0 +1,1 @@
+window.__OS26_PAGETEXT__=Object.assign(window.__OS26_PAGETEXT__||{},{"cart:es":{"Your cart":"Tu carrito","Continue shopping":"Seguir comprando","Estimated total":"Total estimado","Check out":"Finalizar compra","Order special instructions":"Instrucciones del pedido","Preorder":"Preventa","Your cart is empty":"Tu carrito está vacío"}});

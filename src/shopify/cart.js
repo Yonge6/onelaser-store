@@ -1,8 +1,10 @@
 import { useSyncExternalStore } from "react";
-import { shopData, toast } from "./shop.js";
+import { OLD_PAGE, shopData, toast } from "./shop.js";
 import { langReady, t } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
+import { cartCosts } from "./costs.js";
+import { guardPreorders, planOf } from "./preorder.js";
 import { bookingUrl, isBooked } from "../data/supplies.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
@@ -183,7 +185,7 @@ async function put(handle, variantId, qty) {
     /* The theme's gift script (onelaser-bfcm-gift.js) offers "mutate": the same request, after which it puts the free
        gifts that belong to a machine into the cart. Without it (script not loaded yet) the store adds them on the next page. */
     const send = window.OneLaserGiftCart?.mutate || ((url, options) => fetch(url, options));
-    answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty }] }) }), POST_LIMIT); // no answer in time: as if none came
+    answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty, ...(planOf(id) && { selling_plan: planOf(id) }) }] }) }), POST_LIMIT); // no answer in time: as if none came
   } catch { /* no answer: handled below */ }
   adding -= 1;
   /* The record stays until what became of the add is known and written down in the same save (refused, added, or
@@ -215,6 +217,8 @@ async function put(handle, variantId, qty) {
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
+guardPreorders(); // a pre-order refused as "sold out" by mistake is asked again
+if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals
 bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too
 const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };

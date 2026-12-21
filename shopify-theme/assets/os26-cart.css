@@ -58,6 +58,16 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .cart__footer-wrapper .totals__total-value { color: #262629; font: 600 24px/32px Poppins, sans-serif !important; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .cart__footer-wrapper .tax-note { display: block; margin: 4px 0 16px; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: left; }
 .cart__footer-wrapper .tax-note a { color: #0b7fc0; font: inherit !important; }
+/* shipping, sales tax and the total before tax (src/shopify/costs.js) */
+.cart__footer-wrapper .os26-has-costs :is(.tax-note, .totals__total) { display: none; }
+.cart__footer-wrapper .os26-cost, .cart__footer-wrapper .os26-cost-items, .cart__footer-wrapper .os26-has-costs .totals__total-value { margin: 0; color: #262629; font: 400 14px/20px Poppins, sans-serif !important; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.cart__footer-wrapper .os26-cost { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.cart__footer-wrapper .os26-cost small { margin-left: 4px; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; }
+.cart__footer-wrapper .os26-cost b { font-weight: 400; text-align: right; }
+.cart__footer-wrapper .os26-cost-total { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e0e1e6; font: 600 16px/24px Poppins, sans-serif !important; }
+.cart__footer-wrapper .os26-cost-total b { font: 600 24px/32px Poppins, sans-serif !important; }
+.cart__footer-wrapper .os26-cost-note { display: block; margin: 4px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; }
+.cart__footer-wrapper .os26-costs { margin-bottom: 16px; }
 .cart__footer-wrapper .cart__ctas { display: block; }
 .cart__footer-wrapper .cart__checkout-button { width: 100%; max-width: none; min-height: 52px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #f0431c, #d92405); color: #fff; font: 600 16px/24px Poppins, sans-serif !important; letter-spacing: 0; box-shadow: none; transition: filter .2s, transform .2s; }
 .cart__footer-wrapper .cart__checkout-button::before, .cart__footer-wrapper .cart__checkout-button::after { display: none; }

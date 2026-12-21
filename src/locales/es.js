@@ -3045,4 +3045,9 @@ export default {
   "See all financing options": "Ver todas las opciones de financiación",
   "Email {address}": "Escribir a {address}",
   "Call {number}": "Llamar al {number}",
+  "Items total": "Total de artículos",
+  "Lower 48 states": "48 estados contiguos",
+  "No shipping needed": "No requiere envío",
+  "Outside the lower 48? Call {phone} for a shipping quote.": "¿Fuera de los 48 estados contiguos? Llama al {phone} para cotizar el envío.",
+  "Your pre-order wasn't added. Please try again in a minute, or call {phone}.": "No se añadió tu preventa. Inténtalo de nuevo en un minuto o llama al {phone}.",
 };

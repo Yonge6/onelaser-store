@@ -1,0 +1,1 @@
+window.__OS26_PAGETEXT__=Object.assign(window.__OS26_PAGETEXT__||{},{"cart:ja":{"Your cart":"カート","Continue shopping":"買い物を続ける","Estimated total":"合計見込み","Check out":"ご購入手続きへ","Order special instructions":"注文に関する備考","Preorder":"予約","Your cart is empty":"カートは空です"}});
