@@ -123,7 +123,7 @@ ${when}
   const heading = `<span class="os26-cd-added">${ICON.check}Added to your cart</span><span class="os26-cd-title">{{ 'sections.cart.title' | t }}</span>`;
 
   const pay = `{%- if cart != empty -%}
-  {%- if additional_checkout_buttons -%}<div class="os26-cd-wallets additional-checkout-buttons">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+  {%- if additional_checkout_buttons -%}<div class="os26-cd-wallets additional-checkout-buttons"><p class="os26-or">Or pay faster with</p>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
   <a class="os26-cd-view" href="{{ routes.cart_url }}">View cart</a>
 {%- endif -%}
 `;
@@ -240,6 +240,8 @@ ${when}
   /* less to read (the user, 12-21): the store's payment terms are on its checkout page, the only way on from here when it
      draws no express buttons; where to ship and returns wait in one line */
   cart-drawer #CartDrawer .os26-cd-wallets:has(shopify-accelerated-checkout-cart[wallet-configs="[]"]){display:none}
+  cart-drawer #CartDrawer .os26-or{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;font-size:12px;line-height:16px;color:#6e6e73}
+  cart-drawer #CartDrawer .os26-or::before,cart-drawer #CartDrawer .os26-or::after{content:"";flex:1;height:1px;background:#e5e6ea}
   cart-drawer #CartDrawer .os26-cost-note{display:none!important}
   cart-drawer #CartDrawer .os26-cd-final{margin:8px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-cd-info{margin:8px 0 0}

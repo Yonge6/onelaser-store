@@ -3054,4 +3054,5 @@ export default {
   "Pre-order": "预订",
   "Opening checkout\u2026": "正在打开结算…",
   "Ships within {n} business days": "{n} 个工作日内发货",
+  "Or pay faster with": "或用快捷支付",
 };

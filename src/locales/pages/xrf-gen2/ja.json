@@ -643,5 +643,6 @@
  "Pre-order": "予約注文",
  "Ships within {0} business days": "{0}営業日以内に発送",
  "Shipping and returns": "配送と返品について",
- "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "米国本土{0}州以外への送料は ({1}) {2}-{3} までお問い合わせください。"
+ "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "米国本土{0}州以外への送料は ({1}) {2}-{3} までお問い合わせください。",
+ "Or pay faster with": "または簡単決済"
 }

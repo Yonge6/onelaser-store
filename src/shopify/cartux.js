@@ -161,8 +161,19 @@ function emptyCart() {
   if (go) go.replaceWith(nav); else box.append(nav);
 }
 
+/* A line between Check out and the store's express buttons (the user, 12-21: "需要加一个提示可以快捷支付"); the drawer has its own
+   in the "pay" snippet. cart.css hides it when the store draws none. */
+function expressWords() {
+  const box = document.querySelector("#main-cart-footer .cart__dynamic-checkout-buttons");
+  if (!box || box.querySelector(".os26-or")) return;
+  const p = document.createElement("p");
+  p.className = "os26-or";
+  p.textContent = "Or pay faster with";
+  box.prepend(p);
+}
+
 export function cartUx() {
   addFeedback();
   checkoutFeedback();
-  if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); }
+  if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); }
 }

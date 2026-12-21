@@ -91,6 +91,10 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .cart__footer-wrapper :has(> shopify-accelerated-checkout-cart[wallet-configs="[]"]) #shopify-buyer-consent { display: none !important; }
 .cart__footer-wrapper #shopify-buyer-consent { display: block; margin: 8px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: left; }
 .cart__footer-wrapper #shopify-buyer-consent * { font: inherit !important; }
+/* the line over the express buttons (cartux.js) */
+.cart__footer-wrapper .os26-or { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; }
+.cart__footer-wrapper .os26-or::before, .cart__footer-wrapper .os26-or::after { content: ""; flex: 1; height: 1px; background: #e0e1e6; }
+.cart__footer-wrapper .cart__dynamic-checkout-buttons:has(shopify-accelerated-checkout-cart[wallet-configs="[]"]) .os26-or { display: none; }
 /* under way (cartux.js) */
 .os26-busy { position: relative !important; cursor: progress; }
 .os26-busy > .os26-busy-in { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: inherit; background: inherit; color: #fff; font: 600 16px/24px Poppins, sans-serif !important; }

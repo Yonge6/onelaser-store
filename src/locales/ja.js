@@ -3054,4 +3054,5 @@ export default {
   "Pre-order": "予約注文",
   "Opening checkout\u2026": "チェックアウトを開いています…",
   "Ships within {n} business days": "{n}営業日以内に発送",
+  "Or pay faster with": "または簡単決済",
 };

@@ -33,7 +33,8 @@ const cart = read("src/shopify/cart.js"), ux = read("src/shopify/cartux.js");
 if (cart.indexOf("cartUx();") < 0 || cart.indexOf("cartUx();") > cart.indexOf("preorderWithExtras, true)")) fails.push("cart.js: cartUx() comes before the pre-order button's rerouting, or its press is never seen");
 for (const s of ["#spb__pre-order-button", 'button[name="add"]', ".os26-bar-buy", 'button[name="checkout"]']) if (!ux.includes(s)) fails.push(`cartux.js: ${s} must say that it is under way`);
 if (!/if \(err\) real\?\.removeAttribute\("aria-disabled"\)/.test(ux)) fails.push("cartux.js: after a refused add the button must work again");
-if (/express/i.test(ux.replace(/\/\*[^]*?\*\//g, ""))) fails.push("cartux.js: no express buttons of our own: the store draws the real ones (a cart without a selling plan)");
+if (!ux.includes('"Or pay faster with"') || !read("scripts/cart-drawer-snippets.mjs").includes('<p class="os26-or">Or pay faster with</p>')) fails.push("the line over the express buttons is missing on the cart page or in the drawer (.os26-or)");
+if (/expressRow|EXPRESS/.test(ux.replace(/\/\*[^]*?\*\//g, ""))) fails.push("cartux.js: no express buttons of our own: the store draws the real ones (a cart without a selling plan)");
 for (const f of ["src/shopify/cart.css", "src/shopify/pdp.css", "scripts/cart-drawer-snippets.mjs"]) if (!read(f).includes(".os26-busy-in")) fails.push(`${f}: the look of a button under way is missing (.os26-busy-in)`);
 if (/setAdded\(true\)/.test(read("src/components/ui.jsx").split("const addNow")[1]?.split("};")[0].split("await")[0] || "")) fails.push('ui.jsx: a listing card may say "Added" only after the cart has answered');
 for (const f of ["src/shopify/cart.css", "scripts/cart-drawer-snippets.mjs", "src/styles.css"]) {
