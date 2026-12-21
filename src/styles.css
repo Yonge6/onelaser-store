@@ -5175,7 +5175,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* ===== Footer on phones and small tablets (≤860px, where the link groups fold): Contact folds like them; the social
    icons stay visible. ===== */
 @media (max-width: 860px) {
-  body .site-footer .footer-contact { margin-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  body .site-footer .footer-contact { margin-top: 0; } /* no line of its own: the legal row right below draws one */
   body .site-footer .footer-contact h3 { margin: 0; }
   body .site-footer .footer-contact:not(.open) > p { display: none; }
   body .site-footer .footer-social { margin: 16px 0 4px; }
@@ -5745,7 +5745,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-price small { font-size: 14px; line-height: 20px; color: #71717a; }
 .su-price .su-save { align-self: center; padding: 2px 8px; border-radius: 6px; background: #ffe9e2; color: var(--brand-dark); font-size: 14px; line-height: 20px; font-weight: 600; }
 .su-types, .su-fams { display: flex; flex-wrap: wrap; gap: 8px; }
-.su-types > *, .su-fams button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; font-size: 14px; line-height: 20px; color: #27272a; transition: border-color .2s; }
+.su-types > *, .su-fams button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; text-align: left; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; font-size: 14px; line-height: 20px; color: #27272a; transition: border-color .2s; }
 .su-types > *:hover { border-color: #a1a1aa; }
 .su-types > .on { border-color: #09090b; box-shadow: inset 0 0 0 .5px #09090b; font-weight: 600; }
 .su-color > span { min-width: 0; font-weight: 400; }
@@ -5939,8 +5939,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* Phones: short text links and thin controls get a finger-sized touch area around them; nothing drawn moves. A new small
    link joins the list. */
 @media (max-width: 860px) {
-  .footer-contact { padding-bottom: 28px; }
-  .footer-bottom { margin-top: 0; }
   .footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a { position: relative; }
   :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a)::after { content: ""; position: absolute; inset: -11px -6px; }
 }
