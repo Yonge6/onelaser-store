@@ -38,6 +38,12 @@ const LIST = [[/hydra-\d+-gen2/, "hydra-gen2"], [/xrf-model|demo-host/, "xrf-gen
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
 const patches = new URL("../theme-patches/", import.meta.url);
 let words = 0;
+// the popups' and buttons' own words (src/shopify/pdp.js) that the Hydra Gen2 list has belong in every machine's list
+{
+  const js = fs.readFileSync(new URL("../src/shopify/pdp.js", import.meta.url), "utf8");
+  const own = JSON.parse(fs.readFileSync(new URL("hydra-gen2/keys.json", root), "utf8")).filter((k) => /[a-z]{3}/.test(k) && k.length > 3 && !k.startsWith("{") && js.includes(`"${k}"`));
+  for (const page of ["xrf-gen2", "vertigo", "hydra-gen1", "cobra"]) { const has = new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))); for (const k of own) if (!has.has(k)) bad.push(`${page}/keys.json: "${k}" is said by src/shopify/pdp.js and has no translation there: copy it from hydra-gen2`); }
+}
 for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test(x))) {
   const list = LIST.find(([re]) => re.test(f))?.[1];
   if (!list) continue; // the XT page keeps its English words, as before

@@ -224,7 +224,7 @@ def xrf(two):
         titles={k["tests"]: "See XRF put to the test.", k["stories"]: "Real businesses. Real results."},
         anchors={k["fox"]: "", k["tests"]: "Reviews", k["stories"]: "Owner-stories"},
         plain=[k["fox"], k["faq"]],
-        tiles=tiles("3/2/1", (BROCHURE["x"], "Download Brochure")),
+        tiles={k: v for k, v in tiles("3/2/1", ("", "")).items() if k in ("icon4", "tcvx4")} if two else tiles("3/2/1", (BROCHURE["x"], "Download Brochure")),  # Gen2 has its own brochure form there
         bullets=None if two else bullets(("38W RF metal tube", "up to 30,000 hours, air-cooled."), ("True speed 1,200 mm/s, 3G", "29,430 mm/s² acceleration."),
                                          ("Professional detail", "2,000 DPI · 0.07 mm dot · ≤ 0.01 mm repeat."), ("Work area", "24 × 12 in bed · camera in the lid.")),
     )

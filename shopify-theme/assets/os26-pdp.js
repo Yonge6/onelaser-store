@@ -386,6 +386,7 @@
   const usdIn = (el) => { const m = (el?.textContent || "").match(/\$\s?([\d,]+(?:\.\d+)?)/); return m ? Number(m[1].replace(/,/g, "")) : null; };
   const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const priceShown = () => [...box.querySelectorAll('[id^="price-"] .price-item--last, [id^="price-"] .price__regular .price-item')].find(seen);
+  const FREE = /free|免费|包邮|無料|kostenlos|gratis|gratuit|offert/i; // "Free" as the page's five languages say it (scripts/check-needs-cart.mjs)
   const freightShown = () => box.querySelector(".ol-shipping-cost__value");
   /* What each machine needs on day one, from its own page and spec table (scripts/pdp-plans.py; the user, 12-21: every machine
      page after the Hydra one, the XT left as it was). "glass": a water-cooled glass tube without a chiller of its own ("hybrid": only that option
@@ -452,6 +453,12 @@
     const free = units.slice(units.length - Math.min(units.length, heldFrom(items, chillerId, machineId)[chillerId] || 0)).slice(0, need);
     return free.reduce((n, x) => n + x, 0) + (need - free.length) * price;
   };
+  /* partCost: the same for any other part of a list: units in the cart at the cart's price, the missing ones at the store's
+     (gpt-review 12-21, blocked: a discounted LightBurn in the cart was counted at its full price). */
+  const partCost = (items, id, need, price) => {
+    const units = (items || []).filter((i) => i.variant_id === id).flatMap((i) => Array(i.quantity).fill((i.final_price ?? i.price ?? price * 100) / 100)).slice(0, need);
+    return units.reduce((n, x) => n + x, 0) + (need - units.length) * price;
+  };
   const toAdd = (want, held) => want.map((w) => ({ ...w, quantity: w.quantity - (held[w.id] || 0) })).filter((w) => w.quantity > 0);
   const buyOnce = async (want, drawnWith, io) => {
     const held = await io.cart();
@@ -476,6 +483,10 @@
   let product = null; // the store's own record of this product: variants with id, title and price
   const productOnce = (() => { let p; return () => (p ||= fetch(location.pathname.replace(/\/$/, "") + ".js").then((r) => (r.ok ? r.json() : null)).catch(() => null).then((j) => { product = j; if (!j) p = null; return j; })); })();
   const known = {}; // part handle -> price, once the store gave it
+  /* What the cart holds, for the cost box: the box and the list count a chiller that is there already the same way
+     (gpt-review 12-21, blocked: they disagreed). Read once, and again after something was added on this page. */
+  let cartHeld = null, coolerId = 0, reading = null;
+  const readCart = () => (reading ||= Promise.all([cartItems(), infoOf(PARTS_OF.chiller)]).then(([list, info]) => { cartHeld = list || []; coolerId = info?.id || 0; reading = null; }));
   const asking = {};
   const tries = {};
   const ask = (handle, then) => {
@@ -497,13 +508,15 @@
     if (!v) return null;
     const qty = quantity();
     const hybrid = glassTube(v.title); // its glass tube is water-cooled
-    const chiller = hybrid ? (PARTS_OF.chiller in known ? known[PARTS_OF.chiller] : (ask(PARTS_OF.chiller, then), null)) : 0;
+    const each = hybrid ? (PARTS_OF.chiller in known ? known[PARTS_OF.chiller] : (ask(PARTS_OF.chiller, then), null)) : 0;
+    // the chillers of this purchase, all together: one in the cart that is free for it keeps the cart's price
+    const chiller = each == null ? null : !hybrid ? 0 : cartHeld === null ? (readCart().then(then), null) : coolerCost(cartHeld, coolerId, v.id, qty, each);
     const sEl = freightShown();
-    const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
+    const s = sEl ? (usdIn(sEl) ?? (FREE.test(sEl.textContent) ? 0 : null)) : null;
     const machine = (v.price / 100) * qty;
     const ready = chiller != null && s != null;
-    return { id: v.id, title: v.title === "Default Title" ? "" : v.title, qty, hybrid, machine, chiller: chiller == null ? null : chiller * qty, freight: qty > 1 ? null : s, ready,
-      sum: ready ? machine + chiller * qty + (qty > 1 ? 0 : s) : null };
+    return { id: v.id, title: v.title === "Default Title" ? "" : v.title, qty, hybrid, machine, chiller, freight: qty > 1 ? null : s, ready,
+      sum: ready ? machine + chiller + (qty > 1 ? 0 : s) : null };
   };
   // the needs list's prices, asked for before the list is opened
   const load = (src) => { if (src) new Image().src = src; };
@@ -551,6 +564,12 @@
     deliveryBox.after(total);
     paint();
     const later = () => requestAnimationFrame(paint);
+    if (needs?.glass) {
+      const again = () => readCart().then(paint);
+      document.addEventListener("os26:cart-added", again);
+      window.addEventListener("pageshow", (e) => e.persisted && again());
+      window.addEventListener("focus", again); // the cart may have changed in another tab
+    }
     const watch = new MutationObserver(later);
     for (const el of [box.querySelector('[id^="price-"]'), deliveryBox]) if (el) watch.observe(el, { subtree: true, childList: true, characterData: true });
     // the variant id and the quantity are form values: a change to them is not a change to the page
@@ -595,8 +614,8 @@
     try {
       const [, first, chillerInfo, filter, rotary, lightburn] = await Promise.all([productOnce(), cartItems(), ...[PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf)]);
       if (chillerInfo) known[PARTS_OF.chiller] = chillerInfo.price;
-      let c = count(() => {});
-      if (c?.hybrid && c.chiller == null) c = count(() => {});
+      if (first) { cartHeld = first; coolerId = chillerInfo?.id || 0; } // the box and the list from the same cart
+      const c = count(() => {});
       if (!c || sheet.open) return;
       const panel = document.createElement("div");
       panel.className = "os26-doc os26-needs";
@@ -618,8 +637,8 @@
     const heldIn = (list) => heldFrom(list, chillerInfo?.id, c.id);
     const held = heldIn(items);
     const inCart = (id, n) => (held[id] || 0) >= n;
-    const cooling = !c.hybrid || c.chiller == null || !chillerInfo?.id ? c.chiller : coolerCost(items, chillerInfo.id, c.id, c.qty, c.chiller / c.qty);
-    const part = (info) => info?.id && { id: info.id, quantity: 1, each: info.price };
+    const cooling = !c.hybrid || c.chiller == null || !chillerInfo?.id ? c.chiller : coolerCost(items, chillerInfo.id, c.id, c.qty, chillerInfo.price);
+    const part = (info) => info?.id && { id: info.id, quantity: 1, each: partCost(items, info.id, 1, info.price) };
     const machine = { id: c.id, quantity: c.qty };
     const chiller = c.hybrid && chillerInfo?.id ? { id: chillerInfo.id, quantity: c.qty } : null;
     const ship = window.OneLaserPreorderShip?.[c.id];
@@ -668,7 +687,7 @@
         when.textContent = "Pre-order. " + (!day ? ship.replace(/\.$/, "") + "." : day > new Date() ? "Ships by " + day.toLocaleDateString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric" }) + "." : "");
         row.querySelector(".os26-needs-what").append(when);
       }
-      row.querySelector(".os26-needs-price b").textContent = price;
+      row.querySelector(".os26-needs-price b").textContent = tag === "Optional" && buy ? usd(buy.each) : price;
       const em = row.querySelector("em");
       if (pickable) {
         const input = document.createElement("input");

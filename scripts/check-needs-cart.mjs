@@ -16,7 +16,7 @@ const js = readFileSync("src/shopify/pdp.js", "utf8");
 const at = js.indexOf("/* <cart-math>"), end = js.indexOf("/* </cart-math> */");
 if (at < 0 || end < at) fails.push('src/shopify/pdp.js has no "<cart-math>" block (pickVariant): keep it there, where it can be run on its own');
 else {
-  const { pickVariant, toAdd, buyOnce, answerOf, heldFrom, coolerCost } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf, heldFrom, coolerCost };")();
+  const { pickVariant, toAdd, buyOnce, answerOf, heldFrom, coolerCost, partCost } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf, heldFrom, coolerCost, partCost };")();
   const V = [
     { id: 1, options: ["Hydra 13 Pro - 70W RF"] },
     { id: 2, options: ["Hydra 13 Hybrid - 38W RF + 130W DC"] },
@@ -67,11 +67,23 @@ else {
   same(coolerCost([CW], 22, 8, 1, 699), 559, "a CW-5200 in the cart: its price, not a new chiller's");
   same(coolerCost([CW], 22, 8, 2, 699), 1258, "two machines, one CW-5200 in the cart: one of each price");
   same(coolerCost([COBRA, CW], 22, 8, 1, 699), 699, "the CW-5200 in the cart cools the Cobra there: this machine needs a new one");
+  const LB = { variant_id: 33, quantity: 1, handle: "lightburn-software-pro-license-key", final_price: 14900 };
+  same([partCost([LB], 33, 1, 199), partCost([], 33, 1, 199), partCost([LB], 33, 2, 199)], [149, 199, 348], "a discounted extra in the cart counts at the cart's price, a missing one at the store's (gpt-review 12-21)");
   same(coolerCost([], 22, 8, 1, 699), 699, "an empty cart: the store's price");
   same(toAdd([HYDRA], { 11: 5 }), [], "more in the cart than asked for: nothing to add, nothing taken away");
   same([[200, { items: [] }], [200, { status: 422, errors: "x" }], [422, { status: 422 }], [503, null], [200, null]].map(([a, b]) => answerOf(a, b)), ["ok", "refused", "refused", "unknown", "unknown"], "what the store's answers mean");
 }
 if (!/const cooling = !c\.hybrid \|\|/.test(js) || !/usd\(c\.sum - c\.chiller \+ cooling \+/.test(js)) fails.push("src/shopify/pdp.js: the list's subtotal counts the chiller by coolerCost (what the cart holds at its own price)");
+// the cost box and the list count from the same cart, by the same function (gpt-review 12-21, blocked: $5,197 beside $5,057)
+if ((js.match(/\bcoolerCost\(/g) || []).length !== 2 || !/each: partCost\(items, info\.id, 1, info\.price\)/.test(js) || !/cartHeld = first;/.test(js)) fails.push("src/shopify/pdp.js: the cost box (count) and the list (needsPanel) both count the chiller by coolerCost, from the cart (cartHeld), and an extra by partCost");
+// "Free" freight is known by its word, which the page translates: the box vanished in every other language
+{
+  const free = /const FREE = \/(.+)\/i;/.exec(js)?.[1];
+  for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "cobra", "hydra-gen1"]) for (const code of ["zh", "ja", "de", "es", "fr"]) {
+    const word = JSON.parse(readFileSync(`src/locales/pages/${page}/${code}.json`, "utf8")).Free;
+    if (word && !(free && new RegExp(free, "i").test(word))) fails.push(`src/shopify/pdp.js: FREE does not know "${word}" (${page}/${code}.json): the cost box would disappear`);
+  }
+}
 // one way in: a single request, in a single place, from the one button; extras start unticked
 const sends = js.match(/cart\/add/g).length - (js.match(/form\[action\*="\/cart\/add"\]/g) || []).length;
 if (sends !== 1) fails.push(`src/shopify/pdp.js names cart/add ${sends} times outside the page's form: the needs list sends one request, in addAll`);

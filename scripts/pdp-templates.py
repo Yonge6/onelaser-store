@@ -512,7 +512,9 @@ def rebuilt(plan):
 def ours_in_main(data, plan):
     """The same for our parts of the buy box: the four points and the four lines under the pictures."""
     main = data["sections"]["main"]
-    return [main["blocks"].get("os26_points"), {k: main["settings"].get(k) for k in plan.get("tiles") or {}}] if "os26_points" in main["blocks"] else None
+    if not any(k in data["sections"] for k in ("os26_highlights",)):
+        return None  # never been through here
+    return [main["blocks"].get("os26_points") if plan.get("bullets") else None, {k: main["settings"].get(k) for k in plan.get("tiles") or {}}]
 
 
 def follow(data, plan, sample):
