@@ -7,7 +7,7 @@
 {%- paginate search.results by 100 -%}
 <script>
   window.__OS26__.search = {
-    q: {{ search.terms | json }}, page: {{ paginate.current_page }}, pages: {{ paginate.pages }},
+    q: {{ search.terms | json }}, page: {{ paginate.current_page }}, pages: {{ paginate.pages }}, prev: {{ paginate.previous.url | json }}, next: {{ paginate.next.url | json }},
     products: [{%- for r in search.results -%}{%- if r.object_type == 'product' and r.price > 0 and r.type != 'Refurbished machine' -%}{{ r.handle | json }},{%- endif -%}{%- endfor -%}],
     articles: [{%- for r in search.results -%}{%- if r.object_type == 'article' -%}{ t: {{ r.title | json }}, u: {{ r.url | json }}, i: {% if r.image %}{{ r.image | image_url: width: 1200 | json }}{% else %}null{% endif %} },{%- endif -%}{%- endfor -%}],
     infos: [{%- for r in search.results -%}{%- if r.object_type == 'page' -%}{ t: {{ r.title | json }}, u: {{ r.url | json }} },{%- endif -%}{%- endfor -%}]

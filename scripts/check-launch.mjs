@@ -38,9 +38,9 @@ const pages = [
   ...collections.map((u) => [u, "new", "collection"]),
   ...PAGE_TEMPLATES.map(([path, view]) => [path, "new", "page", view]),
   // written into the draft's default templates: in place as soon as the theme is published
-  ["/collections", "new", "collections"],
-  ["/search", "new", "search"],
-  ["/pages/there-is-no-such-page", "new", "404"],
+  ["/collections", "now", "collections"],
+  ["/search", "now", "search"],
+  ["/pages/there-is-no-such-page", "now", "404"],
   ["/products/vertigo-vertical-laser-engraver", "old", "product"],
   ["/cart", "old", "cart"],
   ["/pages/xmas26", "old", "page"],
@@ -51,12 +51,13 @@ export function judge({ path, want, kind, status, html, finalPath, theme, launch
   if (theme && servedTheme !== theme) return { mark: "✗", state: "other theme", fail: `served by theme ${servedTheme || "?"}, not ${theme} (preview not applied)` };
   if (status !== (kind === "404" ? 404 : 200)) return { mark: "✗", state: `HTTP ${status}`, fail: `HTTP ${status}` };
   if (finalPath !== path) return { mark: "✗", state: `ended at ${finalPath}`, fail: `redirected to ${finalPath} instead of showing ${path}` };
-  const pageType = (html.match(/"pageType":"([a-z_]+)"/) || [])[1];
+  const pageType = (html.match(/"pageType":"([a-z_0-9]+)"/) || [])[1];
   if (pageType !== kind) return { mark: "✗", state: `a ${pageType || "?"} page`, fail: `shows a ${pageType || "?"} page, not a ${kind} page` };
   const isNew = html.includes('id="os26-root"');
   const chrome = html.includes('id="os26-header"') && (isNew || html.includes('id="os26-layer"'));
   const state = isNew ? "new page" : chrome ? "old page, new menu" : "old page, OLD menu";
   if (!chrome) return { mark: "✗", state, fail: "the new menu and footer are missing (layout not wired to snippets/os26-chrome.liquid)" };
+  if (want === "now" && !isNew) return { mark: "✗", state, fail: "still the old page: its default template in this theme is not ours" };
   if (want === "new" && !isNew) return { mark: "·", state, fail: launched ? "still the old page at its plain address" : null };
   if (want === "new" && isNew && view && !html.includes(`view: ${JSON.stringify(view)}`)) return { mark: "✗", state, fail: `drawn with another template than ${view}` };
   if (want === "old" && isNew) return { mark: "✗", state, fail: "drawn as a new page, which the redesign does not have for it" };
@@ -79,6 +80,9 @@ if (process.argv.includes("--self-test")) {
     ["404", { path: "/collections/x", want: "new", kind: "collection", status: 404, html: html("404", OLD), finalPath: "/collections/x" }, "✗"],
     ["credit application given the about us template", { path: "/pages/x", want: "new", kind: "page", status: 200, html: html("page", NEW + ' view: "os26-about"'), finalPath: "/pages/x", view: "os26-loan" }, "✗"],
     ["credit application with its own template", { path: "/pages/x", want: "new", kind: "page", status: 200, html: html("page", NEW + ' view: "os26-loan"'), finalPath: "/pages/x", view: "os26-loan" }, "✓"],
+    ["a missing page shows our 404 page", { path: "/pages/x", want: "now", kind: "404", status: 404, html: html("404", NEW), finalPath: "/pages/x" }, "✓"],
+    ["a missing page shows the old 404 page", { path: "/pages/x", want: "now", kind: "404", status: 404, html: html("404", OLD), finalPath: "/pages/x" }, "✗"],
+    ["search still drawn the old way before launch", { path: "/search", want: "now", kind: "search", status: 200, html: html("search", OLD), finalPath: "/search" }, "✗"],
     ["published theme answered instead of the preview", { path: "/", want: "new", kind: "index", status: 200, html: html("index", NEW).replace(T, "1"), finalPath: "/" }, "✗"],
   ];
   const bad = [];

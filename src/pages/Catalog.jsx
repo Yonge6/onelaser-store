@@ -18,7 +18,7 @@ const GROUPS = [
 ];
 
 function PicCard({ k, title }) {
-  const from = PRERENDER ? 0 : startPrice(products, collections[k].filter, shopData().sets?.[(COLLECTION_URL[k] || "").replace("/collections/", "")]);
+  const from = PRERENDER ? 0 : startPrice(products, collections[k].filter, shopData().from?.[(COLLECTION_URL[k] || "").replace("/collections/", "")]);
   return (
     <Link to={k === "vertigo" ? "/products/vertigo-vertical-laser-engraver" : `/collections/${k}`} className="ct-card">
       <img src={asset(LIST_PICS[k])} alt="" width="1200" height="800" loading="lazy" />

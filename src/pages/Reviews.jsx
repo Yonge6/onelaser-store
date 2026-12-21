@@ -53,6 +53,7 @@ export default function Reviews() {
           ))}
         </div>
         {n < list.length && <p className="rv-more"><button type="button" className="ih-btn line" onClick={() => setN(n + STEP)}>{t("Show more reviews")}</button></p>}
+        {(tab === "All" || tab === "Trustpilot") && <p className="rv-note">{`Trustpilot · ${trustpilot.asOf}: `}{t("Showing a selection of our 4 and 5-star reviews.")}</p>}
         <p className="rv-note">{t("The scores count every review on our product pages. Reviews written before the machine arrived are not listed here.")}</p>
       </section>
       <section className="container sup-sec" aria-labelledby="rv-films">

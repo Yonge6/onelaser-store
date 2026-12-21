@@ -58,7 +58,7 @@
 #MainContent .troubleshooting-help .content-item * { color: inherit; }
 #MainContent .troubleshooting-help .item-icon { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; border-radius: 12px; background: #fff; color: var(--blue); }
 #MainContent .troubleshooting-help .item-icon svg { width: 24px; height: 24px; }
-#MainContent .troubleshooting-help .item-title { margin: 8px 0 0; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
+#MainContent .troubleshooting-help .item-title { margin: 8px 0 0; text-align: left; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
 #MainContent .troubleshooting-help .item-text { margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); text-align: left; }
 #MainContent .troubleshooting-help .item-btn { height: 40px; margin-top: 8px; padding: 0 20px; font-size: 14px; line-height: 20px; color: #fff; }
 

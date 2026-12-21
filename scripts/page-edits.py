@@ -60,7 +60,8 @@ for name, edits in EDITS.items():
             box[1]["settings"][key] = new; continue
         hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and v == old]
         if not hits and not any(k == key and v == new for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {old[:50]!r} is not there any more")
-        for o, k in hits[:1]: o[k] = new
+        if len(hits) > 1: fails.append(f"{name}: {key} {old[:50]!r} stands in {len(hits)} places: name its block with @"); continue
+        for o, k in hits: o[k] = new
     done.append((name, (head.group(0) if head else "") + json.dumps(d, indent=2, ensure_ascii=False) + "\n"))
 if fails: sys.exit("page edits stopped, the team changed these since:\n  " + "\n  ".join(fails))
 os.makedirs(out, exist_ok=True)

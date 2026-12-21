@@ -29,15 +29,6 @@
     },
     "1740623770eed6460c": {
       "type": "apps",
-      "blocks": {
-        "cevoid_engagement_program_program_widget_bgM98F": {
-          "type": "shopify://apps/cevoid-loyalty-platform/blocks/program-widget/9450f6a3-c2f4-4c2b-89fd-0e953de7e620",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "cevoid_engagement_program_program_widget_bgM98F"
-      ],
       "disabled": true,
       "settings": {
         "include_margins": true

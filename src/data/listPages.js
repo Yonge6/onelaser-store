@@ -38,11 +38,13 @@ export const LIST_LEAD = {
 /** Which series' slogan stands over the lead. */
 export const LIST_SERIES = { "xrf-series": "xrf", "cobra-series": "cobra", "hydra-gen2": "hydra", vertigo: "vertigo" };
 
-/** The "From" price of a collection's card: the lowest that can be bought today. own = the handles the store has in that
-    collection (it may hold more than our own grouping: the X Series has the XT too); sold-out products are left out.
+/** The "From" price of a collection's card: the lowest that can be bought today. cents = what the store says for that
+    collection (sections/os26-info.liquid, window.__OS26__.from; null: nothing in stock). Where the store says nothing (one
+    product instead of a collection, the preview) it is worked out from our own list, sold-out products left out.
     0: no price is shown. */
-export function startPrice(products, filter, own) {
-  const here = products.filter((p) => p.available && (own ? own.includes(p.handle) : filter(p)));
+export function startPrice(products, filter, cents) {
+  if (cents !== undefined) return cents ? cents / 100 : 0;
+  const here = products.filter((p) => p.available && filter(p));
   return here.length ? Math.min(...here.map((p) => p.price)) : 0;
 }
 /** A review's date as a number to sort by: "May 2026" (our pages) or "Nov 2, 2026" (Trustpilot). */

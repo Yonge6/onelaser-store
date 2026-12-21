@@ -7,7 +7,7 @@ import { Card } from "./Collection.jsx";
 import "../list.css";
 
 /* The store's search results: /search?q=… (templates/search.json, sections/os26-search.liquid lists what the store found:
-   shopData().search = { q, page, pages, products: [handle], articles: [{ t, u, i }], infos: [{ t, u }] }). */
+   shopData().search = { q, page, pages, prev, next, products: [handle], articles: [{ t, u, i }], infos: [{ t, u }] }). */
 export function SearchField({ q = "" }) {
   return (
     <form className="sr-field" action="/search" role="search" onSubmit={SHOP ? undefined : (e) => { e.preventDefault(); go(`/search?q=${encodeURIComponent(e.currentTarget.elements.q.value)}`); }}>
@@ -42,9 +42,9 @@ export default function Search() {
         {on === "infos" && <ul className="sr-pages">{s.infos.map((a) => <li key={a.u}><a href={a.u}>{a.t}<Icon name="arrow" size={18} /></a></li>)}</ul>}
         {s.pages > 1 && (
           <nav className="sr-turn" aria-label={t("Pages")}>
-            {s.page > 1 && <a className="ih-btn line" href={`/search?q=${encodeURIComponent(s.q)}&page=${s.page - 1}`}>{t("Previous")}</a>}
+            {s.prev && <a className="ih-btn line" href={s.prev}>{t("Previous")}</a>}
             <span>{s.page} / {s.pages}</span>
-            {s.page < s.pages && <a className="ih-btn line" href={`/search?q=${encodeURIComponent(s.q)}&page=${s.page + 1}`}>{t("Next")}</a>}
+            {s.next && <a className="ih-btn line" href={s.next}>{t("Next")}</a>}
           </nav>
         )}
         {!tabs.length && (

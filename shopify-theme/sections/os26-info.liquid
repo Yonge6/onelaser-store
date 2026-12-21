@@ -15,9 +15,20 @@
   Any other page given one of these templates shows its own text.
 {% endcomment %}
 {%- if request.page_type == 'list-collections' -%}
-  {%- comment -%} which products each collection really holds (src/pages/Catalog.jsx: the "From" price on its card) {%- endcomment -%}
+  {%- comment -%} the lowest price that can be bought today in each collection, in cents, straight from the store: the "From"
+    price on its card (src/pages/Catalog.jsx). null: nothing in stock, no price is shown. {%- endcomment -%}
   {%- assign os26_cols = 'x-series,hydra-gen-2-rf-laser-engravers-cutters,cobra-series,laser-rotary-attachments,fume-extractors,chiller-base,laser-focus-lens-mirrors,acrylic-sheets-for-laser-engraving-cutting,leatherette-for-laser-engraving-cutting' | split: ',' -%}
-  <script>window.__OS26__.sets = { {%- for h in os26_cols -%}{{ h | json }}: {{ collections[h].products | map: 'handle' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} };</script>
+  <script>window.__OS26__.from = {
+    {%- for h in os26_cols -%}
+      {%- assign os26_low = nil -%}
+      {%- for p in collections[h].products limit: 100 -%}
+        {%- if p.available == false or p.price <= 0 or p.type == 'Refurbished machine' -%}{%- continue -%}{%- endif -%}
+        {%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}
+        {%- if v and os26_low == nil or v.price < os26_low -%}{%- assign os26_low = v.price -%}{%- endif -%}
+      {%- endfor -%}
+      {{ h | json }}: {{ os26_low | json }},
+    {%- endfor -%}
+  };</script>
 {%- endif -%}
 <div id="os26-page">
   {%- case template.suffix -%}
