@@ -34,7 +34,7 @@ execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio:
 }
 
 /* Theme assets are one flat folder: "front/cobra-8-front.webp" → "os26-front-cobra-8-front.webp" (shopAssetName in src/shopify/shop.js).
-   "pay" (payment icons) belongs to the cart, which the theme does not carry yet. */
+   "pay" (payment icons): only the four express ways of the cart page (EXPRESS in src/shopify/cartux.js). */
 const SKIP = new Set(["pay", "wiki-hero-lineup.jpg"]);
 const walk = (dir, prefix = "") => {
   for (const f of readdirSync(dir)) {
@@ -45,6 +45,7 @@ const walk = (dir, prefix = "") => {
   }
 };
 walk("public/assets");
+for (const [, f] of readFileSync("src/shopify/cartux.js", "utf8").match(/export const EXPRESS = (\[.*\]);/)[1].matchAll(/\["([\w-]+)", "/g)) cpSync(`public/assets/pay/${f}.svg`, join(out, `os26-pay-${f}.svg`));
 /* The old theme's machine pages (snippets/os26-chrome.liquid loads both there only). */
 for (const f of ["pdp.css", "pdp.js"]) cpSync(join("src/shopify", f), join(out, `os26-${f}`));
 /* Policies and terms (snippets/ol-shipping-policy.liquid), and the Help Center under the name the team's kb- sections load. */

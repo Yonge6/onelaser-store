@@ -7,7 +7,7 @@ import { DRAWER_FINAL_SALE } from "../src/data/site.js";
 const f = "shopify-theme/snippets/os26-cart-notes.liquid";
 const s = readFileSync(f, "utf8");
 const bad = [];
-const promise = s.indexOf("30");
+const promise = s.indexOf("30-day"); // not the "30" of the phone number
 const guard = s.lastIndexOf("{% if os26_back %}", promise);
 if (promise < 0) bad.push("the returns line is missing");
 else if (guard < 0 || s.slice(guard, promise).includes("{% endif %}")) bad.push("the 30-day returns promise must sit inside {% if os26_back %} (set only when a returnable item is in the cart)");

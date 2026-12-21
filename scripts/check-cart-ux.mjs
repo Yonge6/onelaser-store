@@ -31,6 +31,7 @@ const read = (f) => readFileSync(f, "utf8");
 const cart = read("src/shopify/cart.js"), ux = read("src/shopify/cartux.js");
 if (cart.indexOf("cartUx();") < 0 || cart.indexOf("cartUx();") > cart.indexOf("preorderWithExtras, true)")) fails.push("cart.js: cartUx() comes before the pre-order button's rerouting, or its press is never seen");
 for (const s of ["#spb__pre-order-button", 'button[name="add"]', ".os26-bar-buy", 'button[name="checkout"]']) if (!ux.includes(s)) fails.push(`cartux.js: ${s} must say that it is under way`);
+if (!/export const EXPRESS = \[\["shop-pay"[^;]*"paypal"[^;]*"apple-pay"[^;]*"google-pay"/.test(ux) || /EXPRESS[^;]*amazon/.test(ux) || (ux.match(/expressRow\(\)/g) || []).length < 3) fails.push("cartux.js: with a pre-order the four express ways of the checkout page are offered under Check out (Amazon Pay is not one of them), on the cart page and in the drawer");
 for (const f of ["src/shopify/cart.css", "src/shopify/pdp.css", "scripts/cart-drawer-snippets.mjs"]) if (!read(f).includes(".os26-busy-in")) fails.push(`${f}: the look of a button under way is missing (.os26-busy-in)`);
 if (/setAdded\(true\)/.test(read("src/components/ui.jsx").split("const addNow")[1]?.split("};")[0].split("await")[0] || "")) fails.push('ui.jsx: a listing card may say "Added" only after the cart has answered');
 for (const f of ["src/shopify/cart.css", "scripts/cart-drawer-snippets.mjs", "src/styles.css"]) {

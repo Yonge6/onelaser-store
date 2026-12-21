@@ -872,5 +872,14 @@
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "速く小さなパルスで、高速彫刻でも細い線となめらかな陰影を保ちます。",
  "Saved": "割引額",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
- "Ships within {0} business days": "{0}営業日以内に発送"
+ "Ships within {0} business days": "{0}営業日以内に発送",
+ "Or pay faster on the checkout page": "チェックアウト画面ではこちらでもすばやくお支払いいただけます",
+ "Shipping and returns": "配送と返品について",
+ "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "米国本土{0}州以外への送料は ({1}) {2}-{3} までお問い合わせください。",
+ "Pairs well with your machine": "このマシンと相性のいいアイテム",
+ "Add": "追加",
+ "Someone must be there to receive and inspect the delivery.": "配達時には、受け取りと検品のためにどなたかの立ち会いが必要です。",
+ "{0}-day returns. Conditions and fees apply.": "{0} 日間返品可能。条件と手数料が適用されます。",
+ "Return policy": "返品ポリシー",
+ "Software and services are final sale.": "ソフトウェアとサービスは返品・返金できません。"
 }

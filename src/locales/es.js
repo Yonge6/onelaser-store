@@ -3054,4 +3054,5 @@ export default {
   "Pre-order": "Preventa",
   "Opening checkout\u2026": "Abriendo el pago…",
   "Ships within {n} business days": "Se envía en {n} días hábiles",
+  "Or pay faster on the checkout page": "O paga más rápido en la página de pago",
 };

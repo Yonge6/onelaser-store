@@ -641,5 +641,8 @@
  "Free": "Gratis",
  "Tax is calculated at checkout.": "Los impuestos se calculan al pagar.",
  "Pre-order": "Preventa",
- "Ships within {0} business days": "Se envía en {0} días hábiles"
+ "Ships within {0} business days": "Se envía en {0} días hábiles",
+ "Or pay faster on the checkout page": "O paga más rápido en la página de pago",
+ "Shipping and returns": "Envío y devoluciones",
+ "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3} para cotizar el envío."
 }

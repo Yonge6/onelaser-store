@@ -641,5 +641,8 @@
  "Free": "Kostenlos",
  "Tax is calculated at checkout.": "Steuern werden an der Kasse berechnet.",
  "Pre-order": "Vorbestellung",
- "Ships within {0} business days": "Versand innerhalb von {0} Werktagen"
+ "Ships within {0} business days": "Versand innerhalb von {0} Werktagen",
+ "Or pay faster on the checkout page": "Oder schneller auf der Kassenseite bezahlen",
+ "Shipping and returns": "Versand und Rückgabe",
+ "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "Außerhalb der {0} Festlandstaaten? Versandangebot unter ({1}) {2}-{3}."
 }

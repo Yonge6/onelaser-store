@@ -6,7 +6,7 @@ import { FONT, SIZES, nearest, weight } from "../typeScale.js";
    the nearest size of the scale (its line height in the same proportion), the nearest weight, and Poppins. Icon fonts
    (stars of the reviews app and the like) are left alone. Done again when the window width changes (the theme has its
    own sizes per width) and for content the page adds later (variant change, cart drawer, apps). */
-const OURS = "#os26-header, #os26-footer, #os26-layer, #os26-root, svg";
+const OURS = ".__affirm-logo, #os26-header, #os26-footer, #os26-layer, #os26-root, svg";
 const ICON = /icon|star|jdgm|awesome|glyph|material|swiper|slick|dashicons/i;
 const FIELDS = "input, select, textarea, button";
 const PROPS = ["font-size", "line-height", "font-weight", "font-family"];

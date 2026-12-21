@@ -108,12 +108,15 @@ ${when}
   endfor
 -%}
 {%- if cart != empty -%}
+{%- comment -%} Final sale is said in the open; the rest is one line that opens (the user, 12-21: "信息太多了") {%- endcomment -%}
+{%- if os26_final or os26_refurb -%}<p class="os26-cd-final">{% if os26_final %}<span>Software and services are final sale.</span>{% endif %}{% if os26_refurb %} <span>Refurbished machines are final sale: no returns or exchanges.</span>{% endif %}</p>{%- endif -%}
+<details class="os26-cd-info"><summary>Shipping and returns</summary>
 <div class="os26-cd-notes">
-  <p>${ICON.truck}<span><span>Orders are processed in ${process[0]}–${process[1]} business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %}</span></p>
+  <p>${ICON.truck}<span><span>Orders are processed in ${process[0]}–${process[1]} business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %} <span>Outside the lower 48? Call (626) 800-4130 for a shipping quote.</span></span></p>
   {%- if os26_back or os26_final or os26_refurb -%}
-  <p>${ICON.back}<span>{% if os26_back %}<span>${returns}</span>{% endif %}{% if os26_final %} <span>Software and services are final sale.</span>{% endif %}{% if os26_refurb %} <span>Refurbished machines are final sale: no returns or exchanges.</span>{% endif %} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
+  <p>${ICON.back}<span>{% if os26_back %}<span>${returns}</span>{% endif %} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
   {%- endif -%}
-</div>
+</div></details>
 {%- endif -%}
 `;
 
@@ -234,6 +237,39 @@ ${when}
   @keyframes os26-turn { to { transform: rotate(1turn); } }
   cart-drawer #CartDrawer .os26-pre{margin:2px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-pre b{margin-right:4px;font-weight:600;color:#b3400e}
+  /* less to read (the user, 12-21): the store's payment terms are on its checkout page, the only way on from here when it
+     draws no express buttons; where to ship and returns wait in one line */
+  cart-drawer #CartDrawer .os26-cd-wallets:has(shopify-accelerated-checkout-cart[wallet-configs="[]"]){display:none}
+  /* express pay with a pre-order: on the checkout page (src/shopify/cartux.js), four in one row */
+  cart-drawer #CartDrawer .os26-express { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 0; }
+  cart-drawer #CartDrawer .os26-express p { grid-column: 1 / -1; margin: 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: center; }
+  cart-drawer #CartDrawer .os26-express button { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0; overflow: hidden; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; cursor: pointer; transition: border-color .15s, transform .15s; }
+  cart-drawer #CartDrawer .os26-express button:hover { border-color: #262629; }
+  cart-drawer #CartDrawer .os26-express button:active { transform: scale(.985); }
+  cart-drawer #CartDrawer .os26-express button:focus-visible { outline: 2px solid #262629; outline-offset: 2px; }
+  cart-drawer #CartDrawer .os26-express img { display: block; width: auto; height: 36px; }
+  cart-drawer #CartDrawer .os26-express button span { font: 700 16px/24px Poppins, sans-serif; letter-spacing: 0; }
+  cart-drawer #CartDrawer .os26-express .os26-express-paypal img { width: 20px; margin-right: 6px; object-fit: cover; clip-path: inset(6px 0); }
+  cart-drawer #CartDrawer .os26-express .os26-express-paypal span { color: #003087; font-style: italic; }
+  cart-drawer #CartDrawer .os26-express .os26-express-shop-pay img { width: 38px; object-fit: cover; }
+  cart-drawer #CartDrawer .os26-express .os26-express-shop-pay span { margin-left: 4px; padding: 0 6px; border-radius: 4px; background: #fff; color: #5a31f4; font-size: 14px; line-height: 20px; }
+  cart-drawer #CartDrawer .os26-express .os26-express-shop-pay { border-color: #5a31f4; background: #5a31f4; }
+  cart-drawer #CartDrawer .os26-express{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+  cart-drawer #CartDrawer .os26-express p{display:none}
+  cart-drawer #CartDrawer .os26-express button{height:36px}
+  cart-drawer #CartDrawer .os26-express img{height:30px}
+  cart-drawer #CartDrawer .os26-express button span{font-size:14px;line-height:20px}
+  cart-drawer #CartDrawer .os26-express .os26-express-paypal img{width:16px;margin-right:4px}
+  cart-drawer #CartDrawer .os26-express .os26-express-shop-pay img{width:34px}
+  cart-drawer #CartDrawer .os26-express .os26-express-shop-pay span{padding:0 4px;font-size:12px;line-height:16px}
+  cart-drawer #CartDrawer .os26-cost-note{display:none!important}
+  cart-drawer #CartDrawer .os26-cd-final{margin:8px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
+  cart-drawer #CartDrawer .os26-cd-info{margin:8px 0 0}
+  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0b7fc0;cursor:pointer;list-style:none}
+  cart-drawer #CartDrawer .os26-cd-info summary::-webkit-details-marker{display:none}
+  cart-drawer #CartDrawer .os26-cd-info summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
+  cart-drawer #CartDrawer .os26-cd-info[open] summary::after{margin-top:3px;transform:rotate(225deg)}
+  cart-drawer #CartDrawer :is(p,span,a,b,small,button,div,summary,dt,dd){letter-spacing:0!important}
   /* shipping, sales tax and the total before tax (src/shopify/costs.js) */
   cart-drawer #CartDrawer .custom-totals-container-box{display:grid;gap:4px}
   cart-drawer #CartDrawer :is(.totals__subtotal,.totals__subtotal-value,.totals__saved,.totals__saved-value){margin:0;font-size:14px!important;line-height:20px!important;font-weight:500!important}

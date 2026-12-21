@@ -872,5 +872,14 @@
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "脉冲又快又小，高速雕刻时细线条和明暗过渡依然清晰。",
  "Saved": "已省",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
- "Ships within {0} business days": "{0} 个工作日内发货"
+ "Ships within {0} business days": "{0} 个工作日内发货",
+ "Or pay faster on the checkout page": "也可以在结算页快捷支付",
+ "Shipping and returns": "配送与退货说明",
+ "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "不在美国本土 {0} 州？致电 ({1}) {2}-{3} 获取运费报价。",
+ "Pairs well with your machine": "适合搭配你的机器",
+ "Add": "添加",
+ "Someone must be there to receive and inspect the delivery.": "送货时需要有人在场签收并检查货物。",
+ "{0}-day returns. Conditions and fees apply.": "{0} 天内可退货，需满足条件并可能收取费用。",
+ "Return policy": "退货政策",
+ "Software and services are final sale.": "软件和服务类商品一经售出不退不换。"
 }

@@ -872,5 +872,14 @@
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "Schnelle, kleine Pulse halten feine Linien und weiche Schattierungen, auch bei hohem Gravurtempo.",
  "Saved": "Gespart",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
- "Ships within {0} business days": "Versand innerhalb von {0} Werktagen"
+ "Ships within {0} business days": "Versand innerhalb von {0} Werktagen",
+ "Or pay faster on the checkout page": "Oder schneller auf der Kassenseite bezahlen",
+ "Shipping and returns": "Versand und Rückgabe",
+ "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "Außerhalb der {0} Festlandstaaten? Versandangebot unter ({1}) {2}-{3}.",
+ "Pairs well with your machine": "Passt gut zu Ihrer Maschine",
+ "Add": "Hinzufügen",
+ "Someone must be there to receive and inspect the delivery.": "Bei der Lieferung muss jemand anwesend sein, um sie anzunehmen und zu prüfen.",
+ "{0}-day returns. Conditions and fees apply.": "{0} Tage Rückgabe. Es gelten Bedingungen und Gebühren.",
+ "Return policy": "Rückgaberichtlinie",
+ "Software and services are final sale.": "Software und Dienstleistungen sind von Rückgabe und Erstattung ausgeschlossen."
 }
