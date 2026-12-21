@@ -1204,6 +1204,108 @@
         "padding_left_m": 12
       }
     },
+    "product_feature_faq_os26": {
+      "type": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#000000",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      },
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Cobra 8, 10 or 14: which size should I get?",
+            "answer": "<p>Go by the largest piece you make. More watts also give you more cutting power.</p><p><strong>Cobra 8</strong>: 31.5 × 19.7 in bed, 90W<br><strong>Cobra 10</strong>: 39.4 × 23.6 in bed, 100W<br><strong>Cobra 14</strong>: 55.1 × 35.4 in bed, 130W</p>"
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What materials can Cobra cut or engrave?",
+            "answer": "<p>Its laser can process a wide variety of materials including wood and cork, paper and cardboard, most plastics, glass, cloth and leather, and stone.</p><p>Never use it on PVC, vinyl or Teflon. They give off toxic fumes.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can Cobra engrave metal?",
+            "answer": "<p>The CO₂ laser is for non-metals. An optional infrared laser adds metal engraving. The 3W/5W IR module is sold separately as an upgrade package, designed for easy plug-and-play installation and fully integrated with LightBurn.</p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I work on pieces longer than the bed?",
+            "answer": "<p>Yes. The front-to-rear pass-through lets you handle extra-long materials up to 45 mm (1.77 in) thick with ease.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I engrave cups with Cobra?",
+            "answer": "<p>Yes, with a rotary attachment. The machine has a rotary port. The <a href=\"https://www.1laser.com/collections/laser-rotary-attachments\">rotary attachment</a> is sold separately.</p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does Cobra need a water chiller?",
+            "answer": "<p>Yes. The glass laser tube has to be water-cooled, and the cooling system isn't included. An industrial water chiller is recommended, especially for long jobs. The OneLaser chiller fits Cobra.</p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I plug Cobra into a regular outlet?",
+            "answer": "<p>Yes. Cobra 8 runs on 110V / 60 Hz and draws 11 A (1,200W).</p><p>Use a grounded 3-prong outlet on its own circuit, and plug the chiller in somewhere else.</p>"
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will it fit in my shop?",
+            "answer": "<p>Cobra 8 measures 58 × 41 × 26 in (length × width × height) and weighs 397 lb. Measure the door, the hallway and the turning space first.</p>"
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does it get off the truck?",
+            "answer": "<p>It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.</p><p>Freight cost and delivery time are shown next to the buy button. Details are in the <a href=\"https://www.1laser.com/policies/shipping-policy\">Shipping Policy</a>.</p>"
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What warranty and return coverage does it include?",
+            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty. See the <a href=\"https://www.1laser.com/pages/warranty-policy\">Warranty Policy</a>.</p><p>You can return it within 30 days of delivery. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. See the <a href=\"https://www.1laser.com/policies/refund-policy\">Refund Policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8",
+        "faq_item_9",
+        "faq_item_10"
+      ]
+    },
     "178226500207c6207d": {
       "type": "apps",
       "blocks": {
@@ -1365,6 +1467,7 @@
     "one_grid_video_images_T8k4Vd",
     "product_specs_accordion_os26",
     "one_combination_blocks_os26",
+    "product_feature_faq_os26",
     "178226500207c6207d",
     "product_outdoor_swiper_te4Mjc",
     "one_image_grid_text_ncQRbb"

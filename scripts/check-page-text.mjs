@@ -58,6 +58,8 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
       for (const c of blocks) say.push(c.title, c.text, c.lead, c.group, c.claim, ...(c.facts || "").split("|"), ...(c.items || "").split("\n").flatMap((l) => l.split("|").slice(1, 3)));
     }
     if (x.type === "Slide-introduction-imgs") say.push(x.settings.title, x.settings.description, ...blocks.flatMap((c) => [c.subtitle, c.content]));
+    // the question list: a link or bold word cuts an answer into pieces, and each piece is looked up on its own
+    if (x.type === "product-feature-faq") say.push(x.settings.title, ...blocks.flatMap((c) => [c.question, ...(c.answer || "").split(/<[^>]+>/)]));
     if (x.type === "Product-specs-accordion") say.push(...blocks.flatMap((c) => [c.group_title, c.label, c.value, c.value_note]));
   }
   for (const t of say) {

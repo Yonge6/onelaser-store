@@ -226,7 +226,7 @@
 - **`/pages/engineer-1-on-1-feedback`（$25 优惠券页）写着"Leave a 5-star rating"才给券。** 用奖励换五星好评，违反 Trustpilot 规则，美国 FTC 的评价新规也不允许。Trustpilot 不接受任何用奖励换来的评价，只去掉"五星"两个字也不行：发券要和写评价完全分开（例如做完 1 对 1 支持就给券），五种语言的文案一起改。文字在表单应用（Globo 98910）里，由团队改。
 - `/pages/machine-comparison`（Why OneLaser）：和"Brand A / Brand B"对比的数字没有出处，XRF 起价还写着 $4,295，"The New King of Desktop Lasers""10x / 5x / 10"也和现在的官方口号、规格不一致。这次只换了样式，内容要重写或下线。
 - `/pages/trade-up`、`/pages/education`：机器卡还是一代 XRF / Hydra 9 的旧标语，没有 Cobra 和 Hydra Gen2。
-- `/pages/user-manual`：没有 Cobra 的说明书，拿到文件后加上。
+- `/pages/user-manual`：没有 Cobra 的说明书。帮助中心有网页版（`/blogs/knowledge/onelaser-cobra-user-manual`），先链过去，或等 PDF。
 - Hydra Gen2 分类页的搜索标题里 "Hydrid System" 应为 "Hybrid System"（后台 SEO 字段）。
 - XRF Gen2 页没有运费说明和发货时间两块。
 - 博客封面是同一套红黑模板，图里的小字在手机上看不清；由 Trung 决定要不要重做。
@@ -235,3 +235,8 @@
   - `scripts/check-launch.mjs` 只看用没用新模板，不看搜索、全部分类、404 的正文是否为空；`scripts/check-team-pages.mjs` 缺一份修改前的样本。
   - 配件是否适配要按规格判断：反射镜支架的 "X Series Only" 规格选了 Hydra Gen1 仍显示适配；PiBurn OMNI 底部对比区和上方提示不一致；激光管选了机型没有提示该买 C100 / C130 / C150 哪一款（`VERSION_FOR`，`src/data/supplies.js`）。
   - 搜索命中 Hydra 13 Pro 时，切割评分仍按 Hybrid 算（`src/pages/Collection.jsx`）。
+- 机器页问答（2026-12-21，`scripts/pdp-faq.py`）要团队确认：
+  - 70W 能切多厚：正式店的 Hydra 70W 落地页模板写着"12 mm 亚克力、10 mm 木板一次切透"（现在没有商品用这个页面）。Hydra Gen2 能不能这么写？确认前没写数字。
+  - Cobra 随不随机带排风扇：说明书的装箱清单里有，规格表写 Optional，页面写"不含"。确认前问答里没提。
+  - Hydra Gen2 供电：说明书写 110V（出厂定制），规格表写 110V / 220V。问答用了正式店的原话"110-120V、15 安断路器"。
+  - Cobra 的激光管保不保：保修政策只写了机械和电气 1 年、镜片不保，没提激光管。

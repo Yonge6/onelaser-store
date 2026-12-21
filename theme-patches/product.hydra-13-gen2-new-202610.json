@@ -1650,40 +1650,6 @@
       },
       "disabled": true
     },
-    "one_grid_video_images_prA8hE": {
-      "type": "One-grid-video-images",
-      "name": "One-grid-video-images",
-      "settings": {
-        "section_id": "Business",
-        "subtitle": "",
-        "title": "",
-        "description": "",
-        "image": "shopify://shop_images/OneLaser-Hydra_Gen2-xrf-profit-products-v2.webp",
-        "image_phone": "shopify://shop_images/OneLaser-Hydra_Gen2-xrf-profit-products-v2.webp",
-        "section_width": "overall-width",
-        "max_width": 1280,
-        "padding_top": 0,
-        "padding_bottm": 0,
-        "padding_left": 0,
-        "padding_right": 0,
-        "padding_top_phone": 0,
-        "padding_bottm_phone": 0,
-        "padding_left_phone": 0,
-        "padding_right_phone": 0,
-        "pc_quantity": 2,
-        "mobile_quantity": 2,
-        "section_background": "",
-        "subcolor_heading": "",
-        "color_heading": "",
-        "color_heading_bold": "",
-        "color_descript": "",
-        "block_color_heading": "",
-        "block_color_descript": "",
-        "show_slide": false,
-        "show_suspension": false
-      },
-      "disabled": true
-    },
     "product_opportunities_KPpEnW": {
       "type": "Product-opportunities",
       "blocks": {
@@ -3189,6 +3155,108 @@
         "popup_only": "",
         "anchor": "More-features"
       }
+    },
+    "product_feature_faq_os26": {
+      "type": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#000000",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      },
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Pro or Hybrid: which one do I need?",
+            "answer": "<p><strong>Pro</strong>: one air-cooled 70W RF tube. Uniform energy and precise grayscale for detailed engraving, and it cuts, too.</p><p><strong>Hybrid</strong>: crisp 38W RF engraving with the stronger cutting power of a 130W glass tube. Create fine linework, rich textures and smooth grayscale, then cut thicker materials efficiently, all on one machine.</p>"
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What materials can the 70W RF tube cut or engrave?",
+            "answer": "<p>Hydra 70W works on wood, acrylic, leather, glass, coated metals, rubber, and more. The 70W RF tube offers cleaner and deeper engraving on dense materials than glass CO₂ tubes.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How is the RF tube different from a glass CO₂ tube?",
+            "answer": "<p>RF tubes deliver a finer laser spot, faster pulse response, and a much longer lifespan—20,000 to 30,000 hours—without needing water cooling or frequent replacement.</p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I engrave on metal with Hydra?",
+            "answer": "<p>You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-projects\" title=\"laser engraving projects\">laser engraving projects</a>.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I engrave cups with Hydra?",
+            "answer": "<p>Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-tumbler\" target=\"_blank\" title=\"engrave cylindrical objects\">engrave cylindrical objects</a> such as cups.  <br/><br/><em>Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality </em><a href=\"https://www.1laser.com/collections/laser-rotary-attachments\" target=\"_blank\" title=\"rotary attachments\"><em>rotary attachments</em></a><em>.</em></p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does it require water cooling?",
+            "answer": "<p>The Pro doesn't. Its 70W RF metal tube is air-cooled.</p><p>The Hybrid does. Its glass tube needs a water chiller, sold separately.</p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I plug Hydra into a regular outlet?",
+            "answer": "<p>Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.</p>"
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can Hydra fit through a regular door?",
+            "answer": "<p>It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers: The top and middle layers combined measure 31.9″. The bottom layer measures 11.2″.</p>"
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does it get off the truck?",
+            "answer": "<p>Hydra 13 can't be delivered curbside because of its size and weight. You need a commercial loading dock, or a forklift with extended forks.</p><p>If you have neither, a forklift rental or a flatbed tow truck may be needed, at your cost. We'll email you before dispatch with offloading instructions. Details are in the <a href=\"https://www.1laser.com/policies/shipping-policy\">Shipping Policy</a>.</p>"
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What warranty and return coverage does it include?",
+            "answer": "<p>Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year. See the <a href=\"https://www.1laser.com/pages/warranty-policy\">Warranty Policy</a>.</p><p>You can return it within 30 days of delivery. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. See the <a href=\"https://www.1laser.com/policies/refund-policy\">Refund Policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8",
+        "faq_item_9",
+        "faq_item_10"
+      ]
     }
   },
   "order": [
@@ -3211,11 +3279,11 @@
     "one_banner_column_wbjLae",
     "product_tech_features_MekfAz",
     "product_feature_image_hJGBQa",
-    "one_grid_video_images_prA8hE",
     "product_opportunities_KPpEnW",
     "one_material_showcase_tabs_9DHTic",
     "product_specs_accordion_qmjcgg",
     "feature_card_product_imYk7d",
-    "one_combination_blocks_JLgdhA"
+    "one_combination_blocks_JLgdhA",
+    "product_feature_faq_os26"
   ]
 }

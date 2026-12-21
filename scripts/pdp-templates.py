@@ -8,6 +8,17 @@ by hand, so it can be run again on a newer copy. What it changes is listed in th
 Every section stays in the template. Sections named by a card open in a popup instead of showing on the page."""
 import importlib.util, io, json, os, re, sys
 
+def _load_beside(name):
+    """A file next to this one (its name has a dash, so no plain import)."""
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), os.path.join(os.path.dirname(os.path.abspath(__file__)), name + ".py"))
+    mod = importlib.util.module_from_spec(spec)
+    sys.dont_write_bytecode = True
+    spec.loader.exec_module(mod)
+    return mod
+
+
+FAQS = _load_beside("pdp-faq")  # the question lists of the pages that had none
+
 HEAD = "/*\n * ------------------------------------------------------------\n * IMPORTANT: The contents of this file are auto-generated.\n *\n * This file may be updated by the Shopify admin theme editor\n * or related systems. Please exercise caution as any changes\n * made to this file may be overwritten.\n * ------------------------------------------------------------\n */\n"
 # A picture is either a file of the shop or "@section:n", the nth picture (from 0) that section already shows.
 HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
@@ -82,6 +93,7 @@ def hydra(n):
         proof="“Handles everything I throw at it, no hiccups.”", proof_by="Chris J., Hydra 9 (Gen1) owner", proof_video="", sections="",
         items=[(RUN_RF, "One laser for the whole job", "The 70W RF tube engraves fine shading and relief, then cuts the piece out. There is no second laser to set up and no water to manage.")])
     return dict(
+    faq=FAQS.hydra2(n),
     # plain words for American shop owners, not another slogan (the user, 12-20: "文案优化下，要符合美国人习惯"; Gemini's
     # copy review): the banner and the picture above already carry the slogans, and "two lasers" is not true of the Pro
     heading="Why shops pick Hydra Gen2.",
@@ -237,6 +249,10 @@ PLANS = importlib.util.module_from_spec(_spec)
 sys.dont_write_bytecode = True
 _spec.loader.exec_module(PLANS)
 PAGES.update(PLANS.PAGES)
+for _name, _n in (("product.cobra8.json", 8), ("product.cobra-2.json", 10), ("product.cobra14.json", 14)):
+    _plan = PAGES[_name]
+    _plan["faq"] = FAQS.cobra(_n)
+    _plan["flow"].insert(_plan["flow"].index(_plan["trust"][0]) + 1, FAQS.KEY)
 
 PLAIN = lambda v: re.sub(r"[^A-Za-z0-9_]", "", v)
 NAV = [("Highlights", "Highlights"), ("Materials", "Materials"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")]
@@ -403,6 +419,11 @@ def shorten(data, plan):
     for key in ("os26_highlights", "os26_more"):
         if key in order:
             drop(key)
+    # the question list is written anew at the end of the page; its place is that of the switched-off picture that showed the
+    # product ideas a second time (it stays in the copy in theme-patches/before)
+    for key in (FAQS.KEY, "one_grid_video_images_prA8hE"):
+        if plan.get("faq") and key in order:
+            drop(key)
     # the second menu bar only pointed at the sections that are cards now
     for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
         drop(key)
@@ -476,7 +497,11 @@ def shorten(data, plan):
         s["block_order"] = list(s["blocks"])
     # switched off, not taken out: the section stays in the template as the team made it
     for key in plan.get("off", []):
-        sections[key]["disabled"] = True
+        if key in sections:
+            sections[key]["disabled"] = True
+    if plan.get("faq"):
+        sections[FAQS.KEY] = FAQS.section(plan["faq"], faq_look())
+        order.append(FAQS.KEY)
     ship_words(sections["main"])
     # the page menu: one entry for each part that is still on the page
     us_units(sections)
@@ -500,10 +525,17 @@ SAMPLE = "product.hydra-9-gen2-new202610.json"  # new sections take their looks 
 NOTE = "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery."
 
 
+def faq_look():
+    """The question list's looks, from the XRF page."""
+    return json.loads(json.dumps(load(HERE + "/../theme-patches/product.xrf-model.json")["sections"]["product_feature_faq_RjWAgE"]["settings"]))
+
+
 def rebuilt(plan):
     """Sections written anew from the plan at every run: an edit made to them in the theme editor would be lost, so the
     script stops when the draft's copy differs from ours (gpt-review 12-21, blocked: only "videos" was looked at)."""
     keys = ["os26_highlights", "os26_more", *plan.get("videos", {}), *plan.get("reels", {})]
+    if plan.get("faq"):
+        keys.append(FAQS.KEY)
     if plan.get("flow"):
         keys += [plan["trust"][0], plan["specs"], *(k for k in plan["flow"] if k.startswith("sticky_tab_nav") or k.endswith("_os26"))]
     return list(dict.fromkeys(keys))
@@ -532,12 +564,14 @@ def follow(data, plan, sample):
     # the questions of the old folding list, word for word, in the list the newer pages use
     if plan.get("faq_from") in sections:
         rows = [b["settings"] for b in (sections[plan["faq_from"]]["blocks"][k] for k in sections[plan["faq_from"]]["block_order"]) if not b.get("disabled")]
-        faq = {"type": "product-feature-faq", "settings": copy(load(HERE + "/../theme-patches/product.xrf-model.json")["sections"]["product_feature_faq_RjWAgE"]["settings"]),
+        faq = {"type": "product-feature-faq", "settings": faq_look(),
                "blocks": {"faq_item_%d" % i: {"type": "faq_item", "settings": {"question": r["heading"], "answer": r["row_content"]}} for i, r in enumerate(rows, 1)}}
         faq["block_order"] = list(faq["blocks"])
         faq["settings"]["subtitle"] = ""
         sections["product_feature_faq_os26"] = faq
         sections.pop(plan["faq_from"])
+    if plan.get("faq"):
+        sections[FAQS.KEY] = FAQS.section(plan["faq"], faq_look())
     for key in plan.get("drop", []) + ["os26_highlights", "os26_more"] + [k for k in sections if sections[k]["type"] == "sticky-anchor-features"]:
         sections.pop(key, None)
     # what the older pages did not have: the page menu, the spec list, the three promises, a second block of videos
