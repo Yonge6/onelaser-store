@@ -27,6 +27,8 @@ export default function CartDrawer() {
   const [cart, setCart] = useState(null);
   const [ship, setShip] = useState(null); // { of: the store's cart, cents }
   const box = useRef(null);
+  const turn = useRef(0); // each reading of the cart has its number: a slower, older one changes nothing
+  const [stale, setStale] = useState(false); // the cart could not be read again: what is listed may be old
   useEffect(() => {
     window.__os26Drawer = true; // shopify/cart.js: the drawer answers an add, no message needed
     const on = async (e) => {
@@ -34,6 +36,7 @@ export default function CartDrawer() {
       if (SHOP) {
         const c = e.detail?.cart?.items ? e.detail.cart : await fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (!c) return;
+        turn.current += 1; setStale(false); // newer than any reading still on its way
         setCart({ ...fromStore(c), raw: c });
         setShip({ of: c });
         settleNotes(c).then((n) => n.changed && setCart((now) => (now?.raw === c ? { ...fromStore(n.cart), raw: c } : now))); // more than in stock: the line says how many wait
@@ -50,8 +53,11 @@ export default function CartDrawer() {
     if (!open || !SHOP) return undefined;
     const back = async () => {
       if (document.visibilityState !== "visible") return;
+      const mine = (turn.current += 1);
       setReading(true);
       const c = await Promise.race([fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null), new Promise((r) => { setTimeout(r, 8000); })]);
+      if (mine !== turn.current) { setReading(false); return; }
+      setStale(!c);
       if (c && !c.item_count) setOpen(false); // emptied there
       else if (c) { setCart({ ...fromStore(c), raw: c }); setShip({ of: c }); shippingOf(c).then((cents) => setShip((s) => (s?.of === c ? { of: c, cents } : s))); }
       setReading(false);
@@ -100,7 +106,7 @@ export default function CartDrawer() {
           ) : <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>}
           <div className="cd-btns">
             <button type="button" className="buy" onClick={() => go("/cart")}>{t("View cart")}</button>
-            <button type="button" className="buy-now" disabled={leaving || reading} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>
+            {!stale && <button type="button" className="buy-now" disabled={leaving || reading} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>} {/* not over an old list: the cart page reads it anew */}
           </div>
           <button type="button" className="cd-more" onClick={() => setOpen(false)}>{t("Keep shopping")}</button>
         </div>

@@ -3125,4 +3125,5 @@ export default {
   "OneLaser demo hosts": "OneLaser-Demo-Gastgeber",
   "Your earlier add is now in your cart. Please check the quantity before checkout.": "Ihr vorheriger Artikel liegt jetzt im Warenkorb. Bitte prüfen Sie die Menge vor der Kasse.",
   "We could only add {n} of {m}. That's all we have in stock right now.": "Wir konnten nur {n} von {m} hinzufügen. Mehr haben wir derzeit nicht auf Lager.",
+  "Software and services are final sale.": "Software und Dienstleistungen sind vom Umtausch ausgeschlossen.",
 };

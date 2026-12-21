@@ -24,6 +24,8 @@ const SOME = "We could only add {n} of {m}. That's all we have in stock right no
 const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };
 let lines = Array.isArray(shopData().cart?.lines) ? tally(shopData().cart.lines) : null;
 let adding = 0;
+/* Options the store refused more of on this page (all there is, is in the cart): they no longer count towards free shipping. */
+const short = new Set();
 /* Refurbished machines in the cart ("only", "mixed" or ""), as snippets/os26-data.liquid wrote it when the page loaded:
    the assistant answers return and warranty questions by it (components/Assistant.jsx). */
 const noteRefurb = (items) => {
@@ -43,8 +45,8 @@ const refresh = async () => {
 };
 /* Coming back to this tab (the cart may have changed in another one) or to this page with the Back button. */
 if (typeof window !== "undefined" && window.addEventListener) {
-  const again = () => { if (!adding) refresh(); };
-  window.addEventListener("pageshow", (e) => { if (e.persisted) { recall(); again(); } }); // brought back as it was left: what the pages after it noted comes first
+  const again = () => { if (!adding) { short.clear(); refresh(); } };
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { recall(); watchAll(); again(); } }); // brought back as it was left: what the pages after it noted comes first
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") again(); });
 }
 
@@ -160,6 +162,7 @@ if (onCartPage()) looked();
 save();
 /* A first request that may still land as a second copy is watched on every page of the tab until its time is up, not
    only on the page where the item was added again: it can land after the visitor has gone on to the next page. */
+function watchAll() {
 for (const [id, d] of doubles) if (Date.now() <= d.until) for (const ms of WATCH_LOOKS) if (Date.now() + ms <= d.until + WATCH_LOOKS[0]) setTimeout(() => { if (doubles.get(id) === d && !busy && !adding) within(refresh(), LIMIT); }, ms);
 /* Adds still unsure from an earlier page are looked for again here too (quietly: the number in the menu goes up when
    one lands, and the option can be added straight away again). */
@@ -167,6 +170,8 @@ for (const [id, entry] of unsure) for (const ms of LOOKS) setTimeout(async () =>
   if (unsure.get(id) !== entry || adding || busy) return;
   if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); if (staleCartPage()) location.reload(); }
 }, ms);
+}
+watchAll(); // and again when the Back button brings the page back (its own timers were for the entries it had then)
 langReady().then(settle); // a question asked on arrival is asked in the visitor's language
 
 /** Adds to the store's cart. Resolves true once the item is in the cart, false when the store refused it, and null when
@@ -215,7 +220,7 @@ async function put(handle, variantId, qty, more) {
     count = Math.max(0, count - qty); emit();
     /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
     const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
-    done(); save();
+    done(); save(); short.add(id);
     if (got > 0 && got < qty) { toast(tf(SOME, { n: got, m: qty }), [t("View cart"), "/cart"]); return null; }
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;
@@ -237,7 +242,8 @@ async function put(handle, variantId, qty, more) {
   afterLanding(id, extra, had === null ? null : had + qty); // saves
   return landed(handle, variantId, qty, cart, more);
 }
-export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
+const gone = (id) => short.has(String(id)); // no more of this option to add
+export { add as addToShopCart, looked as cartLookedAt, gone }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why
 if (OLD_PAGE()) cartUx(add); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
@@ -257,4 +263,4 @@ const sub = (f) => { subs.add(f); return () => subs.delete(f); };
 const read = () => count;
 /** How many of these options the cart holds (0 when the cart could not be read). */
 const held = (ids) => ids.reduce((n, id) => n + (lines?.get(String(id)) || 0), 0);
-export const useShopCart = () => ({ ...api, held, count: useSyncExternalStore(sub, read, read) });
+export const useShopCart = () => ({ ...api, held, gone, count: useSyncExternalStore(sub, read, read) });

@@ -52,5 +52,15 @@ says(/^Wood, acrylic, leather/, [["Can it engrave glass?"], ["can it engrave sla
 says(/sharp spot/, [["What is the difference between an RF laser and a glass tube?"]]);
 says(/does not cut flat sheets/, [["Can it cut acrylic?", "vertigo-vertical-laser-engraver"]]);
 says(/30[- ]day/, [["Can I return my order?"]]);
+/* gpt-review 12-21 (blocked): the thing a question names comes before the page it is asked on; a bare steel tumbler is bare steel. */
+const LB = "lightburn-software-pro-license-key", XRF = "onelaser-xrf-desktop-laser-machine";
+const not = (re, list) => { for (const [q, h] of list) { const a = ask(q, h); if (re.test(a.text)) bad.push(`"${q}" (${h || "no product page"}): must not say ${re} ("${a.text.slice(0, 90)}")`); } };
+says(/30[- ]day/, [["Can I return my new XRF?", LB], ["Can I return a rotary?", LB], ["Can I return my order?", XRF]]); not(/final sale|can't be returned/i, [["Can I return my new XRF?", LB], ["Can I return a rotary?", LB]]);
+says(/can't be returned/, [["Can I get a refund for LightBurn?", XRF], ["Can I return LightBurn for my XRF?", XRF], ["Is the training refundable?", XRF], ["Can I return this if my machine breaks?", LB]]); not(/30[- ]day/, [["Can I get a refund for LightBurn?", XRF], ["Can I return LightBurn for my XRF?", XRF]]);
+{ const a = ask("Can I return the XRF and the LightBurn license?"); if (!/Software and services are final sale/.test(a.text) || !/30[- ]day/.test(a.text)) bad.push(`machine and license together: must say both ("${a.text.slice(0, 120)}")`); }
+for (const q of ["Which laser is best for engraving bare steel tumblers?", "best machine for uncoated stainless steel mugs", "which laser for uncoated brass tags", "recommend a laser for raw aluminum water bottles", "推荐一台雕刻裸钢保温杯的机器"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards) bad.push(`"${q}": bare metal in another shape is still bare metal, no machine for it ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+{ const a = ask("Which laser for bare steel tags and powder-coated tumblers?"); if (!NOTE.test(a.text) || !a.cards) bad.push(`bare steel and coated tumblers: the note, and a pick for the coated ones ("${a.text.slice(0, 90)}")`); }
+says(/does not cut flat sheets/, [["Can the VertiGo cut wood?"], ["Can the VertiGo cut wood?", XRF]]);
+says(/^No\. Never cut or engrave PVC/, [["Can a refurbished XRF cut PVC?"]]);
 if (bad.length) { console.error(`assistant answers: ${bad.length} problem(s)\n  - ${bad.join("\n  - ")}\nFix in src/components/Assistant.jsx (BARE, NAKED, finalSale, PVC, ORDER, SAMPLE, VISIT…).`); process.exit(1); }
 console.log("assistant answers: bare metal and final sale are right, and everyday questions get their answer");

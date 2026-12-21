@@ -3125,4 +3125,5 @@ export default {
   "OneLaser demo hosts": "OneLaser 演示伙伴",
   "Your earlier add is now in your cart. Please check the quantity before checkout.": "你刚才加的那一次已经进了购物车。结账前请核对一下数量。",
   "We could only add {n} of {m}. That's all we have in stock right now.": "你要 {m} 件，只加进了 {n} 件：目前库存就这么多。",
+  "Software and services are final sale.": "软件和服务类商品售出不退。",
 };

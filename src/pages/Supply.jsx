@@ -87,7 +87,7 @@ const pictureOf = (v) => v.image || own().pics?.[v.id] || null;
 
 function Material({ product }) {
   const m = MATERIALS[product.handle];
-  const { add, held } = useCart();
+  const { add, held, gone = () => false } = useCart();
   /* Colours in the order of their family, light to dark inside it. */
   const list = useMemo(() => {
     const light = (v) => { const h = colors[v.id]; return h ? [1, 3, 5].reduce((s, i) => s + parseInt(h.slice(i, i + 2), 16), 0) : 0; };
@@ -123,7 +123,11 @@ function Material({ product }) {
     let all = true;
     for (const [i, [v, n]] of chosen.entries()) { // one after the other: a colour that went in leaves the list, one that did not stays
       const ok = await add(product.handle, v.id, n, i < chosen.length - 1); // the cart opens after the last one, so Check out is never offered with half of them in
-      if (ok === false || ok === null) { all = false; break; }
+      if (ok === false || ok === null) {
+        all = false;
+        if (gone(v.id)) { if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; }); else setQty(1); } // what there was is in the cart: no more of it to wait for
+        break;
+      }
       if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; });
     }
     if (!many && all) setQty(1); // not added: the number the visitor chose stays
@@ -133,7 +137,7 @@ function Material({ product }) {
 
   /* Free shipping: checked in the store's shipping calculator for acrylic only, so only acrylic counts and shows it. */
   const acrylics = Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === "acrylic" && byHandle[h]).flatMap((h) => byHandle[h].variants);
-  const sum = m.group === "acrylic" ? acrylics.reduce((s, v) => s + held([v.id]) * v.price, 0) + total : 0;
+  const sum = m.group === "acrylic" ? acrylics.reduce((s, v) => s + held([v.id]) * v.price, 0) + chosen.reduce((s, [v, n]) => s + (gone(v.id) ? 0 : v.price * n), 0) : 0; // in the cart, and what this click would add
   const more = Math.ceil((FREE_SHIP_OVER - sum) / variant.price);
   const family4 = Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === m.group && byHandle[h]);
   const label = !variant.available && !many ? t("Sold Out") : busy ? t("Adding…") : many && !packs ? t("Pick your colors") : t("Add to Cart");
@@ -286,7 +290,7 @@ const fitOf = (handle, machine) => (!machine ? "" : FITS_ASK.includes(handle) ? 
 function Accessory({ product }) {
   const r = ROTARIES[product.handle];
   const name = r?.name || product.name;
-  const { add } = useCart();
+  const { add, gone = () => false } = useCart();
   const [machine, setMachine0] = useState(mine);
   const setMachine = (k) => { setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
   const [picked, setPicked0] = useState(() => (SHOP ? new URLSearchParams(window.location.search).get("variant") : null)); // a version the address names (a search find, a shared link)
@@ -306,7 +310,7 @@ function Accessory({ product }) {
   const fit = other ? "no" : fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
-  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty), all = ok !== false && ok !== null; if (all) setQty(1); setBusy(false); if (all && thenCheckout === true) go("/checkout"); };
+  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty), all = ok !== false && ok !== null; if (all || gone(variant.id)) setQty(1); setBusy(false); if (all && thenCheckout === true) go("/checkout"); };
   const ready = variant.available && !busy;
   const button = a.booked ? <button type="button" className="buy-now" onClick={() => openBooking()}>{t("Schedule Your Time")}</button>
     : <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
@@ -330,7 +334,7 @@ function Accessory({ product }) {
 
           {a.works ? <p className="su-fit info"><Icon name="check" size={20} /><span>{t(a.works)}{need && !a.needs[1] && <> <Link to={pageOf(need.handle)}>{tf("See the {name}", { name: need.name })}</Link></>}</span></p> : <>
           <div className="ip-label"><span>{t("Which machine do you have?")}</span></div>
-          <div className="su-types" role="group" aria-label={t("Which machine do you have?")}>{MACHINE_FITS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === machine} className={k === machine ? "on" : ""} onClick={() => { setMachine(k === machine ? "" : k); if (VERSION_FOR[product.handle]) setPicked(null); /* only where we know the version for each machine: a chosen C150 tube must not turn into a C100 */ }}>{t(l)}</button>)}</div>
+          <div className="su-types" role="group" aria-label={t("Which machine do you have?")}>{MACHINE_FITS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === machine} className={k === machine ? "on" : ""} onClick={() => { setMachine(k === machine ? "" : k); const made = k !== machine && VERSION_FOR[product.handle]?.[k]; if (made && !made.includes(variant.title)) setPicked(null); /* a version that fits stays; only where we know the version for each machine: a chosen C150 tube must not turn into a C100 */ }}>{t(l)}</button>)}</div>
           <div aria-live="polite">{fit && <p className={`su-fit ${fit}`}><Icon name={fit === "yes" ? "check" : fit === "no" ? "close" : "help"} size={20} /><span>
             {other ? tf("This version doesn't fit {machine}. Pick {version}.", { machine: t(label), version: forMine.title }) : fit === "yes" ? tf("Fits your {machine}.", { machine: t(label) }) : fit === "no" ? tf("Doesn't fit {machine}.", { machine: t(label) }) : tf("We're not sure about {machine}. Ask us before you order.", { machine: t(label) })}
             {fit === "no" && machine === "vertigo" && r && ` ${t("VertiGo already has a rotary built in.")}`}

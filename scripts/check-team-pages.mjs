@@ -67,7 +67,7 @@ if (!(reviewTime("Nov 2, 2026") > reviewTime("Oct 2026") && reviewTime("Nov 2026
   if (!/\{\{ r\.handle \| json \}\}, \{\{ r\.url \| json \}\}/.test(read("shopify-theme/sections/os26-search.liquid"))) fails.push("sections/os26-search.liquid must hand over each product's own address (r.url), or the matched color is lost");
   if (!/<Card [^>]*to=\{url\} option=\{matchedOption\(p, url\)\}/.test(read("src/pages/Search.jsx"))) fails.push("src/pages/Search.jsx: the card needs to={url} and option={matchedOption(p, url)}");
   const asks = read("src/pages/Supply.jsx").match(/\.get\("variant"\)/g) || [];
-  if (!/if \(VERSION_FOR\[product\.handle\]\) setPicked\(null\)/.test(read("src/pages/Supply.jsx"))) fails.push("src/pages/Supply.jsx: picking a machine may drop the chosen version only where VERSION_FOR knows the right one, or another part lands in the cart");
+if (!/const made = k !== machine && VERSION_FOR\[product\.handle\]\?\.\[k\]; if \(made && !made\.includes\(variant\.title\)\) setPicked\(null\);/.test(readFileSync("src/pages/Supply.jsx", "utf8"))) fails.push("src/pages/Supply.jsx: picking a machine may drop the chosen version only where VERSION_FOR knows the right one, or another part lands in the cart");
   if (asks.length < 2) fails.push('src/pages/Supply.jsx: the material and the accessory page must both open on the option in the address (?variant=)');
 }
 /* What the finder says it asks about must be among its questions: it promised to weigh the budget, which it never asks */

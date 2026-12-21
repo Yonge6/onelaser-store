@@ -69,7 +69,7 @@
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
       <li class="os26-cd-pair">
-        <a class="os26-cd-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
+        <a class="os26-cd-pair-img" href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
         <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% if os26_version != '' %} ({{ os26_version }}){% endif %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
         <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>

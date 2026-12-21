@@ -3125,4 +3125,5 @@ export default {
   "OneLaser demo hosts": "OneLaser デモホスト",
   "Your earlier add is now in your cart. Please check the quantity before checkout.": "先ほど追加した分がカートに入りました。購入前に数量をご確認ください。",
   "We could only add {n} of {m}. That's all we have in stock right now.": "{m} 点のうち {n} 点だけ追加しました。現在の在庫はこれがすべてです。",
+  "Software and services are final sale.": "ソフトウェアとサービスは返品できません。",
 };

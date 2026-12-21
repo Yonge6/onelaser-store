@@ -118,7 +118,7 @@
 
 ## 三、建议改（不挡上线，顺手能改就改）
 
-- [x] **页脚有 6 个链接要多跳一次**（12-14 核对）：/pages/faq → /pages/knowledge，/pages/privacy-policy、terms-of-service、refund-policy、shipping-policy、pre-order-backorder-policy → /policies/…。能打开，但直接写最终地址更快，也对搜索更友好。 **已处理（2026-12-21）**：页脚全部直接写最终地址。
+- [x] **页脚有 6 个链接要多跳一次**（12-14 核对）：/pages/faq → /pages/knowledge，/pages/privacy-policy、terms-of-service、refund-policy、shipping-policy、pre-order-backorder-policy → /policies/…。能打开，但直接写最终地址更快，也对搜索更友好。 **已处理（2026-12-21）**：页脚全部直接写最终地址；预订政策没有 /policies/ 地址（核对过是 404），/pages/pre-order-backorder-policy 就是最终地址。
 - [x] **购物车页有两个大标题（h1）**：店铺自带的购物车页，一个就够。 **已处理（2026-12-21）**：核对过：同一时间只显示一个标题（空车、有货各一个），不用改。
 - [ ] **页面偏重**：每页 HTML 约 750–1000 KB，最大的一块（约 430 KB）是表单插件 Globo 塞进每页的设置，正式店一样；用不到表单的页面能不能不加载，要看插件设置。
 

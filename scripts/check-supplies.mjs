@@ -23,6 +23,9 @@ for (const p of products.filter((x) => x.kind !== "machine" && x.variants.length
   const kinds = new Set(p.variants.map((v) => ["X Series", "Hydra", "Cobra"].filter((k) => v.title?.includes(k)).join("+")).filter(Boolean));
   if (kinds.size > 1 && !VERSION_FOR[p.handle]) fails.push(`${p.handle}: its versions are for different machines (${[...kinds].join(" / ")}): say which goes with which in VERSION_FOR (src/data/supplies.js)`);
 }
+/* gpt-review 12-21 (blocked): two packs asked for, one in stock: "ships free" was worked out with the two that could not be added. */
+const page = readFileSync("src/pages/Supply.jsx", "utf8");
+if (!/const sum = .*gone\(v\.id\) \? 0 : v\.price \* n/.test(page) || !/if \(gone\(v\.id\)\) \{ if \(many\)/.test(page)) fails.push("src/pages/Supply.jsx: an option the store has no more of (gone) must leave the picked list and the free-shipping sum");
 const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
 if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");

@@ -145,7 +145,8 @@ const has = (s, words) => words.some((w) => s.includes(w));
    ("powder-coated steel", "anodized titanium") is the case the machines do handle. */
 const BARE = /\b(bare|raw|uncoated|unpainted|not coated|un-?anodized)\b[^.?!]{0,24}\b(metals?|steel|stainless|alumini?um|brass|copper|titanium)\b|\b(metals?|steel|stainless|alumini?um|brass|copper|titanium)\b[^.?!]{0,30}\b(no|without)( any| a)?( marking| laser)? (spray|coating|paint)|裸(露)?(的)?(金属|钢|铝|不锈钢)|(无|没有|未)涂层|metal (desnudo|sin recubrimiento)|métal (nu|brut|non revêtu)|(blanke[nsmr]?|unbeschichtete[nsmr]?) (metall|stahl|edelstahl)|(無塗装|未塗装|コーティングなし).{0,4}(金属|鋼|ステンレス|アルミ)|素地の金属/gi;
 const NAKED = /\b(brass|copper|titanium)\b/gi; // sold uncoated unless the question says otherwise
-const bareMetal = (s) => (BARE.lastIndex = 0, BARE.test(s)) ? BARE : (NAKED.lastIndex = 0, NAKED.test(s)) && !/coated|anodi[sz]ed|painted/.test(s) ? NAKED : null;
+const COATED = /(?<!un|non-|not )coated|anodi[sz]ed|(?<!un)painted/; // "uncoated" is the opposite
+const bareMetal = (s) => (BARE.lastIndex = 0, BARE.test(s)) ? BARE : (NAKED.lastIndex = 0, NAKED.test(s)) && !COATED.test(s) ? NAKED : null;
 /* PVC and vinyl give off chlorine gas under a laser. This comes before every other answer, whatever else is asked. */
 const PVC = /\b(pvc|vinyl|polyvinyl|teflon|ptfe)\b|聚氯乙烯|特氟龙|ビニール|塩ビ|テフロン|\bvinilo\b|\bvinyle\b/i;
 const PVC_NOTE = "No. Never cut or engrave PVC, vinyl or Teflon with a laser: the fumes are toxic and can damage the machine.";
@@ -270,6 +271,14 @@ const TERMS = /return|refund|exchange|warrant|guarant|money back|\b(send|sending
 const NEW_TERMS = /30[- ]days?\b|\breturns?\b|refund|warrant|\d[- ]years?\b/i;
 const FINAL_NOTE = "Final sale: this can't be returned.";
 const finalSale = (p) => !!p && (!!ACCESSORIES[p.handle]?.final || DRAWER_FINAL_SALE.includes(p.handle));
+/* What the visitor wants to send back: the thing the question names comes before the page they are on. "If I don't like
+   the software" and "for my XRF" say why or what for, not what. "final", "both", "usual", or "" when it names nothing. */
+const SOFT = /lightburn|licen[cs]e|software|training|lesson|1-on-1/;
+const GOODS = /machine|engraver|cutter|xrf|\bxt\b|hydra|cobra|vertigo|rotary|piburn|chiller|filtrabox|\blens|mirror|acrylic|leatherette|material/;
+const goingBack = (s) => {
+  const what = s.split(/\b(?:if|because|when|after|since|once)\b/)[0].replace(/(lightburn|licen[cs]e|software|training|lesson|1-on-1)(.*?)\bfor (my|the|a|an|our)\b.*/, "$1$2");
+  return SOFT.test(what) ? (GOODS.test(what) ? "both" : "final") : GOODS.test(what) ? "usual" : "";
+};
 const plain = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(plain).join(" ") : typeof x === "object" ? `${x.tpl || ""} ${plain(x.list)}` : String(x));
 
 /** Preset replies. Returns { text, cards?, links?, chips? }.
@@ -281,6 +290,7 @@ const plain = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(p
     What the cart holds ("only", "mixed" or "") comes from snippets/os26-data.liquid and is kept fresh by shopify/cart.js. */
 export function reply(raw, product) {
   const s = raw.toLowerCase(), d = shopData(), cart = d.cart?.refurb || "";
+  if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
   const a = usualReply(s, product);
   const named = s.includes("refurb"), terms = TERMS.test(s), delivery = !terms && has(s, ["ship", "deliver"]);
   const promise = NEW_TERMS.test(plain(a.text));
@@ -290,6 +300,8 @@ export function reply(raw, product) {
     return { text: [...(terms || !delivery ? REFURB_TERMS : []), ...(has(s, ["ship", "deliver"]) ? [SHIPPING] : [])], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: [], next: ["Talk to a person"] };
   return cart ? { ...a, text: [...REFURB_TERMS, FOR_NEW, ...[].concat(a.text)] } : a;
 }
+/* One machine of each series: its answers stand for the series when a question names it. */
+const ONE_OF = { xrf: "onelaser-xrf-desktop-laser-machine", cobra: "cobra-10-100w-co2-laser-engraver-cutter", hydra: "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", vertigo: "vertigo-vertical-laser-engraver" };
 const account = ["Sign in to your account", "/account"], write = ["Contact us", "/pages/contact-us"];
 function usualReply(s, product) {
   const line = [tx("Call {phone}", { phone }), `tel:${contact.tel}`];
@@ -302,18 +314,31 @@ function usualReply(s, product) {
   if (VISIT.test(s)) return { text: VISIT_NOTE, links: [["Find a demo host", "/pages/find-demo-host"], ["Book a free call", "/pages/sales-consultation"]], src: ["OneLaser demo hosts"], next: ["Which laser fits me?", "Talk to a person"] };
   const bare = bareMetal(s);
   if (bare) {
-    const rest = s.replace(bare, " "), other = (parse(rest).material || []).filter((m) => m !== "coated");
+    const left = s.replace(bare, " "), coated = COATED.test(s);
+    // "bare steel tumblers": the tumbler is the bare steel, not one more material
+    const rest = coated ? left : left.replace(/\b(tumbler|cup|mug|bottle)s?\b|drinkware|yeti/g, " ");
+    const other = (parse(rest).material || []).filter((m) => m !== "coated");
     if (other.length) { const a = usualReply(rest, product); return { ...a, text: [BARE_NOTE, ...[].concat(a.text)] }; } // "wood and bare steel": the note, then the answer for the wood
     return { text: BARE_NOTE, links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
   }
   /* Software, training and other services are final sale (Refund Policy): never the 30-day answer for them. */
-  if (/\b(return|refund|exchange|money back)/.test(s) && (finalSale(product) || (!product && /lightburn|licen[cs]e|software|training|lesson|1-on-1/.test(s) && !/machine|xrf|hydra|cobra|vertigo/.test(s))))
-    return { text: FINAL_NOTE, links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+  if (/\b(return|refund|exchange|money back)/.test(s)) {
+    const what = goingBack(s);
+    if (what === "both") return { text: ["Software and services are final sale.", FOR_NEW, faq("Can I return")], links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+    if (what === "usual" && finalSale(product)) return usualReply(s, null); // another item than the one on this page
+    if (what === "final" || (!what && finalSale(product))) return { text: FINAL_NOTE, links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+  }
   if (!product && has(s, ["need a chiller", "chiller"]) && has(s, ["need", "do i"])) return { text: "Only for Cobra and Hydra Hybrid: their glass tubes are water-cooled. XRF, VertiGo, Hydra 7 Gen2 and Hydra Pro use air-cooled RF lasers, so they need no chiller.", cards: products.filter((p) => p.category === "cooling"), src: ["Product specs"], next: ["Which accessories fit?", "Talk to a person"] };
-  /* "Can it engrave glass?": the list of materials, not the difference between an RF laser and a glass tube. On a machine
-     that only takes round items (VertiGo), and for cutting on a machine's page, that page's own answers are the right ones. */
-  if (/\b(can|could|does|do|will|able to)\b/.test(s) && /engrav|\bcut|\bmark|\betch/.test(s) && (/\bbrick\b/.test(s) || parse(s).material) && !/thick|deep|inch|\bmm\b|need|tumbler|mug|cup|bottle|round/.test(s) && !/glass[- ]tube|\brf\b/.test(s) && (!product || (product.kind === "machine" && product.series !== "vertigo" && !/\bcut/.test(s))))
-    return { text: GENERAL.find(([q]) => q.startsWith("What materials"))[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
+  /* "Can it engrave glass?": the list of materials, not the difference between an RF laser and a glass tube. A machine
+     named in the question ("Can the VertiGo cut wood?") answers for itself wherever it is asked. For a machine that only
+     takes round items (VertiGo), and for cutting, that machine's own answers are the right ones. */
+  if (/\b(can|could|does|do|will|able to)\b/.test(s) && /engrav|\bcut|\bmark|\betch/.test(s) && (/\bbrick\b/.test(s) || parse(s).material) && !/thick|deep|inch|\bmm\b|need|tumbler|mug|cup|bottle|round/.test(s) && !/glass[- ]tube|\brf\b/.test(s)) {
+    const said = Object.keys(ONE_OF).filter((k) => s.includes(k));
+    const about = said.length === 1 && product?.series !== said[0] ? byHandle[ONE_OF[said[0]]] : product;
+    if (!about || (about.kind === "machine" && about.series !== "vertigo" && !/\bcut/.test(s)))
+      return { text: GENERAL.find(([q]) => q.startsWith("What materials"))[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
+    if (about.kind === "machine" && about !== product) return usualReply(s, about);
+  }
   if (product) {
     const hit = lookup(s, quickAnswers(product).map(([q, ans]) => [q, typeof ans === "string" ? ans : { ...ans }]));
     if (hit) return { text: typeof hit[1] === "string" ? hit[1] : tx(hit[1].tpl, hit[1].v), src: ["Product specs", "OneLaser FAQ"] };

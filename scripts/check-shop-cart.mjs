@@ -243,6 +243,7 @@ await buy("then one pack, the three have landed", m, 1, { add: answer(true, {}),
 kept.clear(); timers.length = 0;
 m = await page("/products/y", [], 62);
 await buy("five asked for, two in stock", m, 5, { add: answer(false, { description: "Only 2 left." }), cart: cartOf(2, 7) }, { ok: null, toast: "We could only add 2 of 5. That's all we have in stock right now." });
+expect("five asked for, two in stock → no longer counted towards free shipping", m.gone(7), true); expect("another option still counts", m.gone(8), false);
 // several colours together: only the last one opens the cart
 kept.clear(); timers.length = 0;
 m = await page("/products/y", [], 63);
@@ -255,8 +256,10 @@ m = await page("/products/y", [], 64);
 const older = back;
 const later = await page("/products/y", [], 65);
 await buy("an add gets lost on the later page", later, 1, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
-older({ persisted: true }); await new Promise((r) => { setImmediate(r); });
+timers.length = 0; older({ persisted: true }); await new Promise((r) => { setImmediate(r); });
 await buy("back on the earlier page: not sent a second time", m, 1, { add: answer(true, {}), cart: cartOf(0, 7) }, { ok: null, toast: UNSURE, sent: 0 });
+toasts.length = 0; plan = { cart: cartOf(1, 7) }; for (const f of timers.splice(0)) await f(); await new Promise((r) => { setImmediate(r); }); // it lands while the visitor is back on that page
+await buy("back on the earlier page, it has landed since: a new add goes out", m, 1, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED, sent: 1 });
 delete window.addEventListener; delete document.addEventListener;
 // the store's cart page: a second copy that lands later is not in its list, so the page is drawn anew, then the question comes once
 kept.clear(); timers.length = 0; reloads = 0; toasts.length = 0;

@@ -9,5 +9,7 @@ for (const f of ["src", "shopify-theme/sections", "theme-patches/pages"].flatMap
     for (const m of l.matchAll(/(?<![\d+])\(?626\)?[ .-]*800[ .-]*4130/g)) if (m[0] !== "(626) 800-4130") bad.push(`${f}:${i + 1} "${m[0]}": write (626) 800-4130`);
     if (/["'>][^"'<>]*\bUS (support|engineers?|team|warehouse|company)\b/.test(l)) bad.push(`${f}:${i + 1} "US": write "U.S."`);
   });
+/* The team pages' translations are found by the English sentence with its numbers left out: the number's new spelling needs it in the key too. */
+for (const f of walk("src/locales/pages/team-pages")) for (const m of readFileSync(f, "utf8").matchAll(/"[^"]*(?:Call |Phone: |call us at )\{(\d)\}-\{\d\}-\{\d\}[^"]*"/g)) bad.push(`${f} ${m[0].slice(0, 60)}: write ({n}) {n}-{n}, or the sentence stays English`);
 if (bad.length) { console.error(`phone number and "U.S.": ${bad.length} other spelling(s)\n  ${bad.slice(0, 20).join("\n  ")}`); process.exit(1); }
 console.log("phone number: one spelling everywhere");
