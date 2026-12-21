@@ -19,13 +19,19 @@ const UNSURE = "We couldn't confirm this was added. Check your cart before addin
 const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };
 let lines = Array.isArray(shopData().cart?.lines) ? tally(shopData().cart.lines) : null;
 let adding = 0;
+/* Refurbished machines in the cart ("only", "mixed" or ""), as snippets/os26-data.liquid wrote it when the page loaded:
+   the assistant answers return and warranty questions by it (components/Assistant.jsx). */
+const noteRefurb = (items) => {
+  const n = items.filter((i) => i.product_type === "Refurbished machine").length, d = shopData();
+  d.cart = { ...d.cart, refurb: !n ? "" : n === items.length ? "only" : "mixed" };
+};
 /* The count the store has right now (gifts included). Only a refresh of what is shown: if it fails, nothing changes. */
 const refresh = async () => {
   try {
     const r = await fetch("/cart.js", { headers: json, cache: "no-store" });
     if (!r.ok) return null;
     const cart = await r.json();
-    count = cart.item_count; lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
+    count = cart.item_count; noteRefurb(cart.items || []); lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
     settle();
     return cart;
   } catch { return null; }

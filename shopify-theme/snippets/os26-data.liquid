@@ -40,8 +40,11 @@
 {%- if request.page_type == 'collection' and collection.handle == 'refurbished' and template.suffix != 'os26-refurb' -%}
 <style>#MainContent{visibility:hidden}</style><script>location.replace({{ collection.url | append: '?view=os26-refurb' | json }})</script>
 {%- endif -%}
-{%- assign os26_cart_refurb = false -%}
-{%- for i in cart.items -%}{%- if i.product.type == 'Refurbished machine' -%}{%- assign os26_cart_refurb = true -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} Refurbished machines in the cart: "only", "mixed" with other things, or "" (kept fresh by src/shopify/cart.js) {%- endcomment -%}
+{%- assign os26_cart_refurb = '' -%}
+{%- assign os26_cart_n = 0 -%}
+{%- for i in cart.items -%}{%- if i.product.type == 'Refurbished machine' -%}{%- assign os26_cart_n = os26_cart_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if os26_cart_n > 0 -%}{%- if os26_cart_n == cart.items.size -%}{%- assign os26_cart_refurb = 'only' -%}{%- else -%}{%- assign os26_cart_refurb = 'mixed' -%}{%- endif -%}{%- endif -%}
 {%- comment -%} Refurbished machines: the menu link shows only while one can be bought. A draft theme always shows it; with
   nothing to list yet it leads to the sample page (src/shopify/entry.jsx). {%- endcomment -%}
 {%- assign os26_refurb = 'none' -%}
