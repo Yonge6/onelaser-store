@@ -43,6 +43,10 @@ await add("an option in stock keeps the store's words", [no()], one(12), { statu
 await add("a request gets the note", [yes()], one(11), { status: 200, sent: 1 }); is("note in the request", JSON.parse(body).items[0].properties, { "Pre-order": SHIPS });
 await add("several items: each pre-order gets its note, none keeps the app's plan", [yes()], JSON.stringify({ items: [{ id: 11, selling_plan: 5, properties: { a: "b" } }, { id: 12 }] }), { status: 200, sent: 1 });
 is("notes in the request", JSON.parse(body).items, [{ id: 11, properties: { a: "b", "Pre-order": SHIPS } }, { id: 12 }]);
+window.OneLaserPreorderPlans = { 11: 99 }; window.OneLaserPreorderAppPlans = ",77,99,";
+await add("an old campaign's plan goes too, another app's stays", [yes()], JSON.stringify({ items: [{ id: 11, selling_plan: 77 }, { id: 11, selling_plan: 55 }] }), { status: 200, sent: 1 });
+is("plans in the request", JSON.parse(body).items, [{ id: 11, properties: { "Pre-order": SHIPS } }, { id: 11, selling_plan: 55 }]);
+delete window.OneLaserPreorderPlans; delete window.OneLaserPreorderAppPlans;
 const planned = new FormData(); planned.set("id", "11"); planned.set("selling_plan", "99");
 await add("the form gets it", [yes()], planned, { status: 200, sent: 1 }); is("note in the form", [body.get("properties[Pre-order]"), body.get("selling_plan")], [SHIPS, null]);
 // the pre-order button goes through the theme's add button, or "Frequently bought together" loses what is ticked
@@ -59,6 +63,7 @@ is("not on pre-order: the app's own way", press({ id: "12" }), "");
 is("the theme's button is off: the app's own way", press({ off: true }), "");
 is("no form around it: the app's own way", press({ form: false }), "");
 const cart = readFileSync("src/shopify/cart.js", "utf8"), data = readFileSync("shopify-theme/snippets/os26-product-data.liquid", "utf8");
+if (!/\.os26-pdp #spb__payment-plan-container \{ display: none !important; \}/.test(readFileSync("src/shopify/pdp.css", "utf8"))) fails.push("pdp.css: the pre-order app's list of campaigns (Pre-Sale / Preorder) never shows: the cart takes no plan, so there is nothing to choose");
 if (!/^guardPreorders\(\)/m.test(cart)) fails.push("cart.js must call guardPreorders()");
 if (!/addEventListener\("click", preorderWithExtras, true\)/.test(cart)) fails.push("cart.js must send the pre-order button through the theme's own add button (preorderWithExtras)");
 if (!/properties: \{ \[NOTE\]: noteOf\(id\) \}/.test(cart)) fails.push("cart.js: the add request must carry the option's note (noteOf)");
@@ -99,7 +104,7 @@ if (!/inventory_policy == 'continue'[^]*deliveryDate[^]*os26_note \| json \}\},\
 // the guard of the machine pages and the campaign page, run as it is
 {
   const guard = readFileSync("theme-patches/preorder-selling-plan-guard.liquid", "utf8");
-  const code = guard.slice(guard.lastIndexOf("<script>") + 8, guard.lastIndexOf("</script>")).replace("{{ plans_json }}", '{"11":99}').replace("{{ ship_json }}", `{"11":"${SHIPS}"}`).replace("{{ soldout_json }}", "{}");
+  const code = guard.slice(guard.lastIndexOf("<script>") + 8, guard.lastIndexOf("</script>")).replace("{{ plans_json }}", '{"11":99}').replace("{{ ship_json }}", `{"11":"${SHIPS}"}`).replace("{{ soldout_json }}", "{}").replace("{{ app_plans | json }}", '",77,99,"');
   const out = [];
   class X { open() {} send(d) { out.push(d); } }
   const win = { fetch: (u, o) => { out.push(o.body); } };
@@ -108,6 +113,8 @@ if (!/inventory_policy == 'continue'[^]*deliveryDate[^]*os26_note \| json \}\},\
   win.fetch("/cart/add", { body: f }); is("guard, form", [out[0].get("properties[Pre-order]"), out[0].get("selling_plan")], [SHIPS, null]);
   win.fetch("/cart/add.js", { body: '{"items":[{"id":11,"selling_plan":99},{"id":12}]}' }); is("guard, list", JSON.parse(out[1]), { items: [{ id: 11, properties: { "Pre-order": SHIPS } }, { id: 12 }] });
   const x = new X(); x.open("POST", "/cart/add.js"); x.send("id=11&quantity=1"); is("guard, older request", new URLSearchParams(out[2]).get("properties[Pre-order]"), SHIPS);
+  // an old campaign of the app still on the product (77) is a pre-order too (Hydra 13, 12-21: "为啥有2个？"); a plan of another app (55) stays
+  win.fetch("/cart/add.js", { body: '{"items":[{"id":11,"selling_plan":77},{"id":11,"selling_plan":55}]}' }); is("guard, an old campaign's plan", JSON.parse(out[3]), { items: [{ id: 11, properties: { "Pre-order": SHIPS } }, { id: 11, selling_plan: 55 }] });
   is("guard, note for the page", [win.OneLaserPreorderNote(11), win.OneLaserPreorderNote(12)], [SHIPS, ""]);
 }
 if (fails.length) { console.error(`pre-orders:\n  ${fails.join("\n  ")}\nSee src/shopify/preorder.js.`); process.exit(1); }

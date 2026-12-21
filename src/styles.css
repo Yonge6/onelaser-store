@@ -4525,7 +4525,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
    - the page under the dialog is frozen by lockScroll(); the sheet keeps its own scroll (overscroll contained)
    - phones: bottom sheet that slides up, with a grab handle; drag down from the top to close */
 .tdlg { overscroll-behavior: contain; padding-bottom: 0; }
-.tdlg > .tdlg-x { position: sticky; top: 12px; float: right; margin: 12px 12px -52px 0; z-index: 6; box-shadow: 0 4px 14px -4px rgba(17, 24, 39, 0.3); }
+.tdlg > .tdlg-x { position: sticky; top: 12px; float: right; margin: 12px 12px -52px 0; z-index: 6; }
 .tdlg > .tdlg-grab { display: none; }
 .tdlg > .tdlg-links { position: sticky; bottom: 0; z-index: 5; margin: 16px 0 0 !important; padding: 26px 32px calc(18px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 22px); }
 .tdlg-training .tdlg-train-buy { position: sticky; bottom: 0; z-index: 5; background: #fff; padding-bottom: calc(4px + env(safe-area-inset-bottom)); }
@@ -4538,7 +4538,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   @keyframes tdlg-sheet { from { transform: translateY(100%); } }
   .tdlg > .tdlg-grab { display: block; position: sticky; top: 0; z-index: 6; height: 22px; margin: 0 0 -22px !important; pointer-events: none; }
   .tdlg > .tdlg-grab::before { content: ""; position: absolute; left: 50%; top: 8px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: rgba(17, 24, 39, 0.22); }
-  .tdlg > .tdlg-x { top: 10px; margin: 10px 10px -54px 0; width: 44px; height: 44px; background: #fff; }
+  .tdlg > .tdlg-x { top: 10px; margin: 10px 10px -50px 0; }
   .tdlg > .tdlg-links { padding: 22px 18px calc(14px + env(safe-area-inset-bottom)); flex-direction: column; gap: 8px; }
   .tdlg > .tdlg-links .tdlg-more { width: 100%; height: 50px; justify-content: center; font-size: 16px; }
   .tdlg-training .tdlg-train-buy { margin: 0 -18px; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 20px -14px rgba(17, 24, 39, 0.3); }
@@ -5915,3 +5915,23 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .cd .buy-now:not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405); animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
 .cd .buy-now:is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .cd .buy-now:not(:disabled) { animation: none; } }
+
+/* Every popup alike (the user, 12-21: "所有弹窗的关闭统一下", "弹窗的圆角 样式 都统一"), after the machine pages' feature popup
+   (.os26-sheet in src/shopify/pdp.css): corners 24px, on a phone a sheet from the bottom with 20px; one veil; one close
+   button, a 40px grey circle with a thin cross that turns under the mouse, see-through white on a dark popup. A new popup
+   joins these lists (scripts/check-popups.mjs). */
+.tdlg, .tp-dialog, .ic-ask, .ic-offer, .qx, .lead-box { border-radius: 24px; box-shadow: 0 32px 96px -24px rgba(0, 0, 0, .45); }
+.is-modal > div { border-radius: 24px; }
+.tdlg-scrim, .tp-scrim, .ic-offer-scrim, .lead, .addbtn-sheet { background: rgba(17, 17, 20, .5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tdlg-x, .tp-close, .cm-sheet-x, .ff-x, .ic-terms-x, .qx-x, .cd-x, .addbtn-close, .lead-x, .is-modal > button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #f3f3f5; color: #3c3c43; box-shadow: none; cursor: pointer; transition: background-color .2s, color .2s, transform .15s; }
+:is(.tdlg-x, .tp-close, .cm-sheet-x, .ff-x, .ic-terms-x, .qx-x, .cd-x, .addbtn-close, .lead-x, .is-modal > button) svg { display: block; width: 18px; height: 18px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+.tdlg-x:hover, .tp-close:hover, .cm-sheet-x:hover, .ff-x:hover, .ic-terms-x:hover, .qx-x:hover, .cd-x:hover, .addbtn-close:hover { background: #e6e6ea; color: #111; }
+.lead-x, .is-modal > button { background: rgba(255, 255, 255, .14); color: #fff; }
+.lead-x:hover, .is-modal > button:hover { background: rgba(255, 255, 255, .26); color: #fff; }
+:is(.tdlg-x, .tp-close, .cm-sheet-x, .ff-x, .ic-terms-x, .qx-x, .cd-x, .addbtn-close, .lead-x, .is-modal > button):active { transform: scale(.92); }
+@media (hover: hover) { :is(.tdlg-x, .tp-close, .cm-sheet-x, .ff-x, .ic-terms-x, .qx-x, .cd-x, .addbtn-close, .lead-x, .is-modal > button):hover svg { transform: rotate(90deg); } }
+@media (max-width: 860px) {
+  .tdlg, .tp-dialog, .ic-ask, .ic-offer, .qx, .lead-box, .addbtn-sheet .addbtn-menu { border-radius: 20px 20px 0 0; }
+  .is-modal > div { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { :is(.tdlg-x, .tp-close, .cm-sheet-x, .ff-x, .ic-terms-x, .qx-x, .cd-x, .addbtn-close, .lead-x, .is-modal > button) svg { transition: none; } }

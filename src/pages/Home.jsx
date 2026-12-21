@@ -650,7 +650,7 @@ function OwnerReel() {
       </ul>
       {video && (
         <div ref={box} className="is-modal" role="dialog" aria-modal="true" aria-label={t(video.who)} onClick={() => setVideo(null)}>
-          <button type="button" aria-label={t("Close video")}>×</button>
+          <button type="button" aria-label={t("Close video")}><Icon name="close" size={18} /></button>
           <div onClick={(e) => e.stopPropagation()}>
             <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0${video.start ? `&start=${video.start}` : ""}`} title={t(video.who)} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
           </div>

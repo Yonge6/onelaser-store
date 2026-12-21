@@ -223,7 +223,7 @@ export default function Story({ blocks }) {
       })}
       {video && (
         <div ref={videoBox} className="is-modal" role="dialog" aria-modal="true" aria-label={t("Video")} onClick={() => setVideo(null)}>
-          <button type="button" aria-label={t("Close video")}>×</button>
+          <button type="button" aria-label={t("Close video")}><Icon name="close" size={18} /></button>
           <div onClick={(e) => e.stopPropagation()}>
             <iframe src={`https://www.youtube-nocookie.com/embed/${video}?autoplay=1&rel=0`} title={t("Video")} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
           </div>

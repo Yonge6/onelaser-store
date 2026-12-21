@@ -52,8 +52,8 @@ export function preorderIn(body) {
   return id && noteOf(id) ? id : null;
 }
 
-/** Another plan than the pre-order one, chosen on purpose: that line keeps it. */
-const other = (id, plan) => { const own = window.OneLaserPreorderPlans?.[id]; return !!(plan && own && String(plan) !== String(own)); };
+/** A plan that is not the pre-order app's, chosen on purpose: that line keeps it. */
+const other = (id, plan) => { const own = window.OneLaserPreorderPlans?.[id]; return !!(plan && own && String(plan) !== String(own) && !String(window.OneLaserPreorderAppPlans || "").includes(`,${plan},`)); };
 
 /** The same request, each item on pre-order with its note and without the app's plan. */
 export function withNotes(body) {

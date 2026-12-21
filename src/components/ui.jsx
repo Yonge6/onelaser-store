@@ -301,7 +301,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
         <div className="addbtn-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={product.name} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
           <div className="addbtn-sheet-box">
             {list}
-            <button type="button" className="addbtn-close" aria-label={t("Close")} onClick={() => setOpen(false)}>×</button>
+            <button type="button" className="addbtn-close" aria-label={t("Close")} onClick={() => setOpen(false)}><Icon name="close" size={18} /></button>
           </div>
         </div>, layer())}
     </span>

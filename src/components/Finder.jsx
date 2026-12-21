@@ -298,7 +298,7 @@ export function LeadDialog({ mode = "quote", product, lines = [], onClose }) {
   return createPortal(
     <div ref={box} className="lead" role="dialog" aria-modal="true" aria-labelledby="lead-title" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="lead-box">
-        <button type="button" className="lead-x" aria-label={t("Close")} onClick={onClose}>×</button>
+        <button type="button" className="lead-x" aria-label={t("Close")} onClick={onClose}><Icon name="close" size={18} /></button>
         <div className="lead-art">
           <img src={promo.lineup || asset("home-bf-lineup.jpg")} alt="" />
           {product && <p className="lead-pick"><span>{t("Your pick")}</span><b>{product.name}</b><em>{money(product.price)}{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}</em></p>}

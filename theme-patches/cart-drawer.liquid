@@ -703,7 +703,15 @@
 
         <!-- CTAs -->
 
-        <p class="affirm-as-low-as" data-page-type="cart" data-amount="{{ cart.total_price }}" data-affirm-type="logo" data-affirm-color="blue"></p>
+        {%- if cart.total_price > 2000000 -%}
+          {%- comment -%} Affirm gives a monthly figure and its popup up to $20,000 only: above that our own ways-to-pay popup opens (src/shopify/cartux.js) {%- endcomment -%}
+          <div class="os26-cd-fin" data-os26-fin="{{ cart.total_price }}">
+            <p class="affirm-as-low-as" data-page-type="cart" data-amount="{{ cart.total_price }}" data-affirm-type="logo" data-affirm-color="blue"></p>
+            <a class="os26-cd-fin-go" href="/pages/financing">See your payment options</a>
+          </div>
+        {%- else -%}
+          <p class="affirm-as-low-as" data-page-type="cart" data-amount="{{ cart.total_price }}" data-affirm-type="logo" data-affirm-color="blue"></p>
+        {%- endif -%}
           <div class="cart__ctas" {{ block.shopify_attributes }}>
           <button
             type="submit"

@@ -779,6 +779,13 @@
     (card.closest(".one-block-inner") || card).classList.add("os26-card-link"); // the white card itself, not the words inside it: all of it moves and all of it opens
     (card.querySelector(".feature-card-content") || card).append(a);
   }
+  // "Frequently bought together" (Selleasy app): a click anywhere on a row ticks it, not only on the small box. The app's
+  // own picture and name (its product popup), choice, number and box keep their own clicks.
+  document.addEventListener("click", (e) => {
+    const row = e.target.closest?.(".os26-pdp .lb-upsell-ppa-card-product");
+    if (!row || e.target.closest("input, select, option, label, a, button, .lb-spc-image-cont, .lb-spc-details-name, .lb-spc-details-btm")) return;
+    row.querySelector("input.lb-spc-details-checkbox:not(:disabled)")?.click();
+  });
   // a video's card plays it wherever it is clicked, its words too, not only the picture
   document.addEventListener("click", (e) => {
     const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest("#MainContent .Slide-introduction-footenote");

@@ -17,12 +17,18 @@
   assign preorder_entries = ''
   assign ship_entries = ''
   assign soldout_entries = ''
+  assign app_plans = ','
   if guard_product
     for v in guard_product.variants
       if v.available == false and v.inventory_management == 'shopify'
         assign soldout_entries = soldout_entries | append: ',"' | append: v.id | append: '":1'
       endif
       if v.available and v.inventory_management == 'shopify' and v.inventory_quantity <= 0 and v.selling_plan_allocations.size > 0
+        for a in v.selling_plan_allocations
+          if a.selling_plan.description contains '"displayCondition":'
+            assign app_plans = app_plans | append: a.selling_plan.id | append: ','
+          endif
+        endfor
         assign plan = v.selling_plan_allocations.first.selling_plan
         for a in v.selling_plan_allocations
           if a.selling_plan.description contains '"deliveryMessage":"'
@@ -56,6 +62,11 @@
           assign soldout_entries = soldout_entries | append: ',"' | append: v.id | append: '":1'
         endif
         if v.available and v.inventory_management == 'shopify' and v.inventory_quantity <= 0 and v.selling_plan_allocations.size > 0
+          for a in v.selling_plan_allocations
+            if a.selling_plan.description contains '"displayCondition":'
+              assign app_plans = app_plans | append: a.selling_plan.id | append: ','
+            endif
+          endfor
           assign plan = v.selling_plan_allocations.first.selling_plan
           for a in v.selling_plan_allocations
             if a.selling_plan.description contains '"deliveryMessage":"'
@@ -93,6 +104,9 @@
   var plans = {{ plans_json }};
   var ship = {{ ship_json }};
   window.OneLaserPreorderPlans = plans;
+  // every plan of the pre-order app here: a product can carry an old campaign beside the running one (Hydra 13, 12-21)
+  var appPlans = {{ app_plans | json }};
+  window.OneLaserPreorderAppPlans = appPlans;
   var soldout = {{ soldout_json }};
   window.OneLaserPreorderShip = ship;
   window.OneLaserSoldOut = soldout;
@@ -106,16 +120,19 @@
     return text ? text.charAt(0).toUpperCase() + text.slice(1) : 'Yes';
   }
   window.OneLaserPreorderNote = noteOf;
+  function another(id, plan) { // a plan that is no pre-order, chosen on purpose: that line keeps it
+    return !!plan && String(plan) !== String(plans[String(id)]) && appPlans.indexOf(',' + plan + ',') < 0;
+  }
   function fix(item) {
     if (!item || !noteOf(item.id)) return;
-    if (item.selling_plan && String(item.selling_plan) !== String(plans[String(item.id)])) return; // another plan, chosen on purpose
+    if (another(item.id, item.selling_plan)) return;
     delete item.selling_plan;
     item.properties = Object.assign({}, item.properties);
     item.properties[NOTE] = noteOf(item.id);
   }
   function fixForm(form) { // FormData and URLSearchParams alike
     var id = form.get('id'), own = form.get('selling_plan');
-    if (!noteOf(id) || (own && String(own) !== String(plans[String(id)]))) return;
+    if (!noteOf(id) || another(id, own)) return;
     form.delete('selling_plan');
     form.set('properties[' + NOTE + ']', noteOf(id));
   }

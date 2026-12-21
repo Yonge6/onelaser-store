@@ -31,8 +31,10 @@
   cart-drawer #CartDrawer .drawer__inner{background:#f5f5f7;padding:0;border:0;box-shadow:-12px 0 40px rgba(0,0,0,.12)}
   cart-drawer #CartDrawer .drawer__header{padding:18px 22px 16px;background:#fff;border-bottom:1px solid #ececef;align-items:center}
   cart-drawer #CartDrawer .drawer__heading{font-size:19px;letter-spacing:-.01em;margin:0}
-  cart-drawer #CartDrawer .drawer__close{width:40px;height:40px;border-radius:50%;top:auto;right:12px}
-  cart-drawer #CartDrawer .drawer__close:hover{background:#f2f2f4}
+  cart-drawer #CartDrawer .drawer__close{width:40px;height:40px;border-radius:50%;top:auto;right:12px;background:#f3f3f5;color:#3c3c43;transition:background-color .2s}
+  cart-drawer #CartDrawer .drawer__close:hover{background:#e6e6ea}
+  cart-drawer #CartDrawer .drawer__close svg{width:16px;height:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  @media (hover:hover){cart-drawer #CartDrawer .drawer__close:hover svg{transform:rotate(90deg)}}
   cart-drawer #CartDrawer cart-drawer-items{padding:14px 16px 6px}
   cart-drawer #CartDrawer .drawer__cart-items-wrapper{padding:0}
   cart-drawer #CartDrawer .cart-items thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -144,6 +146,12 @@
   cart-drawer #CartDrawer .os26-cd-notes p{font-size:11.5px;line-height:1.4;color:#77777c}
   cart-drawer #CartDrawer .os26-cd-notes svg{width:14px;height:14px}
   cart-drawer #CartDrawer .affirm-as-low-as{margin:8px 0 0!important;padding:0!important;font-size:12px!important;line-height:1.5!important;background:none!important}
+  /* over $20,000 Affirm shows a sentence without its popup, over $30,000 nothing: our ways-to-pay popup opens there */
+  cart-drawer #CartDrawer .os26-cd-fin{margin:8px 0 0;font-size:12px;line-height:18px;cursor:pointer}
+  cart-drawer #CartDrawer .os26-cd-fin .affirm-as-low-as{display:inline!important;margin:0!important}
+  cart-drawer #CartDrawer .os26-cd-fin a{color:#0b7fc0;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  cart-drawer #CartDrawer .os26-cd-fin:has(.affirm-modal-trigger) .os26-cd-fin-go{display:none}
+  body:has(cart-drawer.active) :is(#os26-header,#os26-layer) .tdlg-scrim{z-index:1000000001}
   cart-drawer #CartDrawer .cart__ctas{margin-top:10px}
   cart-drawer #CartDrawer #CartDrawer-Checkout,cart-drawer #CartDrawer .os26-cd-bar .button{min-height:48px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:.01em}
   cart-drawer #CartDrawer .os26-cd-wallets{margin-top:8px}

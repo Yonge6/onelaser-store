@@ -204,7 +204,18 @@ function pairsOnPage(add) {
   });
 }
 
+/** Affirm shows a monthly figure and its own popup up to $20,000. Above that the drawer's line opens our ways-to-pay popup,
+    with the cart's amount (the user, 12-21: "需要保留 可以点击，点击弹窗"). */
+export function payOverTime(e) {
+  const line = e.target.closest?.("[data-os26-fin]");
+  if (!line || e.target.closest(".affirm-modal-trigger") || line.querySelector(".affirm-modal-trigger")) return; // Affirm's own popup
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "financing", amount: Number(line.dataset.os26Fin) / 100 } }));
+}
+
 export function cartUx(add) {
+  document.addEventListener("click", payOverTime);
   addFeedback();
   checkoutFeedback();
   if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); pairsOnPage(add); }

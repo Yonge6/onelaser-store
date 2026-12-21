@@ -11,6 +11,9 @@ import io, json, os, re, sys
 HEAD = "/*\n * ------------------------------------------------------------\n * IMPORTANT: The contents of this file are auto-generated.\n *\n * This file may be updated by the Shopify admin theme editor\n * or related systems. Please exercise caution as any changes\n * made to this file may be overwritten.\n * ------------------------------------------------------------\n */\n"
 # A picture is either a file of the shop or "@section:n", the nth picture (from 0) that section already shows.
 HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
+# Pictures with sentences or sizes to read in them, each the only picture of its popup: shown as wide as the popup, words
+# under them ("wide", the user 12-21: "这个图 放大展示"). Every other popup picture takes two thirds of the width.
+WORDED = ("dual-air-assist", "rf-lifespan", "workspace-sizes")
 
 # The selling points of Hydra Gen2 and how much each one matters (P0 = big card, P1 = card, the rest = button) come from
 # the team's workbook "[Hydra+G2] 卖点参数发布汇总"; slogan lines are the official ones, word for word, and shown once.
@@ -106,7 +109,7 @@ def hydra(n):
         # compares, in the order of the cards. "More Sizes" is the team's card, kept with its own title and words.
         dict(title="See what you could sell", group="Materials and projects", text="Materials, finished pieces and product ideas, with price and margin estimates.",
              lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
-             facts="Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
+             facts="Wood, acrylic, leather, glass & more|Product ideas by category|A sample price for every idea",
              image="@one_material_showcase_tabs_9DHTic:0", sections="one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"),
         dict(title="Take on thicker material", group="Materials and projects", text="Slow the pulse and it cuts up to 1.85× deeper than a glass tube of the same wattage.",
              lead="One RF laser does both jobs. You set how fast it pulses to match the work.",
@@ -126,8 +129,8 @@ def hydra(n):
              lead="Walk up, tap start, and the job runs. Your computer stays free for the next design.",
              facts="5 in touchscreen + real keys|Preview files on the screen|No computer needed",
              image=HY + "hydra-gen2-gt5-control-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-gt5-control-v2.webp", "The whole job on one screen", "On the GT5 panel you see the file before you run it, change any setting, start the job and check faults. Real keys sit beside the 5 in screen. It has 1 GB of memory, about half of it for your files."),
-                 ("", "Power cut? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
+                 (HY + "hydra-gen2-gt5-control-v2.webp", "The whole job on one screen", "On the GT5 panel you see the file before you run it, change any setting, start the job and check faults. Real keys sit beside the 5 in screen."),
+                 ("", "Room for your files", "The panel has 1 GB of memory, about half of it for your files."),
                  ("", "Three ways to send a job", "Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.")]),
         dict(title="Smart setup, less wasted stock", group="Ease of use", text="See your design on the real material. Autofocus sets the height, and a red dot marks the start.",
              lead="Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
@@ -154,6 +157,7 @@ def hydra(n):
              image_asset="os26-hydra-lens.webp", sections="", items=[
                  ("os26-hydra-lens.webp", "It looks after the lens", "A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns."),
                  ("os26-hydra-rail.webp", "Too hot? The laser stops", "If it gets too hot under the rail, an alarm sounds and the laser shuts off."),
+                 ("", "Power cut? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
                  ("", "It checks the air too", "A built-in PM2.5 monitor keeps track of fine smoke particles in the room.")]),
         dict(title="Steady quality on long runs", group="Safety and reliability", text="No mirrors to align and a frame tuned against vibration, so big orders stay consistent.",
              lead="Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
@@ -164,9 +168,10 @@ def hydra(n):
                  ("", "Tested harder than daily work", "The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down.")]),
         dict(title="More Sizes · More Possibilities", group="Size and setup", text="Start small or go big. Four beds, from 27.6 × 19.7 in up to 63 × 39.4 in.",
              lead="Choose the size that fits your business and scale with confidence.",
-             facts="700 × 500 mm to 1,600 × 1,000 mm|Small batches to large formats|One platform in every size",
+             facts="27.6 × 19.7 in to 63 × 39.4 in|Small batches to large formats|One platform in every size",
              image=HY + "hydra-gen2-workspace-sizes-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-workspace-sizes-v2.webp", "From 700×500 mm up to 1600×1000 mm", "The Hydra Gen2 Series offers a full range of working-area options—from 700×500 mm up to 1600×1000 mm—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows.")]),
+                 (HY + "hydra-gen2-workspace-sizes-v2.webp", "From 27.6 × 19.7 in up to 63 × 39.4 in", "The Hydra Gen2 Series offers a full range of working-area options—from 27.6 × 19.7 in up to 63 × 39.4 in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows."),
+                 ("", "All four beds in inches", "Hydra 7: 27.6 × 19.7 in. Hydra 9: 35.4 × 23.6 in. Hydra 13: 51.2 × 35.4 in. Hydra 16: 63 × 39.4 in.")]),
         dict(title="Fits through most shop doors", group="Size and setup", text="It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.",
              lead="Getting a machine this size into the shop is part of the plan.",
              facts="Three-section body|Built-in level|Fan, duct and air pump included",
@@ -441,7 +446,7 @@ def shorten(data, plan):
         if card.get("image_asset"):
             card = dict(card, image_asset=card["image_asset"].replace("{n}", number))
         if card.get("items"):
-            card = dict(card, items="\n".join(" | ".join((p.replace("shopify://shop_images/", "").replace("{n}", number), t, x)) for p, t, x in card["items"]))
+            card = dict(card, items="\n".join(" | ".join((p.replace("shopify://shop_images/", "").replace("{n}", number), t, x) + (("wide",) if any(w in p for w in WORDED) else ())) for p, t, x in card["items"]))
         blocks[names[-1]] = {"type": "card", "settings": card}
     head = {"heading": plan["heading"], "text": plan.get("text", ""), "popup_only": plan.get("popup_only", "")}
     for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):

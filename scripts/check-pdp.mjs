@@ -107,7 +107,10 @@ for (const name of names) {
     for (const c of blocks) {
       const facts = (c.facts || "").split("|").filter((f) => f.trim());
       if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
+      else if (facts.some((f) => /\bpromise|\bnot\b.*guarantee|disclaimer/i.test(f))) say(`card "${c.title}": a ticked fact says what the buyer gets; a disclaimer belongs in the small print of the block below`);
       else if (facts.some((f) => f.length > 40)) say(`card "${c.title}": a fact is longer than 40 characters, it is a chip, not a sentence`);
+      // the user (12-21, "加上英寸"): buyers here think in inches; mm may stand beside them, never alone
+      for (const line of [c.title, c.text, c.lead, ...facts, ...(c.items || "").split(/\n|\|/)]) if (/\d\s*[×x]\s*[\d,.]+\s*mm\b/.test(line || "") && !/\d\s*in\b/.test(line)) say(`card "${c.title}": a size stands in mm only ("${line.trim().slice(0, 50)}"): give it in inches, mm in brackets`);
     }
     // the user (12-18, "按推荐改"): every core point shows its proof, since 12-20 in its popup. Proof is an owner's words exactly as in
     // a real review of the store (src/data/site.js; "…" marks a cut) by the owner the line names, or one of this page's
@@ -170,11 +173,12 @@ for (const name of names) {
       if (c.part) say(`card "${c.title}" opens at a part of a section: the popup shows the whole section, so its other parts repeat elsewhere; write the features as items`);
       for (const k of keysOf(c)) once(k, c.title);
       for (const it of items) {
-        if (it.length !== 3 || !it[1] || !it[2]) { say(`card "${c.title}": a feature line must be "picture | title | text", got "${it.join(" | ")}"`); continue; }
+        if (!(it.length === 3 || (it.length === 4 && it[3] === "wide" && it[0])) || !it[1] || !it[2]) { say(`card "${c.title}": a feature line must be "picture | title | text" (and "| wide" after a picture with words in it), got "${it.join(" | ")}"`); continue; }
         const [pic, title, words] = it;
         if (pic) once(pic, c.title);
         once(title, c.title);
         if (title.length > 40) say(`card "${c.title}": the feature title "${title}" is too long (40)`);
+        if (/dual-air-assist|rf-lifespan|workspace-sizes/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
         if (words.length > 240) say(`card "${c.title}": "${title}" has ${words.length} characters of text; 240 at most`);
         if (pic.startsWith("os26-") && !themePic(pic)) say(`card "${c.title}": the theme has no picture ${pic}`);
         if (/-three-parts/.test(pic) && !pic.includes(`-${size}-`)) say(`card "${c.title}" shows another size's machine (${pic})`);
@@ -253,6 +257,7 @@ if (/data-os26-anchor="FAQS"/.test(rows)) fails.push("os26-pdp.liquid: a line op
 if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("src/shopify/pdp.css"))) fails.push("the add-ons list is folded again; it stays open on the page");
 
 const css = read("src/shopify/pdp.css");
+if (!/\.lb-upsell-ppa-card-product:has\(\.lb-spc-details-checkbox:checked\)/.test(css) || !/closest\?\.\("\.os26-pdp \.lb-upsell-ppa-card-product"\)/.test(read("src/shopify/pdp.js"))) fails.push("the add-ons (Selleasy) keep their one-card look, a ticked row in blue, and a click anywhere on a row ticks it (pdp.css, pdp.js)");
 // the user (12-17): the core tiles' claims are in the secondary blue; red stays for price, promotions and the main button
 // a card opens at a heading named in English; on a translated page that heading reads otherwise, so the translation
 // keeps the English words on it (data-os26-en) and the card looks there first
@@ -283,7 +288,7 @@ if ((script.match(/os26-pdp-off/g) || []).length < 2 || !section.includes("html:
   if (!/toggle\("os26-group--one", pics\.length === 1\)/.test(js) || !/if \(pics\.length > 1\) for \(const pic of pics\)/.test(js)) fails.push("pdp.js: a popup with one picture must carry the class os26-group--one and get no magnifier (groupOf)");
   if (!/\.os26-assure \{[^}]*width: 100%/.test(css)) fails.push("pdp.css: the block under the pictures (.os26-assure) keeps the pictures' width in every language");
   if (!js.includes(".os26-group:not(.os26-group--one) .os26-group-pic")) fails.push("pdp.js: the only picture of a popup must not open full screen");
-  if (!/\.os26-group \.os26-group-item:has\(\.os26-group-pic\) \{[^}]*grid-template-columns: minmax\(0, 2fr\) minmax\(0, 1fr\)/.test(css)) fails.push("pdp.css: every picture of a feature popup takes two thirds of the width, so it is two thirds as high without being cut");
+  if (!/\.os26-group \.os26-group-item:not\(\.os26-group-item--wide\):has\(\.os26-group-pic\) \{[^}]*grid-template-columns: minmax\(0, 2fr\) minmax\(0, 1fr\)/.test(css)) fails.push("pdp.css: every picture of a feature popup takes two thirds of the width, so it is two thirds as high without being cut");
 }
 
 const dir = mkdtempSync(join(tmpdir(), "os26-pdp-"));
