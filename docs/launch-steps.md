@@ -84,5 +84,5 @@
 
 - 草稿主题里，缺货机器加购时写一行备注 "Pre-order: Ships within 30 business days"，不再带预订应用（syncX）的方案，购物车才会出现真实的快捷支付。正式店上线前仍带方案。
 - 上线前告诉处理订单的同事：上线后的预订单看商品下面的 "Pre-order" 备注识别，预订应用不再统计这些订单。
-- syncX 的活动不要停：哪些机器在预订、几天发货，都从它读。
+- syncX 的活动不要停：哪些机器在预订、几天发货，都从它读。一台机器挂着几个活动时，已结束的不算，其余取最新的（`snippets/os26-preorder-plan.liquid`，跟主题一起生效）；换活动时把旧的结束掉。
 - 回退：把 `snippets/preorder-selling-plan-guard.liquid` 换回上一个正式主题里的版本，并回退 `src/shopify/preorder.js` 的对应改动。

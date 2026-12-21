@@ -1,0 +1,61 @@
+{% doc %}
+  Which campaign of the pre-order app (syncX) speaks for an option, in one place for every page and the cart
+  (theme-patches/preorder-selling-plan-guard.liquid, snippets/os26-product-data.liquid). A product can carry several: an
+  ended one stays on it. In order: a running campaign with ship words, one with a ship date still to come, any running
+  one; of two alike the newer (the larger id). An ended campaign gives no words, only its id when there is no other.
+  @param {object} v - the variant
+  Gives "id|m|Ships within 30 business days" (words), "id|d|2027-01-10T20:00:00Z" (a date), "id|n|" (neither), or
+  nothing when the app has no campaign on it. Kept by scripts/check-preorder.mjs, which runs this file.
+{% enddoc %}
+{%- liquid
+  assign os26_now = 'now' | date: '%s' | plus: 0
+  assign os26_rank = -1
+  assign os26_id = 0
+  assign os26_kind = 'n'
+  assign os26_words = ''
+  for a in v.selling_plan_allocations
+    assign d = a.selling_plan.description
+    if d contains '"displayCondition":'
+      assign rank = 1
+      assign kind = 'n'
+      assign words = ''
+      assign ended = false
+      if d contains '"endDate":"'
+        assign end = d | split: '"endDate":"' | last | split: '"' | first | date: '%s' | plus: 0
+        if end <= os26_now
+          assign ended = true
+        endif
+      endif
+      if ended
+        assign rank = 0
+      elsif d contains '"deliveryMessage":"'
+        assign rank = 3
+        assign kind = 'm'
+        assign words = d | split: '"deliveryMessage":"' | last | split: '"' | first
+      elsif d contains '"deliveryDate":"'
+        assign day = d | split: '"deliveryDate":"' | last | split: '"' | first
+        assign then = day | date: '%s' | plus: 0
+        if then > os26_now
+          assign rank = 2
+          assign kind = 'd'
+          assign words = day
+        endif
+      endif
+      assign better = false
+      if rank > os26_rank
+        assign better = true
+      elsif rank == os26_rank and a.selling_plan.id > os26_id
+        assign better = true
+      endif
+      if better
+        assign os26_rank = rank
+        assign os26_id = a.selling_plan.id
+        assign os26_kind = kind
+        assign os26_words = words
+      endif
+    endif
+  endfor
+  if os26_id > 0
+    echo os26_id | append: '|' | append: os26_kind | append: '|' | append: os26_words
+  endif
+-%}

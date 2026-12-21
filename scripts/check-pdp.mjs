@@ -175,7 +175,10 @@ for (const name of names) {
       for (const it of items) {
         if (!(it.length === 3 || (it.length === 4 && it[3] === "wide" && it[0])) || !it[1] || !it[2]) { say(`card "${c.title}": a feature line must be "picture | title | text" (and "| wide" after a picture with words in it), got "${it.join(" | ")}"`); continue; }
         const [pic, title, words] = it;
-        if (pic) once(pic, c.title);
+        // the user (12-21): "所有没有图的功能卖点，都加图标吧"
+        const icon = /^icon:([a-z-]+)$/.exec(pic)?.[1];
+        if (!pic || (pic.startsWith("icon:") && !read("shopify-theme/snippets/os26-feature-icon.liquid").includes(`when '${icon}'`))) say(`card "${c.title}": "${title}" has no picture, so it needs an icon: "icon:name", drawn in snippets/os26-feature-icon.liquid`);
+        if (pic && !icon) once(pic, c.title);
         once(title, c.title);
         if (title.length > 40) say(`card "${c.title}": the feature title "${title}" is too long (40)`);
         if (/dual-air-assist|rf-lifespan|workspace-sizes/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
@@ -195,6 +198,7 @@ for (const name of names) {
     const films = Object.values(sections).filter((s) => s.type === "Slide-introduction-imgs" && !s.disabled).flatMap((s) => s.block_order.map((k) => s.blocks[k].settings));
     const ids = films.map((f) => /v=([\w-]{11})/.exec(f.youtube_url)?.[1]);
     if (new Set(ids).size !== ids.length) say("a video stands on the page twice");
+    for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
     films.forEach((f, i) => { if (!/^HYDRA (7|9|13|16)( GEN[12])? · /.test(f.subtitle) || !f.video_imgs.includes(ids[i])) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
     if (size === "7" && ids.includes("ZQ_VhgOepXE")) say("the Hydra 7 has no glass tube: the glass-tube cutting test does not belong here");

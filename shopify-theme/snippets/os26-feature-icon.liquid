@@ -1,0 +1,19 @@
+{%- comment -%} The line icons of the features told in words in the machine pages' popups (sections/os26-pdp-highlights.liquid, "icon:name" in place of a picture). A new one: 24 x 24, lines only, as these. {%- endcomment -%}
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {%- case name -%}
+    {%- when 'lasers' -%}<path d="M5 3v5.5l7 5 7-5V3M12 13.5V18M7.5 21h9"/>
+    {%- when 'no-water' -%}<path d="M8.2 8.2C6.9 10 6 12 6 13.7a6 6 0 0 0 10.6 3.9M10.4 5.4C11.3 4.2 12 3.5 12 3.5s6 6 6 10.2c0 .4 0 .8-.1 1.2M4 4l16 16"/>
+    {%- when 'weight' -%}<circle cx="12" cy="5.8" r="2.6"/><path d="M7.2 8.5h9.6l2.7 12h-15z"/>
+    {%- when 'folder' -%}<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    {%- when 'wifi' -%}<path d="M2.5 9a14 14 0 0 1 19 0M5.8 12.6a9 9 0 0 1 12.4 0M9 16.1a4.4 4.4 0 0 1 6 0M12 19.5h.01"/>
+    {%- when 'chip' -%}<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>
+    {%- when 'light' -%}<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.55 1.1 1.3 1.1 2.2h5c0-.9.4-1.65 1.1-2.2A6 6 0 0 0 12 3z"/>
+    {%- when 'power' -%}<path d="M13 2.5l-8 11h6l-1 8 8-11h-6z"/>
+    {%- when 'air' -%}<path d="M3 8.5h10.5a2.75 2.75 0 1 0-2.6-3.6M3 12.5h15a2.75 2.75 0 1 1-2.6 3.6M3 16.5h7a2.25 2.25 0 1 1-2.1 3"/>
+    {%- when 'target' -%}<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+    {%- when 'tested' -%}<path d="M12 3l7.5 2.8v5.4c0 4.8-3.2 8-7.5 9.8-4.3-1.8-7.5-5-7.5-9.8V5.8z"/><path d="M8.7 12l2.3 2.3 4.3-4.5"/>
+    {%- when 'ruler' -%}<path d="M2.5 8h19v8h-19zM6.5 8v3M10.2 8v4.5M13.9 8v3M17.6 8v4.5"/>
+    {%- when 'level' -%}<rect x="2.5" y="7.5" width="19" height="9" rx="2"/><path d="M8.5 7.5v9M15.5 7.5v9"/><circle cx="12" cy="12" r="1.6"/>
+    {%- when 'box' -%}<path d="M12 3l8.5 4.5v9L12 21l-8.5-4.5v-9zM3.5 7.5L12 12l8.5-4.5M12 12v9"/>
+  {%- endcase -%}
+</svg>

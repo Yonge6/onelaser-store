@@ -942,5 +942,17 @@
  "The Hydra Gen2 Series offers a full range of working-area options—from {0} × {1} in up to {2} × {3} in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows.": "Hydra Gen2 シリーズは {0} × {1} in から {2} × {3} in まで幅広い加工エリアを用意。精細な彫刻や小ロット生産から大判の産業用途まで対応します。",
  "All four beds in inches": "4サイズのインチ表記",
  "Hydra {0}: {1} × {2} in. Hydra {3}: {4} × {5} in. Hydra {6}: {7} × {8} in. Hydra {9}: {10} × {11} in.": "Hydra {0}：{1} × {2} in、Hydra {3}：{4} × {5} in、Hydra {6}：{7} × {8} in、Hydra {9}：{10} × {11} in。",
- "See your payment options": "支払い方法を見る"
+ "See your payment options": "支払い方法を見る",
+ "HYDRA {0} GEN1 · SETUP": "HYDRA {0} GEN1 · セットアップ",
+ "From crate to first cut: the full setup": "開梱から最初のカットまで：セットアップの全手順",
+ "HYDRA {0} GEN1 · PROJECT": "HYDRA {0} GEN1 · 作品づくり",
+ "How to make leather patch hats": "レザーパッチキャップの作り方",
+ "The truth after a year with a Hydra {0}": "Hydra {0} を1年使って分かった本音",
+ "HYDRA {0} · BATCH WORK": "HYDRA {0} · まとめて制作",
+ "Leatherette keychains, a batch at a time": "合皮キーホルダーをまとめて制作",
+ "HYDRA {0} · PASS-THROUGH": "HYDRA {0} · パススルー",
+ "A long board through the front opening": "長い板を前面の開口部から通す",
+ "HYDRA {0} · FIRST JOB": "HYDRA {0} · 最初の作業",
+ "Connect to LightBurn and run a first project": "LightBurn に接続して最初の作品を作る",
+ "One year in with a Hydra {0}": "Hydra {0}、使い始めて1年"
 }

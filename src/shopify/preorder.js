@@ -33,6 +33,8 @@ export function noteOf(id) {
 const syncx = (item) => { const d = item?.selling_plan_allocation?.selling_plan?.description || ""; return /"displayCondition":/.test(d) ? d : ""; };
 /** The ship words of such a plan: its message, or its date while that is still to come. */
 export function planWords(d) {
+  const end = /"endDate":"([^"]+)"/.exec(d)?.[1];
+  if (end && new Date(end) <= new Date()) return "Yes"; // an ended campaign promises nothing (snippets/os26-preorder-plan.liquid)
   const say = /"deliveryMessage":"([^"\\]+)"/.exec(d)?.[1];
   if (say) return say;
   const day = new Date(/"deliveryDate":"([^"]+)"/.exec(d)?.[1] || "");

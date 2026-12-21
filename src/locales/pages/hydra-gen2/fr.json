@@ -942,5 +942,17 @@
  "The Hydra Gen2 Series offers a full range of working-area options—from {0} × {1} in up to {2} × {3} in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows.": "La série Hydra Gen2 propose des surfaces de travail de {0} × {1} in à {2} × {3} in : de la gravure fine et des petites séries jusqu'à la production industrielle grand format.",
  "All four beds in inches": "Les quatre plateaux en pouces",
  "Hydra {0}: {1} × {2} in. Hydra {3}: {4} × {5} in. Hydra {6}: {7} × {8} in. Hydra {9}: {10} × {11} in.": "Hydra {0} : {1} × {2} in. Hydra {3} : {4} × {5} in. Hydra {6} : {7} × {8} in. Hydra {9} : {10} × {11} in.",
- "See your payment options": "Voir vos options de paiement"
+ "See your payment options": "Voir vos options de paiement",
+ "HYDRA {0} GEN1 · SETUP": "HYDRA {0} GEN1 · INSTALLATION",
+ "From crate to first cut: the full setup": "De la caisse à la première découpe : l'installation complète",
+ "HYDRA {0} GEN1 · PROJECT": "HYDRA {0} GEN1 · PROJET",
+ "How to make leather patch hats": "Comment faire des casquettes à patch en cuir",
+ "The truth after a year with a Hydra {0}": "La vérité après un an avec une Hydra {0}",
+ "HYDRA {0} · BATCH WORK": "HYDRA {0} · TRAVAIL EN SÉRIE",
+ "Leatherette keychains, a batch at a time": "Porte-clés en simili cuir, par lots",
+ "HYDRA {0} · PASS-THROUGH": "HYDRA {0} · PASSAGE TRAVERSANT",
+ "A long board through the front opening": "Une longue planche par l'ouverture avant",
+ "HYDRA {0} · FIRST JOB": "HYDRA {0} · PREMIER TRAVAIL",
+ "Connect to LightBurn and run a first project": "Connecter LightBurn et lancer un premier projet",
+ "One year in with a Hydra {0}": "Une Hydra {0}, un an après"
 }

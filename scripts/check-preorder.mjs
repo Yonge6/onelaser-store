@@ -100,7 +100,7 @@ for (const f of ["src/shopify/cart.js", "src/shopify/pdp.js"]) if (/selling_plan
 is("a date still to come", planWords('{"displayCondition":"x","deliveryDate":"2099-03-03T20:00:00Z"}'), "Ships by Mar 3, 2099");
 is("a date gone by", planWords('{"displayCondition":"x","deliveryDate":"2020-03-03T20:00:00Z"}'), "Yes");
 if (!/settleNotes\(cart\)/.test(readFileSync("src/shopify/costs.js", "utf8")) || !/settleNotes\(c\)/.test(readFileSync("src/components/CartDrawer.jsx", "utf8")) || !/settleNotes\(cart\)/.test(cart)) fails.push("the notes must be settled when a page loads (cart.js) and after every change of the cart (costs.js, CartDrawer.jsx)");
-if (!/inventory_policy == 'continue'[^]*deliveryDate[^]*os26_note \| json \}\},\{\{ v\.inventory_quantity/.test(data)) fails.push("os26-product-data.liquid must give the ship words (message or date) and how many are left");
+if (!/inventory_policy == 'continue'[^]*render 'os26-preorder-plan'[^]*os26_note \| json \}\},\{\{ v\.inventory_quantity/.test(data)) fails.push("os26-product-data.liquid must give the ship words (message or date) and how many are left");
 // the guard of the machine pages and the campaign page, run as it is
 {
   const guard = readFileSync("theme-patches/preorder-selling-plan-guard.liquid", "utf8");
@@ -116,6 +116,40 @@ if (!/inventory_policy == 'continue'[^]*deliveryDate[^]*os26_note \| json \}\},\
   // an old campaign of the app still on the product (77) is a pre-order too (Hydra 13, 12-21: "为啥有2个？"); a plan of another app (55) stays
   win.fetch("/cart/add.js", { body: '{"items":[{"id":11,"selling_plan":77},{"id":11,"selling_plan":55}]}' }); is("guard, an old campaign's plan", JSON.parse(out[3]), { items: [{ id: 11, properties: { "Pre-order": SHIPS } }, { id: 11, selling_plan: 55 }] });
   is("guard, note for the page", [win.OneLaserPreorderNote(11), win.OneLaserPreorderNote(12)], [SHIPS, ""]);
+}
+// which campaign speaks for a product that carries several, run through the theme's own files (gpt-review 12-21, blocked: an
+// old campaign's shorter promise was written on the order)
+{
+  const { Liquid } = await import("liquidjs");
+  const file = (n) => readFileSync(n, "utf8").replace(/\{% doc %\}[^]*?\{% enddoc %\}/, "").replace(/^\s*(end)?paginate\b.*$/gm, "");
+  const engine = new Liquid({ templates: { "os26-preorder-plan": file("shopify-theme/snippets/os26-preorder-plan.liquid"), data: file("shopify-theme/snippets/os26-product-data.liquid"), guard: file("theme-patches/preorder-selling-plan-guard.liquid") } });
+  const plan = (id, o) => ({ selling_plan: { id, description: typeof o === "string" ? o : JSON.stringify({ displayCondition: "OUT_OF_STOCK", endDate: null, ...o }) } });
+  const D30 = { deliveryMessage: SHIPS }, D15 = { deliveryMessage: "Ships within 15 business days" }, GONE = { endDate: "2020-01-01T00:00:00.000Z" }, AHEAD = { endDate: "2099-01-01T00:00:00.000Z" };
+  for (const [name, plans, want] of [
+    ["one campaign", [plan(99, D30)], [99, SHIPS]],
+    ["an ended one first", [plan(77, { ...D15, ...GONE }), plan(99, D30)], [99, SHIPS]],
+    ["an ended one last, with the larger id", [plan(77, D30), plan(99, { ...D15, ...GONE })], [77, SHIPS]],
+    ["two running, the newer first", [plan(99, D30), plan(77, D15)], [99, SHIPS]],
+    ["two running, the newer last", [plan(77, D15), plan(99, { ...D30, ...AHEAD })], [99, SHIPS]],
+    ["words before a date", [plan(99, { deliveryDate: "2099-03-03T20:00:00Z" }), plan(77, D30)], [77, SHIPS]],
+    ["a date only", [plan(99, { deliveryDate: "2099-03-03T20:00:00Z" })], [99, "Ships by Mar 3, 2099"]],
+    ["a date gone by", [plan(99, { deliveryDate: "2020-03-03T20:00:00Z" })], [99, "Yes"]],
+    ["only an ended one", [plan(77, { ...D15, ...GONE })], [77, "Yes"]],
+    ["another app's plan beside it", [plan(100, "Every month"), plan(99, D30)], [99, SHIPS]],
+    ["another app's plan only", [plan(100, "Every month")], null],
+  ]) {
+    const v = { id: 11, title: "Pro", price: 1, available: true, inventory_management: "shopify", inventory_policy: "continue", inventory_quantity: 0, selling_plan_allocations: plans };
+    const p = { handle: "m", title: "M", available: true, type: "Laser", variants: [v] };
+    const row = new Function(`return ({${await engine.renderFile("data", { p, kind: "machine" })}})`)().m.v[0]; // the data of the menu, the listings and the cart
+    is(`${name} → the site's data`, row[5] ?? null, want && want[1]);
+    for (const [where, given] of [["the product page", { guard_product: p }], ["the campaign page", { collections: { all: { products: [p] } } }]]) {
+    const html = await engine.renderFile("guard", given);
+    const win = { fetch() {} };
+    new Function("window", "document", "XMLHttpRequest", "requestAnimationFrame", "MutationObserver", html.slice(html.lastIndexOf("<script>") + 8, html.lastIndexOf("</script>")))(win, { addEventListener() {} }, class { open() {} send() {} }, () => {}, class { observe() {} });
+    is(`${name} → ${where}`, [win.OneLaserPreorderPlans[11] ?? null, win.OneLaserPreorderNote(11).toLowerCase()], [want && want[0], want ? want[1].toLowerCase() : ""]);
+    }
+  }
+  is("an ended campaign in an old cart promises nothing", planWords(JSON.stringify({ displayCondition: "x", ...D15, ...GONE })), "Yes");
 }
 if (fails.length) { console.error(`pre-orders:\n  ${fails.join("\n  ")}\nSee src/shopify/preorder.js.`); process.exit(1); }
 console.log("pre-orders: the note goes with every add and no selling plan, never \"sold out\"");

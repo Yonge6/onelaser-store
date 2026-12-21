@@ -16,8 +16,8 @@
   a real review (scripts/check-pdp.mjs holds them to src/data/site.js), or one of the page's test videos, named by its
   YouTube id. It shows in the tile's popup, under the key facts (the user, 12-20), not over the picture.
   A card may tell one group of features in its popup without any section of the page (setting "items"): one feature a line,
-  "picture | title | text". The picture is a file of the shop, or of the theme when its name starts with "os26-"; without
-  one the feature stands as words. "| wide" at the end: the picture has words in it to read, so it fills the popup's width. No feature is told by two cards (scripts/check-pdp.mjs).
+  "picture | title | text". The picture is a file of the shop, or of the theme when its name starts with "os26-"; a
+  feature told in words has a line icon in its place, "icon:name" (snippets/os26-feature-icon.liquid). "| wide" at the end: the picture has words in it to read, so it fills the popup's width. No feature is told by two cards (scripts/check-pdp.mjs).
   Cards may be sorted into a few kinds (setting "group"): the section then has a tab "All" (every card, the
   first one shown) and one tab per question, in the order the cards come (src/shopify/pdp.js; without the script every
   card shows).
@@ -135,7 +135,10 @@
                   {%- if bits.size < 3 %}{% continue %}{% endif -%}
                   {%- assign file = bits[0] | strip -%}
                   {%- assign size = bits[3] | default: '' | strip -%}
+                  {%- assign icon = file | slice: 0, 5 -%}
+                  {%- if icon == 'icon:' %}{% assign icon = file | remove_first: 'icon:' %}{% assign file = '' %}{% else %}{% assign icon = '' %}{% endif -%}
                   <section class="os26-group-item{% if file == blank %} os26-group-item--words{% elsif size == 'wide' %} os26-group-item--wide{% endif %}">
+                    {%- if icon != blank %}<span class="os26-group-ico">{% render 'os26-feature-icon', name: icon %}</span>{% endif -%}
                     {%- if file != blank -%}
                       <span class="os26-group-pic">
                         {%- assign theme_file = file | slice: 0, 5 -%}
@@ -195,7 +198,7 @@
         { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top. The popup then shows only that part, with a button for the rest." },
         { "type": "text", "id": "lead", "label": "Popup: answer first", "info": "One sentence at the top of the popup that answers the card's point." },
         { "type": "text", "id": "facts", "label": "Popup: key facts", "info": "Up to three short facts, separated by |, shown as chips under that sentence." },
-        { "type": "textarea", "id": "items", "label": "Popup: the features it tells", "info": "One a line: picture | title | text. Add | wide at the end for a picture with words in it: it fills the popup. The picture is a file name from Files, or empty for words only." }
+        { "type": "textarea", "id": "items", "label": "Popup: the features it tells", "info": "One a line: picture | title | text. Add | wide at the end for a picture with words in it: it fills the popup. The picture is a file name from Files, or icon:name for words with an icon (snippets/os26-feature-icon.liquid)." }
       ]
     }
   ],

@@ -783,7 +783,7 @@
   // own picture and name (its product popup), choice, number and box keep their own clicks.
   document.addEventListener("click", (e) => {
     const row = e.target.closest?.(".os26-pdp .lb-upsell-ppa-card-product");
-    if (!row || e.target.closest("input, select, option, label, a, button, .lb-spc-image-cont, .lb-spc-details-name, .lb-spc-details-btm")) return;
+    if (!row || e.defaultPrevented || e.target.closest("input, select, option, label, a, button, .lb-spc-image-cont, .lb-spc-details-name, .lb-spc-details-btm")) return;
     row.querySelector("input.lb-spc-details-checkbox:not(:disabled)")?.click();
   });
   // a video's card plays it wherever it is clicked, its words too, not only the picture

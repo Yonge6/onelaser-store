@@ -403,10 +403,23 @@
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "01 / 03"
+            "video_tags": "01 / 06"
           }
         },
         "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=sJx0-QZcXWo",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-sJx0-QZcXWo.jpg",
+            "subtitle": "HYDRA 9 GEN1 · SETUP",
+            "content": "<p>From crate to first cut: the full setup</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Rise N Grind Workshop",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=g6Dcglv9sxE",
@@ -416,10 +429,10 @@
             "head_title": "",
             "description": "",
             "author": "Wrico Goods",
-            "video_tags": "02 / 03"
+            "video_tags": "03 / 06"
           }
         },
-        "video_3": {
+        "video_4": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=ZQ_VhgOepXE",
@@ -429,14 +442,43 @@
             "head_title": "",
             "description": "",
             "author": "Wrico Goods",
-            "video_tags": "03 / 03"
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=0gGxQMZZhOs",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-0gGxQMZZhOs.jpg",
+            "subtitle": "HYDRA 9 GEN1 · PROJECT",
+            "content": "<p>How to make leather patch hats</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Wrico Goods",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=uB9iavKPw44",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-uB9iavKPw44.jpg",
+            "subtitle": "HYDRA 13 · FIRST JOB",
+            "content": "<p>Connect to LightBurn and run a first project</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Bearded Builds Co",
+            "video_tags": "06 / 06"
           }
         }
       },
       "block_order": [
         "video_1",
         "video_2",
-        "video_3"
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
       ],
       "name": "Slide introduction imgs",
       "settings": {
@@ -2569,6 +2611,19 @@
         "video_1": {
           "type": "Slide-introduction-imgs",
           "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HhpgAgg2ZCs",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-HhpgAgg2ZCs.jpg",
+            "subtitle": "HYDRA 9 · OWNER STORY",
+            "content": "<p>The truth after a year with a Hydra 9</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=Fqtlsk_NsKM",
             "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-Fqtlsk_NsKM.webp",
             "subtitle": "HYDRA 13 · OWNER STORY",
@@ -2576,10 +2631,10 @@
             "head_title": "",
             "description": "",
             "author": "OneLaser",
-            "video_tags": "01 / 03"
+            "video_tags": "02 / 06"
           }
         },
-        "video_2": {
+        "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=vf5KO_kGgmU",
@@ -2589,10 +2644,10 @@
             "head_title": "",
             "description": "",
             "author": "OneLaser",
-            "video_tags": "02 / 03"
+            "video_tags": "03 / 06"
           }
         },
-        "video_3": {
+        "video_4": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=HdP62cQVzs0",
@@ -2602,14 +2657,43 @@
             "head_title": "",
             "description": "",
             "author": "OneLaser",
-            "video_tags": "03 / 03"
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=mUyYcwdeC1g",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-mUyYcwdeC1g.jpg",
+            "subtitle": "HYDRA 9 · OWNER REVIEW",
+            "content": "<p>One year in with a Hydra 9</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Ash & Ember Woodshop",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=xTiWwD_oB3U",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-xTiWwD_oB3U.jpg",
+            "subtitle": "HYDRA 7 · OWNER REVIEW",
+            "content": "<p>Six months with a Hydra 7</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Bandit Laser Co.",
+            "video_tags": "06 / 06"
           }
         }
       },
       "block_order": [
         "video_1",
         "video_2",
-        "video_3"
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
       ],
       "name": "Slide introduction imgs",
       "settings": {
@@ -2867,7 +2951,7 @@
             "proof_video": "ZQ_VhgOepXE",
             "image_asset": "os26-hydra-tile-hybrid.webp",
             "sections": "product_comparison_table_pLLd6f,one_tab_feature_Hgg9YY",
-            "items": " | Both lasers, one job | On the Hybrid, RF engraves and the glass tube cuts in the same job. LightBurn and MakerBoost switch between them for you. The switching is our own patented design."
+            "items": "icon:lasers | Both lasers, one job | On the Hybrid, RF engraves and the glass tube cuts in the same job. LightBurn and MakerBoost switch between them for you. The switching is our own patented design."
           }
         },
         "card_3": {
@@ -2899,7 +2983,7 @@
             "proof_by": "David F, OneLaser XRF owner, on Trustpilot",
             "image_asset": "os26-hydra-tile-tube.webp",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-rf-lifespan-v2.webp | Fewer tubes to buy | The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one. | wide\n | No water to look after | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop. On the Hybrid, the glass tube still needs its chiller."
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-rf-lifespan-v2.webp | Fewer tubes to buy | The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one. | wide\nicon:no-water | No water to look after | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop. On the Hybrid, the glass tube still needs its chiller."
           }
         },
         "card_5": {
@@ -2971,7 +3055,7 @@
             "lead": "Too long, too thick or too heavy for a small laser? Bring it to this one.",
             "facts": "Longer than the bed|8.9 in bed travel|Holds up to 65 lb (30 kg)",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Longer than the bed? Feed it through | Doors at the front and back let long boards run straight through the machine, section by section. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for thick pieces | The bed travels 8.9 in (225 mm), so a thick slab or a finished box fits as easily as thin sheet.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\n | A bed for heavy stock | The work bed holds up to 65 lb (30 kg)."
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Longer than the bed? Feed it through | Doors at the front and back let long boards run straight through the machine, section by section. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for thick pieces | The bed travels 8.9 in (225 mm), so a thick slab or a finished box fits as easily as thin sheet.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\nicon:weight | A bed for heavy stock | The work bed holds up to 65 lb (30 kg)."
           }
         },
         "card_9": {
@@ -2984,7 +3068,7 @@
             "lead": "Walk up, tap start, and the job runs. Your computer stays free for the next design.",
             "facts": "5 in touchscreen + real keys|Preview files on the screen|No computer needed",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp | The whole job on one screen | On the GT5 panel you see the file before you run it, change any setting, start the job and check faults. Real keys sit beside the 5 in screen.\n | Room for your files | The panel has 1 GB of memory, about half of it for your files.\n | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer."
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp | The whole job on one screen | On the GT5 panel you see the file before you run it, change any setting, start the job and check faults. Real keys sit beside the 5 in screen.\nicon:folder | Room for your files | The panel has 1 GB of memory, about half of it for your files.\nicon:wifi | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer."
           }
         },
         "card_10": {
@@ -3023,7 +3107,7 @@
             "facts": "FDA Class 1|Lid and side interlocks|Sealed electronics",
             "image_asset": "os26-hydra-interlocks.webp",
             "sections": "",
-            "items": "os26-hydra-interlocks.webp | Open a cover and it won't fire | Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design.\n | Smoke stays off the electronics | The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life.\n | Status you can see | An LED light shows the machine's status without walking over to the panel."
+            "items": "os26-hydra-interlocks.webp | Open a cover and it won't fire | Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design.\nicon:chip | Smoke stays off the electronics | The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life.\nicon:light | Status you can see | An LED light shows the machine's status without walking over to the panel."
           }
         },
         "card_13": {
@@ -3036,7 +3120,7 @@
             "facts": "Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
             "image_asset": "os26-hydra-lens.webp",
             "sections": "",
-            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\n | Power cut? Pick up where you stopped | When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap.\n | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
+            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\nicon:power | Power cut? Pick up where you stopped | When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap.\nicon:air | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
           }
         },
         "card_14": {
@@ -3049,7 +3133,7 @@
             "facts": "No mirror alignment|Vibration-tuned frame|Fatigue and stress tested",
             "image_asset": "os26-hydra-frame.webp",
             "sections": "",
-            "items": "os26-hydra-frame.webp | Tuned to run smooth | The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first.\n | No mirrors to align | The optics are fixed in place, so alignment isn't on your to-do list before a job.\n | Tested harder than daily work | The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down."
+            "items": "os26-hydra-frame.webp | Tuned to run smooth | The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first.\nicon:target | No mirrors to align | The optics are fixed in place, so alignment isn't on your to-do list before a job.\nicon:tested | Tested harder than daily work | The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down."
           }
         },
         "card_15": {
@@ -3062,7 +3146,7 @@
             "lead": "Choose the size that fits your business and scale with confidence.",
             "facts": "27.6 × 19.7 in to 63 × 39.4 in|Small batches to large formats|One platform in every size",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-workspace-sizes-v2.webp | From 27.6 × 19.7 in up to 63 × 39.4 in | The Hydra Gen2 Series offers a full range of working-area options—from 27.6 × 19.7 in up to 63 × 39.4 in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows. | wide\n | All four beds in inches | Hydra 7: 27.6 × 19.7 in. Hydra 9: 35.4 × 23.6 in. Hydra 13: 51.2 × 35.4 in. Hydra 16: 63 × 39.4 in."
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-workspace-sizes-v2.webp | From 27.6 × 19.7 in up to 63 × 39.4 in | The Hydra Gen2 Series offers a full range of working-area options—from 27.6 × 19.7 in up to 63 × 39.4 in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows. | wide\nicon:ruler | All four beds in inches | Hydra 7: 27.6 × 19.7 in. Hydra 9: 35.4 × 23.6 in. Hydra 13: 51.2 × 35.4 in. Hydra 16: 63 × 39.4 in."
           }
         },
         "card_16": {
@@ -3075,7 +3159,7 @@
             "facts": "Three-section body|Built-in level|Fan, duct and air pump included",
             "image_asset": "os26-hydra-13-three-parts.webp",
             "sections": "",
-            "items": "os26-hydra-13-three-parts.webp | Comes apart to get inside | The top and middle together stand 31.9 in (810 mm) tall and the base 11.2 in (285 mm), so it fits through most standard doorways.\n | Level before the first job | A bullseye gauge shows when the machine sits level. A level bed keeps the work even from corner to corner.\n | What comes in the crate | Exhaust fan and duct, air pump, tool kit, lens tool, and network, USB and power cables."
+            "items": "os26-hydra-13-three-parts.webp | Comes apart to get inside | The top and middle together stand 31.9 in (810 mm) tall and the base 11.2 in (285 mm), so it fits through most standard doorways.\nicon:level | Level before the first job | A bullseye gauge shows when the machine sits level. A level bed keeps the work even from corner to corner.\nicon:box | What comes in the crate | Exhaust fan and duct, air pump, tool kit, lens tool, and network, USB and power cables."
           }
         }
       },

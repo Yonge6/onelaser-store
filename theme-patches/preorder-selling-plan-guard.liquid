@@ -29,21 +29,15 @@
             assign app_plans = app_plans | append: a.selling_plan.id | append: ','
           endif
         endfor
-        assign plan = v.selling_plan_allocations.first.selling_plan
-        for a in v.selling_plan_allocations
-          if a.selling_plan.description contains '"deliveryMessage":"'
-            assign plan = a.selling_plan
-            break
-          endif
-        endfor
-        assign entry = '"' | append: v.id | append: '":' | append: plan.id
-        assign ship_date = ''
-        if plan.description contains '"deliveryDate":"'
-          assign ship_date = plan.description | split: '"deliveryDate":"' | last | split: '"' | first
+        capture plan_data
+          render 'os26-preorder-plan', v: v
+        endcapture
+        assign plan_bits = plan_data | strip | split: '|'
+        if plan_bits.size < 2
+          continue
         endif
-        if plan.description contains '"deliveryMessage":"'
-          assign ship_date = plan.description | split: '"deliveryMessage":"' | last | split: '"' | first
-        endif
+        assign entry = '"' | append: v.id | append: '":' | append: plan_bits[0]
+        assign ship_date = plan_bits[2] | default: ''
         assign ship_entry = '"' | append: v.id | append: '":"' | append: ship_date | append: '"'
         if preorder_entries == ''
           assign preorder_entries = entry
@@ -67,21 +61,15 @@
               assign app_plans = app_plans | append: a.selling_plan.id | append: ','
             endif
           endfor
-          assign plan = v.selling_plan_allocations.first.selling_plan
-          for a in v.selling_plan_allocations
-            if a.selling_plan.description contains '"deliveryMessage":"'
-              assign plan = a.selling_plan
-              break
-            endif
-          endfor
-          assign entry = '"' | append: v.id | append: '":' | append: plan.id
-          assign ship_date = ''
-          if plan.description contains '"deliveryDate":"'
-            assign ship_date = plan.description | split: '"deliveryDate":"' | last | split: '"' | first
+          capture plan_data
+            render 'os26-preorder-plan', v: v
+          endcapture
+          assign plan_bits = plan_data | strip | split: '|'
+          if plan_bits.size < 2
+            continue
           endif
-          if plan.description contains '"deliveryMessage":"'
-            assign ship_date = plan.description | split: '"deliveryMessage":"' | last | split: '"' | first
-          endif
+          assign entry = '"' | append: v.id | append: '":' | append: plan_bits[0]
+          assign ship_date = plan_bits[2] | default: ''
           assign ship_entry = '"' | append: v.id | append: '":"' | append: ship_date | append: '"'
           if preorder_entries == ''
             assign preorder_entries = entry

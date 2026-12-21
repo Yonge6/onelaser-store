@@ -32,7 +32,7 @@ VIDEO = "https://www.1laser.com/cdn/shop/videos/c/vp/"
 # Air Assist, optional accessory" (Hydra Gen2's dual air is built in; the line came from the XRF page).
 # A picture is a file of the shop or, "os26-...", of the theme; {n} is the machine's number.
 RUN_RF = HY + "hydra-gen2-faster-response-v3.webp"
-BOTH = ("", "Both lasers, one job", "On the Hybrid, RF engraves and the glass tube cuts in the same job. LightBurn and MakerBoost switch between them for you. The switching is our own patented design.")
+BOTH = ("icon:lasers", "Both lasers, one job", "On the Hybrid, RF engraves and the glass tube cuts in the same job. LightBurn and MakerBoost switch between them for you. The switching is our own patented design.")
 PAIR = dict(size="top", claim="Pro or Hybrid", title="Pick the lasers your work needs.", text="Pro engraves and cuts with one 70W RF tube. Hybrid pairs 38W RF with a glass CO₂ tube for thick cuts.",
             lead="Same Hydra platform either way: the difference is the laser setup and how it is cooled.",
             facts="Pro: one 70W RF tube, air-cooled|Hybrid: 38W RF + glass CO₂ tube|Hybrid's glass tube is water-cooled",
@@ -57,6 +57,16 @@ INTERIORS = ("vf5KO_kGgmU", "HYDRA 16 GEN2 · OWNER STORY", "A custom car interi
 POTTERY = ("Fqtlsk_NsKM", "HYDRA 13 · OWNER STORY", "A pottery owner on her Hydra 13", "OneLaser", "webp")
 MAPS = ("HdP62cQVzs0", "HYDRA 16 GEN1 · OWNER STORY", "The machine behind his best-selling maps", "OneLaser", "webp")
 SIXMONTHS = ("xTiWwD_oB3U", "HYDRA 7 · OWNER REVIEW", "Six months with a Hydra 7", "The Bandit Laser Co.", "jpg")
+# More of them (the user, 12-21: "视频 多加一些", and seven named by link that come first): six in each tab. Checked that day: the
+# machine each shows, that it may be embedded, and what it is about. Left out: an add-on air compressor, aligning "without
+# the camera", a print-and-cut with another brand's printer.
+YEARTRUTH = ("HhpgAgg2ZCs", "HYDRA 9 · OWNER STORY", "The truth after a year with a Hydra 9", "OneLaser", "jpg")
+YEAR = ("mUyYcwdeC1g", "HYDRA 9 · OWNER REVIEW", "One year in with a Hydra 9", "Ash & Ember Woodshop", "jpg")
+SETUP = ("sJx0-QZcXWo", "HYDRA 9 GEN1 · SETUP", "From crate to first cut: the full setup", "Rise N Grind Workshop", "jpg")
+HATS = ("0gGxQMZZhOs", "HYDRA 9 GEN1 · PROJECT", "How to make leather patch hats", "Wrico Goods", "jpg")
+FIRSTJOB = ("uB9iavKPw44", "HYDRA 13 · FIRST JOB", "Connect to LightBurn and run a first project", "Bearded Builds Co", "jpg")
+KEYCHAINS = ("WyuNoxZncy0", "HYDRA 7 · BATCH WORK", "Leatherette keychains, a batch at a time", "Woodwork by Allan", "jpg")
+LONGBOARD = ("3YeqH4hEQeY", "HYDRA 7 · PASS-THROUGH", "A long board through the front opening", "Woodwork by Allan", "jpg")
 TESTS, STORIES = "slide_introduction_imgs_6zAiXQ", "slide_introduction_imgs_mig8DG"
 
 
@@ -74,9 +84,9 @@ def hydra(n):
     heading="Why shops pick Hydra Gen2",
     text="Five things that matter when orders start stacking up.",
     grid=True, more_heading="More Hydra features", number=str(n),
-    videos={TESTS: ([REVIEW, TUMBLERS, ENGRAVE] if seven else [REVIEW, ENGRAVE, CUTS] + ([DOOR] if n == 9 else []),
+    videos={TESTS: ([REVIEW, SETUP, TUMBLERS, KEYCHAINS, LONGBOARD, ENGRAVE] if seven else [REVIEW, SETUP, ENGRAVE, CUTS, HATS, DOOR if n == 9 else FIRSTJOB],
                     "Hands-on reviews and side-by-side tests. Each card names the machine in the video."),
-            STORIES: ([SIXMONTHS, INTERIORS, POTTERY] if seven else [POTTERY, INTERIORS, MAPS] if n == 13 else [INTERIORS, POTTERY, MAPS],
+            STORIES: ([YEARTRUTH, *([POTTERY, INTERIORS, MAPS] if n == 13 else [INTERIORS, MAPS, POTTERY]), YEAR, SIXMONTHS],
                       "From custom car interiors to pottery tools and maps: see how owners put Hydra to work.")},
     cards=[
         dict(size="top", claim="2,000 mm/s · 4G", title="Get more orders out the door.", text="Engrave at 2,000 mm/s with the detail still sharp, job after job.",
@@ -97,7 +107,7 @@ def hydra(n):
              proof="“I like having the RF tube … not having any water cooling.”", proof_by="David F, OneLaser XRF owner, on Trustpilot",
              image_asset="os26-hydra-tile-tube.webp", sections="", items=[
                  (HY + "hydra-gen2-rf-lifespan-v2.webp", "Fewer tubes to buy", "The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one."),
-                 ("", "No water to look after", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop." + ("" if seven else " On the Hybrid, the glass tube still needs its chiller."))]),
+                 ("icon:no-water", "No water to look after", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop." + ("" if seven else " On the Hybrid, the glass tube still needs its chiller."))]),
         dict(size="top", claim="0.07 mm · 2,000 DPI", title="Detail your customers can see.", text="Fine hair, soft shading and tiny text all come out crisp.",
              lead="The RF beam focuses to a 0.07 mm spot—fine enough for photos, smooth gradients, and tiny text.",
              facts="0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
@@ -124,14 +134,14 @@ def hydra(n):
                  (HY + "hydra-gen2-pass-through-v2.webp", "Longer than the bed? Feed it through", "Doors at the front and back let long boards run straight through the machine, section by section. The opening is 0.8 in (20 mm) high."),
                  (HY + "hydra-gen2-height-clearance-v2.webp", "Lower the bed for thick pieces", "The bed travels 8.9 in (225 mm), so a thick slab or a finished box fits as easily as thin sheet."),
                  ("os26-hydra-rotary.webp", "Cups and bottles", "Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately."),
-                 ("", "A bed for heavy stock", "The work bed holds up to %s." % load)]),
+                 ("icon:weight", "A bed for heavy stock", "The work bed holds up to %s." % load)]),
         dict(title="Run jobs from the touchscreen", group="Ease of use", text="Preview, adjust and press start on a 5 in screen, with real keys beside it. No computer needed.",
              lead="Walk up, tap start, and the job runs. Your computer stays free for the next design.",
              facts="5 in touchscreen + real keys|Preview files on the screen|No computer needed",
              image=HY + "hydra-gen2-gt5-control-v2.webp", sections="", items=[
                  (HY + "hydra-gen2-gt5-control-v2.webp", "The whole job on one screen", "On the GT5 panel you see the file before you run it, change any setting, start the job and check faults. Real keys sit beside the 5 in screen."),
-                 ("", "Room for your files", "The panel has 1 GB of memory, about half of it for your files."),
-                 ("", "Three ways to send a job", "Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.")]),
+                 ("icon:folder", "Room for your files", "The panel has 1 GB of memory, about half of it for your files."),
+                 ("icon:wifi", "Three ways to send a job", "Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.")]),
         dict(title="Smart setup, less wasted stock", group="Ease of use", text="See your design on the real material. Autofocus sets the height, and a red dot marks the start.",
              lead="Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
              facts="HD camera in the lid|Automatic focus|Red-dot positioning",
@@ -149,36 +159,36 @@ def hydra(n):
              facts="FDA Class 1|Lid and side interlocks|Sealed electronics",
              image_asset="os26-hydra-interlocks.webp", sections="", items=[
                  ("os26-hydra-interlocks.webp", "Open a cover and it won't fire", "Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design."),
-                 ("", "Smoke stays off the electronics", "The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life."),
-                 ("", "Status you can see", "An LED light shows the machine's status without walking over to the panel.")]),
+                 ("icon:chip", "Smoke stays off the electronics", "The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life."),
+                 ("icon:light", "Status you can see", "An LED light shows the machine's status without walking over to the panel.")]),
         dict(title="Early warning, fewer surprises", group="Safety and reliability", text="Sensors watch the lens, the rail and the air, so you hear about trouble early.",
              lead="Built-in sensors watch the parts that cost money, and the air you breathe.",
              facts="Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
              image_asset="os26-hydra-lens.webp", sections="", items=[
                  ("os26-hydra-lens.webp", "It looks after the lens", "A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns."),
                  ("os26-hydra-rail.webp", "Too hot? The laser stops", "If it gets too hot under the rail, an alarm sounds and the laser shuts off."),
-                 ("", "Power cut? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
-                 ("", "It checks the air too", "A built-in PM2.5 monitor keeps track of fine smoke particles in the room.")]),
+                 ("icon:power", "Power cut? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
+                 ("icon:air", "It checks the air too", "A built-in PM2.5 monitor keeps track of fine smoke particles in the room.")]),
         dict(title="Steady quality on long runs", group="Safety and reliability", text="No mirrors to align and a frame tuned against vibration, so big orders stay consistent.",
              lead="Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
              facts="No mirror alignment|Vibration-tuned frame|Fatigue and stress tested",
              image_asset="os26-hydra-frame.webp", sections="", items=[
                  ("os26-hydra-frame.webp", "Tuned to run smooth", "The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first."),
-                 ("", "No mirrors to align", "The optics are fixed in place, so alignment isn't on your to-do list before a job."),
-                 ("", "Tested harder than daily work", "The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down.")]),
+                 ("icon:target", "No mirrors to align", "The optics are fixed in place, so alignment isn't on your to-do list before a job."),
+                 ("icon:tested", "Tested harder than daily work", "The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down.")]),
         dict(title="More Sizes · More Possibilities", group="Size and setup", text="Start small or go big. Four beds, from 27.6 × 19.7 in up to 63 × 39.4 in.",
              lead="Choose the size that fits your business and scale with confidence.",
              facts="27.6 × 19.7 in to 63 × 39.4 in|Small batches to large formats|One platform in every size",
              image=HY + "hydra-gen2-workspace-sizes-v2.webp", sections="", items=[
                  (HY + "hydra-gen2-workspace-sizes-v2.webp", "From 27.6 × 19.7 in up to 63 × 39.4 in", "The Hydra Gen2 Series offers a full range of working-area options—from 27.6 × 19.7 in up to 63 × 39.4 in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows."),
-                 ("", "All four beds in inches", "Hydra 7: 27.6 × 19.7 in. Hydra 9: 35.4 × 23.6 in. Hydra 13: 51.2 × 35.4 in. Hydra 16: 63 × 39.4 in.")]),
+                 ("icon:ruler", "All four beds in inches", "Hydra 7: 27.6 × 19.7 in. Hydra 9: 35.4 × 23.6 in. Hydra 13: 51.2 × 35.4 in. Hydra 16: 63 × 39.4 in.")]),
         dict(title="Fits through most shop doors", group="Size and setup", text="It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.",
              lead="Getting a machine this size into the shop is part of the plan.",
              facts="Three-section body|Built-in level|Fan, duct and air pump included",
              image_asset="os26-hydra-{n}-three-parts.webp", sections="", items=[
                  ("os26-hydra-{n}-three-parts.webp", "Comes apart to get inside", "The top and middle together stand 31.9 in (810 mm) tall and the base 11.2 in (285 mm), so it fits through most standard doorways."),
-                 ("", "Level before the first job", "A bullseye gauge shows when the machine sits level. A level bed keeps the work even from corner to corner."),
-                 ("", "What comes in the crate", "Exhaust fan and duct, air pump, tool kit, lens tool, and network, USB and power cables.")]),
+                 ("icon:level", "Level before the first job", "A bullseye gauge shows when the machine sits level. A level bed keeps the work even from corner to corner."),
+                 ("icon:box", "What comes in the crate", "Exhaust fan and duct, air pump, tool kit, lens tool, and network, USB and power cables.")]),
     ],
     after="one_grid_video_images_6dgjaC",
     # the team's "all features" picture: always on the page, right under the cards

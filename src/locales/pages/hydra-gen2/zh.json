@@ -942,5 +942,17 @@
  "The Hydra Gen2 Series offers a full range of working-area options—from {0} × {1} in up to {2} × {3} in—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows.": "Hydra Gen2 系列提供完整的幅面选择——从 {0} × {1} in 到 {2} × {3} in——精细雕刻、小批量生产、大幅面工业加工都能胜任。",
  "All four beds in inches": "四款工作台的英寸尺寸",
  "Hydra {0}: {1} × {2} in. Hydra {3}: {4} × {5} in. Hydra {6}: {7} × {8} in. Hydra {9}: {10} × {11} in.": "Hydra {0}：{1} × {2} in；Hydra {3}：{4} × {5} in；Hydra {6}：{7} × {8} in；Hydra {9}：{10} × {11} in。",
- "See your payment options": "查看分期方式"
+ "See your payment options": "查看分期方式",
+ "HYDRA {0} GEN1 · SETUP": "HYDRA {0} GEN1 · 安装设置",
+ "From crate to first cut: the full setup": "从开箱到第一刀：完整安装过程",
+ "HYDRA {0} GEN1 · PROJECT": "HYDRA {0} GEN1 · 作品制作",
+ "How to make leather patch hats": "怎么做皮标帽",
+ "The truth after a year with a Hydra {0}": "用了一年 Hydra {0}，说说真话",
+ "HYDRA {0} · BATCH WORK": "HYDRA {0} · 批量制作",
+ "Leatherette keychains, a batch at a time": "仿皮钥匙扣，一次做一批",
+ "HYDRA {0} · PASS-THROUGH": "HYDRA {0} · 穿通加工",
+ "A long board through the front opening": "长板从前面的开口送进去",
+ "HYDRA {0} · FIRST JOB": "HYDRA {0} · 第一单",
+ "Connect to LightBurn and run a first project": "连上 LightBurn，做第一个作品",
+ "One year in with a Hydra {0}": "用了一年的 Hydra {0}"
 }
