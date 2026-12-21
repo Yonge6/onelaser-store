@@ -39,6 +39,7 @@ await add("refused, the theme's own form", [no()], form, { status: 422, sent: 1,
 await add("another refusal keeps the store's words", [no("You can only add 1")], one(11), { status: 422, sent: 1, says: "You can only add 1" });
 await add("an option in stock keeps the store's words", [no()], one(12), { status: 422, sent: 1, says: "The product 'X' is already sold out." });
 await add("a request without the plan gets it", [yes()], one(11), { status: 200, sent: 1 }); is("plan in the request", JSON.parse(body).items[0].selling_plan, 99);
+await add("several items: each pre-order gets its plan", [yes()], JSON.stringify({ items: [{ id: 11 }, { id: 12 }, { id: 11, selling_plan: 5 }] }), { status: 200, sent: 1 }); is("plans in the request", JSON.parse(body).items.map((i) => i.selling_plan ?? null), [99, null, 5]);
 await add("the form without the plan gets it", [yes()], form, { status: 200, sent: 1 }); is("plan in the form", body.get("selling_plan"), "99");
 const cart = readFileSync("src/shopify/cart.js", "utf8"), data = readFileSync("shopify-theme/snippets/os26-product-data.liquid", "utf8");
 if (!/^guardPreorders\(\)/m.test(cart)) fails.push("cart.js must call guardPreorders()");

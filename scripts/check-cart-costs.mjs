@@ -18,12 +18,14 @@ let last = null;
 globalThis.fetch = async (url, init) => { asked += 1; last = { url: String(url), init }; if (!reply) throw new Error("offline"); return reply; };
 const { costLines, shippingOf } = await import(pathToFileURL(out).href);
 // the answer as the Storefront API sends it: the cart first, its rates in a second part; p: one list of prices per shipment
-const rates = (...p) => ({ ok: true, text: async () => `--graphql\r\nContent-Type: application/json\r\n\r\n{"data":{"cartCreate":{"cart":{"id":"x"},"userErrors":[]}},"hasNext":true}\r\n--graphql\r\n\r\n${JSON.stringify({ incremental: [{ path: ["cartCreate", "cart"], data: { deliveryGroups: { nodes: p.map((g) => ({ deliveryOptions: g.map((amount) => ({ estimatedCost: { amount, currencyCode: "USD" } })) })) } } }], hasNext: false })}\r\n--graphql--` });
+let goods = null, warnings = []; // the question's cart: its items' price (null: the same as the buyer's) and the store's warnings
+let price = 0;
+const rates = (...p) => ({ ok: true, text: async () => `--graphql\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({ data: { cartCreate: { cart: { id: "x", cost: { subtotalAmount: { amount: String((goods ?? price) / 100) } }, discountAllocations: [] }, userErrors: [], warnings } }, hasNext: true })}\r\n--graphql\r\n\r\n${JSON.stringify({ incremental: [{ path: ["cartCreate", "cart"], data: { deliveryGroups: { nodes: p.map((g) => ({ deliveryOptions: g.map((amount) => ({ estimatedCost: { amount, currencyCode: "USD" } })) })) } } }], hasNext: false })}\r\n--graphql--` });
 const cart = (id, more = {}) => ({ currency: "USD", total_price: 999900, requires_shipping: true, items: [{ variant_id: id, quantity: 1 }], ...more });
 const fails = [];
 const is = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
 const id = (s) => s, idf = (s, v) => s.replace("{phone}", v.phone);
-const lines = async (name, r, c, want) => { reply = r; const l = costLines(c, await shippingOf(c), id, idf); is(name, [l.shipping, l.tax, l.total], want); };
+const lines = async (name, r, c, want) => { reply = r; price = c.total_price; const l = costLines(c, await shippingOf(c), id, idf); is(name, [l.shipping, l.tax, l.total], want); };
 const AT = "Calculated at checkout";
 await lines("the store's rate", rates(["499.0"]), cart(1), ["$499.00", AT, "$10,498.00"]);
 await lines("free shipping", rates(["0.0"]), cart(2), ["Free", AT, "$9,999.00"]);
@@ -40,6 +42,8 @@ asked = 0; await lines("asked once per cart", null, cart(1), ["$499.00", AT, "$1
 await lines("free over the line", rates(["0.0"]), cart(20, { total_price: 10797 }), ["Free", AT, "$107.97"]);
 await lines("a code takes it below: asked again", rates(["12.0"]), cart(20, { total_price: 9797, discount_codes: [{ code: "TEN", applicable: true }] }), ["$12.00", AT, "$109.97"]);
 is("the code goes with the question", JSON.parse(last.init.body).variables.codes, ["TEN"]);
+goods = 10797; await lines("a member's price the question's cart does not get", rates(["0.0"]), cart(22, { total_price: 9797 }), [AT, AT, null]); goods = null;
+warnings = [{ message: "code refused" }]; await lines("the store warned", rates(["0.0"]), cart(23), [AT, AT, null]); warnings = [];
 await lines("a rate without a price is not free", rates([""], [null]), cart(21), [AT, AT, null]);
 // never with the buyer's own cart: an address asked about stays on it and can empty it (12-21)
 reply = rates(["499.0"]); await shippingOf({ ...cart(10), items: [{ variant_id: 10, quantity: 2, selling_plan_allocation: { selling_plan: { id: 77 } } }] });

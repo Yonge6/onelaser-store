@@ -217,7 +217,7 @@ async function put(handle, variantId, qty) {
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
-guardPreorders(); // a pre-order refused as "sold out" by mistake is asked again
+guardPreorders(); // every pre-order line goes out with its plan; a refused one says why
 if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals
 bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too
 const noop = () => {};

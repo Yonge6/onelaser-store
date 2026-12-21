@@ -16,7 +16,7 @@ import { cur } from "./shop.js";
 
 const WHERE = { countryCode: "US", provinceCode: "CA", zip: "90001" };
 const ASK = `fragment D on Cart { deliveryGroups(first: 20, withCarrierRates: true) { nodes { deliveryOptions { estimatedCost { amount currencyCode } } } } }
-mutation ($lines: [CartLineInput!]!, $codes: [String!], $to: [CartSelectableAddressInput!]) { cartCreate(input: { lines: $lines, discountCodes: $codes, delivery: { addresses: $to } }) { cart { id ...D @defer } userErrors { message } } }`;
+mutation ($lines: [CartLineInput!]!, $codes: [String!], $to: [CartSelectableAddressInput!]) { cartCreate(input: { lines: $lines, discountCodes: $codes, delivery: { addresses: $to } }) { cart { id cost { subtotalAmount { amount } } discountAllocations { discountedAmount { amount } } ...D @defer } userErrors { message } warnings { message } } }`;
 const API = "/api/2026-10/graphql.json";
 const KEEP = 10 * 60 * 1000;
 const KEY = "os26-cart-shipping";
@@ -27,7 +27,7 @@ export const PHONE = "(626) 800-4130";
 const codesOf = (cart) => (cart.discount_codes || []).filter((d) => d.applicable !== false && d.code).map((d) => d.code);
 /** What the shipping of a cart depends on: its lines, and what they cost now. A discount can take a cart below the
     free-shipping line without a change to its lines (gpt-review 12-21, blocked). */
-export const cartKey = (cart) => [(cart.items || []).map((i) => `${i.variant_id}x${i.quantity}`).sort().join(","), cart.total_price, cart.currency || "", codesOf(cart).sort().join(",")].join("|");
+export const cartKey = (cart) => [(cart.items || []).map((i) => `${i.variant_id}x${i.quantity}p${i.selling_plan_allocation?.selling_plan?.id || ""}`).sort().join(","), cart.total_price, cart.currency || "", codesOf(cart).sort().join(",")].join("|");
 
 const known = new Map(); // cart key → { cents, at }
 try { for (const [k, v] of JSON.parse(sessionStorage.getItem(KEY) || "[]")) known.set(k, v); } catch { /* blocked */ }
@@ -35,8 +35,13 @@ try { for (const [k, v] of JSON.parse(sessionStorage.getItem(KEY) || "[]")) know
 /** The deliveries (shipments) in the store's answer, which comes in parts: the rates follow the cart. */
 export function groupsIn(text) {
   const found = [];
+  found.goods = null; // what the items cost in that cart (cents), after its discounts
+  found.warned = false; // the store changed something: a code refused, an item dropped
+  const cents = (m) => Math.round(Number(m?.amount) * 100);
   const look = (v) => {
     if (!v || typeof v !== "object") return;
+    if (v.cost?.subtotalAmount) found.goods = cents(v.cost.subtotalAmount) - (v.discountAllocations || []).reduce((n, d) => n + cents(d.discountedAmount), 0);
+    if (v.warnings?.length || v.userErrors?.length) found.warned = true;
     if (Array.isArray(v.deliveryGroups?.nodes)) found.push(...v.deliveryGroups.nodes);
     else Object.values(v).forEach(look);
   };
@@ -72,7 +77,11 @@ export async function shippingOf(cart) {
       headers: { "Content-Type": "application/json", Accept: "multipart/mixed; deferSpec=20220824, application/json" },
       body: JSON.stringify({ query: ASK, variables: { lines, codes: codesOf(cart), to: [{ selected: true, oneTimeUse: true, address: { deliveryAddress: WHERE } }] } }),
     });
-    const cents = r.ok ? costOf(groupsIn(await r.text())) : null;
+    const groups = r.ok ? groupsIn(await r.text()) : null;
+    /* The cart of the question is nobody's: a discount only this buyer gets (a member's price) is not in it, and its
+       rate may be another. Unless its items cost exactly what this cart's cost, the figure is left to checkout
+       (gpt-review 12-21, blocked). */
+    const cents = groups && !groups.warned && groups.goods === cart.total_price ? costOf(groups) : null;
     if (cents == null) return null;
     known.set(key, { cents, at: Date.now() });
     try { sessionStorage.setItem(KEY, JSON.stringify([...known].slice(-5))); } catch { /* full or blocked */ }
@@ -135,6 +144,7 @@ export function cartCosts() {
       foot.classList.add("os26-has-costs");
     }
     foot.querySelector(".os26-cost-items").textContent = say("Items total");
+    box.dataset.for = String(cart.total_price);
     box.innerHTML = rows(cart, ship, say, sayf);
     foot.classList.toggle("os26-costs-known", ship != null);
   };
@@ -142,9 +152,12 @@ export function cartCosts() {
     foot.querySelectorAll(".os26-costs, .os26-cost-items").forEach((n) => n.remove());
     foot.classList.remove("os26-has-costs", "os26-costs-known");
   };
+  // a foot with no lines yet, or with those of another total
+  const due = (f) => f.querySelector(".os26-costs")?.dataset.for !== f.querySelector(".totals__total-value").textContent.replace(/\D/g, "");
   const draw = async () => {
-    const todo = feet().filter((f) => !f.querySelector(".os26-costs"));
+    const todo = feet().filter(due);
     if (!todo.length) return;
+    todo.forEach((f) => f.querySelector(".os26-costs") && clear(f));
     const mine = (last += 1);
     const cart = await fetch(`${root()}cart.js`, { headers: json, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (mine !== last || !cart) return;
@@ -159,7 +172,7 @@ export function cartCosts() {
   };
   let timer = 0;
   const soon = () => {
-    if (!feet().some((f) => !f.querySelector(".os26-costs"))) return;
+    if (!feet().some(due)) return;
     clearTimeout(timer); timer = setTimeout(draw, 80);
   };
   for (const el of [d, page]) if (el) new MutationObserver(soon).observe(el, { childList: true, subtree: true });

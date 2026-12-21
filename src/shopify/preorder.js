@@ -35,12 +35,23 @@ export function preorderIn(body) {
   return item?.id && (item.plan || planOf(item.id)) ? item : null;
 }
 
-/** The same request with the pre-order plan it left out. */
-function withPlan(body, plan) {
-  if (typeof body !== "string") { body.set("selling_plan", plan); return body; }
-  const b = JSON.parse(body);
-  (b.items ? b.items[0] : b).selling_plan = plan;
-  return JSON.stringify(b);
+/** The same request, each item on pre-order with the plan it left out; plans already named are kept. */
+export function withPlans(body) {
+  if (typeof FormData !== "undefined" && body instanceof FormData) {
+    const plan = !body.get("selling_plan") && body.get("id") && planOf(body.get("id"));
+    if (plan) body.set("selling_plan", plan);
+    return body;
+  }
+  if (typeof body !== "string") return body;
+  try {
+    const b = JSON.parse(body);
+    let changed = false;
+    for (const it of Array.isArray(b.items) ? b.items : [b]) {
+      const plan = it?.id && !it.selling_plan && planOf(it.id);
+      if (plan) { it.selling_plan = plan; changed = true; }
+    }
+    return changed ? JSON.stringify(b) : body;
+  } catch { return body; }
 }
 
 const soldOut = async (r) => {
@@ -65,9 +76,10 @@ export function guardPreorders() {
   const own = window.fetch;
   window.fetch = async function (input, init) {
     const url = typeof input === "string" ? input : input?.url || String(input || "");
-    const item = ADD.test(url) ? preorderIn(init?.body) : null;
-    if (!item) return own.call(this, input, init);
-    const r = await own.call(this, input, item.plan ? init : { ...init, body: withPlan(init.body, planOf(item.id)) });
+    if (!ADD.test(url) || !init?.body) return own.call(this, input, init);
+    const item = preorderIn(init.body);
+    const r = await own.call(this, input, { ...init, body: withPlans(init.body) }); // one request, every line with its plan
+    if (!item) return r;
     if (!(await soldOut(r))) return r;
     const english = OLD_PAGE() && !PAGES[oldPageKey()]; // a page without a word list stays English
     const say = english ? REFUSED.replace("{phone}", PHONE) : tf(REFUSED, { phone: PHONE });
