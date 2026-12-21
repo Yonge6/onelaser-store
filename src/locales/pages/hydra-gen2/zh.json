@@ -1012,8 +1012,10 @@
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "机器走货运。大多数订单由带升降尾板的零担货车配送。",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "运费和发货时间显示在购买按钮旁边。详见",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "收货后 {0} 天内可以退货。如果不是因为损坏或质量问题退货，会收取 {1}% 的重新上架费，运费不退。租赁或融资购买的设备不能退货退款。详见",
- "What outlet does Hydra need?": "Hydra 需要什么插座？",
- "It runs on {0}V. For long-term use, OneLaser recommends installing a dedicated {1}A circuit.": "它使用 {0}V 电源。如果长期使用，OneLaser 建议单独安装一路 {1}A 的电路。",
- "Check the plug and your circuit with us before delivery.": "到货前，请先和我们确认插头和你的电路。",
- ".": "。"
+ ".": "。",
+ "Can I plug Hydra into a regular outlet?": "Hydra 可以接普通插座吗？",
+ "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "可以！ONELASER Hydra 激光雕刻切割机可接标准 {0}-{1}V 插座，断路器额定电流至少要有 {2} AMP。",
+ "Can it cut thick wood or acrylic?": "能切厚木板或厚亚克力吗？",
+ "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "能。{0}W RF 射频管一次就能干净切透最厚 {1} mm 的亚克力和 {2} mm 的木材，具体取决于材料密度和吹气设置。",
+ "Hydra Gen2 also supports {0}V.": "Hydra Gen2 也支持 {0}V。"
 }

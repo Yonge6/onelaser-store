@@ -1012,8 +1012,10 @@
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.",
  "Freight cost and when it ships are shown next to the buy button. Details are in the",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the",
- "What outlet does Hydra need?",
- "It runs on {0}V. For long-term use, OneLaser recommends installing a dedicated {1}A circuit.",
- "Check the plug and your circuit with us before delivery.",
- "."
+ ".",
+ "Can I plug Hydra into a regular outlet?",
+ "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.",
+ "Can it cut thick wood or acrylic?",
+ "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.",
+ "Hydra Gen2 also supports {0}V."
 ]

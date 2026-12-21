@@ -1012,8 +1012,10 @@
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "貨物便で発送します。ほとんどの配送で、テールゲートリフター付きの混載便を利用しています。",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "送料と発送時期は購入ボタンの横に表示されます。詳しくはこちら：",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "お届けから{0}日以内なら返品できます。破損や不良以外の返品には{1}%の再入庫手数料がかかり、送料は返金されません。リースやファイナンスで購入した機器は返品・返金できません。詳しくはこちら：",
- "What outlet does Hydra need?": "Hydraにはどんなコンセントが必要ですか？",
- "It runs on {0}V. For long-term use, OneLaser recommends installing a dedicated {1}A circuit.": "{0}Vで動作します。長くお使いになる場合は、{1}Aの専用回路の設置をおすすめします。",
- "Check the plug and your circuit with us before delivery.": "お届け前に、プラグと回路について当社にご確認ください。",
- ".": "。"
+ ".": "。",
+ "Can I plug Hydra into a regular outlet?": "Hydraは一般的なコンセントで使えますか？",
+ "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "はい。ONELASER Hydraレーザー彫刻・カット機は、{2} AMP以上のブレーカーにつながった一般的な{0}〜{1}Vのコンセントで使用できます。",
+ "Can it cut thick wood or acrylic?": "厚い木材やアクリルもカットできますか？",
+ "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "はい。{0}W RF管なら、最大{1} mmのアクリルと{2} mmの木材を1回できれいにカットできます。材料の密度やエアアシストの設定によって変わります。",
+ "Hydra Gen2 also supports {0}V.": "Hydra Gen2は{0}Vにも対応しています。"
 }

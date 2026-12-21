@@ -3191,53 +3191,60 @@
         "faq_item_3": {
           "type": "faq_item",
           "settings": {
+            "question": "Can it cut thick wood or acrylic?",
+            "answer": "<p>Yes. The 70W RF tube cuts up to 12 mm acrylic and 10 mm wood cleanly with one pass, depending on material density and air assist settings.</p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
             "question": "How is the RF tube different from a glass CO₂ tube?",
             "answer": "<p>RF tubes deliver a finer laser spot, faster pulse response, and a much longer lifespan—20,000 to 30,000 hours—without needing water cooling or frequent replacement.</p>"
           }
         },
-        "faq_item_4": {
+        "faq_item_5": {
           "type": "faq_item",
           "settings": {
             "question": "Can I engrave on metal with Hydra?",
             "answer": "<p>You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-projects\" title=\"laser engraving projects\">laser engraving projects</a>.</p>"
           }
         },
-        "faq_item_5": {
+        "faq_item_6": {
           "type": "faq_item",
           "settings": {
             "question": "Can I engrave cups with Hydra?",
             "answer": "<p>Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-tumbler\" target=\"_blank\" title=\"engrave cylindrical objects\">engrave cylindrical objects</a> such as cups.  <br/><br/><em>Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality </em><a href=\"https://www.1laser.com/collections/laser-rotary-attachments\" target=\"_blank\" title=\"rotary attachments\"><em>rotary attachments</em></a><em>.</em></p>"
           }
         },
-        "faq_item_6": {
+        "faq_item_7": {
           "type": "faq_item",
           "settings": {
             "question": "Does it require water cooling?",
             "answer": "<p>The Pro doesn't. Its 70W RF metal tube is air-cooled.</p><p>The Hybrid does. Its glass tube needs a water chiller, sold separately.</p>"
           }
         },
-        "faq_item_7": {
+        "faq_item_8": {
           "type": "faq_item",
           "settings": {
-            "question": "What outlet does Hydra need?",
-            "answer": "<p>It runs on 110V. For long-term use, OneLaser recommends installing a dedicated 20A circuit.</p><p>Check the plug and your circuit with us before delivery.</p>"
+            "question": "Can I plug Hydra into a regular outlet?",
+            "answer": "<p>Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.</p><p>Hydra Gen2 also supports 220V.</p>"
           }
         },
-        "faq_item_8": {
+        "faq_item_9": {
           "type": "faq_item",
           "settings": {
             "question": "Can Hydra fit through a regular door?",
             "answer": "<p>It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers: The top and middle layers combined measure 31.9″. The bottom layer measures 11.2″.</p>"
           }
         },
-        "faq_item_9": {
+        "faq_item_10": {
           "type": "faq_item",
           "settings": {
             "question": "How does it get off the truck?",
             "answer": "<p>Hydra 13 can't be delivered curbside because of its size and weight. You need a commercial loading dock, or a forklift with extended forks.</p><p>If you have neither, a forklift rental or a flatbed tow truck may be needed, at your cost. We'll email you before dispatch with offloading instructions. Details are in the <a href=\"https://www.1laser.com/policies/shipping-policy\">Shipping Policy</a>.</p>"
           }
         },
-        "faq_item_10": {
+        "faq_item_11": {
           "type": "faq_item",
           "settings": {
             "question": "What warranty and return coverage does it include?",
@@ -3255,7 +3262,8 @@
         "faq_item_7",
         "faq_item_8",
         "faq_item_9",
-        "faq_item_10"
+        "faq_item_10",
+        "faq_item_11"
       ]
     }
   },

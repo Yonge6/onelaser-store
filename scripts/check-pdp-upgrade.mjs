@@ -1,31 +1,51 @@
-// The machine pages' generator (scripts/pdp-templates.py) must bring a draft made before today's changes up to date, and
-// must stop when the team took the question list out in the theme editor (gpt-review 12-21, blocked: it stopped on the
-// draft of 12-20 and wrote no page). BASE is the draft as pushed on 12-20. Fix: add the earlier wording to EARLIER there.
+// The machine pages' generator (scripts/pdp-templates.py) on drafts that are not today's (gpt-review 12-21, blocked three times):
+// it must bring a draft with an earlier version of ours up to date, and must stop, writing nothing, when the team changed
+// something it would overwrite or drop. The drafts are made here from today's templates, so no git history is needed.
+// Fix: an earlier version of ours it does not know → "python3 -I scripts/pdp-templates.py --known"; an earlier sentence outside
+// those parts → EARLIER in scripts/pdp-templates.py.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const BASE = "1fef1c2";
+const FAQ = "product_feature_faq_os26", SPARE = "one_grid_video_images_prA8hE", H7 = "product.hydra-7-gen2-new20261012.json", C8 = "product.cobra8.json";
+const parse = (t) => JSON.parse(t.replace(/^\s*\/\*[\s\S]*?\*\//, ""));
+const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
+const today = Object.fromEntries(names.map((n) => [n, readFileSync(`theme-patches/${n}`, "utf8")]));
+const before = parse(readFileSync(`theme-patches/before/${H7}`, "utf8")).sections[SPARE];
 const tmp = mkdtempSync(join(tmpdir(), "pdp-up-"));
-const run = (src, out) => { mkdirSync(out, { recursive: true }); try { execFileSync("python3", ["-I", "scripts/pdp-templates.py", src, out], { stdio: "pipe" }); return ""; } catch (e) { return String(e.stderr || e.message).trim(); } };
 const fails = [];
+const without = (d, k) => { delete d.sections[k]; d.order = d.order.filter((x) => x !== k); };
+// the draft of 12-20: no question list, the switched-off picture still there, the shorter return line
+const older = (d) => { without(d, FAQ); if (!d.sections[SPARE]) { d.sections[SPARE] = { ...before, disabled: true }; d.order.push(SPARE); } };
+const OLD_LINE = ["30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."];
+let n = 0;
+function draft(what, file, change, stop, line) {
+  const src = join(tmp, `in${++n}`), out = join(tmp, `out${n}`);
+  mkdirSync(src); mkdirSync(out);
+  for (const f of names) {
+    let t = today[f];
+    if (f === file) { const d = parse(t); change(d); t = JSON.stringify(d); if (line) { if (!t.includes(OLD_LINE[0])) fails.push(`${what}: the return line is not in ${f}, update OLD_LINE here`); t = t.replaceAll(OLD_LINE[0], OLD_LINE[1]); } }
+    writeFileSync(join(src, f), t);
+  }
+  let err = "";
+  try { execFileSync("python3", ["-I", "scripts/pdp-templates.py", src, out], { stdio: "pipe" }); } catch (e) { err = String(e.stderr || e.message).trim().split("\n").at(-1); }
+  if (stop) {
+    if (!stop.test(err)) fails.push(`${what}: must stop with ${stop}, ${err ? `stopped with "${err.slice(0, 160)}"` : "went through"}`);
+    if (readdirSync(out).length) fails.push(`${what}: stopped, but pages were written`);
+  } else if (err) fails.push(`${what}: must go through, stopped with "${err.slice(0, 200)}"`);
+  else for (const f of names) if (readFileSync(join(out, f), "utf8") !== today[f]) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
+}
 try {
-  const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
-  mkdirSync(join(tmp, "old"));
-  for (const n of names) writeFileSync(join(tmp, "old", n), execFileSync("git", ["show", `${BASE}:theme-patches/${n}`]));
-  const err = run(join(tmp, "old"), join(tmp, "up"));
-  if (err) fails.push(`the draft of ${BASE} does not come up to date: ${err.split("\n").at(-1)}`);
-  else for (const n of names) if (readFileSync(join(tmp, "up", n), "utf8") !== readFileSync(`theme-patches/${n}`, "utf8")) fails.push(`the draft of ${BASE} comes out different from theme-patches/${n}`);
-  mkdirSync(join(tmp, "cut"));
-  for (const n of names) writeFileSync(join(tmp, "cut", n), readFileSync(`theme-patches/${n}`));
-  const f = join(tmp, "cut", "product.cobra8.json");
-  const t = readFileSync(f, "utf8");
-  const head = (t.match(/^\s*\/\*[\s\S]*?\*\//) || [""])[0];
-  const d = JSON.parse(t.slice(head.length));
-  delete d.sections.product_feature_faq_os26;
-  d.order = d.order.filter((k) => k !== "product_feature_faq_os26");
-  writeFileSync(f, head + JSON.stringify(d, null, 2));
-  if (!/question list .* was taken out/.test(run(join(tmp, "cut"), join(tmp, "cut-out")))) fails.push("a question list taken out in the theme editor is put back without a word");
+  draft("today's draft", H7, () => {});
+  draft("the draft of 12-20", H7, older, null, true);
+  draft("a draft with our first question list", H7, (d) => { d.sections[FAQ] = JSON.parse(readFileSync("scripts/fixtures/hydra-7-faq-first-version.json", "utf8")); }, null, true);
+  draft("a question list taken out", C8, (d) => without(d, FAQ), /question list .* was taken out/);
+  draft("a question the team changed", H7, (d) => { Object.values(d.sections[FAQ].blocks)[0].settings.answer = "<p>New.</p>"; }, /product_feature_faq_os26 edited/);
+  draft("a card the team changed", C8, (d) => { Object.values(d.sections.os26_highlights.blocks)[0].settings.title = "New."; }, /os26_highlights edited/);
+  draft("the picture switched on again", H7, (d) => { older(d); delete d.sections[SPARE].disabled; }, /switched on again/, true);
+  draft("the picture changed", H7, (d) => { older(d); d.sections[SPARE].settings = { ...d.sections[SPARE].settings, title: "New" }; }, /the team changed one_grid_video_images_prA8hE/, true);
+  draft("a new section of the team's in its place", H7, (d) => { older(d); without(d, SPARE); d.sections.new_1 = { type: "custom-html", settings: {} }; d.order.push("new_1"); }, /none of SPARE is left/, true);
 } finally { rmSync(tmp, { recursive: true, force: true }); }
+if (!existsSync("theme-patches/known.json")) fails.push("theme-patches/known.json is missing");
 if (fails.length) { console.error(`machine page generator:\n  - ${fails.join("\n  - ")}`); process.exit(1); }
-console.log(`machine page generator: the draft of ${BASE} comes up to date; a removed question list stops it`);
+console.log(`machine page generator: ${n} drafts, the earlier ones come up to date and the team's changes stop it`);

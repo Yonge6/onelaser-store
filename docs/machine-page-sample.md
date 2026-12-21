@@ -67,3 +67,5 @@ XRF、XRF Gen2、VertiGo、一代 Hydra 9 和 16、Cobra 8 / 10 / 14。XT 按用
 ## 每台机器都要单独核对
 
 常一起购买的配件（在 Selleasy 后台设）是否适合这台机器、运费、预订活动、整图里的字、视频里拍的是哪台。
+
+改了机器页的生成脚本或文案后：重新生成到 `theme-patches/`，再跑 `python3 -I scripts/pdp-templates.py --known`，把这一版记进 `theme-patches/known.json`。脚本靠它分清"我们自己的旧版"和"团队在编辑器里改过的"（`scripts/check-pdp-upgrade.mjs` 守着）。

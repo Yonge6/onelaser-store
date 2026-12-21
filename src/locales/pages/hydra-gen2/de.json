@@ -1012,8 +1012,10 @@
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "Der Versand erfolgt per Spedition. Bei den meisten Lieferungen nutzen wir Stückgutspeditionen mit Hebebühne.",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "Frachtkosten und Versandtermin stehen neben dem Kaufbutton. Details:",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Sie können sie innerhalb von {0} Tagen nach Lieferung zurückgeben. Bei Rückgaben ohne Schaden oder Mangel fällt eine Wiedereinlagerungsgebühr von {1} % an, der Versand wird nicht erstattet. Geleaste oder finanzierte Geräte sind von Rückgabe und Erstattung ausgeschlossen. Siehe",
- "What outlet does Hydra need?": "Welche Steckdose braucht die Hydra?",
- "It runs on {0}V. For long-term use, OneLaser recommends installing a dedicated {1}A circuit.": "Sie läuft mit {0} V. Für den Dauereinsatz empfiehlt OneLaser einen eigenen {1}-A-Stromkreis.",
- "Check the plug and your circuit with us before delivery.": "Klären Sie Stecker und Stromkreis vor der Lieferung mit uns ab.",
- ".": "."
+ ".": ".",
+ "Can I plug Hydra into a regular outlet?": "Kann ich die Hydra an eine normale Steckdose anschließen?",
+ "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "Ja! Die Lasergravierer und -schneider der Serie ONELASER Hydra laufen an normalen {0}-{1}V-Steckdosen mit einer Absicherung von mindestens {2} AMP.",
+ "Can it cut thick wood or acrylic?": "Schneidet sie auch dickes Holz oder Acryl?",
+ "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "Ja. Die {0}-W-RF-Röhre schneidet bis zu {1} mm Acryl und {2} mm Holz sauber in einem Durchgang, je nach Materialdichte und Air-Assist-Einstellung.",
+ "Hydra Gen2 also supports {0}V.": "Hydra Gen2 unterstützt auch {0} V."
 }

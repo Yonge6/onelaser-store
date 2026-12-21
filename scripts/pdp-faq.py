@@ -1,14 +1,12 @@
 # "Good answers before you commit." on the pages that had no question list: the four Hydra Gen2 and the three Cobra pages
 # (the user, 12-21: "补上", then "你先看下 线上页面 尽量用线上的"). The answers are the store's own, read 2026-12-21; where they come from:
 #   HYDRA1    the question list of the first Hydra's live page (word for word; heights and tube life are Gen2's figures)
-#   BLOG      /blogs/topic/best-home-laser-engraving-machine (the outlet)
 #   70W       the live theme's template "hydra-70w-landing-page" (no product uses it today)
 #   GEN2      the live Hydra Gen2 pages            COBRA   the live Cobra pages
 #   MANUAL    /blogs/knowledge/onelaser-cobra-user-manual and /blogs/knowledge/hydra-gen-2
 #   POLICY    shipping, warranty and refund policy
 #   OURS      nobody had answered it: only figures of the page's own spec list
-# Left out: "cuts up to 12 mm acrylic and 10 mm wood" (70W) until the team confirms it for the Gen2 machines, and whether the
-# Cobra comes with an exhaust fan (its manual lists one in the box, its spec table says optional).
+# The Cobra's exhaust fan is optional (the user, 12-21), as its spec list and its "Know what it needs" card say.
 # Loaded by pdp-templates.py.
 A = lambda url, text: '<a href="https://www.1laser.com%s">%s</a>' % (url, text)
 SHIPPING, WARRANTY, REFUND = A("/policies/shipping-policy", "Shipping Policy"), A("/pages/warranty-policy", "Warranty Policy"), A("/policies/refund-policy", "Refund Policy")
@@ -21,12 +19,14 @@ TRUCK = p("It ships by freight. We use LTL freight carriers with liftgate servic
 # HYDRA1
 METAL = ("Can I engrave on metal with Hydra?", '<p>You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed <a href="https://www.1laser.com/blogs/topic/laser-engraving-projects" title="laser engraving projects">laser engraving projects</a>.</p>')
 CUPS = ("Can I engrave cups with Hydra?", '<p>Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly <a href="https://www.1laser.com/blogs/topic/laser-engraving-tumbler" target="_blank" title="engrave cylindrical objects">engrave cylindrical objects</a> such as cups.  <br/><br/><em>Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality </em><a href="https://www.1laser.com/collections/laser-rotary-attachments" target="_blank" title="rotary attachments"><em>rotary attachments</em></a><em>.</em></p>')
-# Not HYDRA1's "Yes! … at least a 15 AMP breaker": the store's own article says the Hydra comes with a 20A plug and recommends a
-# dedicated 20A circuit (/blogs/topic/best-home-laser-engraving-machine; gpt-review 12-21)
-OUTLET = ("What outlet does Hydra need?", p("It runs on 110V. For long-term use, OneLaser recommends installing a dedicated 20A circuit.", "Check the plug and your circuit with us before delivery."))
+# HYDRA1 word for word, then 220V (the user, 12-21: "支持 220v", and "不确定的都按线上版": the live product page's 15 AMP, not the
+# 20A of the article /blogs/topic/best-home-laser-engraving-machine)
+OUTLET = ("Can I plug Hydra into a regular outlet?", p("Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.", "Hydra Gen2 also supports 220V."))
 DOOR = ("Can Hydra fit through a regular door?", "<p>It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers: The top and middle layers combined measure 31.9″. The bottom layer measures 11.2″.</p>")
 # 70W
 MATERIALS = ("What materials can the 70W RF tube cut or engrave?", p("Hydra 70W works on wood, acrylic, leather, glass, coated metals, rubber, and more. The 70W RF tube offers cleaner and deeper engraving on dense materials than glass CO₂ tubes."))
+# the user, 12-21: "70w 切多厚按线上版来"; the live sentence says "HYDRA 7", the tube is the same in every Pro
+THICK = ("Can it cut thick wood or acrylic?", p("Yes. The 70W RF tube cuts up to 12 mm acrylic and 10 mm wood cleanly with one pass, depending on material density and air assist settings."))
 RF = ("How is the RF tube different from a glass CO₂ tube?", p("RF tubes deliver a finer laser spot, faster pulse response, and a much longer lifespan—20,000 to 30,000 hours—without needing water cooling or frequent replacement."))
 
 
@@ -37,7 +37,7 @@ def hydra2(n):
             "<strong>Pro</strong>: one air-cooled 70W RF tube. Uniform energy and precise grayscale for detailed engraving, and it cuts, too.",
             "<strong>Hybrid</strong>: crisp 38W RF engraving with the stronger cutting power of a %s glass tube. Create fine linework, rich textures and smooth grayscale, then cut thicker materials efficiently, all on one machine." % glass))
     return [
-        first, MATERIALS, RF, METAL, CUPS,
+        first, MATERIALS, THICK, RF, METAL, CUPS,
         ("Does it require water cooling?", p("No. The 70W RF metal tube is air-cooled.") if n == 7 else p("The Pro doesn't. Its 70W RF metal tube is air-cooled.", "The Hybrid does. Its glass tube needs a water chiller, sold separately.")),  # 70W, GEN2
         OUTLET, DOOR,
         ("How does it get off the truck?", TRUCK if n < 13 else p(  # POLICY

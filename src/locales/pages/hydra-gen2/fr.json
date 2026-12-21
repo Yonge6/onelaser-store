@@ -1012,8 +1012,10 @@
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "L'expédition se fait par fret. Pour la plupart des livraisons, nous faisons appel à des transporteurs équipés d'un hayon élévateur.",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "Le coût du transport et la date d'expédition sont indiqués à côté du bouton d'achat. Détails dans la",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Vous pouvez la retourner dans les {0} jours suivant la livraison. Pour tout retour non lié à un dommage ou un défaut, des frais de remise en stock de {1} % s'appliquent et la livraison n'est pas remboursée. Le matériel loué ou financé ne peut être ni retourné ni remboursé. Voir la",
- "What outlet does Hydra need?": "Quelle prise faut-il pour l'Hydra ?",
- "It runs on {0}V. For long-term use, OneLaser recommends installing a dedicated {1}A circuit.": "Elle fonctionne en {0} V. Pour un usage durable, OneLaser recommande d'installer un circuit dédié de {1} A.",
- "Check the plug and your circuit with us before delivery.": "Vérifiez avec nous la prise et votre circuit avant la livraison.",
- ".": "."
+ ".": ".",
+ "Can I plug Hydra into a regular outlet?": "Puis-je brancher l’Hydra sur une prise standard ?",
+ "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "Oui ! Les machines de gravure et de découpe laser ONELASER Hydra fonctionnent sur des prises standard de {0}-{1}V protégées par un disjoncteur d’au moins {2} AMP.",
+ "Can it cut thick wood or acrylic?": "Peut-elle découper du bois ou de l'acrylique épais ?",
+ "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "Oui. Le tube RF {0} W découpe proprement jusqu'à {1} mm d'acrylique et {2} mm de bois en un seul passage, selon la densité du matériau et les réglages d'assistance d'air.",
+ "Hydra Gen2 also supports {0}V.": "L'Hydra Gen2 fonctionne aussi en {0} V."
 }

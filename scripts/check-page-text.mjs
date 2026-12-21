@@ -60,6 +60,7 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
     if (x.type === "Slide-introduction-imgs") say.push(x.settings.title, x.settings.description, ...blocks.flatMap((c) => [c.subtitle, c.content]));
     // the question list: a link or bold word cuts an answer into pieces, and each piece is looked up on its own
     if (x.type === "product-feature-faq") say.push(x.settings.title, ...blocks.flatMap((c) => [c.question, ...(c.answer || "").split(/<[^>]+>/)]));
+    if (x.type === "one-combination-blocks") say.push(...blocks.flatMap((c) => [c.title, ...(c.description || "").split(/<[^>]+>/)]));
     if (x.type === "Product-specs-accordion") say.push(...blocks.flatMap((c) => [c.group_title, c.label, c.value, c.value_note]));
   }
   const html = [...say, ...Object.values(sections).filter((x) => x.type === "product-feature-faq" && !x.disabled).flatMap((x) => Object.values(x.blocks || {}).filter((b) => !b.disabled).map((b) => b.settings?.answer || ""))];

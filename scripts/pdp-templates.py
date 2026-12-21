@@ -6,7 +6,7 @@
 Reads the team's templates as they are in the draft theme right now and writes the changed copies; nothing is written
 by hand, so it can be run again on a newer copy. What it changes is listed in theme-patches/README.md.
 Every section stays in the template. Sections named by a card open in a popup instead of showing on the page."""
-import importlib.util, io, json, os, re, sys
+import hashlib, importlib.util, io, json, os, re, sys
 
 def _load_beside(name):
     """A file next to this one (its name has a dash, so no plain import)."""
@@ -431,10 +431,16 @@ def make_cards(sections, plan):
     return blocks, names, head
 
 
+# The team's sections that make room for ours, in this order; both stay in theme-patches/before (gpt-review 12-21, blocked:
+# any switched-off section could go, and one the team had switched on again went too).
+SPARE = ("one_grid_video_images_prA8hE", "slide_introduction_imgs_KX7WnE")
+
+
 def shorten(data, plan):
     sections, order = data["sections"], data["order"]
     for key in sections:
         sections[key] = json.loads(json.dumps(sections[key]).replace(*DOORS))
+    first = "os26_highlights" not in sections  # the team's own template, never been through here
     def drop(key):
         sections.pop(key); order.remove(key)
     # a template that has the cards already gets them anew from the plan below, in the same place
@@ -443,24 +449,29 @@ def shorten(data, plan):
             drop(key)
     # the question list is written anew at the end of the page; its place is that of the switched-off picture that showed the
     # product ideas a second time (it stays in the copy in theme-patches/before)
-    twice = "one_grid_video_images_prA8hE"
-    if plan.get("faq") and twice in order:
-        kept = load(HERE + "/../theme-patches/before/" + plan["name"])["sections"].get(twice, {})
-        if {k: v for k, v in sections[twice].items() if k != "disabled"} != {k: v for k, v in kept.items() if k != "disabled"}:
-            raise SystemExit("%s: the team changed %s, which makes room for the question list: look before dropping it" % (plan["name"], twice))
-        drop(twice)
+    before = load(HERE + "/../theme-patches/before/" + plan["name"])["sections"]
+    def spare(key):
+        """Drop one of SPARE, only when it is as we left it: switched off (or never been through here) and unchanged."""
+        bare = lambda s: {k: v for k, v in s.items() if k != "disabled"}
+        if not first and not sections[key].get("disabled"):
+            raise SystemExit("%s: %s was switched on again in the theme editor. Ask the team before it goes: there are only 25 places." % (plan["name"], key))
+        if bare(sections[key]) != bare(json.loads(json.dumps(before.get(key, {})).replace(*DOORS))):
+            raise SystemExit("%s: the team changed %s, which makes room for our sections: look before dropping it" % (plan["name"], key))
+        drop(key)
+    if plan.get("faq") and SPARE[0] in order:
+        spare(SPARE[0])
     if plan.get("faq") and FAQS.KEY in order:
         drop(FAQS.KEY)
     # the second menu bar only pointed at the sections that are cards now
     for key in [k for k in order if sections[k]["type"] == "sticky-anchor-features"]:
         drop(key)
-    # a template holds 25 sections at most: one the team had already switched off makes room (it stays in the copy in theme-patches/before)
+    # a template holds 25 sections at most: only the ones named in SPARE make room, never whatever else is switched off
     room = (2 if plan.get("grid") else 1) + (1 if plan.get("faq") else 0)
     while len(order) > 25 - room:
-        off = [k for k in order if sections[k].get("disabled")]
-        if not off:
-            raise SystemExit("%d sections and none is switched off: no room for the cards" % len(order))
-        drop(off[0])
+        left = [k for k in SPARE if k in order]
+        if not left:
+            raise SystemExit("%s: %d sections and none of SPARE is left: no room for the cards and the question list. Agree with the team on what goes." % (plan["name"], len(order)))
+        spare(left[0])
     if plan.get("swap"):
         key, old, new = plan["swap"]
         sections[key] = json.loads(json.dumps(sections[key]).replace(old, new))
@@ -701,9 +712,45 @@ def follow(data, plan, sample):
     return data
 
 
-if __name__ == "__main__":
+def parts(data, plan):
+    """What this script writes anew on a page, by name: the sections of rebuilt() and our parts of the buy box."""
+    return {**{k: data["sections"].get(k) for k in rebuilt(plan)}, "main": ours_in_main(data, plan)}
+
+
+def mark(part):
+    return hashlib.sha256(json.dumps(part, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+# Every version of those parts that we ever wrote (theme-patches/known.json): the draft may still have an earlier one of ours,
+# and that is no edit of the team's (gpt-review 12-21, blocked twice). "--known [dir]" adds the versions in theme-patches or dir;
+# scripts/check-pdp-upgrade.mjs fails while today's are not in it.
+KNOWN = HERE + "/../theme-patches/known.json"
+
+
+def learn(folder):
+    known = json.load(io.open(KNOWN, encoding="utf-8")) if os.path.exists(KNOWN) else {}
+    added = 0
+    for name, plan in PAGES.items():
+        if plan is None or not os.path.exists("%s/%s" % (folder, name)):
+            continue
+        data = bring_up(load("%s/%s" % (folder, name)))[0]
+        for key, part in parts(data, plan).items():
+            if part is None:
+                continue  # a missing part is never "a version of ours"
+            seen = known.setdefault(name, {}).setdefault(key, [])
+            if mark(part) not in seen:
+                seen.append(mark(part))
+                added += 1
+    io.open(KNOWN, "w", encoding="utf-8").write(json.dumps(known, indent=1, sort_keys=True) + "\n")
+    print("%d new version(s) of our parts noted in theme-patches/known.json" % added)
+
+
+if __name__ == "__main__" and sys.argv[1] == "--known":
+    learn(sys.argv[2] if len(sys.argv) > 2 else HERE + "/../theme-patches")
+elif __name__ == "__main__":
     src, out = sys.argv[1:3]
     ready = {}
+    known = json.load(io.open(KNOWN, encoding="utf-8"))
     sample = load("%s/%s" % (src, SAMPLE))
     for name, plan in PAGES.items():
         if plan:
@@ -713,14 +760,16 @@ if __name__ == "__main__":
             ready[name] = data
             continue
         # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
-        ours, theirs = [[d["sections"].get(k) for k in rebuilt(plan)] + [ours_in_main(d, plan)] for d in (bring_up(load("%s/../theme-patches/%s" % (HERE, name)))[0], data)]
+        theirs = parts(data, plan)
         if plan.get("faq") and FAQS.KEY not in data["sections"]:
             # only a template from before the question list (it still has an EARLIER wording) may come without one
-            if not older:
+            if not older and "os26_highlights" in data["sections"]:
                 raise SystemExit("%s: the question list %s was taken out in the theme editor. Put it back, or take it out of scripts/pdp-faq.py first." % (name, FAQS.KEY))
-            ours[rebuilt(plan).index(FAQS.KEY)] = None
-        if any(theirs) and ours != theirs:
-            raise SystemExit("%s: the cards, videos, spec list, promises, page menu or buy box points were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
+            theirs.pop(FAQS.KEY)
+        seen = known.get(name, {})
+        edited = [k for k, v in theirs.items() if (k in seen if v is None else mark(v) not in seen.get(k, []))]
+        if any(theirs.values()) and edited:
+            raise SystemExit("%s: %s edited in the theme editor (or an unknown version of ours). Bring the edits into the plan here and into theme-patches/%s first." % (name, ", ".join(edited), name))
         data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
         ready[name] = data

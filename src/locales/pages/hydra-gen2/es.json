@@ -1012,8 +1012,10 @@
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "Se envía por transporte de carga. En la mayoría de las entregas usamos transportistas LTL con plataforma elevadora.",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "El costo del flete y cuándo se envía aparecen junto al botón de compra. Más detalles en la",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Puedes devolverla dentro de los {0} días posteriores a la entrega. En devoluciones que no se deban a daños o defectos se cobra un {1}% por reposición y no se reembolsa el envío. Los equipos en arrendamiento o financiados no admiten devolución ni reembolso. Consulta la",
- "What outlet does Hydra need?": "¿Qué tomacorriente necesita Hydra?",
- "It runs on {0}V. For long-term use, OneLaser recommends installing a dedicated {1}A circuit.": "Funciona con {0}V. Para un uso prolongado, OneLaser recomienda instalar un circuito dedicado de {1}A.",
- "Check the plug and your circuit with us before delivery.": "Confirma con nosotros el enchufe y tu circuito antes de la entrega.",
- ".": "."
+ ".": ".",
+ "Can I plug Hydra into a regular outlet?": "¿Puedo conectar la Hydra a un tomacorriente común?",
+ "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "¡Sí! Las grabadoras y cortadoras láser ONELASER Hydra funcionan con tomacorrientes estándar de {0}-{1}V y un interruptor automático de al menos {2} AMP.",
+ "Can it cut thick wood or acrylic?": "¿Puede cortar madera o acrílico gruesos?",
+ "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "Sí. El tubo RF de {0}W corta limpiamente hasta {1} mm de acrílico y {2} mm de madera en una sola pasada, según la densidad del material y los ajustes de asistencia de aire.",
+ "Hydra Gen2 also supports {0}V.": "Hydra Gen2 también admite {0}V."
 }
