@@ -214,6 +214,3 @@ html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .cs-bsteps li.on i, .cs-appt[data-hint] .vanilla-calendar-date, .cs-appt[data-hint] .appointo-time-div, .cs-appt[data-hint] .appointo-slot, .cs-appt[data-hint] #appointo-next { animation: none !important; }
 }
-
-/* the Christmas page brings its own "back to top" button: one is enough, and ours is the one on every page */
-body:has(#os26-header .to-top) a.return_top { display: none !important; }
