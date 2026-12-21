@@ -99,6 +99,7 @@ ${when}
     assign os26_key = ',' | append: item.product.handle | append: ','
     if item.product.type == 'Refurbished machine'
       assign os26_refurb = true
+      assign os26_machine = true
     elsif os26_final_list contains os26_key or item.product.type == 'Consultation'
       assign os26_final = true
     elsif item.product.gift_card? == false
