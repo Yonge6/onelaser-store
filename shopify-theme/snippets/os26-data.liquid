@@ -22,6 +22,14 @@
     assign os26_page = 'stories'
   elsif request.page_type == 'page' and template.suffix == 'os26-partners'
     assign os26_page = 'partners'
+  elsif request.page_type == 'page' and template.suffix == 'os26-financing'
+    assign os26_page = 'financing'
+  elsif request.page_type == 'page' and template.suffix == 'os26-payment'
+    assign os26_page = 'payment'
+  elsif request.page_type == 'page' and template.suffix == 'os26-about'
+    assign os26_page = 'about'
+  elsif request.page_type == 'page' and template.suffix == 'os26-loan'
+    assign os26_page = 'loan'
   elsif request.page_type == 'page' and template.suffix == 'os26-rewards'
     comment
       a signed-in customer gets the loyalty app's own member page (sections/os26-info.liquid): nothing is taken over

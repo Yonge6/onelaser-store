@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { t, tf } from "../i18n.js";
-import { Link } from "../components/ui.jsx";
+import { Icon, Link } from "../components/ui.jsx";
 import { storePic } from "../data/supportPages.js";
 import "../support.css";
 
@@ -12,6 +12,23 @@ export const Crumb = ({ here }) => (
 
 export const External = ({ size = 14 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></svg>
+);
+
+/** The small red line over a heading, as on the home page. */
+export const Kicker = ({ children }) => <p className="ist-kicker">{children}</p>;
+
+/** Questions that open one by one. items: [question(), answer()] */
+export const Faq = ({ id, kicker, title, items }) => (
+  <section className="container sup-sec sup-faq inf-faq" aria-labelledby={id}>
+    <Kicker>{kicker}</Kicker>
+    <h2 id={id} className="sup-h2">{title}</h2>
+    {items.map(([q, a], i) => (
+      <details key={i}>
+        <summary>{q()}<Icon name="plus" size={18} /></summary>
+        <p>{a()}</p>
+      </details>
+    ))}
+  </section>
 );
 
 /* A video from YouTube: the store's own cover picture until it is played, so nothing loads from YouTube before that

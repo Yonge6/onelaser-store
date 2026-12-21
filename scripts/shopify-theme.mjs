@@ -47,6 +47,9 @@ const walk = (dir, prefix = "") => {
 walk("public/assets");
 /* The old theme's machine pages (snippets/os26-chrome.liquid loads both there only). */
 for (const f of ["pdp.css", "pdp.js"]) cpSync(join("src/shopify", f), join(out, `os26-${f}`));
+/* Policies and terms (snippets/ol-shipping-policy.liquid), and the Help Center under the name the team's kb- sections load. */
+cpSync("src/shopify/doc.css", join(out, "os26-doc.css"));
+cpSync("src/shopify/kb.css", join(out, "kb-help-center.css"));
 /* Languages other than English: one file each, fetched when a visitor picks that language (src/shopify/lang.js). */
 for (const code of ["zh", "ja", "es", "fr", "de"]) {
   const dict = (await import(pathToFileURL(resolve(`src/locales/${code}.js`)).href)).default;
@@ -118,7 +121,7 @@ if (during.settings !== after.settings) throw new Error("theme build: the laser 
   snip("os26-pre-settings", "{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}\n");
 }
 /* The Support pages (sections/os26-info.liquid): one drawing each, no campaign part. */
-for (const name of ["contact", "community", "stories", "rewards", "partners"]) {
+for (const name of Object.keys(during.info)) {
   if (during.info[name] !== after.info[name]) throw new Error(`theme build: the ${name} page differs during and after the campaign; it has no campaign part, so draw it once.`);
   snip(`os26-pre-${name}`, liquid(during.info[name]));
 }

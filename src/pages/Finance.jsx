@@ -1,305 +1,202 @@
-import { useEffect, useMemo, useState } from "react";
-import { t, tf } from "../i18n.js";
-import { byHandle, frontImg, img, money } from "../lib.js";
+import { useEffect, useState } from "react";
+import { t } from "../i18n.js";
 import { Icon, Link } from "../components/ui.jsx";
+import { MAIL, PHONE, storePic } from "../data/supportPages.js";
+import { Crumb, External, Faq, Kicker } from "./supportParts.jsx";
+import "../info.css";
 
-/* Financing, redesigned from 1laser.com/pages/financing (read 2026-11-19).
-   Every term, rate, requirement, step and answer below is the live page's; the apply links are the live page's links.
-   New here: a payment estimator (plain amortisation, clearly marked as an estimate, not an offer)
-   and a three-question picker that points to the option that fits. */
+/* Financing: #/pages/financing here, the same address in the store (template page.os26-financing). Every option, term,
+   rate, figure, step and answer is the live page's (section onelaser-financing-v3, read 2026-12-20), in its words.
+   When the team changes a term, change it here too: scripts/check-old-pages.mjs --live compares the two. */
 
-const CDN = "https://www.1laser.com/cdn/shop/files/";
-const OPTIONS = [
-  {
-    id: "subsidy", name: "OneLaser Subsidy Loan", for: "Small businesses", logo: `${CDN}8f9dc9b3c44f0a725719dc9a3ea24977_0c2608bd-ca8d-4085-9a5e-10bd33b5083c.svg`,
-    pitch: "$0 down, deferred payments and an interest rate subsidy, so you can grow while keeping your cash reserves.",
-    facts: [["$0", "down payment"], ["3 mo", "payment-free start"], ["60 mo", "longest term"], ["Up to 7%", "interest subsidy"]],
-    apply: "https://www.1laser.com/pages/onelaser-loan-form", applyLabel: "Apply for the OneLaser loan",
-  },
-  {
-    id: "fcb", name: "First Citizens Bank", for: "Established businesses", logo: `${CDN}FCB_HOR_4C_reg_RGB.png`,
-    pitch: "Equipment finance with competitive rates, custom terms and one point of contact from application to funding.",
-    facts: [["600+", "FICO score"], ["2 yrs+", "in business"], ["$5,000", "minimum amount"], ["Sec. 179", "possible tax benefit"]],
-    apply: "https://kraftengineeringcorp.firstcitizensef.com/", applyLabel: "Apply with First Citizens Bank",
-  },
-  {
-    id: "shoppay", name: "Shop Pay Installments", for: "Anyone, at checkout", logo: `${CDN}Group16.png`,
-    pitch: "Split your purchase into monthly payments right at checkout. Provided by Affirm and subject to an eligibility check.",
-    facts: [["0–36%", "APR"], ["3 / 6 / 12", "monthly payments"], ["Checkout", "no separate application"], ["Small or large", "purchases"]],
-    apply: null, applyLabel: "Choose it at checkout",
-  },
-  {
-    id: "clicklease", name: "ClickLease", for: "Businesses, any credit", logo: `${CDN}Group17.png`,
-    pitch: "Lease to own with $0 down and a small signing fee. Approval in minutes, even with imperfect credit.",
-    facts: [["$0", "down + small signing fee"], ["Minutes", "to approval"], ["12–28%+", "typical APR"], ["Yours", "at the end of the term"]],
-    apply: "https://www.clicklease.com/partner/onelaser", applyLabel: "Apply with ClickLease",
-  },
-];
-
-/** Which options fit the answers: [fit, reason] per option id. */
-function fitFor({ buyer, credit, years }, amount) {
-  const out = {};
-  const biz = buyer === "business";
-  out.subsidy = !biz ? [false, "For businesses"] : amount < 5000 ? [false, "Needs a $5,000+ purchase"] : [true, amount >= 10000 ? "Full 7% subsidy at $10,000+" : "Subsidy from $5,000"];
-  out.fcb = !biz ? [false, "For businesses"] : credit === "building" ? [false, "Needs a 600+ FICO score"] : years === "new" ? [false, "Needs 2+ years in business"] : amount < 5000 ? [false, "Needs $5,000 or more"] : [true, "Competitive bank rates"];
-  out.shoppay = [true, biz ? "Quickest: pick it at checkout" : "The option for personal buyers"];
-  out.clicklease = !biz ? [false, "For businesses"] : [true, credit === "building" ? "Approves imperfect credit" : "$0 down, approval in minutes"];
-  return out;
-}
-
-const monthly = (amount, apr, n) => {
-  const r = apr / 100 / 12;
-  return r === 0 ? amount / n : (amount * r) / (1 - Math.pow(1 + r, -n));
+const APPLY = {
+  loan: "https://www.1laser.com/pages/onelaser-loan-form",
+  fcb: "https://kraftengineeringcorp.firstcitizensef.com/",
+  cl: "https://www.clicklease.com/partner/onelaser",
 };
-const MACHINES = [
-  "onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver", "cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter",
-  "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine",
-].map((h) => byHandle[h]).filter(Boolean);
-const TERMS = [12, 24, 36, 48, 60];
+const SHOP_ALL = "/collections/laser-engraving-cutting-marking-machines";
+const LOGO = {
+  shop: ["Group16.png", "Shop Pay"],
+  loan: ["8f9dc9b3c44f0a725719dc9a3ea24977_0c2608bd-ca8d-4085-9a5e-10bd33b5083c.svg", "OneLaser Business Financing Services"],
+  fcb: ["FCB_HOR_4C_reg_RGB.png", "First Citizens Bank"],
+  cl: ["Group17.png", "ClickLease"],
+};
+const Logo = ({ id }) => <img className={`fin-logo fin-logo-${id}`} src={storePic(LOGO[id][0], 600)} alt={LOGO[id][1]} width="180" height="47" />;
 
-const DETAILS = {
-  subsidy: {
-    lede: "If you're looking to upgrade your equipment without tying up your cash flow, the OneLaser Subsidy Loan for Small Business offers $0 down, deferred payments and exclusive interest rate subsidies.",
-    points: [
-      ["No upfront payment", "Get started immediately with zero down payment, allowing you to focus on growing your business."],
-      ["Deferred payments", "The first three months of the loan are payment-free, easing your cash flow while your business ramps up."],
-      ["Flexible terms", "Loan terms are available for up to 60 months, offering flexible payment options to fit your budget."],
-      ["Early repayment", "You can repay your loan early. A small prepayment fee (typically 3%) may apply, depending on the lender's terms."],
-    ],
+const CHECKS = [() => t("$0 down options"), () => t("Instant decisions"), () => t("First 3 months payment-free"), () => t("Imperfect credit OK"), () => t("New businesses welcome")];
+const OPTIONS = [
+  { id: "shop", who: () => t("Personal use, or orders under $5,000"), big: () => t("Instant approval at checkout"), text: () => t("Pay in 4 interest-free, or in monthly payments. No separate application."), go: () => t("Shop now") },
+  { id: "loan", best: true, who: () => t("Businesses buying over $10,000 of OneLaser machines"), big: () => t("$0 down + up to 5% off your rate"), text: () => t("OneLaser Subsidy Loan, with the first 3 months payment-free and terms up to 60 months."), fine: () => t("Requires over $10,000 of OneLaser-brand machines in one order. Not available with holiday or other promotional pricing."), go: () => t("Apply with OneLaser") },
+  { id: "fcb", who: () => t("Established businesses (2+ years, 600+ FICO)"), big: () => t("Competitive bank rates"), text: () => t("Custom terms and possible Section 179 tax advantages."), go: () => t("Apply with First Citizens") },
+  { id: "cl", who: () => t("Newer businesses, or credit that isn't perfect"), big: () => t("Approved in minutes, $0 down"), text: () => t("Lease-to-own. The machine is yours at the end of the term."), go: () => t("Apply with ClickLease") },
+];
+const MONTHLY = [
+  [() => t("$800 order with Shop Pay"), "$72", () => t("12 monthly payments at 15% APR. Or pay in 4 interest-free payments of $200.")],
+  [() => t("$10,000 machine with the OneLaser loan"), "$198", () => t("60 months at 7% APR, after OneLaser covers 5 points of a 12% lender rate. Plus 3 months payment-free.")],
+  [() => t("$20,000 machine with the OneLaser loan"), "$396", () => t("Same example terms. A busy machine can pay for itself with a few extra jobs a month.")],
+];
+const STEPS = [
+  [() => t("Pick your machine"), () => t("Browse www.1laser.com or ask our team for a quote.")],
+  [() => t("Choose a plan and apply"), () => t("Apply online. Shop Pay decides instantly at checkout.")],
+  [() => t("Get approved, we ship"), () => t("Once you're approved and funded, your machine is on its way.")],
+];
+const COLS = [() => t("Approval"), () => t("Down payment"), () => t("Terms"), () => t("Rate (APR)"), () => t("To qualify")];
+const ROWS = [
+  ["loan", () => t("Subsidy Loan"), [() => t("Lender credit review"), "$0", () => t("Up to 60 months; first 3 months payment-free"), () => t("Lender rate, minus up to 5% when OneLaser-brand machines in the order total over $10,000"), () => t("Businesses, including new ones")]],
+  ["shop", () => t("Installments"), [() => t("Instant, at checkout"), () => t("May be required"), () => t("Pay in 4 every 2 weeks, or 3, 6 or 12 monthly payments"), "0%–36%", () => t("Eligibility check when you choose Shop Pay")]],
+  ["fcb", () => t("Equipment finance"), [() => t("Bank application review"), () => t("Set by the bank"), () => t("Custom term length"), () => t("Competitive, credit-based"), () => t("600+ FICO, 2+ years in business, $5,000 minimum")]],
+  ["cl", () => t("Lease-to-own"), [() => t("In minutes"), () => t("$0 plus a small signing fee"), () => t("Custom repayment plans; you own it at the end"), () => t("Typically 12%–28% or higher"), () => t("Imperfect credit OK; decided by ClickLease")]],
+];
+const DETAIL = {
+  loan: {
+    tab: () => t("OneLaser Subsidy Loan"), title: () => t("OneLaser Subsidy Loan for Small Business"),
+    text: [() => t("Upgrade your equipment without tying up cash. A third-party lender sets your rate based on your credit profile. When the OneLaser-brand machines in your order total over $10,000, OneLaser covers up to 5% of that interest rate, so your machine starts paying for itself sooner.")],
+    more: [() => t("Example:"), () => t("if the lender approves you at 12% APR, OneLaser can cover up to 5 points, so you pay as low as 7%. Only OneLaser-brand laser machines count toward the $10,000. Accessories, materials, software, third-party products, shipping and tax do not count.")],
+    go: () => t("Apply with OneLaser"),
+    facts: [[() => t("$0 down payment"), () => t("Keep your cash for materials and marketing.")], [() => t("3 months payment-free"), () => t("Your first payment is due after three months, while your business ramps up.")], [() => t("Up to 60 months"), () => t("Longer terms mean lower monthly payments.")]],
+    steps: [[() => t("Submit the form"), () => t("Tell us about your business and the machine you want.")], [() => t("Credit review"), () => t("The lender reviews your business credit and sets your rate.")], [() => t("Confirm your quote"), () => t("We apply your subsidy and confirm the order with you.")], [() => t("We ship"), () => t("Once the loan is funded, your order ships.")]],
+  },
+  shop: {
+    tab: () => "Shop Pay", title: () => t("Shop Pay Installments"),
+    text: [() => t("The fastest way to finance any order. Choose Shop Pay at checkout and you get an approval decision instantly. There's no separate application and no waiting on a sales rep, so your order goes straight into processing.")],
+    go: () => t("Shop machines"),
+    fine: () => t("Rates from 0%–36% APR. Subject to an eligibility check; provided by these lending partners. Options depend on purchase amount and a down payment may be required."),
+    links: [[() => t("Lending partners"), "https://www.affirm.com/lenders"], [() => t("State notices to consumers"), "https://www.affirm.com/licenses"], [() => t("Affirm lending disclosures"), "https://www.affirm.com/disclosures"]],
+    facts: [[() => t("Pay in 4: 4 × $200"), () => t("Interest-free, every 2 weeks, on an $800 order.")], [() => t("Monthly: $72.21/mo"), () => t("12 months at 15% APR on an $800 order. 3 and 6 month plans are also available.")]],
+    steps: [[() => t("Add to cart"), () => t("Pick your machine and accessories.")], [() => t("Choose Shop Pay"), () => t('At checkout, select "Pay in installments."')], [() => t("Instant decision"), () => t("See your approval and plans right away.")], [() => t("Order placed"), () => t("Manage payments in the Shop app.")]],
   },
   fcb: {
-    lede: "Financing through First Citizens Bank Equipment Finance and its network of third-party referral sources: a simple process with one point of contact throughout.",
-    points: [
-      ["Credit at a glance", "A minimum 600 FICO score for business principals or guarantors, at least 2 years in business, and generally a minimum finance amount of $5,000. No credit decision is made until your application is reviewed."],
-      ["Choose your term", "A good rule of thumb: pick a payment of about 25% of the extra monthly revenue you expect, so the equipment can pay for itself."],
-      ["Possible tax benefits", "With an equipment finance agreement or a $1-residual lease you may be able to use Section 179 to depreciate in one year. With a fair-market-value lease, payments can be deducted as an operating expense."],
-      ["Competitive rates", "Competitive rates and customised terms to fit your specific needs."],
-    ],
+    tab: () => "First Citizens Bank", title: () => "First Citizens Bank Equipment Finance",
+    text: [() => t("Bank financing with one point of contact from application to funding, and terms built around your business. Best for established businesses that want competitive rates.")],
+    more: [() => t("Choosing a term:"), () => t("aim for a monthly payment around 25% of the extra monthly revenue the machine will bring in, so the equipment can pay for itself.")],
+    go: () => t("Apply with First Citizens Bank"),
+    facts: [[() => t("Requirements"), () => t("600+ FICO for principals or guarantors, 2+ years in business, $5,000 minimum.")], [() => t("Equipment finance agreement"), () => t("You own the machine. May qualify for Section 179.")], [() => t("$1 buyout lease"), () => t("Own it for $1 at the end. May also qualify for Section 179.")], [() => t("Fair market value lease"), () => t("Lower payments, which may be deducted as an operating expense.")]],
+    end: () => t("Tax treatment depends on your situation. Please confirm with your tax advisor."),
   },
-  shoppay: {
-    lede: "A simple way to finance your OneLaser purchase: choose Shop Pay Installments when you check out.",
-    points: [
-      ["How it works", "Pay in 3, 6 or 12 monthly installments on the purchase."],
-      ["Example", "An $800 purchase could be split into 12 monthly payments of $72.21 at 15% APR, or 4 interest-free payments of $200 every 2 weeks."],
-      ["Rates", "Rates from 0% to 36% APR. Options depend on your purchase amount, and a down payment may be required."],
-      ["Eligibility", "Payment options through Shop Pay Installments are subject to an eligibility check and are provided by Affirm's lending partners."],
-    ],
-    links: [["Affirm lending disclosures", "https://www.affirm.com/disclosures"], ["Lending partners", "https://www.affirm.com/lenders"], ["State notices to consumers", "https://www.affirm.com/licenses"]],
-  },
-  clicklease: {
-    lede: "For businesses that need larger equipment or prefer long-term financing, especially for larger purchases like the Hydra series or high-powered desktop models.",
-    steps: [
-      ["Apply with ClickLease", "Start your application with the ClickLease link on this page."],
-      ["Get approved", "After approval, a OneLaser sales representative emails you the approval notice and the next steps."],
-      ["Confirm your order", "Choose your products with our sales representative, who prepares a quote for ClickLease."],
-      ["Sign documents", "ClickLease sends you the documents to sign and finalise the terms."],
-      ["Review and approval", "ClickLease reviews and approves your signed documents."],
-      ["Release of funds", "Once ClickLease pays OneLaser, your order is processed and prepared for shipment."],
-    ],
+  cl: {
+    tab: () => "ClickLease", title: () => t("ClickLease lease-to-own"),
+    text: [() => t("Fast approval for growing businesses, even with imperfect credit, and a great fit for larger machines like the Hydra series. $0 down plus a small signing fee, and the machine is yours at the end of the term.")],
+    go: () => t("Start your ClickLease application"),
+    links: [[() => t("See the Hydra series"), "https://www.1laser.com/collections/hydra-series"]],
+    facts: [[() => t("Down payment is optional"), () => t("If you make one, it's paid to OneLaser and lowers the amount financed.")], [() => t("Prices are final"), () => t("Your lease is based on the order total on our invoice.")], [() => t("After you sign"), () => t("The invoice can't change. Cancelling a shipped order means a restocking fee.")]],
+    steps: [[() => t("Apply"), () => t("Use our ClickLease link.")], [() => t("Get approved"), () => t("A OneLaser rep emails next steps.")], [() => t("Build your quote"), () => t("Pick products with your rep.")], [() => t("Sign"), () => t("ClickLease sends the contract.")], [() => t("Final review"), () => t("ClickLease reviews your documents.")], [() => t("We ship"), () => t("Once funds are released.")]],
   },
 };
-
 const FAQ = [
-  ["OneLaser Subsidy Loan", [
-    ["What happens if my credit doesn't meet the requirements?", "The interest rate may be higher. The final interest rate is set by the third-party lender based on your credit profile and other factors."],
-    ["Is there a minimum purchase amount for the interest rate subsidy?", "Yes. The minimum equipment purchase is $5,000. For purchases above $10,000 you can receive the maximum 7% interest subsidy."],
-    ["Can I apply if I'm a new business?", "Yes. The program is open to businesses of all sizes, including new businesses. Approval depends on your business's creditworthiness and other factors."],
-    ["Can I pay off my loan early?", "Yes. A small prepayment fee (typically 3%) may apply, depending on the lender's terms."],
-  ]],
-  ["ClickLease", [
-    ["What is ClickLease?", "A lease-to-own option offered by OneLaser. You can order machines and laser accessories and pay monthly."],
-    ["How does the process work?", "You apply and get approved by ClickLease. OneLaser creates an invoice with the order total and items; ClickLease uses it to generate your contract. Once you sign, ClickLease pays OneLaser directly and we ship your order."],
-    ["How do I qualify?", "Apply directly on the ClickLease website. Approval decisions are made solely by ClickLease; if you are declined, please contact ClickLease directly."],
-    ["How much would my monthly payment be?", "ClickLease calculates it from an invoice from OneLaser that shows your order total."],
-    ["How much do I pay upfront?", "Down payments are optional and paid to OneLaser. OneLaser then invoices ClickLease for the remaining balance, and your monthly payment is based on that balance."],
-    ["Can I negotiate prices or change my order?", "No. Website prices are final and the lease is based on the order total. Once a contract is signed, the invoice cannot be updated."],
-    ["My order shipped. How do I cancel it?", "A restocking fee is deducted from the refund issued to ClickLease. The refund is processed once all items are back in the warehouse."],
-  ]],
+  [() => t("How fast is Shop Pay approval?"), () => t("Instant. When you choose Shop Pay Installments at checkout, you see your approval decision and available plans right away, and your order is placed immediately.")],
+  [() => t("Who qualifies for the OneLaser interest subsidy?"), () => t("Businesses whose order includes more than $10,000 of OneLaser-brand laser machines, financed through the OneLaser Subsidy Loan. Accessories, materials, software, third-party products, shipping and tax do not count toward the $10,000. OneLaser covers up to 5% of the interest rate set by the lender; the exact amount depends on your approved rate and order.")],
+  [() => t("What if my credit isn't perfect?"), () => t("You still have options. ClickLease works with imperfect credit, and approval takes minutes. With other lenders your rate may be higher; the final rate is set by the lender based on your credit profile.")],
+  [() => t("Can a new business apply for the OneLaser Subsidy Loan?"), () => t("Yes. Businesses of all sizes can apply, including new ones. Approval depends on creditworthiness and other factors.")],
+  [() => t("How does ClickLease work?"), () => t("You apply and get approved by ClickLease. We create an invoice for your order, ClickLease turns it into a contract for you to sign, then pays OneLaser directly and we ship your order.")],
+  [() => t("How much would my ClickLease payment be?"), () => t("ClickLease calculates it from your OneLaser invoice. Optional down payments are paid to OneLaser first and reduce the financed balance.")],
+  [() => t("When should I contact ClickLease directly?"), () => t("For questions about your monthly payment, lease extensions, documentation fees, ownership, or portal issues like ID upload or bank verification.")],
+  [() => t("I'm still not sure which option to pick."), () => t("Email sales@1laser.com with the machine you're considering and your budget. Our team will recommend the best option and send you a quote.")],
 ];
+export const LOAN_STEPS = DETAIL.loan.steps;
 
-function Estimator({ amount, setAmount, handle, setHandle, startTerm = 36 }) {
-  const [term, setTerm] = useState(startTerm);
-  const [apr, setApr] = useState(15);
-  const pay = monthly(amount, apr, term);
-  const total = pay * term;
-  const p = byHandle[handle];
+const say = (x) => (typeof x === "function" ? x() : x);
+/** The way into an option: our machines for Shop Pay, the lender's or our own form for the others. */
+const Go = ({ id, className, children }) => (id === "shop" ? <Link to={SHOP_ALL} className={className}>{children}</Link> : <Link href={APPLY[id]} className={className}>{children}{id !== "loan" && <External />}</Link>);
+
+export default function Finance() {
+  const [tab, setTab] = useState("loan");
+  const [jump, setJump] = useState(0);
+  const how = (id) => { setTab(id); setJump((n) => n + 1); };
+  // once the chosen option is drawn: a scroll started in the click itself was cut short by the drawing
+  useEffect(() => { if (jump) document.getElementById("how")?.scrollIntoView({ behavior: "smooth", block: "start" }); }, [jump]);
   return (
-    <div className="fi-calc" id="estimate">
-      <div className="fi-calc-head">
-        <p className="fi-kicker">{t("Payment estimator")}</p>
-        <div className="fi-calc-pick">
-          {p && <img src={img(frontImg(p), 300)} alt="" />}
-          <label>
-            <span>{t("Machine")}</span>
-            <select value={handle} onChange={(e) => { setHandle(e.target.value); if (byHandle[e.target.value]) setAmount(byHandle[e.target.value].price); }}>
-              {MACHINES.map((m) => <option key={m.handle} value={m.handle}>{m.name} · {money(m.price)}</option>)}
-              <option value="custom">{t("Other amount")}</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div className="fi-calc-body">
-        <label className="fi-amount">
-          <span>{t("Amount to finance")}</span>
-          <span className="fi-amount-in"><em>$</em><input type="number" inputMode="numeric" min="500" step="100" value={Math.round(amount)} onChange={(e) => { setAmount(Math.max(0, Number(e.target.value) || 0)); setHandle("custom"); }} /></span>
-        </label>
-        <div className="fi-row">
-          <span>{t("Term")}</span>
-          <div className="fi-seg">{TERMS.map((n) => <button key={n} type="button" className={n === term ? "on" : ""} aria-pressed={n === term} onClick={() => setTerm(n)}>{tf("{n} months", { n })}</button>)}</div>
-        </div>
-        <label className="fi-row">
-          <span>{t("APR")} <b>{apr}%</b></span>
-          <input type="range" min="0" max="36" step="1" value={apr} onChange={(e) => setApr(Number(e.target.value))} style={{ "--v": `${(apr / 36) * 100}%` }} />
-          <small className="fi-scale"><span>0%</span><span>{t("Rates on this page range from 0% to 36%")}</span><span>36%</span></small>
-        </label>
-        <div className="fi-result" aria-live="polite">
-          <div><small>{t("Estimated monthly payment")}</small><b>{money(Math.round(pay))}<em>/{t("mo")}</em></b></div>
-          <div><small>{tf("Total over {n} months", { n: term })}</small><span>{money(Math.round(total))}</span></div>
-        </div>
-        <p className="fi-fine">{t("Estimate only, not an offer of credit. Your actual rate, term and payment are set by the lender after you apply.")}</p>
-      </div>
-    </div>
-  );
-}
-
-/** One quiz question. Top-level (not inside Finance) so its buttons keep keyboard focus when an answer is picked. */
-function Q({ k, label, opts, ans, setAns }) {
-  return (
-    <div className="fi-q">
-      <span>{t(label)}</span>
-      <div className="fi-seg">{opts.map(([v, l]) => <button key={v} type="button" className={ans[k] === v ? "on" : ""} aria-pressed={ans[k] === v} onClick={() => setAns((a) => ({ ...a, [k]: v }))}>{t(l)}</button>)}</div>
-    </div>
-  );
-}
-
-export default function Finance({ query }) {
-  useEffect(() => { document.title = "Financing | OneLaser"; return () => { document.title = "OneLaser Store — Redesign Draft"; }; }, []);
-  const start = byHandle[query?.get("p")] ? query.get("p") : "hydra-9-gen-2-70w-rf-co2-dual-laser-machine";
-  // ?amount= (from the cart or a finder pick) starts the estimate on that exact amount
-  const asked = Number(query?.get("amount"));
-  const given = Number.isFinite(asked) && asked > 0 && asked < 1e7 ? asked : 0;
-  const askedTerm = [12, 24, 36, 48, 60].includes(Number(query?.get("n"))) ? Number(query.get("n")) : 36;
-  const [handle, setHandle] = useState(given ? "custom" : start);
-  const [amount, setAmount] = useState(given || byHandle[start]?.price || 9999);
-  const [ans, setAns] = useState({ buyer: "business", credit: "good", years: "est" });
-  const fit = useMemo(() => fitFor(ans, amount), [ans, amount]);
-  const [tab, setTab] = useState("subsidy");
-  const best = OPTIONS.filter((o) => fit[o.id][0]);
-  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  const showDetails = (id) => { setTab(id); go("how"); };
-  const d = DETAILS[tab];
-  const cur = OPTIONS.find((o) => o.id === tab);
-
-  return (
-    <div className="fi">
-      <section className="fi-hero">
-        <div className="fi-wrap fi-hero-grid">
-          <div className="fi-intro">
-            <p className="fi-kicker">{t("Financing")}</p>
-            <h1>{t("Get the machine now. Pay for it as it pays you back.")}</h1>
-            <p className="fi-sub">{t("Four ways to spread the cost, from $0-down business loans to installments at checkout.")}</p>
-            <ul className="fi-points">
-              <li><b>$0</b><span>{t("down payment options")}</span></li>
-              <li><b>{t("Minutes")}</b><span>{t("to a decision with ClickLease")}</span></li>
-              <li><b>{tf("{n} months", { n: 60 })}</b><span>{t("longest loan term")}</span></li>
-            </ul>
-            <div className="fi-cta">
-              <button type="button" className="fi-btn" onClick={() => go("options")}>{t("Find my option")}<Icon name="arrow" size={18} /></button>
-              <Link to="/pages/sales-consultation" className="fi-btn ghost"><Icon name="calendar" size={18} />{t("Talk it through on a free call")}</Link>
-            </div>
-            <div className="fi-partners">
-              <small>{t("Financing partners")}</small>
-              <span>{OPTIONS.map((o) => <img key={o.id} src={img(o.logo, 300)} alt={o.name} />)}</span>
-            </div>
-          </div>
-          <Estimator amount={amount} setAmount={setAmount} handle={handle} setHandle={setHandle} startTerm={askedTerm} />
+    <div className="sup inf">
+      <section className="sup-hero">
+        <div className="container">
+          <Crumb here={t("Financing")} />
+          <h1>{t("Easy financing for every OneLaser machine")}</h1>
+          <p className="sup-lead">{t("Get your laser now and pay over time. Pick the option that fits you below. Shop Pay and ClickLease can approve you in minutes.")}</p>
+          <ul className="fin-checks">{CHECKS.map((c, i) => <li key={i}><Icon name="check" size={16} />{c()}</li>)}</ul>
         </div>
       </section>
 
-      <section className="fi-sec" id="options">
-        <div className="fi-wrap">
-          <p className="fi-kicker">{t("Choose your option")}</p>
-          <h2 className="fi-h2">{t("Three questions, and we'll show what fits.")}</h2>
-          <div className="fi-quiz">
-            <Q ans={ans} setAns={setAns} k="buyer" label="Buying as" opts={[["business", "A business"], ["personal", "An individual"]]} />
-            {ans.buyer === "business" && <Q ans={ans} setAns={setAns} k="credit" label="Credit score" opts={[["good", "600 or higher"], ["building", "Under 600 or not sure"]]} />}
-            {ans.buyer === "business" && <Q ans={ans} setAns={setAns} k="years" label="Time in business" opts={[["est", "2 years or more"], ["new", "Under 2 years"]]} />}
-            <p className="fi-quiz-amt">{t("Amount")}: <b>{money(Math.round(amount))}</b> <button type="button" onClick={() => go("estimate")}>{t("Change")}</button></p>
-          </div>
-          <p className="fi-match" aria-live="polite"><Icon name="check" size={18} />{best.length} {t(best.length === 1 ? "option fits your answers" : "options fit your answers")}</p>
-          <ul className="fi-cards">
-            {OPTIONS.map((o) => {
-              const [ok, why] = fit[o.id];
-              return (
-                <li key={o.id} className={ok ? "fit" : "nofit"}>
-                  <span className={`fi-badge${ok ? "" : " off"}`}>{ok ? <Icon name="check" size={14} /> : null}{t(why)}</span>
-                  <div className="fi-logo"><img src={img(o.logo, 400)} alt="" loading="lazy" /></div>
-                  <h3>{t(o.name)}</h3>
-                  <p className="fi-for">{t(o.for)}</p>
-                  <p className="fi-pitch">{t(o.pitch)}</p>
-                  <dl>{o.facts.map(([v, l]) => <div key={l}><dt>{t(v)}</dt><dd>{t(l)}</dd></div>)}</dl>
-                  <div className="fi-card-btns">
-                    {o.apply ? <Link href={o.apply} className="fi-btn sm">{t(o.applyLabel)}</Link> : <Link to="/collections/machines" className="fi-btn sm">{t("Shop machines")}</Link>}
-                    <button type="button" className="fi-more" onClick={() => showDetails(o.id)}>{t("How it works")} ↓</button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      <section className="fi-sec soft" id="how">
-        <div className="fi-wrap">
-          <p className="fi-kicker">{t("How each option works")}</p>
-          <div className="fi-tabs" role="tablist">
-            {OPTIONS.map((o) => <button key={o.id} type="button" role="tab" aria-selected={tab === o.id} className={tab === o.id ? "on" : ""} onClick={() => setTab(o.id)}>{t(o.name)}</button>)}
-          </div>
-          <div className="fi-panel" role="tabpanel">
-            <div className="fi-panel-head">
-              <div><h3>{t(cur.name)}</h3><p>{t(d.lede)}</p></div>
-              {cur.apply ? <Link href={cur.apply} className="fi-btn">{t(cur.applyLabel)}<Icon name="arrow" size={18} /></Link> : <Link to="/collections/machines" className="fi-btn">{t("Shop machines")}<Icon name="arrow" size={18} /></Link>}
+      <section className="container fin-options" aria-label={t("Compare all four options")}>
+        {OPTIONS.map((o) => (
+          <article key={o.id} className={o.best ? "best" : ""}>
+            <p className="fin-for">{o.best ? t("Recommended") : t("Best for")}</p>
+            <h2>{o.who()}</h2>
+            <Logo id={o.id} />
+            <p className="fin-big">{o.big()}</p>
+            <p>{o.text()}</p>
+            {o.fine && <p className="sup-fine">{o.fine()}</p>}
+            <div className="fin-go">
+              <Go id={o.id} className={`ih-btn ${o.best ? "dark inf-red" : "dark"}`}>{o.go()}</Go>
+              <button type="button" onClick={() => how(o.id)}>{t("How it works")}<Icon name="chevron" size={14} /></button>
             </div>
-            {d.points && <ul className="fi-points-grid">{d.points.map(([h, p]) => <li key={h}><h4>{t(h)}</h4><p>{t(p)}</p></li>)}</ul>}
-            {d.steps && <ol className="fi-steps">{d.steps.map(([h, p], n) => <li key={h}><span>{n + 1}</span><h4>{t(h)}</h4><p>{t(p)}</p></li>)}</ol>}
-            {d.links && <p className="fi-links">{d.links.map(([l, u]) => <Link key={l} href={u}>{t(l)} ↗</Link>)}</p>}
-          </div>
-        </div>
+          </article>
+        ))}
       </section>
 
-      <section className="fi-sec">
-        <div className="fi-wrap fi-faq">
-          <div>
-            <p className="fi-kicker">{t("Questions")}</p>
-            <h2 className="fi-h2">{t("Financing, answered.")}</h2>
-            <p className="fi-lede">{t("Still unsure? Our team can walk you through the options and prepare the quote a lender needs.")}</p>
-            <Link to="/pages/sales-consultation" className="fi-btn"><Icon name="calendar" size={18} />{t("Book a free call")}</Link>
-          </div>
-          <div>
-            {FAQ.map(([group, items]) => (
-              <div key={group} className="fi-faq-group">
-                <h3>{t(group)}</h3>
-                {items.map(([q, a]) => (
-                  <details key={q}>
-                    <summary>{t(q)}<Icon name="plus" size={18} /></summary>
-                    <p>{t(a)}</p>
-                  </details>
-                ))}
+      <section className="container sup-sec" aria-labelledby="fin-monthly">
+        <Kicker>{t("More affordable than you think")}</Kicker>
+        <h2 id="fin-monthly" className="sup-h2">{t("What your monthly payment could look like")}</h2>
+        <ul className="fin-monthly">{MONTHLY.map(([what, sum, text], i) => (
+          <li key={i}><h3>{what()}</h3><p className="fin-sum">{sum}<small>{t("/mo")}</small></p><p>{text()}</p></li>
+        ))}</ul>
+        <ol className="sup-steps">{STEPS.map(([title, text], i) => (
+          <li key={i}><span className="sup-step-no" aria-hidden="true">{i + 1}</span><h3>{title()}</h3><p>{text()}</p></li>
+        ))}</ol>
+        <p className="inf-fine">{t("Payment examples are for illustration only. Your actual APR, term and payment are set by the lender after approval. OneLaser loan examples assume a 12% lender APR reduced by OneLaser's 5% subsidy and don't reflect the 3-month payment-free period.")}</p>
+      </section>
+
+      <section className="container sup-sec" id="compare" aria-labelledby="fin-compare">
+        <Kicker>{t("Side by side")}</Kicker>
+        <h2 id="fin-compare" className="sup-h2">{t("Compare all four options")}</h2>
+        <table className="fin-table">
+          <thead><tr><th scope="col">{t("Option")}</th>{COLS.map((c, i) => <th key={i} scope="col">{c()}</th>)}<th /></tr></thead>
+          <tbody>{ROWS.map(([id, name, cells]) => (
+            <tr key={id}>
+              <th scope="row"><Logo id={id} /><span>{name()}</span></th>
+              {cells.map((c, i) => <td key={i} data-col={COLS[i]()}>{say(c)}</td>)}
+              <td className="fin-table-go"><Go id={id} className="ih-btn line">{id === "shop" ? t("Shop now") : t("Apply")}</Go></td>
+            </tr>
+          ))}</tbody>
+        </table>
+        <p className="inf-fine">{t("All financing is subject to credit approval by the lender. Rates and terms vary by credit profile and purchase amount.")}</p>
+      </section>
+
+      <section className="container sup-sec fin-how" id="how" aria-labelledby="fin-how">
+        <Kicker>{t("Step by step")}</Kicker>
+        <h2 id="fin-how" className="sup-h2">{t("How each option works")}</h2>
+        <div className="ih-tabs" role="tablist" aria-labelledby="fin-how">{Object.entries(DETAIL).map(([id, d]) => (
+          <button key={id} type="button" role="tab" id={`fin-tab-${id}`} aria-controls={`fin-panel-${id}`} aria-selected={tab === id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>{d.tab()}</button>
+        ))}</div>
+        {Object.entries(DETAIL).map(([id, d]) => (
+          <div key={id} role="tabpanel" id={`fin-panel-${id}`} aria-labelledby={`fin-tab-${id}`} hidden={tab !== id} className="fin-panel">
+            <div className="fin-panel-top">
+              <div>
+                <Logo id={id} />
+                <h3>{d.title()}</h3>
+                {d.text.map((x, i) => <p key={i}>{x()}</p>)}
+                {d.more && <p><b>{d.more[0]()}</b> {d.more[1]()}</p>}
+                <Go id={id} className="ih-btn dark">{d.go()}</Go>
+                {d.fine && <p className="inf-fine">{d.fine()}</p>}
+                {d.links && <p className="fin-links">{d.links.map(([label, href]) => <Link key={href} href={href}>{label()}</Link>)}</p>}
               </div>
-            ))}
+              <ul>{d.facts.map(([b, x], i) => <li key={i}><b>{b()}</b><span>{x()}</span></li>)}</ul>
+            </div>
+            {d.steps && <ol className="fin-steps">{d.steps.map(([b, x], i) => <li key={i}><span className="sup-step-no" aria-hidden="true">{i + 1}</span><b>{b()}</b><span>{x()}</span></li>)}</ol>}
+            {d.end && <p className="inf-fine">{d.end()}</p>}
           </div>
-        </div>
+        ))}
       </section>
 
-      <section className="fi-end">
-        <div className="fi-wrap">
+      <Faq id="fin-faq" kicker={t("FAQ")} title={t("Common questions")} items={FAQ} />
+
+      <section className="container sup-sec">
+        <div className="sup-band">
           <div>
-            <h2>{t("Not sure which option is right?")}</h2>
-            <p>{t("Tell us what you want to buy. We'll help you compare options and prepare the quote for your lender.")}</p>
+            <h2>{t("Not sure which option to choose?")}</h2>
+            <p>{t("Email our sales team with the machine you're looking at. We'll recommend the right financing option and send you a quote.")}</p>
           </div>
-          <div className="fi-end-btns">
-            <Link to="/pages/sales-consultation" className="fi-btn light"><Icon name="calendar" size={18} />{t("Book a free call")}</Link>
-            <Link href="https://www.1laser.com/pages/contact-us" className="fi-btn ghost-light">{t("Contact our team")}</Link>
+          <div className="sup-cta">
+            <a className="ih-btn dark inf-red" href={`mailto:${MAIL.sales}?subject=Financing%20question`}>{t("Email")} {MAIL.sales}</a>
+            <a className="ih-btn ghost" href={PHONE.href}>{t("Call")} {PHONE.text}</a>
           </div>
         </div>
       </section>

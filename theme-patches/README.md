@@ -86,3 +86,11 @@ them again without re-reading the draft theme first, since someone may have chan
   - Pictures added to Shopify Files: `files/hydra-gen2-fiber-large-metal.jpg` (frame of the team's fiber video) and
     `files/hydra-gen2-all-materials-card.jpg` (part of the all-materials banner).
   - Guarded by `scripts/check-pdp.mjs` (part of `npm run theme`).
+- 2026-12-20 the old pages behind the menu and footer, in the home page's look ("剩下 14 个旧页面也都做成新版").
+  - Policies and terms: `ol-shipping-policy.liquid` (the team's script that puts heading, contents list and numbers around a
+    policy's text) keeps its work and class names; its styles are `src/shopify/doc.css` now, loaded in the head by
+    `os26-chrome`, which also brings it to the SMS terms, giveaway terms and privacy choices. `layout/theme.liquid` is untouched.
+  - Help Center: the `kb-` sections and their script are the team's, untouched; only `assets/kb-help-center.css` is ours
+    (`src/shopify/kb.css`), so the hub, the lists and every article changed at once.
+  - The files as they were are in `before/`. Financing, payment methods, about us and the credit application are new
+    templates (`page.os26-*.json`). Guarded by `scripts/check-old-pages.mjs`.

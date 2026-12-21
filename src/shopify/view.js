@@ -45,6 +45,10 @@ export const PAGE_VIEW = {
   "/pages/testimonials": "os26-stories",
   "/pages/onelaser-rewards": "os26-rewards",
   "/pages/partners": "os26-partners",
+  "/pages/financing": "os26-financing",
+  "/pages/payment-methods": "os26-payment",
+  "/pages/about-us": "os26-about",
+  "/pages/onelaser-loan-form": "os26-loan",
 };
 
 /* Which view a link gets while a preview of the new design runs ("os26"): the new home, listings and pages get "os26";

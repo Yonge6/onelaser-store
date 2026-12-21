@@ -4,14 +4,15 @@
 .sup-hero { background: var(--page); padding: 48px 0; }
 .sup-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; }
 .sup-crumb a:hover { color: var(--title); text-decoration: underline; }
-.sup-hero h1 { font-size: 40px; line-height: 48px; font-weight: 700; color: var(--title); }
+.sup > .container, .sup-hero > .container, .ab-band > .container { max-width: 1440px; padding-left: 64px; padding-right: 64px; }
+.sup-hero h1 { font-size: 40px; line-height: 48px; font-weight: 600; color: #262629; }
 .sup-lead { margin-top: 16px; font-size: 18px; line-height: 26px; color: var(--muted); max-width: 34em; }
 .sup-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
 .sup-cta .btn-primary, .sup-cta .btn-soft { gap: 8px; font-size: 16px; line-height: 24px; height: 48px; }
 .sup-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
 /* ".sup" in front: these also carry "container", whose own padding must not win */
 .sup .sup-sec { padding-top: 64px; }
-.sup-h2 { font-size: 32px; line-height: 40px; font-weight: 700; color: var(--title); }
+.sup-h2 { font-size: 40px; line-height: 48px; font-weight: 600; color: #262629; }
 .sup-sub { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--muted); max-width: 44em; }
 .sup-go { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--accent-ink); }
 .sup-go:hover { text-decoration: underline; }
@@ -30,7 +31,7 @@
 .sup-contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .sup .sup-contact-grid { padding-top: 64px; }
 .sup-form { padding: 32px; border-radius: 24px; background: var(--page); scroll-margin-top: 140px; }
-.sup-form h2, .sup-more h2 { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--title); }
+.sup-form h2, .sup-more h2 { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
 .sup-form-sub { margin-top: 8px; font-size: 16px; line-height: 24px; color: var(--muted); }
 .sup-lock { min-width: 0; margin: 0; padding: 0; border: 0; }
 .sup-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
@@ -101,7 +102,7 @@
 .sup-video-first h2 { font-size: 18px; line-height: 26px; }
 .sup-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .sup-duo article { display: grid; gap: 8px; justify-items: start; align-content: start; padding: 32px; border-radius: 24px; background: var(--page); }
-.sup-duo h2 { margin-top: 8px; font-size: 24px; line-height: 32px; font-weight: 700; color: var(--title); }
+.sup-duo h2 { margin-top: 8px; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
 .sup-duo p { font-size: 16px; line-height: 24px; color: var(--muted); }
 .sup-duo .sup-go { margin-top: 8px; }
 .sup-duo-ico { background: #fff; }
@@ -139,6 +140,7 @@
   .sup-hero-split { gap: 32px; }
   .sup-contact-grid { gap: 32px; }
   .sup-videos-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sup > .container, .sup-hero > .container, .ab-band > .container { padding-left: 40px; padding-right: 40px; }
   .cm-owners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cm-wall { height: 440px; }
   .sup-ways li { grid-template-columns: minmax(0, 1fr); }
@@ -146,6 +148,7 @@
 }
 @media (max-width: 860px) {
   .sup { padding-bottom: 56px; }
+  .sup > .container, .sup-hero > .container, .ab-band > .container { padding-left: 24px; padding-right: 24px; }
   .sup-hero { padding: 24px 0 32px; }
   .sup-hero h1 { font-size: 32px; line-height: 40px; }
   .sup-lead { font-size: 16px; line-height: 24px; }
@@ -198,7 +201,7 @@
 .sup-steps h3 { margin-top: 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
 .sup-steps p { font-size: 16px; line-height: 24px; color: var(--muted); }
 .sup-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 40px; border-radius: 24px; background: #111214; color: #fff; }
-.sup-band h2 { font-size: 32px; line-height: 40px; font-weight: 700; color: #fff; }
+.sup-band h2 { font-size: 32px; line-height: 40px; font-weight: 600; color: #fff; }
 .sup-band p { margin-top: 8px; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, 0.72); }
 .sup-band .sup-cta { margin-top: 0; }
 .sup-band .sup-go { color: #fff; }

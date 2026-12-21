@@ -1,6 +1,10 @@
 {
  "_why": "Strings that read the same in every language: brand and product names, people, U.S. states, units and sizes, document titles, verbatim review quotes and video titles. Everything else needs a translation in src/locales. \"ids\" are internal keys in [label, id] pairs that look like words but are never shown. Review quotes stay word for word in English, as on the rest of the site.",
  "text": [
+  "Diners Club",
+  "Meta Pay",
+  "OneLaser Business Financing Services",
+  "First Citizens Bank Equipment Finance",
   "Visa",
   "Mastercard",
   "Amex",
@@ -114,6 +118,9 @@
   "Amazon Pay"
  ],
  "markup": [
+  "alt=\"Venmo\"",
+  "alt=\"Shop Pay\"",
+  "alt=\"Clicklease\"",
   "alt=\"OneLaser\"",
   "sales@1laser.com",
   "© 2026, OneLaser",

@@ -8,6 +8,8 @@
   (balance, rewards, check-in) and nothing of the new page, so snippets/os26-data.liquid does not hand it to the script. The page drawn ahead of time
   (snippets/os26-pre-…, written by the build) already holds every phone number, mailbox, picture and link, so it reads
   and works before the script starts, and without it. Change the content in the repository (src/data/supportPages.js).
+  Financing, payment methods, about us and the credit application ("os26-financing", "os26-payment", "os26-about", "os26-loan":
+  src/pages/Finance.jsx, Payment.jsx, About.jsx, LoanForm.jsx) work the same way; the form and the blog posts are printed below.
   Any other page given one of these templates shows its own text.
 {% endcomment %}
 <div id="os26-page">
@@ -16,6 +18,10 @@
     {%- when 'os26-community' -%}{% render 'os26-pre-community' %}
     {%- when 'os26-stories' -%}{% render 'os26-pre-stories' %}
     {%- when 'os26-partners' -%}{% render 'os26-pre-partners' %}
+    {%- when 'os26-financing' -%}{% render 'os26-pre-financing' %}
+    {%- when 'os26-payment' -%}{% render 'os26-pre-payment' %}
+    {%- when 'os26-about' -%}{% render 'os26-pre-about' %}
+    {%- when 'os26-loan' -%}{% render 'os26-pre-loan' %}
     {%- when 'os26-rewards' -%}
       {%- unless customer -%}{% render 'os26-pre-rewards' %}{%- endunless -%}
     {%- else -%}<section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
@@ -23,6 +29,18 @@
 </div>
 {%- comment -%} outside #os26-page: the page script replaces what is inside it {%- endcomment -%}
 {%- if template.suffix == 'os26-rewards' -%}{%- unless customer -%}<style>.tt_os26-rewards #MainContent > .shopify-section ~ .shopify-section { display: none; }</style>{%- endunless -%}{%- endif -%}
+{%- if template.suffix == 'os26-loan' -%}
+  {%- comment -%} the team's credit application (Pipedrive), as on the old template page.ascentium-loan-form {%- endcomment -%}
+  <div class="os26-loan-form"><div class="pipedriveWebForms" data-pd-webforms="https://webforms.pipedrive.com/f/6iAxyQ7GB3VJLElC2FfvUZv7LRTMBnbZDGrHLXOd9sxboZaQDBDBaDhmleZzuUiXp9"><script src="https://webforms.pipedrive.com/f/loader"></script></div></div>
+{%- endif -%}
+{%- if template.suffix == 'os26-about' -%}
+  {%- capture ab_topics -%}{%- render 'os26-blog-topics', mode: 'list' -%}{%- endcapture -%}
+  <section class="ab-blog ob" aria-labelledby="ab-blog">
+    <h2 id="ab-blog">Blogs</h2>
+    <div class="ab-blog-grid">{%- for a in blogs['topic'].articles limit: 3 -%}{%- render 'os26-blog-card', article: a, topics: ab_topics -%}{%- endfor -%}</div>
+    <a class="ih-btn line ab-blog-all" href="/blogs/topic">View all</a>
+  </section>
+{%- endif -%}
 {% schema %}
 { "name": "OS26 support page", "settings": [] }
 {% endschema %}

@@ -14,6 +14,8 @@
 
   @param {string} part - 'head', 'header', 'footer' or 'layer'
 {% enddoc %}
+{%- comment -%} text pages the layout does not hand to snippets/ol-shipping-policy.liquid itself {%- endcomment -%}
+{%- assign os26_doc_pages = 'sms-terms,onelaser-giveaway-general-terms-conditions,data-sharing-opt-out' | split: ',' -%}
 {%- case part -%}
   {%- when 'head' -%}
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
@@ -33,6 +35,10 @@
       body.xmas26 .shopify-section:has(> .snav){top:64px}
       @media (max-width:860px){body.xmas26 .shopify-section:has(> .snav){top:49px}}
     </style>
+    {%- comment -%} Policies and terms (src/shopify/doc.css, snippets/ol-shipping-policy.liquid) {%- endcomment -%}
+    {%- if request.page_type == 'policy' or request.path contains '/policies/' or request.path contains '/pages/warranty-policy' or request.path contains '/pages/policies' or os26_doc_pages contains page.handle -%}
+      {{ 'os26-doc.css' | asset_url | stylesheet_tag }}
+    {%- endif -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}
       {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}
       {{ 'os26-pdp.css' | asset_url | stylesheet_tag }}
@@ -50,6 +56,7 @@
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}<div id="os26-compare"></div>{%- endif %}
     <div id="os26-footer">{%- render 'os26-pre-footer' -%}</div>
     <div id="os26-layer"></div>
+    {%- if request.page_type == 'page' and os26_doc_pages contains page.handle -%}{%- render 'ol-shipping-policy' -%}{%- endif -%}
   {%- when 'layer' -%}
     <div id="os26-layer"></div>
 {%- endcase -%}
