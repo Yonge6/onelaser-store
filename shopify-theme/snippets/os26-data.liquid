@@ -49,6 +49,9 @@
 <style>#MainContent{visibility:hidden}</style><script>location.replace({{ collection.url | append: '?view=os26-refurb' | json }})</script>
 {%- endif -%}
 {%- comment -%} Refurbished machines in the cart: "only", "mixed" with other things, or "" (kept fresh by src/shopify/cart.js) {%- endcomment -%}
+{%- comment -%} A pre-order line that still carries the app's plan, from before 2026-12-21: src/shopify/preorder.js puts the note on it instead {%- endcomment -%}
+{%- assign os26_cart_planned = false -%}
+{%- for i in cart.items -%}{%- if i.selling_plan_allocation -%}{%- assign os26_cart_planned = true -%}{%- endif -%}{%- endfor -%}
 {%- assign os26_cart_refurb = '' -%}
 {%- assign os26_cart_n = 0 -%}
 {%- for i in cart.items -%}{%- if i.product.type == 'Refurbished machine' -%}{%- assign os26_cart_n = os26_cart_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
@@ -72,7 +75,7 @@ window.__OS26__ = {
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
   currency: {{ cart.currency.iso_code | json }},
-  cart: { refurb: {{ os26_cart_refurb | json }}, count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
+  cart: { planned: {{ os26_cart_planned }}, refurb: {{ os26_cart_refurb | json }}, count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
   live: {
     {%- for os26_set in os26_sets -%}
       {%- assign os26_pair = os26_set | split: ':' -%}

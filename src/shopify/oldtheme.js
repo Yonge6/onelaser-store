@@ -94,6 +94,12 @@ export function bridgeOldTheme(refresh, addToCart) {
   drawerExtras(addToCart, fillNow);
 }
 
+/** The drawer with the cart as it is now, not opened by it. */
+export async function refillDrawer() {
+  const d = drawer(), sections = d && (await askSections());
+  if (sections) fillQuietly(d, sections);
+}
+
 async function askSections() {
   try {
     const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });

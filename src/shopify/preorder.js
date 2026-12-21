@@ -91,6 +91,28 @@ export function guardPreorders() {
   };
 }
 
+/** A cart filled before 12-21 holds its pre-orders with the app's plan, and so without express buttons (the user,
+    12-21: "4个快速结算按钮不见了"). Each such line is changed once, as the page loads: the same item, quantity and price,
+    the note in place of the plan. Another kind of plan (a subscription) is left alone. Resolves true when a line changed. */
+export async function noteOldPreorders(ask = (url, o) => window.fetch(url, o)) {
+  const root = window.Shopify?.routes?.root || "/";
+  const json = { "Content-Type": "application/json", Accept: "application/json" };
+  let changed = false;
+  try {
+    const r = await ask(`${root}cart.js`, { headers: json, cache: "no-store" });
+    if (!r.ok) return false;
+    for (const item of (await r.json()).items || []) {
+      const words = item.selling_plan_allocation?.selling_plan?.description || "";
+      if (!/"displayCondition":/.test(words)) continue; // syncX writes this on its pre-order plans
+      const note = /"deliveryMessage":"([^"\\]+)"/.exec(words)?.[1] || "Yes";
+      const a = await ask(`${root}cart/change.js`, { method: "POST", headers: json, body: JSON.stringify({ id: item.key, quantity: item.quantity, selling_plan: null, properties: { ...item.properties, [NOTE]: note } }) });
+      if (!a.ok) return changed; // the line stays as it was; checkout works with it
+      changed = true;
+    }
+  } catch { /* no answer: the cart is as it was, or the next page looks again */ }
+  return changed;
+}
+
 /** The pre-order button (syncX app) submits the product form itself. "Frequently bought together" (Selleasy app) puts
     the ticked items in the cart only when the theme's own add button is clicked, so with a pre-order they were left out
     (the user, 12-21). The pre-order button now clicks the theme's button: Selleasy adds what is ticked, then the machine

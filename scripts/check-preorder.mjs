@@ -18,7 +18,7 @@ const yes = () => new Response("{}", { status: 200 });
 let answers = [], sent = 0, body = null;
 globalThis.document = { querySelectorAll: () => [], querySelector: () => null, getElementById: () => null, documentElement: {} };
 globalThis.window = { location: { pathname: "/collections/x" }, __OS26__: { live: { m: { v: [[11, "Pro", 1, 0, true, "Ships within 30 business days"], [12, "Hybrid", 1, 0, true]] } } }, fetch: async (u, o) => { sent += 1; body = o.body; return answers.length > 1 ? answers.shift() : answers[0].clone(); } };
-const { guardPreorders, noteOf, preorderWithExtras } = await import(pathToFileURL(out).href);
+const { guardPreorders, noteOf, noteOldPreorders, preorderWithExtras } = await import(pathToFileURL(out).href);
 guardPreorders();
 const fails = [];
 const is = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
@@ -64,6 +64,18 @@ if (!/addEventListener\("click", preorderWithExtras, true\)/.test(cart)) fails.p
 if (!/properties: \{ \[NOTE\]: noteOf\(id\) \}/.test(cart)) fails.push("cart.js: the add request must carry the option's note (noteOf)");
 if (!/inventory_quantity <= 0 and v\.selling_plan_allocations\.size > 0[^]*os26_note \| json/.test(data)) fails.push("os26-product-data.liquid must give the note of an option on pre-order");
 for (const f of ["src/shopify/cart.js", "src/shopify/pdp.js"]) if (/selling_plan:/.test(readFileSync(f, "utf8"))) fails.push(`${f}: an add must not carry a selling plan: the store then draws no express buttons`);
+// a cart from before the note: its pre-order lines are changed, nothing else in it
+{
+  const plan = (description) => ({ selling_plan_allocation: { selling_plan: { name: "x", description } } });
+  const items = [{ key: "a", quantity: 1, properties: {} }, { key: "b", quantity: 2, properties: { c: "d" }, ...plan(`{"displayCondition":"OUT_OF_STOCK","deliveryMessage":"${SHIPS}"}`) }, { key: "e", quantity: 1, ...plan("Every month") }];
+  const sentTo = [];
+  const shop = (ok) => async (url, o) => { if (/change/.test(url)) { sentTo.push(JSON.parse(o.body)); return { ok }; } return { ok: true, json: async () => ({ items }) }; };
+  is("old pre-order lines changed", await noteOldPreorders(shop(true)), true);
+  is("only those, with the same quantity", sentTo, [{ id: "b", quantity: 2, selling_plan: null, properties: { c: "d", "Pre-order": SHIPS } }]);
+  is("a refused change", await noteOldPreorders(shop(false)), false);
+  is("no answer", await noteOldPreorders(async () => { throw new Error("offline"); }), false);
+}
+if (!/cart: \{ planned: \{\{ os26_cart_planned \}\}/.test(readFileSync("shopify-theme/snippets/os26-data.liquid", "utf8")) || !/shopData\(\)\.cart\?\.planned/.test(cart) || !/Date\.now\(\) - tried > /.test(cart)) fails.push("cart.js must change old pre-order lines once (planned in os26-data.liquid, the mark os26-noted)");
 // the guard of the machine pages and the campaign page, run as it is
 {
   const guard = readFileSync("theme-patches/preorder-selling-plan-guard.liquid", "utf8");
