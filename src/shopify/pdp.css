@@ -168,7 +168,8 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-unfold:hover { border-color: var(--pdp-ink); }
 
 /* test videos and owner stories share one block */
-.os26-reel-tabs { display: flex; gap: 8px; width: min(100% - 40px, 1280px); margin: 48px auto 0; }
+/* inside the block, between its heading and its videos (src/shopify/pdp.js) */
+.os26-reel-tabs { display: flex; gap: 8px; margin: 24px 0; }
 .os26-reel-tabs button { padding: 10px 20px; border: 1px solid var(--pdp-line); border-radius: 999px; background: #fff; color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; cursor: pointer; }
 .os26-reel-tabs button[aria-selected="true"] { border-color: var(--pdp-ink); background: var(--pdp-ink); color: #fff; }
 /* the feature cards by buyer question: tabs like the video tabs, then the question's cards across the row */
@@ -194,6 +195,10 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-hl-proof[data-os26-proof-video] span { display: block; }
 .os26-hl-proof[data-os26-proof-video] b { display: inline; }
 #os26-revs, #os26-revs .irv { scroll-margin-top: 112px; }
+/* the home page's reviews, on this page's own left edge */
+#os26-revs { --edge: max(20px, calc((100% - 1280px) / 2)); }
+#os26-revs .ih-wrap { max-width: none !important; padding-inline: var(--edge) !important; }
+#os26-revs .ih-scroller { padding-inline: var(--edge) !important; scroll-padding-left: var(--edge) !important; }
 .os26-hl-proof small::before { content: "— "; }
 .os26-hl-proof[data-os26-proof-video] small::before { content: "· "; }
 #MainContent > .shopify-section.os26-reel-off { display: none !important; }
@@ -574,7 +579,11 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-answer { padding: 20px 16px 0; }
   .os26-answer-lead { font-size: 16px; line-height: 24px; }
   .os26-answer-facts li { padding: 4px 12px; font-size: 12px; line-height: 16px; }
-  .os26-reel-tabs { width: auto; margin: 32px 16px 0; }
+  .os26-reel-tabs { margin: 16px 0; }
+  /* one left edge down the whole page (the team's sections had 12, 15 and 20px); the videos are swiped, no arrows */
+  body:has(.os26-pdp) #MainContent > .shopify-section > :is([class*="slide_introduction_imgs"]:not([class*="video-modal"]), .spec-section, .one-combination-blocks), .os26-pdp > .page-width { padding-inline: 16px !important; }
+  #os26-revs { --edge: 16px; }
+  body:has(.os26-pdp) .Slide-introduction-buttons { display: none; }
   .os26-reel-tabs button { padding: 8px 16px; font-size: 14px; line-height: 20px; }
   .os26-media-zoom { right: 12px; bottom: 12px; width: 36px; height: 36px; }
   .os26-lb-stage { inset: 56px 0 72px; }

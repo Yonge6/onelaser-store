@@ -662,8 +662,16 @@
     bar.className = "os26-reel-tabs";
     bar.setAttribute("role", "tablist");
     const names = ["Tests & reviews", "Owner stories"];
-    const pick = (n) => {
+    const pick = (n, byTab) => {
+      // the tabs stand inside the block they switch, under its heading and on its colour (the user, 12-20), and stay
+      // where they are on the screen when the other block's heading is longer or shorter
+      const was = byTab && bar.getBoundingClientRect().top;
+      const held = bar.contains(document.activeElement) ? document.activeElement : null;
       reels.forEach((s, i) => s.classList.toggle("os26-reel-off", i !== n));
+      const head = reels[n].querySelector(".Slide-introduction--heading-wrapper");
+      if (head) head.after(bar); else reels[n].prepend(bar);
+      held?.focus({ preventScroll: true });
+      if (byTab) window.scrollBy({ top: bar.getBoundingClientRect().top - was, behavior: "instant" });
       [...bar.children].forEach((b, i) => b.setAttribute("aria-selected", String(i === n)));
       reels[n].querySelectorAll(".swiper, .swiper-container").forEach((s) => s.swiper?.update());
     };
@@ -672,13 +680,12 @@
       b.type = "button";
       b.setAttribute("role", "tab");
       b.textContent = label;
-      b.addEventListener("click", () => pick(i));
+      b.addEventListener("click", () => pick(i, true));
       bar.append(b);
     });
-    reels[0].before(bar);
     pick(0);
     // a link to the owner stories (#Owner-stories) opens their tab
-    const toStories = () => { if (location.hash === "#Owner-stories") { pick(1); bar.scrollIntoView({ block: "start" }); } };
+    const toStories = () => { if (location.hash === "#Owner-stories") { pick(1); reels[1].scrollIntoView({ block: "start" }); } };
     document.addEventListener("click", (e) => { if (e.target.closest('a[href="#Reviews"], [data-target="Reviews"]')) pick(0); }, true);
     window.addEventListener("hashchange", toStories);
     toStories();
