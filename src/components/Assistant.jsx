@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getLang, t, tf, tx as txNodes } from "../i18n.js";
 import { lockScroll, byHandle, frontImg, img, money as usdText, openPopup, products, useFocusTrap, isTopDialog, dialogOpen, go } from "../lib.js";
-import { SHOP, SHOP_COPY, cur } from "../shopify/shop.js";
+import { SHOP, SHOP_COPY, cur, shopData } from "../shopify/shop.js";
 import { liveChatOn, openLiveChat } from "../shopify/livechat.js";
 /* In the store every price carries the visitor's currency label, as on the cards and in the finder ("$4,499 USD"). */
 const money = (n) => (SHOP ? `${usdText(n)} ${cur()}` : usdText(n));
@@ -112,6 +112,7 @@ const WORDS = [
   [/优惠|折扣|打折|黑五|促销|oferta|descuento|rebaja|promo|réduction|soldes|angebot|rabatt|セール|割引|ブラックフライデー/i, " deal "],
   [/分期|月供|贷款|付款方式|financ|mensual|cuota|mensualité|crédit|finanzier|raten|monatlich|分割|ローン|月々/i, " monthly "],
   [/保修|质保|garant|保証/i, " warranty "],
+  [/翻新|reacondicionad|reconditionn|generalüberholt|整備済/i, " refurb "],
   [/退货|退款|devoluc|retour|rückgabe|返品/i, " return "],
   [/运费|配送|发货|物流|envío|livraison|versand|lieferung|配送|送料/i, " ship "],
   [/人工|客服|专家|电话|真人|humano|persona|experto|humain|conseiller|mensch|berater|担当者|オペレーター|電話|専門/i, " human "],
@@ -241,6 +242,10 @@ function productReply(s, p) {
 /** Preset replies. Returns { text, cards?, links?, chips? }. */
 function reply(raw, product) {
   const s = raw.toLowerCase();
+  /* Refurbished machines have their own terms: never the new machines' warranty or the 30-day returns. On their pages
+     (template os26-refurb) every such question is about them; elsewhere the question has to name them. */
+  if (has(s, ["refurb"]) || (shopData().view === "os26-refurb" && has(s, ["return", "refund", "exchange", "warranty", "guarantee"])))
+    return { text: ["Refurbished machines are final sale: they can't be returned or exchanged.", "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page."], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: [], next: ["Talk to a person"] };
   if (!product && has(s, ["need a chiller", "chiller"]) && has(s, ["need", "do i"])) return { text: "Only for Cobra and Hydra Hybrid: their glass tubes are water-cooled. XRF, VertiGo, Hydra 7 Gen2 and Hydra Pro use air-cooled RF lasers, so they need no chiller.", cards: products.filter((p) => p.category === "cooling"), src: ["Product specs"], next: ["Which accessories fit?", "Talk to a person"] };
   if (product) {
     const hit = lookup(s, quickAnswers(product).map(([q, ans]) => [q, typeof ans === "string" ? ans : { ...ans }]));

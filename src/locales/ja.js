@@ -418,6 +418,8 @@ export default {
   "More": "その他",
   "All laser machines": "すべてのレーザー加工機",
   "Refurbished": "整備済み製品",
+  "Refurbished machines are final sale: they can't be returned or exchanged.": "整備済み製品は返品・交換できません。",
+  "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "限定保証の期間は新品より短くなります。正確な期間は各製品のページをご覧ください。",
   "Help me choose": "選び方を相談する",
   "Models": "モデル",
   "Compare all machines": "すべてのマシンを比較",

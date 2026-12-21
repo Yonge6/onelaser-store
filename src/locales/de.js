@@ -418,6 +418,8 @@ export default {
   "More": "Mehr",
   "All laser machines": "Alle Lasermaschinen",
   "Refurbished": "Generalüberholt",
+  "Refurbished machines are final sale: they can't be returned or exchanged.": "Generalüberholte Maschinen sind von Rückgabe und Umtausch ausgeschlossen.",
+  "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "Ihre eingeschränkte Garantie ist kürzer als bei einer neuen Maschine. Die genaue Dauer steht auf der Seite der jeweiligen Maschine.",
   "Help me choose": "Hilf mir bei der Auswahl",
   "Models": "Modelle",
   "Compare all machines": "Alle Maschinen vergleichen",

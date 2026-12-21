@@ -40,9 +40,8 @@
       {%- endif -%}
     </div>
     <div class="rf-buy">
-      <span class="rf-tag">Refurbished</span>
       <h1>{{ rf_title | escape }}</h1>
-      {%- if rf_serial != blank -%}<p class="rf-serial">Serial #{{ rf_serial | escape }}. Only one available.</p>{%- endif -%}
+      {%- if rf_serial != blank -%}<p class="rf-serial">Serial #{{ rf_serial | escape }}{% if product.available or rf_sample %}. Only one available.{% endif %}</p>{%- endif -%}
       {%- if product.available or rf_todo != blank -%}
         <p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p>
         {%- if rf_new and rf_new.price > 0 -%}

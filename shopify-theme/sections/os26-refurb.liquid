@@ -34,7 +34,7 @@
       {%- assign s = block.settings -%}
       {%- assign rf_n = rf_n | plus: 1 -%}
       <li class="rf-card" {{ block.shopify_attributes }}>
-        <a href="{{ s.link | default: '#' }}">
+        <a{% if s.link != blank %} href="{{ s.link }}"{% endif %}>
           <span class="rf-pic">{%- if s.picture != blank -%}<img src="{{ s.picture | escape }}" alt="" loading="lazy">{%- endif -%}<em class="rf-sample">Sample</em></span>
           <span class="rf-tag">{{ s.condition | escape }}</span>
           <h2>{{ s.name | escape }}</h2>

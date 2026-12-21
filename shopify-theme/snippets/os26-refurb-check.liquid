@@ -23,7 +23,7 @@
 {%- if rf.condition.value == blank -%},condition{%- endif -%}
 {%- if rf.work_done.value == blank -%},what was repaired{%- endif -%}
 {%- if rf.included.value == blank -%},what is included{%- endif -%}
-{%- if rf.warranty_days.value == blank -%},warranty length{%- endif -%}
+{%- assign rf_days = rf.warranty_days.value | default: 0 | plus: 0 -%}{%- if rf_days < 1 -%},warranty length{%- endif -%}
 {%- unless rf_real -%},a photo of this very machine as the first picture{%- endunless -%}
 {%- if p.variants.size > 1 -%},one option only{%- endif -%}
 {%- if rf_v.inventory_management == blank or rf_v.inventory_policy == 'continue' or rf_v.inventory_quantity > 1 -%},stock of exactly 1 without overselling{%- endif -%}

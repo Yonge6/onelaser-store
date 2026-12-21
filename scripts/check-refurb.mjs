@@ -13,6 +13,12 @@ need(/if rf_todo != blank -%}\s*\{%- continue/.test(list) && /unless p\.availabl
 need(/if rf_n == 0 and rf_draft/.test(list) && /if theme\.role != 'main' -%}\{%- assign rf_draft = true/.test(list), "os26-refurb: sample machines may be printed only when theme.role is not 'main'");
 need(/if theme\.role != 'main' and product\.type != 'Refurbished machine'[^%]*-%}\s*\{%- assign rf_sample = section/.test(item), "os26-refurb-item: the sample may be shown only when theme.role is not 'main'");
 need(/os26-refurb-check/.test(data) && /os26_refurb == 'none'[^]*display:none/.test(data), "os26-data: the menu link must stay hidden while no refurbished machine can be bought");
+need(/product\.type == 'Refurbished machine' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: a refurbished machine opened with another template must be sent to its own, or it can be bought while unfinished");
+{
+  const bot = readFileSync("src/components/Assistant.jsx", "utf8"), start = bot.indexOf("function reply(raw, product)");
+  const own = bot.indexOf('has(s, ["refurb"])', start), first = bot.indexOf("lookup(s, quickAnswers", start), help = bot.indexOf("need a chiller", start);
+  need(own > start && own < first && own < help && bot.slice(own, first).includes('view === "os26-refurb"'), "Assistant.jsx reply(): the refurbished answer (final sale, shorter warranty) must come before every other answer, or shoppers are promised 30-day returns");
+}
 for (const w of ["price{%", "serial number", "condition", "warranty length", "below the new machine", "stock of exactly 1"]) need(todo.includes(w), `os26-refurb-check: no longer checks "${w.replace("{%", "")}"`);
 for (const [f, s] of [["os26-refurb", list], ["os26-refurb-item", item]]) {
   const w = /\bas[- ]is\b|sold out|like new|certified|30-day returns/i.exec(s);

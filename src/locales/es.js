@@ -418,6 +418,8 @@ export default {
   "More": "Más",
   "All laser machines": "Todas las máquinas láser",
   "Refurbished": "Reacondicionadas",
+  "Refurbished machines are final sale: they can't be returned or exchanged.": "Las máquinas reacondicionadas son venta final: no se pueden devolver ni cambiar.",
+  "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "Su garantía limitada es más corta que la de una máquina nueva. La duración exacta está en la página de cada máquina.",
   "Help me choose": "Ayúdame a elegir",
   "Models": "Modelos",
   "Compare all machines": "Comparar todas las máquinas",

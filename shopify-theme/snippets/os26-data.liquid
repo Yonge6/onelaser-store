@@ -31,6 +31,11 @@
     endunless
   endif
 -%}
+{%- comment -%} A refurbished machine opened with another template (?view=…, or a wrong one picked in the admin) goes to its
+  own: only that one keeps an unfinished machine from being bought and says it is final sale. {%- endcomment -%}
+{%- if request.page_type == 'product' and product.type == 'Refurbished machine' and template.suffix != 'os26-refurb' -%}
+<style>#MainContent{visibility:hidden}</style><script>location.replace({{ product.url | append: '?view=os26-refurb' | json }})</script>
+{%- endif -%}
 {%- comment -%} Refurbished machines: the menu link shows only while one can be bought. A draft theme always shows it; with
   nothing to list yet it leads to the sample page (src/shopify/entry.jsx). {%- endcomment -%}
 {%- assign os26_refurb = 'none' -%}
