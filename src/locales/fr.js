@@ -417,6 +417,7 @@ export default {
   "Vertical 38W RF engraving for drinkware": "Gravure RF verticale 38W pour gobelets",
   "More": "Plus",
   "All laser machines": "Toutes les machines laser",
+  "Refurbished": "Reconditionnées",
   "Help me choose": "Aidez-moi à choisir",
   "Models": "Modèles",
   "Compare all machines": "Comparer toutes les machines",

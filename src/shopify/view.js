@@ -21,7 +21,11 @@ export function previewView({ search, suffix, oldPage, remembered, draft }) {
 /* Pages that have a new template of their own (templates/page.os26-….json): address → the view a link to it gets
    during a preview. Every such template must be listed here (scripts/check-view-links.mjs), or the menu's link to that
    page opens the old page in the draft. "os26-topic" is not a view to ask for: those pages exist only in the new design. */
+/* Refurbished machines: the collection's address and the view its template is asked for with. The menu link is hidden
+   while no machine is on sale (snippets/os26-data.liquid). */
+export const REFURB_URL = "/collections/refurbished";
 export const PAGE_VIEW = {
+  [REFURB_URL]: "os26-refurb",
   "/pages/laser-cutter-engraving-settings-for-different-materials": "os26-settings",
   "/pages/contact-us": "os26-contact",
   "/pages/laser-engraving-community": "os26-community",

@@ -45,7 +45,7 @@ export function cartSnippets(drawer, machines) {
     case item.product.handle
 ${when}
     else
-      if item.product.type == 'Laser'
+      if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',${common.join(",")}'
       endif
     endcase
@@ -90,13 +90,16 @@ ${when}
   assign os26_machine = false
   assign os26_back = false
   assign os26_final = false
+  assign os26_refurb = false
   assign os26_final_list = ',${finalList},'
   for item in cart.items
     if item.product.type == 'Laser'
       assign os26_machine = true
     endif
     assign os26_key = ',' | append: item.product.handle | append: ','
-    if os26_final_list contains os26_key or item.product.type == 'Consultation'
+    if item.product.type == 'Refurbished machine'
+      assign os26_refurb = true
+    elsif os26_final_list contains os26_key or item.product.type == 'Consultation'
       assign os26_final = true
     elsif item.product.gift_card? == false
       assign os26_back = true
@@ -106,8 +109,8 @@ ${when}
 {%- if cart != empty -%}
 <div class="os26-cd-notes">
   <p>${ICON.truck}<span><span>Shipping is calculated from your address at checkout. Orders are processed in ${process[0]}–${process[1]} business days.</span>{% if os26_machine %} <span>Someone must be there to receive and inspect the delivery.</span>{% endif %}</span></p>
-  {%- if os26_back or os26_final -%}
-  <p>${ICON.back}<span>{% if os26_back %}<span>${returns}</span>{% endif %}{% if os26_final %} <span>Software and services are final sale.</span>{% endif %} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
+  {%- if os26_back or os26_final or os26_refurb -%}
+  <p>${ICON.back}<span>{% if os26_back %}<span>${returns}</span>{% endif %}{% if os26_final %} <span>Software and services are final sale.</span>{% endif %}{% if os26_refurb %} <span>Refurbished machines are final sale: no returns or exchanges.</span>{% endif %} <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Return policy</a></span></p>
   {%- endif -%}
 </div>
 {%- endif -%}

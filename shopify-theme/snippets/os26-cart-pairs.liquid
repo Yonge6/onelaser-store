@@ -17,7 +17,7 @@
     when 'vertigo-vertical-laser-engraver'
       assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support,filtrabox-micro'
     else
-      if item.product.type == 'Laser'
+      if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support'
       endif
     endcase

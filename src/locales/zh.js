@@ -415,6 +415,7 @@ export default {
   "Vertical 38W RF engraving for drinkware": "面向杯具的立式 38W RF 雕刻",
   "More": "更多",
   "All laser machines": "全部激光机",
+  "Refurbished": "翻新机",
   "Help me choose": "帮我选机",
   "Models": "型号",
   "Compare all machines": "对比全部机型",

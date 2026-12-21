@@ -1,6 +1,7 @@
 // Editable store content: promo, navigation, homepage sections.
 // Copy and offers follow www.1laser.com as of 2026-11-16.
 import { SHOP, SHOP_COPY, SHOP_PROMO } from "../shopify/shop.js";
+import { REFURB_URL } from "../shopify/view.js";
 
 const blackFriday = {
   label: "Black Friday deals · Ends Cyber Monday, Nov 30",
@@ -66,7 +67,7 @@ export const nav = [
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],
-    more: [["All laser machines", "/collections/machines"], ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
+    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
   /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
      "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own

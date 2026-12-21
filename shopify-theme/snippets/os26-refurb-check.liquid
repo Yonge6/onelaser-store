@@ -1,0 +1,32 @@
+{% doc %}
+  What is still missing before a refurbished machine may be sold, as a comma-separated list; nothing when it is ready.
+  The list page (sections/os26-refurb.liquid) leaves an unfinished machine out and its own page
+  (sections/os26-refurb-item.liquid) has no buy button until this prints nothing.
+  @param {product} p
+{% enddoc %}
+{%- liquid
+  assign rf = p.metafields.refurb
+  assign rf_v = p.variants.first
+  assign rf_real = true
+  if p.featured_image == blank or p.featured_image.alt contains 'Model photo'
+    assign rf_real = false
+  endif
+  assign rf_new = false
+  if rf.new_handle.value != blank
+    assign rf_new = all_products[rf.new_handle.value]
+  endif
+-%}
+{%- capture rf_out -%}
+{%- if p.type != 'Refurbished machine' -%},product type "Refurbished machine"{%- endif -%}
+{%- if p.price == 0 -%},price{%- endif -%}
+{%- if rf.serial.value == blank -%},serial number{%- endif -%}
+{%- if rf.condition.value == blank -%},condition{%- endif -%}
+{%- if rf.work_done.value == blank -%},what was repaired{%- endif -%}
+{%- if rf.included.value == blank -%},what is included{%- endif -%}
+{%- if rf.warranty_days.value == blank -%},warranty length{%- endif -%}
+{%- unless rf_real -%},a photo of this very machine as the first picture{%- endunless -%}
+{%- if p.variants.size > 1 -%},one option only{%- endif -%}
+{%- if rf_v.inventory_management == blank or rf_v.inventory_policy == 'continue' or rf_v.inventory_quantity > 1 -%},stock of exactly 1 without overselling{%- endif -%}
+{%- if rf_new and rf_new.price > 0 and p.price >= rf_new.price -%},a price below the new machine{%- endif -%}
+{%- endcapture -%}
+{{- rf_out | remove_first: ',' | replace: ',', ', ' -}}

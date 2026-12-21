@@ -1,0 +1,91 @@
+{% comment %}
+  Refurbished machines (collection "refurbished", template collection.os26-refurb), drawn by the theme alone.
+  One product is one physical machine: product type "Refurbished machine", stock 1, details in the product's "refurb"
+  metafields (docs/refurbished.md). Only machines that are in stock and complete (snippets/os26-refurb-check.liquid) are
+  shown, so nothing here ever reads "sold out".
+  The sample machines (blocks) are for looking at the design in a draft theme: the published theme never prints them.
+{% endcomment %}
+{%- assign rf_draft = false -%}
+{%- if theme.role != 'main' -%}{%- assign rf_draft = true -%}{%- endif -%}
+{%- assign rf_n = 0 -%}
+{%- capture rf_cards -%}
+  {%- if collection.handle == 'refurbished' -%}
+    {%- paginate collection.products by 100 -%}
+    {%- for p in collection.products -%}
+      {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+      {%- capture rf_todo -%}{%- render 'os26-refurb-check', p: p -%}{%- endcapture -%}
+      {%- if rf_todo != blank -%}{%- continue -%}{%- endif -%}
+      {%- assign rf_n = rf_n | plus: 1 -%}
+      {%- assign rf = p.metafields.refurb -%}
+      <li class="rf-card">
+        <a href="{{ p.url }}">
+          <span class="rf-pic"><img src="{{ p.featured_image | image_url: width: 800 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="800" height="{{ 800 | divided_by: p.featured_image.aspect_ratio | round }}" loading="lazy"></span>
+          <span class="rf-tag">{{ rf.condition.value | escape }}</span>
+          <h2>{{ p.title | escape }}</h2>
+          <span class="rf-serial">Serial #{{ rf.serial.value | escape }}</span>
+          <strong class="rf-price">{{ p.price | money_without_trailing_zeros }}</strong>
+        </a>
+      </li>
+    {%- endfor -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+  {%- if rf_n == 0 and rf_draft -%}
+    {%- for block in section.blocks -%}
+      {%- assign s = block.settings -%}
+      {%- assign rf_n = rf_n | plus: 1 -%}
+      <li class="rf-card" {{ block.shopify_attributes }}>
+        <a href="{{ s.link | default: '#' }}">
+          <span class="rf-pic">{%- if s.picture != blank -%}<img src="{{ s.picture | escape }}" alt="" loading="lazy">{%- endif -%}<em class="rf-sample">Sample</em></span>
+          <span class="rf-tag">{{ s.condition | escape }}</span>
+          <h2>{{ s.name | escape }}</h2>
+          <span class="rf-serial">Serial #{{ s.serial | escape }}</span>
+          <strong class="rf-price">{{ s.price | escape }}</strong>
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+<div class="rf container">
+  <nav class="ob-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">Refurbished</span></nav>
+  <header class="rf-head">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.intro | escape }}</p>
+  </header>
+  {%- if rf_n > 0 -%}
+    <ul class="rf-grid">{{ rf_cards }}</ul>
+  {%- else -%}
+    <div class="rf-none">
+      <h2>No refurbished machines right now</h2>
+      <p>Each one is listed as soon as it is repaired and tested.</p>
+      <a class="ob-btn ob-btn-line" href="/collections/laser-engraving-cutting-marking-machines">See new machines</a>
+    </div>
+  {%- endif -%}
+  <section class="rf-know" aria-labelledby="rf-know-h">
+    <h2 id="rf-know-h">Before you buy</h2>
+    <dl>
+      <div><dt>Every machine is one of a kind</dt><dd>The condition notes and serial number are for the exact machine you get. Any stock photo is labeled.</dd></div>
+      <div><dt>Final sale</dt><dd>Refurbished machines can’t be returned or exchanged.</dd></div>
+      <div><dt>Limited warranty</dt><dd>Shorter than a new machine’s. See each machine’s page for the exact length.</dd></div>
+      <div><dt>Questions?</dt><dd>Call <a href="tel:+16268004130">626-800-4130</a> or email <a href="mailto:sales@1laser.com">sales@1laser.com</a> with the serial number.</dd></div>
+    </dl>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "OS26 refurbished",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Refurbished machines" },
+    { "type": "text", "id": "intro", "label": "Line under the heading", "default": "Repaired and tested by OneLaser. Every listing is a single machine, priced individually." }
+  ],
+  "blocks": [
+    { "type": "sample", "name": "Sample (draft theme only)", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "serial", "label": "Serial number" },
+      { "type": "text", "id": "condition", "label": "Condition" },
+      { "type": "text", "id": "price", "label": "Price" },
+      { "type": "text", "id": "picture", "label": "Picture address" },
+      { "type": "text", "id": "link", "label": "Link" }
+    ] }
+  ]
+}
+{% endschema %}

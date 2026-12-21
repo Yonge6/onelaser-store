@@ -1,0 +1,55 @@
+{
+  "layout": "os26",
+  "sections": {
+    "main": {
+      "type": "os26-refurb",
+      "blocks": {
+        "a": {
+          "type": "sample",
+          "settings": {
+            "name": "Hydra 7, 80W glass + 38W RF",
+            "serial": "10656",
+            "condition": "Condition to be confirmed",
+            "price": "Price to be set",
+            "picture": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_d0085122-d2b3-4e5a-a510-6b0e8409eb5c.png?v=1742910341&width=800",
+            "link": "#"
+          }
+        },
+        "b": {
+          "type": "sample",
+          "settings": {
+            "name": "XRF, 38W RF desktop laser",
+            "serial": "11019",
+            "condition": "Condition to be confirmed",
+            "price": "Price to be set",
+            "picture": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/XRF_360cdcd1-c129-44be-a750-7da43a587a00.png?v=1782463970",
+            "link": "#"
+          }
+        },
+        "c": {
+          "type": "sample",
+          "settings": {
+            "name": "XT, 55W glass desktop laser",
+            "serial": "10443",
+            "condition": "Condition to be confirmed",
+            "price": "Price to be set",
+            "picture": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/XT_1.png?v=1782464798",
+            "link": "#"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ],
+      "settings": {
+        "heading": "Refurbished machines",
+        "intro": "Repaired and tested by OneLaser. Every listing is a single machine, priced individually."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

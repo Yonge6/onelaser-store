@@ -31,8 +31,20 @@
     endunless
   endif
 -%}
+{%- comment -%} Refurbished machines: the menu link shows only while one can be bought. A draft theme always shows it; with
+  nothing to list yet it leads to the sample page (src/shopify/entry.jsx). {%- endcomment -%}
+{%- assign os26_refurb = 'none' -%}
+{%- for p in collections['refurbished'].products limit: 50 -%}
+  {%- if p.available -%}
+    {%- capture os26_todo -%}{%- render 'os26-refurb-check', p: p -%}{%- endcapture -%}
+    {%- if os26_todo == blank -%}{%- assign os26_refurb = 'open' -%}{%- break -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if os26_refurb == 'none' and theme.role != 'main' -%}{%- assign os26_refurb = 'sample' -%}{%- endif -%}
+{%- if os26_refurb == 'none' -%}<style>#os26-header li:has(> a[href*="/collections/refurbished"]),#os26-header a[href*="/collections/refurbished"]{display:none!important}</style>{%- endif -%}
 <script>
 window.__OS26__ = {
+  refurb: {{ os26_refurb | json }},
   page: {{ os26_page | json }},
   view: {{ template.suffix | json }},
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},

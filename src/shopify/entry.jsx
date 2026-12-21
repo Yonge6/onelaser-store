@@ -9,6 +9,7 @@ import "@fontsource/poppins/latin-900.css";
 import "../styles.css";
 import "./shop.css";
 import "./blog.css";
+import "./refurb.css";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
@@ -31,7 +32,7 @@ import { homeReviews } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
 import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
-import { linkView, previewView } from "./view.js";
+import { REFURB_URL, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
@@ -75,6 +76,7 @@ if (view) {
     const u = new URL(a.href, window.location.href);
     const to = u.origin === window.location.origin && !u.searchParams.has("view") ? linkView(u.pathname, view, supplyKind) : "";
     if (!to) return;
+    if (u.pathname === REFURB_URL && shopData().refurb === "sample") u.pathname = "/collections/all"; // draft theme, no such collection yet: the sample page needs one that exists
     u.searchParams.set("view", to);
     a.href = u.pathname + u.search + u.hash;
   }, true);

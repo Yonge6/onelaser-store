@@ -42,6 +42,7 @@ const links = [
   ["rewards page during a preview", ["/pages/onelaser-rewards", "os26"], "os26-rewards"],
   ["partners page during a preview", ["/pages/partners", "os26"], "os26-partners"],
   ["laser settings page during a preview", ["/pages/laser-cutter-engraving-settings-for-different-materials", "os26"], "os26-settings"],
+  ["refurbished machines during a preview", ["/collections/refurbished", "os26"], "os26-refurb"],
   ["contact page, no preview", ["/pages/contact-us", ""], ""],
   ["contact page during the christmas view", ["/pages/contact-us", "christmas2026"], ""],
 ];
@@ -49,10 +50,10 @@ const links = [
    there has its template: a new page that is missing here opens as the old page when clicked in the draft.
    "os26" (asked with ?view=os26 by linkView itself) and "os26-topic" (pages that exist only in the new design) are not listed. */
 {
-  const templates = readdirSync("shopify-theme/templates").map((f) => /^page\.(os26-[\w-]+)\.json$/.exec(f)?.[1]).filter((x) => x && x !== "os26-topic");
+  const templates = readdirSync("shopify-theme/templates").map((f) => /^(?:page|collection)\.(os26-[\w-]+)\.json$/.exec(f)?.[1]).filter((x) => x && x !== "os26-topic");
   const views = Object.values(PAGE_VIEW);
   for (const tpl of templates) if (!views.includes(tpl)) fails.push(`templates/page.${tpl}.json has no address in PAGE_VIEW (src/shopify/view.js): add "/pages/<handle>": "${tpl}", or links to that page open the old design in the draft`);
-  for (const v of views) if (!templates.includes(v)) fails.push(`PAGE_VIEW names the view "${v}" but shopify-theme/templates/page.${v}.json does not exist`);
+  for (const v of views) if (!templates.includes(v)) fails.push(`PAGE_VIEW names the view "${v}" but shopify-theme/templates/page.${v}.json (or collection.${v}.json) does not exist`);
 }
 for (const [name, [path, view], want] of links) {
   const got = linkView(path, view, kindOf);

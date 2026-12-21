@@ -417,6 +417,7 @@ export default {
   "Vertical 38W RF engraving for drinkware": "ドリンクウェア向け縦型38W RF彫刻",
   "More": "その他",
   "All laser machines": "すべてのレーザー加工機",
+  "Refurbished": "整備済み製品",
   "Help me choose": "選び方を相談する",
   "Models": "モデル",
   "Compare all machines": "すべてのマシンを比較",
