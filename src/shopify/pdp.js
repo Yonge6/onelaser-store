@@ -511,7 +511,7 @@
   }
   // a video's card plays it wherever it is clicked, its words too, not only the picture
   document.addEventListener("click", (e) => {
-    const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest(".os26-reel-on .Slide-introduction-footenote");
+    const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest("#MainContent .Slide-introduction-footenote");
     if (words) words.closest(".swiper-slide")?.querySelector(".video-popup-trigger")?.click();
   });
   // another site's form (the brochure) in a frame: the shop's own pages may not be framed, that site's form may
@@ -673,7 +673,6 @@
       const was = byTab && bar.getBoundingClientRect().top;
       const held = bar.contains(document.activeElement) ? document.activeElement : null;
       reels.forEach((s, i) => s.classList.toggle("os26-reel-off", i !== n));
-      reels.forEach((s) => s.classList.add("os26-reel-on"));
       const head = reels[n].querySelector(".Slide-introduction--heading-wrapper");
       if (head) head.after(bar); else reels[n].prepend(bar);
       held?.focus({ preventScroll: true });
