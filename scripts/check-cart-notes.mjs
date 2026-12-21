@@ -13,7 +13,7 @@ if (promise < 0) bad.push("the returns line is missing");
 else if (guard < 0 || s.slice(guard, promise).includes("{% endif %}")) bad.push("the 30-day returns promise must sit inside {% if os26_back %} (set only when a returnable item is in the cart)");
 for (const h of DRAWER_FINAL_SALE) if (!s.includes(h)) bad.push(`final-sale product "${h}" (DRAWER_FINAL_SALE) is not in the snippet's final-sale list`);
 if (!s.includes("'Consultation'")) bad.push("products of type Consultation (training, services) must count as final sale");
-if (!/type == 'Refurbished machine'\s*assign os26_refurb = true\s*elsif/.test(s) || !/if os26_refurb %}[^{]*final sale/.test(s)) bad.push("products of type 'Refurbished machine' are final sale: they must not count as returnable, and the line must say so");
+if (!/type == 'Refurbished machine'\s*assign os26_refurb = true\s*(?:assign os26_machine = true\s*)?elsif/.test(s) || !/if os26_refurb %}[^{]*final sale/.test(s)) bad.push("products of type 'Refurbished machine' are final sale: they must not count as returnable, and the line must say so");
 if (!/os26_final[^]*final sale/i.test(s)) bad.push('when a final-sale item is in the cart, the line must say so ("final sale")');
 if (bad.length) { console.error(`${f}:\n  ${bad.join("\n  ")}\nFix the "notes" snippet in scripts/cart-drawer-snippets.mjs.`); process.exit(1); }
 console.log("cart notes: the returns promise is shown only with returnable items");
