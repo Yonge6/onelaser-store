@@ -87,3 +87,20 @@ export function guardPreorders() {
     return new Response(JSON.stringify({ status: 422, message: say, description: say }), { status: 422, headers: { "Content-Type": "application/json" } });
   };
 }
+
+/** The pre-order button (syncX app) submits the product form itself. "Frequently bought together" (Selleasy app) puts
+    the ticked items in the cart only when the theme's own add button is clicked, so with a pre-order they were left out
+    (the user, 12-21). The pre-order button now clicks the theme's button: Selleasy adds what is ticked, then the machine
+    goes in, with its plan (guardPreorders). Anything unexpected on the page, and the app's own way stays. */
+export function preorderWithExtras(e) {
+  const pre = e.target.closest?.("#spb__pre-order-button");
+  if (!pre || pre.disabled) return;
+  const real = pre.closest("product-form")?.querySelector('button[name="add"]');
+  const id = real?.form?.querySelector('[name="id"]')?.value;
+  if (!real || real.disabled || !id || !planOf(id)) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  if (real.classList.contains("loading")) return; // the add before is still on its way
+  real.removeAttribute("aria-disabled"); // left by the theme after a refusal
+  real.click();
+}

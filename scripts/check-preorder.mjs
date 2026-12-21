@@ -17,7 +17,7 @@ const yes = () => new Response("{}", { status: 200 });
 let answers = [], sent = 0, body = null;
 globalThis.document = { querySelectorAll: () => [], querySelector: () => null, getElementById: () => null, documentElement: {} };
 globalThis.window = { location: { pathname: "/collections/x" }, __OS26__: { live: { m: { v: [[11, "Pro", 1, 0, true, 99], [12, "Hybrid", 1, 0, true]] } } }, fetch: async (u, o) => { sent += 1; body = o.body; return answers.length > 1 ? answers.shift() : answers[0].clone(); } };
-const { guardPreorders, planOf } = await import(pathToFileURL(out).href);
+const { guardPreorders, planOf, preorderWithExtras } = await import(pathToFileURL(out).href);
 guardPreorders();
 const fails = [];
 const is = (name, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fails.push(`${name}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`); };
@@ -41,8 +41,22 @@ await add("an option in stock keeps the store's words", [no()], one(12), { statu
 await add("a request without the plan gets it", [yes()], one(11), { status: 200, sent: 1 }); is("plan in the request", JSON.parse(body).items[0].selling_plan, 99);
 await add("several items: each pre-order gets its plan", [yes()], JSON.stringify({ items: [{ id: 11 }, { id: 12 }, { id: 11, selling_plan: 5 }] }), { status: 200, sent: 1 }); is("plans in the request", JSON.parse(body).items.map((i) => i.selling_plan ?? null), [99, null, 5]);
 await add("the form without the plan gets it", [yes()], form, { status: 200, sent: 1 }); is("plan in the form", body.get("selling_plan"), "99");
+// the pre-order button goes through the theme's add button, or "Frequently bought together" loses what is ticked
+const press = ({ id = "11", loading = false, off = false, form = true } = {}) => {
+  const did = [];
+  const real = { disabled: off, form: { querySelector: () => ({ value: id }) }, classList: { contains: (c) => c === "loading" && loading }, removeAttribute: (a) => did.push(`-${a}`), click: () => did.push("click") };
+  const pre = { disabled: false, closest: () => (form ? { querySelector: (q) => (q === 'button[name="add"]' ? real : null) } : null) };
+  preorderWithExtras({ target: { closest: (q) => (q === "#spb__pre-order-button" ? pre : null) }, preventDefault: () => did.push("held"), stopImmediatePropagation() {} });
+  return did.join(" ");
+};
+is("pre-order button → the theme's button", press(), "held -aria-disabled click");
+is("pressed again while adding", press({ loading: true }), "held");
+is("no plan known: the app's own way", press({ id: "12" }), "");
+is("the theme's button is off: the app's own way", press({ off: true }), "");
+is("no form around it: the app's own way", press({ form: false }), "");
 const cart = readFileSync("src/shopify/cart.js", "utf8"), data = readFileSync("shopify-theme/snippets/os26-product-data.liquid", "utf8");
 if (!/^guardPreorders\(\)/m.test(cart)) fails.push("cart.js must call guardPreorders()");
+if (!/addEventListener\("click", preorderWithExtras, true\)/.test(cart)) fails.push("cart.js must send the pre-order button through the theme's own add button (preorderWithExtras)");
 if (!/selling_plan: planOf\(id\)/.test(cart)) fails.push("cart.js: the add request must carry the option's selling plan (planOf)");
 if (!/inventory_quantity <= 0 and v\.selling_plan_allocations\.size > 0[^]*os26_plan\.id/.test(data)) fails.push("os26-product-data.liquid must give the selling plan of an option on pre-order");
 if (fails.length) { console.error(`pre-orders:\n  ${fails.join("\n  ")}\nSee src/shopify/preorder.js.`); process.exit(1); }
