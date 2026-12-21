@@ -16,7 +16,7 @@ const js = readFileSync("src/shopify/pdp.js", "utf8");
 const at = js.indexOf("/* <cart-math>"), end = js.indexOf("/* </cart-math> */");
 if (at < 0 || end < at) fails.push('src/shopify/pdp.js has no "<cart-math>" block (pickVariant): keep it there, where it can be run on its own');
 else {
-  const { pickVariant, toAdd, buyOnce, answerOf } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf };")();
+  const { pickVariant, toAdd, buyOnce, answerOf, heldFrom } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf, heldFrom };")();
   const V = [
     { id: 1, options: ["Hydra 13 Pro - 70W RF"] },
     { id: 2, options: ["Hydra 13 Hybrid - 38W RF + 130W DC"] },
@@ -54,6 +54,13 @@ else {
   await run("the answer is lost", [HYDRA, CHILLER], {}, shop({}, "unknown"), "unknown", { 11: 1, 22: 1 }, 1);
   await run("the cart cannot be read", [HYDRA], {}, shop({}, "cart down"), "no-cart", {}, 0);
   await run("added in another tab meanwhile", [HYDRA], {}, shop({}, "ok", (c) => { c[11] = 1; }), "changed", { 11: 1 }, 0);
+  // gpt-review 12-20 (blocked): a second Hybrid of another size took the first one's chiller for its own
+  const H13 = { variant_id: 13, quantity: 1, handle: "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", variant_title: "Hydra 13 Hybrid - 38W RF + 130W DC" }, COOLER = { variant_id: 22, quantity: 1, handle: "onelaser-industrial-chiller-for-hydra-laser-engraver" };
+  const H16 = [{ id: 16, quantity: 1 }, CHILLER];
+  same(toAdd(H16, heldFrom([H13, COOLER], 22, 16)), H16, "another Hybrid and its chiller in the cart: this one needs its own");
+  same(toAdd(H16, heldFrom([{ ...H13, variant_title: "Hydra 13 Pro - 70W RF" }, COOLER], 22, 16)), [{ id: 16, quantity: 1 }], "a Pro in the cart needs no chiller: the one there is free");
+  same(toAdd(H16, heldFrom([{ variant_id: 5, quantity: 2, handle: "cobra-10-100w-co2-laser-engraver-cutter" }, { ...COOLER, quantity: 3 }], 22, 16)), [{ id: 16, quantity: 1 }], "two Cobras and three chillers: one is free");
+  same(toAdd(H16, heldFrom([{ variant_id: 16, quantity: 1, handle: "hydra-16-gen-2-x", variant_title: "Hybrid" }, COOLER], 22, 16)), [], "this machine and its chiller in the cart already");
   same(toAdd([HYDRA], { 11: 5 }), [], "more in the cart than asked for: nothing to add, nothing taken away");
   same([[200, { items: [] }], [200, { status: 422, errors: "x" }], [422, { status: 422 }], [503, null], [200, null]].map(([a, b]) => answerOf(a, b)), ["ok", "refused", "refused", "unknown", "unknown"], "what the store's answers mean");
 }
@@ -61,8 +68,11 @@ else {
 const sends = js.match(/cart\/add/g).length - (js.match(/form\[action\*="\/cart\/add"\]/g) || []).length;
 if (sends !== 1) fails.push(`src/shopify/pdp.js names cart/add ${sends} times outside the page's form: the needs list sends one request, in addAll`);
 if ((js.match(/\baddAll\b/g) || []).length !== 2 || (js.match(/\bbuyOnce\(/g) || []).length !== 1 || (js.match(/\bio\.add\(/g) || []).length !== 1) fails.push("src/shopify/pdp.js: addAll goes to the store only through buyOnce, called in one place (the button), and buyOnce asks once: no second try");
-if (!/needsPanel\(panel, c, \{[^}]*\}, first \|\| \{\}, new Set\(\), ""\)/.test(js) || /checked = true/.test(js)) fails.push("src/shopify/pdp.js: the needs list opens with no extra ticked (new Set())");
+if (!/needsPanel\(panel, c, \{[^}]*\}, first \|\| \[\], new Set\(\), ""\)/.test(js) || /checked = true/.test(js)) fails.push("src/shopify/pdp.js: the needs list opens with no extra ticked (new Set())");
 if (!/else add\.replaceWith\(toCart\(\)\)/.test(js)) fails.push('src/shopify/pdp.js: after a refused or unanswered request the button becomes "View cart"; it must not be pressed again');
+// gpt-review 12-20 (blocked): with the popup closed while its add was on the way, the page's own button bought a second machine
+if (!/sheet\.addEventListener\("cancel", \(e\) => \{ if \(buying\) e\.preventDefault\(\); \}\)/.test(js) || !/closest\("\.os26-sheet-x"\)\) \{\n\s*if \(buying\) return;/.test(js)) fails.push("src/shopify/pdp.js: the popup must not close (cross, backdrop, Esc) while an add is on its way (buying)");
+if (!/\|\| !unsure\(\)\) return;\n\s*e\.preventDefault\(\);\n\s*e\.stopImmediatePropagation\(\);/.test(js)) fails.push("src/shopify/pdp.js: after an unanswered add the page's own buy buttons (BUY) must lead to the cart for as long as unsure() holds");
 // the filter for the size
 const filter = /filter: hydraSize > (\d+) \? "([\w-]+)" : "([\w-]+)"/.exec(js);
 if (!filter) fails.push("src/shopify/pdp.js: PARTS_OF.filter must go by the machine's size (hydraSize)");
@@ -74,4 +84,4 @@ const need = [
 ];
 for (const [re, what] of need) if (!re.test(js)) fails.push(`src/shopify/pdp.js: ${what}`);
 if (fails.length) { console.error(`\n[needs list] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-needs-cart.mjs)`); process.exit(1); }
-console.log("needs list: one request for everything, never a second, in 8 purchases; extras start unticked; the filter fits the size; the cost box never redraws forever");
+console.log("needs list: one request for everything, never a second, in 8 purchases; a chiller for every glass tube; extras start unticked; the filter fits the size; the cost box never redraws forever");

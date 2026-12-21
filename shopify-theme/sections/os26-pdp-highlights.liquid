@@ -15,6 +15,9 @@
   A core tile may carry its proof (settings "proof", "proof_by", "proof_video"): an owner's own words, word for word from
   a real review (scripts/check-pdp.mjs holds them to src/data/site.js), or one of the page's test videos, named by its
   YouTube id. It shows in the tile's popup, under the key facts (the user, 12-20), not over the picture.
+  A card may tell one group of features in its popup without any section of the page (setting "items"): one feature a line,
+  "picture | title | text". The picture is a file of the shop, or of the theme when its name starts with "os26-"; without
+  one the feature stands as words. No feature is told by two cards (scripts/check-pdp.mjs).
   Cards may be sorted into a few buyer questions (setting "group"): the section then has a tab "All" (every card, the
   first one shown) and one tab per question, in the order the cards come (src/shopify/pdp.js; without the script every
   card shows).
@@ -107,7 +110,9 @@
                 </span>
               {%- else -%}
                 <span class="os26-hl-pic">
-                  {%- if block.settings.image != blank -%}
+                  {%- if block.settings.image_asset != blank -%}
+                    <img src="{{ block.settings.image_asset | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="1200" height="800">
+                  {%- elsif block.settings.image != blank -%}
                     {{ block.settings.image | image_url: width: 1300 | image_tag: loading: 'lazy', widths: '240, 360, 600, 900, 1300', sizes: '(max-width: 749px) 92vw, 620px', alt: block.settings.title }}
                   {%- endif -%}
                 </span>
@@ -119,6 +124,31 @@
                 </span>
               {%- endif -%}
             </button>
+            {%- if block.settings.items != blank -%}
+              {%- comment -%} the popup's own content, waiting out of sight (src/shopify/pdp.js shows a copy) {%- endcomment -%}
+              <div class="os26-group-src" hidden>
+                {%- assign lines = block.settings.items | newline_to_br | strip_newlines | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign bits = line | split: '|' -%}
+                  {%- if bits.size < 3 %}{% continue %}{% endif -%}
+                  {%- assign file = bits[0] | strip -%}
+                  <section class="os26-group-item{% if file == blank %} os26-group-item--words{% endif %}">
+                    {%- if file != blank -%}
+                      <span class="os26-group-pic">
+                        {%- assign theme_file = file | slice: 0, 5 -%}
+                        {%- if theme_file == 'os26-' -%}
+                          <img src="{{ file | asset_url }}" alt="" loading="lazy" width="1200" height="800">
+                        {%- else -%}
+                          {%- assign shop_file = images[file] -%}
+                          {%- if shop_file != blank %}{{ shop_file | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '360, 600, 900, 1200, 1400', sizes: '(max-width: 749px) 92vw, 600px', alt: '' }}{% endif -%}
+                        {%- endif -%}
+                      </span>
+                    {%- endif -%}
+                    <div><h3>{{ bits[1] | strip | escape }}</h3><p>{{ bits[2] | strip | escape }}</p></div>
+                  </section>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
           </li>
         {%- endfor -%}
       {%- endcapture -%}
@@ -148,6 +178,7 @@
       "settings": [
         { "type": "select", "id": "size", "label": "How much it matters", "default": "card", "options": [{ "value": "core", "label": "Core point: tile in the grid" }, { "value": "top", "label": "Big card" }, { "value": "card", "label": "Card" }, { "value": "line", "label": "Button without a picture" }] },
         { "type": "image_picker", "id": "image", "label": "Picture" },
+        { "type": "text", "id": "image_asset", "label": "Picture from the theme files", "info": "Cards only: a file name starting with os26-. Used instead of the picture above." },
         { "type": "text", "id": "tag", "label": "Small label", "info": "For example: Optional kit" },
         { "type": "text", "id": "claim", "label": "Big short claim", "info": "Core tiles only. For example: Up to 3× faster" },
         { "type": "text", "id": "title", "label": "Title" },
@@ -160,7 +191,8 @@
         { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." },
         { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top. The popup then shows only that part, with a button for the rest." },
         { "type": "text", "id": "lead", "label": "Popup: answer first", "info": "One sentence at the top of the popup that answers the card's point." },
-        { "type": "text", "id": "facts", "label": "Popup: key facts", "info": "Up to three short facts, separated by |, shown as chips under that sentence." }
+        { "type": "text", "id": "facts", "label": "Popup: key facts", "info": "Up to three short facts, separated by |, shown as chips under that sentence." },
+        { "type": "textarea", "id": "items", "label": "Popup: the features it tells", "info": "One a line: picture | title | text. The picture is a file name from Files, or empty for words only." }
       ]
     }
   ],

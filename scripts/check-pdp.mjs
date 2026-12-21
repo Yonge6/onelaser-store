@@ -2,7 +2,7 @@
    Stops: a card that opens nothing, a page that grows long again, a wrong machine's picture, a second buy bar,
    and a ship date that has gone by. Run by npm run theme. */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
@@ -69,7 +69,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (!/\n    fitCards\(body\);/.test(js)) fails.push("src/shopify/pdp.js: popups must run fitCards(body) when they open: words taller than their picture leave an empty band under it");
   if (!/#MainContent a\[href\*="webforms\.pipedrive\.com"\]/.test(js) || !/#MainContent a\[href\*="\/pages\/sales-consultation"\]/.test(js)) fails.push("src/shopify/pdp.js: every brochure or advice form and every free-call link of a machine's page opens a popup, not a page (the user, 12-20)");
   if (!/const said = proof\(card\);/.test(js)) fails.push("src/shopify/pdp.js: the popups no longer show the card's proof (proof(card) in answer())");
-  if (!/if \(card \? show\(row\.dataset\.os26Title, keys\(card\)/.test(js)) fails.push('src/shopify/pdp.js: "Pro or Hybrid? See the difference" must open everything its tile opens, not the table alone (the user, 12-20)');
+  if (!/if \(card \? show\(row\.dataset\.os26Title, contents\(card\)/.test(js)) fails.push('src/shopify/pdp.js: "Pro or Hybrid? See the difference" must open everything its tile opens, not the table alone (the user, 12-20)');
   if (!/if \(frugal\) return;/.test(js)) fails.push("src/shopify/pdp.js: popups are fetched ahead even for visitors who asked for less data (saveData): keep the frugal check");
   // gpt-review 12-20 (blocked): called in the middle of the script, it opened a popup before the parts below it existed and
   // stopped the whole script (no buy bar, no totals) for anyone arriving with "#Speed & Motion"
@@ -77,6 +77,10 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   const cut = css.match(/^(?!\s*(?:\/\*|\*)).*,[ \t]*\n\s*\/\*.*$/m);
   if (cut && /^[.#:@a-z]/i.test(cut[0]) && !cut[0].split("\n")[0].includes("{")) fails.push(`src/shopify/pdp.css: a comment starts in the middle of a selector list, after "${cut[0].split("\n")[0].trim()}": that selector takes the next rule. End the list or move the comment`);
 }
+// "os26-hydra-frame.webp" is public/assets/hydra/frame.webp: the build clears the theme's own pictures and copies these anew
+const themePic = (name) => existsSync(`public/assets/${name.replace(/^os26-/, "").replace("-", "/")}`);
+const keysOf = (c) => (c.sections || "").split(",").filter(Boolean);
+const itemsOf = (c) => (c.items || "").split("\n").filter((l) => l.trim()).map((l) => l.split("|").map((x) => x.trim()));
 for (const name of names) {
   const say = (m) => fails.push(`${name}: ${m}`);
   const text = read(`theme-patches/${name}`);
@@ -96,10 +100,10 @@ for (const name of names) {
   const cards = blocks.filter((c) => c.size !== "core");
   const tier = (n) => cards.filter((c) => (c.size || "card") === n).length;
   if (blocks.some((c) => c.size === "open")) say('a card is set to "open", which the section no longer has: core points are tiles ("core")');
-  // the Hydra Gen2 pages (re-planned 12-17, approved by the user): 5 core tiles and 9 feature cards in one format, no
+  // the Hydra Gen2 pages (re-planned 12-17, approved by the user): 5 core tiles and 10 feature cards in one format, no
   // plain buttons; every card's popup answers first: a sentence (lead) and up to three facts (facts, separated by |)
   if (/hydra-\d+-gen2/.test(name)) {
-    if (cores.length !== 5 || tier("card") !== 9 || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 9 cards, no buttons`);
+    if (cores.length !== 5 || tier("card") !== 10 || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 10 cards, no buttons`);
     for (const c of blocks) {
       const facts = (c.facts || "").split("|").filter((f) => f.trim());
       if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
@@ -108,7 +112,7 @@ for (const name of names) {
     // the user (12-18, "按推荐改"): every core point shows its proof, since 12-20 in its popup. Proof is an owner's words exactly as in
     // a real review of the store (src/data/site.js; "…" marks a cut) by the owner the line names, or one of this page's
     // own test videos, named by its YouTube id. Nothing else counts: no words made up, none moved to another person.
-    const REVIEWS = [...homeReviews.items, ...trustpilot.items];
+    const REVIEWS = [...homeReviews.items, ...trustpilot.items, ...reviewSet("hydra").items];
     const flat = (s) => s.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
     for (const c of cores) {
       if (!c.proof || !c.proof_by) { say(`core tile "${c.title}" shows no proof: give it an owner's words (proof, proof_by) or a test video (proof_video)`); continue; }
@@ -122,7 +126,7 @@ for (const name of names) {
         say(`core tile "${c.title}": "${c.proof}" is not word for word in ${by[0].name}'s review; quote it exactly, "…" for a cut`);
       if (c.proof.length > 90) say(`core tile "${c.title}": the proof is ${c.proof.length} characters; keep it under 90, it is one line of the popup`);
     }
-    // the nine feature cards by buyer question: 3 or 4 questions, 2 or 3 cards each, the cards of one question together
+    // the feature cards by buyer question: 3 or 4 questions, 2 or 3 cards each, the cards of one question together
     const qs = cards.map((c) => c.group || "");
     const runs = qs.filter((q, i) => q !== qs[i - 1]);
     const sizes = [...new Set(qs)].map((q) => qs.filter((x) => x === q).length);
@@ -155,16 +159,53 @@ for (const name of names) {
     else if (c.claim.length > 24) say(`core tile claim "${c.claim}" is too long for a small tile on a phone`);
     if (c.video && !/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(c.video)) say(`core tile "${c.title}" plays a video from outside the shop: use the shop's own file`);
   }
+  // the user (12-20): "让每个模块讲一组功能，点开弹窗尽量不要重复": on the Hydra Gen2 pages a section, a picture and a feature belong to
+  // one popup only, no card opens a part of a section another card opens, and what a card says is true of this size
+  if (/hydra-\d+-gen2/.test(name)) {
+    const size = /hydra-(\d+)-gen2/.exec(name)[1], seenIn = new Map();
+    const once = (what, where) => { if (seenIn.has(what)) say(`"${what}" is told by two popups, "${seenIn.get(what)}" and "${where}": one group of features each`); seenIn.set(what, where); };
+    for (const c of blocks) {
+      const items = itemsOf(c);
+      if (!items.length && !keysOf(c).length) say(`card "${c.title}" opens nothing: give it features (items) or a section`);
+      if (c.part) say(`card "${c.title}" opens at a part of a section: the popup shows the whole section, so its other parts repeat elsewhere; write the features as items`);
+      for (const k of keysOf(c)) once(k, c.title);
+      for (const it of items) {
+        if (it.length !== 3 || !it[1] || !it[2]) { say(`card "${c.title}": a feature line must be "picture | title | text", got "${it.join(" | ")}"`); continue; }
+        const [pic, title, words] = it;
+        if (pic) once(pic, c.title);
+        once(title, c.title);
+        if (title.length > 40) say(`card "${c.title}": the feature title "${title}" is too long (40)`);
+        if (words.length > 240) say(`card "${c.title}": "${title}" has ${words.length} characters of text; 240 at most`);
+        if (pic.startsWith("os26-") && !themePic(pic)) say(`card "${c.title}": the theme has no picture ${pic}`);
+        if (/-three-parts/.test(pic) && !pic.includes(`-${size}-`)) say(`card "${c.title}" shows another size's machine (${pic})`);
+      }
+      if (c.image_asset && !themePic(c.image_asset)) say(`card "${c.title}": the theme has no picture ${c.image_asset}`);
+    }
+    const pics = cards.map((c) => c.image_asset || c.image);
+    if (new Set(pics).size !== pics.length) say("two feature cards show the same picture");
+    const told = blocks.map((c) => c.items || "").join(" ");
+    if (!told.includes(size === "7" ? "44 lb (20 kg)" : "65 lb (30 kg)")) say("the bed's load is 44 lb (20 kg) on the Hydra 7 and 65 lb (30 kg) on the others (the team's workbook)");
+    if (size === "7" && /Hybrid/.test(told + cores.map((c) => c.title + c.text + c.lead + c.facts).join(" "))) say("the Hydra 7 comes as the Pro only: no word about the Hybrid");
+    // the videos (the user, 12-20): every card names the machine it shows, none twice, none of those taken out, and the
+    // Hydra 7 (one RF tube) gets no glass-tube cutting test
+    const films = Object.values(sections).filter((s) => s.type === "Slide-introduction-imgs" && !s.disabled).flatMap((s) => s.block_order.map((k) => s.blocks[k].settings));
+    const ids = films.map((f) => /v=([\w-]{11})/.exec(f.youtube_url)?.[1]);
+    if (new Set(ids).size !== ids.length) say("a video stands on the page twice");
+    for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
+    films.forEach((f, i) => { if (!/^HYDRA (7|9|13|16)( GEN[12])? · /.test(f.subtitle) || !f.video_imgs.includes(ids[i])) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
+    if (size === "7" && ids.includes("ZQ_VhgOepXE")) say("the Hydra 7 has no glass tube: the glass-tube cutting test does not belong here");
+    if (/fiber|metal marking/i.test(told)) say("the fiber kit is not for sale yet: no word about it");
+  }
   const opened = new Set();
   for (const c of [...cores, ...cards]) {
-    if (c.size !== "line" && !c.image?.startsWith("shopify://shop_images/")) say(`card "${c.title}" has no picture`);
+    if (c.size !== "line" && !c.image?.startsWith("shopify://shop_images/") && !(c.size !== "core" && c.image_asset)) say(`card "${c.title}" has no picture`);
     if (c.title.length > (c.size === "core" ? 40 : tier("top") || cores.length ? 34 : 27)) say(`card title "${c.title}" is too long and breaks into three lines on a phone`);
-    const words = JSON.stringify(c.sections.split(",").map((k) => ({ ...sections[k], blocks: Object.values(sections[k]?.blocks || {}).filter((b) => !b.disabled) })));
+    const words = JSON.stringify(keysOf(c).map((k) => ({ ...sections[k], blocks: Object.values(sections[k]?.blocks || {}).filter((b) => !b.disabled) })));
     if (c.part && !words.includes(`"${c.part}`)) say(`card "${c.title}" opens at "${c.part}", and no heading there starts with these words`);
     // a heading inside a tab that is not the open one is hidden: only the tab's own name switches to it
-    const inTab = c.part && c.sections.split(",").flatMap((k) => Object.values(sections[k]?.blocks || {})).find((b) => !b.disabled && b.settings?.tab_title && b.settings.title?.startsWith(c.part) && !b.settings.tab_title.startsWith(c.part));
+    const inTab = c.part && keysOf(c).flatMap((k) => Object.values(sections[k]?.blocks || {})).find((b) => !b.disabled && b.settings?.tab_title && b.settings.title?.startsWith(c.part) && !b.settings.tab_title.startsWith(c.part));
     if (inTab) say(`card "${c.title}" opens at a heading hidden in a tab: use the tab's name, "${inTab.settings.tab_title}", as its part`);
-    for (const k of c.sections.split(",")) {
+    for (const k of keysOf(c)) {
       if (!sections[k] || !order.includes(k)) say(`card "${c.title}" opens "${k}", which this page does not have`);
       else if (sections[k].disabled) say(`card "${c.title}" opens "${k}", which is switched off`);
       if (opened.has(k) && !c.part) say(`"${k}" is opened by two cards: the second one needs the "part" it is about`);

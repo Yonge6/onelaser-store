@@ -82,6 +82,10 @@ them again without re-reading the draft theme first, since someone may have chan
     `scripts/check-pdp.mjs` lists the words printed in such pictures, so a heading never says them a second time.
     The fiber kit's texts, which the team had switched off, are on again as an optional kit; `FIBER = False` in
     `scripts/pdp-templates.py` and one run takes them off all four pages.
+  - Hydra Gen2 since 2026-12-20: each card's popup tells one group of features, none told twice (setting "items", one line
+    a feature: picture | title | text). The team's sections those features came from (why RF, smart workflow, business
+    expansion, reliability and safety, software) are switched off, not taken out. Videos: `videos` in the script, with the
+    reason why each one that went was taken out. Pictures of ours: `public/assets/hydra` (the shop's own renders).
   - The script stops when the cards were edited in the theme editor: bring those edits into its plan first.
   - Pictures added to Shopify Files: `files/hydra-gen2-fiber-large-metal.jpg` (frame of the team's fiber video) and
     `files/hydra-gen2-all-materials-card.jpg` (part of the all-materials banner).

@@ -16,6 +16,7 @@
   sheet.setAttribute("aria-labelledby", "os26-sheet-title");
   document.body.append(sheet);
   const body = $(".os26-sheet-body", sheet);
+  let buying = false; // the needs list is adding to the cart: the popup stays until the answer is here
   let homes = [];
   let moved = []; // parts of a section a card put first, with the mark of their place
   // "key" of a section in the template ("one_tab_feature_TD6JhT") → its element on the page
@@ -29,7 +30,7 @@
     moved = [];
     for (const [mark, el] of homes) mark.replaceWith(el); // an embedded player stops by itself when it is moved
     homes = [];
-    for (const el of body.querySelectorAll(".os26-doc, .os26-zoom-big, .os26-answer")) el.remove(); // this sheet's only: the form waits in its own
+    for (const el of body.querySelectorAll(".os26-doc, .os26-group, .os26-zoom-big, .os26-answer")) el.remove(); // this sheet's only: the form waits in its own
 
   }
   /* A card's popup answers first: its sentence and key facts (settings "lead" and "facts" of the card), then only the
@@ -178,6 +179,7 @@
   });
   sheet.addEventListener("click", (e) => {
     if (e.target === sheet || e.target.closest(".os26-sheet-x")) {
+      if (buying) return; // an add is on its way: see needsPanel
       for (const v of body.querySelectorAll("video")) v.pause();
       sheet.close();
       restore(); // at once: the close event may come later
@@ -209,7 +211,18 @@
     return true;
   };
   const show = (title, list, part, card) => (onPage(list) ? goTo(list, part) : open(title, list, part, card));
-  const openCard = (card) => show(card.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part), card);
+  // a card's own group of features (setting "items"): a copy of what waits beside the card
+  const groupSrc = (card) => card.parentElement?.querySelector(":scope > .os26-group-src");
+  const groupOf = (card) => {
+    const src = groupSrc(card);
+    if (!src) return [];
+    const box = document.createElement("div");
+    box.className = "os26-group";
+    box.append(...[...src.children].map((el) => el.cloneNode(true)));
+    return [box];
+  };
+  const contents = (card) => [...keys(card).map(section), ...groupOf(card)];
+  const openCard = (card) => show(card.dataset.os26Title, contents(card), partOf(card.dataset.os26Part), card);
   // a core tile's video loads only when the tile comes near, plays while it is in view, and not at all for readers who
   // asked their device for less motion (they see the picture under it)
   const clips = [...document.querySelectorAll("video[data-os26-src]")];
@@ -235,7 +248,7 @@
       // "Pro or Hybrid? See the difference" opens all there is on it, as the tile on the same subject does: the answer,
       // the table, both setups and the cut test (the user, 12-20), not the table alone
       const card = home && !(n >= 0) && [...document.querySelectorAll(".os26-hl-card[data-os26-sections]")].find((c) => keys(c).some((k) => section(k) === home));
-      if (card ? show(row.dataset.os26Title, keys(card).map(section), partOf(card.dataset.os26Part), card) : show(row.dataset.os26Title, [home], part)) e.preventDefault();
+      if (card ? show(row.dataset.os26Title, contents(card), partOf(card.dataset.os26Part), card) : show(row.dataset.os26Title, [home], part)) e.preventDefault();
     }
   });
   // a link to a part that lives behind a card ("#Speed & Motion") opens that card
@@ -245,7 +258,7 @@
     const home = id && byAnchor(id);
     if (!home || seen(home) || sheet.open) return false;
     const card = [...document.querySelectorAll("[data-os26-sections]")].find((c) => keys(c).some((k) => section(k) === home));
-    return !!card && open(card.dataset.os26Title, keys(card).map(section), () => document.getElementById(id), null);
+    return !!card && open(card.dataset.os26Title, contents(card), () => document.getElementById(id), null);
   };
   window.addEventListener("hashchange", () => hashCard(location.hash));
   // the same link a second time changes no address, so the click itself counts
@@ -391,6 +404,19 @@
      toAdd: what the cart lacks of a list. buyOnce: one purchase of the list. It reads the cart, stops when that is not what
        the list was drawn with, and then asks the store ONE time for everything together; whatever comes back, it never asks
        again (three review rounds in December were lost to retry rules). answerOf: what the store's answer means. */
+  /* heldFrom: what the cart holds, by variant, for a purchase of one machine. A chiller cools one glass tube: those that
+     belong to the cart's other glass machines (another size's Hybrid, a first-generation Hydra, a Cobra) are not free. */
+  const heldFrom = (items, chillerId, machineId) => {
+    const held = {};
+    let others = 0;
+    for (const i of items || []) {
+      held[i.variant_id] = (held[i.variant_id] || 0) + i.quantity;
+      const glass = /^cobra-\d|^onelaser-hydra-(9|16)-/.test(i.handle || "") || (/^hydra-\d+-gen-2/.test(i.handle || "") && /hybrid/i.test(i.variant_title || ""));
+      if (glass && i.variant_id !== machineId) others += i.quantity;
+    }
+    if (held[chillerId]) held[chillerId] = Math.max(0, held[chillerId] - others);
+    return held;
+  };
   const toAdd = (want, held) => want.map((w) => ({ ...w, quantity: w.quantity - (held[w.id] || 0) })).filter((w) => w.quantity > 0);
   const buyOnce = async (want, drawnWith, io) => {
     const held = await io.cart();
@@ -494,12 +520,10 @@
      already is marked and not added again. A failed or unanswered request is not repeated: the button becomes the way to
      the cart, where the truth is (buyOnce above; scripts/check-needs-cart.mjs). */
   const ROOT = window.Shopify?.routes?.root || "/";
-  const cartNow = () => fetch(ROOT + "cart.js", { cache: "no-store", headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((c) => {
-    if (!c) return null;
-    const held = {};
-    for (const i of c.items || []) held[i.variant_id] = (held[i.variant_id] || 0) + i.quantity;
-    return held;
-  }).catch(() => null);
+  const cartItems = () => Promise.race([
+    fetch(ROOT + "cart.js", { cache: "no-store", headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((c) => (c ? c.items || [] : null)),
+    new Promise((done) => setTimeout(done, 8000, null)),
+  ]).catch(() => null);
   // through the team's own gift rules when they are there; the pre-order plan is added by the theme's guard, and named here too
   const addAll = (items) => Promise.race([
     Promise.resolve().then(() => (window.OneLaserGiftCart?.mutate || window.fetch.bind(window))(ROOT + "cart/add.js", {
@@ -518,24 +542,35 @@
     "no-cart": "We couldn't load your cart. Please try again.",
     changed: "Your cart changed, so we updated this list. Please check it and try again.",
   };
-  let buying = false;
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest(".os26-total-more");
     if (!btn || sheet.open || btn.disabled || buying) return;
     btn.disabled = true;
     try {
-      const [, first, chillerInfo, filter, rotary, lightburn] = await Promise.all([productOnce(), cartNow(), ...[PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf)]);
+      const [, first, chillerInfo, filter, rotary, lightburn] = await Promise.all([productOnce(), cartItems(), ...[PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf)]);
       if (chillerInfo) known[PARTS_OF.chiller] = chillerInfo.price;
       let c = count(() => {});
       if (c?.hybrid && c.chiller == null) c = count(() => {});
       if (!c || sheet.open) return;
       const panel = document.createElement("div");
       panel.className = "os26-doc os26-needs";
-      needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, first || {}, new Set(), "");
+      needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, first || [], new Set(), "");
       openPanel("What you need to run it", panel, "read");
     } finally { btn.disabled = false; }
   });
-  function needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, held, ticked, message) {
+  /* Until an answer is here the popup stays open, over the whole page, so nothing else can add the same machine meanwhile
+     (gpt-review 12-20); and while an unanswered add may still arrive, the page's own buy buttons lead to the cart too. */
+  sheet.addEventListener("cancel", (e) => { if (buying) e.preventDefault(); });
+  const BUY = '#spb__pre-order-button, button[name="add"], .shopify-payment-button__button, .shopify-payment-button__more-options, .os26-bar-buy';
+  for (const type of ["click", "submit"]) document.addEventListener(type, (e) => {
+    if (!(type === "click" ? e.target.closest?.(BUY) : e.target.matches?.('form[action*="/cart/add"]')) || !unsure()) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    location.assign(ROOT + "cart");
+  }, true);
+  function needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, items, ticked, message) {
+    const heldIn = (list) => heldFrom(list, chillerInfo?.id, c.id);
+    const held = heldIn(items);
     const inCart = (id, n) => (held[id] || 0) >= n;
     const part = (info) => info?.id && { id: info.id, quantity: 1, each: info.price };
     const machine = { id: c.id, quantity: c.qty };
@@ -551,7 +586,7 @@
       ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included", AIR],
       ["Indoor filtration", PARTS_OF.filter === "filtrabox-compact-x" ? "Can't vent outdoors? The FiltraBox Compact X filters fumes indoors." : "Can't vent outdoors? The FiltraBox Expand X-2 filters fumes indoors.", filter ? usd(filter.price) : "", "Optional", filter?.pic || AIR, part(filter)],
       ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
-      ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
+      ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license, final sale.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
       ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
     ];
     panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
@@ -598,7 +633,7 @@
         paint();
         extras.push({ buy, input });
       } else {
-        const says = buy && inCart(buy.id, buy.quantity) ? "In cart" : tag === "Optional" && !buy ? "Sold out" : tag;
+        const says = buy && inCart(buy.id, buy.quantity) ? "In cart" : tag === "Optional" && price && !buy ? "Sold out" : tag; // no price: it did not load, which is not the same
         em.textContent = says;
         em.dataset.tag = says.toLowerCase().replace(/\s+/g, "-");
         if (says === "In cart" && tag === "Optional") extras.push({ buy, input: null });
@@ -643,13 +678,12 @@
       tell("");
       for (const x of extras) if (x.input) x.input.disabled = true;
       const want = [machine, chiller, ...chosen().map((x) => x.buy)].filter(Boolean).map(({ id, quantity }) => ({ id, quantity }));
-      const end = await buyOnce(want, held, { cart: cartNow, add: addAll });
+      const end = await buyOnce(want, held, { cart: () => cartItems().then((l) => l && heldIn(l)), add: addAll });
       if (end === "ok" || end === "nothing") { location.assign(ROOT + "cart"); return; } // "buying" stays on until the page is left
       buying = false;
       if (end === "unknown") unsure(true);
       if (end === "changed") {
-        const now = await cartNow();
-        needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, now || held, ticked, "changed");
+        needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, (await cartItems()) || items, ticked, "changed");
         return;
       }
       tell(end);
@@ -808,7 +842,7 @@
   const eager = (root) => { for (const img of root.querySelectorAll('img[loading="lazy"]')) { popupSize(img); img.loading = "eager"; } };
   const warm = (el) => {
     const card = el.closest?.("[data-os26-sections]");
-    if (card) keys(card).map(section).forEach((s) => s && eager(s));
+    if (card) [...keys(card).map(section), groupSrc(card)].forEach((s) => s && eager(s));
     const doc = el.closest?.("[data-os26-doc]");
     if (doc) return readPage(doc.href, doc.dataset.os26Doc).catch(() => {});
     const form = el.closest?.("[data-os26-frame]");
@@ -850,7 +884,7 @@
     for (const card of document.querySelectorAll(".os26-hl-card[data-os26-sections]")) {
       await step();
       // many pictures come twice, one for phones and one for computers: only this screen's
-      const all = keys(card).map(section).filter(Boolean).flatMap((s) => [...s.querySelectorAll('img[loading="lazy"]')]).filter((i) => {
+      const all = [...keys(card).map(section), groupSrc(card)].filter(Boolean).flatMap((s) => [...s.querySelectorAll('img[loading="lazy"]')]).filter((i) => {
         const other = i.closest(phone ? ".hide-phone" : ".hide-pc");
         return !other || !other.parentElement.querySelector(phone ? ".hide-pc" : ".hide-phone");
       });

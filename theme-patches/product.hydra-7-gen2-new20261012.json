@@ -393,78 +393,50 @@
     "slide_introduction_imgs_6zAiXQ": {
       "type": "Slide-introduction-imgs",
       "blocks": {
-        "slide_introduction_imgs_mwbQKE": {
+        "video_1": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=y0YUu-4rx7A",
             "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-y0YUu-4rx7A.webp",
-            "subtitle": "HYDRA SERIES · HANDS-ON",
+            "subtitle": "HYDRA 9 GEN1 · FULL REVIEW",
             "content": "<p>Should you get an industrial-size laser?</p>",
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "01 / 05"
+            "video_tags": "01 / 03"
           }
         },
-        "slide_introduction_imgs_bEidPR": {
+        "video_2": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=xgY6aEGvvQQ",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-xgY6aEGvvQQ.webp",
-            "subtitle": "HYDRA SERIES · WALKTHROUGH",
-            "content": "<p>Hydra 9 unboxing and features</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=sk-OcNSGa1o",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-sk-OcNSGa1o.jpg",
+            "subtitle": "HYDRA 7 · TUMBLERS",
+            "content": "<p>A small tumbler run on the Hydra 7</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Woodwork by Allan",
+            "video_tags": "02 / 03"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=g6Dcglv9sxE",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-g6Dcglv9sxE.jpg",
+            "subtitle": "HYDRA 9 GEN1 · ENGRAVING TEST",
+            "content": "<p>RF vs. glass tube: which engraves better?</p>",
             "head_title": "",
             "description": "",
             "author": "Wrico Goods",
-            "video_tags": "02 / 05"
-          }
-        },
-        "slide_introduction_imgs_bRQgp7": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=ZQ_VhgOepXE",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-ZQ_VhgOepXE.webp",
-            "subtitle": "HYDRA SERIES · CUT TEST",
-            "content": "<p>RF vs glass tube: Hydra 9 cut tests</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Wrico Goods",
-            "video_tags": "03 / 05"
-          }
-        },
-        "slide_introduction_imgs_EJaaRQ": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=dYYZXY_FHXc",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-dYYZXY_FHXc.webp",
-            "subtitle": "HYDRA SERIES · TUTORIAL",
-            "content": "<p>Hydra touchscreen interface tutorial</p>",
-            "head_title": "",
-            "description": "",
-            "author": "OneLaser",
-            "video_tags": "04 / 05"
-          }
-        },
-        "slide_introduction_imgs_m4ijM3": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=QnASI4XyATU",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-QnASI4XyATU.webp",
-            "subtitle": "HYDRA SERIES · WORKFLOW",
-            "content": "<p>Print to Cut on my OneLaser Hydra 9</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Sechelski Creations",
-            "video_tags": "05 / 05"
+            "video_tags": "03 / 03"
           }
         }
       },
       "block_order": [
-        "slide_introduction_imgs_mwbQKE",
-        "slide_introduction_imgs_bEidPR",
-        "slide_introduction_imgs_bRQgp7",
-        "slide_introduction_imgs_EJaaRQ",
-        "slide_introduction_imgs_m4ijM3"
+        "video_1",
+        "video_2",
+        "video_3"
       ],
       "name": "Slide introduction imgs",
       "settings": {
@@ -477,7 +449,7 @@
         "title_phone_size": 20,
         "text_row": "left",
         "text_row_phone": "left",
-        "description": "<p>Explore hands-on reviews, cutting tests and feature demonstrations. Videos show Hydra series hardware; generations may vary.</p>",
+        "description": "<p>Hands-on reviews and side-by-side tests. Each card names the machine in the video.</p>",
         "descr_size": 16,
         "descr_phone_size": 14,
         "text_links": "",
@@ -653,7 +625,8 @@
         "extra_row_gap_pc": 36,
         "extra_row_gap_tablet": 36,
         "extra_row_gap_mobile": 32
-      }
+      },
+      "disabled": true
     },
     "one_tab_feature_Hgg9YY": {
       "type": "one-tab-feature",
@@ -739,7 +712,8 @@
         "extra_row_gap_tablet": 36,
         "extra_row_gap_mobile": 32,
         "show_rf_power_note": true
-      }
+      },
+      "disabled": true
     },
     "one_banner_column_wbjLae": {
       "type": "One-Banner-column",
@@ -866,7 +840,8 @@
         "show_bottom_border": false,
         "border_radius_pc": 32,
         "border_radius_phone": 24
-      }
+      },
+      "disabled": true
     },
     "one_tab_feature_CVRTer": {
       "type": "one-tab-feature",
@@ -1201,7 +1176,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "one_grid_video_images_rypbe6": {
       "type": "One-grid-video-images",
@@ -1417,7 +1393,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_MekfAz": {
       "type": "product-tech-features",
@@ -1569,7 +1546,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": false
-      }
+      },
+      "disabled": true
     },
     "product_feature_image_hJGBQa": {
       "type": "product-feature-image",
@@ -1627,7 +1605,8 @@
         "padding_top": 10,
         "padding_bottom": 10,
         "blocks_gap": 20
-      }
+      },
+      "disabled": true
     },
     "one_grid_video_images_prA8hE": {
       "type": "One-grid-video-images",
@@ -2587,64 +2566,50 @@
     "slide_introduction_imgs_mig8DG": {
       "type": "Slide-introduction-imgs",
       "blocks": {
-        "slide_introduction_imgs_nyRyQW": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=xTiWwD_oB3U",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-xTiWwD_oB3U.jpg",
+            "subtitle": "HYDRA 7 · OWNER REVIEW",
+            "content": "<p>Six months with a Hydra 7</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Bandit Laser Co.",
+            "video_tags": "01 / 03"
+          }
+        },
+        "video_2": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=vf5KO_kGgmU",
             "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-vf5KO_kGgmU.webp",
-            "subtitle": "HYDRA 16 GEN2",
-            "content": "<p>Hydra 16 Gen2 at Stitchcraft Interiors</p>",
+            "subtitle": "HYDRA 16 GEN2 · OWNER STORY",
+            "content": "<p>A custom car interior shop's Hydra 16</p>",
             "head_title": "",
             "description": "",
             "author": "OneLaser",
-            "video_tags": "01 / 05"
+            "video_tags": "02 / 03"
           }
         },
-        "slide_introduction_imgs_GcHehj": {
+        "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=Fqtlsk_NsKM",
             "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-Fqtlsk_NsKM.webp",
-            "subtitle": "HYDRA SERIES · OWNER STORY",
-            "content": "<p>A pottery owner's Hydra 13 story</p>",
+            "subtitle": "HYDRA 13 · OWNER STORY",
+            "content": "<p>A pottery owner on her Hydra 13</p>",
             "head_title": "",
             "description": "",
             "author": "OneLaser",
-            "video_tags": "02 / 05"
-          }
-        },
-        "slide_introduction_imgs_TPWMty": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=HdP62cQVzs0",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-HdP62cQVzs0.webp",
-            "subtitle": "HYDRA 16 GEN1 · OWNER STORY",
-            "content": "<p>The machine behind his best-selling maps</p>",
-            "head_title": "",
-            "description": "",
-            "author": "OneLaser",
-            "video_tags": "03 / 05"
-          }
-        },
-        "slide_introduction_imgs_4g4bA4": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=godnvdc7raE",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-godnvdc7raE.webp",
-            "subtitle": "HYDRA SERIES · LARGE FORMAT",
-            "content": "<p>Making 5-foot store signs with Hydra 16</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Maker Foundry",
-            "video_tags": "04 / 05"
+            "video_tags": "03 / 03"
           }
         }
       },
       "block_order": [
-        "slide_introduction_imgs_nyRyQW",
-        "slide_introduction_imgs_GcHehj",
-        "slide_introduction_imgs_TPWMty",
-        "slide_introduction_imgs_4g4bA4"
+        "video_1",
+        "video_2",
+        "video_3"
       ],
       "name": "Slide introduction imgs",
       "settings": {
@@ -2657,7 +2622,7 @@
         "title_phone_size": 20,
         "text_row": "left",
         "text_row_phone": "left",
-        "description": "<p>From custom automotive interiors to pottery tools, maps and large-format signs—see how owners put Hydra to work.</p>",
+        "description": "<p>From custom car interiors to pottery tools and maps: see how owners put Hydra to work.</p>",
         "descr_size": 16,
         "descr_phone_size": 14,
         "text_links": "",
@@ -2898,11 +2863,11 @@
             "text": "An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
             "lead": "Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
             "facts": "70W RF tube|Air-cooled, no chiller|Engraves and cuts",
-            "proof": "RF vs glass tube cut tests",
-            "proof_by": "Wrico Goods",
-            "proof_video": "ZQ_VhgOepXE",
-            "sections": "one_tab_feature_Hgg9YY",
-            "part": "70W RF Pro"
+            "proof": "“Handles everything I throw at it, no hiccups.”",
+            "proof_by": "Chris J., Hydra 9 (Gen1) owner",
+            "proof_video": "",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp | One laser for the whole job | The 70W RF tube engraves fine shading and relief, then cuts the piece out. There is no second laser to set up and no water to manage."
           }
         },
         "card_3": {
@@ -2917,8 +2882,8 @@
             "facts": "Switches automatically|Low air for engraving|High air for cutting",
             "proof": "“The airflow control … no more annoying burn marks.”",
             "proof_by": "Emily R., Hydra 16 (Gen1) owner",
-            "sections": "product_tech_features_9KBhhB",
-            "part": "Built-in Airflow"
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-dual-air-assist-v2.webp | Built in, not an add-on | Low air keeps corners and fine engraving clean. High air clears the cut, for faster and safer cutting. The switch follows the job your software sends, so there is nothing to tune by hand."
           }
         },
         "card_4": {
@@ -2933,8 +2898,8 @@
             "facts": "Rated 20,000–30,000 hours|No chiller for the RF tube|Sealed, low maintenance",
             "proof": "“I like having the RF tube … not having any water cooling.”",
             "proof_by": "David F, OneLaser XRF owner, on Trustpilot",
-            "sections": "one_tab_feature_TD6JhT",
-            "part": "Longer Lifespan"
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-rf-lifespan-v2.webp | Years of work from one tube | The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one.\n | No water to look after | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop."
           }
         },
         "card_5": {
@@ -2947,10 +2912,10 @@
             "text": "A focused RF beam captures fine hair, shading, and tiny text.",
             "lead": "The RF beam focuses to a 0.07 mm spot—fine enough for photos, smooth gradients, and tiny text.",
             "facts": "0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
-            "proof": "“Smooth, solid, relatively quiet, accurate.”",
-            "proof_by": "James Kirk, OneLaser XRF owner",
-            "sections": "one_tab_feature_TD6JhT,one_banner_column_wbjLae",
-            "part": "Cleaner Detail"
+            "proof": "“The level of detail the Hydra 9 can get with the RF tube is INSANE …”",
+            "proof_by": "Marcus Lane, Hydra 9 (Gen1) owner",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-rf-cleaner-detail-v2.webp | Small text stays readable | The RF beam is tighter and rounder than a glass tube's, so edges come out crisp. Letters can be as small as 1 mm (0.04 in).\nOneLaser-Hydra_Gen2-hydra-rf-precision-detail-v2.webp | Photos keep their shading | Power follows the grayscale evenly, so fur, faces and skies keep their tones. The 70W RF holds an even depth for 3D relief."
           }
         }
       },
@@ -2989,11 +2954,11 @@
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-faster-response-v3.webp",
             "title": "Deeper cuts, same wattage",
             "group": "Will it pay for itself?",
-            "text": "Adjustable RF pulses cut up to 1.85× deeper than a glass tube of the same wattage.",
-            "lead": "At a lower pulse rate each pulse carries more energy, so RF cuts deeper than a glass tube of equal wattage.",
-            "facts": "Up to 1.85× deeper|Variable-PWM RF|Engraves and cuts with one tube",
-            "sections": "one_tab_feature_TD6JhT",
-            "part": "Faster Response"
+            "text": "Adjust the pulse for depth and swap the lens for the material.",
+            "lead": "Two ways to get more out of the watts you paid for: tune the RF pulse and pick the right lens.",
+            "facts": "Up to 1.85× deeper than glass|1.5 to 4 in lenses|2.5 in lens included",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-faster-response-v3.webp | Slow the pulse, cut deeper | Fast pulses keep high-speed engraving fine. Slower pulses each carry more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage.\ngallery-03-optics-set.webp | Swap the lens for the job | Hydra Gen2 takes lenses from 1.5 to 4 in, and the whole lens assembly swaps quickly. Short lenses suit fine detail, long ones thicker stock. The 2.5 in lens comes with the machine; the others are optional."
           }
         },
         "card_8": {
@@ -3002,24 +2967,24 @@
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp",
             "title": "Runs without a computer",
             "group": "Will it pay for itself?",
-            "text": "Preview, start and check jobs on the 5-inch GT5 touchscreen.",
-            "lead": "Load a file, preview it, and run it from the machine; a job interrupted by a power outage picks up where it left off.",
-            "facts": "5-inch touchscreen + keypad|1 GB job storage|Resumes after a power outage",
-            "sections": "product_tech_features_9KBhhB",
-            "part": "Supercharged GT5"
+            "text": "Start jobs at the touchscreen, and finish them after a power cut.",
+            "lead": "Load a job, preview it and run it from the machine. Your computer is free for the next design.",
+            "facts": "5 in touchscreen + keypad|Resumes after a power outage|Wi-Fi, Ethernet or USB",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-gt5-control-v2.webp | Everything at the GT5 panel | Preview files, change settings, start jobs and check faults on a 5 in touchscreen with real keys beside it. It has 1 GB of memory, about half of it for your files.\n | Power cut? Pick up where you stopped | When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap.\n | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer."
           }
         },
         "card_9": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-speed-motion-hydra-slate-v3.webp",
             "title": "Steady at full speed",
             "group": "Will the work look pro?",
             "text": "No mirror alignment, on a frame tuned to keep vibration down.",
             "lead": "Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
-            "facts": "No mirror alignment|Vibration-tuned frame|Stress-tested structure",
-            "sections": "product_tech_features_MekfAz",
-            "part": "No-alignment"
+            "facts": "No mirror alignment|Vibration-tuned frame|Fatigue and stress tested",
+            "image_asset": "os26-hydra-frame.webp",
+            "sections": "",
+            "items": "os26-hydra-frame.webp | Tuned to run smooth | The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first.\n | No mirrors to align | The optics are fixed in place, so alignment isn't on your to-do list before a job.\n | Tested harder than daily work | The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down."
           }
         },
         "card_10": {
@@ -3028,24 +2993,24 @@
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp",
             "title": "Camera, autofocus, red dot",
             "group": "Will the work look pro?",
-            "text": "Place your design on screen, let the machine autofocus, and check it with the red dot.",
-            "lead": "Less setup between jobs: the camera helps you place your design, the Z-axis sets focus, and the red dot confirms the spot.",
-            "facts": "Camera-assisted placement|Automatic focus|Red-dot positioning",
-            "sections": "product_tech_features_9KBhhB",
-            "part": "Autofocus"
+            "text": "Place your design on screen, let the machine focus, and check the spot.",
+            "lead": "Less setup and less wasted material: see it, focus it, check it, then press start.",
+            "facts": "HD camera in the lid|Automatic focus|Red-dot positioning",
+            "sections": "",
+            "items": "os26-hydra-camera.webp | See the bed on your screen | The camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape and land within millimeters.\nOneLaser-Hydra_Gen2-hydra-gen2-autofocus-red-dot-v2.webp | Focus sets itself | The bed moves to the right distance on its own, with no gauge to fiddle with. Then the red dot shows where the laser will start."
           }
         },
         "card_11": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp",
-            "title": "Protects your lens",
+            "title": "Catches trouble early",
             "group": "Is it safe and reliable?",
-            "text": "Watches lens temperature live and warns you before heat or dirt ruins it.",
-            "lead": "A sensor monitors lens temperature while you work and alerts you before overheating or dirt can burn it.",
-            "facts": "Live lens temperature|Warns before damage|Longer life for your optics",
-            "sections": "product_tech_features_MekfAz",
-            "part": "Real-Time Lens Protection"
+            "text": "Watches the lens, the rail and the air, and warns you before damage.",
+            "lead": "Built-in sensors watch the parts that cost money, and the air you breathe.",
+            "facts": "Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-lens-protection-v2.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nOneLaser-Hydra_Gen2-hydra-gen2-environment-monitoring-v3.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\n | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
           }
         },
         "card_12": {
@@ -3054,24 +3019,24 @@
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-interlocks-v2.webp",
             "title": "Safety built in",
             "group": "Is it safe and reliable?",
-            "text": "FDA Class 1 enclosure, lid and side interlocks, and smoke and overheat alarms.",
-            "lead": "The laser stops when a cover opens, electronics stay sealed off from smoke, and sensors warn of heat and particles.",
-            "facts": "FDA Class 1|Lid and side interlocks|PM2.5 and heat alarms",
-            "sections": "product_tech_features_MekfAz",
-            "part": "Fully Enclosed"
+            "text": "FDA Class 1 enclosure, with interlocks on the lid and side panels.",
+            "lead": "The beam stays inside: the laser won't fire while the lid or a side panel is open.",
+            "facts": "FDA Class 1|Lid and side interlocks|Sealed electronics",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-interlocks-v2.webp | Open a cover and it won't fire | Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design.\n | Smoke stays off the electronics | The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life.\n | Status you can see | An LED light shows the machine's status without walking over to the panel."
           }
         },
         "card_13": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
-            "title": "Long stock and rotary",
+            "title": "Long, tall and round pieces",
             "group": "Will it fit my workflow?",
-            "text": "Pass-through doors for long boards, a port for the optional rotary, and a body that breaks down into 3 parts.",
-            "lead": "Feed long material front to back, add the optional 4-pin rotary for cups and bottles, and move the machine in three parts.",
-            "facts": "Front-to-back pass-through|4-pin rotary port|3-part body fits doorways",
-            "sections": "product_tech_features_bhwMCk",
-            "part": "Go Longer"
+            "text": "Pass-through doors, a bed that drops, and a port for the optional rotary.",
+            "lead": "Take the jobs that don't lie flat inside the bed.",
+            "facts": "0.8 in front-to-back opening|8.9 in bed travel|4-pin rotary port",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Feed long boards straight through | Doors at the front and back let stock run through the machine. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for tall pieces | The bed travels 8.9 in (225 mm), enough for thin sheet or a finished box.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\n | A bed for heavy stock | The work bed holds up to 44 lb (20 kg)."
           }
         },
         "card_14": {
@@ -3080,10 +3045,24 @@
             "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
             "title": "Works with your software",
             "group": "Will it fit my workflow?",
-            "text": "Supports LightBurn, MakerBoost AI, and RDWorks on Windows and macOS.",
-            "lead": "Keep the software you know, or start with MakerBoost AI—built for Hydra with ready-to-use settings.",
-            "facts": "LightBurn|MakerBoost AI|Windows and macOS",
-            "sections": "product_feature_image_hJGBQa"
+            "text": "LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
+            "lead": "Keep the software you know, or let MakerBoost AI suggest the settings.",
+            "facts": "LightBurn and RDWorks|MakerBoost AI|Windows and macOS",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. Hydra takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It recognizes your Hydra, suggests settings for the laser, material and thickness, and reads registration marks for repeat jobs."
+          }
+        },
+        "card_15": {
+          "type": "card",
+          "settings": {
+            "title": "Fits through the door",
+            "group": "Will it fit my workflow?",
+            "text": "The body comes apart in three sections, then levels with a built-in gauge.",
+            "lead": "Getting a machine this size into the shop is part of the plan.",
+            "facts": "Three-section body|Built-in level|Fan, duct and air pump included",
+            "image_asset": "os26-hydra-7-three-parts.webp",
+            "sections": "",
+            "items": "os26-hydra-7-three-parts.webp | Comes apart to get inside | The top and middle together stand 31.9 in (810 mm) tall and the base 11.2 in (285 mm), so it fits through most standard doorways.\n | Level before the first job | A bullseye gauge shows when the machine sits level. A level bed keeps the work even from corner to corner.\n | What comes in the crate | Exhaust fan and duct, air pump, tool kit, lens tool, and network, USB and power cables."
           }
         }
       },
@@ -3096,7 +3075,8 @@
         "card_11",
         "card_12",
         "card_13",
-        "card_14"
+        "card_14",
+        "card_15"
       ],
       "settings": {
         "heading": "More Hydra features",
