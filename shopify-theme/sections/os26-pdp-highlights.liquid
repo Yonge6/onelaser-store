@@ -93,7 +93,9 @@
                 <span>{{ block.settings.title | escape }}</span>{{ go }}
               {%- elsif tier == 'core' -%}
                 <span class="os26-hl-pic">
-                  {%- if block.settings.image != blank -%}
+                  {%- if block.settings.image_asset != blank -%}
+                    <img src="{{ block.settings.image_asset | asset_url }}" alt="" loading="lazy">
+                  {%- elsif block.settings.image != blank -%}
                     {%- if forloop.index == 1 %}{% assign w = '(max-width: 749px) 92vw, 840px' %}{% else %}{% assign w = '(max-width: 749px) 92vw, 420px' %}{% endif -%}
                     {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360, 600, 900, 1300, 1600', sizes: w, alt: '' }}
                   {%- endif -%}
@@ -178,7 +180,7 @@
       "settings": [
         { "type": "select", "id": "size", "label": "How much it matters", "default": "card", "options": [{ "value": "core", "label": "Core point: tile in the grid" }, { "value": "top", "label": "Big card" }, { "value": "card", "label": "Card" }, { "value": "line", "label": "Button without a picture" }] },
         { "type": "image_picker", "id": "image", "label": "Picture" },
-        { "type": "text", "id": "image_asset", "label": "Picture from the theme files", "info": "Cards only: a file name starting with os26-. Used instead of the picture above." },
+        { "type": "text", "id": "image_asset", "label": "Picture from the theme files", "info": "A file name starting with os26-. Used instead of the picture above." },
         { "type": "text", "id": "tag", "label": "Small label", "info": "For example: Optional kit" },
         { "type": "text", "id": "claim", "label": "Big short claim", "info": "Core tiles only. For example: Up to 3× faster" },
         { "type": "text", "id": "title", "label": "Title" },

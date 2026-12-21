@@ -11,7 +11,6 @@
  "Why Choose OneLaser?",
  "U.S. Engineers. Lifetime Support",
  "Fast & Reliable Shipping",
- "{0}-Month Warranty",
  "Safe & Secure Checkout",
  "Total",
  "Taxes, discounts and",
@@ -645,5 +644,8 @@
  "Shipping and returns",
  "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.",
  "Or pay faster with",
- "{0} of {1}, ships within {2} business days"
+ "{0} of {1}, ships within {2} business days",
+ "{0}/{1}/{2}-Year Warranty",
+ "{0}-Year Warranty",
+ "Limited Warranty"
 ]

@@ -11,7 +11,6 @@
  "Why Choose OneLaser?": "Pourquoi choisir OneLaser ?",
  "U.S. Engineers. Lifetime Support": "Ingénieurs aux États-Unis et assistance à vie",
  "Fast & Reliable Shipping": "Livraison rapide et fiable",
- "{0}-Month Warranty": "Garantie de {0} mois",
  "Safe & Secure Checkout": "Paiement sécurisé",
  "Total": "Total",
  "Taxes, discounts and": "Les taxes, les remises et les frais de",
@@ -645,5 +644,8 @@
  "Shipping and returns": "Livraison et retours",
  "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "Hors des {0} États contigus ? Appelez le ({1}) {2}-{3} pour un devis de livraison.",
  "Or pay faster with": "Ou payez plus vite avec",
- "{0} of {1}, ships within {2} business days": "{0} sur {1}, expédition sous {2} jours ouvrés"
+ "{0} of {1}, ships within {2} business days": "{0} sur {1}, expédition sous {2} jours ouvrés",
+ "{0}/{1}/{2}-Year Warranty": "Garantie {0}/{1}/{2} ans",
+ "{0}-Year Warranty": "Garantie {0} an",
+ "Limited Warranty": "Garantie limitée"
 }

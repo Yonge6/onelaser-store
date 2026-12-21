@@ -17,5 +17,8 @@
  "Pre-order": "预订",
  "Ships within {0} business days": "{0} 个工作日内发货",
  "Or pay faster with": "或用快捷支付",
- "{0} of {1}, ships within {2} business days": "{1} 台中有 {0} 台，{2} 个工作日内发货"
+ "{0} of {1}, ships within {2} business days": "{1} 台中有 {0} 台，{2} 个工作日内发货",
+ "Pairs well with your machine": "适合搭配你的机器",
+ "Add": "添加",
+ "Book": "预约"
 }

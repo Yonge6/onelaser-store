@@ -11,7 +11,6 @@
  "Why Choose OneLaser?": "OneLaser が選ばれる理由",
  "U.S. Engineers. Lifetime Support": "米国拠点のエンジニアによる生涯サポート",
  "Fast & Reliable Shipping": "迅速で確実な配送",
- "{0}-Month Warranty": "{0} か月保証",
  "Safe & Secure Checkout": "安全な決済",
  "Total": "合計",
  "Taxes, discounts and": "税金、割引、",
@@ -645,5 +644,8 @@
  "Shipping and returns": "配送と返品について",
  "Outside the lower {0}? Call ({1}) {2}-{3} for a shipping quote.": "米国本土{0}州以外への送料は ({1}) {2}-{3} までお問い合わせください。",
  "Or pay faster with": "または簡単決済",
- "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送"
+ "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送",
+ "{0}/{1}/{2}-Year Warranty": "{0}/{1}/{2}年保証",
+ "{0}-Year Warranty": "{0}年保証",
+ "Limited Warranty": "限定保証"
 }

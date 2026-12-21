@@ -305,5 +305,31 @@ ${when}
 <div class="os26-cd-bar"><span class="os26-cd-bar-total"><small>Total</small><b>{{ cart.total_price | money }}</b></span><button type="submit" name="checkout" form="CartDrawer-Form" class="cart__checkout-button button">{{ 'sections.cart.checkout' | t }}</button></div>
 {%- endif -%}
 `;
-  return { "os26-cart-bar": bar, "os26-cart-pairs": pairs, "os26-cart-notes": notes, "os26-cart-heading": heading, "os26-cart-pay": pay, "os26-cart-style": style };
+  /* The warranty badge says what the Warranty Policy gives the machines in this cart (the user, 12-21: "按 3/2/1 年"): 3/2/1
+     years is for the X Series and Hydra only, a Cobra has one year, a VertiGo's differs by part, accessories have their
+     own. One line for everything would promise a Cobra buyer too much. Kept by scripts/check-cart-notes.mjs. */
+  const warranty = `{%- liquid
+  assign os26_three = false
+  assign os26_one = false
+  assign os26_other = false
+  for item in cart.items
+    if item.product.type == 'Laser'
+      if item.product.handle contains 'hydra' or item.product.handle contains 'xrf' or item.product.handle contains '-xt-'
+        assign os26_three = true
+      elsif item.product.handle contains 'cobra'
+        assign os26_one = true
+      else
+        assign os26_other = true
+      endif
+    elsif item.product.type == 'Refurbished machine'
+      assign os26_other = true
+    endif
+  endfor
+-%}
+{%- if os26_three and os26_one == false and os26_other == false -%}<p>3/2/1-Year Warranty</p>
+{%- elsif os26_one and os26_three == false and os26_other == false -%}<p>1-Year Warranty</p>
+{%- else -%}<p>Limited Warranty</p>
+{%- endif -%}
+`;
+  return { "os26-cart-warranty": warranty, "os26-cart-bar": bar, "os26-cart-pairs": pairs, "os26-cart-notes": notes, "os26-cart-heading": heading, "os26-cart-pay": pay, "os26-cart-style": style };
 }

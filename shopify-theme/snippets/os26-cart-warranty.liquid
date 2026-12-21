@@ -1,0 +1,26 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- liquid
+  assign os26_three = false
+  assign os26_one = false
+  assign os26_other = false
+  for item in cart.items
+    if item.product.type == 'Laser'
+      if item.product.handle contains 'hydra' or item.product.handle contains 'xrf' or item.product.handle contains '-xt-'
+        assign os26_three = true
+      elsif item.product.handle contains 'cobra'
+        assign os26_one = true
+      else
+        assign os26_other = true
+      endif
+    elsif item.product.type == 'Refurbished machine'
+      assign os26_other = true
+    endif
+  endfor
+-%}
+{%- if os26_three and os26_one == false and os26_other == false -%}<p>3/2/1-Year Warranty</p>
+{%- elsif os26_one and os26_three == false and os26_other == false -%}<p>1-Year Warranty</p>
+{%- else -%}<p>Limited Warranty</p>
+{%- endif -%}

@@ -177,8 +177,35 @@ function expressWords() {
   box.prepend(p);
 }
 
-export function cartUx() {
+/* "Pairs well with your machine" on the cart page too (the user, 12-21: "像侧面购物车一样，继续推荐商品加购"): the drawer's own list
+   (snippets/os26-cart-pairs.liquid, drawn on this page for this cart), so both always offer the same. Beside the summary
+   on a computer, under it on a phone. An add draws the page anew (oldtheme.js). add: the store's add of cart.js. */
+function pairsOnPage(add) {
+  const from = document.querySelector("cart-drawer .os26-cd-pairs"), form = document.querySelector("cart-items form#cart"), foot = document.getElementById("main-cart-footer");
+  if (!from || !form || !foot || document.querySelector("cart-items.is-empty")) return;
+  const box = from.cloneNode(true);
+  box.className = "os26-pairs";
+  for (const i of box.querySelectorAll("img")) { i.removeAttribute("srcset"); i.src = i.src.replace(/width=\d+/, "width=360"); }
+  const phone = window.matchMedia("(max-width: 989px)");
+  const place = () => (phone.matches ? foot : form).after(box);
+  place();
+  phone.addEventListener("change", place);
+  const list = document.querySelector("cart-items"); // the last item taken out: nothing to go with it
+  new MutationObserver(() => { box.hidden = list.classList.contains("is-empty"); }).observe(list, { attributes: true, attributeFilter: ["class"] });
+  box.addEventListener("click", async (e) => {
+    const b = e.target.closest?.("[data-os26-pair]");
+    if (!b || box.dataset.busy) return; // one at a time: the page is drawn anew after it
+    box.dataset.busy = "1";
+    busy(b, say("Adding…"));
+    const ok = await Promise.resolve(add(b.dataset.os26Handle || "", Number(b.dataset.os26Pair), 1)).catch(() => null);
+    if (ok === true) return;
+    delete box.dataset.busy;
+    idle(b);
+  });
+}
+
+export function cartUx(add) {
   addFeedback();
   checkoutFeedback();
-  if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); }
+  if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); pairsOnPage(add); }
 }

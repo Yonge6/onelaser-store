@@ -91,6 +91,27 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .cart__footer-wrapper :has(> shopify-accelerated-checkout-cart[wallet-configs="[]"]) #shopify-buyer-consent { display: none !important; }
 .cart__footer-wrapper #shopify-buyer-consent { display: block; margin: 8px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: left; }
 .cart__footer-wrapper #shopify-buyer-consent * { font: inherit !important; }
+/* what goes with the machine in the cart (cartux.js, pairsOnPage): three cards beside the summary, rows on a phone */
+.os26-pairs { margin: 32px 0 0; }
+.os26-pairs[hidden] { display: none; }
+.os26-pairs .os26-cd-pairs-h { margin: 0 0 12px; color: #262629; font: 600 20px/28px Poppins, sans-serif !important; letter-spacing: 0; }
+.os26-pairs ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.os26-pairs li { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px; border: 1px solid #e5e6ea; border-radius: 16px; background: #fff; transition: border-color .15s; }
+.os26-pairs li:hover { border-color: #c7c7cc; }
+.os26-pairs .os26-cd-pair-img { display: block; height: 96px; border-radius: 10px; background: #f5f5f7; }
+.os26-pairs img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.os26-pairs .os26-cd-pair-text { display: grid; flex: 1; align-content: space-between; gap: 6px; min-width: 0; }
+.os26-pairs .os26-cd-pair-text a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #262629; font: 600 14px/20px Poppins, sans-serif !important; letter-spacing: 0; text-decoration: none; }
+.os26-pairs .os26-cd-pair-text a:hover { color: #0b7fc0; }
+.os26-pairs .os26-cd-pair-price { color: #262629; font: 600 14px/20px Poppins, sans-serif !important; letter-spacing: 0; } .os26-pairs .os26-cd-pair-price s { margin-left: 4px; color: #8e8e93; font-weight: 400; }
+.os26-pairs .os26-cd-add { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid #262629; border-radius: 999px; background: #fff; color: #262629; font: 600 14px/20px Poppins, sans-serif !important; letter-spacing: 0; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
+.os26-pairs .os26-cd-add:hover { background: #262629; color: #fff; }
+.os26-pairs .os26-cd-add.os26-busy > .os26-busy-in { background: #262629; font-size: 14px !important; line-height: 20px !important; }
+@media (max-width: 989px) {
+  .os26-pairs ul { grid-template-columns: 1fr; gap: 0; border: 1px solid #e5e6ea; border-radius: 16px; }
+  .os26-pairs li { flex-direction: row; align-items: center; padding: 14px; border: 0; border-radius: 0; background: none; } .os26-pairs li + li { border-top: 1px solid #ececef; }
+  .os26-pairs .os26-cd-pair-img { flex: none; width: 64px; height: 64px; }
+}
 /* the line over the express buttons (cartux.js) */
 .cart__footer-wrapper .os26-or { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; }
 .cart__footer-wrapper .os26-or::before, .cart__footer-wrapper .os26-or::after { content: ""; flex: 1; height: 1px; background: #e0e1e6; }

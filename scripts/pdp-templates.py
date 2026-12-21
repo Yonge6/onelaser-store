@@ -30,11 +30,11 @@ VIDEO = "https://www.1laser.com/cdn/shop/videos/c/vp/"
 # A picture is a file of the shop or, "os26-...", of the theme; {n} is the machine's number.
 RUN_RF = HY + "hydra-gen2-faster-response-v3.webp"
 BOTH = ("", "Both lasers, one job", "On the Hybrid, RF engraves and the glass tube cuts in the same job. LightBurn and MakerBoost switch between them for you. The switching is our own patented design.")
-PAIR = dict(size="top", claim="Pro or Hybrid", title="70W RF, or 38W RF + glass CO₂.", text="Pro engraves and cuts with one 70W RF tube. Hybrid pairs 38W RF with a glass CO₂ tube for thick cuts.",
+PAIR = dict(size="top", claim="Pro or Hybrid", title="Pick the lasers your work needs.", text="Pro engraves and cuts with one 70W RF tube. Hybrid pairs 38W RF with a glass CO₂ tube for thick cuts.",
             lead="Same Hydra platform either way: the difference is the laser setup and how it is cooled.",
             facts="Pro: one 70W RF tube, air-cooled|Hybrid: 38W RF + glass CO₂ tube|Hybrid's glass tube is water-cooled",
             proof="RF vs glass tube cut tests", proof_by="Wrico Goods", proof_video="ZQ_VhgOepXE",
-            image=HY + "hydra-gen2-38w-hybrid-artworks.webp", sections="product_comparison_table_pLLd6f," + SOURCES, items=[BOTH])
+            image_asset="os26-hydra-tile-hybrid.webp", sections="product_comparison_table_pLLd6f," + SOURCES, items=[BOTH])
 # The page, re-planned with Gemini's independent plan and approved by the user (12-17): the five core points by the
 # workbook (P0, then the strongest P1 for US buyers, the fiber kit off until it is for sale); every popup answers first
 # (lead + facts); feature cards in one format, no plain buttons; "what you can make" takes the materials showcase and the
@@ -60,9 +60,9 @@ TESTS, STORIES = "slide_introduction_imgs_6zAiXQ", "slide_introduction_imgs_mig8
 def hydra(n):
     seven = n == 7
     load = "44 lb (20 kg)" if seven else "65 lb (30 kg)"
-    pair = PAIR if not seven else dict(PAIR, claim="70W RF Pro", title="One RF tube engraves and cuts.", text="An air-cooled 70W RF tube delivers fine detail and production cutting—with no chiller.",
+    pair = PAIR if not seven else dict(PAIR, claim="70W RF Pro", title="Engrave and cut with one laser.", text="One air-cooled 70W RF tube does both. No second machine to buy, no chiller to look after.",
         lead="Hydra 7 Gen2 runs the Pro setup: one air-cooled 70W RF tube for both engraving and cutting.",
-        facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", image=RUN_RF,
+        facts="70W RF tube|Air-cooled, no chiller|Engraves and cuts", image_asset="os26-hydra-tile-rfpro.webp",
         proof="“Handles everything I throw at it, no hiccups.”", proof_by="Chris J., Hydra 9 (Gen1) owner", proof_video="", sections="",
         items=[(RUN_RF, "One laser for the whole job", "The 70W RF tube engraves fine shading and relief, then cuts the piece out. There is no second laser to set up and no water to manage.")])
     return dict(
@@ -76,45 +76,45 @@ def hydra(n):
             STORIES: ([SIXMONTHS, INTERIORS, POTTERY] if seven else [POTTERY, INTERIORS, MAPS] if n == 13 else [INTERIORS, POTTERY, MAPS],
                       "From custom car interiors to pottery tools and maps: see how owners put Hydra to work.")},
     cards=[
-        dict(size="top", claim="2,000 mm/s · 4G", title="Real production speed.", text="Closed-loop AC servo motors keep detail sharp at full speed, job after job.",
+        dict(size="top", claim="2,000 mm/s · 4G", title="Get more orders out the door.", text="Engrave at 2,000 mm/s with the detail still sharp, job after job.",
              lead="Closed-loop AC servo motors verify every move, so you can run at full speed without losing detail or skipping steps.",
              facts="2,000 mm/s engraving|4G acceleration|Closed-loop servo control",
              proof="Independent review", proof_by="Make or Break Shop", proof_video="y0YUu-4rx7A",
              image=HY + "speed-motion-hydra-wood-v3.webp", video=VIDEO + "e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4", sections=SPEED),
         pair,
-        dict(size="top", claim="Auto air assist", title="Low air to engrave. High air to cut.", text="Airflow switches on its own between engraving and cutting. No knob to turn.",
+        dict(size="top", claim="Auto air assist", title="Clean edges, no knob to turn.", text="Soft air when you engrave, strong air when you cut. Hydra switches for you.",
              lead="Gentle air keeps engraving clean; strong air speeds up cuts and keeps them safe. Hydra adjusts airflow for you.",
              facts="Switches automatically|Low air for engraving|High air for cutting",
              proof="“The airflow control … no more annoying burn marks.”", proof_by="Emily R., Hydra 16 (Gen1) owner",
-             image=HY + "hydra-gen2-dual-air-assist-v2.webp", sections="", items=[
+             image_asset="os26-hydra-tile-air.webp", sections="", items=[
                  (HY + "hydra-gen2-dual-air-assist-v2.webp", "Built in, not an add-on", "Low air keeps corners and fine engraving clean. High air clears the cut, for faster and safer cutting. The switch follows the job your software sends, so there is nothing to tune by hand.")]),
-        dict(size="top", claim="20,000–30,000 hrs", title="Long-life, air-cooled RF tube.", text="Rated for 20,000–30,000 hours with no chiller for the RF tube—fewer swaps and less downtime.",
+        dict(size="top", claim="20,000–30,000 hrs", title="Years of work from the RF tube.", text="Rated for 20,000–30,000 hours, with no chiller for the RF tube. Less downtime for you.",
              lead="A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
              facts="Rated 20,000–30,000 hours|No chiller for the RF tube|Sealed, low maintenance",
              proof="“I like having the RF tube … not having any water cooling.”", proof_by="David F, OneLaser XRF owner, on Trustpilot",
-             image=HY + "hydra-rf-precision-detail-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-rf-lifespan-v2.webp", "Years of work from one tube", "The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one."),
+             image_asset="os26-hydra-tile-tube.webp", sections="", items=[
+                 (HY + "hydra-gen2-rf-lifespan-v2.webp", "Fewer tubes to buy", "The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one."),
                  ("", "No water to look after", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop." + ("" if seven else " On the Hybrid, the glass tube still needs its chiller."))]),
-        dict(size="top", claim="0.07 mm · 2,000 DPI", title="Photo-sharp detail.", text="A focused RF beam captures fine hair, shading, and tiny text.",
+        dict(size="top", claim="0.07 mm · 2,000 DPI", title="Detail your customers can see.", text="Fine hair, soft shading and tiny text all come out crisp.",
              lead="The RF beam focuses to a 0.07 mm spot—fine enough for photos, smooth gradients, and tiny text.",
              facts="0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
              proof="“The level of detail the Hydra 9 can get with the RF tube is INSANE …”", proof_by="Marcus Lane, Hydra 9 (Gen1) owner",
-             image=HY + "rf-cleaner-detail-v2.webp", sections="", items=[
+             image_asset="os26-hydra-tile-detail.webp", sections="", items=[
                  (HY + "rf-cleaner-detail-v2.webp", "Small text stays readable", "The RF beam is tighter and rounder than a glass tube's, so edges come out crisp. Letters can be as small as 1 mm (0.04 in)."),
                  (HY + "hydra-rf-precision-detail-v2.webp", "Photos keep their shading", "Power follows the grayscale evenly, so fur, faces and skies keep their tones. The 70W RF holds an even depth for 3D relief.")]),
 # The tabs (the user, 12-21: "分类和文案 你再仔细考虑下"; Gemini's copy review): short names of one kind, by what a buyer
         # compares, in the order of the cards. "More Sizes" is the team's card, kept with its own title and words.
-        dict(title="What you can make and sell", group="Materials and projects", text="Materials, finished pieces, and product ideas with price and margin estimates.",
+        dict(title="See what you could sell", group="Materials and projects", text="Materials, finished pieces and product ideas, with price and margin estimates.",
              lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
              facts="Wood, acrylic, leather, glass & more|Product ideas by category|Estimates, not promises",
              image="@one_material_showcase_tabs_9DHTic:0", sections="one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"),
-        dict(title="Deeper cuts, same wattage", group="Materials and projects", text="Slow the pulse to cut deep, speed it up for fine detail.",
+        dict(title="Take on thicker material", group="Materials and projects", text="Slow the pulse and it cuts up to 1.85× deeper than a glass tube of the same wattage.",
              lead="One RF laser does both jobs. You set how fast it pulses to match the work.",
              facts="Up to 1.85× deeper than glass|Fine detail at full speed|One laser for both jobs",
              image_asset="os26-hydra-cut.webp", sections="", items=[
                  ("os26-hydra-cut.webp", "Slow pulses cut deeper", "Each slow pulse carries more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage."),
                  ("os26-hydra-fine.webp", "Fast pulses keep detail fine", "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.")]),
-        dict(title="Long, tall and round pieces", group="Materials and projects", text="Pass-through doors, a bed that drops, and a port for the optional rotary.",
+        dict(title="Say yes to odd-shaped jobs", group="Materials and projects", text="Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.",
              lead="Take the jobs that don't lie flat inside the bed.",
              facts="0.8 in front-to-back opening|8.9 in bed travel|4-pin rotary port",
              image=HY + "hydra-gen2-pass-through-v2.webp", sections="", items=[
@@ -122,52 +122,52 @@ def hydra(n):
                  (HY + "hydra-gen2-height-clearance-v2.webp", "Lower the bed for tall pieces", "The bed travels 8.9 in (225 mm), enough for thin sheet or a finished box."),
                  ("os26-hydra-rotary.webp", "Cups and bottles", "Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately."),
                  ("", "A bed for heavy stock", "The work bed holds up to %s." % load)]),
-        dict(title="Runs without a computer", group="Ease of use", text="Start jobs at the touchscreen, and finish them after a power cut.",
-             lead="Load a job, preview it and run it from the machine. Your computer is free for the next design.",
-             facts="5 in touchscreen + keypad|Resumes after a power outage|Wi-Fi, Ethernet or USB",
+        dict(title="Run jobs from the touchscreen", group="Ease of use", text="Preview, adjust and press start on a 5 in screen, with real keys beside it. No computer needed.",
+             lead="Walk up, tap start, and the job runs. Your computer stays free for the next design.",
+             facts="5 in touchscreen + real keys|Preview files on the screen|No computer needed",
              image=HY + "hydra-gen2-gt5-control-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-gt5-control-v2.webp", "Everything at the GT5 panel", "Preview files, change settings, start jobs and check faults on a 5 in touchscreen with real keys beside it. It has 1 GB of memory, about half of it for your files."),
+                 (HY + "hydra-gen2-gt5-control-v2.webp", "The whole job on one screen", "On the GT5 panel you see the file before you run it, change any setting, start the job and check faults. Real keys sit beside the 5 in screen. It has 1 GB of memory, about half of it for your files."),
                  ("", "Power cut? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
                  ("", "Three ways to send a job", "Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.")]),
-        dict(title="Camera, autofocus, red dot", group="Ease of use", text="Place your design on screen, let the machine focus, and check the spot.",
-             lead="Less setup and less wasted material: see it, focus it, check it, then press start.",
+        dict(title="Smart setup, less wasted stock", group="Ease of use", text="See your design on the real material. Autofocus sets the height, and a red dot marks the start.",
+             lead="Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
              facts="HD camera in the lid|Automatic focus|Red-dot positioning",
              image=HY + "hydra-gen2-autofocus-red-dot-v2.webp", sections="", items=[
                  ("os26-hydra-camera.webp", "See the bed on your screen", "The camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape and land within millimeters."),
                  (HY + "hydra-gen2-autofocus-red-dot-v2.webp", "Focus sets itself", "The bed moves to the right distance on its own, with no gauge to fiddle with. Then the red dot shows where the laser will start.")]),
-        dict(title="Works with your software", group="Ease of use", text="LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
+        dict(title="Keep the software you know", group="Ease of use", text="LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
              lead="Keep the software you know, or let MakerBoost AI suggest the settings.",
              facts="LightBurn and RDWorks|MakerBoost AI|Windows and macOS",
              image="@product_feature_image_hJGBQa:1", sections="", items=[
                  ("OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp", "Open the files you have", "Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. Hydra takes AI, PDF, DXF, SVG, JPG, PNG and more."),
                  ("OneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp", "MakerBoost AI gets you started", "It recognizes your Hydra, suggests settings for the laser, material and thickness, and reads registration marks for repeat jobs.")]),
-        dict(title="Safety built in", group="Safety and reliability", text="FDA Class 1 enclosure, with interlocks on the lid and side panels.",
+        dict(title="Open it and the laser stops", group="Safety and reliability", text="A Class 1 enclosure with interlocks on the lid and side panels, so you can work right beside it.",
              lead="The beam stays inside: the laser won't fire while the lid or a side panel is open.",
              facts="FDA Class 1|Lid and side interlocks|Sealed electronics",
              image_asset="os26-hydra-interlocks.webp", sections="", items=[
                  ("os26-hydra-interlocks.webp", "Open a cover and it won't fire", "Interlocks on the lid and the side panels hold the laser off until everything is closed. The enclosure is an FDA Class 1 design."),
                  ("", "Smoke stays off the electronics", "The electronics sit in their own closed compartment, away from smoke and dust. That means less cleaning and a longer life."),
                  ("", "Status you can see", "An LED light shows the machine's status without walking over to the panel.")]),
-        dict(title="Catches trouble early", group="Safety and reliability", text="Watches the lens, the rail and the air, and warns you before damage.",
+        dict(title="Early warning, fewer surprises", group="Safety and reliability", text="Sensors watch the lens, the rail and the air, so you hear about trouble early.",
              lead="Built-in sensors watch the parts that cost money, and the air you breathe.",
              facts="Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
              image_asset="os26-hydra-lens.webp", sections="", items=[
                  ("os26-hydra-lens.webp", "It looks after the lens", "A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns."),
                  ("os26-hydra-rail.webp", "Too hot? The laser stops", "If it gets too hot under the rail, an alarm sounds and the laser shuts off."),
                  ("", "It checks the air too", "A built-in PM2.5 monitor keeps track of fine smoke particles in the room.")]),
-        dict(title="Steady at full speed", group="Safety and reliability", text="No mirror alignment, on a frame tuned to keep vibration down.",
+        dict(title="Steady quality on long runs", group="Safety and reliability", text="No mirrors to align and a frame tuned against vibration, so big orders stay consistent.",
              lead="Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
              facts="No mirror alignment|Vibration-tuned frame|Fatigue and stress tested",
              image_asset="os26-hydra-frame.webp", sections="", items=[
                  ("os26-hydra-frame.webp", "Tuned to run smooth", "The frame and motion parts are tuned to cut noise, vibration and resonance, so the last piece of a long run looks like the first."),
                  ("", "No mirrors to align", "The optics are fixed in place, so alignment isn't on your to-do list before a job."),
                  ("", "Tested harder than daily work", "The design went through long fatigue runs and stress tests. The wiring has fewer points that can fail, and faults are quicker to track down.")]),
-        dict(title="More Sizes · More Possibilities", group="Size and setup", text="Four working areas, from 27.6 × 19.7 in up to 63 × 39.4 in.",
+        dict(title="More Sizes · More Possibilities", group="Size and setup", text="Start small or go big. Four beds, from 27.6 × 19.7 in up to 63 × 39.4 in.",
              lead="Choose the size that fits your business and scale with confidence.",
              facts="700 × 500 mm to 1,600 × 1,000 mm|Small batches to large formats|One platform in every size",
              image=HY + "hydra-gen2-workspace-sizes-v2.webp", sections="", items=[
                  (HY + "hydra-gen2-workspace-sizes-v2.webp", "From 700×500 mm up to 1600×1000 mm", "The Hydra Gen2 Series offers a full range of working-area options—from 700×500 mm up to 1600×1000 mm—supporting everything from fine-detail engraving and small-batch production to large-format industrial workflows.")]),
-        dict(title="Fits through the door", group="Size and setup", text="The body comes apart in three sections, then levels with a built-in gauge.",
+        dict(title="Fits through most shop doors", group="Size and setup", text="It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.",
              lead="Getting a machine this size into the shop is part of the plan.",
              facts="Three-section body|Built-in level|Fan, duct and air pump included",
              image_asset="os26-hydra-{n}-three-parts.webp", sections="", items=[

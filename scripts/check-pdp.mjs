@@ -198,9 +198,10 @@ for (const name of names) {
     if (order.some((k) => !sections[k].disabled && JSON.stringify(sections[k]).includes("hydra-all-material-banner"))) say("the banner hydra-all-material-banner sells the fiber kit, which is not for sale yet");
     if (/fiber|metal marking/i.test(told)) say("the fiber kit is not for sale yet: no word about it");
   }
+  if ((read("shopify-theme/sections/os26-pdp-highlights.liquid").match(/if block\.settings\.image_asset != blank/g) || []).length < 2) say("the core tiles and the cards must both draw a picture of the theme (image_asset in os26-pdp-highlights.liquid)");
   const opened = new Set();
   for (const c of [...cores, ...cards]) {
-    if (c.size !== "line" && !c.image?.startsWith("shopify://shop_images/") && !(c.size !== "core" && c.image_asset)) say(`card "${c.title}" has no picture`);
+    if (c.size !== "line" && !c.image?.startsWith("shopify://shop_images/") && !c.image_asset) say(`card "${c.title}" has no picture`);
     if (c.title.length > (c.size === "core" ? 40 : tier("top") || cores.length ? 34 : 27)) say(`card title "${c.title}" is too long and breaks into three lines on a phone`);
     const words = JSON.stringify(keysOf(c).map((k) => ({ ...sections[k], blocks: Object.values(sections[k]?.blocks || {}).filter((b) => !b.disabled) })));
     if (c.part && !words.includes(`"${c.part}`)) say(`card "${c.title}" opens at "${c.part}", and no heading there starts with these words`);

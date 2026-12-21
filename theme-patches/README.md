@@ -102,3 +102,5 @@ them again without re-reading the draft theme first, since someone may have chan
   the cart with a note on the line ("Pre-order: Ships within 30 business days") instead of the syncX selling plan, so the
   store draws its real express buttons (the user's decision). Draft theme only; the live theme still sends the plan until
   launch. Kept by scripts/check-preorder.mjs.
+- 2026-12-21 `cart-drawer.liquid`: the warranty badge follows the machines in the cart (`os26-cart-warranty`), not the theme
+  setting "12-Month Warranty".

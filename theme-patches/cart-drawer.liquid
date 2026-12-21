@@ -514,7 +514,8 @@
 
                     {% if current_text != blank %}
                       <div class="badge-text">
-                        {{ current_text }}
+                        {%- comment -%} os26: the warranty of the machines in this cart, by the policy {%- endcomment -%}
+                        {%- if current_text contains 'Warranty' -%}{% render 'os26-cart-warranty' %}{%- else -%}{{ current_text }}{%- endif -%}
                       </div>
                     {% endif %}
                   </div>
