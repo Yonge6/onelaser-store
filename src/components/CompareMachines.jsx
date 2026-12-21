@@ -174,32 +174,71 @@ export function CompareSheet({ handle = null, picks, onPicks, onClose }) {
   );
 }
 
-/* On a machine's page: one band with a button instead of the whole table (the table made the page much longer), as
-   wide as the page's other sections. It shows the machines the sheet will open with: this machine first, then its own
-   line, then the other lines' flagships (startSet); a tap on any of them opens the sheet too. */
+/* The machines the band on a machine's page shows: its own line in the line's order (Hydra 7, 9, 13, 16), this one among
+   them; a line of one or two is filled up with the other lines' flagships. */
+export function bandSet(list, handle) {
+  const here = list.find((m) => m.handle === handle);
+  if (!here) return [];
+  const own = list.filter((m) => m.line === here.line);
+  const more = startSet(list, handle).map((h) => list.find((m) => m.handle === h)).filter((m) => !own.includes(m));
+  return [...own, ...more.slice(0, Math.max(0, 3 - own.length))];
+}
+/** A flat bed's size from its spec, "35.4 × 23.6 in (900 × 600 mm)" → { w: 900, d: 600, text: "35.4 × 23.6 in" }; null for a rotary machine. */
+export const bedOf = (m) => {
+  const x = /^([\d.]+ × [\d.]+ in) \(([\d,]+) × ([\d,]+) mm\)$/.exec(m.spec["Work area"] || "");
+  return x && { text: x[1], w: Number(x[2].replace(/,/g, "")), d: Number(x[3].replace(/,/g, "")) };
+};
+/** What the band says: when speed and resolution are the same in the whole line, only the size is left to choose. */
+export function bandWords(show) {
+  const one = (k) => show.every((m) => m.spec[k] && m.spec[k] === show[0].spec[k]);
+  const sizes = new Set(show.map((m) => bedOf(m)?.text));
+  return show.every((m) => m.line === show[0].line) && !sizes.has(undefined) && sizes.size === show.length && one("Max engraving speed") && one("Max resolution") ? "size" : "any";
+}
+
+/* On a machine's page: the machine among its own line, so the visitor sees what sets them apart without opening anything
+   (the user, 12-20: "需要优化，你看下怎么设计更好"; before: three small pictures and a button). Each card: the picture,
+   the bed drawn to one scale inside the largest bed of the row, who it is for, the price. A tap on another machine opens
+   the comparison with this one and that one in the first two columns; the button opens it as it is. */
 export function CompareEntry({ handle, dark = false }) {
   const list = useMemo(comparable, []);
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
   if (!here || list.length < 2) return null;
   const start = startSet(list, handle);
-  const show = start.slice(0, 3).map((h) => list.find((m) => m.handle === h));
-  const go = () => setPicks(start);
+  const show = bandSet(list, handle);
+  const beds = show.map(bedOf);
+  const big = { w: Math.max(...beds.map((b) => b?.w || 0)), d: Math.max(...beds.map((b) => b?.d || 0)) };
+  const plain = (m) => m.name.replace(/™/g, "");
+  const size = bandWords(show) === "size";
+  const go = (h) => setPicks(h ? [handle, h, ...start.filter((x) => x !== handle && x !== h)] : start);
   return (
     <section className={`cm-entry${dark ? " dark" : ""}`}>
-      <div className="cm-entry-text">
-        <h2>{t("Compare models")}</h2>
-        <p>{tf("Put {name} side by side with any other OneLaser machine.", { name: here.name })}</p>
+      <div className="cm-entry-head">
+        <div>
+          <h2>{size ? t("Which size fits your shop?") : t("Compare models")}</h2>
+          <p>{size ? tf("Every {line} runs at the same speed and resolution. Pick by bed size.", { line: here.line.replace(/ Series$/, "") }) : tf("Put {name} side by side with any other OneLaser machine.", { name: here.name })}</p>
+        </div>
+        <button type="button" className="cm-entry-go" onClick={() => go()}>{t("Compare all specs")}</button>
       </div>
-      <button type="button" className="cm-entry-row" onClick={go} aria-label={t("Compare models")}>
-        {show.map((m, i) => (
-          <span key={m.handle} className={i ? "cm-entry-m" : "cm-entry-m here"}>
-            <span className="cm-entry-pic"><img src={img(frontImg(m), 320)} alt="" loading="lazy" /></span>
-            <b>{m.name.replace(/™/g, "")}</b>
-          </span>
-        ))}
-      </button>
-      <button type="button" className="cm-entry-go" onClick={go}>{t("Compare models")} →</button>
+      <ul className={`cm-entry-row n${show.length}`}>
+        {show.map((m, i) => {
+          const at = m === here;
+          const bed = beds[i];
+          const card = (
+            <>
+              <span className="cm-entry-pic"><HeadPicture src={frontImg(m)} /></span>
+              <span className="cm-entry-name"><b>{plain(m)}</b>{at && <em>{t("Now Viewing")}</em>}</span>
+              <span className="cm-entry-bed">
+                {bed && <svg viewBox={`0 0 ${big.w} ${big.d}`} width="72" height={Math.round((72 * big.d) / big.w)} aria-hidden="true"><rect className="all" width={big.w} height={big.d} rx="40" /><rect className="own" y={big.d - bed.d} width={bed.w} height={bed.d} rx="40" /></svg>}
+                <span><small>{t("Work area")}</small><b>{bed?.text || m.spec["Work area"]}</b></span>
+              </span>
+              {m.bestFor && <span className="cm-entry-for">{t(m.bestFor)}</span>}
+              <span className="cm-entry-foot"><span>{m.priceVaries && t("From")} <strong>{money(m.price)}</strong></span>{!at && <i>{t("Compare")} ›</i>}</span>
+            </>
+          );
+          return <li key={m.handle}>{at ? <div className="cm-entry-m here">{card}</div> : <button type="button" className="cm-entry-m" aria-haspopup="dialog" aria-label={tf("Compare {a} with {b}", { a: plain(here), b: plain(m) })} onClick={() => go(m.handle)}>{card}</button>}</li>;
+        })}
+      </ul>
       {picks && <CompareSheet handle={handle} picks={picks} onPicks={setPicks} onClose={() => setPicks(null)} />}
     </section>
   );
