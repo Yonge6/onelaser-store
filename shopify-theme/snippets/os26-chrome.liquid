@@ -16,6 +16,8 @@
 {% enddoc %}
 {%- comment -%} text pages the layout does not hand to snippets/ol-shipping-policy.liquid itself {%- endcomment -%}
 {%- assign os26_doc_pages = 'sms-terms,onelaser-giveaway-general-terms-conditions,data-sharing-opt-out' | split: ',' -%}
+{%- comment -%} the team's own pages that get the new look from src/shopify/pages.css (the same list is in src/shopify/pagetext.js) {%- endcomment -%}
+{%- assign os26_team_pages = 'troubleshooting,after-sales-service,demoroom,community-videos,find-demo-host,user-manual,machine-comparison,trade-up,customer-feedback,support-and-feedback,engineer-1-on-1-feedback,education,makerboost,sample-testing,wood-laser-engraving-cutting-ideas,questions,product-pricing-delivery-changes' | split: ',' -%}
 {%- case part -%}
   {%- when 'head' -%}
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
@@ -39,6 +41,8 @@
     {%- if request.page_type == 'policy' or request.path contains '/policies/' or request.path contains '/pages/warranty-policy' or request.path contains '/pages/policies' or os26_doc_pages contains page.handle -%}
       {{ 'os26-doc.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
+    {%- if request.page_type == 'page' and os26_team_pages contains page.handle -%}{{ 'os26-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
+    {%- if request.page_type == 'product' and product.type != 'Laser' -%}{{ 'os26-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.page_type == 'cart' -%}{{ 'os26-cart.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}
       {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}

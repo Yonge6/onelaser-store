@@ -30,6 +30,8 @@ const PAGE_TEMPLATES = [
   ["/pages/testimonials", "os26-stories", "user-testimonial"],
   ["/pages/onelaser-rewards", "os26-rewards", "onelaser-loyalty-program"],
   ["/pages/partners", "os26-partners", "partner"],
+  ["/pages/help-me-choose", "os26-finder", "finder"],
+  ["/pages/reviews", "os26-reviews", "reviews"],
 ];
 const pages = [
   ["/", "new", "index"],

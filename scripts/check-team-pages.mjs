@@ -1,0 +1,53 @@
+/* The team's own pages in the new look (src/shopify/pages.css) and the listing pages' first screen.
+   1. Every rule of pages.css starts with "#MainContent": one that does not would change the menu and footer too.
+   2. The pages that load it (snippets/os26-chrome.liquid, os26_team_pages) are the ones that are translated
+      (src/shopify/pagetext.js, PAGES → "team-pages"): a page missing in one list looks old or stays English.
+   3. A form's list entry without a value of its own is never translated: its text is what the team receives.
+   4. The edited templates (theme-patches/pages) are what scripts/page-edits.py makes, and no button on the support pages
+      leads nowhere (the Support Hub's "Call us" had no address, its ticket button opened the feedback form).
+   5. Every listing the store has shows a picture and a sentence (src/data/listPages.js, public/assets/list).
+   Fix: the message names the file and what is missing. */
+import { existsSync, readFileSync, readdirSync, mkdtempSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import postcss from "postcss";
+import { LIST_LEAD, LIST_PICS } from "../src/data/listPages.js";
+import { COLLECTION_URL, hasOwnCollection } from "../src/shopify/shop.js";
+
+const fails = [];
+const read = (f) => readFileSync(f, "utf8");
+const css = process.argv[2] || "src/shopify/pages.css"; // another file: for trying this check on a copy
+postcss.parse(read(css)).walkRules((r) => { for (const s of r.selectors) if (!/^#MainContent(?![\w-])/.test(s)) fails.push(`${css}:${r.source.start.line}: "${s.slice(0, 70)}" must start with "#MainContent"`); });
+
+const chrome = read("shopify-theme/snippets/os26-chrome.liquid");
+const look = (/assign os26_team_pages = '([^']+)'/.exec(chrome)?.[1] || "").split(",").filter(Boolean).sort();
+const text = read("src/shopify/pagetext.js");
+const said = [...text.matchAll(/"\/pages\/([\w-]+)": "team-pages"/g)].map((m) => m[1]).sort();
+if (!look.length) fails.push("snippets/os26-chrome.liquid: no os26_team_pages list");
+for (const h of look) if (!said.includes(h)) fails.push(`/pages/${h} has the new look but stays English: add it to PAGES in src/shopify/pagetext.js`);
+for (const h of said) if (!look.includes(h)) fails.push(`/pages/${h} is translated but has the old look: add it to os26_team_pages in snippets/os26-chrome.liquid`);
+if (!/os26_team_pages contains page\.handle -%\}\{\{ 'os26-pages\.css'/.test(chrome)) fails.push("snippets/os26-chrome.liquid must load os26-pages.css on the pages of os26_team_pages");
+if (!/const SKIP = "[^"]*option:not\(\[value\]\)/.test(text)) fails.push("src/shopify/pagetext.js: SKIP must keep option:not([value]): translating such an entry changes what the team receives from a form");
+
+const dir = "theme-patches/pages";
+try {
+  const out = mkdtempSync(join(tmpdir(), "os26-pages-"));
+  execFileSync("python3", ["-I", "scripts/page-edits.py", dir, out], { stdio: "pipe" });
+  for (const f of readdirSync(dir)) if (read(join(dir, f)) !== read(join(out, f))) fails.push(`${dir}/${f} is not what scripts/page-edits.py makes: run it again on the draft's templates`);
+} catch (e) { fails.push(`scripts/page-edits.py: ${String(e.stderr || e.message).trim()}`); }
+for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"]) {
+  const { sections } = JSON.parse(read(join(dir, f)).replace(/^\s*\/\*[\s\S]*?\*\//, ""));
+  for (const s of Object.values(sections)) for (const b of Object.values(s.blocks || {})) {
+    const x = b.settings || {};
+    if (x.btn_text && !Object.entries(x).some(([k, v]) => /url|link/.test(k) && v)) fails.push(`${dir}/${f}: the button "${x.btn_text}" leads nowhere (EDITS in scripts/page-edits.py)`);
+    if (/ticket/i.test(x.btn_text || "") && /customer-feedback/.test(x.url || "")) fails.push(`${dir}/${f}: "${x.btn_text}" opens the feedback form, not a ticket`);
+  }
+}
+
+for (const k of Object.keys(COLLECTION_URL).filter(hasOwnCollection)) {
+  if (!LIST_LEAD[k]) fails.push(`src/data/listPages.js: LIST_LEAD has no sentence for "${k}"`);
+  if (!LIST_PICS[k] || !existsSync(`public/assets/${LIST_PICS[k]}`)) fails.push(`src/data/listPages.js: "${k}" has no picture (public/assets/${LIST_PICS[k] || "list/…"})`);
+}
+if (fails.length) { console.error(`\n[team pages] ${fails.length} problem(s):\n  ${fails.slice(0, 30).join("\n  ")}\n(see the notes at the top of scripts/check-team-pages.mjs)`); process.exit(1); }
+console.log(`team pages: ${look.length} pages in the new look and translated, ${Object.keys(LIST_PICS).length} listing pictures`);

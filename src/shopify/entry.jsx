@@ -28,6 +28,11 @@ import Finance from "../pages/Finance.jsx";
 import Payment from "../pages/Payment.jsx";
 import About from "../pages/About.jsx";
 import LoanForm from "../pages/LoanForm.jsx";
+import HelpChoose from "../pages/HelpChoose.jsx";
+import Reviews from "../pages/Reviews.jsx";
+import Catalog from "../pages/Catalog.jsx";
+import NotFound from "../pages/NotFound.jsx";
+import Search from "../pages/Search.jsx";
 import Assistant from "../components/Assistant.jsx";
 import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
@@ -146,7 +151,7 @@ function start() {
   const drawer = !OLD_PAGE() && !/^\/cart\b/.test(window.location.pathname);
   mount("os26-header", () => <><Header path={path} /><Popup />{drawer && <CartDrawer />}</>);
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
-  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.page === "financing" ? () => <Finance /> : d.page === "payment" ? () => <Payment /> : d.page === "about" ? () => <About /> : d.page === "loan" ? () => <LoanForm /> : d.page === "contact" ? () => <Contact /> : d.page === "community" ? () => <Community /> : d.page === "stories" ? () => <Stories /> : d.page === "rewards" ? () => <Rewards /> : d.page === "partners" ? () => <Partners /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
+  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.page === "financing" ? () => <Finance /> : d.page === "payment" ? () => <Payment /> : d.page === "about" ? () => <About /> : d.page === "loan" ? () => <LoanForm /> : d.page === "contact" ? () => <Contact /> : d.page === "community" ? () => <Community /> : d.page === "stories" ? () => <Stories /> : d.page === "rewards" ? () => <Rewards /> : d.page === "partners" ? () => <Partners /> : d.page === "choose" ? () => <HelpChoose /> : d.page === "reviews" ? () => <Reviews /> : d.page === "catalog" ? () => <Catalog /> : d.page === "notfound" ? () => <NotFound /> : d.page === "search" ? () => <Search /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
   if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product

@@ -24,12 +24,30 @@ export const PAGES = {
   "cobra-10-100w-co2-laser-engraver-cutter": "cobra",
   "cobra-14-130w-co2-laser-engraver-cutter": "cobra",
   "/cart": "cart", // the store's cart page
+  // the team's own pages (src/shopify/pages.css; the same list is in snippets/os26-chrome.liquid) share one list
+  "/pages/troubleshooting": "team-pages",
+  "/pages/after-sales-service": "team-pages",
+  "/pages/demoroom": "team-pages",
+  "/pages/community-videos": "team-pages",
+  "/pages/find-demo-host": "team-pages",
+  "/pages/user-manual": "team-pages",
+  "/pages/machine-comparison": "team-pages",
+  "/pages/trade-up": "team-pages",
+  "/pages/customer-feedback": "team-pages",
+  "/pages/support-and-feedback": "team-pages",
+  "/pages/engineer-1-on-1-feedback": "team-pages",
+  "/pages/education": "team-pages",
+  "/pages/makerboost": "team-pages",
+  "/pages/sample-testing": "team-pages",
+  "/pages/wood-laser-engraving-cutting-ideas": "team-pages",
+  "/pages/questions": "team-pages",
+  "/pages/product-pricing-delivery-changes": "team-pages",
 };
 
-/** This page's place in PAGES: a product's handle, or "/cart". */
-export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/cart\/?$/.test(window.location.pathname) ? "/cart" : ""));
+/** This page's place in PAGES: a product's handle, "/cart" or "/pages/<handle>". */
+export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/(cart|pages\/[^/]+)\/?$/.exec(window.location.pathname) || [""])[0].replace(/\/$/, ""));
 
-const SKIP = ".os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
+const SKIP = ".os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, option:not([value]), .develic-map, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
 const HEADS = ".tab-item, h2, h3, h4, .tech-showcase__badge";
 const ATTRS = ["placeholder"];

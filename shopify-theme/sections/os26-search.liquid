@@ -1,0 +1,33 @@
+{% comment %}
+  The store's search results in the 2026 redesign (templates/search.json, layout os26). The store searches; the list goes
+  to assets/os26-app.js (src/pages/Search.jsx), which draws products, guides and pages in tabs. The plain list below is
+  what shows before the script starts. Left out: the free call (a $0 product), refurbished machines (their own page
+  carries the terms) and gift wrap parts without a price.
+{% endcomment %}
+{%- paginate search.results by 100 -%}
+<script>
+  window.__OS26__.search = {
+    q: {{ search.terms | json }},
+    products: [{%- for r in search.results -%}{%- if r.object_type == 'product' and r.price > 0 and r.type != 'Refurbished machine' -%}{{ r.handle | json }},{%- endif -%}{%- endfor -%}],
+    articles: [{%- for r in search.results -%}{%- if r.object_type == 'article' -%}{ t: {{ r.title | json }}, u: {{ r.url | json }}, i: {% if r.image %}{{ r.image | image_url: width: 1200 | json }}{% else %}null{% endif %} },{%- endif -%}{%- endfor -%}],
+    pages: [{%- for r in search.results -%}{%- if r.object_type == 'page' -%}{ t: {{ r.title | json }}, u: {{ r.url | json }} },{%- endif -%}{%- endfor -%}]
+  };
+  // products found here that the site-wide list (snippets/os26-data.liquid) does not have
+  window.__OS26__.live = Object.assign({
+    {%- for r in search.results -%}{%- if r.object_type == 'product' and r.price > 0 and r.type != 'Refurbished machine' -%}
+      {%- assign os26_kind = 'accessory' -%}{%- if r.type == 'Laser' -%}{%- assign os26_kind = 'machine' -%}{%- endif -%}
+      {%- render 'os26-product-data', p: r, kind: os26_kind -%}
+    {%- endif -%}{%- endfor -%}
+  }, window.__OS26__.live);
+</script>
+<div id="os26-page">
+  <section class="cs-pre">
+    <h1>{% if search.performed %}Results for “{{ search.terms | escape }}”{% else %}Search the store{% endif %}</h1>
+    <form action="{{ routes.search_url }}" role="search"><input type="search" name="q" value="{{ search.terms | escape }}" aria-label="Search"><button type="submit">Search</button></form>
+    <ul>{%- for r in search.results -%}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{%- endfor -%}</ul>
+  </section>
+</div>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "OS26 search", "settings": [] }
+{% endschema %}

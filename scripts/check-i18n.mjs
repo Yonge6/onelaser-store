@@ -39,6 +39,8 @@ found.needed.forEach((k) => keys.add(k));
 const { scanExports } = await import(pathToFileURL(path.join(root, "scripts/i18n-scan.mjs")).href);
 const SHOWN = ["promo", "nav", "footer", "benefits", "heroSlides", "homeTabs", "shortSlogans", "homeFaq", "homeStandard", "faq", "ownerVideos", "buildQuality", "SERIES_COPY"];
 scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(k));
+// the listing pages' sentences (src/pages/Collection.jsx, Catalog.jsx)
+Object.values((await import(pathToFileURL(path.join(root, "src/data/listPages.js")).href)).LIST_LEAD).forEach((k) => keys.add(k));
 // material and accessory pages (src/pages/Supply.jsx): product names, sizes and speeds stay as they are, the rest is shown through t()
 const SIZE = /^[\d.,\/″×() a-z%]+$|^\d+ (mm\/s|DPI)$/;
 scanExports(path.join(root, "src/data/supplies.js"), ["MATERIALS", "FAMILIES", "ROTARIES", "MODES", "ROTARY_SPECS", "CLOSER"]).forEach((k) => { if (!SIZE.test(k)) keys.add(k); });

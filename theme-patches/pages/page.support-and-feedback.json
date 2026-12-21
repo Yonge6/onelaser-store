@@ -1,0 +1,106 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "basic_banner_YB7JBX": {
+      "type": "basic-banner",
+      "disabled": true,
+      "name": "Basic Banner",
+      "settings": {
+        "show_collection_description": false,
+        "image_pc": "shopify://shop_images/Policy.jpg",
+        "link_url": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "1740623770eed6460c": {
+      "type": "apps",
+      "blocks": {
+        "cevoid_engagement_program_program_widget_bgM98F": {
+          "type": "shopify://apps/cevoid-loyalty-platform/blocks/program-widget/9450f6a3-c2f4-4c2b-89fd-0e953de7e620",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "cevoid_engagement_program_program_widget_bgM98F"
+      ],
+      "disabled": true,
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "one_form_list_xYUCty": {
+      "type": "one-form-list",
+      "blocks": {
+        "form_iten_WGmAMN": {
+          "type": "form_iten",
+          "settings": {
+            "form_category": "zoho",
+            "form_icon": "shopify://shop_images/logo_single_number_b2954d39-f4bf-4443-9227-313452ec041a.svg",
+            "form_title": "ONELASER Customer Support",
+            "form_des": "Here to assist with order tracking, returns, and any logistics-related concerns.",
+            "btn_link": "https://zohodesk.1laser.com/portal/en/newticket?departmentId=1041815000001167070&layoutId=1041815000001177509",
+            "btn_text": "Submit Ticket"
+          }
+        },
+        "form_iten_9JKYwX": {
+          "type": "form_iten",
+          "settings": {
+            "form_category": "zoho",
+            "form_icon": "shopify://shop_images/logo_single_number_b2954d39-f4bf-4443-9227-313452ec041a.svg",
+            "form_title": "ONELASER Technical Support",
+            "form_des": "Providing expert technical solutions to keep your operations running smoothly.",
+            "btn_link": "https://zohodesk.1laser.com/portal/en/newticket?departmentId=1041815000001178575&layoutId=1041815000001185014",
+            "btn_text": "Submit Ticket"
+          }
+        },
+        "form_iten_GMnWpP": {
+          "type": "form_iten",
+          "settings": {
+            "form_category": "monday",
+            "form_icon": "shopify://shop_images/logo_single_number_b2954d39-f4bf-4443-9227-313452ec041a.svg",
+            "form_title": "Feedback to OneLaser",
+            "form_des": "Whether you're a customer, partner, supplier, or someone with great ideas, this is your direct channel to the ONELASER Executive Team.",
+            "btn_link": "https://forms.monday.com/forms/4bb8489409be37b98abba5ae1cdfb7ab?r=use1",
+            "btn_text": "Submit Ticket"
+          }
+        }
+      },
+      "block_order": [
+        "form_iten_WGmAMN",
+        "form_iten_9JKYwX",
+        "form_iten_GMnWpP"
+      ],
+      "name": "One Form List",
+      "settings": {
+        "zoho_form_title": "Get support",
+        "monday_form_title": "Share your ideas",
+        "open_in_new_tab": true,
+        "mt_pc": 40,
+        "mb_pc": 40,
+        "mt_mb": 80,
+        "mb_mb": 80
+      }
+    }
+  },
+  "order": [
+    "basic_banner_YB7JBX",
+    "main",
+    "1740623770eed6460c",
+    "one_form_list_xYUCty"
+  ]
+}

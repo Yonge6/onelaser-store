@@ -1,0 +1,507 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "image_banner_qzhpQC": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_jh3Vji": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>ONELASER PARTNERS</p>",
+            "heading_special": "<p>Image banner</p>",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_jh3Vji"
+      ],
+      "disabled": true,
+      "settings": {
+        "class": "",
+        "head": "",
+        "page_name": "",
+        "show_bread_crumbs": false,
+        "image": "shopify://shop_images/OneLaser_Partners_desktop.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "desktop_content_position": "middle-center",
+        "show_text_box": false,
+        "desktop_content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": false,
+        "use_h1_tag_for_title": true,
+        "show_top_image": false
+      }
+    },
+    "assist_banner_FTDM6x": {
+      "type": "assist-banner",
+      "settings": {
+        "page_name": "",
+        "title": "<p>Try Before You Buy</p><p>Experience OneLaser in Action!\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</p>",
+        "text": "",
+        "image_pc": "shopify://shop_images/find_demo_host_2.jpg",
+        "image_mb": "shopify://shop_images/find_demo_host_1.jpg",
+        "show_breadcrumb": false,
+        "pc_height": 350,
+        "text_max_width": 645,
+        "color": "#ffffff",
+        "filter": false
+      }
+    },
+    "basis_text_wdRYWR": {
+      "type": "basis-text",
+      "disabled": true,
+      "settings": {
+        "title": "What is OneLaser Partners?",
+        "text": "OneLaser Partners is our mission to empower creators, small business owners, and makers alike. As a partner, you will receive exclusive perks and benefits for joining a community dedicated to advancing creative technology through our innovative laser solutions."
+      }
+    },
+    "partner_video_ABDMjJ": {
+      "type": "partner-video",
+      "blocks": {
+        "video_item_gdFDhP": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/CraftyKari OneLaser.mp4"
+          }
+        },
+        "video_item_Fn3rxq": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/handcrafted by trey.mp4"
+          }
+        },
+        "video_item_qnYnqC": {
+          "type": "video_item",
+          "settings": {
+            "video": "shopify://files/videos/MAKINGATHOME.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "video_item_gdFDhP",
+        "video_item_Fn3rxq",
+        "video_item_qnYnqC"
+      ],
+      "disabled": true,
+      "settings": {
+        "main_title": "Who Can Join?",
+        "main_text": "Love creating engaging content and connecting with your audience? Join us to showcase innovative tech, share ideas, and inspire others with a brand that celebrates creativity and entrepreneurship!",
+        "url": "https://af.uppromote.com/OneLaser/register",
+        "btn_text": "Join Now & Start Earning!"
+      }
+    },
+    "partner_benefits_PYVfqt": {
+      "type": "partner-benefits",
+      "blocks": {
+        "item_YTz6Ap": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Hands-On_Experience.jpg",
+            "title": "Hands-On Experience",
+            "text": "Test the power, precision, and versatility of OneLaser machines before making a purchase. Engrave your own samples and see real results in action."
+          }
+        },
+        "item_yjEiVx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Personalized_Demonstration.jpg",
+            "title": "Personalized Demonstration",
+            "text": "Explore different materials, applications, and engraving depths with expert guidance to ensure the perfect fit for your needs."
+          }
+        },
+        "item_bMddAb": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/skilled_demo_host_2.jpg",
+            "title": "Confident Decision-Making",
+            "text": "Get all your questions answered by a skilled demo host, compare options, and invest in the right laser with certainty."
+          }
+        }
+      },
+      "block_order": [
+        "item_YTz6Ap",
+        "item_yjEiVx",
+        "item_bMddAb"
+      ],
+      "custom_css": [
+        ".main-title {text-align: center;}",
+        ".partner-benefits .main-container {width: min(1260px, 100%);}",
+        ".partner-benefits .benefit-item {max-width: min(360px, 33.3%);}",
+        "@media screen and (max-width: 900px) {.partner-benefits .benefit-item {max-width: 100%; }}"
+      ],
+      "settings": {
+        "main_title": "What you get from a free demo"
+      }
+    },
+    "custom_liquid_QfPdYB": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div develic-map-container=\"\"></div>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "clicklease_steps_x7p3A4": {
+      "type": "clicklease-steps",
+      "blocks": {
+        "step_item_YEqypE": {
+          "type": "step_item",
+          "settings": {
+            "title": "Sign Up:",
+            "text": "Complete our quick and straightforward application process. We’ve made it simple so you can get started without any hassle."
+          }
+        },
+        "step_item_C7aQjq": {
+          "type": "step_item",
+          "settings": {
+            "title": "Wait for Approval:",
+            "text": "Our team will carefully review your application. If approved, you’ll receive a confirmation email with everything you need to get started."
+          }
+        },
+        "step_item_HGgRjn": {
+          "type": "step_item",
+          "settings": {
+            "title": "Create, Share, and Earn:",
+            "text": "Start producing game-changing content and sharing your referral code! Each successful referral earns you a commission, giving you the opportunity to reinvest in your creativity and grow your business."
+          }
+        }
+      },
+      "block_order": [
+        "step_item_YEqypE",
+        "step_item_C7aQjq",
+        "step_item_HGgRjn"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Get Started in 3 Easy Steps",
+        "text": "",
+        "step_url": "https://af.uppromote.com/OneLaser/register",
+        "button_text": "Join Our Partner Program"
+      }
+    },
+    "rich_text_MXCKfY": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_J6r9Jy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet Our Experts",
+            "heading_special": "",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_J6r9Jy"
+      ],
+      "custom_css": [
+        "h2.rich-text__heading {font-size: 40px;}",
+        ".rich-text {background: #f2f2f2;}",
+        "@media screen and (max-width: 900px) {h2.rich-text__heading {font-size: 30px; }}"
+      ],
+      "settings": {
+        "class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 32,
+        "padding_bottom": 16,
+        "h1_title": false,
+        "scroll_to_form": false,
+        "section_background": ""
+      },
+      "disabled": true
+    },
+    "featured_collection_qt9dKn": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".card-wrapper {border-radius: 20px; overflow: hidden;}",
+        ".card-information {display: none;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "demo-host",
+        "products_to_show": 25,
+        "columns_desktop": 3,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-51cf3724-4779-4973-a724-58414828083f",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 60
+      },
+      "disabled": true
+    },
+    "financing_service_tKWeB6": {
+      "type": "financing-service",
+      "settings": {
+        "title": "Become a OneLaser Demo Host!",
+        "text": "Get paid to showcase your OneLaser, connect with makers, and earn commissions on referrals. Set your schedule, inspire creators, and grow with the OneLaser community.",
+        "button_url": "shopify://pages/demoroom",
+        "button_text": "Apply now!",
+        "main_image": "shopify://shop_images/OneLaser_Demo_Host_8f4cb66e-d2e8-46a4-aec6-17a181238e3d.png"
+      }
+    },
+    "collapsible_content_QxBUER": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_ccE6cQ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is the OneLaser Demo Host Program?",
+            "icon": "none",
+            "row_content": "<p>The OneLaser Demo Host Program allows individuals who are interested in purchasing a laser engraver to try an OneLaser machine in person at a host’s location before making a decision, helping to enhance buyer confidence.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_iT8A4Y": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Who is eligible to participate?",
+            "icon": "none",
+            "row_content": "<p>Anyone considering purchasing an OneLaser engraver but wants to test it out first can sign up for a free demo session. This program is not for those who already own a OneLaser.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XENKqb": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is the OneLaser Demo Host Program free?",
+            "icon": "none",
+            "row_content": "<p>Yes! The program is completely free for visitors who want to experience an OneLaser machine before purchasing.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_LexNK7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What do I get from attending a demo session?",
+            "icon": "none",
+            "row_content": "<p>You’ll get hands-on experience with an OneLaser engraver, guidance from an experienced host, and the opportunity to see real projects in action. Lastly, you'll receive an exclusive discount code for joining a visit.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XnTV7i": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where are the demo sessions held?",
+            "icon": "none",
+            "row_content": "<p>Demo sessions take place at the locations of approved OneLaser hosts, which may include home workshops, maker spaces, or small businesses.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Qant6n": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I find an OneLaser Demo Host near me?",
+            "icon": "none",
+            "row_content": "<p>You can browse our list of available hosts on our website and select a location that works best for you.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Qn7fj4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I book a demo session?",
+            "icon": "none",
+            "row_content": "<p>Simply sign up on the OneLaser website, choose your nearest host, select a date and time that fits your schedule, and confirm your visit with the host.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_aFxbam": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does a demo session last?",
+            "icon": "none",
+            "row_content": "<p>Most OneLaser demo sessions last between 30 minutes to 1 hour, depending on the host and the level of detail you’d like to explore.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_gnEyGn": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I bring a friend or family member to the session?",
+            "icon": "none",
+            "row_content": "<p>Yes, but please check with the host in advance to ensure they can accommodate additional visitors.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_NgPJbJ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What if I need to cancel or reschedule my session?",
+            "icon": "none",
+            "row_content": "<p>You can reschedule or cancel by contacting your OneLaser host at least 24 hours in advance.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_i3PFRC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will I be able to operate the OneLaser engraver myself?",
+            "icon": "none",
+            "row_content": "<p>Yes! Most hosts will allow hands-on testing under their guidance, ensuring a safe and educational experience.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_mY3nhe": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I bring my own design or material to test on an OneLaser machine?",
+            "icon": "none",
+            "row_content": "<p>Some hosts allow this, but it depends on their setup. Check with your host in advance to confirm.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_KawCpT": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will the host provide a demonstration before I try the OneLaser engraver?",
+            "icon": "none",
+            "row_content": "<p>Yes, hosts will typically provide an overview of the OneLaser machine, safety guidelines, and a quick demonstration before letting you test it.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_gwUzbk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are there any safety precautions I need to follow?",
+            "icon": "none",
+            "row_content": "<p>Absolutely! Your host will guide you on laser safety, including wearing protective eyewear and handling materials correctly.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_RWEiz7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will I receive any informational materials about OneLaser engravers?",
+            "icon": "none",
+            "row_content": "<p>Yes! Most hosts will provide brochures, spec sheets, or links to more details about OneLaser machines.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_dgAdFX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Will I get a discount for attending an OneLaser demo?",
+            "icon": "none",
+            "row_content": "<p>Following a demo session, hosts will provide you with an exclusive promo code or discount if you decide to purchase afterward.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_KrktBm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I provide feedback about my OneLaser demo experience?",
+            "icon": "none",
+            "row_content": "<p>You’ll receive a short survey after your session to share your thoughts and help us improve the program.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_b7R9Gt": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What if I’m ready to buy an OneLaser machine after my demo session?",
+            "icon": "none",
+            "row_content": "<p>You can purchase directly through our website or via your host’s affiliate link, ensuring you get the best available deal.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_ccE6cQ",
+        "collapsible_row_iT8A4Y",
+        "collapsible_row_XENKqb",
+        "collapsible_row_LexNK7",
+        "collapsible_row_XnTV7i",
+        "collapsible_row_Qant6n",
+        "collapsible_row_Qn7fj4",
+        "collapsible_row_aFxbam",
+        "collapsible_row_gnEyGn",
+        "collapsible_row_NgPJbJ",
+        "collapsible_row_i3PFRC",
+        "collapsible_row_mY3nhe",
+        "collapsible_row_KawCpT",
+        "collapsible_row_gwUzbk",
+        "collapsible_row_RWEiz7",
+        "collapsible_row_dgAdFX",
+        "collapsible_row_KrktBm",
+        "collapsible_row_b7R9Gt"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "FAQs",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 8,
+        "padding_bottom": 72,
+        "is_community": false,
+        "is_financing": true,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40,
+        "variant_special": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_banner_qzhpQC",
+    "assist_banner_FTDM6x",
+    "basis_text_wdRYWR",
+    "partner_video_ABDMjJ",
+    "partner_benefits_PYVfqt",
+    "custom_liquid_QfPdYB",
+    "clicklease_steps_x7p3A4",
+    "rich_text_MXCKfY",
+    "featured_collection_qt9dKn",
+    "financing_service_tKWeB6",
+    "collapsible_content_QxBUER"
+  ]
+}

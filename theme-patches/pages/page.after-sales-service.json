@@ -1,0 +1,99 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "assist_banner_xrYMVC": {
+      "type": "assist-banner",
+      "disabled": true,
+      "settings": {
+        "page_name": "",
+        "title": "<p>Post - Sale Worries? Fill the Form, Leave the Rest to Us</p><p></p>",
+        "text": "",
+        "image_pc": "shopify://shop_images/Snipaste_2025-02-06_00-19-34.png",
+        "image_mb": "shopify://shop_images/Snipaste_2025-02-06_00-21-51.png",
+        "show_breadcrumb": true,
+        "pc_height": 600,
+        "text_max_width": 645,
+        "color": "#ffffff",
+        "filter": false
+      }
+    },
+    "sub_page_banner_9AxVLy": {
+      "type": "sub-page-banner",
+      "settings": {
+        "page_name": "After-Sales Service",
+        "title": "<p>Submit a support ticket</p>",
+        "text": "Tell us what's going on with your machine. Our U.S. support team will take it from there.",
+        "image_pc": "shopify://shop_images/Snipaste_2025-02-06_00-19-34.png",
+        "image_mb": "shopify://shop_images/Snipaste_2025-02-06_00-21-51.png",
+        "show_breadcrumb": true,
+        "pc_height": 550,
+        "text_max_width": 645,
+        "color": "#ffffff",
+        "breadcrumb_color": "#ffffff",
+        "title_color": "#ffffff",
+        "text_color": "#1c1c1c",
+        "show_btn": false,
+        "btn_text": "Schedule Your Consultation",
+        "btn_link": "",
+        "show_picture_mask": true
+      }
+    },
+    "zoho_after_sale_HBPyrr": {
+      "type": "zoho-after-sale",
+      "settings": {}
+    },
+    "sale_resources_YyhWtC": {
+      "type": "sale-resources",
+      "blocks": {
+        "item_WBRwpB": {
+          "type": "item",
+          "settings": {
+            "url": "https://www.1laser.com/blogs/topic",
+            "image": "shopify://shop_images/OneLaser-Blog.png",
+            "title": "OneLaser Blog",
+            "text": "Explore comprehensive and expert-written articles about laser machines, our technology, and applications."
+          }
+        },
+        "item_pK9NLa": {
+          "type": "item",
+          "settings": {
+            "url": "https://www.1laser.com/blogs/knowledge/faq",
+            "image": "shopify://shop_images/Laser-engraver-FAQs.png",
+            "title": "OneLaser FAQs",
+            "text": "Find detailed answers to all your questions about purchasing, financing options, and product support."
+          }
+        }
+      },
+      "block_order": [
+        "item_WBRwpB",
+        "item_pK9NLa"
+      ],
+      "settings": {
+        "main_title": "Helpful Resources"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "assist_banner_xrYMVC",
+    "sub_page_banner_9AxVLy",
+    "zoho_after_sale_HBPyrr",
+    "sale_resources_YyhWtC"
+  ]
+}

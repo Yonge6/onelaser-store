@@ -18,6 +18,9 @@ const cases = [
   ["topic page opened straight in the draft's preview: starts one", { search: "", suffix: "os26-topic", oldPage: false, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
   ["machine page opened straight in the draft's preview: leads to the new pages", { search: "", suffix: "hydra", oldPage: true, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
   ["machine page on the published theme: nothing", { search: "", suffix: "hydra", oldPage: true, remembered: "", draft: false }, { view: "", keep: "" }],
+  ["all collections / search / 404 (new design in the default template) in the draft's preview", { search: "?q=rotary", suffix: "", oldPage: false, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
+  ["search during a preview: the preview goes on", { search: "?q=rotary", suffix: "", oldPage: false, remembered: "os26", draft: false }, { view: "os26", keep: "os26" }],
+  ["search on the published theme: nothing", { search: "?q=rotary", suffix: "", oldPage: false, remembered: "", draft: false }, { view: "", keep: "" }],
   ["topic page on the published theme, no preview", { search: "", suffix: "os26-topic", oldPage: false, remembered: "", draft: false }, { view: "", keep: "" }],
 ];
 for (const [name, input, want] of cases) {
@@ -47,6 +50,8 @@ const links = [
   ["payment methods during a preview", ["/pages/payment-methods", "os26"], "os26-payment"],
   ["about us during a preview", ["/pages/about-us", "os26"], "os26-about"],
   ["credit application during a preview", ["/pages/onelaser-loan-form", "os26"], "os26-loan"],
+  ["help me choose during a preview", ["/pages/help-me-choose", "os26"], "os26-finder"],
+  ["reviews page during a preview", ["/pages/reviews", "os26"], "os26-reviews"],
   ["laser settings page during a preview", ["/pages/laser-cutter-engraving-settings-for-different-materials", "os26"], "os26-settings"],
   ["refurbished machines during a preview", ["/collections/refurbished", "os26"], "os26-refurb"],
   ["contact page, no preview", ["/pages/contact-us", ""], ""],

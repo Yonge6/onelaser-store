@@ -71,6 +71,10 @@
 | /pages/testimonials | `page.os26-stories` | `page.user-testimonial` |
 | /pages/onelaser-rewards | `page.os26-rewards` | `page.onelaser-loyalty-program` |
 | /pages/partners | `page.os26-partners` | `page.partner` |
+| /pages/help-me-choose | `page.os26-finder` | `page.finder`（模板不存在，旧页是空的） |
+| /pages/reviews | `page.os26-reviews` | `page.reviews`（模板不存在，旧页是空的） |
+
+「全部分类」（`templates/list-collections.json`）、搜索（`search.json`）、404（`404.json`）直接写在草稿主题的默认模板里，发布主题就生效，不用在后台换；旧内容备份在 `theme-patches/before/`。
 
 ## 激光参数页（发布后做，要你确认）
 

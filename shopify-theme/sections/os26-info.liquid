@@ -10,6 +10,8 @@
   and works before the script starts, and without it. Change the content in the repository (src/data/supportPages.js).
   Financing, payment methods, about us and the credit application ("os26-financing", "os26-payment", "os26-about", "os26-loan":
   src/pages/Finance.jsx, Payment.jsx, About.jsx, LoanForm.jsx) work the same way; the form and the blog posts are printed below.
+  Help me choose ("os26-finder"), reviews ("os26-reviews"), all collections (templates/list-collections.json) and "page
+  not found" (templates/404.json) too: src/pages/HelpChoose.jsx, Reviews.jsx, Catalog.jsx, NotFound.jsx.
   Any other page given one of these templates shows its own text.
 {% endcomment %}
 <div id="os26-page">
@@ -22,9 +24,16 @@
     {%- when 'os26-payment' -%}{% render 'os26-pre-payment' %}
     {%- when 'os26-about' -%}{% render 'os26-pre-about' %}
     {%- when 'os26-loan' -%}{% render 'os26-pre-loan' %}
+    {%- when 'os26-finder' -%}{% render 'os26-pre-choose' %}
+    {%- when 'os26-reviews' -%}{% render 'os26-pre-reviews' %}
     {%- when 'os26-rewards' -%}
       {%- unless customer -%}{% render 'os26-pre-rewards' %}{%- endunless -%}
-    {%- else -%}<section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
+    {%- else -%}
+      {%- case request.page_type -%}
+        {%- when 'list-collections' -%}{% render 'os26-pre-catalog' %}
+        {%- when '404' -%}{% render 'os26-pre-notfound' %}
+        {%- else -%}<section class="cs-pre"><h1>{{ page.title }}</h1>{{ page.content }}</section>
+      {%- endcase -%}
   {%- endcase -%}
 </div>
 {%- comment -%} outside #os26-page: the page script replaces what is inside it {%- endcomment -%}

@@ -220,3 +220,13 @@
 - Selleasy 里一代 Hydra 9 / 16 和 Hydra 9 Gen2 都推荐 $299 的外接气辅控制器，页面写的是自带自动气辅，建议撤掉。
 - XRF Gen2 页的团队整图标题 "Features That Makes XRF Gen2 Stands Out"、VertiGo 整图 "Features That Make VertiGo Stands Out" 有语法错误，应为 "Stand Out"。
 - Hydra 一代两页共用的整图上是 Hydra 9 的机身。
+
+### 全站检查（2026-12-21，要团队确认）
+
+- **`/pages/engineer-1-on-1-feedback`（$25 优惠券页）写着"Leave a 5-star rating"才给券。** 用奖励换五星好评，违反 Trustpilot 规则，美国 FTC 的评价新规也不允许。建议改成"写一条真实评价就给券"，不提星级。文字在表单应用（Globo 98910）里，由团队改。
+- `/pages/machine-comparison`（Why OneLaser）：和"Brand A / Brand B"对比的数字没有出处，XRF 起价还写着 $4,295，"The New King of Desktop Lasers""10x / 5x / 10"也和现在的官方口号、规格不一致。这次只换了样式，内容要重写或下线。
+- `/pages/trade-up`、`/pages/education`：机器卡还是一代 XRF / Hydra 9 的旧标语，没有 Cobra 和 Hydra Gen2。
+- `/pages/user-manual`：没有 Cobra 的说明书，拿到文件后加上。
+- Hydra Gen2 分类页的搜索标题里 "Hydrid System" 应为 "Hybrid System"（后台 SEO 字段）。
+- XRF Gen2 页没有运费说明和发货时间两块。
+- 博客封面是同一套红黑模板，图里的小字在手机上看不清；由 Trung 决定要不要重做。

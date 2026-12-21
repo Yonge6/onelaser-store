@@ -31,6 +31,10 @@ import Partners from "./pages/Partners.jsx";
 import Payment from "./pages/Payment.jsx";
 import About from "./pages/About.jsx";
 import LoanForm from "./pages/LoanForm.jsx";
+import Catalog from "./pages/Catalog.jsx";
+import HelpChoose from "./pages/HelpChoose.jsx";
+import Reviews from "./pages/Reviews.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 /** If a page loaded on demand fails (an old tab after a new version went live, or a dropped connection), show a way out
     instead of letting the error take down the whole store. */
@@ -67,6 +71,10 @@ function SaleEnded() {
 
 function Page({ path, query }) {
   const [, section, handle] = path.split("/");
+  if (section === "collections" && !handle) return <Catalog />;
+  if (section === "404") return <NotFound />;
+  if (section === "pages" && handle === "help-me-choose") return <HelpChoose />;
+  if (section === "pages" && handle === "reviews") return <Reviews />;
   if (section === "collections" && handle) return <Collection key={handle} handle={handle} />;
   if (section === "products" && (MATERIALS[handle] || ROTARIES[handle] || ACCESSORIES[handle])) return <Supply handle={handle} />; // the new material and accessory pages
   if (section === "products" && handle) return <Product handle={handle} />;

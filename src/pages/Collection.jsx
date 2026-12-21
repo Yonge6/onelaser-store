@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { frontImg, img, money, products } from "../lib.js";
+import { asset, frontImg, img, money, products } from "../lib.js";
 import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
@@ -8,6 +8,10 @@ import { goToFinder } from "../components/Finder.jsx";
 import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { jobFit } from "../data/compare.js";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
+import { LIST_LEAD, LIST_PICS, LIST_SERIES } from "../data/listPages.js";
+import { SERIES_COPY } from "../data/site.js";
+import { Crumb } from "./supportParts.jsx";
+import "../list.css";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
 const real = ([, h]) => !SHOP || hasOwnCollection(h);
@@ -110,7 +114,7 @@ function FitMeter({ handle }) {
   );
 }
 
-function Card({ product }) {
+export function Card({ product }) {
   const machine = product.kind === "machine";
   const to = `/products/${product.handle}`;
   const pics = useMemo(() => [...new Set([machine ? frontImg(product) : product.images[0], ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine]);
@@ -143,6 +147,25 @@ function Card({ product }) {
         </div>
       </div>
     </article>
+  );
+}
+
+/* The page's first screen: the store's title, the series' official slogan, a plain sentence or two, and the picture. A
+   collection the redesign has no entry for (New Arrivals, Limited Offers) shows its kind's picture. Emoji the store has
+   in a title are left out here. */
+function Hero({ title, handle, kind }) {
+  const key = LIST_PICS[handle] ? handle : kind;
+  const name = title.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
+  return (
+    <header className="ls-hero"><div>
+      <div>
+        <Crumb here={t(name)} />
+        <h1>{t(name)}</h1>
+        {LIST_SERIES[handle] && <p className="ls-slogan">{t(SERIES_COPY[LIST_SERIES[handle]].slogan)}</p>}
+        <p className="ls-text">{t(LIST_LEAD[key])}</p>
+      </div>
+      <img className="ls-pic" src={asset(LIST_PICS[key])} alt="" width="1200" height="800" />
+    </div></header>
   );
 }
 
@@ -218,7 +241,7 @@ export default function Collection({ handle, search, shop }) {
   const strip = [["All", group[1]], ...group[2]].filter(real);
   return (
     <section className="il">
-      <h1 className="il-sr">{t(col.title)}</h1>
+      {search != null ? <h1 className="il-sr">{t(col.title)}</h1> : <Hero title={col.title} handle={handle} kind={group[1]} />}
       {handle === "deals" && !saleOn && <p className="il-ended" role="status">{t(col.intro)}</p>}
       <nav className="il-strip" aria-label={t("Categories")} ref={stripRef}>
         <div>
@@ -263,7 +286,7 @@ export default function Collection({ handle, search, shop }) {
             /* the two ways to choose, side by side: the finder's 4 questions, or the spec table under the list */
             <div className="ih-finder il-finder">
               <span className="ih-finder-ico"><Icon name="sparkle" size={22} /></span>
-              <span className="ih-finder-text"><b>{t("Not sure which laser fits?")}</b><em>{t("Answer 4 quick questions about what you make, your space and your budget. We'll match you to a machine.")}</em></span>
+              <span className="ih-finder-text"><b>{t("Not sure which laser fits?")}</b><em>{t("Answer a few quick questions about what you make, your space and your budget. We'll match you to a machine.")}</em></span>
               <span className="il-finder-btns">
                 <button type="button" className="ih-btn line sm" onClick={goCompare}>{t("Compare models")} ↓</button>
                 <button type="button" className="ih-btn dark sm" onClick={goToFinder}>{t("Find my machine")}</button>

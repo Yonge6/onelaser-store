@@ -18,6 +18,9 @@ export function previewView({ search, suffix, oldPage, remembered, draft }) {
     const view = remembered || (draft ? "os26" : "");
     return { view, keep: view };
   }
+  /* all collections, search and "page not found" have the new design in the theme's default template (no name to ask for):
+     they keep a preview, like an old page, or their links would end it */
+  if (!suffix) { const view = remembered || (draft ? "os26" : ""); return { view, keep: view }; }
   const asked = new URLSearchParams(search || "").get("view") || "";
   const view = asked && asked === suffix ? asked : "";
   return { view, keep: view };
@@ -49,6 +52,8 @@ export const PAGE_VIEW = {
   "/pages/payment-methods": "os26-payment",
   "/pages/about-us": "os26-about",
   "/pages/onelaser-loan-form": "os26-loan",
+  "/pages/help-me-choose": "os26-finder",
+  "/pages/reviews": "os26-reviews",
 };
 
 /* Which view a link gets while a preview of the new design runs ("os26"): the new home, listings and pages get "os26";

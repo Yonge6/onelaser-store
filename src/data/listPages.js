@@ -1,0 +1,39 @@
+/* Pictures and wording of the listing pages' first screen (src/pages/Collection.jsx) and of "All collections"
+   (src/pages/Catalog.jsx). Key = the listing's key in `collections` (site.js). The title is the store's own
+   (snippets/os26-data.liquid passes it on), the slogans are the official ones (SERIES_COPY), word for word.
+   pic: file in public/assets/list, 3:2, the subject in the middle so nothing that matters is cut on phones. */
+export const LIST_PICS = {
+  machines: "list/machines.webp",
+  "xrf-series": "list/xrf.webp",
+  "cobra-series": "list/cobra.webp",
+  "hydra-gen2": "list/hydra.webp",
+  "previous-generation": "list/hydra1.webp",
+  accessories: "list/accessories.webp",
+  rotary: "list/rotary.webp",
+  fume: "list/fume.webp",
+  optics: "list/optics.webp",
+  cooling: "list/cooling.webp",
+  materials: "list/materials.webp",
+  acrylic: "list/acrylic.webp",
+  leatherette: "list/leatherette.webp",
+  vertigo: "list/vertigo.webp",
+};
+/* One or two plain sentences under the title: what is here and who it is for. No figure that can change. */
+export const LIST_LEAD = {
+  machines: "Desktop, cabinet and vertical CO₂ lasers. Tell us what you make and we'll match you to one, or compare them side by side.",
+  "xrf-series": "Exceptional efficiency and category-leading capability — all in a desktop size, built for profitable businesses and passionate makers alike.",
+  "cobra-series": "Glass-tube CO₂ lasers for cutting and engraving wood, acrylic and leather. Three bed sizes to choose from.",
+  "hydra-gen2": "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.",
+  "previous-generation": "First-generation Hydra dual-laser machines. Lower prices while supplies last.",
+  accessories: "Rotaries, fume extractors, chillers and spare optics. Filter by your machine to see only what fits.",
+  rotary: "Hold tumblers, mugs, bottles and glasses steady while they turn, so the design wraps cleanly all the way around.",
+  fume: "Clear smoke and odor at the source. FiltraBox units and the filters to keep them running.",
+  optics: "Lenses, mirrors, laser tubes and other parts to keep your machine running right.",
+  cooling: "Water chillers for glass-tube lasers, plus the riser base for the X Series.",
+  materials: "Acrylic and leatherette sheets made for lasers, in the sizes and colors makers use most.",
+  acrylic: "Frosted, translucent, glitter and mirror sheets, 1/8 in thick. Ready to cut and engrave.",
+  leatherette: "Heat-activated sheets for patches, coasters, tags and gifts. Engrave, cut, then press them on.",
+  vertigo: "A space-saving vertical design that turns tumblers and bottles into finished products in minutes — engineered for retail spaces and high-volume, high ROI personalization.",
+};
+/** Which series' slogan stands over the lead. */
+export const LIST_SERIES = { "xrf-series": "xrf", "cobra-series": "cobra", "hydra-gen2": "hydra", vertigo: "vertigo" };

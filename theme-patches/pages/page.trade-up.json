@@ -1,0 +1,646 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "basic_banner_hLAALM": {
+      "type": "basic-banner",
+      "name": "Basic Banner",
+      "settings": {
+        "show_collection_description": false,
+        "image_pc": "shopify://shop_images/PC_1_b8c11375-7aa9-4d29-9bda-b7881283e64c.webp",
+        "image_mb": "shopify://shop_images/1_34556807-3f90-4d11-badf-f86474b5c38f.webp",
+        "link_url": ""
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "one_event_step_Pea3ma": {
+      "type": "one-event-step",
+      "blocks": {
+        "image_C4hzWQ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-trade-up-old-laser.jpg",
+            "item_bg_color": "#fea18f",
+            "step_number": "STEP 1",
+            "step_title": "Got an old laser? Great.",
+            "step_text": "Tell us what brand you're ditching and which OneLaser you’re eyeing."
+          }
+        },
+        "image_kQP7BW": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-trade-up-offer-by-email.jpg",
+            "item_bg_color": "#fea18f",
+            "step_number": "STEP 2",
+            "step_title": "Score Up to $800 Off",
+            "step_text": "We review fast. You get your deal via email within 24 hours."
+          }
+        },
+        "image_mBBfNe": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-trade-up-new-hydra-9-gen2.jpg",
+            "item_bg_color": "#fea18f",
+            "step_number": "STEP 3",
+            "step_title": "Upgrade to OneLaser",
+            "step_text": "Grab your new OneLaser and crush your projects with pro-grade precision and speed."
+          }
+        }
+      },
+      "block_order": [
+        "image_C4hzWQ",
+        "image_kQP7BW",
+        "image_mBBfNe"
+      ],
+      "name": "One Event Step",
+      "settings": {
+        "main_title": "Trade Up. Power On. In Just 3 Steps.",
+        "bg_color": "#f5f5f7",
+        "mt_pc": 70,
+        "mb_pc": 80,
+        "mt_mb": 70,
+        "mb_mb": 80
+      }
+    },
+    "video_Qp8JK3": {
+      "type": "video",
+      "name": "t:sections.video.presets.name",
+      "settings": {
+        "heading": "",
+        "text_content": "",
+        "bottom_text_size": 16,
+        "heading_size": "h1",
+        "enable_video_looping": false,
+        "video_url": "https://www.youtube.com/watch?v=xlRu7DuS-Ws",
+        "cover_image": "shopify://shop_images/xlRu7DuS-Ws-HD.jpg",
+        "description": "",
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 20,
+        "variant_special": false
+      }
+    },
+    "one_prefer_3TAygw": {
+      "type": "one-prefer",
+      "blocks": {
+        "item_FbzUrH": {
+          "type": "item",
+          "settings": {
+            "product_type": "onelaser_x",
+            "title": "X Series",
+            "richtext_content": "<p>Get up to <strong>$300 OFF </strong>when you upgrade to any OneLaser machine through our Trade-Up Program.</p>",
+            "type_1": "XRF Desktop Laser",
+            "receive_1": "$300 Reward",
+            "type_2": "XT Desktop Laser",
+            "receive_2": "$250 Reward",
+            "type_3": "",
+            "receive_3": "",
+            "type_4": "",
+            "receive_4": "",
+            "btn_text": "Upgrade Now",
+            "btn_link": "",
+            "product_image": "shopify://shop_images/fe52b309-dcd9-4eca-9405-f052d20d5a77.png"
+          }
+        },
+        "item_rMq3in": {
+          "type": "item",
+          "settings": {
+            "product_type": "onelaser_h",
+            "title": "Hydra Series",
+            "richtext_content": "<p>Get up to <strong>$800 OFF</strong> when you upgrade to any OneLaser machine through our Trade-Up Program.</p>",
+            "type_1": "Hydra 7 Dual-Laser",
+            "receive_1": "$400 Reward",
+            "type_2": "Hydra 9 Dual-Laser",
+            "receive_2": "$500 Reward",
+            "type_3": "Hydra 13 Dual-Laser",
+            "receive_3": "$600 Reward",
+            "type_4": "Hydra 16  Dual-Laser",
+            "receive_4": "$800 Reward",
+            "btn_text": "Upgrade Now",
+            "btn_link": "",
+            "product_image": "shopify://shop_images/7c8c957d-63ab-40a3-8b31-804a7e4efcad.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_FbzUrH",
+        "item_rMq3in"
+      ],
+      "name": "One Prefer",
+      "settings": {
+        "main_title": "Save Big. Level Up to OneLaser.",
+        "mt_pc": 70,
+        "mb_pc": 70,
+        "mt_mb": 70,
+        "mb_mb": 70
+      }
+    },
+    "one_popup_atc_xGUfQz": {
+      "type": "one-popup-atc",
+      "blocks": {
+        "product_g7rNak": {
+          "type": "product",
+          "settings": {
+            "product": "onelaser-xrf-desktop-laser-machine",
+            "product_type": "onelaser_x",
+            "top_title": "OneLaser XRF Desktop Laser with 38W RF Metal Tube",
+            "top_sub_title": "",
+            "top_price_title": "",
+            "top_price_line_through": "",
+            "product_img": "shopify://shop_images/1_ec53c21d-7d2a-420b-bce4-1d677faaf492.png",
+            "product_name": "XRF",
+            "richtext_content": "<p><strong>The New King of Desktop Lasers</strong></p><ul><li>38W RF metal tube for stable, pro-level engraving<br/></li><li>1200 mm/s max speed for fast output<br/></li><li>3G acceleration for smooth, rapid motion<br/></li><li>24” × 12” workspace for larger projects</li></ul>",
+            "btn_text": "Save $300 Now",
+            "popup_btn_text": "Learn XRF  >",
+            "show_top_box": true,
+            "show_video": true,
+            "popup_video": "shopify://files/videos/videoplayback (2)_0542dae5-23a1-454f-a6be-3cd893129535.mp4",
+            "jump_to_link": ""
+          }
+        },
+        "product_8EPkJy": {
+          "type": "product",
+          "settings": {
+            "product": "onelaser-xt-desktop-laser-machine",
+            "product_type": "onelaser_x",
+            "top_title": "OneLaser XT Desktop Laser with 55W Glass Tube",
+            "top_sub_title": "",
+            "top_price_title": "",
+            "top_price_line_through": "",
+            "product_img": "shopify://shop_images/1_88f5c0b4-892b-45aa-b597-0890a04200e4.png",
+            "product_name": "XT",
+            "richtext_content": "<p><strong>Fastest Glass Tube Desktop Laser </strong></p><ul><li>1000mm/s engraving speed & 3G acceleration</li><li>5M camera for perfect alignment</li><li>1000 DPI for detailed carvings</li><li>XFocus™ autofocus technology</li><li>Fully enclosed for safety and dust control</li></ul>",
+            "btn_text": "Save $250 Now",
+            "popup_btn_text": "Learn XT >",
+            "show_top_box": false,
+            "show_video": false,
+            "popup_img": "shopify://shop_images/Maskgroup.png",
+            "jump_to_link": ""
+          }
+        },
+        "product_ERgdc3": {
+          "type": "product",
+          "settings": {
+            "product": "onelaser-hydra-9-laser-engraving-machine",
+            "product_type": "onelaser_h",
+            "top_title": "OneLaser HYDRA 9 Hybrid CO₂ Dual-Laser System",
+            "top_sub_title": "",
+            "top_price_title": "",
+            "top_price_line_through": "",
+            "product_img": "shopify://shop_images/1_2.png",
+            "product_name": "Hydra 9",
+            "richtext_content": "<p><strong>The End Game of Industrial Laser</strong></p><ul><li>Cost-effective dual-laser system<br/></li><li>0.001mm high precision engraving<br/></li><li>Up to 1200mm/s high-speed engraving<br/></li><li>Enhanced fume control system<br/></li><li>Custom-assembled in the U.S. for reliability</li></ul>",
+            "btn_text": "Save $500 Now",
+            "popup_btn_text": "Learn Hydra 9 >",
+            "show_top_box": false,
+            "show_video": false,
+            "popup_img": "shopify://shop_images/Maskgroup.png",
+            "popup_video": "shopify://files/videos/videoplayback (3).mp4",
+            "jump_to_link": ""
+          }
+        },
+        "product_nkgLbB": {
+          "type": "product",
+          "settings": {
+            "product": "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube",
+            "product_type": "onelaser_h",
+            "top_title": "OneLaser HYDRA 16 Hybrid CO₂ Dual-Laser System",
+            "top_sub_title": "",
+            "top_price_title": "",
+            "top_price_line_through": "",
+            "product_img": "shopify://shop_images/1_3.png",
+            "product_name": "Hydra 16",
+            "richtext_content": "<p><strong>The End Game of Industrial Laser</strong></p><ul><li>Cost-effective dual-laser system<br/></li><li>0.001mm high precision engraving<br/></li><li>Up to 1200mm/s high-speed engraving<br/></li><li>Enhanced fume control system<br/></li><li>Custom-assembled in the U.S. for reliability</li></ul>",
+            "btn_text": "Save $800 Now",
+            "popup_btn_text": "Learn Hydra 16 >",
+            "show_top_box": false,
+            "show_video": false,
+            "popup_img": "shopify://shop_images/Maskgroup.png",
+            "popup_video": "shopify://files/videos/videoplayback (3).mp4",
+            "jump_to_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_g7rNak",
+        "product_8EPkJy",
+        "product_ERgdc3",
+        "product_nkgLbB"
+      ],
+      "name": "One popup Atc",
+      "settings": {
+        "main_title": "Step Up Your Laser Game with OneLaser",
+        "main_image_x": "shopify://shop_images/PC2_3d93c8fa-33cb-484e-8983-dbadd0cb1eb3.jpg",
+        "main_image_h": "shopify://shop_images/PC_914b266b-1aec-43fc-8ef3-80a3d12c7457.png",
+        "max_width": 1200,
+        "mt_pc": 40,
+        "mb_pc": 100,
+        "mt_mb": 80,
+        "mb_mb": 80,
+        "jump_to_other_page": false
+      }
+    },
+    "custom_liquid_h8MWKP": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"pipedriveWebForms\" data-pd-webforms=\"https://webforms.pipedrive.com/f/clNlmlESR1PpCuskswDOKVwzGTJeQa46roe3IBtPbCESd8QUE2ueopkExDFPBh3jLJ\"><script src=\"https://webforms.pipedrive.com/f/loader\"></script></div>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "175307761954412267": {
+      "type": "apps",
+      "blocks": {
+        "powerful_form_builder_app_block_VA8RqW": {
+          "type": "shopify://apps/powerful-form-builder/blocks/app-block/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
+          "settings": {
+            "shortcode": "<div class=\"pipedriveWebForms\" data-pd-webforms=\"https://webforms.pipedrive.com/f/clNlmlESR1PpCuskswDOKVwzGTJeQa46roe3IBtPbCESd8QUE2ueopkExDFPBh3jLJ\">\n    <script src=\"https://webforms.pipedrive.com/f/loader\"></script>\n  </div>\n\n<style>\n.pipedriveWebForms {\n  display: flex;\n  justify-content: center;\n}\n</style>"
+          }
+        }
+      },
+      "block_order": [
+        "powerful_form_builder_app_block_VA8RqW"
+      ],
+      "custom_css": [
+        ".globo-app-extension {min-height: 520px;}"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "one_hs_form_UrBxfD": {
+      "type": "one-hs-form",
+      "disabled": true,
+      "name": "One Hubspot Form",
+      "settings": {
+        "form_id": ""
+      }
+    },
+    "one_materials_FF7k8j": {
+      "type": "one-materials",
+      "blocks": {
+        "item_Xh4pH9": {
+          "type": "item",
+          "settings": {
+            "main_img": "shopify://shop_images/PC2_2_202062df-4585-42d8-93da-2dcdec98f0d8.png",
+            "item_title": "Ultra-Precise 0.001mm Detailing",
+            "item_text": "Engrave intricate designs with 0.001mm accuracy for sharp, professional results every time."
+          }
+        },
+        "item_HPX9gT": {
+          "type": "item",
+          "settings": {
+            "main_img": "shopify://shop_images/PC2_be12d08f-1f45-4722-a00a-3ad0ec3d39a7.png",
+            "item_title": "High-Speed 1200mm/s & 3G Acceleration",
+            "item_text": "Experience the fastest engraving speeds up to 1200mm/s with 3G acceleration, completing tasks up to 10× faster for maximum efficiency."
+          }
+        },
+        "item_XFmPhX": {
+          "type": "item",
+          "settings": {
+            "main_img": "shopify://shop_images/PC2_4_a079a53a-0887-4118-bac2-23d071787764.png",
+            "item_title": "See Every Detail with 5M Precision",
+            "item_text": "The 5-megapixel camera ensures accurate contour detection, alignment, and remote monitoring for flawless engraving."
+          }
+        },
+        "item_az4FHR": {
+          "type": "item",
+          "settings": {
+            "main_img": "shopify://shop_images/PC2_3_472facce-a9be-4de7-9c26-d456e038fbc4.png",
+            "item_title": "Conveyor Feeder Upgrade",
+            "item_text": "Automatic feeding capability lets your desktop laser handle large projects effortlessly, unlocking greater creative freedom."
+          }
+        }
+      },
+      "block_order": [
+        "item_Xh4pH9",
+        "item_HPX9gT",
+        "item_XFmPhX",
+        "item_az4FHR"
+      ],
+      "name": "One Materials",
+      "settings": {
+        "main_title": "Why Choose OneLaser Machine?",
+        "mt_pc": 100,
+        "mb_pc": 100,
+        "mt_mb": 80,
+        "mb_mb": 80
+      }
+    },
+    "one_video_slide_gPpRGX": {
+      "type": "one-video-slide",
+      "blocks": {
+        "video_pzi7mP": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/videoplayback (1).mp4",
+            "cover_image": "shopify://shop_images/1__1_05a2dcc5-504c-424b-b1bc-3982e5235507_1.png",
+            "video_text": "July 4th Engraved Drink Holder"
+          }
+        },
+        "video_R8BCeq": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/videoplayback (7)_75c3d0e5-8259-48de-9958-eaa73ee0878e.mp4",
+            "cover_image": "shopify://shop_images/1__1.png",
+            "video_text": "🎸 Custom Guitar 🎸"
+          }
+        },
+        "video_YTNG4Y": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/videoplayback (6).mp4",
+            "cover_image": "shopify://shop_images/1__1_2.png",
+            "video_text": "👀 Turning Vision Into Precision!"
+          }
+        },
+        "video_fgpjQN": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/videoplayback (8).mp4",
+            "cover_image": "shopify://shop_images/1__1_9_4aca6b34-d816-4485-966c-9dad7153fc19.png",
+            "video_text": "LeBron James Already in Maker Mode 💀"
+          }
+        },
+        "video_Qmh49g": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/videoplayback (9).mp4",
+            "cover_image": "shopify://shop_images/1__1_8_1.png",
+            "video_text": "Achieve 3D Photorealistic Engravings 😳"
+          }
+        },
+        "video_CjwDKf": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/videoplayback (10).mp4",
+            "cover_image": "shopify://shop_images/1__1_7_6925f86d-cc7d-4a7c-8f86-0a65bfe6c94e.png",
+            "video_text": "Hydra 9 Engraving on Stanley Tumbler! 🔥"
+          }
+        }
+      },
+      "block_order": [
+        "video_pzi7mP",
+        "video_R8BCeq",
+        "video_YTNG4Y",
+        "video_fgpjQN",
+        "video_Qmh49g",
+        "video_CjwDKf"
+      ],
+      "name": "One Video Slide",
+      "settings": {
+        "main_title": "Meet Your Next Laser",
+        "main_link_text": "",
+        "main_link": "",
+        "mt_pc": 60,
+        "mb_pc": 30,
+        "mt_mb": 60,
+        "mb_mb": 60
+      }
+    },
+    "one_compare_table_JmchpY": {
+      "type": "one-compare-table",
+      "blocks": {
+        "product_ychzYi": {
+          "type": "product",
+          "settings": {
+            "product_type": "main",
+            "name": "OneLaser XRF",
+            "image": "shopify://shop_images/X.png",
+            "product": "onelaser-xrf-desktop-laser-machine",
+            "product_parame": "{\n  'Laser Source': '38W RF laser tube (equivalent to 60W glass tube)',\n  'Laser Cooling': 'Air-cooled',\n  'Max Speed': '1200 mm/s (1500mm/s max speed)',\n  'Max DPI': '2000 DPI',\n  'Laser Tube Lifespan': '5-6 years (much longer than CO2)',\n  'Pass-Through': 'Yes',\n  'Noise Level': '≤ 65 dB',\n  'Cooling Requirements': 'No water cooling needed',\n  'Display/Control': '5” touchscreen + DSP controller',\n  'Warranty': '3 years limited warranty(industry longest)',\n  'Support': 'U.S.-based in-house engineers available for online and phone support',\n  '3D Engraving Capability': 'Supports 3D photorealistic engraving',\n  'Engraving Experience': 'Full aluminum laser head, 5\" touchscreen, DSP controller, autofocus, robust air assist (brushless motor-driven)',\n  'Mechanical Structure': 'Aerospace-grade T6 aluminum',\n  'btn': 'btn',\n}"
+          }
+        },
+        "product_gQLxAg": {
+          "type": "product",
+          "settings": {
+            "product_type": "other",
+            "name": "Brand X",
+            "image": "shopify://shop_images/lQLPKd3fcKLd3CVxzQFQsN8_MsAVAcqlCFyt7Obb3gA_336_113.png",
+            "product": "",
+            "product_parame": "{\n  'Laser Source': '55W CO₂ Laser Tube',\n  'Price Range': 'Not specified',\n  'Laser Cooling': 'Built-in water cooling',\n  'Max Speed': '600 mm/s ',\n  'Max Acceleration': '3200 mm/s² (X-axis)',\n  'Engraving Area': '600 mm × 305 mm (23.6\" × 12\")',\n  'Max DPI': '1000 DPI',\n  'Precision': 'Laser spot size: 0.15 mm × 0.2 mm; Positioning accuracy: 0.3 mm; Ranging accuracy: 0.3 mm; Motion accuracy: 0.015 mm',\n  'Laser Tube Lifespan': '6000-8000 hours',\n  'Air Assist': 'Standard air assist',\n  'Pass-Through': 'No',\n  'Material Handling': 'Manual feeding',\n  'Noise Level': 'Not specified',\n  'Cooling Requirements': 'Built-in water cooling system',\n  'Display/Control': 'Touchscreen with software control',\n  'Warranty': '12-Month Warranty',\n  'Special Features': 'Dual-camera positioning system (16MP close-range + 16MP panoramic), Autofocus, LiDAR ranging system, Smart camera preview, Pre-assembled',\n  'Support': 'Not specified',\n  'Safety Design': 'Class 4 Laser Safety',\n  '3D Engraving Capability': 'Not specified',\n  'Software': 'xTool Creative Space / LightBurn',\n  'Engraving Experience': 'Not specified',\n  'Mechanical Structure': 'Not specified',\n  'Product Dimensions': '1000 mm × 639 mm × 268 mm (39.4\" × 25.1\" × 10.6\")',\n  'Product Weight': '45 kg (99.21 lbs)',\n  'Max Power Input': '700 W',\n  'Power Adapter Input Voltage': '100 V - 120 V, AC 50/60 Hz',\n  'btn': 'btn',\n}"
+          }
+        }
+      },
+      "block_order": [
+        "product_ychzYi",
+        "product_gQLxAg"
+      ],
+      "custom_css": [
+        ".one-compare-table .main-title {font-weight: 500;}"
+      ],
+      "name": "One Compare Table",
+      "settings": {
+        "main_title": "What Sets OneLaser Apart? Everything.",
+        "btn_text": "Upgrade Now",
+        "jump_to_section": true,
+        "mt_pc": 80,
+        "mb_pc": 40,
+        "mt_mb": 60,
+        "mb_mb": 60
+      }
+    },
+    "tab_faq_94tfKb": {
+      "type": "tab-faq",
+      "blocks": {
+        "item_qA4aNQ": {
+          "type": "item",
+          "settings": {
+            "menu": "Do you have any limitations on brand?",
+            "content": "No. We accept all brands and models."
+          }
+        },
+        "item_wD33zd": {
+          "type": "item",
+          "settings": {
+            "menu": "Do I need to return my current machine?",
+            "content": "No return is required. Just upload a photo."
+          }
+        },
+        "item_MR3aqK": {
+          "type": "item",
+          "settings": {
+            "menu": "How long does it take to review my eligibility?",
+            "content": "We’ll review your submission within 24 hours."
+          }
+        },
+        "item_JBe3EU": {
+          "type": "item",
+          "settings": {
+            "menu": "How many times can I apply?",
+            "content": "One time per customer."
+          }
+        },
+        "item_3qrJ7e": {
+          "type": "item",
+          "settings": {
+            "menu": "",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_qA4aNQ",
+        "item_wD33zd",
+        "item_MR3aqK",
+        "item_JBe3EU",
+        "item_3qrJ7e"
+      ],
+      "disabled": true,
+      "name": "Faq list with tab",
+      "settings": {
+        "title": ""
+      }
+    },
+    "collapsible_content_y7ETGT": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_kNA7dq": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you have any limitations on brand?",
+            "icon": "none",
+            "row_content": "<p>No. We accept all brands and models.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_YFWFHC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do I need to return my current machine?",
+            "icon": "none",
+            "row_content": "<p>No return is required. Just upload a photo.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_8pQAfQ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does it take to review my eligibility?",
+            "icon": "none",
+            "row_content": "<p>We’ll review your submission within 24 hours.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_r7LRpL": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What if I don't want to trade up right now?",
+            "icon": "none",
+            "row_content": "<p><br/>No worries! Your exclusive coupon is valid for 15 days, so you have time to think it over.<br/><br/></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_TkipEX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What if I want to trade up two machines?",
+            "icon": "none",
+            "row_content": "<p>Each application is limited to one machine per email. If you’d like to submit a second trade-up, simply use a different email or reach out to our <a href=\"https://www.1laser.com/pages/contact-us\" target=\"_blank\" title=\"https://www.1laser.com/pages/contact-us\">customer service team</a> for help.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_BMiN6a": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I cancel my Trade Up?",
+            "icon": "none",
+            "row_content": "<p>Yes, since you’re not required to return your old machine, you can cancel the Trade Up anytime by simply not using the reward code.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_j9fcVY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I combine two coupons?",
+            "icon": "none",
+            "row_content": "<p>Sorry, only one coupon can be applied per order.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_LfzKfj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use my coupon on a different model?",
+            "icon": "none",
+            "row_content": "<p>If you'd like to use your reward on a different model, please contact our <a href=\"https://www.1laser.com/pages/contact-us\" target=\"_blank\" title=\"https://www.1laser.com/pages/contact-us\">customer service team</a> for assistance.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_kNA7dq",
+        "collapsible_row_YFWFHC",
+        "collapsible_row_8pQAfQ",
+        "collapsible_row_r7LRpL",
+        "collapsible_row_TkipEX",
+        "collapsible_row_BMiN6a",
+        "collapsible_row_j9fcVY",
+        "collapsible_row_LfzKfj"
+      ],
+      "custom_css": [
+        ".collapsible-content__heading {font-weight: 500;}",
+        ".accordion__title {font-size: 22px; font-family: \"Certia-Medium\"; font-weight: 500;}",
+        ".accordion__content {font-size: 16px;}"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "Out with the Old? Let’s Talk!",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40,
+        "variant_special": false
+      }
+    }
+  },
+  "order": [
+    "basic_banner_hLAALM",
+    "main",
+    "one_event_step_Pea3ma",
+    "video_Qp8JK3",
+    "one_prefer_3TAygw",
+    "one_popup_atc_xGUfQz",
+    "custom_liquid_h8MWKP",
+    "175307761954412267",
+    "one_hs_form_UrBxfD",
+    "one_materials_FF7k8j",
+    "one_video_slide_gPpRGX",
+    "one_compare_table_JmchpY",
+    "tab_faq_94tfKb",
+    "collapsible_content_y7ETGT"
+  ]
+}

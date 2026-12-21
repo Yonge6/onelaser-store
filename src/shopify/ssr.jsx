@@ -13,6 +13,10 @@ import Finance from "../pages/Finance.jsx";
 import Payment from "../pages/Payment.jsx";
 import About from "../pages/About.jsx";
 import LoanForm from "../pages/LoanForm.jsx";
+import HelpChoose from "../pages/HelpChoose.jsx";
+import Reviews from "../pages/Reviews.jsx";
+import Catalog from "../pages/Catalog.jsx";
+import NotFound from "../pages/NotFound.jsx";
 import { FIN_APR, FIN_MONTHS, perMonth } from "../lib.js";
 import { addOns, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, nav, promo, saleOn } from "../data/site.js";
 import { ownPath, SHOP_COPY, shopUrl } from "./shop.js";
@@ -33,7 +37,7 @@ export const draw = () => ({
   footer: renderToStaticMarkup(<Footer />),
   settings: renderToStaticMarkup(<Settings />), // the laser settings page (sections/os26-settings.liquid)
   // the Support pages (sections/os26-info.liquid): contact, community, testimonials, rewards, partners
-  info: { financing: renderToStaticMarkup(<Finance />), payment: renderToStaticMarkup(<Payment />), about: renderToStaticMarkup(<About />), loan: renderToStaticMarkup(<LoanForm />), contact: renderToStaticMarkup(<Contact />), community: renderToStaticMarkup(<Community />), stories: renderToStaticMarkup(<Stories />), rewards: renderToStaticMarkup(<Rewards />), partners: renderToStaticMarkup(<Partners />) },
+  info: { financing: renderToStaticMarkup(<Finance />), payment: renderToStaticMarkup(<Payment />), about: renderToStaticMarkup(<About />), loan: renderToStaticMarkup(<LoanForm />), contact: renderToStaticMarkup(<Contact />), community: renderToStaticMarkup(<Community />), stories: renderToStaticMarkup(<Stories />), rewards: renderToStaticMarkup(<Rewards />), partners: renderToStaticMarkup(<Partners />), choose: renderToStaticMarkup(<HelpChoose />), reviews: renderToStaticMarkup(<Reviews />), catalog: renderToStaticMarkup(<Catalog />), notfound: renderToStaticMarkup(<NotFound />) },
   // the cart drawer's additions (scripts/shopify-theme.mjs writes snippets/os26-cart-*.liquid from these)
   drawer: { addOns, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: SHOP_COPY.returnsPromise, process: SHIP_DAYS.process, finalSale: DRAWER_FINAL_SALE },
 });

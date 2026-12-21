@@ -111,3 +111,18 @@ them again without re-reading the draft theme first, since someone may have chan
   this machine's figures, the old folding FAQ is the newer pages' question list, word for word. Video covers
   `OneLaser-machine-video-<YouTube id>.jpg` are in the shop's files. The review app's list stays in the template and opens in
   a popup. XRF Gen2: the owner reviews of the first XRF are still not quoted in its cards.
+- 2026-12-21 The whole site in one look ("你全部检查一下…做成一个完整的国际化的符合美国人审美的网站").
+  - The team's own pages (support hub, ticket form, demo hosts, manuals, trade-up, education, MakerBoost, sample lab, wood
+    ideas, FAQs, feedback, community videos, Why OneLaser and a few more): sections, words, forms and links stay the team's;
+    `src/shopify/pages.css` draws them, `src/locales/pages/team-pages` translates them. The list of pages is in
+    `snippets/os26-chrome.liquid` (os26_team_pages) and `src/shopify/pagetext.js`.
+  - Changes inside five of those templates (wrong and missing button links, two headings with the same name, a few titles,
+    pictures) are listed in `scripts/page-edits.py`; the result is in `pages/`. Run it on freshly pulled templates: it stops
+    when the team has changed a line since.
+  - `templates/list-collections.json`, `search.json` and `404.json` are ours now (`before/` has the old ones).
+  - Pictures: `public/assets/list` (listing pages, all collections, 404). Accessories, materials and 404 were made with ChatGPT
+    from the real product photos; the series pictures are cut from the home banner's scenes; `machines.webp` and
+    `hydra1.webp` are put together from the official renders at real proportions. In the shop's Files:
+    `OneLaser-support-hub-engineer.jpg`, `OneLaser-trade-up-*.jpg`.
+  - Guarded by `scripts/check-team-pages.mjs` (part of `npm run theme`).
+
