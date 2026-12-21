@@ -255,6 +255,7 @@ body:has(.os26-pdp) #MainContent .Slide-introduction-absolute:has(.video-popup-t
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.block-title, .otf-extra-title p, .tech-showcase__banner-title) { font-size: 32px !important; line-height: 40px !important; font-weight: 600 !important; }
 /* a row of key figures reads the same wherever a section has one (the user, 12-20: "按其他同样位置的统一下") */
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.spec-item .spec-title, .stat-value, .tech-showcase__spec-value) { font-size: 24px !important; line-height: 32px !important; font-weight: 600 !important; }
+:is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.spec-item, .block-stats-item, .tech-showcase__spec-item) { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* a long German word breaks instead of widening its cell */
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.tech-showcase__card-title, .feature-card-title) { font-size: 24px !important; line-height: 32px !important; font-weight: 600 !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.product-card-title, #More-features .os26-hl-card h3) { font-size: 20px !important; line-height: 28px !important; font-weight: 600 !important; }
 

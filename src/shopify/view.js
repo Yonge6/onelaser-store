@@ -3,12 +3,17 @@
    it. A page that has the new template as its own (assigned in the admin, or the default after launch) is a normal
    visit: it carries nothing and ends a preview remembered earlier in this tab, so links never put "?view=" over the
    template the admin chose for the next page. A page of the old theme (only the new menu and footer) keeps the view
-   for a visitor who is in a preview in this tab. A page that exists only in the new design ("os26-…" template assigned
+   for a visitor who is in a preview in this tab, and in a draft theme's preview it always leads to the new pages: the
+   machine pages are old-theme pages, and from one opened directly the menu led to the draft's old home and call page, as
+   if somebody had put the old version back (the user, 12-20). A page that exists only in the new design ("os26-…" template assigned
    in the admin, e.g. the blog's topic pages) is never asked for with "?view=": it keeps a preview remembered in this tab,
    and in a draft theme's preview (draft: the theme shown is not the published one) it starts one, so its menu leads to
    the new home and listings and not to the draft's old pages. Kept by scripts/check-view-links.mjs. */
 export function previewView({ search, suffix, oldPage, remembered, draft }) {
-  if (oldPage) return { view: remembered || "", keep: remembered || "" };
+  if (oldPage) {
+    const view = remembered || (draft ? "os26" : "");
+    return { view, keep: view };
+  }
   if (String(suffix || "").startsWith("os26-")) {
     const view = remembered || (draft ? "os26" : "");
     return { view, keep: view };
@@ -16,6 +21,14 @@ export function previewView({ search, suffix, oldPage, remembered, draft }) {
   const asked = new URLSearchParams(search || "").get("view") || "";
   const view = asked && asked === suffix ? asked : "";
   return { view, keep: view };
+}
+
+/* An old page opened directly in a draft theme's preview goes on to its new version, where there is one: returns that
+   view, or "". Never on the published theme or in the theme editor, and never when the address asks for a view itself:
+   "?view=old" shows the draft's old page. Kept by scripts/check-view-links.mjs. */
+export function draftView({ pathname, search, oldPage, draft, editor, kindOf }) {
+  if (!oldPage || !draft || editor || new URLSearchParams(search || "").has("view")) return "";
+  return linkView(pathname, "os26", kindOf);
 }
 
 /* Pages that have a new template of their own (templates/page.os26-….json): address → the view a link to it gets

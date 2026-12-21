@@ -3,7 +3,7 @@
    address must not get "?view=" put on the next link: that would override the template the admin chose for that page.
    Also checks that entry.jsx takes the view from previewView and never from the page's template name alone. Run by npm run theme. */
 import { readFileSync, readdirSync } from "node:fs";
-import { PAGE_VIEW, linkView, previewView } from "../src/shopify/view.js";
+import { PAGE_VIEW, draftView, linkView, previewView } from "../src/shopify/view.js";
 
 const fails = [];
 const cases = [
@@ -16,6 +16,8 @@ const cases = [
   ["old page, no preview", { search: "", suffix: "", oldPage: true, remembered: "" }, { view: "", keep: "" }],
   ["topic page (os26-topic) during a preview: the preview goes on", { search: "", suffix: "os26-topic", oldPage: false, remembered: "os26", draft: false }, { view: "os26", keep: "os26" }],
   ["topic page opened straight in the draft's preview: starts one", { search: "", suffix: "os26-topic", oldPage: false, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
+  ["machine page opened straight in the draft's preview: leads to the new pages", { search: "", suffix: "hydra", oldPage: true, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
+  ["machine page on the published theme: nothing", { search: "", suffix: "hydra", oldPage: true, remembered: "", draft: false }, { view: "", keep: "" }],
   ["topic page on the published theme, no preview", { search: "", suffix: "os26-topic", oldPage: false, remembered: "", draft: false }, { view: "", keep: "" }],
 ];
 for (const [name, input, want] of cases) {
@@ -61,6 +63,21 @@ for (const [name, [path, view], want] of links) {
 }
 const entry = readFileSync("src/shopify/entry.jsx", "utf8");
 if (!/linkView\(u\.pathname, view, supplyKind\)/.test(entry)) fails.push("src/shopify/entry.jsx must choose each link's view with linkView(u.pathname, view, supplyKind), so material and accessory products open their new template in a preview");
+// the draft's old home, call page and listings go on to their new version; the published theme, the theme editor and an
+// asked-for view never do (the user, 12-20: the draft seemed to be back on the old version)
+for (const [what, input, want] of [
+  ["draft home", { pathname: "/", search: "" }, "os26"],
+  ["draft call page", { pathname: "/pages/sales-consultation", search: "?a=1" }, "os26"],
+  ["draft listing", { pathname: "/collections/hydra-series", search: "" }, "os26"],
+  ["draft machine page stays", { pathname: "/products/hydra-9", search: "" }, ""],
+  ["published home", { pathname: "/", search: "", draft: false }, ""],
+  ["theme editor", { pathname: "/", search: "", editor: true }, ""],
+  ["?view=old", { pathname: "/", search: "?view=old" }, ""],
+  ["already new", { pathname: "/", search: "?view=os26", oldPage: false }, ""],
+]) {
+  const got = draftView({ oldPage: true, draft: true, editor: false, kindOf: () => "", ...input });
+  if (got !== want) fails.push(`draftView, ${what}: got "${got}", expected "${want}"`);
+}
 if (!/previewView\(\{[^}]*search:\s*window\.location\.search/.test(entry)) fails.push("src/shopify/entry.jsx must decide the view with previewView({ search: window.location.search, ... })");
 if (/=\s*[^;\n]*shopData\(\)\.view\s*[;:\n]/.test(entry.replace(/suffix:\s*shopData\(\)\.view/, ""))) fails.push("src/shopify/entry.jsx uses shopData().view (the page's template name) directly as the view to carry: an admin-assigned template is not a preview");
 /* ob_q comes from a snippet that prints line breaks around it: every capture of it is followed by "| strip". */

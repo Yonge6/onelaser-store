@@ -32,7 +32,7 @@ import { homeReviews } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
 import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
-import { REFURB_URL, linkView, previewView } from "./view.js";
+import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
@@ -67,6 +67,14 @@ const VIEW_KEY = "os26-view";
 const supplyKind = (handle) => (MATERIALS[handle] ? "material" : ROTARIES[handle] || ACCESSORIES[handle] ? "accessory" : "");
 const remembered = () => { try { return sessionStorage.getItem(VIEW_KEY) || ""; } catch { return ""; } };
 const draft = !!window.Shopify?.theme && window.Shopify.theme.role !== "main"; // a theme preview of an unpublished theme
+{
+  const to = draftView({ pathname: window.location.pathname, search: window.location.search, oldPage: OLD_PAGE(), draft, editor: !!window.Shopify?.designMode, kindOf: supplyKind });
+  if (to) {
+    const u = new URL(window.location.href);
+    u.searchParams.set("view", to);
+    window.location.replace(u.href);
+  }
+}
 const { view, keep } = previewView({ search: window.location.search, suffix: shopData().view, oldPage: OLD_PAGE(), remembered: remembered(), draft });
 try { if (keep) sessionStorage.setItem(VIEW_KEY, keep); else sessionStorage.removeItem(VIEW_KEY); } catch { /* links from old pages then lead to the default pages */ }
 if (view) {
