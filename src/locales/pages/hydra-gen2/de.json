@@ -906,8 +906,6 @@
  "Materials, finished pieces and product ideas, with price and margin estimates.": "Materialien, fertige Stücke und Produktideen mit geschätzten Preisen und Margen.",
  "Take on thicker material": "Auch dickeres Material annehmen",
  "Slow the pulse and it cuts up to {0}× deeper than a glass tube of the same wattage.": "Mit langsamerem Puls schneidet er bis zu {0}-mal tiefer als eine Glasröhre gleicher Leistung.",
- "Say yes to odd-shaped jobs": "Ja zu ungewöhnlichen Formen",
- "Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.": "Lange Bretter gehen durch, das Bett senkt sich für hohe Kisten, und eine Drehachse (optional) nimmt Becher auf.",
  "Run jobs from the touchscreen": "Aufträge am Touchscreen starten",
  "Preview, adjust and press start on a {0} in screen, with real keys beside it. No computer needed.": "Vorschau, Einstellung und Start am {0}-in-Display, mit echten Tasten daneben. Ganz ohne Computer.",
  "Walk up, tap start, and the job runs. Your computer stays free for the next design.": "Hingehen, Start tippen, fertig. Ihr Computer bleibt frei für das nächste Design.",
@@ -930,5 +928,14 @@
  "Fits through most shop doors": "Passt durch die meisten Türen",
  "It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.": "Sie wird in drei Teile zerlegt, hineingetragen und wieder zusammengesetzt. Eine Libelle hilft beim Ausrichten.",
  "Engrave and cut with one laser.": "Mit einem Laser gravieren und schneiden.",
- "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "Eine luftgekühlte {0}W-RF-Röhre macht beides. Keine zweite Maschine, kein Kühler zu warten."
+ "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "Eine luftgekühlte {0}W-RF-Röhre macht beides. Keine zweite Maschine, kein Kühler zu warten.",
+ "Say yes to big, long, thick jobs": "Ja zu groß, lang und dick",
+ "Boards longer than the bed feed straight through. For thick pieces, the bed drops {0} in.": "Bretter, die länger als das Bett sind, laufen einfach durch. Für dicke Stücke senkt sich das Bett um {0} in.",
+ "Too long, too thick or too heavy for a small laser? Bring it to this one.": "Zu lang, zu dick oder zu schwer für einen kleinen Laser? Hier passt es.",
+ "Longer than the bed": "Länger als das Bett",
+ "Holds up to {0} lb ({1} kg)": "Trägt bis zu {0} lb ({1} kg)",
+ "Lower the bed for thick pieces": "Bett senken für dicke Stücke",
+ "The bed travels {0} in ({1} mm), so a thick slab or a finished box fits as easily as thin sheet.": "Das Bett fährt {0} in ({1} mm): Eine dicke Platte oder fertige Kiste passt so gut wie dünnes Material.",
+ "Longer than the bed? Feed it through": "Länger als das Bett? Durchschieben",
+ "Doors at the front and back let long boards run straight through the machine, section by section. The opening is {0} in ({1} mm) high.": "Türen vorn und hinten lassen lange Bretter Abschnitt für Abschnitt durchlaufen. Die Öffnung ist {0} in ({1} mm) hoch."
 }

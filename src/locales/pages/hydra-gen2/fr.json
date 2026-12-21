@@ -906,8 +906,6 @@
  "Materials, finished pieces and product ideas, with price and margin estimates.": "Matériaux, pièces finies et idées de produits, avec prix et marges estimés.",
  "Take on thicker material": "Acceptez des matériaux plus épais",
  "Slow the pulse and it cuts up to {0}× deeper than a glass tube of the same wattage.": "Ralentissez l'impulsion : il coupe jusqu'à {0} fois plus profond qu'un tube en verre de même puissance.",
- "Say yes to odd-shaped jobs": "Dites oui aux pièces atypiques",
- "Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.": "Les longues planches traversent, le plateau descend pour les boîtes hautes et un rotatif (en option) prend les gobelets.",
  "Run jobs from the touchscreen": "Lancez vos travaux sur l'écran tactile",
  "Preview, adjust and press start on a {0} in screen, with real keys beside it. No computer needed.": "Aperçu, réglages et départ sur un écran de {0} in, avec de vraies touches à côté. Sans ordinateur.",
  "Walk up, tap start, and the job runs. Your computer stays free for the next design.": "Approchez, touchez départ, et c'est lancé. Votre ordinateur reste libre pour la suite.",
@@ -930,5 +928,14 @@
  "Fits through most shop doors": "Passe par la plupart des portes",
  "It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.": "Il se démonte en trois sections, entre, puis se remonte. Un niveau intégré vous aide à le régler.",
  "Engrave and cut with one laser.": "Gravez et coupez avec un seul laser.",
- "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "Un tube RF {0}W refroidi par air fait les deux. Pas de deuxième machine à acheter, pas de refroidisseur à entretenir."
+ "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "Un tube RF {0}W refroidi par air fait les deux. Pas de deuxième machine à acheter, pas de refroidisseur à entretenir.",
+ "Say yes to big, long, thick jobs": "Oui au grand, au long, à l'épais",
+ "Boards longer than the bed feed straight through. For thick pieces, the bed drops {0} in.": "Les planches plus longues que le plateau traversent la machine. Pour l'épais, le plateau descend de {0} in.",
+ "Too long, too thick or too heavy for a small laser? Bring it to this one.": "Trop long, trop épais ou trop lourd pour un petit laser ? Confiez-le à celui-ci.",
+ "Longer than the bed": "Plus long que le plateau",
+ "Holds up to {0} lb ({1} kg)": "Supporte jusqu'à {0} lb ({1} kg)",
+ "Lower the bed for thick pieces": "Abaissez le plateau pour l'épais",
+ "The bed travels {0} in ({1} mm), so a thick slab or a finished box fits as easily as thin sheet.": "Le plateau se déplace de {0} in ({1} mm) : une planche épaisse ou une boîte finie entre aussi bien qu'une feuille fine.",
+ "Longer than the bed? Feed it through": "Plus long que le plateau ? Traversez",
+ "Doors at the front and back let long boards run straight through the machine, section by section. The opening is {0} in ({1} mm) high.": "Les portes avant et arrière laissent passer les longues planches, section par section. L'ouverture fait {0} in ({1} mm) de haut."
 }

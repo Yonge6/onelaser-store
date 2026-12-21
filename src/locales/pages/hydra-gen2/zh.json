@@ -906,8 +906,6 @@
  "Materials, finished pieces and product ideas, with price and margin estimates.": "材料、成品和选品灵感，附售价和利润估算。",
  "Take on thicker material": "更厚的料，你也能接",
  "Slow the pulse and it cuts up to {0}× deeper than a glass tube of the same wattage.": "放慢脉冲，切割深度最高可达同功率玻璃管的 {0} 倍。",
- "Say yes to odd-shaped jobs": "形状特别的活，也能接",
- "Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.": "长板前后穿过，高盒子把台面降下来，杯子用旋转轴（选配）。",
  "Run jobs from the touchscreen": "在触屏上点一点就开工",
  "Preview, adjust and press start on a {0} in screen, with real keys beside it. No computer needed.": "{0} 英寸触屏上看图、调参数、点开始，旁边还有实体按键，不用开电脑。",
  "Walk up, tap start, and the job runs. Your computer stays free for the next design.": "走到机器前，点一下就开工，电脑留着做下一个设计。",
@@ -930,5 +928,14 @@
  "Fits through most shop doors": "多数店门都进得去",
  "It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.": "机身拆成三段搬进去再装好，自带水平仪帮你调平。",
  "Engrave and cut with one laser.": "一支激光，雕刻切割都做。",
- "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "一支风冷 {0}W RF 管两样都能干，不用买第二台机器，也不用管水冷机。"
+ "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "一支风冷 {0}W RF 管两样都能干，不用买第二台机器，也不用管水冷机。",
+ "Say yes to big, long, thick jobs": "超大、超长、超厚，都能做",
+ "Boards longer than the bed feed straight through. For thick pieces, the bed drops {0} in.": "比台面还长的板，前后直接穿过去；厚件把台面降下来，行程 {0} in。",
+ "Too long, too thick or too heavy for a small laser? Bring it to this one.": "小机器放不下的长料、厚料、重料，交给它。",
+ "Longer than the bed": "可加工比台面更长的料",
+ "Holds up to {0} lb ({1} kg)": "承重 {0} lb（{1} kg）",
+ "Lower the bed for thick pieces": "厚件，把台面降下来",
+ "The bed travels {0} in ({1} mm), so a thick slab or a finished box fits as easily as thin sheet.": "台面升降行程 {0} in（{1} mm），厚木板、做好的盒子，和薄板一样放得下。",
+ "Longer than the bed? Feed it through": "比台面长？穿过去做",
+ "Doors at the front and back let long boards run straight through the machine, section by section. The opening is {0} in ({1} mm) high.": "前后都有门，长板可以一段一段穿过机器加工。开口高 {0} in（{1} mm）。"
 }

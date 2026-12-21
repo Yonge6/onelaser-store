@@ -2979,13 +2979,13 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp",
-            "title": "Say yes to odd-shaped jobs",
+            "title": "Say yes to big, long, thick jobs",
             "group": "Materials and projects",
-            "text": "Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.",
-            "lead": "Take the jobs that don't lie flat inside the bed.",
-            "facts": "0.8 in front-to-back opening|8.9 in bed travel|4-pin rotary port",
+            "text": "Boards longer than the bed feed straight through. For thick pieces, the bed drops 8.9 in.",
+            "lead": "Too long, too thick or too heavy for a small laser? Bring it to this one.",
+            "facts": "Longer than the bed|8.9 in bed travel|Holds up to 65 lb (30 kg)",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Feed long boards straight through | Doors at the front and back let stock run through the machine. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for tall pieces | The bed travels 8.9 in (225 mm), enough for thin sheet or a finished box.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\n | A bed for heavy stock | The work bed holds up to 65 lb (30 kg)."
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-pass-through-v2.webp | Longer than the bed? Feed it through | Doors at the front and back let long boards run straight through the machine, section by section. The opening is 0.8 in (20 mm) high.\nOneLaser-Hydra_Gen2-hydra-gen2-height-clearance-v2.webp | Lower the bed for thick pieces | The bed travels 8.9 in (225 mm), so a thick slab or a finished box fits as easily as thin sheet.\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately.\n | A bed for heavy stock | The work bed holds up to 65 lb (30 kg)."
           }
         },
         "card_9": {

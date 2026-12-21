@@ -114,12 +114,12 @@ def hydra(n):
              image_asset="os26-hydra-cut.webp", sections="", items=[
                  ("os26-hydra-cut.webp", "Slow pulses cut deeper", "Each slow pulse carries more energy, so RF cuts up to 1.85× deeper than a glass tube of the same wattage."),
                  ("os26-hydra-fine.webp", "Fast pulses keep detail fine", "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.")]),
-        dict(title="Say yes to odd-shaped jobs", group="Materials and projects", text="Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.",
-             lead="Take the jobs that don't lie flat inside the bed.",
-             facts="0.8 in front-to-back opening|8.9 in bed travel|4-pin rotary port",
+        dict(title="Say yes to big, long, thick jobs", group="Materials and projects", text="Boards longer than the bed feed straight through. For thick pieces, the bed drops 8.9 in.",
+             lead="Too long, too thick or too heavy for a small laser? Bring it to this one.",
+             facts="Longer than the bed|8.9 in bed travel|Holds up to %s" % load,
              image=HY + "hydra-gen2-pass-through-v2.webp", sections="", items=[
-                 (HY + "hydra-gen2-pass-through-v2.webp", "Feed long boards straight through", "Doors at the front and back let stock run through the machine. The opening is 0.8 in (20 mm) high."),
-                 (HY + "hydra-gen2-height-clearance-v2.webp", "Lower the bed for tall pieces", "The bed travels 8.9 in (225 mm), enough for thin sheet or a finished box."),
+                 (HY + "hydra-gen2-pass-through-v2.webp", "Longer than the bed? Feed it through", "Doors at the front and back let long boards run straight through the machine, section by section. The opening is 0.8 in (20 mm) high."),
+                 (HY + "hydra-gen2-height-clearance-v2.webp", "Lower the bed for thick pieces", "The bed travels 8.9 in (225 mm), so a thick slab or a finished box fits as easily as thin sheet."),
                  ("os26-hydra-rotary.webp", "Cups and bottles", "Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. The rotary is optional and sold separately."),
                  ("", "A bed for heavy stock", "The work bed holds up to %s." % load)]),
         dict(title="Run jobs from the touchscreen", group="Ease of use", text="Preview, adjust and press start on a 5 in screen, with real keys beside it. No computer needed.",

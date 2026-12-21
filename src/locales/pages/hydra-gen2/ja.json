@@ -906,8 +906,6 @@
  "Materials, finished pieces and product ideas, with price and margin estimates.": "素材、完成品、商品アイデアを、価格と利益の目安つきで。",
  "Take on thicker material": "より厚い素材にも対応",
  "Slow the pulse and it cuts up to {0}× deeper than a glass tube of the same wattage.": "パルスを遅くすれば、同じ出力のガラス管の最大 {0} 倍の深さまで切れます。",
- "Say yes to odd-shaped jobs": "変わった形の仕事も引き受けられる",
- "Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.": "長い板は前後に通し、高い箱はベッドを下げ、カップはロータリー（別売）で。",
  "Run jobs from the touchscreen": "タッチ画面で仕事を始める",
  "Preview, adjust and press start on a {0} in screen, with real keys beside it. No computer needed.": "{0} インチ画面で確認、調整、スタート。横には物理キーも。パソコンは不要です。",
  "Walk up, tap start, and the job runs. Your computer stays free for the next design.": "機械の前でスタートを押すだけ。パソコンは次のデザインに使えます。",
@@ -930,5 +928,14 @@
  "Fits through most shop doors": "ほとんどの店のドアを通せる",
  "It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.": "3つに分けて運び入れ、中で組み直せます。内蔵の水準器で水平も簡単。",
  "Engrave and cut with one laser.": "1本のレーザーで彫刻も切断も。",
- "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "空冷 {0}W RF管1本で両方こなします。2台目の購入もチラーの世話も不要です。"
+ "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.": "空冷 {0}W RF管1本で両方こなします。2台目の購入もチラーの世話も不要です。",
+ "Say yes to big, long, thick jobs": "大きい、長い、厚い仕事も",
+ "Boards longer than the bed feed straight through. For thick pieces, the bed drops {0} in.": "ベッドより長い板は前後に通せます。厚い素材にはベッドが {0} in 下がります。",
+ "Too long, too thick or too heavy for a small laser? Bring it to this one.": "小型機には長すぎる、厚すぎる、重すぎる素材も、この1台で。",
+ "Longer than the bed": "ベッドより長い素材",
+ "Holds up to {0} lb ({1} kg)": "耐荷重 {0} lb（{1} kg）",
+ "Lower the bed for thick pieces": "厚い素材にはベッドを下げる",
+ "The bed travels {0} in ({1} mm), so a thick slab or a finished box fits as easily as thin sheet.": "ベッドは {0} in（{1} mm）動くので、厚い板も完成した箱も薄板と同じように置けます。",
+ "Longer than the bed? Feed it through": "ベッドより長くても通せる",
+ "Doors at the front and back let long boards run straight through the machine, section by section. The opening is {0} in ({1} mm) high.": "前後の扉から長い板を通し、区間ごとに加工できます。開口部の高さは {0} in（{1} mm）です。"
 }

@@ -906,8 +906,6 @@
  "Materials, finished pieces and product ideas, with price and margin estimates.",
  "Take on thicker material",
  "Slow the pulse and it cuts up to {0}× deeper than a glass tube of the same wattage.",
- "Say yes to odd-shaped jobs",
- "Long boards pass straight through, the bed drops for tall boxes, and a rotary (optional) takes cups.",
  "Run jobs from the touchscreen",
  "Preview, adjust and press start on a {0} in screen, with real keys beside it. No computer needed.",
  "Walk up, tap start, and the job runs. Your computer stays free for the next design.",
@@ -930,5 +928,14 @@
  "Fits through most shop doors",
  "It comes apart in three sections, goes in, and goes back together. A built-in gauge helps you level it.",
  "Engrave and cut with one laser.",
- "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after."
+ "One air-cooled {0}W RF tube does both. No second machine to buy, no chiller to look after.",
+ "Say yes to big, long, thick jobs",
+ "Boards longer than the bed feed straight through. For thick pieces, the bed drops {0} in.",
+ "Too long, too thick or too heavy for a small laser? Bring it to this one.",
+ "Longer than the bed",
+ "Holds up to {0} lb ({1} kg)",
+ "Lower the bed for thick pieces",
+ "The bed travels {0} in ({1} mm), so a thick slab or a finished box fits as easily as thin sheet.",
+ "Longer than the bed? Feed it through",
+ "Doors at the front and back let long boards run straight through the machine, section by section. The opening is {0} in ({1} mm) high."
 ]
