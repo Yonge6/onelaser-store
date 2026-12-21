@@ -222,8 +222,20 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
   body:has(.os26-pdp) #FAQS .feature-card-inner .feature-card-desc { font-size: 14px !important; line-height: 20px !important; }
   body:has(.os26-pdp) #FAQS .one-block-item[class*="block-feature_card"] .one-block-inner { padding: 24px !important; }
 }
-.os26-card-link { position: relative; transition: box-shadow .2s, transform .2s; }
-.os26-card-link:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .07); transform: translateY(-2px); }
+.os26-card-link { position: relative; }
+/* A card that opens something rises as a whole when the pointer is on it (the user, 12-20: "应该是整个卡片动"): the same
+   move for the guarantee cards, the core tiles with their proof, the feature cards and the videos. The place the card
+   stands in is what is pointed at, so the card does not slip away from under the pointer and back. */
+:is(.os26-card-link, .os26-hl-list:not(.os26-hl-line) > li > *), .os26-reel-on .Slide-introduction-absolute { transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .one-block-item:hover > .os26-card-link, .os26-hl-list:not(.os26-hl-line) > li:hover > *, .os26-reel-on .Slide-introduction-absolute:hover { transform: translateY(-4px); }
+}
+@media (hover: hover) {
+  .one-block-item:hover > .os26-card-link, .os26-hl-list:not(.os26-hl-line) > li:hover > .os26-hl-card, .os26-reel-on .Slide-introduction-absolute:hover { box-shadow: 0 18px 32px -14px rgba(17, 17, 20, .22); }
+  /* rows that scroll sideways cut off what rises out of them: room above and below, taken back outside */
+  #More-features .os26-hl-list, .os26-reel-on .Slide-introduction-auto { margin-block: -8px -28px; padding-block: 8px 28px; }
+}
+.os26-reel-on .Slide-introduction-footenote { cursor: pointer; }
 .os26-card-more { display: inline-block; margin-top: 12px; color: var(--pdp-brand); font: 600 14px/20px Poppins, sans-serif; text-decoration: none; }
 .os26-card-more::after { content: ""; position: absolute; inset: 0; }
 .os26-card-more::before { content: "› "; float: right; margin-left: 4px; }

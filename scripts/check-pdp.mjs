@@ -34,6 +34,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   const js = read("src/shopify/pdp.js"), css = read("src/shopify/pdp.css");
   if (!/sheet\.addEventListener\("close", \(\) => \{\s*if \(sheet\.open\) return;/.test(js)) fails.push('src/shopify/pdp.js: the sheet\'s "close" handler must start with "if (sheet.open) return;", or a popup opened right after another one is emptied');
   if (!/\.Slide-introduction--heading-wrapper"\);\s*if \(head\) head\.after\(bar\)/.test(js) || /reels\[0\]\.before\(bar\)/.test(js)) fails.push("src/shopify/pdp.js: the video tabs must stand inside the block they switch (after its heading), not above it, where they sit on the line between two colours (the user, 12-20)");
+  if (!/card\.closest\("\.one-block-inner"\) \|\| card\)\.classList\.add\("os26-card-link"\)/.test(js)) fails.push("src/shopify/pdp.js: os26-card-link belongs on the white card (.one-block-inner), not on the words inside it, or only the words move (the user, 12-20)");
   const cut = css.match(/^(?!\s*(?:\/\*|\*)).*,[ \t]*\n\s*\/\*.*$/m);
   if (cut && /^[.#:@a-z]/i.test(cut[0]) && !cut[0].split("\n")[0].includes("{")) fails.push(`src/shopify/pdp.css: a comment starts in the middle of a selector list, after "${cut[0].split("\n")[0].trim()}": that selector takes the next rule. End the list or move the comment`);
 }

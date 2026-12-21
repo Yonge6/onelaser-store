@@ -506,9 +506,14 @@
     else if (/warranty/i.test(title)) { a.href = "/pages/warranty-policy"; asDoc(a, title, POLICY.warranty); }
     else if (/support|engineer/i.test(title)) { a.href = "/pages/contact-us"; asHelp(a, title); }
     else continue;
-    card.classList.add("os26-card-link");
+    (card.closest(".one-block-inner") || card).classList.add("os26-card-link"); // the white card itself, not the words inside it: all of it moves and all of it opens
     (card.querySelector(".feature-card-content") || card).append(a);
   }
+  // a video's card plays it wherever it is clicked, its words too, not only the picture
+  document.addEventListener("click", (e) => {
+    const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest(".os26-reel-on .Slide-introduction-footenote");
+    if (words) words.closest(".swiper-slide")?.querySelector(".video-popup-trigger")?.click();
+  });
   // another site's form (the brochure) in a frame: the shop's own pages may not be framed, that site's form may
   document.addEventListener("click", (e) => {
     const call = e.target.closest("[data-os26-book]");
@@ -668,6 +673,7 @@
       const was = byTab && bar.getBoundingClientRect().top;
       const held = bar.contains(document.activeElement) ? document.activeElement : null;
       reels.forEach((s, i) => s.classList.toggle("os26-reel-off", i !== n));
+      reels.forEach((s) => s.classList.add("os26-reel-on"));
       const head = reels[n].querySelector(".Slide-introduction--heading-wrapper");
       if (head) head.after(bar); else reels[n].prepend(bar);
       held?.focus({ preventScroll: true });
