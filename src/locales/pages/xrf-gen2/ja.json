@@ -648,5 +648,8 @@
  "{0}/{1}/{2}-Year Warranty": "{0}/{1}/{2}年保証",
  "{0}-Year Warranty": "{0}年保証",
  "Limited Warranty": "限定保証",
- "See your payment options": "支払い方法を見る"
+ "See your payment options": "支払い方法を見る",
+ "Paid in full today. A pre-order can't be canceled, but if we miss the ship window you can cancel for a full refund.": "本日全額のお支払いです。予約注文はキャンセルできませんが、発送予定に間に合わない場合は全額返金でキャンセルできます。",
+ "Pre-order policy": "予約注文のポリシー",
+ "lower {0} states": "米国本土{0}州"
 }

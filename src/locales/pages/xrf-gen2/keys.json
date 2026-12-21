@@ -648,5 +648,8 @@
  "{0}/{1}/{2}-Year Warranty",
  "{0}-Year Warranty",
  "Limited Warranty",
- "See your payment options"
+ "See your payment options",
+ "Paid in full today. A pre-order can't be canceled, but if we miss the ship window you can cancel for a full refund.",
+ "Pre-order policy",
+ "lower {0} states"
 ]

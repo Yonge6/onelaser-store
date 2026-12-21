@@ -198,6 +198,18 @@ for (const name of names) {
     const films = Object.values(sections).filter((s) => s.type === "Slide-introduction-imgs" && !s.disabled).flatMap((s) => s.block_order.map((k) => s.blocks[k].settings));
     const ids = films.map((f) => /v=([\w-]{11})/.exec(f.youtube_url)?.[1]);
     if (new Set(ids).size !== ids.length) say("a video stands on the page twice");
+    for (const s of Object.values(sections).filter((x) => x.type === "Slide-introduction-imgs" && !x.disabled)) if (s.block_order.length !== 6) say(`"${s.settings.title}" shows ${s.block_order.length} videos: six in each tab (docs/machine-page-sample.md)`);
+    // the sample for the other machine pages (the user, 12-21; docs/machine-page-sample.md)
+    const parts = Object.values(sections.sticky_tab_nav_BfN6Xk.blocks).map((b) => b.settings.target_id), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
+    if (parts.some((p, i) => i && where(p) < where(parts[i - 1]))) say(`the page menu (${parts.join(", ")}) is not in the order of the page`);
+    for (const [k, s] of Object.entries(sections)) {
+      const title = ["os26-pdp-highlights", "Slide-introduction-imgs", "Product-specs-accordion"].includes(s.type) && !s.disabled ? s.settings.title || s.settings.heading : "";
+      if (title && !/[.?!]$/.test(title.replace(/<[^>]+>/g, "").trim())) say(`the title "${title}" has no full stop: titles are sentences, as on the home page`);
+      if (s.type === "Product-specs-accordion") for (const b of Object.values(s.blocks)) {
+        const v = b.settings || {}, other = /Hydra (7|9|13|16)\b/.exec(v.label || "");
+        if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
+      }
+    }
     for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
     films.forEach((f, i) => { if (!/^HYDRA (7|9|13|16)( GEN[12])? · /.test(f.subtitle) || !f.video_imgs.includes(ids[i])) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });

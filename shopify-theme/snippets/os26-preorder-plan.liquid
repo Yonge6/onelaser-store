@@ -1,11 +1,11 @@
 {% doc %}
   Which campaign of the pre-order app (syncX) speaks for an option, in one place for every page and the cart
   (theme-patches/preorder-selling-plan-guard.liquid, snippets/os26-product-data.liquid). A product can carry several: an
-  ended one stays on it. In order: a running campaign with ship words, one with a ship date still to come, any running
-  one; of two alike the newer (the larger id). An ended campaign gives no words, only its id when there is no other.
+  ended one stays on it. The newest running campaign speaks (the larger id), with its ship words or its date still to come,
+  never those of an older one. An ended campaign gives no words, only its id when there is no other.
   @param {object} v - the variant
-  Gives "id|m|Ships within 30 business days" (words), "id|d|2027-01-10T20:00:00Z" (a date), "id|n|" (neither), or
-  nothing when the app has no campaign on it. Kept by scripts/check-preorder.mjs, which runs this file.
+  Gives "id|m|words", "id|d|date" (2027-01-10T20:00:00Z), "id|n|" (neither), or nothing when the app has no campaign on
+  it. Words and date are url-encoded (they may hold a "|"): the caller decodes them. Kept by scripts/check-preorder.mjs, which runs this file.
 {% enddoc %}
 {%- liquid
   assign os26_now = 'now' | date: '%s' | plus: 0
@@ -20,7 +20,9 @@
       assign kind = 'n'
       assign words = ''
       assign ended = false
-      if d contains '"endDate":"'
+      if d contains '"endDate":""'
+        assign ended = false
+      elsif d contains '"endDate":"'
         assign end = d | split: '"endDate":"' | last | split: '"' | first | date: '%s' | plus: 0
         if end <= os26_now
           assign ended = true
@@ -28,17 +30,21 @@
       endif
       if ended
         assign rank = 0
-      elsif d contains '"deliveryMessage":"'
-        assign rank = 3
-        assign kind = 'm'
-        assign words = d | split: '"deliveryMessage":"' | last | split: '"' | first
-      elsif d contains '"deliveryDate":"'
-        assign day = d | split: '"deliveryDate":"' | last | split: '"' | first
-        assign then = day | date: '%s' | plus: 0
-        if then > os26_now
-          assign rank = 2
-          assign kind = 'd'
-          assign words = day
+      else
+        if d contains '"deliveryMessage":"' and d contains '"deliveryMessage":""'
+          assign words = ''
+        elsif d contains '"deliveryMessage":"'
+          assign words = d | split: '"deliveryMessage":"' | last | split: '"' | first
+        endif
+        if words != ''
+          assign kind = 'm'
+        elsif d contains '"deliveryDate":"'
+          assign day = d | split: '"deliveryDate":"' | last | split: '"' | first
+          assign then = day | date: '%s' | plus: 0
+          if then > os26_now
+            assign kind = 'd'
+            assign words = day
+          endif
         endif
       endif
       assign better = false
@@ -56,6 +62,7 @@
     endif
   endfor
   if os26_id > 0
+    assign os26_words = os26_words | url_encode
     echo os26_id | append: '|' | append: os26_kind | append: '|' | append: os26_words
   endif
 -%}

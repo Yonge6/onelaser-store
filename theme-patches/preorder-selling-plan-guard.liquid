@@ -37,8 +37,8 @@
           continue
         endif
         assign entry = '"' | append: v.id | append: '":' | append: plan_bits[0]
-        assign ship_date = plan_bits[2] | default: ''
-        assign ship_entry = '"' | append: v.id | append: '":"' | append: ship_date | append: '"'
+        assign ship_date = plan_bits[2] | default: '' | url_decode | json
+        assign ship_entry = '"' | append: v.id | append: '":' | append: ship_date
         if preorder_entries == ''
           assign preorder_entries = entry
           assign ship_entries = ship_entry
@@ -69,8 +69,8 @@
             continue
           endif
           assign entry = '"' | append: v.id | append: '":' | append: plan_bits[0]
-          assign ship_date = plan_bits[2] | default: ''
-          assign ship_entry = '"' | append: v.id | append: '":"' | append: ship_date | append: '"'
+          assign ship_date = plan_bits[2] | default: '' | url_decode | json
+          assign ship_entry = '"' | append: v.id | append: '":' | append: ship_date
           if preorder_entries == ''
             assign preorder_entries = entry
             assign ship_entries = ship_entry

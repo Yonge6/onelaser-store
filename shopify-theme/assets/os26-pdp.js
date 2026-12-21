@@ -494,7 +494,7 @@
     total.hidden = true;
     total.innerHTML = '<p class="os26-total-head">Cost to get up and running</p>'
       + '<p class="os26-total-row"><span>Machine</span><b data-k="m"></b></p>'
-      + '<p class="os26-total-row"><span>Freight shipping</span><b data-k="s"></b></p>'
+      + '<p class="os26-total-row"><span>Freight shipping <small>lower 48 states</small></span><b data-k="s"></b></p>'
       + '<p class="os26-total-row" data-row="c" hidden><span>Water chiller (Hybrid)</span><b data-k="c"></b></p>'
       + '<p class="os26-total-row os26-total-sum"><span data-k="tl">Subtotal</span><b data-k="t"></b></p>'
       + '<p class="os26-total-note"><span>Tax is calculated at checkout.</span></p>';
@@ -509,6 +509,15 @@
       const c = count(paint);
       // nothing shown until every required price is known: never a subtotal that is short
       total.hidden = !c || !c.ready;
+      // the freight is said once: with the total under it, the delivery card keeps only where it goes (12-21)
+      deliveryBox.classList.toggle("os26-freight-below", !total.hidden);
+      const where = deliveryBox.querySelector(".ol-shipping-cost__note");
+      if (where?.firstChild?.nodeType === 3 && where.querySelector(":scope > br")) { // "Per machine · Contiguous U.S." belongs to the price above it
+        const s = document.createElement("span");
+        s.className = "os26-freight-where";
+        where.prepend(s);
+        s.append(s.nextSibling, where.querySelector(":scope > br"));
+      }
       if (total.hidden) return;
       const put = (k, v) => { const b = total.querySelector('[data-k="' + k + '"]'); if (b.textContent !== v) b.textContent = v; };
       put("m", (c.qty > 1 ? c.qty + " × " : "") + usd(c.machine / c.qty));
@@ -1038,7 +1047,17 @@
   }
   // the spec groups start closed on these pages: the buy box shows the key figures, a tap opens a group
   if (document.getElementById("More-features")) {
-    for (const d of document.querySelectorAll('.shopify-section[id*="__product_specs_accordion_"] details[open]')) d.open = false;
+    for (const d of document.querySelectorAll('.shopify-section[id*="__product_specs_accordion_"] details')) {
+      d.open = false;
+      // a closed group shows its first figure, and the second when both are short: no brackets with the metric one
+      const title = d.querySelector(".spec-group-title");
+      if (!title || d.querySelector(".os26-spec-peek")) continue;
+      const peek = document.createElement("span");
+      peek.className = "os26-spec-peek";
+      const told = [...d.querySelectorAll(".spec-value")].map((v) => v.textContent.trim().replace(/\s*\([^)]*mm\)/, ""));
+      for (const v of told.slice(0, /^Up to [\d,]+ mm\/s$/.test(told[0] || "") || told[1] === "4G" ? 2 : 1)) { const s = document.createElement("span"); s.textContent = v; peek.append(s); }
+      title.after(peek);
+    }
   }
 
   /* ---------- the big picture: arrows and a count, as in the design draft (desktop; phones swipe) ---------- */
@@ -1188,6 +1207,23 @@
     table.classList.add("os26-fold");
     table.after(more);
     more.addEventListener("click", () => { table.classList.remove("os26-fold"); more.remove(); table.focus({ preventScroll: true }); });
+  }
+
+  /* ---------- what a pre-order means, before it is paid ----------
+     From the store's own policy (/pages/shipping-policy, "Pre-order & Backorder"): charged in full at the purchase, no
+     cancelling, but a full refund when the ship window is missed. Shown while the chosen option is on pre-order. */
+  {
+    const form = document.querySelector(".os26-pdp product-form");
+    const note = document.createElement("p");
+    note.className = "os26-pre-terms";
+    note.hidden = true;
+    note.innerHTML = '<span>Paid in full today. A pre-order can\'t be canceled, but if we miss the ship window you can cancel for a full refund.</span> <a href="/pages/shipping-policy" target="_blank" rel="noopener">Pre-order policy</a>';
+    const show = () => { const id = form?.querySelector('[name="id"]')?.value; note.hidden = !(id && window.OneLaserPreorderNote?.(id)); };
+    if (form) {
+      form.append(note);
+      show();
+      document.addEventListener("change", () => setTimeout(show, 80));
+    }
   }
 
   /* ---------- buy bar ---------- */

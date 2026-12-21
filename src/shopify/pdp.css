@@ -484,7 +484,7 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-sheet :is(p, li, span, div, label, a, button, h2, h3, h4, td, th) { letter-spacing: 0 !important; }
 
 /* ---------- highlight cards (section os26-pdp-highlights) ---------- */
-.os26-hl { padding: 64px 24px; background: #fff; }
+.os26-hl { padding: 56px 24px; background: #fff; }
 .os26-hl-in { max-width: 1280px; margin: 0 auto; }
 .os26-hl-head { margin-bottom: 28px; }
 .os26-hl:not(:has(.os26-hl-list)) { padding-bottom: 8px; }
@@ -874,3 +874,49 @@ body:has(.os26-pdp) .lb-prod-prev-cont :is(p, li) { letter-spacing: 0 !important
   body:has(.os26-pdp) [class^="video-modal"] .modal-content > :not(.modal-close) { border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { body:has(.os26-pdp) :is(.ol-options__close, .modal-close)::before, body:has(.os26-pdp) .lb-prod-prev-close-icon { transition: none; } }
+
+/* ---------- one rhythm for the whole page (the user, 12-21: the Hydra page is the sample for the other machines; the
+   rules are written down in docs/machine-page-sample.md) ----------
+   Titles: one dark grey, a sentence with a full stop, no small red line above. Sections: 56px above and below, 40px on a
+   phone. Arrows: white, 40px, a thin grey line. */
+:is(body:has(.os26-pdp) #MainContent) :is(.os26-hl-head h2, .spec-header .spec-title, .Slide-introduction--heading .title), body:has(.os26-pdp) :is(#os26-revs .ih-h2, #os26-compare .cm-entry h2) { color: #262629 !important; letter-spacing: 0 !important; }
+body:has(.os26-pdp) #MainContent .spec-section { padding-block: 56px !important; }
+body:has(.os26-pdp) #MainContent :has(> .Slide-introduction--box > .os26-reel-tabs) { padding-block: 56px 28px !important; } /* the cards bring 28px for their shadow */
+body:has(.os26-pdp) #os26-revs > * { margin-block: 56px !important; }
+body:has(.os26-pdp) #os26-revs .ist-kicker { display: none; }
+body:has(.os26-pdp) #os26-compare .cm-entry { margin-block: 56px !important; }
+body:has(.os26-pdp) #MainContent :is(.Slide-introduction--heading .subtitle, .spec-subheading):empty { display: none; }
+body:has(.os26-pdp) .Slide-introduction-buttons { display: flex; gap: 8px; }
+body:has(.os26-pdp) .Slide-introduction-buttons > div, body:has(.os26-pdp) #os26-revs :is(.ih-arrows button, .iowners-step) { display: grid !important; place-items: center; box-sizing: border-box; width: 40px !important; height: 40px !important; margin: 0 !important; border: 1px solid var(--pdp-line) !important; border-radius: 50% !important; background: #fff !important; box-shadow: none !important; color: var(--pdp-ink); }
+body:has(.os26-pdp) #os26-revs .ih-arrows { gap: 8px; }
+body:has(.os26-pdp) .Slide-introduction-buttons > .swiper-button-disabled { opacity: .35; }
+/* "01 / 06" lay over the words of the video covers; the arrows and the next card's edge say there is more */
+body:has(.os26-pdp) .slide-video-tag { display: none !important; }
+/* a closed spec group shows its first figures */
+.spec-accordion-header { gap: 24px; }
+.spec-accordion-header .spec-group-title { flex: none; }
+.os26-spec-peek { flex: 1; min-width: 0; overflow: hidden; color: var(--pdp-soft); font: 400 16px/24px Poppins, sans-serif; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.os26-spec-peek > span + span::before { content: " · "; }
+details[open] > .spec-accordion-header .os26-spec-peek { visibility: hidden; }
+/* the buy box */
+.os26-pdp .product__info-container .price .price-block-left .custom_save_badge__price { margin-bottom: 0 !important; }
+.os26-pdp .product__info-container .price > div:not([class]) { display: block; } /* empty, and as an inline block a blank line under the price */
+.os26-pdp variant-selects .options__list > div > label { margin: 0 !important; }
+.os26-pdp .ol-delivery.os26-freight-below :is(.ol-shipping-cost__summary, .os26-freight-where) { display: none; }
+.os26-total-row small { margin-left: 4px; color: var(--pdp-soft); font-size: 12px; line-height: 16px; }
+.os26-pre-terms { margin: 12px 0 0; color: var(--pdp-soft); font: 400 14px/20px Poppins, sans-serif; }
+.os26-pre-terms a { color: var(--pdp-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 749px) {
+  .os26-hl { padding: 40px 0; }
+  body:has(.os26-pdp) #MainContent .spec-section { padding-block: 40px !important; }
+  body:has(.os26-pdp) #MainContent :has(> .Slide-introduction--box > .os26-reel-tabs) { padding-block: 40px !important; }
+  body:has(.os26-pdp) :is(#os26-revs > *, #os26-compare .cm-entry) { margin-block: 40px !important; }
+  body:has(.os26-pdp) .Slide-introduction-buttons { display: none; }
+  /* the two team pictures follow each other without a white strip */
+  body:has(.os26-pdp) #MainContent [class*="one_grid_video_images"]:has(> .main-container.overall-width .os26-zoomable) { padding-top: 0 !important; }
+  .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 32px; line-height: 40px; white-space: nowrap; }
+  .os26-spec-peek { display: none; }
+  body:has(.os26-pdp) #FAQS .one-block-item[class*="block-feature_card"] .one-block-inner { padding: 20px !important; }
+  body:has(.os26-pdp) #FAQS .feature-card-inner { min-height: 0 !important; }
+  body:has(.os26-pdp) #FAQS .feature-card-title { margin: 0 0 6px !important; }
+}

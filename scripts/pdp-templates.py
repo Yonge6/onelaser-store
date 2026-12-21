@@ -81,9 +81,9 @@ def hydra(n):
     return dict(
     # plain words for American shop owners, not another slogan (the user, 12-20: "文案优化下，要符合美国人习惯"; Gemini's
     # copy review): the banner and the picture above already carry the slogans, and "two lasers" is not true of the Pro
-    heading="Why shops pick Hydra Gen2",
+    heading="Why shops pick Hydra Gen2.",
     text="Five things that matter when orders start stacking up.",
-    grid=True, more_heading="More Hydra features", number=str(n),
+    grid=True, more_heading="More Hydra features.", own_specs=n, number=str(n),
     videos={TESTS: ([REVIEW, SETUP, TUMBLERS, KEYCHAINS, LONGBOARD, ENGRAVE] if seven else [REVIEW, SETUP, ENGRAVE, CUTS, HATS, DOOR if n == 9 else FIRSTJOB],
                     "Hands-on reviews and side-by-side tests. Each card names the machine in the video."),
             STORIES: ([YEARTRUTH, *([POTTERY, INTERIORS, MAPS] if n == 13 else [INTERIORS, MAPS, POTTERY]), YEAR, SIXMONTHS],
@@ -203,7 +203,7 @@ def hydra(n):
          "one_grid_video_images_prA8hE"]  # the product ideas right below it, once more in small print
         # Pro only: no Hybrid to set up, and the Pro vs. Hybrid table has nothing to compare here
         + (["product_comparison_table_pLLd6f", SOURCES] if seven else []),
-    nav=[("Highlights", "Highlights"), ("Features", "More-features"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")],
+    nav=[("Highlights", "Highlights"), ("Features", "More-features"), ("Reviews", "Reviews"), ("Specs", "Specs"), ("Support", "FAQS")],  # in the order of the page
     texts=[
         (GROW, "1 Hydra. 2 Technologies. ∞ Possibilities", "1 Hydra. 3 Technologies. ∞ Possibilities"),
         (GROW, "within a single workflow on LightBurn and MakerBoost.\"", "within a single workflow on LightBurn and MakerBoost. Or choose the 70W RF tube and add the optional Q-Switch Fiber module for metal. The 38W Hybrid does not take the fiber module.\""),
@@ -369,6 +369,49 @@ def us_units(sections):
                         v[k] = re.sub(r"(\d+) ?kg", lambda m: "{:,} lb ({} kg)".format(round(int(m.group(1)) * 2.20462), m.group(1)), x)
 
 
+def own_specs(sections, n):
+    """The Hydra Gen2 pages share one table with all four sizes in it. Each page shows its own machine's figures (the user,
+    12-21: the Hydra page is the sample for the others); the sizes stand side by side under "Which size fits your shop?".
+    Rows of other sizes are switched off, not taken out. Run on its own output it changes nothing."""
+    seven = n == 7
+    rows = {
+        "RF metal tube": ("RF metal tube", "70W" if seven else "70W (Pro) or 38W (Hybrid)"),
+        "Hybrid DC source": None if seven else ("Glass CO₂ tube", "%dW, Hybrid only" % {9: 100, 13: 130, 16: 150}[n]),
+        "Cooling": ("Cooling", "RF tube: air, no chiller" if seven else "RF tube: air. Hybrid's glass tube: water"),
+        "Hybrid cooling": None if seven else ("Hybrid cooling", "Water chiller required, sold separately"),
+        "Hydra 7 Pro size": ("Machine size", None) if seven else None,
+        "Hydra 9 Pro size": ("Machine size, Pro", None) if n == 9 else None,
+        "Hydra 9 Hybrid size": ("Machine size, Hybrid", None) if n == 9 else None,
+        "Hydra 13 Pro / Hybrid size": ("Machine size", None) if n == 13 else None,
+        "Hydra 16 Pro / Hybrid size": ("Machine size", None) if n == 16 else None,
+    }
+    for m in (7, 9, 13, 16):
+        rows["Hydra %d" % m] = ("Work area", None) if m == n else None
+    for s in sections.values():
+        if s["type"] == "Product-specs-accordion":
+            s["settings"].update(subheading="", description="The numbers for this size. Check your circuit, ventilation and doorway with us before delivery.")
+            named = {b["settings"].get("label"): k for k, b in s["blocks"].items() if b["type"] == "row"}
+            spot, lens, way = named.get("Focused spot"), named.get("Standard focal lens"), s["block_order"]
+            if spot and lens and way.index(spot) > way.index(lens):
+                way.remove(spot)
+                way.insert(way.index(lens), spot)  # the first figure is what a closed group shows
+            for block in s["blocks"].values():
+                v = block.get("settings", {})
+                if block["type"] != "row" or v.get("label") not in rows:
+                    continue
+                to = rows[v["label"]]
+                if to is None:
+                    block["disabled"] = True
+                else:
+                    v["label"], v["value"] = to[0], to[1] or v["value"].replace(" · Pro only", "")
+        for block in s.get("blocks", {}).values():
+            v = block.get("settings", {})
+            if v.get("title") == "3/2/1-Year Limited Warranty":
+                v["title"] += "."  # a title is a sentence here, as on the home page
+            if "2,000mm/s" in v.get("feature_desc", ""):
+                v["feature_desc"] = v["feature_desc"].replace("True Speed 2,000mm/s 4G:", "True speed 2,000 mm/s, 4G:")
+
+
 BOARD = "Create coordinated large, standard and miniature bottles with matching presentation boxes for events, gifting and limited releases."
 
 
@@ -492,6 +535,7 @@ def shorten(data, plan):
     for key, (films, line) in plan.get("videos", {}).items():
         s = sections[key]
         s["settings"]["description"] = "<p>%s</p>" % line
+        s["settings"]["subtitle"] = ""  # no small red line above a title on these pages: it said the title again
         s["blocks"] = {"video_%d" % i: {"type": "Slide-introduction-imgs", "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=" + v, "video_imgs": "%shydra-video-%s.%s" % (HY, v, kind), "subtitle": tag,
             "content": "<p>%s</p>" % title, "head_title": "", "description": "", "author": who, "video_tags": "%02d / %02d" % (i, len(films))}}
@@ -517,6 +561,8 @@ def shorten(data, plan):
     # the page menu: one entry for each part that is still on the page
     us_units(sections)
     copy_errors(sections)
+    if plan.get("own_specs"):
+        own_specs(sections, plan["own_specs"])
     tabs = [k for k in order if sections[k]["type"] == "sticky-tab-nav"]
     if tabs:
         if plan.get("materials"):

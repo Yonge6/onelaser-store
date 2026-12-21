@@ -648,5 +648,8 @@
  "{0}/{1}/{2}-Year Warranty": "{0}/{1}/{2} Jahre Garantie",
  "{0}-Year Warranty": "{0} Jahr Garantie",
  "Limited Warranty": "Beschränkte Garantie",
- "See your payment options": "Zahlungsoptionen ansehen"
+ "See your payment options": "Zahlungsoptionen ansehen",
+ "Paid in full today. A pre-order can't be canceled, but if we miss the ship window you can cancel for a full refund.": "Heute voll bezahlt. Eine Vorbestellung ist nicht stornierbar. Verpassen wir den Versandtermin, können Sie gegen volle Erstattung stornieren.",
+ "Pre-order policy": "Richtlinie für Vorbestellungen",
+ "lower {0} states": "{0} Festlandstaaten"
 }

@@ -648,5 +648,8 @@
  "{0}/{1}/{2}-Year Warranty": "{0}/{1}/{2} 年质保",
  "{0}-Year Warranty": "{0} 年质保",
  "Limited Warranty": "有限质保",
- "See your payment options": "查看分期方式"
+ "See your payment options": "查看分期方式",
+ "Paid in full today. A pre-order can't be canceled, but if we miss the ship window you can cancel for a full refund.": "今天全额付款。预订下单后不能取消；如果我们没能按期发货，你可以取消并全额退款。",
+ "Pre-order policy": "预订政策",
+ "lower {0} states": "美国本土 {0} 州"
 }

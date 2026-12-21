@@ -71,7 +71,7 @@
         "feature_description_mbtqRV": {
           "type": "feature-description",
           "settings": {
-            "feature_desc": "<ul><li><strong>70W RF tube:</strong>&nbsp;up to 30,000 hours, air-cooled.</li><li><strong>True Speed 2,000mm/s 4G:</strong> 39,227 mm/s² acceleration.</li><li><strong>Professional detail:</strong>&nbsp;2,000 DPI · 0.07 mm dot · ≤ 0.01 mm repeat.</li><li><strong>Work area:</strong>&nbsp;27.56 × 19.69 in bed · full-frame top camera.</li></ul>",
+            "feature_desc": "<ul><li><strong>70W RF tube:</strong>&nbsp;up to 30,000 hours, air-cooled.</li><li><strong>True speed 2,000 mm/s, 4G:</strong> 39,227 mm/s² acceleration.</li><li><strong>Professional detail:</strong>&nbsp;2,000 DPI · 0.07 mm dot · ≤ 0.01 mm repeat.</li><li><strong>Work area:</strong>&nbsp;27.56 × 19.69 in bed · full-frame top camera.</li></ul>",
             "desk_size": 12,
             "phone_size": 12,
             "text_color": "#000000",
@@ -318,18 +318,18 @@
             "target_id": "More-features"
           }
         },
-        "tab_Specs": {
-          "type": "tab",
-          "settings": {
-            "title": "Specs",
-            "target_id": "Specs"
-          }
-        },
         "tab_Reviews": {
           "type": "tab",
           "settings": {
             "title": "Reviews",
             "target_id": "Reviews"
+          }
+        },
+        "tab_Specs": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
           }
         },
         "tab_FAQS": {
@@ -343,8 +343,8 @@
       "block_order": [
         "tab_Highlights",
         "tab_Morefeatures",
-        "tab_Specs",
         "tab_Reviews",
+        "tab_Specs",
         "tab_FAQS"
       ],
       "name": "Sticky Tab Nav",
@@ -483,7 +483,7 @@
       "name": "Slide introduction imgs",
       "settings": {
         "section_id": "Reviews",
-        "subtitle": "<p><strong>REVIEWS, TESTS & TUTORIALS</strong></p>",
+        "subtitle": "",
         "subtitle_size": 12,
         "subtitle_phone_size": 12,
         "title": "See Hydra put to the test.",
@@ -2113,7 +2113,7 @@
           "type": "row",
           "settings": {
             "label": "RF metal tube",
-            "value": "70W Pro / 38W Hybrid",
+            "value": "70W",
             "value_note": ""
           }
         },
@@ -2123,13 +2123,14 @@
             "label": "Hybrid DC source",
             "value": "100W (9) / 130W (13) / 150W (16)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_FHawcU": {
           "type": "row",
           "settings": {
             "label": "Cooling",
-            "value": "RF air cooling / Hybrid DC water cooling",
+            "value": "RF tube: air, no chiller",
             "value_note": ""
           }
         },
@@ -2188,8 +2189,8 @@
         "row_XKBwYm": {
           "type": "row",
           "settings": {
-            "label": "Hydra 7",
-            "value": "27.56 × 19.69 in (700 × 500 mm) · Pro only",
+            "label": "Work area",
+            "value": "27.56 × 19.69 in (700 × 500 mm)",
             "value_note": ""
           }
         },
@@ -2199,7 +2200,8 @@
             "label": "Hydra 9",
             "value": "35.43 × 23.62 in (900 × 600 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_aV4BaE": {
           "type": "row",
@@ -2207,7 +2209,8 @@
             "label": "Hydra 13",
             "value": "51.18 × 35.43 in (1,300 × 900 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_F3MriR": {
           "type": "row",
@@ -2215,7 +2218,8 @@
             "label": "Hydra 16",
             "value": "62.99 × 39.37 in (1,600 × 1,000 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_MbY6mk": {
           "type": "row",
@@ -2288,7 +2292,7 @@
         "row_Kjpxic": {
           "type": "row",
           "settings": {
-            "label": "Hydra 7 Pro size",
+            "label": "Machine size",
             "value": "51.2 × 41.1 × 40.7 in (1,300 × 1,045 × 1,035 mm)",
             "value_note": ""
           }
@@ -2299,7 +2303,8 @@
             "label": "Hydra 9 Pro size",
             "value": "59.1 × 41.1 × 40.7 in (1,500 × 1,045 × 1,035 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_VfhMir": {
           "type": "row",
@@ -2392,7 +2397,8 @@
             "label": "Hybrid cooling",
             "value": "Confirm suitable chiller and package inclusions",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_size_h9hy": {
           "type": "row",
@@ -2400,7 +2406,8 @@
             "label": "Hydra 9 Hybrid size",
             "value": "74.8 × 41.1 × 40.7 in (1,900 × 1,045 × 1,035 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_size_h13": {
           "type": "row",
@@ -2408,7 +2415,8 @@
             "label": "Hydra 13 Pro / Hybrid size",
             "value": "74.8 × 56.9 × 40.7 in (1,900 × 1,445 × 1,035 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         },
         "row_size_h16": {
           "type": "row",
@@ -2416,7 +2424,8 @@
             "label": "Hydra 16 Pro / Hybrid size",
             "value": "86.6 × 60.8 × 40.7 in (2,200 × 1,545 × 1,035 mm)",
             "value_note": ""
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
@@ -2452,8 +2461,8 @@
         "row_VfhMir",
         "row_LUfjJJ",
         "group_8wXzaF",
-        "row_ghNEJX",
         "row_jDARww",
+        "row_ghNEJX",
         "row_cfNzCJ",
         "row_6LLdec",
         "group_WQpcUy",
@@ -2466,9 +2475,9 @@
       "settings": {
         "section_id": "Specs",
         "open_first": true,
-        "subheading": "COMPLETE DETAILS",
+        "subheading": "",
         "heading": "Specifications.",
-        "description": "Core published specifications for the Hydra Gen2 platform. Final bundle content and electrical requirements should be confirmed at checkout.",
+        "description": "The numbers for this size. Check your circuit, ventilation and doorway with us before delivery.",
         "btn_text": "Download Brochure",
         "btn_link": "",
         "btn_file": "https://webforms.pipedrive.com/f/72xPE2ikZ3fZM7aqpPzq3aMySQIAuQa9DIwQL1aFSOcaNan9uOpOCyvpoqGlnYSQtJ",
@@ -2700,7 +2709,7 @@
       "name": "Slide introduction imgs",
       "settings": {
         "section_id": "Owner-stories",
-        "subtitle": "<p><strong>CUSTOMER SUCCESS · OWNER STORIES</strong></p>",
+        "subtitle": "",
         "subtitle_size": 10,
         "subtitle_phone_size": 10,
         "title": "Real businesses. Real results.",
@@ -2862,7 +2871,7 @@
             "card_padding_m": 24,
             "icon": "safety",
             "number_text": "02",
-            "title": "3/2/1-Year Limited Warranty",
+            "title": "3/2/1-Year Limited Warranty.",
             "description": "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year.",
             "card_bg_color": "#ffffff",
             "card_border_color": "rgba(0,0,0,0)",
@@ -3013,7 +3022,7 @@
         "card_5"
       ],
       "settings": {
-        "heading": "Why shops pick Hydra Gen2",
+        "heading": "Why shops pick Hydra Gen2.",
         "text": "Five things that matter when orders start stacking up.",
         "popup_only": "",
         "zoom": "one_grid_video_images_VMXcfX"
@@ -3179,7 +3188,7 @@
         "card_16"
       ],
       "settings": {
-        "heading": "More Hydra features",
+        "heading": "More Hydra features.",
         "text": "",
         "popup_only": "",
         "anchor": "More-features"
