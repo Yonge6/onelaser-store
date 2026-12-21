@@ -871,5 +871,6 @@
  "Fast pulses keep detail fine": "Los pulsos rápidos mantienen el detalle",
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "Los pulsos rápidos y pequeños mantienen líneas finas y sombreado suave, incluso a alta velocidad.",
  "Saved": "Ahorro",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}.",
+ "Ships within {0} business days": "Se envía en {0} días hábiles"
 }

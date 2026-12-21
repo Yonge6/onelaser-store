@@ -5900,3 +5900,16 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-rot.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1180px) { .su-rot.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .su-rot.four { grid-template-columns: minmax(0, 1fr); } }
+
+/* an add or Check out under way (src/shopify/cartux.js, AddButton) */
+.os26-ring { flex: none; display: inline-block; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: os26-turn .7s linear infinite; }
+@keyframes os26-turn { to { transform: rotate(1turn); } }
+.cd-pre { color: #6e6e73; } .cd-pre b { display: inline; margin-right: 4px; font-size: 12px; font-weight: 600; color: #b3400e; }
+/* Check out: the same light and small hop as the buy buttons of the machine pages (pdp.css; the user, 12-21: "结算按钮也加光效和微动效").
+   Both rest under the pointer, while it works, and for readers who asked their device for less motion. */
+@property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
+@keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
+@keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
+.cd .buy-now:not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405); animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+.cd .buy-now:is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cd .buy-now:not(:disabled) { animation: none; } }

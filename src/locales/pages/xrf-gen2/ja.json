@@ -639,5 +639,7 @@
  "Machine": "本体",
  "Freight shipping": "貨物配送料",
  "Free": "無料",
- "Tax is calculated at checkout.": "税金はチェックアウト時に計算されます。"
+ "Tax is calculated at checkout.": "税金はチェックアウト時に計算されます。",
+ "Pre-order": "予約注文",
+ "Ships within {0} business days": "{0}営業日以内に発送"
 }

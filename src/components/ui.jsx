@@ -156,8 +156,12 @@ export function CollectionCard({ product }) {
   const [added, setAdded] = useState(false);
   const quick = product.kind !== "machine" && !isBooked(product.handle); // a booked product: its page, where the time is picked
   const single = product.variants.length === 1;
-  const addNow = () => {
-    add(product.handle, lowestOption(product.variants).id, 1);
+  const [busy, setBusy] = useState(false);
+  const addNow = async () => { // "Added" only once the cart has it
+    setBusy(true);
+    const ok = await Promise.resolve(add(product.handle, lowestOption(product.variants).id, 1)).catch(() => false);
+    setBusy(false);
+    if (ok === false || ok === null) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
@@ -180,8 +184,8 @@ export function CollectionCard({ product }) {
           {!product.available ? (
             <button type="button" disabled>{t("Sold Out")}</button>
           ) : single ? (
-            <button type="button" className={added ? "added" : ""} onClick={addNow} aria-live="polite">
-              <Icon name={added ? "check" : "cart"} size={18} />{t(added ? "Added to cart" : "Add to cart")}
+            <button type="button" className={added ? "added" : ""} disabled={busy} onClick={addNow} aria-live="polite">
+              <Icon name={added ? "check" : "cart"} size={18} />{busy ? t("Adding…") : t(added ? "Added to cart" : "Add to cart")}
             </button>
           ) : (
             <Link to={`/products/${product.handle}`}>{t("Select Options")}<Icon name="arrow" size={16} /></Link>
@@ -290,7 +294,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
       <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
-        {isBooked(product.handle) ? <><Icon name="calendar" size={iconSize} />{t("Schedule Your Time")}</> : added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
+        {isBooked(product.handle) ? <><Icon name="calendar" size={iconSize} />{t("Schedule Your Time")}</> : added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : busy ? <><i className="os26-ring" aria-hidden="true" />{t("Adding…")}</> : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
       {open && !sheet && list}
       {sheet && createPortal(

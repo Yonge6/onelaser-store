@@ -639,5 +639,7 @@
  "Machine",
  "Freight shipping",
  "Free",
- "Tax is calculated at checkout."
+ "Tax is calculated at checkout.",
+ "Pre-order",
+ "Ships within {0} business days"
 ]

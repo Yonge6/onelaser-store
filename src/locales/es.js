@@ -3051,4 +3051,7 @@ export default {
   "Outside the lower 48? Call {phone} for a shipping quote.": "¿Fuera de los 48 estados contiguos? Llama al {phone} para cotizar el envío.",
   "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "No pudimos añadir esta preventa. Si el envío es fuera de los 48 estados contiguos, llama al {phone} y lo organizamos.",
   "Discount": "Descuento",
+  "Pre-order": "Preventa",
+  "Opening checkout\u2026": "Abriendo el pago…",
+  "Ships within {n} business days": "Se envía en {n} días hábiles",
 };

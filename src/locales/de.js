@@ -3051,4 +3051,7 @@ export default {
   "Outside the lower 48? Call {phone} for a shipping quote.": "Außerhalb der 48 Festlandstaaten? Versandangebot unter {phone}.",
   "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "Diese Vorbestellung konnte nicht hinzugefügt werden. Bei Versand außerhalb der 48 Festlandstaaten rufen Sie {phone} an, wir kümmern uns darum.",
   "Discount": "Rabatt",
+  "Pre-order": "Vorbestellung",
+  "Opening checkout\u2026": "Kasse wird geöffnet…",
+  "Ships within {n} business days": "Versand innerhalb von {n} Werktagen",
 };

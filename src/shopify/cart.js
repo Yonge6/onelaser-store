@@ -4,6 +4,7 @@ import { langReady, t } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
 import { cartCosts } from "./costs.js";
+import { cartUx } from "./cartux.js";
 import { guardPreorders, planOf, preorderWithExtras } from "./preorder.js";
 import { bookingUrl, isBooked } from "../data/supplies.js";
 
@@ -218,6 +219,7 @@ async function put(handle, variantId, qty) {
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its plan; a refused one says why
+if (OLD_PAGE()) cartUx(); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
 if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals
 bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too

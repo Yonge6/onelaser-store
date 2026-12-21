@@ -639,5 +639,7 @@
  "Machine": "机器",
  "Freight shipping": "货运运费",
  "Free": "免费",
- "Tax is calculated at checkout.": "税费在结账时计算。"
+ "Tax is calculated at checkout.": "税费在结账时计算。",
+ "Pre-order": "预订",
+ "Ships within {0} business days": "{0} 个工作日内发货"
 }

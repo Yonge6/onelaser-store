@@ -1194,6 +1194,7 @@
     // the preorder app swaps the theme's button for its own; whichever the buyer can see is the real one
     const real = () => [$("#spb__pre-order-button", box), $('button[name="add"]', box)].find(seen);
     const refresh = () => {
+      if (buy.classList.contains("os26-busy")) return; // "Adding…" is on it (cartux.js)
       const now = box.querySelector('[id^="price-"] .price--on-sale .price-item--last') || box.querySelector('[id^="price-"] .price__regular .price-item');
       if (now) price.textContent = now.textContent.trim();
       const picked = box.querySelector("variant-selects input:checked");

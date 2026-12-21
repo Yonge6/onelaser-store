@@ -219,6 +219,21 @@ ${when}
   cart-drawer #CartDrawer .totals{align-items:baseline}
   cart-drawer #CartDrawer .totals__total{font-size:15px;font-weight:600}
   cart-drawer #CartDrawer .totals__total-value{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  /* Check out: the same light and small hop as the buy buttons of the machine pages (pdp.css; the user, 12-21: "结算按钮也加光效和微动效").
+     Both rest under the pointer, while it works, and for readers who asked their device for less motion. */
+  @property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
+  @keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
+  @keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
+  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { animation: none; } }
+  /* Check out under way, pre-orders with their ship time (src/shopify/cartux.js) */
+  cart-drawer .os26-busy { position: relative !important; cursor: progress; }
+  cart-drawer .os26-busy > .os26-busy-in { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: inherit; background: inherit; color: #fff; font: 600 16px/24px Poppins, sans-serif !important; }
+  cart-drawer .os26-busy-in::before { content: ""; flex: none; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: os26-turn .7s linear infinite; }
+  @keyframes os26-turn { to { transform: rotate(1turn); } }
+  cart-drawer #CartDrawer .os26-pre{margin:2px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
+  cart-drawer #CartDrawer .os26-pre b{margin-right:4px;font-weight:600;color:#b3400e}
   /* shipping, sales tax and the total before tax (src/shopify/costs.js) */
   cart-drawer #CartDrawer .custom-totals-container-box{display:grid;gap:4px}
   cart-drawer #CartDrawer :is(.totals__subtotal,.totals__subtotal-value,.totals__saved,.totals__saved-value){margin:0;font-size:14px!important;line-height:20px!important;font-weight:500!important}
@@ -226,6 +241,8 @@ ${when}
   cart-drawer #CartDrawer .os26-has-costs :is(.tax-note,.totals--total .totals__total){display:none}
   cart-drawer #CartDrawer .os26-has-costs .os26-cost-items{display:block}
   cart-drawer #CartDrawer .os26-has-costs .totals--total .totals__total-value{font-size:14px!important;line-height:20px!important;font-weight:500}
+  /* "Subtotal" less "Saved" is the items total: with both there, and our total below, that line says nothing new */
+  cart-drawer #CartDrawer .os26-costs-known .totals--saved ~ .totals--total{display:none}
   cart-drawer #CartDrawer .os26-cost{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:4px 0 0;font-size:14px;line-height:20px;font-weight:500;color:#262629}
   cart-drawer #CartDrawer .os26-cost small{font-size:12px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-cost b{font-weight:500;font-variant-numeric:tabular-nums}

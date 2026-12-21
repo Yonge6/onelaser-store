@@ -441,6 +441,12 @@ body:has(.os26-pdp) media-gallery .icontext__item strong { font: 700 14px/20px P
 body:has(.os26-pdp) media-gallery .icontext__item strong br { display: none; }
 body:has(.os26-pdp) media-gallery .icontext__item > svg { position: absolute; top: 11px; right: 11px; width: 15px; height: 15px; color: #8a8a90; }
 body:has(.os26-pdp) media-gallery .icontext__item:hover { border-color: #d2d2d7; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .07); transform: translateY(-2px); }
+/* an add under way (cartux.js): the button says so at once */
+.os26-busy { position: relative !important; cursor: progress; }
+.os26-busy > .os26-busy-in { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: inherit; background: inherit; color: #fff; font: 600 16px/24px Poppins, sans-serif !important; }
+.os26-busy-in::before { content: ""; flex: none; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: os26-turn .7s linear infinite; }
+@keyframes os26-turn { to { transform: rotate(1turn); } }
+.os26-pdp #spb__pre-order-button.os26-busy > .os26-busy-in, .os26-pdp .product-form__submit.os26-busy > .os26-busy-in, .os26-bar-buy.os26-busy > .os26-busy-in { background: #e4550c; }
 /* "Frequently bought together" (Selleasy app) opens from its row */
 .os26-pdp .pro_footer__payment > p { margin: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--pdp-soft); }
 

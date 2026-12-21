@@ -13,6 +13,7 @@
 import { onLang, t, tf } from "../i18n.js";
 import { PAGES, oldPageKey } from "./pagetext.js";
 import { cur } from "./shop.js";
+import { markPreorders } from "./cartux.js";
 
 const WHERE = { countryCode: "US", provinceCode: "CA", zip: "90001" };
 const ASK = `fragment D on Cart { deliveryGroups(first: 20, withCarrierRates: true) { nodes { deliveryOptions { estimatedCost { amount currencyCode } } } } }
@@ -164,6 +165,7 @@ export function cartCosts() {
     // only under the total this cart has: a drawer that still shows the cart before is redrawn by the theme, and comes back here
     const mineToo = () => feet().filter((f) => cart.item_count && same(f, cart));
     mineToo().forEach((f) => put(f, cart, undefined));
+    markPreorders(cart);
     const ship = await shippingOf(cart);
     if (mine !== last) return;
     shown = { cart, ship };

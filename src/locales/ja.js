@@ -3051,4 +3051,7 @@ export default {
   "Outside the lower 48? Call {phone} for a shipping quote.": "米国本土48州以外への送料は {phone} までお問い合わせください。",
   "We couldn't add this pre-order. If it ships outside the lower 48 states, call {phone} and we'll arrange it.": "予約商品をカートに追加できませんでした。米国本土48州以外への配送は {phone} までお電話ください。手配いたします。",
   "Discount": "割引",
+  "Pre-order": "予約注文",
+  "Opening checkout\u2026": "チェックアウトを開いています…",
+  "Ships within {n} business days": "{n}営業日以内に発送",
 };

@@ -5,5 +5,15 @@
  "Check out": "Passer au paiement",
  "Order special instructions": "Instructions pour la commande",
  "Preorder": "Précommande",
- "Your cart is empty": "Votre panier est vide"
+ "Your cart is empty": "Votre panier est vide",
+ "Have an account?": "Vous avez un compte ?",
+ "Log in": "Connectez-vous",
+ "to check out faster.": "pour payer plus vite.",
+ "Shop machines": "Voir les machines",
+ "Accessories": "Accessoires",
+ "Materials": "Matériaux",
+ "Total before tax": "Total hors taxes",
+ "Items total": "Total des articles",
+ "Pre-order": "Précommande",
+ "Ships within {0} business days": "Expédition sous {0} jours ouvrés"
 }

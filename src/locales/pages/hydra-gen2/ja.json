@@ -871,5 +871,6 @@
  "Fast pulses keep detail fine": "速いパルスは細部まで精細",
  "Quick, small pulses hold fine lines and smooth shading, even at high engraving speed.": "速く小さなパルスで、高速彫刻でも細い線となめらかな陰影を保ちます。",
  "Saved": "割引額",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
+ "Ships within {0} business days": "{0}営業日以内に発送"
 }

@@ -80,6 +80,55 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .cart__footer-wrapper .cart__note .text-area:is(:focus, :not(:placeholder-shown)) { height: 96px; }
 .cart__footer-wrapper .cart__note::before, .cart__footer-wrapper .cart__note::after { display: none; }
 
+/* a change of quantity is on its way: the list dims, nothing in it can be pressed twice */
+#main-cart-items.cart__items--disabled .cart-items { opacity: .55; transition: opacity .15s; }
+/* pre-orders say when they ship (cartux.js) */
+#main-cart-items .os26-pre { margin: 4px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; }
+#main-cart-items .os26-pre b { margin-right: 4px; color: #b3400e; font-weight: 600; }
+/* no express button for a cart with a pre-order: the store leaves an empty frame, and its terms */
+.cart__footer-wrapper shopify-accelerated-checkout-cart[wallet-configs="[]"] { display: none; }
+.cart__footer-wrapper #shopify-buyer-consent { display: block; margin: 8px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: left; }
+.cart__footer-wrapper #shopify-buyer-consent * { font: inherit !important; }
+/* under way (cartux.js) */
+.os26-busy { position: relative !important; cursor: progress; }
+.os26-busy > .os26-busy-in { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: inherit; background: inherit; color: #fff; font: 600 16px/24px Poppins, sans-serif !important; }
+.os26-busy-in::before { content: ""; flex: none; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: os26-turn .7s linear infinite; }
+@keyframes os26-turn { to { transform: rotate(1turn); } }
+.cart__checkout-button.os26-busy > .os26-busy-in { background: #d92405; }
+
+/* the phone's bar: total and Check out while the page's own button is out of view */
+.os26-paybar { display: none; }
+@media (max-width: 989px) {
+  .os26-paybar { position: fixed; z-index: 38; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -8px 24px rgba(16, 24, 40, .1); transform: translateY(110%); visibility: hidden; transition: transform .22s, visibility .22s; }
+  .os26-paybar.on { transform: none; visibility: visible; }
+  .os26-paybar span:not(.os26-busy-in) { display: grid; }
+  .os26-paybar small { color: #6e6e73; font: 400 12px/16px Poppins, sans-serif; }
+  .os26-paybar b { color: #262629; font: 600 18px/26px Poppins, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .os26-paybar .button { flex: 1; min-height: 48px; margin: 0; border: 0; border-radius: 999px; background: linear-gradient(90deg, #f0431c, #d92405); color: #fff; font: 600 16px/24px Poppins, sans-serif !important; letter-spacing: 0; }
+  .os26-paybar .button::before, .os26-paybar .button::after { display: none; }
+  html.os26-paybar-on { --os26-dock: 72px !important; }
+}
+
+/* Check out: the same light and small hop as the buy buttons of the machine pages (pdp.css; the user, 12-21: "结算按钮也加光效和微动效").
+   Both rest under the pointer, while it works, and for readers who asked their device for less motion. */
+@property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
+@keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
+@keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
+:is(.cart__footer-wrapper, .os26-paybar) .cart__checkout-button:not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+:is(.cart__footer-wrapper, .os26-paybar) .cart__checkout-button:is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { :is(.cart__footer-wrapper, .os26-paybar) .cart__checkout-button:not(:disabled) { animation: none; } }
+
+/* an empty cart leads somewhere */
+#MainContent cart-items.is-empty { display: block; padding: 72px 16px 96px; text-align: center; }
+cart-items.is-empty .title-wrapper-with-link, cart-items.is-empty .cart__contents { display: none; }
+cart-items.is-empty .cart__empty-text { margin: 0; color: #262629; font: 600 32px/40px Poppins, sans-serif !important; letter-spacing: 0; }
+.os26-empty { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0 40px; }
+.os26-empty a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; color: #262629; font: 600 16px/24px Poppins, sans-serif; text-decoration: none; }
+.os26-empty a:hover { border-color: #262629; }
+.os26-empty a.main { border-color: transparent; background: linear-gradient(90deg, #f0431c, #d92405); color: #fff; } .os26-empty a.main:hover { filter: brightness(1.06); }
+cart-items.is-empty .cart__login-title { margin: 0 0 4px; color: #262629; font: 600 16px/24px Poppins, sans-serif !important; letter-spacing: 0; }
+cart-items.is-empty .cart__login-paragraph { margin: 0; color: #6e6e73; font: 400 14px/20px Poppins, sans-serif !important; letter-spacing: 0; } cart-items.is-empty .cart__login-paragraph a { color: #0b7fc0; }
+
 @media (max-width: 749px) {
   cart-items:not(.is-empty) .title { font-size: 24px !important; line-height: 32px !important; }
   #main-cart-items .cart-items { border-radius: 16px; }

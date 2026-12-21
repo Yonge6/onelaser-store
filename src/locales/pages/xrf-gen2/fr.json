@@ -639,5 +639,7 @@
  "Machine": "Machine",
  "Freight shipping": "Livraison par fret",
  "Free": "Gratuit",
- "Tax is calculated at checkout.": "Les taxes sont calculées au paiement."
+ "Tax is calculated at checkout.": "Les taxes sont calculées au paiement.",
+ "Pre-order": "Précommande",
+ "Ships within {0} business days": "Expédition sous {0} jours ouvrés"
 }

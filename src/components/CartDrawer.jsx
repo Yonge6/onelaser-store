@@ -6,6 +6,7 @@ import { dialogOpen } from "../dialogs.js";
 import { useCart } from "../cart.jsx";
 import { SHOP, layer } from "../shopify/shop.js";
 import { costLines, shippingOf } from "../shopify/costs.js";
+import { shipWords, shipsOf } from "../shopify/cartux.js";
 import { Icon, usd } from "./ui.jsx";
 
 /* The cart sliding in from the right after "Add to Cart" on the redesign's own pages, as the old theme's drawer does on
@@ -15,12 +16,13 @@ import { Icon, usd } from "./ui.jsx";
 const fromStore = (cart) => ({
   count: cart.item_count,
   subtotal: cart.items_subtotal_price / 100,
-  items: (cart.items || []).map((i) => ({ key: i.key, name: i.product_title, option: i.variant_title, qty: i.quantity, total: i.final_line_price / 100, pic: i.image })),
+  items: (cart.items || []).map((i) => ({ key: i.key, name: i.product_title, option: i.variant_title, qty: i.quantity, total: i.final_line_price / 100, pic: i.image, ships: shipsOf(i) })),
 });
 
 export default function CartDrawer() {
   const local = useCart();
   const [open, setOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [cart, setCart] = useState(null);
   const [ship, setShip] = useState(null); // { of: the store's cart, cents }
   const box = useRef(null);
@@ -63,7 +65,7 @@ export default function CartDrawer() {
           {shown.items.map((i) => (
             <li key={i.key}>
               {i.pic ? <img src={img(i.pic, 160)} alt="" /> : <span />}
-              <div><b>{i.name}</b>{i.option && i.option !== "Default Title" && <small>{i.option}</small>}<small>{tf("Qty {n}", { n: i.qty })}</small></div>
+              <div><b>{i.name}</b>{i.option && i.option !== "Default Title" && <small>{i.option}</small>}<small>{tf("Qty {n}", { n: i.qty })}</small>{i.ships != null && <small className="cd-pre"><b>{t("Pre-order")}</b> {i.ships && shipWords(i.ships, tf)}</small>}</div>
               <em>{usd(i.total)}</em>
             </li>
           ))}
@@ -81,7 +83,7 @@ export default function CartDrawer() {
           ) : <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>}
           <div className="cd-btns">
             <button type="button" className="buy" onClick={() => go("/cart")}>{t("View cart")}</button>
-            <button type="button" className="buy-now" onClick={() => go("/checkout")}>{t("Checkout")}</button>
+            <button type="button" className="buy-now" disabled={leaving} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>
           </div>
           <button type="button" className="cd-more" onClick={() => setOpen(false)}>{t("Keep shopping")}</button>
         </div>

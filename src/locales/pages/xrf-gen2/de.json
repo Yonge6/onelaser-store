@@ -639,5 +639,7 @@
  "Machine": "Maschine",
  "Freight shipping": "Frachtversand",
  "Free": "Kostenlos",
- "Tax is calculated at checkout.": "Steuern werden an der Kasse berechnet."
+ "Tax is calculated at checkout.": "Steuern werden an der Kasse berechnet.",
+ "Pre-order": "Vorbestellung",
+ "Ships within {0} business days": "Versand innerhalb von {0} Werktagen"
 }
