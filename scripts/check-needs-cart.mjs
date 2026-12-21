@@ -1,18 +1,22 @@
 /* "What you need to run it" and the cost box on the machine pages (src/shopify/pdp.js).
-   - The list is to read, priced: it never puts anything in the cart. Adding from it was built and then taken out by the
-     user (12-18, "去掉弹窗加购") after GPT's review blocked it three rounds running: every retry rule after a failed or
-     unanswered add left a way to charge a part twice. The page's own Add to Cart is the only way in.
-   - The machine counted is the variant the ticked options name (pickVariant, in the "<cart-math>" block, run here on its
-     own); a variant id that matches nothing once made the page redraw forever.
+   - The list buys with one button (the user, 12-20: "做一键全部加购，可选配件默认不勾"). Adding part by part was built and taken out
+     on 12-18 after three blocked reviews: every retry rule left a way to charge a part twice. So the rule here is that the
+     store is asked ONE time for everything together and never again, whatever it answers; what the cart holds already is
+     not added; and no extra is ticked beforehand. buyOnce, toAdd and answerOf (the "<cart-math>" block) are run here on
+     their own against a make-believe store that is slow, refuses, loses its answer or changes meanwhile.
+   - The filter offered is the one its own page names for the machine's size (the Micro is for desktop lasers).
+   - The machine counted is the variant the ticked options name (pickVariant); a variant id that matches nothing once made
+     the page redraw forever.
    Run by npm run theme. */
 import { readFileSync } from "node:fs";
+import { FILTRA_FOR } from "../src/data/supplies.js";
 
 const fails = [];
 const js = readFileSync("src/shopify/pdp.js", "utf8");
 const at = js.indexOf("/* <cart-math>"), end = js.indexOf("/* </cart-math> */");
 if (at < 0 || end < at) fails.push('src/shopify/pdp.js has no "<cart-math>" block (pickVariant): keep it there, where it can be run on its own');
 else {
-  const { pickVariant } = new Function(js.slice(at, end) + "\nreturn { pickVariant };")();
+  const { pickVariant, toAdd, buyOnce, answerOf } = new Function(js.slice(at, end) + "\nreturn { pickVariant, toAdd, buyOnce, answerOf };")();
   const V = [
     { id: 1, options: ["Hydra 13 Pro - 70W RF"] },
     { id: 2, options: ["Hydra 13 Hybrid - 38W RF + 130W DC"] },
@@ -25,10 +29,44 @@ else {
   same(pickVariant(V, ["Blue"], 1), null, "ticked options that match no variant: no variant (and so nothing counted, nothing redrawn)");
   same(pickVariant(V, [], 2)?.id, 2, "nothing ticked: the form's variant");
   same(pickVariant(V, [], 99), null, "a form id that matches nothing: no variant");
+
+  // one purchase against a store that keeps its own cart
+  const HYDRA = { id: 11, quantity: 1 }, CHILLER = { id: 22, quantity: 1 }, LIGHTBURN = { id: 33, quantity: 1 };
+  const shop = (start, answer, before) => {
+    const cart = { ...start }, sent = [];
+    const put = (items) => items.forEach((x) => { cart[x.id] = (cart[x.id] || 0) + x.quantity; });
+    return { cart, sent, io: {
+      cart: async () => { before?.(cart); return answer === "cart down" ? null : { ...cart }; },
+      add: async (items) => { sent.push(items); if (answer === "ok" || answer === "unknown") put(items); return answer; },
+    } };
+  };
+  const run = async (what, want, drawn, s, end, cart, times) => {
+    const got = await buyOnce(want, drawn, s.io);
+    same(got, end, `${what}: the outcome`);
+    same(s.cart, cart, `${what}: the cart afterwards`);
+    same(s.sent.length, times, `${what}: requests sent to the store`);
+  };
+  await run("an empty cart", [HYDRA, CHILLER, LIGHTBURN], {}, shop({}, "ok"), "ok", { 11: 1, 22: 1, 33: 1 }, 1);
+  await run("LightBurn in the cart already", [HYDRA, LIGHTBURN], { 33: 1 }, shop({ 33: 1 }, "ok"), "ok", { 11: 1, 33: 1 }, 1);
+  await run("two machines, one chiller in the cart", [{ id: 11, quantity: 2 }, { id: 22, quantity: 2 }], { 22: 1 }, shop({ 22: 1 }, "ok"), "ok", { 11: 2, 22: 2 }, 1);
+  await run("everything in the cart", [HYDRA], { 11: 1 }, shop({ 11: 1 }, "ok"), "nothing", { 11: 1 }, 0);
+  await run("the store refuses", [HYDRA, CHILLER], {}, shop({}, "refused"), "refused", {}, 1);
+  await run("the answer is lost", [HYDRA, CHILLER], {}, shop({}, "unknown"), "unknown", { 11: 1, 22: 1 }, 1);
+  await run("the cart cannot be read", [HYDRA], {}, shop({}, "cart down"), "no-cart", {}, 0);
+  await run("added in another tab meanwhile", [HYDRA], {}, shop({}, "ok", (c) => { c[11] = 1; }), "changed", { 11: 1 }, 0);
+  same(toAdd([HYDRA], { 11: 5 }), [], "more in the cart than asked for: nothing to add, nothing taken away");
+  same([[200, { items: [] }], [200, { status: 422, errors: "x" }], [422, { status: 422 }], [503, null], [200, null]].map(([a, b]) => answerOf(a, b)), ["ok", "refused", "refused", "unknown", "unknown"], "what the store's answers mean");
 }
-// the list adds nothing to the cart
-if (/cart\/add/.test(js.replace(/form\[action\*="\/cart\/add"\]/g, ""))) fails.push("src/shopify/pdp.js sends something to the cart (cart/add): the needs list is to read only; the page's own Add to Cart adds the machine (the user, 12-18)");
-if (/os26-needs-(add|buy|tick)/.test(js + readFileSync("src/shopify/pdp.css", "utf8"))) fails.push("the needs list has tick boxes or an add button again (os26-needs-add / -buy / -tick): it is to read only (the user, 12-18)");
+// one way in: a single request, in a single place, from the one button; extras start unticked
+const sends = js.match(/cart\/add/g).length - (js.match(/form\[action\*="\/cart\/add"\]/g) || []).length;
+if (sends !== 1) fails.push(`src/shopify/pdp.js names cart/add ${sends} times outside the page's form: the needs list sends one request, in addAll`);
+if ((js.match(/\baddAll\b/g) || []).length !== 2 || (js.match(/\bbuyOnce\(/g) || []).length !== 1 || (js.match(/\bio\.add\(/g) || []).length !== 1) fails.push("src/shopify/pdp.js: addAll goes to the store only through buyOnce, called in one place (the button), and buyOnce asks once: no second try");
+if (!/needsPanel\(panel, c, \{[^}]*\}, first \|\| \{\}, new Set\(\), ""\)/.test(js) || /checked = true/.test(js)) fails.push("src/shopify/pdp.js: the needs list opens with no extra ticked (new Set())");
+if (!/else add\.replaceWith\(toCart\(\)\)/.test(js)) fails.push('src/shopify/pdp.js: after a refused or unanswered request the button becomes "View cart"; it must not be pressed again');
+// the filter for the size
+const filter = /filter: hydraSize > (\d+) \? "([\w-]+)" : "([\w-]+)"/.exec(js);
+if (!filter) fails.push("src/shopify/pdp.js: PARTS_OF.filter must go by the machine's size (hydraSize)");
+else for (const size of [7, 9, 13, 16]) { const h = size > Number(filter[1]) ? filter[2] : filter[3]; if (!new RegExp(`Hydra[^;]*\\b${size}\\b`).test(FILTRA_FOR[h]?.[1] || "")) fails.push(`Hydra ${size} is offered ${h}, which suits "${FILTRA_FOR[h]?.[1]}" (FILTRA_FOR, src/data/supplies.js)`); }
 // how the cost box counts
 const need = [
   [/if \(!product\) \{ productOnce\(\)\.then\(\(j\) => j && then\(\)\); return null; \}\n\s*const v = pickVariant\(product\.variants, picked, variantId\(\)\);\n\s*if \(!v\) return null;/, "count() waits only for the product to load; a variant that matches nothing is not asked again (it redrew forever)"],
@@ -36,4 +74,4 @@ const need = [
 ];
 for (const [re, what] of need) if (!re.test(js)) fails.push(`src/shopify/pdp.js: ${what}`);
 if (fails.length) { console.error(`\n[needs list] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-needs-cart.mjs)`); process.exit(1); }
-console.log("needs list: to read only, nothing sent to the cart; variant picking holds in 5 cases; the cost box never redraws forever");
+console.log("needs list: one request for everything, never a second, in 8 purchases; extras start unticked; the filter fits the size; the cost box never redraws forever");

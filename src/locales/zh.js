@@ -2829,7 +2829,7 @@ export default {
   "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "{name} 的页面上还没有买家评价。以下是其他 OneLaser 机器的机主评价，每条都注明了对应的机型。",
   "{n} Hydra reviews": "{n} 条 Hydra 评价",
   "Which size fits your shop?": "哪个尺寸适合你？",
-  "Every {line} runs at the same speed and resolution. Pick by bed size.": "{line} 全系速度和分辨率都一样，按工作台大小来选。",
+  "Every {line} engraves at the same speed and resolution. What changes is the bed size and the laser.": "{line} 全系雕刻速度和分辨率都一样，差别在工作台大小和激光配置。",
   "Compare all specs": "对比全部参数",
   "Compare {a} with {b}": "对比 {a} 和 {b}",
   "Really upped my small business game with this machine!": "有了这台机器，我的小生意真的上了一个台阶！",

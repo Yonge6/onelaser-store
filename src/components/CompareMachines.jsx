@@ -22,7 +22,7 @@ import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
 import { Icon, Link } from "./ui.jsx";
 
 const WORDS = new Set(SPEC_WORDS);
-const show = (v) => (v ? (WORDS.has(v) ? t(v) : v) : "—");
+const value = (v) => (v ? (WORDS.has(v) ? t(v) : v) : "—");
 
 /* Every machine that can be compared, by product line (COMPARE_LINES), with its spec rows. A machine of COMPARE_EXTRA
    (not in the bundled catalog yet) takes its short name from there, its price and picture from the store; the GitHub
@@ -143,7 +143,7 @@ export default function CompareMachines({ handle = null, picks: given, onPicks, 
             {rows.map(({ r, vals, same }) => (
               <div key={r} className={`cm-row${same ? " same" : " differs"}`}>
                 <h4>{!same && <i className="cm-dot" aria-hidden="true" />}{t(r)}{same && <em>{t("Same")}</em>}</h4>
-                {same ? <p className="cm-one">{show(vals[0])}</p> : vals.map((v, i) => <p key={shown[i].handle}>{show(v)}</p>)}
+                {same ? <p className="cm-one">{value(vals[0])}</p> : vals.map((v, i) => <p key={shown[i].handle}>{value(v)}</p>)}
               </div>
             ))}
           </div>
@@ -188,7 +188,7 @@ export const bedOf = (m) => {
   const x = /^([\d.]+ × [\d.]+ in) \(([\d,]+) × ([\d,]+) mm\)$/.exec(m.spec["Work area"] || "");
   return x && { text: x[1], w: Number(x[2].replace(/,/g, "")), d: Number(x[3].replace(/,/g, "")) };
 };
-/** What the band says: when speed and resolution are the same in the whole line, only the size is left to choose. */
+/** What the band says: when speed and resolution are the same in the whole line, the size and the laser are left to choose. */
 export function bandWords(show) {
   const one = (k) => show.every((m) => m.spec[k] && m.spec[k] === show[0].spec[k]);
   const sizes = new Set(show.map((m) => bedOf(m)?.text));
@@ -216,7 +216,7 @@ export function CompareEntry({ handle, dark = false }) {
       <div className="cm-entry-head">
         <div>
           <h2>{size ? t("Which size fits your shop?") : t("Compare models")}</h2>
-          <p>{size ? tf("Every {line} runs at the same speed and resolution. Pick by bed size.", { line: here.line.replace(/ Series$/, "") }) : tf("Put {name} side by side with any other OneLaser machine.", { name: here.name })}</p>
+          <p>{size ? tf("Every {line} engraves at the same speed and resolution. What changes is the bed size and the laser.", { line: here.line.replace(/ Series$/, "") }) : tf("Put {name} side by side with any other OneLaser machine.", { name: here.name })}</p>
         </div>
         <button type="button" className="cm-entry-go" onClick={() => go()}>{t("Compare all specs")}</button>
       </div>
@@ -230,7 +230,7 @@ export function CompareEntry({ handle, dark = false }) {
               <span className="cm-entry-name"><b>{plain(m)}</b>{at && <em>{t("Now Viewing")}</em>}</span>
               <span className="cm-entry-bed">
                 {bed && <svg viewBox={`0 0 ${big.w} ${big.d}`} width="72" height={Math.round((72 * big.d) / big.w)} aria-hidden="true"><rect className="all" width={big.w} height={big.d} rx="40" /><rect className="own" y={big.d - bed.d} width={bed.w} height={bed.d} rx="40" /></svg>}
-                <span><small>{t("Work area")}</small><b>{bed?.text || m.spec["Work area"]}</b></span>
+                <span><small>{t("Work area")}</small><b>{bed?.text || value(m.spec["Work area"])}</b></span>
               </span>
               {m.bestFor && <span className="cm-entry-for">{t(m.bestFor)}</span>}
               <span className="cm-entry-foot"><span>{m.priceVaries && t("From")} <strong>{money(m.price)}</strong></span>{!at && <i>{t("Compare")} ›</i>}</span>

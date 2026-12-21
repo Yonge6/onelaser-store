@@ -2829,7 +2829,7 @@ export default {
   "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "La {name} aún no tiene reseñas de dueños en su página. Esto es lo que dicen los dueños de otras máquinas OneLaser, cada uno sobre la máquina que compró.",
   "{n} Hydra reviews": "{n} reseñas de Hydra",
   "Which size fits your shop?": "¿Qué tamaño le va a tu taller?",
-  "Every {line} runs at the same speed and resolution. Pick by bed size.": "Todas las {line} tienen la misma velocidad y resolución. Elige por el tamaño del área de trabajo.",
+  "Every {line} engraves at the same speed and resolution. What changes is the bed size and the laser.": "Todas las {line} graban a la misma velocidad y resolución. Lo que cambia es el área de trabajo y el láser.",
   "Compare all specs": "Comparar todas las especificaciones",
   "Compare {a} with {b}": "Comparar {a} con {b}",
   "Really upped my small business game with this machine!": "¡Esta máquina le ha dado un gran impulso a mi pequeño negocio!",
