@@ -376,7 +376,7 @@
     if (!infos.has(handle)) infos.set(handle, readInfo(handle).then((i) => { if (!i) infos.delete(handle); return i; }));
     return infos.get(handle);
   };
-  const small = (src) => { if (!src) return ""; const u = new URL(src, location.href); u.searchParams.set("width", "192"); return u.href; }; // a 64px picture, sharp on a phone
+  const small = (src) => { try { const u = new URL(src || "", "https://cdn.shopify.com"); if (!src) return ""; u.searchParams.set("width", "192"); return u.href; } catch { return ""; } }; // a 64px picture, sharp on a phone
   const readInfo = (handle) => fetch("/products/" + handle + ".js").then((r) => (r.ok ? r.json() : null)).then((p) => {
     if (!p) return null;
     const v = (p.variants || []).find((x) => x.available);

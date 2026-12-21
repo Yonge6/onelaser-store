@@ -2828,6 +2828,7 @@ export default {
   "What OneLaser owners say.": "OneLaserオーナーの声。",
   "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "{name}のページにはまだオーナーレビューがありません。以下は他のOneLaserマシンのオーナーの声で、それぞれ購入した機種を記載しています。",
   "{n} Hydra reviews": "{n}件のHydraレビュー",
+  "Across all our machines, owners rate us {avg} out of 5 from {n} reviews.": "全マシン合計では、オーナーは {n} 件のレビューで平均 {avg}／5 と評価しています。",
   "Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:": "Hydraのオーナーは {n} 件のレビューで平均 {avg}／5 と評価しています。購入したマシンと一緒に、いくつかの声をご紹介します：",
   "Really upped my small business game with this machine!": "このマシンのおかげで、小さなビジネスが本当にレベルアップしました！",
   "The level of detail the Hydra 9 can get with the RF tube is INSANE IN THA MEMBRANE!": "RF管を使ったHydra 9のディテールの細かさは、とにかくすごい！",

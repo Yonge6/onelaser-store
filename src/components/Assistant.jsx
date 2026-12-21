@@ -177,7 +177,8 @@ const productChips = (p) => (p.kind === "machine"
   : ["Is it on sale?", "Which machines work with it?", "Show me laser machines", "Talk to a person"]);
 
 /* Owner reviews: Judge.me averages per product page (site.js, read 2026-11-18). Gen2, Cobra and VertiGo pages have none yet,
-   so for those we say so and show reviews of other OneLaser machines (on a Hydra, of Hydra owners only), labelled with
+   so for those we say so and show reviews of other OneLaser machines (on a Hydra, of Hydra owners only, with the whole
+   store's figure said first: which of the two was asked for is never guessed), labelled with
    the machine they are about. */
 const REVIEW_STATS = Object.fromEntries(homeReviews.machines.map((m) => [m.handle, [m.avg, m.count, m.name, m.url]]));
 function reviewsReply(p) {
@@ -188,7 +189,7 @@ function reviewsReply(p) {
   }
   const set = reviewSet(p && reviewSeries(p.handle));
   return {
-    text: set.machines !== homeReviews.machines ? tx("Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count }) : [p && tx("The {name} has no owner reviews on its page yet.", { name: short(p) }), tx("OneLaser owners rate us {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count })],
+    text: set.machines !== homeReviews.machines ? [tx("Across all our machines, owners rate us {avg} out of 5 from {n} reviews.", { avg: homeReviews.average, n: homeReviews.count }), tx("Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count })] : [p && tx("The {name} has no owner reviews on its page yet.", { name: short(p) }), tx("OneLaser owners rate us {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:", { avg: set.average, n: set.count })],
     quotes: set.items.slice(0, 3), links: set.machines.slice(0, 2).map((m) => [tx("{name} reviews", { name: m.name }), m.url]), src: ["Owner reviews on 1laser.com (Judge.me)"],
   };
 }
@@ -221,7 +222,7 @@ function productReply(s, p) {
   if (has(s, ["ship", "deliver", "return", "refund", "warranty"])) return null; // store-wide answers, even on a product page ("how much is shipping")
   // "Compare Cobra and Hydra by work area" on a Cobra page is a cross-series question, answered by the general rules
   if (has(s, ["compare", " vs", "versus", "difference", " or "]) && ["xrf", "cobra", "hydra", "vertigo"].some((k) => k !== p.series && s.includes(k))) return null;
-  if (has(s, ["review", "owners say", "customers say", "people say", "rating", "reliable", "worth it"])) return { ...reviewsReply(/\b(all|every) (your |the )?machines?\b|\b(in total|overall|altogether|all together)\b|\bonelaser (have|get|has)\b/.test(s) ? null : p), next: ["Key specs", "Is it on sale?", "Talk to a person"] };
+  if (has(s, ["review", "owners say", "customers say", "people say", "rating", "reliable", "worth it"])) return { ...reviewsReply(p), next: ["Key specs", "Is it on sale?", "Talk to a person"] };
   if (has(s, ["best for", "good for", "what can", "use it", "made for", "who is"])) return { text: [tx("{name}:", { name: short(p) }), p.tagline, tx("Best for: {what}.", { what: p.bestFor ? { tpl: p.bestFor } : { tpl: "see the product details" } })], src: ["Product page"], next: ["Key specs", "What do owners say?", "Which accessories fit?"] };
   if (has(s, ["compare", "other size", "bigger", "smaller", " vs", "difference"])) {
     const sib = siblings(p).filter((x) => x.handle !== p.handle);

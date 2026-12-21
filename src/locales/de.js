@@ -2828,6 +2828,7 @@ export default {
   "What OneLaser owners say.": "Was OneLaser-Besitzer sagen.",
   "The {name} doesn't have owner reviews yet. Here's what owners of other OneLaser machines say, each about the machine they bought.": "Für die {name} gibt es auf ihrer Seite noch keine Besitzerbewertungen. Hier sagen Besitzer anderer OneLaser-Maschinen ihre Meinung, jeweils zur gekauften Maschine.",
   "{n} Hydra reviews": "{n} Hydra-Bewertungen",
+  "Across all our machines, owners rate us {avg} out of 5 from {n} reviews.": "Über alle unsere Maschinen hinweg bewerten uns Besitzer mit {avg} von 5 aus {n} Bewertungen.",
   "Hydra owners rate their machines {avg} out of 5 from {n} reviews. Here's what a few of them say, with the machine each one bought:": "Hydra-Besitzer bewerten ihre Maschinen mit {avg} von 5 aus {n} Bewertungen. Das sagen einige von ihnen, jeweils mit der gekauften Maschine:",
   "Really upped my small business game with this machine!": "Diese Maschine hat mein kleines Unternehmen echt nach vorn gebracht!",
   "The level of detail the Hydra 9 can get with the RF tube is INSANE IN THA MEMBRANE!": "Der Detailgrad, den die Hydra 9 mit der RF-Röhre schafft, ist der absolute WAHNSINN!",

@@ -38,4 +38,5 @@ export const draw = () => ({
   drawer: { addOns, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: SHOP_COPY.returnsPromise, process: SHIP_DAYS.process, finalSale: DRAWER_FINAL_SALE },
 });
 
-export { reply } from "../components/Assistant.jsx"; // for scripts/check-reviews-answer.mjs
+export { reply } from "../components/Assistant.jsx"; // this and byHandle for scripts/check-reviews-answer.mjs
+export { byHandle } from "../lib.js";

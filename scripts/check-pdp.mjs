@@ -35,6 +35,9 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (!/<PdpReviews [^>]*series=\{reviewSeries\(handle\)\}/.test(read("src/shopify/entry.jsx"))) fails.push("src/shopify/entry.jsx: PdpReviews needs series={reviewSeries(handle)}, or a Hydra page shows the reviews of other machines");
   if (!/if \(series === "hydra"\) return <OwnerReviews series=\{series\} \/>;/.test(read("src/components/PdpReviews.jsx"))) fails.push("src/components/PdpReviews.jsx: a Hydra page shows its reviews without a line above them (the user, 12-20)");
   if (!/openPopup\("reviews", \{ series \}\)/.test(read("src/pages/Home.jsx")) || !/const own = reviewSet\(start\?\.series\)/.test(read("src/pages/Home.jsx"))) fails.push("src/pages/Home.jsx: the reviews popup must show the same owners as the section it was opened from (series)");
+  // "详情，都用蓝色": the text links of a machine's page
+  for (const sel of [".os26-hl-more", ".os26-card-more", ".os26-pdp-which", ".os26-proof-all"]) if (!read("src/shopify/pdp.css").split("\n").some((l) => l.startsWith(`${sel} {`) && /[ ;]color: var\(--pdp-link\)/.test(l))) fails.push(`src/shopify/pdp.css: ${sel} is a text link and must be blue (color: var(--pdp-link)), red is for price, promotions and the main button`);
+  if (!/\.os26-hl-core \.os26-hl-more \{[^}]*color: var\(--pdp-accent\)/.test(read("src/shopify/pdp.css"))) fails.push('src/shopify/pdp.css: "Details" on the dark tiles must be the light blue (var(--pdp-accent))');
   const css = read("src/shopify/pdp.css").replace(/@media \(max-width: 749px\)[\s\S]*/, "");
   if (!/#os26-layer \.ai-pill, body:has\(\.os26-pdp\) #os26-header \.to-top \{ right: \d+px; \}/.test(css) || (css.match(/\.(?:ai-pill|to-top) \{[^}]*\bright:/g) || []).length !== 1) fails.push('src/shopify/pdp.css: the assistant button and "back to top" stand on one line: one rule sets "right" for both');
 }
