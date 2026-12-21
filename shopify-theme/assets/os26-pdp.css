@@ -95,7 +95,8 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 .os26-pdp :is(.product-form__submit.button--primary, #spb__pre-order-button):not(:disabled, [aria-disabled="true"]), .os26-bar-buy:not(:disabled) { box-shadow: 0 1px 2px rgba(150, 58, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .2); }
 .os26-pdp .product-form__buttons .shopify-payment-button { margin-top: 10px; }
 .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded { min-height: 54px; border-radius: 999px !important; background: var(--pdp-brand) !important; box-shadow: 0 1px 2px rgba(140, 24, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .18); color: #fff !important; font: 600 16px/24px Poppins, sans-serif !important; letter-spacing: 0; }
-.os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded:is(::before, ::after), .os26-pdp .product-form__submit.button--primary:is(::before, ::after) { display: none; }
+.os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded::before, .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded::after,
+.os26-pdp .product-form__submit.button--primary::before, .os26-pdp .product-form__submit.button--primary::after { display: none; }
 .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded:active:not([disabled]) { box-shadow: none !important; transform: scale(.985) !important; transition-duration: .08s !important; }
 @media (hover: hover) {
   .os26-pdp :is(.product-form__submit.button--primary, #spb__pre-order-button):not(:disabled, [aria-disabled="true"]):hover, .os26-bar-buy:not(:disabled):hover { box-shadow: 0 10px 22px -10px rgba(200, 80, 10, .6), inset 0 1px 0 rgba(255, 255, 255, .2); transform: translateY(-1px); }
@@ -431,12 +432,13 @@ dialog.os26-sheet:is([data-size="compact"], [data-size="form"]) .os26-sheet-head
    72px) and some a card around everything. In a popup, which is a card itself, they sit straight on it (user, 12-20:
    "需要适配弹窗"): white, the same space all round, every heading and picture on the popup's own left edge. */
 .os26-sheet-body { --edge: 40px; }
+dialog.os26-sheet[data-size="read"] .os26-doc { max-width: none; }
 .os26-sheet-body > .shopify-section > :is([class*="section-template"], .tech-showcase), .os26-sheet-body .cmp-section { padding: 32px var(--edge) !important; background: #fff !important; }
 .os26-sheet-body .cmp-multi-wrapper { padding: 0 !important; }
 .os26-sheet-body .cmp-container { padding: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
 /* light grey is for a card: a picture with its words beside it, or each cell of a grid of cells (not the gaps between) */
 .os26-sheet-body .main-container-content { background: none !important; }
-.os26-sheet-body .main-container-content > .item-container { background: var(--pdp-bg) !important; }
+.os26-sheet-body .item-container .text-box-content { background: var(--pdp-bg) !important; }
 .os26-sheet-body .main-content-grid:has(> .main-background-text) { overflow: hidden; border-radius: 24px !important; background: var(--pdp-bg) !important; }
 .os26-sheet-body > .shopify-section > [class*="one_grid_video_images"] > * { overflow: hidden; border-radius: 20px; }
 .os26-sheet-body { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }

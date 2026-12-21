@@ -106,7 +106,7 @@
       for (const el of body.children) watch.observe(el);
       const stop = () => watch.disconnect();
       for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) sheet.addEventListener(type, stop, { once: true, passive: true });
-      sheet.addEventListener("close", stop, { once: true });
+      sheet.addEventListener("close", () => { if (!sheet.open) stop(); }, { once: true }); // not for an earlier close's late event
       setTimeout(stop, 4000);
     }
     return true;
@@ -599,7 +599,7 @@
     if (!n || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const was = n.value;
     requestAnimationFrame(() => {
-      if (n.value === was && b.name === "minus") return; // already at the least
+      if (n.value === was) return; // already at the least or the most
       n.animate([{ transform: `translateY(${b.name === "plus" ? 10 : -10}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "cubic-bezier(.2, .8, .2, 1)" });
     });
   }, true);
