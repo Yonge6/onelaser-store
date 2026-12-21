@@ -1566,6 +1566,47 @@
   ]
  },
  {
+  "handle": "piburn-lite-for-onelaser",
+  "title": "PiBurn Lite for OneLaser",
+  "type": "PiBurn",
+  "vendor": "Lensdigital",
+  "tags": [],
+  "desc": "We're always looking for ways to make tumbler engraving more accessible for OneLaser owners, and the PiBurn Lite is the newest rotary we're excited to offer. Building on the proven platform of PiBurn's popular V rotary, the PiBurn Lite packs nearly the same precision and versatility into a slimmer, more affordable package. It's a great fit if you're just starting out on your OneLaser machine or if you need a portable secondary rotary for simple, high-volume projects. The PiBurn Lite is built around a super stable CNC-machined body, an adjustable wheelbase, and high-friction wheel tires, so it's engineered to simplify your engraving process while keeping results crisp and consistent on your OneLaser setup. The PiBurn Lite is designed to work with OneLaser laser engravers, so it drops right into your existing workflow without extra modification. If you're shopping for the machine to pair it with, take a look at our full lineup of laser engraving, cutting, and marking machines . Proudly handmade in the USA by PiBurn. Patent-Pending Wheelbase Adjustment The PiBurn Lite brings a never-before-seen, patent-pending mechanism for adjusting wheel distance to your OneLaser setup. Both the front and rear wheels can be independently moved closer together or farther apart, without sacrificing belt tension, so you get optimal friction and the lowest possible profile when engraving large items in the wide position. Slide the wheels inward to grip smaller objects like pens or bottles. It's a ",
+  "options": [
+   {
+    "name": "Title",
+    "values": [
+     "Default Title"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "id": 46765341573154,
+    "title": "Default Title",
+    "price": "499.00",
+    "compare": null,
+    "available": true,
+    "sku": "",
+    "img": null
+   }
+  ],
+  "images": [
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_main.0.png?v=1789024834",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/piburn-lite-rotary-laser-engraver-onelaser-1.jpg?v=1789024907",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_Dog_Bowl.1.jpg?v=1789024835",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_baseball_bat.0.jpg?v=1789024836",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_close.0.jpg?v=1789024831",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_close.1.jpg?v=1789024833",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_close.2.jpg?v=1789024828",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_wide.0.jpg?v=1789024835",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_wide.1.jpg?v=1789024832",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_wide.2.jpg?v=1789024831",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_wide.3.jpg?v=1789024835",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_wheels_wide.4.jpg?v=1789024724"
+  ]
+ },
+ {
   "handle": "piburn-omni-for-onelaser",
   "title": "PiBurn OMNI for OneLaser",
   "type": "PiBurn",
@@ -3280,12 +3321,12 @@
   ]
  },
  {
-  "handle": "piburn-galvo-grip-rotary",
-  "title": "PiBurn Galvo Grip: A Chuck Rotary for Fiber and UV Lasers",
+  "handle": "piburn-galvo-grip-a-chuck-rotary-for-onelaser",
+  "title": "PiBurn Galvo Grip: A Chuck Rotary for OneLaser",
   "type": "PiBurn",
   "vendor": "OneLaser",
   "tags": [],
-  "desc": "Why Choose the PiBurn Rotary Galvo Grip? The PiBurn Galvo Grip offers precision, versatility, and affordability for Galvo laser systems. Its unique Galvo bracket features multiple slots for precise positioning, making it easy to switch to turret mode for enhanced functionality. Key highlights include the tilting function, built-in level indicators for perfect alignment, and the patent-pending Hexa-Jaw system, which delivers superior clamping power and extends the life of your finger jaws. Key Features of the PiBurn Galvo Grip Hexa-Jaw System: Securely clamps items while distributing load evenly for lasting durability. Galvo Bracket with Multiple Slots: Ensures accurate positioning on Galvo laser breadboards. Turret Mode Capability: Easily switch to turret mode for versatile engraving. Elevate your tumbler engraving projects with the PiBurn Rotary Galvo Grip—precision and performance made accessible!",
+  "desc": "PiBurn Galvo Grip - the Galvo Edition of the Best Chuck Rotary on the Planet (Now for Fiber and UV!) Important Note on Fulfillment Time ⤵️ All orders will be shipped in about 2-3 weeks from the purchase date Introducing the PiBurn Galvo Grip: Affordable Precision for Your Laser Engraving on Fiber Laser, UV Laser, and CO2 Galvo! Get ready to expand your engraving toolkit with the PiBurn Galvo Grip , a fantastic new addition designed for those who seek precision and versatility without the extra cost! This innovative product retains all the essential features of the Grip 2 while streamlining the design for a more budget-friendly option. Whether you're working on intricate designs or processing multiple items, the Galvo Grip will help you achieve outstanding results effortlessly. The Galvo Grip features a specially designed Galvo Bracket that provides several slots for precise positioning on your Galvo laser breadboard table. Plus, you can easily flip the bracket to use the Grip in \"turret\" mode , enhancing your workflow. With the ability to tilt like the regular Grip 2, you can maintain the flexibility you love while enjoying a more affordable solution. Say goodbye to limitations and hello to creativity! PiBurn Galvo Grip will work with most, if not all CO2 Galvo, Fiber and UV laser machines. It’s configured out of the box to work with Hao Tian, Aeon/EMP, Thunder Laser (+$50 extra), and many more generic Galvo marking machines. Proudly handmade in the USA. Easy to get started v",
   "options": [
    {
     "name": "Title",
@@ -3296,7 +3337,7 @@
   ],
   "variants": [
    {
-    "id": 43358554030114,
+    "id": 70611326304290,
     "title": "Default Title",
     "price": "799.00",
     "compare": null,
@@ -3306,15 +3347,15 @@
    }
   ],
   "images": [
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/grip-2-Galvo.1.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08679.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08673.jpg?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08677.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08676.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08674.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08675.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08678.webp?v=1734495820",
-   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08671.webp?v=1734495820"
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/grip-2-Galvo.1_12e5fdfe-781b-4d72-bf13-b68f968aa7d2.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08679.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08673_b0c17610-4a51-4a7b-a102-e0491d069956.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08677.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08676.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08674.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08675.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08678.jpg?v=1797542386",
+   "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/DSC08671.jpg?v=1797542386"
   ]
  },
  {

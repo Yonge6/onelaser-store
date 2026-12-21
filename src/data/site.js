@@ -317,7 +317,7 @@ export const fits = {
 };
 /* Marked ASK above: the product pages say "check with us" for these instead of "fits" (src/pages/Supply.jsx). Take a
    handle out once the team has confirmed its machines. */
-export const FITS_ASK = ["piburn-v-for-onelaser", "piburn-grip-for-onelaser", "piburn-grip-lite-for-onelaser", "2-inch-focal-lens-laser-engraver", "air-assist-for-laser-engraver-cutter", "filtrabox-micro", "filtrabox-compact-x", "filtrabox-expand-x-2", "filtrabox-expand-x-3"];
+export const FITS_ASK = ["piburn-v-for-onelaser", "piburn-lite-for-onelaser", "piburn-grip-for-onelaser", "piburn-grip-lite-for-onelaser", "2-inch-focal-lens-laser-engraver", "air-assist-for-laser-engraver-cutter", "filtrabox-micro", "filtrabox-compact-x", "filtrabox-expand-x-2", "filtrabox-expand-x-3"];
 
 // Product-page "Don't Miss Top Accessories", by machine family. TODO(team): confirm compatibility per model.
 const common = ["lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];

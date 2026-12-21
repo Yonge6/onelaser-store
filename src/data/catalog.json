@@ -1990,7 +1990,7 @@
   },
   {
    "handle": "piburn-lite-for-onelaser",
-   "title": "PiBurn Lite for OneLaser",
+   "title": "PiBurn Lite for OneLaser",
    "images": [
     "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/PBL_main.0.png?v=1789024834",
     "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/piburn-lite-rotary-laser-engraver-onelaser-1.jpg?v=1789024907",
@@ -2024,13 +2024,10 @@
    "sourceUrl": "https://www.1laser.com/products/piburn-lite-for-onelaser",
    "kind": "accessory",
    "category": "rotary",
-   "name": "PiBurn Lite for OneLaser",
-   "tagline": "A roller rotary for tumblers, mugs and cups.",
+   "name": "PiBurn Lite for OneLaser",
+   "tagline": "A compact rotary for tumblers and everyday engraving.",
    "fit": "OneLaser",
-   "machines": [
-    "xrf",
-    "xt"
-   ]
+   "machines": []
   },
   {
    "handle": "piburn-omni-for-onelaser",

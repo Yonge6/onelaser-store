@@ -107,8 +107,8 @@
       "compatibilitySource": "https://www.1laser.com/products/multi-function-rotary-axis-57-motor"
     },
     {
-      "id": "piburn-galvo-grip-rotary",
-      "name": "PiBurn Galvo Grip: A Chuck Rotary for Fiber and UV Lasers",
+      "id": "piburn-galvo-grip-a-chuck-rotary-for-onelaser",
+      "name": "PiBurn Galvo Grip: A Chuck Rotary for OneLaser",
       "category": "rotaries",
       "fit": "Fiber & UV lasers",
       "description": "A chuck rotary with tilt adjustment and a Hexa-Jaw clamping system.",
@@ -117,12 +117,12 @@
       "compareAt": null,
       "available": true,
       "image": "accessories/piburn-galvo-grip-rotary.webp",
-      "url": "https://www.1laser.com/products/piburn-galvo-grip-rotary",
+      "url": "https://www.1laser.com/products/piburn-galvo-grip-a-chuck-rotary-for-onelaser",
       "sourceImage": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/grip-2-Galvo.1.webp?v=1734495820",
       "machines": [],
       "compatibilityNote": "For fiber and UV galvo lasers. Confirm your machine and connector.",
       "compatibilityEvidence": "Product title: A Chuck Rotary for Fiber and UV Lasers.",
-      "compatibilitySource": "https://www.1laser.com/products/piburn-galvo-grip-rotary"
+      "compatibilitySource": "https://www.1laser.com/products/piburn-galvo-grip-a-chuck-rotary-for-onelaser"
     },
     {
       "id": "piburn-v-for-onelaser",

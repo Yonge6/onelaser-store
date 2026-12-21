@@ -71,7 +71,18 @@ for (const p of shop) {
 }
 const order = specs.map((s) => s.handle);
 out.sort((a, b) => (a.kind === "machine" ? order.indexOf(a.handle) : 99) - (b.kind === "machine" ? order.indexOf(b.handle) : 99));
-writeFileSync(new URL("../src/data/catalog.json", import.meta.url), JSON.stringify({ source: "https://www.1laser.com/products.json", fetchedAt: "2026-11-16", products: out }, null, 1));
+const file = new URL("../src/data/catalog.json", import.meta.url);
+const text = JSON.stringify({ source: "https://www.1laser.com/products.json", fetchedAt: "2026-11-16", products: out }, null, 1);
+// --check: a catalog edited by hand is lost on the next rebuild, so the two must agree.
+if (process.argv.includes("--check")) {
+  const now = new Map(JSON.parse(readFileSync(file)).products.map((p) => [p.handle, JSON.stringify(p)]));
+  const want = new Map(out.map((p) => [p.handle, JSON.stringify(p)]));
+  const off = [...new Set([...now.keys(), ...want.keys()])].filter((h) => now.get(h) !== want.get(h));
+  if (off.length) { console.error(`catalog.json and data-source/ disagree on: ${off.join(", ")}\nEdit data-source/products-slim.json (and accessory-compat.json), then run npm run catalog.`); process.exit(1); }
+  console.log(`catalog matches data-source (${want.size} products)`);
+  process.exit(0);
+}
+writeFileSync(file, text);
 const count = (k) => out.filter((p) => p.kind === k).length;
 console.log(`machines ${count("machine")}, accessories ${count("accessory")}, materials ${count("material")}`);
 for (const p of out.filter((p) => p.kind !== "machine")) console.log(p.category.padEnd(12), p.price, "|", p.name, "|", p.tagline.slice(0, 60));
