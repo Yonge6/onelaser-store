@@ -113,6 +113,8 @@ for (const name of names) {
     if (/hydra-(13|16)/.test(name) && /gen2/.test(name) && !/loading dock/.test(words)) say("must say that this size needs a loading dock or a forklift (Shipping Policy)");
     // Refund Policy: "Returns and refunds cannot be issued for leased or financed equipment" (gpt-review 12-21, blocked)
     if (/return it within/i.test(words) && !/leased or financed/i.test(words)) say("promises a return without the policy's exception for leased or financed equipment");
+    // the buy box shows the freight and when it ships (snippets/onelaser-delivery-estimate.liquid), not when it arrives (gpt-review 12-21)
+    if (/delivery time|delivery date|when it arrives/i.test(words)) say("promises a delivery time next to the buy button: it shows when it ships");
     if (/12 mm acrylic|10 mm wood/.test(words)) say("says how thick it cuts: that figure is not confirmed for this machine (scripts/pdp-faq.py)");
   }
   if (order.length > 25) say(`${order.length} sections, Shopify allows 25: switch one off and drop it in pdp-templates.py`);

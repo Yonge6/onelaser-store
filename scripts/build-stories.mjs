@@ -59,4 +59,14 @@ for (const [handle, page] of Object.entries(pages)) {
   out[handle] = { highlights, blocks };
   console.log(handle.slice(0, 34).padEnd(35), blocks.map((b) => b.kind).join(" "));
 }
-writeFileSync(new URL("../src/data/stories.json", import.meta.url), JSON.stringify(out));
+// the scraped pages still give the old return terms: say what the Refund Policy says (FEE in scripts/pdp-templates.py;
+// the user 12-17: "30-Day Returns", 25% restocking fee; gpt-review 12-21: no refunds on leased or financed machines)
+const POLICY = [
+  ["Refunds less a 3% payment processing fee and round-trip shipping costs.", "Non-defect returns: 25% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines."],
+  ["(Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)", "(Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded. No refunds on leased or financed machines.)"],
+  ["30-Day Money-Back Guarantee", "30-Day Returns"],
+];
+let text = JSON.stringify(out);
+for (const [old, now] of POLICY) text = text.split(old).join(now);
+if (/3% payment|money-back/i.test(text)) throw new Error("stories: old return terms left in the scraped pages: add their wording to POLICY in scripts/build-stories.mjs");
+writeFileSync(new URL("../src/data/stories.json", import.meta.url), text);

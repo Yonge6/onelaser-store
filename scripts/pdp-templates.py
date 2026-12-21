@@ -356,13 +356,35 @@ def copy_errors(sections):
 # defects carry a 25% restocking fee; the original and the return shipping are not refunded. The team's cards said 3%.
 FEE = [
     ("(Refunds are issued in full, less a 3% payment processing fee and round-trip shipping costs.)",
-     "(Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded.)"),
+     "(Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded. No refunds on leased or financed machines.)"),
     ("Refunds less a 3% payment processing fee and round-trip shipping costs.",
      "Non-defect returns: 25% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines."),
     # with a 25% fee it is not a money-back guarantee (the user, 12-17: "Change it")
     ("30-Day Money-Back Guarantee.", "30-Day Returns."),
     ("30-Day Money-Back Guarantee", "30-Day Returns"),
 ]
+# Our own earlier wordings, brought up to date in a template the draft still has from before (gpt-review 12-21, blocked:
+# the generator stopped on a draft from the day before). Leased or financed machines are not refunded (Refund Policy).
+EARLIER = [
+    ("Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+     "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds."),
+    ("Non-defect returns: 25% restocking fee; shipping both ways is not refunded.",
+     "Non-defect returns: 25% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines."),
+]
+
+
+def bring_up(data):
+    """The template with EARLIER's wordings brought up to date, and whether it had any (made before 12-21)."""
+    raw = json.dumps(data, ensure_ascii=False)
+    had = False
+    for old, new in EARLIER:
+        # a new wording that starts with the old one is put back first, so nothing is added twice
+        bare = raw.replace(new, "\0")
+        had = had or old in bare
+        raw = bare.replace(old, new).replace("\0", new)
+    return json.loads(raw), had
+
+
 DOORS = ("Practical through-feed door design (front and rear feeding, up to 45mm thickness)", "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick)")
 
 
@@ -686,16 +708,17 @@ if __name__ == "__main__":
     for name, plan in PAGES.items():
         if plan:
             plan["name"] = name
-        data = load("%s/%s" % (src, name))
+        data, older = bring_up(load("%s/%s" % (src, name)))
         if plan is None:  # a page that stays as it is
             ready[name] = data
             continue
         # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
-        ours, theirs = [[d["sections"].get(k) for k in rebuilt(plan)] + [ours_in_main(d, plan)] for d in (load("%s/../theme-patches/%s" % (HERE, name)), data)]
-        # a template from before the question list (12-21) has none yet: nothing of the team's can be lost there
+        ours, theirs = [[d["sections"].get(k) for k in rebuilt(plan)] + [ours_in_main(d, plan)] for d in (bring_up(load("%s/../theme-patches/%s" % (HERE, name)))[0], data)]
         if plan.get("faq") and FAQS.KEY not in data["sections"]:
-            at = rebuilt(plan).index(FAQS.KEY)
-            ours[at] = None
+            # only a template from before the question list (it still has an EARLIER wording) may come without one
+            if not older:
+                raise SystemExit("%s: the question list %s was taken out in the theme editor. Put it back, or take it out of scripts/pdp-faq.py first." % (name, FAQS.KEY))
+            ours[rebuilt(plan).index(FAQS.KEY)] = None
         if any(theirs) and ours != theirs:
             raise SystemExit("%s: the cards, videos, spec list, promises, page menu or buy box points were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
         data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)

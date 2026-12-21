@@ -3233,7 +3233,7 @@
           "type": "faq_item",
           "settings": {
             "question": "How does it get off the truck?",
-            "answer": "<p>It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.</p><p>Freight cost and delivery time are shown next to the buy button. Details are in the <a href=\"https://www.1laser.com/policies/shipping-policy\">Shipping Policy</a>.</p>"
+            "answer": "<p>It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.</p><p>Freight cost and when it ships are shown next to the buy button. Details are in the <a href=\"https://www.1laser.com/policies/shipping-policy\">Shipping Policy</a>.</p>"
           }
         },
         "faq_item_10": {

@@ -542,7 +542,7 @@
  "Cobra {0} measures {1} × {2} × {3} in (length × width × height) and weighs {4} lb. Measure the door, the hallway and the turning space first.": "Cobra {0}のサイズは{1} × {2} × {3} in（長さ × 幅 × 高さ）、重さは{4} lbです。先にドア、通路、曲がり角の広さを測ってください。",
  "How does it get off the truck?": "トラックからどうやって降ろしますか？",
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "貨物便で発送します。ほとんどの配送で、テールゲートリフター付きの混載便を利用しています。",
- "Freight cost and delivery time are shown next to the buy button. Details are in the": "送料とお届け時期は購入ボタンの横に表示されます。詳しくはこちら：",
+ "Freight cost and when it ships are shown next to the buy button. Details are in the": "送料と発送時期は購入ボタンの横に表示されます。詳しくはこちら：",
  "Shipping Policy": "配送ポリシー",
  "What warranty and return coverage does it include?": "保証と返品の条件は？",
  "Mechanical parts and electrical components: {0} year. Optical lenses are not covered by the warranty. See the": "機械部品と電気部品：{0}年。光学レンズは保証対象外です。詳しくはこちら：",

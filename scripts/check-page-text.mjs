@@ -62,9 +62,10 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
     if (x.type === "product-feature-faq") say.push(x.settings.title, ...blocks.flatMap((c) => [c.question, ...(c.answer || "").split(/<[^>]+>/)]));
     if (x.type === "Product-specs-accordion") say.push(...blocks.flatMap((c) => [c.group_title, c.label, c.value, c.value_note]));
   }
+  const html = [...say, ...Object.values(sections).filter((x) => x.type === "product-feature-faq" && !x.disabled).flatMap((x) => Object.values(x.blocks || {}).filter((b) => !b.disabled).map((b) => b.settings?.answer || ""))];
   // "See the <a>Refund Policy</a>.": the page adds the full stop, so the link's own words must not end with one (gpt-review 12-21)
-  if (/<\/(?:a|b|strong)>\s*\.\s*</.test(say.join(" ")) && !keys.has(".")) bad.push(`${f}: "." stands alone after a link: add it to src/locales/pages/${list} ("。" in zh and ja)`);
-  for (const m of say.join(" ").matchAll(/>([^<>]+)<\/(?:a|b|strong)>\s*\./g)) for (const code of LANGS) {
+  if (/<\/(?:a|b|strong)>\s*\.\s*</.test(html.join(" ")) && !keys.has(".")) bad.push(`${f}: "." stands alone after a link: add it to src/locales/pages/${list} ("。" in zh and ja)`);
+  for (const m of html.join(" ").matchAll(/>([^<>]+)<\/(?:a|b|strong)>\s*\./g)) for (const code of LANGS) {
     const v = JSON.parse(fs.readFileSync(new URL(`${list}/${code}.json`, root), "utf8"))[m[1].trim()];
     if (/[.。]$/.test(v || "")) bad.push(`${list}/${code}.json: "${m[1].trim()}" ends with a full stop and the page adds another: take it out`);
   }
