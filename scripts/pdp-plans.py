@@ -1,0 +1,561 @@
+# -*- coding: utf-8 -*-
+"""The machine pages other than Hydra Gen2, planned after it (the user, 12-21: "全部机器 你都改一下"; docs/machine-page-sample.md).
+Loaded by scripts/pdp-templates.py, which puts them into the templates.
+
+Every figure and claim is one the team already publishes about that machine: its page in theme-patches/before, its spec
+table (the Cobra's is a picture, files/Specs.png), the warranty policy. Where two of the team's own pages disagree, the claim
+is left out here:
+- XRF (first generation): its page says position-feedback motors, a 20% lighter head, Hydra-derived axes and a print-and-cut
+  camera, and the XRF Gen2 page lists the same four as what is NEW in Gen2. Its camera is 5 MP in one line, 12 MP in the next.
+- VertiGo: the team's own note says the 30,000 hours in its tube picture is "not a confirmed VertiGo specification".
+Owner words are word for word from a review of that machine (src/data/site.js); a page without reviews shows a test video."""
+
+XG = "OneLaser_XRFGen2_Product_Image_"
+SHOP = "shopify://shop_images/"
+CLIP = "https://www.1laser.com/cdn/shop/videos/"
+MP, EU, SR = "Materials and projects", "Ease of use", "Safety and reliability"
+SS = "Size and setup"
+NAV = [("Highlights", "Highlights"), ("Features", "More-features"), ("Reviews", "Reviews"), ("Specs", "Specs"), ("Support", "FAQS")]
+FORMATS = "Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. It takes AI, PDF, DXF, SVG, JPG, PNG and more."
+WARRANTY = {
+    "3/2/1": ("3/2/1-Year Limited Warranty", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year.",
+              "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year."),
+    "vertigo": ("1-Year Limited Warranty", "Mechanical and electrical: 1 year. Laser source: 6 months. Lens and mirror: 1 month.",
+                "Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month."),
+    "cobra": ("1-Year Limited Warranty", "Mechanical and electrical parts: 1 year. Optical lenses are not covered.",
+              "Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty."),
+}
+BROCHURE = {
+    "x": "https://webforms.pipedrive.com/f/6b3sr0VikjgNp46sfPtXwJnkbsDaS87ioNpFZUVHpchjEVa2A5OgkjuryXaLFIWpz5",
+    "cobra": "https://webforms.pipedrive.com/f/ckzBDiOdWxvKiAs4kk7LLCTIRbPsdg46WE8RFicSySaVdIPVjKrCYkIjSZEgd9bdM7",
+}
+HYDRA_MANUAL = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097"
+
+# (YouTube id, tag naming the machine, title, channel). The cover is OneLaser-machine-video-<id>.jpg in the shop's files.
+# Checked 12-21: each may be embedded, and what it shows. The Cobra tour keeps the team's own cover: YouTube's says "$99+/month".
+COVER = {"F1ZJvoeANgk": "Meet_CO2_Laser_Cobra_Series.webp"}
+V = {i: (i, tag, title, who, "jpg") for i, tag, title, who in [
+    ("r5m8As2oOJ4", "XRF GEN1 · SPEED TEST", "Hobby laser vs. XRF: does speed matter?", "OneLaser"),
+    ("hwtVOBUCGxw", "XRF GEN1 · FULL REVIEW", "He tried to find flaws in the XRF", "The Louisiana Hobby Guy"),
+    ("jNaj50MkKiE", "X SERIES · LONG-TERM REVIEW", "“I was wrong about OneLaser”", "Make or Break Shop"),
+    ("87PrP4Vigzo", "XRF GEN1 · BUYER'S GUIDE", "What to know before you buy an XRF", "Velf Creations"),
+    ("zHtW_nGm19U", "X SERIES · FULL REVIEW", "A pro desktop laser on a budget?", "Make or Break Shop"),
+    ("j0WL-yfH3wE", "XRF GEN1 · OVERVIEW", "A patch maker's look at the XRF", "ESENTL LASERHYDE"),
+    ("WD5has9K3IY", "DEMO HOST · OWNER STORY", "A firefighter builds a laser business", "OneLaser"),
+    ("HOh6qitWLqI", "XRF GEN1 · SMALL BUSINESS", "Which laser fits a small business?", "Bearded Builds Co"),
+    ("5q2-Iy9Nhdc", "XRF GEN1 · UNBOXING", "Out of the box and into first tests", "Bearded Builds Co"),
+    ("f2cJ7G0t_cw", "XT / XRF · RISER BASE", "Adding the Riser Base", "Edmonds Woodshop"),
+    ("arBKtqSz21o", "XRF GEN1 · TEST CUTS", "Unboxing and first test cuts", "Peachy Creations"),
+    ("RMR_8i4D5n8", "XRF GEN1 · TUMBLERS", "Engrave a 20 oz tumbler, step by step", "NTX Laser Engraving & Prints"),
+    ("G9fXsZAbUXs", "VERTIGO · REVIEW", "If you sell tumblers, watch this first", "Make or Break Shop"),
+    ("wlpuuP4DtHU", "VERTIGO · BATCH TEST", "20 tumblers against the clock", "LensDigital"),
+    ("tyvjqkY0ZF8", "VERTIGO · FULL WRAP", "Full wraps on tapered tumblers", "LensDigital"),
+    ("j4eXCvOsSkg", "VERTIGO · GLASS", "Engraving glass on VertiGo", "LensDigital"),
+    ("CwMCGw1aPTA", "VERTIGO · TRADE SHOW", "Makers try VertiGo at a trade show", "LensDigital"),
+    ("RwzgXkNNXC8", "VERTIGO · PITCHER", "A handled pitcher, engraved upright", "LensDigital"),
+    ("Yhfbj7ujNXQ", "VERTIGO · PRODUCT FILM", "Meet VertiGo in motion", "LensDigital"),
+    ("1WOh36-VBWs", "VERTIGO · UNBOXING", "Unboxing the VertiGo", "Maker Studio"),
+    ("PUctcoaOtiA", "VERTIGO · HOW-TO", "3 things a vertical laser can do", "LensDigital"),
+    ("qAn4HhGjRDs", "VERTIGO · SETUP", "The complete setup guide", "OneLaser"),
+    ("4HJYrNMQaj4", "VERTIGO · HOW-TO", "Prepare artwork for dark tumblers", "LensDigital"),
+    ("GvKcqmfL5Ls", "VERTIGO · SHOW VISIT", "A visitor's look at VertiGo", "ned032002"),
+    ("UxN-bVOpAKg", "COBRA 10 · REVIEW", "Why he chose the Cobra after 10 years", "OneLaser"),
+    ("F1ZJvoeANgk", "COBRA 10 · PRODUCT TOUR", "Meet the Cobra: the official tour", "OneLaser"),
+    ("fdmr7l_crhI", "COBRA 10 · PATCH TEST", "Leatherette patches: Cobra 10 vs. XRF", "ESENTL LASERHYDE"),
+    ("77h3hifh4kM", "HYDRA · PASS-THROUGH", "Using the pass-through doors", "Woodwork by Allan"),
+]}
+
+
+def films(*ids):
+    return [V[i] for i in ids]
+
+
+def bullets(*rows):
+    return "<ul>%s</ul>" % "".join("<li><strong>%s:</strong> %s</li>" % r for r in rows)
+
+
+def tiles(kind, second=None):
+    """The four lines under the pictures, as on the Hydra pages: the free call, a download, support, warranty."""
+    a = lambda url, words, title="": '<p><a href="%s" target="_blank" title="%s"><strong>%s</strong></a></p>' % (url, title or words, words)
+    title, _, full = WARRANTY[kind]
+    url, words = second
+    return {
+        "icon1": SHOP + "01-book-free-call-phone.png", "tcvx1": a("/pages/sales-consultation", "Book A Free Call"),
+        "icon2": SHOP + "02-download-brochure.png", "tcvx2": a(url, words),
+        "icon3": SHOP + "03-lifetime-support-headset.png", "tcvx3": a("/pages/contact-us", "100% U.S.-based Engineers with Lifetime Support"),
+        "icon4": SHOP + "04-warranty-shield-check.png", "tcvx4": '<p><a href="/pages/warranty-policy" title="%s"><strong>%s</strong></a></p>' % (full, title),
+        "tcvx5": "", "tcvx6": "",
+    }
+
+
+# ---------- XRF ----------
+SOFTWARE = dict(title="Keep the software you know", group=EU, text="LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
+                lead="Keep the software you know, or let MakerBoost AI suggest the settings.",
+                facts="LightBurn and RDWorks|MakerBoost AI|Windows and macOS", image=SHOP + XG + "SoftwareCompatibility_EN_v3.webp", sections="")
+
+
+def software(name, **more):
+    return dict(SOFTWARE, items=[
+        (XG + "SoftwareCompatibility_EN_v3.webp", "Open the files you have", FORMATS),
+        (XG + "SoftwareMakerboost_EN_v3.webp", "MakerBoost AI gets you started", "It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your %s." % name)], **more)
+
+
+def xrf(two):
+    """The two XRF pages: the same body with one RF tube (first generation), or 38W or 70W and a print-and-cut camera (Gen2)."""
+    g = "3.5G" if two else "3G"
+    name = "XRF Gen2" if two else "XRF"
+    k = dict(speed="one_tab_feature_CVRTer", power="one_tab_feature_Hgg9YY", table="product_comparison_table_WkQxih", materials="one_material_showcase_tabs_9DHTic", ideas=None,
+             tests="slide_introduction_imgs_6zAiXQ", stories="slide_introduction_imgs_mig8DG", hero="one_grid_video_images_6dgjaC", fox="featured_media_video_tBRP8t",
+             specs="product_specs_accordion_qmjcgg", trust="one_combination_blocks_JLgdhA", faq="product_feature_faq_8ppdJj") if two else dict(
+             speed="one_tab_feature_66ePpd", power="one_tab_feature_Yr7Mkq", table="product_comparison_table_qmTHYU", materials="one_material_showcase_tabs_bLB6kd", ideas="product_opportunities_6GMftq",
+             tests="slide_introduction_imgs_FfiPiE", stories="slide_introduction_imgs_dzBTCw", hero="one_grid_video_images_eWxBfz", fox="featured_media_video_UfHUVk",
+             specs="product_specs_accordion_pVjKKr", trust="one_combination_blocks_EmpKJR", faq="product_feature_faq_RjWAgE")
+    off = (["slide_introduction_imgs_KX7WnE", "one_tab_feature_TD6JhT", "one_banner_column_wbjLae", "product_tech_features_9KBhhB", "product_tech_features_bhwMCk", "product_tech_features_MekfAz",
+            "product_feature_image_hJGBQa", "one_grid_video_images_rypbe6", "product_opportunities_KPpEnW", "feature_card_product_imYk7d"] if two else
+           ["one_tab_feature_tkerVA", "one_banner_column_rcTPLH", "product_tech_features_grLwkz", "product_tech_features_GNQcfr", "product_tech_features_gFab4z",
+            "product_feature_image_7Q4Uqj", "one_grid_video_images_3NLdAK", "feature_card_product_94KGpU"])
+    said = lambda words, by: {} if two else dict(proof=words, proof_by=by)  # no owner of a Gen2 yet: its page quotes nobody
+    camera = dict(size="top", claim="Print + cut camera", title="Contours that land where you drew them.", text="A camera in the laser head finds your printed marks and corrects the cut.",
+                  lead="Print a sheet, lay it on the bed, and the head camera lines the cut up with the print.",
+                  facts="Camera in the laser head|Finds printed marks|Corrects the cut path", image_asset="os26-xrf-camera.webp", sections="", items=[
+                      (XG + "SmartWorkflowPrintCut_EN_v3.webp", "Print and cut without lining up by hand", "The camera reads the marks you printed, works out where the sheet really lies, and shifts the cut to match. Fewer ruined prints and less calibrating."),
+                      (XG + "SmartWorkflowSeeFullBed_EN_v2.webp", "See the whole bed from the lid", "The lid camera shows the material where it lies, so you can place a design on a scrap or an odd shape and check on the job from your computer."),
+                      ("icon:target", "Focus sets itself", "XFocus™ moves to the right distance on its own. A red dot shows where the laser will start.")]) if two else dict(
+                  size="top", claim="Camera + autofocus", title="Place it on screen, then start.", text="See the bed on your computer, drop the design where you want it, and focus sets itself.",
+                  lead="Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
+                  facts="Camera in the lid|XFocus™ autofocus|Red-dot positioning", image_asset="os26-xrf-camera.webp", sections="", items=[
+                      (XG + "SmartWorkflowSeeFullBed_EN_v2.webp", "See the bed on your screen", "The lid camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape instead of measuring from the edge."),
+                      ("icon:target", "Focus sets itself", "XFocus™ moves to the right distance on its own, with no gauge to fiddle with. Then a red dot shows where the laser will start.")],
+                  proof="“I’ve never had such consistent focus across uneven materials”", proof_by="Michael Robert, XRF owner")
+    return dict(
+        family="xrf2" if two else "xrf", grid=True, heading="Why makers pick %s." % name, text="Five things you notice from the first job.", more_heading="More %s features." % name,
+        cards=[
+            dict(size="top", claim="1,200 mm/s · True %s" % g, title="Finish orders in less time.", text="Desktop size, 1,200 mm/s, and the detail stays sharp.",
+                 lead="Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
+                 facts="1,200 mm/s engraving|True %s acceleration|Timed on four materials" % g, image_asset="os26-hero-still-xrf-maker.webp",
+                 video=CLIP + "c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", sections=k["speed"],
+                 **(dict(proof="Speed test on the first XRF", proof_by="OneLaser", proof_video="r5m8As2oOJ4") if two else said("“I can finish detailed engravings in half the time compared to my old CO2.”", "Ryan Am, XRF owner"))),
+            dict(size="top", claim="38W or 70W RF", title="Pick the power your work needs.", text="38W for fine everyday work. 70W for deeper relief and more cutting headroom.",
+                 lead="Both powers sit in the same machine. The difference is how deep and how thick you want to go.",
+                 facts="38W: photos, text, daily orders|70W: deeper relief|Both air-cooled", image=SHOP + XG + "Power70WResult_EN_v2.webp", sections=k["power"]) if two else
+            dict(size="top", claim="All in one box", title="Set it on a bench and start.", text="Cooling, airflow and exhaust are built in. No chiller to buy and no water to manage.",
+                 lead="Everything the laser needs to run is inside one desktop body, so setup is short and the bench stays clear.",
+                 facts="Air-cooled, no chiller|Airflow and exhaust built in|42.7 × 28.5 in on the bench", image_asset="os26-home-product-xrf-scene.webp", sections="", items=[
+                     ("os26-home-product-xrf-scene.webp", "One body, nothing beside it", "Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer."),
+                     ("icon:plug", "Runs on a regular outlet", "It takes 110–240V and draws about 673W at 115V.")],
+                 proof="“Smooth, solid, relatively quiet, accurate. I love it!”", proof_by="James Kirk, XRF owner"),
+            dict(size="top", claim="Up to 30,000 hrs", title="Years of work from the RF tube.", text="Rated for up to 30,000 hours and cooled by air. Less downtime for you.",
+                 lead="A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
+                 facts="Rated up to 30,000 hours|No water chiller|Sealed, low maintenance", image_asset="os26-hydra-tile-tube.webp", sections="", items=[
+                     (XG + "RFLongerLifespan_EN_v3.webp", "Fewer tubes to buy", "The RF source is rated for up to 30,000 hours and keeps its power steady. That means fewer replacements to buy and fewer days waiting on one."),
+                     ("icon:no-water", "No water to maintain", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop.")],
+                 **said("“I like having the RF tube … not having any water cooling.”", "David F, OneLaser XRF owner, on Trustpilot")),
+            dict(size="top", claim="0.07 mm · 2,000 DPI", title="Detail your customers can see.", text="Photos, small text and thin lines all come out crisp.",
+                 lead="The RF beam focuses to a 0.07 mm spot, fine enough for photos, smooth shading and tiny text.",
+                 facts="0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy", image=SHOP + XG + "Power38WResult_EN_v2.webp", sections="", items=[
+                     (XG + "XRFDetailProof_EN_v3.webp", "Small text stays readable", "Here a full logo is engraved on the stick of a cotton swab. Fine control of the beam keeps small letters from scorching shut."),
+                     (XG + ("RFFasterResponseVariant2_EN_v3.webp" if two else "CapabilityPrecisionMain_EN_v2.webp"), "Clean edges at speed", "RF energy switches on and off fast, so edges stay clean and contrast stays even at speed.")],
+                 **said("“cuts and engraves wood with immense detail.”", "J Tanner, XRF owner")),
+            camera,
+            dict(title="See what you could sell", group=MP, text="Materials and finished pieces%s." % ("" if two else ", with sample price and margin estimates"),
+                 lead="See what you can make from each material%s." % ("" if two else ", plus product ideas with sample price and margin estimates"),
+                 facts="Wood, acrylic, leather, glass & more|%s" % ("Coated metal, too" if two else "Product ideas by category|A sample price for every idea"),
+                 image=SHOP + XG + "MaterialWood_EN_v3.webp", sections=",".join(filter(None, [k["materials"], k["ideas"]]))),
+            dict(title="What's new in Gen2" if two else "RF or a glass tube?", group=MP,
+                 text="Power, motion, camera and extraction, next to the first XRF." if two else "XRF next to a typical 55W glass-tube desktop, spec by spec.",
+                 lead="The same desktop size as the first XRF, with more power on offer and a steadier, cleaner machine around it." if two else "Two kinds of CO₂ laser, side by side: speed, detail, cooling and how long the source lasts.",
+                 facts="70W option|20% lighter laser head|3× extraction" if two else "1,200 vs. 600 mm/s|Air-cooled vs. water-cooled|Up to 30,000 vs. 8,000 hours",
+                 image=SHOP + XG + ("Power38WResult_EN_v2.webp" if two else "RFLongerLifespan_EN_v3.webp"), sections=k["table"] + ("" if two else "," + k["power"])),
+            dict(title="Say yes to longer, taller jobs", group=MP, text="Add the Riser Base for work up to 8.5 in tall, and feed long boards straight through.",
+                 lead="Too long or too tall for most desktops? Two add-ons open XRF up.",
+                 facts="Up to 8.5 in tall with the riser|No length limit|Rotary-ready", image=SHOP + (XG + "BusinessExpansionContinuousJob_EN_v2.webp" if two else "38B27E42-A9F1-4939-A9C1-29590E0826CB.jpg"), sections="", items=[
+                     (XG + "BusinessExpansionContinuousJob_EN_v2.webp" if two else "38B27E42-A9F1-4939-A9C1-29590E0826CB.jpg", "Long boards feed themselves", "The optional conveyor moves the board in step with the job, so a long sign comes out as one piece. It needs the Riser Base."),
+                     (XG + "BusinessExpansionOptionalHeightVariant2_EN_v2.webp", "Room for tall pieces", "The optional Riser Base makes room for work up to 8.5 in tall, 40 oz tumblers included. Long stock slides straight through."),
+                     ("os26-hydra-rotary.webp", "Cups and bottles", "Add a rotary to engrave tumblers, cups and bottles all the way around. Sold separately; use it with the Riser Base.")]),
+            dict(title="Run jobs from the touchscreen", group=EU, text="Move the head, change settings and check the job on the machine itself.",
+                 lead="The controls sit where you work, so you don't walk back to the computer for every change.",
+                 facts="Full touchscreen|Live status and alerts|Wi-Fi, USB or Ethernet", image=SHOP + XG + "SmartWorkflowControlMachine_EN_v2.webp", sections="", items=[
+                     (XG + "SmartWorkflowControlMachine_EN_v2.webp", "The whole job at your fingertips", "Move the laser head, adjust settings and see the machine's status on one screen. Alarms and faults show up in plain view."),
+                     ("icon:wifi", "Three ways to send a job", "Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer."),
+                     ("icon:power", "Power outage? Pick up where you stopped", "When the power comes back, the machine goes on with the job it was on.")]),
+            software(name),
+            dict(title="Swap lenses without tools", group=EU, text="The lens holder snaps out by magnet, so cleaning takes a moment.",
+                 lead="A clean lens cuts better. Getting to it should take seconds, not tools.",
+                 facts="MagSwitch™ magnetic holder|2.5 in lens fitted|Optional 2 in lens", image_asset="os26-xrf-magswitch.webp", sections="", items=[
+                     ("os26-xrf-magswitch.webp", "Out by magnet, back in place", "The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back."),
+                     ("icon:lens", "Two lenses for two jobs", "The 2.5 in lens it comes with covers most work. The optional 2 in lens is for finer detail.")]),
+            dict(title="Open the lid and the laser stops", group=SR, text="A Class 1 enclosure with a lid interlock and a heat alarm.",
+                 lead="The beam stays inside: the laser won't fire while the lid is open.",
+                 facts="Class 1 enclosure|Lid interlock|Stops when it runs too hot", image=SHOP + XG + "SafetyClass1_EN_v2.webp", sections="", items=[
+                     (XG + "SafetyClass1_EN_v2.webp", "Closed while it works", "The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut."),
+                     ("icon:heat", "Too hot? It stops", "A heat alarm watches the machine and stops the laser.")]
+                     + ([(XG + "SafetyFireProtection_EN_v2.webp", "Fire protection in the electronics", "Heat-sensing nozzles in the electronics bay respond to flame or to heat of 338°F (170°C).")] if two else [])),
+            dict(title="Easy to share a room with", group=SR, text="Runs under 65 dB, with extraction built in and a drawer for the scraps.",
+                 lead="Less noise, less smoke and less sweeping up at the end of the day.",
+                 facts="Under 65 dB|Extraction built in|Pull-out debris drawer", image=SHOP + "xseries_65db.jpg", sections="", items=[
+                     ("xseries_65db.jpg", "Quieter while you work", "The fans follow the load, so the machine stays under 65 dB."),
+                     ("icon:air", "Smoke goes out, not up", "Built-in extraction pulls smoke off the bed and out through the duct." + (" Gen2 pulls three times as much as the first XRF." if two else "")),
+                     ("icon:box", "Scraps in a drawer", "Small cut-outs fall into a drawer. Slide it out, empty it, and go on.")]),
+            dict(title="Accurate week after week", group=SR, text="No beam to align at home, and electronics kept away from the smoke.",
+                 lead="The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
+                 facts="No beam alignment|Separate electronics bay|≤ 0.01 mm positioning", image_asset="os26-xrf-counter.webp", sections="", items=[
+                     ("os26-xrf-counter.webp", "No beam to align", "The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there."),
+                     ("icon:chip", "Electronics kept separate", "The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life.")]),
+            dict(title="Full sheets fit without trimming", group=SS, text="A true 24 × 12 in work area, the size most sheet stock is sold in.",
+                 lead="Load a standard 24 × 12 in sheet and run it whole.",
+                 facts="24 × 12 in work area|25.6 × 13.7 in table|No trimming first", image=SHOP + XG + "BusinessExpansionMainstreamStock_EN_v3.webp", sections="", items=[
+                     (XG + "BusinessExpansionMainstreamStock_EN_v3.webp", "One bed for most materials", "The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it.")]),
+            dict(title="Add what your shop needs", group=SS, text="Start with the machine. Add automatic air or indoor filtering when the work asks for it.",
+                 lead="Nothing here is needed on day one. Each one takes a chore off your hands.",
+                 facts="Smart Air Assist|Fume extractor|All sold separately", image_asset="os26-hot-filtrabox.jpg", sections="", items=[
+                     (XG + "ReliabilitySafetyRunCleanerVariant2_EN_v2." + ("webp" if two else "jpg"), "Air that switches by itself", "The optional Smart Air Assist gives strong air for cutting and soft air for engraving, and changes over for you."),
+                     ("os26-hot-filtrabox.jpg", "No window? Filter indoors", "A fume extractor cleans the air in the room when you can't vent outdoors.")]),
+        ],
+        off=off,
+        flow=["main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
+             + ["os26_highlights", "os26_more", k["fox"], k["tests"], k["stories"], k["specs"], k["trust"], k["faq"]],
+        trust=(k["trust"], "3/2/1"), specs=k["specs"], nav=NAV,
+        spec_rows=dict({"Positioning": ("Positioning", "Top-cover camera / head camera / RedDot™" if two else "Top-cover camera / RedDot™"),
+                        "Protection": ("Protection", "Lid interlock / heat alarm")}, **({} if two else {})),
+        videos={k["tests"]: (([("film", "XRF GEN2 · OFFICIAL FILM", "Tour the XRF Gen2 desktop laser", "OneLaser", "")] if two else []) + films("r5m8As2oOJ4", "hwtVOBUCGxw", "jNaj50MkKiE", "87PrP4Vigzo", "zHtW_nGm19U", *([] if two else ["j0WL-yfH3wE"])),
+                             "Hands-on reviews and speed tests. Each card names the machine in the video."),
+                k["stories"]: (films("WD5has9K3IY", "HOh6qitWLqI", "5q2-Iy9Nhdc", "RMR_8i4D5n8", "f2cJ7G0t_cw", "arBKtqSz21o"),
+                               "How owners set up, test and earn with their desktop laser.")},
+        titles={k["tests"]: "See XRF put to the test.", k["stories"]: "Real businesses. Real results."},
+        anchors={k["fox"]: "", k["tests"]: "Reviews", k["stories"]: "Owner-stories"},
+        plain=[k["fox"], k["faq"]],
+        tiles=tiles("3/2/1", (BROCHURE["x"], "Download Brochure")),
+        bullets=None if two else bullets(("38W RF metal tube", "up to 30,000 hours, air-cooled."), ("True speed 1,200 mm/s, 3G", "29,430 mm/s² acceleration."),
+                                         ("Professional detail", "2,000 DPI · 0.07 mm dot · ≤ 0.01 mm repeat."), ("Work area", "24 × 12 in bed · camera in the lid.")),
+    )
+
+
+# ---------- VertiGo ----------
+VG = "vertigo-"
+VERTIGO = dict(
+    family="vertigo", grid=True, heading="Why drinkware shops pick VertiGo.", text="Five things that matter when most of your orders are round.", more_heading="More VertiGo features.",
+    cards=[
+        dict(size="top", claim="Built-in rotary", title="Load a tumbler. Press start.", text="The cup stands upright and centers itself. No rotary to unpack, level or line up.",
+             lead="The rotary is part of the machine, so changing from one cup to the next is quick.",
+             facts="Built-in Grip2 rotary|Self-centering jaws|Stands upright", image_asset="os26-hero-still-vertigo-work.webp", video=CLIP + "c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4",
+             sections="product_comparison_table_pLLd6f", items=[
+                 (VG + "vertical-comparison-user-20261020.webp", "Skip the rotary setup", "Our side-by-side: the same style of tumbler on VertiGo and on a flatbed with a rotary."),
+                 (VG + "vertical-rotary-animated-20261020.webp", "Round, tapered, wide", "The jaws grip and center the piece. Short and extended jaws come with the machine."),
+                 (VG + "vertical-motion-animated-20261020.webp", "Gravity works for you", "Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.")],
+             proof="If you sell tumblers, watch this first", proof_by="Make or Break Shop", proof_video="G9fXsZAbUXs"),
+        dict(size="top", claim="Sell where customers are", title="Engrave while your customer waits.", text="On a counter, at a market or at an event: names go on while people watch.",
+             lead="A small footprint and no chiller make it easier to work in front of customers.",
+             facts="No water chiller|Counter-size body|141 lb: plan how to move it", image_asset="os26-home-product-vertigo-scene.webp", sections="", items=[
+                 (VG + "market-supplied-20261021.webp", "Take it to the market", "Bring personalized drinkware to markets, shows and live events. Plan a sturdy table, power and a way to vent or filter the smoke."),
+                 ("icon:weight", "Know the weight", "It weighs 141 lb (64 kg). Lift it with two people or a cart, and set it on a surface rated for the load.")],
+             proof="Makers try VertiGo at a trade show", proof_by="LensDigital", proof_video="CwMCGw1aPTA"),
+        dict(size="top", claim="800 mm/s · 3G", title="Keep up with bulk orders.", text="Corporate runs, team cups and restocks, one after another.",
+             lead="A quick RF source and up to 800 mm/s keep each cup short, so batches keep moving.",
+             facts="Up to 800 mm/s|3G acceleration|38W RF source", image_asset="os26-home-project-vertigo-corporate-tumbler-batch.webp", sections="", items=[
+                 (VG + "rf-speed-comparison-20261021.webp", "Fast, with the detail kept", "The RF source switches on and off quickly, so fine lines hold at higher speed. Match speed and power to your coating and artwork.")],
+             proof="20 tumblers against the clock", proof_by="LensDigital", proof_video="wlpuuP4DtHU"),
+        dict(size="top", claim="Up to 1,000 DPI", title="Logos and names stay crisp.", text="Fine lines hold their shape on curved, coated metal.",
+             lead="Small type, thin lines and full wraps come out clean on compatible coatings.",
+             facts="Up to 1,000 DPI|≤ 0.01 mm positioning|3× beam expander", image=SHOP + "home-project-vertigo-mountain-rambler.webp", sections="", items=[
+                 (VG + "rf-precision-original-axis-v2-20261020.webp", "Artwork with real shading", "The 38W RF beam carries photos and line art onto curved surfaces. Test your coating and settings on a sample first.")],
+             proof="Full wraps on tapered tumblers", proof_by="LensDigital", proof_video="tyvjqkY0ZF8"),
+        dict(size="top", claim="Air-cooled RF tube", title="No chiller. No water.", text="Nothing to fill, drain or freeze, and one less box to carry.",
+             lead="The RF metal tube is cooled by air, so there is no water system to look after.",
+             facts="38W RF metal tube|Cooled by air|Nothing to fill or drain", image_asset="os26-hydra-tile-tube.webp", sections="", items=[
+                 (VG + "product-film-designed-20261028.webp", "One box on the counter", "Air cooling means no leaks and nothing to freeze in a van or a cold shop."),
+                 ("icon:air", "Keep the airflow clear", "Leave space around the vents and clean the optics as the manual says, and it keeps going cup after cup.")],
+             proof="Engraving glass on VertiGo", proof_by="LensDigital", proof_video="j4eXCvOsSkg"),
+        dict(title="See what you could sell", group=MP, text="Drinkware, gifts and events, with sample price and margin estimates.",
+             lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
+             facts="Coated metal, glass, wood & more|Product ideas by category|A sample price for every idea", image=SHOP + "home-project-vertigo-wildflower-handled-tumbler.webp",
+             sections="one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"),
+        dict(title="Pens to pet bowls", group=MP, text="Holds round pieces from 0.62 in up to 9.05 in across.",
+             lead="From slim cylinders to wide bowls, on one machine.",
+             facts="0.62–9.05 in across|Autofocus from 3.5 in|11.81 in of travel", image=SHOP + VG + "mixed-range-editorial-v3.webp", sections="", items=[
+                 (VG + "mixed-range-editorial-v3.webp", "Cups, bottles, mugs and more", "It takes pieces from 0.62 to 9.05 in (16–230 mm) across. Check the height, the handle and how it clamps before a big order."),
+                 ("icon:ruler", "Tall wraps", "The laser travels 11.81 in (300 mm) up and down, enough for the full height of most tumblers.")]),
+        dict(title="Run it from the touchscreen", group=EU, text="Move the machine, change settings and read alerts on one screen.",
+             lead="The screen shows the job the way the machine stands: upright. New staff get it quickly.",
+             facts="Full touchscreen|Live status and alerts|Wi-Fi, USB or Ethernet", image=SHOP + VG + "setup-supplied-20261021_4b46037c-e452-487b-a5f4-d451faaa62b8.webp", sections="", items=[
+                 (VG + "setup-supplied-20261021_4b46037c-e452-487b-a5f4-d451faaa62b8.webp", "Made for upright work", "Controls follow the vertical axis, so up on the screen is up on the cup. Status, alarms and faults show on the same screen."),
+                 ("icon:power", "Power outage? Pick up where you stopped", "When the power comes back, VertiGo goes on with the job it was on."),
+                 ("icon:light", "See what it's doing", "Lights inside the chamber let you and your customer watch the engraving.")]),
+        dict(title="Focus and aim, no guessing", group=EU, text="Autofocus finds the distance. A red light shows where the design goes.",
+             lead="Fewer test cups and fewer crooked logos.",
+             facts="Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in", image=SHOP + VG + "workflow-positioning-animated-20261021.webp", sections="", items=[
+                 (VG + "workflow-positioning-animated-20261021.webp", "See it before you burn it", "Autofocus sets the distance and the red light marks the spot. Check it, then press start.")]),
+        software("VertiGo", text="LightBurn, MakerBoost or RDWorks: keep the one you know.", facts="LightBurn|RDWorks|MakerBoost"),
+        dict(title="Open the door and it stops", group=SR, text="A Class 1 enclosure with a door sensor and an emergency stop.",
+             lead="The door has to be shut before the laser fires.",
+             facts="Class 1 enclosure|Door sensor|Emergency stop", image=SHOP + VG + "enclosure-abstract-20261021.webp", sections="", items=[
+                 (VG + "enclosure-abstract-20261021.webp", "It won't fire with the door open", "A sensor holds the laser off until the door is shut. An emergency stop is within reach."),
+                 ("icon:air", "Smoke pulled out", "Extraction is built in and a 4 in hose is included. Vent it outdoors or connect a filter.")]),
+        dict(title="Easy to keep clean", group=SR, text="The lens slides out for cleaning, and dust stays off the electronics.",
+             lead="A clean lens keeps the engraving sharp. Here it takes a moment.",
+             facts="Slide-out lens|Separate electronics bay|Quick to clean", image=SHOP + VG + "lens-abstract-20261021.webp", sections="", items=[
+                 (VG + "lens-abstract-20261021.webp", "The lens slides out", "Turn the machine off, slide the holder out, clean or change the lens, and slide it back."),
+                 (VG + "isolation-abstract-20261021.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
+        dict(title="Ready in about 15 minutes", group=SS, text="It arrives 99% assembled. Unpack, connect, load a cup.",
+             lead="Most of the work is done before it reaches you.",
+             facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-animated-20261021.webp", sections="", items=[
+                 (VG + "workflow-ready-animated-20261021.webp", "Out of the box and working", "Check your power, venting, clamping and focus, then run a first cup."),
+                 ("icon:box", "What comes in the box", "Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive.")]),
+        dict(title="Takes up little counter space", group=SS, text="24.8 × 21.65 in on the counter and 27.95 in tall.",
+             lead="About as wide as a microwave, and sized for a shop counter.",
+             facts="24.8 × 21.65 in base|27.95 in tall|115V or 220V version", image=SHOP + VG + "footprint-checkout-side-20261022.webp", sections="", items=[
+                 (VG + "footprint-checkout-side-20261022.webp", "Measure the spot first", "The base is 24.8 × 21.65 in (630 × 550 mm) and the machine 27.95 in (710 mm) tall. Leave room for the hose and the door.")]),
+    ],
+    off=["product_list_nav_3ibRmK", "slide_introduction_imgs_KX7WnE", "one_tab_feature_TD6JhT", "product_tech_features_nim4iB", "product_tech_features_9KBhhB", "product_tech_features_bdtYNT",
+         "product_tech_features_eAW7zB", "product_tech_features_MekfAz", "product_feature_image_hJGBQa", "one_grid_video_images_prA8hE", "feature_card_product_imYk7d"],
+    flow=["main", "sticky_tab_nav_BfN6Xk", "one_grid_video_images_6dgjaC", "one_grid_video_images_VMXcfX", "os26_highlights", "os26_more", "slide_introduction_imgs_mig8DG", "slide_introduction_imgs_os26s",
+          "product_specs_accordion_qmjcgg", "one_combination_blocks_JLgdhA", "product_feature_faq_EewpQy"],
+    trust=("one_combination_blocks_JLgdhA", "vertigo"), specs="product_specs_accordion_qmjcgg", nav=NAV,
+    spec_rows={"Limited warranty": ("Limited warranty", None)},
+    new_reel=("slide_introduction_imgs_os26s", "slide_introduction_imgs_mig8DG"),
+    videos={"slide_introduction_imgs_mig8DG": (films("G9fXsZAbUXs", "wlpuuP4DtHU", "tyvjqkY0ZF8", "j4eXCvOsSkg", "CwMCGw1aPTA", "RwzgXkNNXC8"), "Reviews, a batch test, full wraps and glass."),
+            "slide_introduction_imgs_os26s": (films("Yhfbj7ujNXQ", "1WOh36-VBWs", "qAn4HhGjRDs", "PUctcoaOtiA", "4HJYrNMQaj4", "GvKcqmfL5Ls"), "Set it up, prepare the artwork and get more out of an upright laser.")},
+    titles={"slide_introduction_imgs_mig8DG": "See VertiGo put to the test.", "slide_introduction_imgs_os26s": "Get to know VertiGo."},
+    anchors={"slide_introduction_imgs_mig8DG": "Reviews", "slide_introduction_imgs_os26s": "How-to"},
+    plain=["product_feature_faq_EewpQy"], bullets=None,
+)
+
+
+# ---------- the first-generation Hydra 9 and 16 ----------
+HM = "OneLaser-Hydra_Gen2-hydra-material-"
+
+
+def hydra1(n):
+    glass, bed, mm = {9: ("100W", "35.4 × 23.6 in", "900 × 600 mm"), 16: ("150W", "63 × 39.4 in", "1,600 × 1,000 mm")}[n]
+    size, note, weight, duct = {9: ("59.05 × 45.07 × 40.74 in", "Some builds are 74.8 in long: check with us before delivery", "628 lb (285 kg)", "5.91 in"),
+                                16: ("86.61 × 60.82 × 40.74 in", "", "1,058 lb (480 kg)", "7.87 in")}[n]
+    shot = "Hydra-PC__20.jpg" if n == 9 else "hydra-16-gen1-features.jpg"
+    first = {9: ["y0YUu-4rx7A", "sJx0-QZcXWo", "g6Dcglv9sxE", "ZQ_VhgOepXE", "0gGxQMZZhOs", "PLChFiyF-hs"], 16: ["HdP62cQVzs0"]}
+    return dict(
+        family="hydra1", number=str(n), grid=True, heading="Why shops pick Hydra %d." % n, text="Five things that matter when orders start stacking up.", more_heading="More Hydra %d features." % n,
+        cards=[
+            dict(size="top", claim="1,200 mm/s · 3G", title="Get more orders out the door.", text="Engrave at up to 1,200 mm/s, job after job.",
+                 lead="Quick starts and stops keep big engraving jobs moving, so more pieces leave the shop each day.",
+                 facts="Up to 1,200 mm/s|True 3G acceleration|≤ 0.01 mm positioning", image_asset="os26-hydra1-inside.webp", sections="", items=[
+                     ("os26-hydra1-inside.webp", "Fast across the whole bed", "The head reaches up to 1,200 mm/s with 3G (29,430 mm/s²) acceleration, so it spends less time turning around at each end."),
+                     ("icon:target", "Lands where it should", "Positioning is accurate to 0.01 mm or better, pass after pass.")],
+                 **(dict(proof="“The 3G acceleration and 1200mm/s speed crush intricate designs without blurring.”", proof_by="Tony Lee, Hydra 9 owner") if n == 9 else dict(proof="“Needed a laser that could keep up with my growing business, and this one delivers.”", proof_by="Emily R., Hydra 16 owner"))),
+            dict(size="top", claim="%s glass + 38W RF" % glass, title="Engrave fine, then cut thick.", text="Two lasers in one machine. RF engraves, the glass tube cuts.",
+                 lead="Use each laser for what it does best, in the same job and on the same piece.",
+                 facts="38W RF for engraving|%s glass tube for cutting|Switches from your software" % glass, image_asset="os26-hydra-tile-hybrid.webp", sections="", items=[
+                     ("os26-hydra-fine.webp", "Both lasers, one job", "RF engraves and the glass tube cuts without moving the piece. The hybrid system is our own patented U.S. design."),
+                     ("icon:drop", "Plan for a chiller", "The %s glass tube is water-cooled and needs a chiller, sold separately. The RF tube is cooled by air." % glass)],
+                 proof="“switching between engraving and cutting in one job via LightBurn saves me hours.”", proof_by="Garry C, Hydra 9 owner"),
+            dict(size="top", claim="1.5 in pass-through", title="Long boards slide right through.", text="Doors front and back, so the bed doesn't limit the length.",
+                 lead="Feed a long board through the front and out the back, and work it section by section.",
+                 facts="1.5 in high opening|Front and rear doors|Longer than the bed", image_asset="os26-hydra1-board.webp", sections="", items=[
+                     ("os26-hydra1-board.webp", "Longer than the bed? Feed it through", "The pass-through takes stock up to 1.5 in thick, so signs, planks and long panels go through in sections.")],
+                 proof="“the pass-through door lets me engrave long boards.”", proof_by="Ben Murphy, Hydra 9 owner"),
+            dict(size="top", claim="0.07 mm · 2,000 DPI", title="Detail your customers can see.", text="Fine hair, soft shading and tiny text all come out crisp.",
+                 lead="The RF beam focuses to a 0.07 mm spot, fine enough for photos and smooth shading.",
+                 facts="0.07 mm RF spot|Up to 2,000 DPI|Photos and fine lines", image_asset="os26-hydra-tile-detail.webp", sections="", items=[
+                     ("22.webp", "Fine work stays fine", "Layered maps, lace-thin lines and photo engraving keep their detail at up to 2,000 DPI.")],
+                 proof="“The level of detail the Hydra 9 can get with the RF tube is INSANE …”", proof_by="Marcus Lane, Hydra 9 owner"),
+            dict(size="top", claim="Up to 30,000 hrs", title="Years of work from the RF tube.", text="The engraving laser is rated for up to 30,000 hours and cooled by air.",
+                 lead="The laser you engrave with every day is rated for up to 30,000 hours.",
+                 facts="Rated up to 30,000 hours|RF tube cooled by air|Glass tube can be replaced", image_asset="os26-hydra-tile-tube.webp", sections="", items=[
+                     ("4_47e4e667-5fa5-4cc2-88ab-917b15a444b3.png", "Fewer tubes to buy", "The RF source is rated for up to 30,000 hours. Do the fine work on it, and save the glass tube for cutting.")],
+                 proof="RF vs. glass tube: which engraves better?", proof_by="Wrico Goods", proof_video="g6Dcglv9sxE"),
+            dict(title="See what you could make", group=MP, text="Signs, décor, leather goods and glass from one machine.",
+                 lead="Engraving and cutting in one job opens up more kinds of work.",
+                 facts="Wood and acrylic|Leather and glass|Coated metal", image=SHOP + HM + "wood-production-v2.webp", sections="", items=[
+                     (HM + "wood-production-v2.webp", "Wood", "Photo engraving, relief, parts and signs. Engrave with RF, then cut the piece out with the glass tube."),
+                     (HM + "acrylic-production-v2.webp", "Acrylic", "Layered signs, displays and organizers with clean outlines."),
+                     (HM + "leather-production-v2.webp", "Leather", "Wallets, straps, tags and patches with even contrast."),
+                     (HM + "glass-stone-production-v2.webp", "Glass and stone", "Frosted artwork on awards, slate, glassware and coasters.")]),
+            dict(title="Thick, heavy and round work", group=MP, text="The bed drops 9.06 in and holds up to 66 lb.",
+                 lead="Too thick or too heavy for a small laser? Bring it to this one.",
+                 facts="9.06 in of bed travel|Holds up to 66 lb (30 kg)|Rotary port built in", image_asset="os26-hydra-cut.webp", sections="", items=[
+                     ("os26-hydra-cut.webp", "Thick pieces", "Slabs, boxes and stacked parts fit under the head: the bed travels 9.06 in."),
+                     ("icon:weight", "Heavy stock", "The bed holds up to 66 lb (30 kg)."),
+                     ("os26-hydra-rotary.webp", "Cups and bottles", "Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. Sold separately.")]),
+            dict(title="Smart setup, less wasted stock", group=EU, text="See the bed on screen. Autofocus sets the height, and a red dot marks the start.",
+                 lead="Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
+                 facts="5 MP camera in the lid|XFocus™ autofocus|Red-dot positioning", image=SHOP + "cec4c8e35a07b695b6eb340d263bc10c.png", sections="", items=[
+                     ("cec4c8e35a07b695b6eb340d263bc10c.png", "See the bed on your screen", "The camera shows the material where it lies, so you can place a design on a scrap or an odd shape and check on the job from your computer."),
+                     ("sd.png", "Focus sets itself", "A sensor and a motorized head find the right distance on their own. Then the red dot shows where the laser will start.")]),
+            dict(title="Touch the screen or press a key", group=EU, text="A touchscreen with real buttons beside it, and Wi-Fi to send jobs.",
+                 lead="Run the job at the machine, or send it from your desk.",
+                 facts="Touchscreen + real keys|Wi-Fi|1 GB of memory", image=SHOP + "654d3e6757084160305a21992fd910ea.png", sections="", items=[
+                     ("654d3e6757084160305a21992fd910ea.png", "OneTouch™ control", "Move the head, adjust the job and see the machine's status in one place, with real buttons for quick moves."),
+                     ("icon:wifi", "Send jobs without a cable", "Start, adjust and check jobs over Wi-Fi.")]),
+            dict(SOFTWARE, text="LightBurn and RDWorks both run it.", lead="Keep the software and the files you already have.", facts="LightBurn|RDWorks|AI, PDF, DXF, SVG and more",
+                 image=SHOP + "Laser_Machine_Sofrware.jpg", items=[("Laser_Machine_Sofrware.jpg", "Open the files you have", "It takes AI, PDF, DXF, SVG, PLT, RD, BMP, JPG, PNG, GIF, TIFF and more.")]),
+            dict(title="Open the lid and the laser stops", group=SR, text="A lid interlock and a heat alarm watch over the job.",
+                 lead="The laser won't fire while a cover is open.",
+                 facts="Lid interlock|Stops when it runs too hot|Fully enclosed", image=SHOP + "565s.png", sections="", items=[
+                     ("565s.png", "Open a cover and it won't fire", "Sensors hold the laser off until everything is closed."),
+                     ("icon:heat", "Too hot? It stops", "If the temperature climbs, an alarm goes off and the laser stops."),
+                     ("icon:chip", "Electronics kept separate", "The electronics sit in their own compartment, away from smoke and dust.")]),
+            dict(title="Cleaner cuts, cleaner air", group=SR, text="Adjustable air keeps edges clean, and FumeGuard™ keeps watch on the smoke.",
+                 lead="Less scorching on the piece and less smoke in the room.",
+                 facts="Adjustable air assist|Built-in air switch|FumeGuard™", image_asset="os26-hydra-tile-air.webp", sections="", items=[
+                     ("os26-hydra-tile-air.webp", "Air that follows the job", "Set the airflow to suit the material. A built-in solenoid turns it on and off with the job."),
+                     ("icon:tested", "FumeGuard™", "A built-in system helps manage the fumes while you work."),
+                     ("icon:box", "Scraps in a drawer", "Small cut-outs fall into a drawer. Slide it out, empty it, and go on.")]),
+            dict(title="Steady on long runs", group=SR, text="A bed that stays level and a honeycomb that doesn't drift.",
+                 lead="The last piece of the run should look like the first.",
+                 facts="Synchronized bed belts|Locking honeycomb pins|Tool-free lens change", image=SHOP + "571.png", sections="", items=[
+                     ("571.png", "The honeycomb stays put", "Locking pins hold the table in place, so repeat jobs line up."),
+                     ("icon:level", "The bed moves as one", "Synchronized belts raise and lower the whole bed evenly, even after years of use."),
+                     ("os26-hydra1-lens-tube.webp", "Change lenses by hand", "QuickSwitch™ lens tubes swap without tools.")]),
+            dict(title="Room for big sheets", group=SS, text="A %s bed." % bed, lead="Run full sheets, or fill the bed with small parts and let it work.",
+                 facts="%s work area|Honeycomb table included|%s" % (bed, weight), image=SHOP + shot, sections="", items=[
+                     (shot, "%s of work area" % bed, "Enough for large signs, or a batch of small orders in one go.")]),
+            dict(title="Plan the delivery", group=SS, text="It comes apart in layers to get through the door, and runs on a regular 110–120V outlet.",
+                 lead="Check the doorway, the outlet, the exhaust and the chiller before it ships. We'll help.",
+                 facts="Comes apart in three layers|110–120V, 15 A or more|Chiller sold separately", image_asset="os26-cobra-chiller.webp", sections="", items=[
+                     ("icon:layers", "Through a standard door", "The top and middle layers together stand 31.5 in tall and the bottom layer 9.25 in. Take it apart, bring it in, put it back together."),
+                     ("icon:plug", "Power and exhaust", "It needs a 110–120V outlet on a breaker of 15 A or more. The exhaust port is %s across." % duct),
+                     ("os26-cobra-chiller.webp", "A chiller for the glass tube", "The glass tube is water-cooled. The OneLaser chiller fits it and is sold separately.")]),
+        ],
+        drop=["img_text_1_BriLDe", "rich_text_qMh3A6", "image_banner_h8LezH", "rich_text_bLVAgw", "image_with_text_YdtzGX", "image_with_text_d7rFTP", "image_with_text_LLJ3Lj", "image_with_text_6FkFzH",
+              "image_with_text_JjWRhY", "image_banner_qwWTnk", "image_with_text_BHHCTa", "image_with_text_VKBywX", "features_tab_UErd96", "rich_text_6jrBPq", "o_support_bAkhay", "specs_RGdMMU",
+              "blocks_w8h9jX", "blocks_XeCnU9"],
+        off=[], faq_from="collapsible_content_APX4Jz",
+        flow=["product_list_nav_VxAmND" if n == 9 else "product_list_nav_WUwDtY", "main", "sticky_tab_nav_os26", "rich_text_BgHjDY", "os26_highlights", "os26_more", "slide_introduction_imgs_os26t",
+              "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ", "video_local_ugc_zbM9XB" if n == 9 else "video_local_ugc_6E8ABh",
+              "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26", "1743494324cf198a9c" if n == 9 else "1743495047906ea9ae"],
+        popup_only="1743494324cf198a9c" if n == 9 else "1743495047906ea9ae",
+        zoom="rich_text_BgHjDY",
+        new_reel=("slide_introduction_imgs_os26t", "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ"),
+        reels={"slide_introduction_imgs_os26t": ["REVIEW", "SETUP", "ENGRAVE", "CUTS", "HATS", "DOOR"],
+               "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ": ["YEARTRUTH", "YEAR", "POTTERY", "MAPS", "SIXMONTHS"] if n == 9 else ["MAPS", "POTTERY", "YEARTRUTH", "YEAR", "SIXMONTHS"]},
+        more_films={"slide_introduction_imgs_8akjPp": films("77h3hifh4kM"), "slide_introduction_imgs_k466cQ": films("77h3hifh4kM")},
+        lines={"slide_introduction_imgs_os26t": "Hands-on reviews and side-by-side tests. Each card names the machine in the video.",
+               "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ": "From pottery tools to best-selling maps: see how owners put Hydra to work."},
+        titles={"slide_introduction_imgs_os26t": "See Hydra put to the test.", "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ": "Real businesses. Real results."},
+        anchors={"slide_introduction_imgs_os26t": "Reviews", "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ": "Owner-stories"},
+        trust=("one_combination_blocks_os26", "3/2/1"), specs="product_specs_accordion_os26", nav=NAV, plain=[],
+        button=("User Manual", HYDRA_MANUAL),
+        spec_table=[
+            ("Laser source", [("Glass CO₂ tube", glass), ("RF metal tube", "38W"), ("Cooling", "Glass tube: water. RF tube: air"), ("Water chiller", "Required, sold separately"), ("RF tube life", "Up to 30,000 hours")]),
+            ("Performance", [("Max speed", "Up to 1,200 mm/s"), ("Acceleration", "3G"), ("Resolution", "Up to 2,000 DPI"), ("Laser spot", "RF 0.07 mm, glass tube 0.25 mm"), ("Positioning accuracy", "≤ 0.01 mm")]),
+            ("Workspace", [("Work area", "%s (%s)" % (bed, mm)), ("Bed travel", "9.06 in (230 mm)"), ("Pass-through", "1.5 in (38 mm)"), ("Max workpiece weight", "66 lb (30 kg)"), ("Honeycomb table", "Included")]),
+            ("Control & software", [("Control panel", "OneTouch+™ touchscreen with keys"), ("Software", "LightBurn / RDWorks"), ("Connectivity", "Wi-Fi"), ("Camera", "5 MP, in the lid"), ("Autofocus", "XFocus™"), ("Positioning", "Red dot")]),
+            ("Machine & electrical", [("Machine size", size, note), ("Machine weight", weight), ("Outlet", "110–120V, 15 A breaker or more"), ("Exhaust port", duct + " across")]),
+            ("Safety", [("Covers", "Laser stops when a cover opens"), ("Overheating", "Alarm, then the laser stops"), ("Fume control", "FumeGuard™"), ("Air assist", "Built-in solenoid")]),
+        ],
+        tiles=tiles("3/2/1", (HYDRA_MANUAL, "Download User Manual")),
+        bullets=bullets(("%s glass + 38W RF" % glass, "two lasers in one machine."), ("True speed 1,200 mm/s, 3G", "29,430 mm/s² acceleration."),
+                        ("Professional detail", "2,000 DPI · 0.07 mm RF dot · ≤ 0.01 mm accuracy."), ("Work area", "%s bed · 1.5 in pass-through." % bed)),
+    )
+
+
+# ---------- Cobra ----------
+def cobra(n):
+    watts, bed, mm, z, load, size, sizemm, weight, amps, draw = {
+        8: ("90W", "31.5 × 19.7 in", "800 × 500 mm", "5.91 in (150 mm)", "44 lb (20 kg)", "58 × 41 × 26 in", "1,470 × 1,040 × 670 mm", "397 lb (180 kg)", "11 A", "1,200W"),
+        10: ("100W", "39.4 × 23.6 in", "1,000 × 600 mm", "11.02 in (280 mm)", "66 lb (30 kg)", "66 × 43 × 37 in", "1,680 × 1,090 × 940 mm", "595 lb (270 kg)", "11.5 A", "1,250W"),
+        14: ("130W", "55.1 × 35.4 in", "1,400 × 900 mm", "11.02 in (280 mm)", "110 lb (50 kg)", "76 × 54 × 37 in", "1,930 × 1,380 × 940 mm", "772 lb (350 kg)", "13.5 A", "1,450W"),
+    }[n]
+    flow_keys = {8: ("one_image_grid_text_iGz8mD", "one_banner_column_X4ARDj", "one_banner_column_DcXgwc", "slide_introduction_imgs_hwAdKP", "blocks_rzyqiz", "178226500207c6207d"),
+                 10: ("one_image_grid_text_PVKUMe", "one_banner_column_DcXgwc", "one_banner_column_FHUnNc", "slide_introduction_imgs_MB8Kdi", "blocks_NYJJ6g", "178226468971717bbd"),
+                 14: ("one_image_grid_text_K3LKTj", "one_banner_column_CBCgXJ", "one_banner_column_DcXgwc", "slide_introduction_imgs_fPede8", "blocks_FT4tCt", "17822648645462ce97")}[n]
+    work, factory, team, spot, ask, judge = flow_keys
+    PIC = {"camera": "More_features-4_7ece4b70-b9ea-44d2-8f5b-056badaa9cb7.png", "screen": "More_features-3_63d43719-dbff-46d7-93f6-d15766a5081d.png", "through": "More_features-1_c19d9231-17b8-40ef-9ac6-099d31faca5d.png",
+           "gantry": "lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png", "screw": "lQLPKdCDvZGk4knNArzNBJywNPs0LLukb2EJpQlShJ3ZAA_1180_700.png",
+           "belt": "lQLPJwGnrE0lkknNArzNBJywix_ajoxTUYsJpQlShJ3ZAQ_1180_700.png", "ir": "2A81C3FB-2816-4CCF-90D0-1FFC24A65710.jpg"}
+    return dict(
+        family="cobra", number=str(n), grid=True, heading="Why shops pick Cobra %d." % n, text="Five things that matter when you cut for a living.", more_heading="More Cobra %d features." % n,
+        cards=[
+            dict(size="top", claim="1,200 mm/s · 2G", title="Shorter jobs, more orders.", text="Up to 1,200 mm/s from a glass-tube laser, with smoother turns.",
+                 lead="The controller plans the path ahead, so the head slows down less at every turn.",
+                 facts="Up to 1,200 mm/s|2G acceleration|DSP path planning", image_asset="os26-cobra-head.webp",
+                 video=CLIP + ("c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4" if n == 10 else "c/vp/0bb41c33620c49619ad4a83a40f05ae4/0bb41c33620c49619ad4a83a40f05ae4.HD-720p-4.5Mbps-80116598.mp4"), sections="", items=[
+                     ("DSP_5f57c37d-209d-444f-a0cf-31f47dafc10c.webp", "Where the time goes", "Less overshoot and faster recovery after each turn. The figures here are the team's own, next to a standard machine.")],
+                 proof="Why he chose the Cobra after 10 years", proof_by="OneLaser", proof_video="UxN-bVOpAKg"),
+            dict(size="top", claim="%s glass tube" % watts, title="Power to cut, detail to engrave.", text="Wood, acrylic, leather and glass on one bed, at up to 1,000 DPI.",
+                 lead="A %s CO₂ tube cuts the materials shops sell every day and engraves them, too." % watts,
+                 facts="%s CO₂ glass tube|Up to 1,000 DPI|Wood, acrylic, leather, glass" % watts, image=SHOP + ("CO2_Laser_99b7f656-b33c-41a1-a38b-dbd891ef7c4a." + ("png" if n == 8 else "webp")), sections="product_outdoor_swiper_te4Mjc",
+                 proof="Leatherette patches: Cobra 10 vs. XRF", proof_by="ESENTL LASERHYDE", proof_video="fdmr7l_crhI"),
+            dict(size="top", claim="Auto air assist", title="Clean edges, no knob to turn.", text="Soft air when you engrave, strong air when you cut. Cobra switches for you.",
+                 lead="Gentle air keeps engraving clean; strong air speeds up cuts and keeps them safe.",
+                 facts="Built in|Switches automatically|Works with your software", image=SHOP + PIC["gantry"], sections="", items=[
+                     ("767762bfc00d23242d6c2e361bf9ec0f_5f8093a7-b0df-477d-9064-568a1fd44b6d.webp", "Built in, not an add-on", "Low air keeps corners and fine engraving clean. High air clears the cut. The switch follows the job your software sends.")]),
+            dict(size="top", claim="Autofocus + red dot", title="Set it down and press start.", text="It finds the focus and shows you where the laser will land.",
+                 lead="Place the material, press autofocus, check the red dot, and go.",
+                 facts="Autofocus|Red-dot positioning|Tool-free lens change", image=SHOP + PIC["camera"], video=CLIP + "c/vp/3c358b3af0db43979541e8293ed489ce/3c358b3af0db43979541e8293ed489ce.HD-720p-4.5Mbps-81776550.mp4", sections="one_image_grid_text_ncQRbb"),
+            dict(size="top", claim="1.77 in pass-through", title="Long boards slide right through.", text="Doors front and back, so the bed doesn't limit the length.",
+                 lead="Feed a long board through the front and out the back, and work it section by section.",
+                 facts="1.77 in (45 mm) high opening|Front and rear doors|Longer than the bed", image=SHOP + PIC["through"], sections="", items=[
+                     (PIC["through"], "Longer than the bed? Feed it through", "The pass-through takes stock up to 1.77 in (45 mm) thick, so signs, planks and long panels go through in sections.")]),
+            dict(title="Thicker and heavier pieces", group=MP, text="The bed travels %s and lifts up to %s." % (z.split(" (")[0], load.split(" (")[0]),
+                 lead="Boxes, slabs and stacked parts fit under the head.",
+                 facts="%s of bed travel|Lifts up to %s|Ball-screw lift" % (z, load), image=SHOP + PIC["screw"], sections="", items=[
+                     (PIC["screw"], "A lift that repeats", "A ball screw moves the bed and repeats to ±0.01 mm, so the focal height stays the same from piece to piece."),
+                     ("icon:weight", "Heavy stock", "The bed lifts up to %s." % load)]),
+            dict(title="Mark metal with one add-on", group=MP, text="An optional infrared module marks aluminum, brass, copper and more.",
+                 lead="CO₂ light can't mark bare metal. The infrared module can, on the same machine.",
+                 facts="3W or 5W module|Aluminum, brass, copper|Sold separately", image=SHOP + PIC["ir"], sections="", items=[
+                     (PIC["ir"], "Plug it in when you need it", "The 3W and 5W infrared modules are sold separately. They mount beside the CO₂ head and run from LightBurn.")]),
+            dict(title="Run jobs from the touchscreen", group=EU, text="A flush panel that shrugs off dust and bumps.",
+                 lead="Preview the file, adjust it and start the job at the machine.",
+                 facts="GT5c touch panel|1 GB of memory|Wi-Fi", image=SHOP + PIC["screen"], sections="", items=[
+                     (PIC["screen"], "Built for a working shop", "The GT5c panel sits flush with the case, so dust and knocks do less harm."),
+                     ("icon:wifi", "Send jobs without a cable", "Transfer files over Wi-Fi. The panel has 1 GB of memory.")]),
+            dict(title="See the bed before you cut", group=EU, text="A 16 MP camera shows the material where it lies.",
+                 lead="Place the design on the picture of your bed instead of measuring from the edge.",
+                 facts="16 MP camera|Preview and align|Good for odd shapes", image_asset="os26-hydra-camera.webp", sections="", items=[
+                     ("os26-hydra-camera.webp", "Line it up on screen", "Preview the job over the real material, move the design, and use up scraps you'd otherwise throw away.")]),
+            dict(SOFTWARE, text="LightBurn and RDWorks both run it, on Windows and macOS.", lead="Keep the software and the files you already have.", facts="LightBurn|RDWorks|Windows and macOS",
+                 image=SHOP + "Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp", items=[("Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp", "Open the files you have", "It works with any program that exports AI, PDF, DXF, SVG, PLT, BMP, JPG, PNG or TIFF: CorelDRAW, Photoshop, AutoCAD, Inkscape.")]),
+            dict(title="Steady at full speed", group=SR, text="An aluminum gantry and synchronized belts keep the motion smooth.",
+                 lead="Less shake means the last piece of the run looks like the first.",
+                 facts="Aerospace-grade aluminum|Tested for vibration|Synchronized belts", image=SHOP + PIC["belt"], sections="", items=[
+                     (PIC["belt"], "The bed moves as one", "Synchronized belts take the slack out of the lift, so the bed stays even as it moves."),
+                     ("icon:tested", "A gantry that doesn't flex", "It is extruded in one piece from aerospace-grade aluminum and tested for noise, vibration and harshness.")]),
+            dict(title="Built and tested one by one", group=SR, text="Every Cobra is assembled and tested before it ships.",
+                 lead="See the floor where your machine is put together.",
+                 facts="Assembled in our factory|Tested before shipping|U.S.-based support", image=SHOP + "1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png", sections="", items=[
+                     ("1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png", "Checked before it leaves", "Each unit is put together and run through its tests at our factory."),
+                     ("lQLPJxhQbiN4_SnNA8DNCWCwm-i4f9JrNxYJpKyBaZhEAA_2400_960.webp", "People who pick up the phone", "From setup and training to repairs, you talk to a real team. On-site service is offered across the U.S.")]),
+            dict(title="Room for full-size work", group=SS, text="A %s bed in a %s body." % (bed, size),
+                 lead="Run big sheets, or fill the bed with small parts and let it work.",
+                 facts="%s work area|%s overall|%s" % (bed, size, weight), image_asset="os26-front-cobra-%d-front.webp" % n, sections="", items=[
+                     ("os26-front-cobra-%d-front.webp" % n, "Measure the doorway first", "The machine is %s (%s) and weighs %s. Check the door, the floor and the turning space." % (size, sizemm, weight))]),
+            dict(title="Know what it needs", group=SS, text="A water chiller, a way to vent, and a regular 110V outlet.",
+                 lead="Three things to plan before it arrives: cooling, exhaust and power.",
+                 facts="Chiller: sold separately|Exhaust fan: optional|110V, %s" % amps, image_asset="os26-cobra-chiller.webp", sections="", items=[
+                     ("os26-cobra-chiller.webp", "Cooling for the glass tube", "The tube is water-cooled, so the machine needs a chiller. The OneLaser chiller fits Cobra and is sold separately."),
+                     ("icon:air", "Somewhere for the smoke", "Vent outdoors with an exhaust fan, or use a fume extractor indoors. Neither is included."),
+                     ("icon:plug", "Power", "110V at 60 Hz, %s, %s." % (amps, draw))]),
+        ],
+        drop=["product_banner_video_36NxDA", "background_parameters_text_r7mJHw", "one_banner_column_Apqhhb", "one_banner_column_eD6ng8", "one_banner_column_qH4WfW", work, factory, team, "one_list_aH3cYr",
+              "one_banner_column_PWJPUH", "one_banner_column_rVxKja", "one_product_compare_RdANTQ", "one_faq_AxCJek", ask, "slide_introduction_imgs_ebghG7"],
+        off=[],
+        flow=["product_list_nav_QWVpUW", "main", "sticky_tab_nav_os26", "one_grid_video_images_VzAijb", "one_custom_text_img_9rfBXF", "os26_highlights", "os26_more", spot, "one_grid_video_images_T8k4Vd",
+              "product_specs_accordion_os26", "one_combination_blocks_os26", judge],
+        popup_only=judge, zoom="",
+        videos={spot: (films("UxN-bVOpAKg", "F1ZJvoeANgk", "fdmr7l_crhI"), "A long-time laser user's review, the product tour and a patch test. All three show the Cobra 10.")},
+        titles={spot: "See Cobra put to the test."}, anchors={spot: "Reviews"},
+        trust=("one_combination_blocks_os26", "cobra"), specs="product_specs_accordion_os26", nav=NAV, plain=[], button=("Download Brochure", BROCHURE["cobra"]),
+        spec_table=[
+            ("Laser source", [("Glass CO₂ tube", watts), ("Cooling", "Water"), ("Water chiller", "Required, sold separately"), ("Infrared module", "Optional, 3W or 5W")]),
+            ("Performance", [("Engraving speed", "Up to 1,200 mm/s"), ("Acceleration", "2G"), ("Vector speed", "Up to 1,500 mm/s"), ("Resolution", "Up to 1,000 DPI"), ("Positioning accuracy", "±0.02 mm"), ("Smallest letter", "0.04 × 0.04 in (1 × 1 mm)"), ("Motors", "Hybrid stepper")]),
+            ("Workspace", [("Work area", "%s (%s)" % (bed, mm)), ("Bed travel", z), ("Pass-through", "1.77 in (45 mm)"), ("Max workpiece weight", load)]),
+            ("Control & software", [("Control panel", "GT5c touchscreen"), ("Software", "LightBurn / RDWorks"), ("Operating systems", "Windows / macOS"), ("Connectivity", "Wi-Fi"), ("Memory", "1 GB"), ("Camera", "16 MP"), ("Autofocus", "Included"), ("Positioning", "Red dot")]),
+            ("Machine & electrical", [("Machine size", "%s (%s)" % (size, sizemm)), ("Machine weight", weight), ("Voltage / frequency", "110V, 60 Hz"), ("Current", amps), ("Rated power draw", draw)]),
+            ("Air & exhaust", [("Air assist", "Smart Dual Air-Assist, built in"), ("Exhaust fan", "Optional")]),
+        ],
+        tiles=tiles("cobra", (BROCHURE["cobra"], "Download Brochure")),
+        bullets=bullets(("%s glass tube" % watts, "engraves and cuts wood, acrylic and leather."), ("True speed 1,200 mm/s, 2G", "DSP path planning."),
+                        ("Smart setup", "autofocus · 16 MP camera · red dot · auto air."), ("Work area", "%s bed · 1.77 in pass-through." % bed)),
+    )
+
+
+PAGES = {
+    "product.xrf-model.json": xrf(False),
+    "product.demo-host-detail.json": xrf(True),
+    "product.vertigo-new-202610126.json": VERTIGO,
+    "product.hydra-9-new.json": hydra1(9),
+    "product.hydra-16-new.json": hydra1(16),
+    "product.xt-model.json": None,  # left as it was (the user, 12-21: "XT 可以不要改了")
+    "product.cobra8.json": cobra(8),
+    "product.cobra-2.json": cobra(10),
+    "product.cobra14.json": cobra(14),
+}

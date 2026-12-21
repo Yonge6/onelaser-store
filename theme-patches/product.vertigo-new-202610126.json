@@ -9,48 +9,6 @@
  */
 {
   "sections": {
-    "product_list_nav_3ibRmK": {
-      "type": "product-list-nav",
-      "blocks": {
-        "product_CRiWMU": {
-          "type": "product",
-          "settings": {
-            "product_item": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"
-          }
-        },
-        "product_aJiUzf": {
-          "type": "product",
-          "settings": {
-            "product_item": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"
-          }
-        },
-        "product_tABEUL": {
-          "type": "product",
-          "settings": {
-            "product_item": "hydra-13-gen-2-70w-rf-co2-dual-laser-machine"
-          }
-        },
-        "product_WqrFrL": {
-          "type": "product",
-          "settings": {
-            "product_item": "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"
-          }
-        }
-      },
-      "block_order": [
-        "product_CRiWMU",
-        "product_aJiUzf",
-        "product_tABEUL",
-        "product_WqrFrL"
-      ],
-      "disabled": true,
-      "name": "Product List Nav",
-      "settings": {
-        "show_btn": true,
-        "btn_text": "Request Quote",
-        "btn_url": "shopify://pages/sales-consultation"
-      }
-    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -320,18 +278,11 @@
             "target_id": "Highlights"
           }
         },
-        "tab_Materials": {
+        "tab_Morefeatures": {
           "type": "tab",
           "settings": {
-            "title": "Materials",
-            "target_id": "Materials"
-          }
-        },
-        "tab_Specs": {
-          "type": "tab",
-          "settings": {
-            "title": "Specs",
-            "target_id": "Specs"
+            "title": "Features",
+            "target_id": "More-features"
           }
         },
         "tab_Reviews": {
@@ -339,6 +290,13 @@
           "settings": {
             "title": "Reviews",
             "target_id": "Reviews"
+          }
+        },
+        "tab_Specs": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
           }
         },
         "tab_FAQS": {
@@ -351,9 +309,9 @@
       },
       "block_order": [
         "tab_Highlights",
-        "tab_Materials",
-        "tab_Specs",
+        "tab_Morefeatures",
         "tab_Reviews",
+        "tab_Specs",
         "tab_FAQS"
       ],
       "name": "Sticky Tab Nav",
@@ -397,6 +355,1145 @@
         "block_color_descript": "",
         "show_slide": false,
         "show_suspension": false
+      }
+    },
+    "one_grid_video_images_VMXcfX": {
+      "type": "One-grid-video-images",
+      "name": "One-grid-video-images",
+      "settings": {
+        "section_id": "Features",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "image": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
+        "image_phone": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
+        "section_width": "overall-width",
+        "max_width": 1280,
+        "padding_top": 0,
+        "padding_bottm": 0,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_phone": 30,
+        "padding_bottm_phone": 0,
+        "padding_left_phone": 0,
+        "padding_right_phone": 0,
+        "pc_quantity": 2,
+        "mobile_quantity": 2,
+        "section_background": "",
+        "subcolor_heading": "",
+        "color_heading": "",
+        "color_heading_bold": "",
+        "color_descript": "",
+        "block_color_heading": "",
+        "block_color_descript": "",
+        "show_slide": false,
+        "show_suspension": false
+      }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Built-in rotary",
+            "title": "Load a tumbler. Press start.",
+            "text": "The cup stands upright and centers itself. No rotary to unpack, level or line up.",
+            "lead": "The rotary is part of the machine, so changing from one cup to the next is quick.",
+            "facts": "Built-in Grip2 rotary|Self-centering jaws|Stands upright",
+            "image_asset": "os26-hero-still-vertigo-work.webp",
+            "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4",
+            "sections": "product_comparison_table_pLLd6f",
+            "items": "vertigo-vertical-comparison-user-20261020.webp | Skip the rotary setup | Our side-by-side: the same style of tumbler on VertiGo and on a flatbed with a rotary. | wide\nvertigo-vertical-rotary-animated-20261020.webp | Round, tapered, wide | The jaws grip and center the piece. Short and extended jaws come with the machine.\nvertigo-vertical-motion-animated-20261020.webp | Gravity works for you | Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.",
+            "proof": "If you sell tumblers, watch this first",
+            "proof_by": "Make or Break Shop",
+            "proof_video": "G9fXsZAbUXs"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Sell where customers are",
+            "title": "Engrave while your customer waits.",
+            "text": "On a counter, at a market or at an event: names go on while people watch.",
+            "lead": "A small footprint and no chiller make it easier to work in front of customers.",
+            "facts": "No water chiller|Counter-size body|141 lb: plan how to move it",
+            "image_asset": "os26-home-product-vertigo-scene.webp",
+            "sections": "",
+            "items": "vertigo-market-supplied-20261021.webp | Take it to the market | Bring personalized drinkware to markets, shows and live events. Plan a sturdy table, power and a way to vent or filter the smoke.\nicon:weight | Know the weight | It weighs 141 lb (64 kg). Lift it with two people or a cart, and set it on a surface rated for the load.",
+            "proof": "Makers try VertiGo at a trade show",
+            "proof_by": "LensDigital",
+            "proof_video": "CwMCGw1aPTA"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "800 mm/s · 3G",
+            "title": "Keep up with bulk orders.",
+            "text": "Corporate runs, team cups and restocks, one after another.",
+            "lead": "A quick RF source and up to 800 mm/s keep each cup short, so batches keep moving.",
+            "facts": "Up to 800 mm/s|3G acceleration|38W RF source",
+            "image_asset": "os26-home-project-vertigo-corporate-tumbler-batch.webp",
+            "sections": "",
+            "items": "vertigo-rf-speed-comparison-20261021.webp | Fast, with the detail kept | The RF source switches on and off quickly, so fine lines hold at higher speed. Match speed and power to your coating and artwork. | wide",
+            "proof": "20 tumblers against the clock",
+            "proof_by": "LensDigital",
+            "proof_video": "wlpuuP4DtHU"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/home-project-vertigo-mountain-rambler.webp",
+            "size": "core",
+            "claim": "Up to 1,000 DPI",
+            "title": "Logos and names stay crisp.",
+            "text": "Fine lines hold their shape on curved, coated metal.",
+            "lead": "Small type, thin lines and full wraps come out clean on compatible coatings.",
+            "facts": "Up to 1,000 DPI|≤ 0.01 mm positioning|3× beam expander",
+            "sections": "",
+            "items": "vertigo-rf-precision-original-axis-v2-20261020.webp | Artwork with real shading | The 38W RF beam carries photos and line art onto curved surfaces. Test your coating and settings on a sample first.",
+            "proof": "Full wraps on tapered tumblers",
+            "proof_by": "LensDigital",
+            "proof_video": "tyvjqkY0ZF8"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Air-cooled RF tube",
+            "title": "No chiller. No water.",
+            "text": "Nothing to fill, drain or freeze, and one less box to carry.",
+            "lead": "The RF metal tube is cooled by air, so there is no water system to look after.",
+            "facts": "38W RF metal tube|Cooled by air|Nothing to fill or drain",
+            "image_asset": "os26-hydra-tile-tube.webp",
+            "sections": "",
+            "items": "vertigo-product-film-designed-20261028.webp | One box on the counter | Air cooling means no leaks and nothing to freeze in a van or a cold shop.\nicon:air | Keep the airflow clear | Leave space around the vents and clean the optics as the manual says, and it keeps going cup after cup.",
+            "proof": "Engraving glass on VertiGo",
+            "proof_by": "LensDigital",
+            "proof_video": "j4eXCvOsSkg"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "heading": "Why drinkware shops pick VertiGo.",
+        "text": "Five things that matter when most of your orders are round.",
+        "popup_only": ""
+      }
+    },
+    "os26_more": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/home-project-vertigo-wildflower-handled-tumbler.webp",
+            "title": "See what you could sell",
+            "group": "Materials and projects",
+            "text": "Drinkware, gifts and events, with sample price and margin estimates.",
+            "lead": "See what you can make from each material, plus product ideas with sample price and margin estimates.",
+            "facts": "Coated metal, glass, wood & more|Product ideas by category|A sample price for every idea",
+            "sections": "one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-mixed-range-editorial-v3.webp",
+            "title": "Pens to pet bowls",
+            "group": "Materials and projects",
+            "text": "Holds round pieces from 0.62 in up to 9.05 in across.",
+            "lead": "From slim cylinders to wide bowls, on one machine.",
+            "facts": "0.62–9.05 in across|Autofocus from 3.5 in|11.81 in of travel",
+            "sections": "",
+            "items": "vertigo-mixed-range-editorial-v3.webp | Cups, bottles, mugs and more | It takes pieces from 0.62 to 9.05 in (16–230 mm) across. Check the height, the handle and how it clamps before a big order.\nicon:ruler | Tall wraps | The laser travels 11.81 in (300 mm) up and down, enough for the full height of most tumblers."
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-setup-supplied-20261021_4b46037c-e452-487b-a5f4-d451faaa62b8.webp",
+            "title": "Run it from the touchscreen",
+            "group": "Ease of use",
+            "text": "Move the machine, change settings and read alerts on one screen.",
+            "lead": "The screen shows the job the way the machine stands: upright. New staff get it quickly.",
+            "facts": "Full touchscreen|Live status and alerts|Wi-Fi, USB or Ethernet",
+            "sections": "",
+            "items": "vertigo-setup-supplied-20261021_4b46037c-e452-487b-a5f4-d451faaa62b8.webp | Made for upright work | Controls follow the vertical axis, so up on the screen is up on the cup. Status, alarms and faults show on the same screen.\nicon:power | Power outage? Pick up where you stopped | When the power comes back, VertiGo goes on with the job it was on.\nicon:light | See what it's doing | Lights inside the chamber let you and your customer watch the engraving."
+          }
+        },
+        "card_9": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-workflow-positioning-animated-20261021.webp",
+            "title": "Focus and aim, no guessing",
+            "group": "Ease of use",
+            "text": "Autofocus finds the distance. A red light shows where the design goes.",
+            "lead": "Fewer test cups and fewer crooked logos.",
+            "facts": "Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in",
+            "sections": "",
+            "items": "vertigo-workflow-positioning-animated-20261021.webp | See it before you burn it | Autofocus sets the distance and the red light marks the spot. Check it, then press start."
+          }
+        },
+        "card_10": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "title": "Keep the software you know",
+            "group": "Ease of use",
+            "text": "LightBurn, MakerBoost or RDWorks: keep the one you know.",
+            "lead": "Keep the software you know, or let MakerBoost AI suggest the settings.",
+            "facts": "LightBurn|RDWorks|MakerBoost",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. It takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your VertiGo."
+          }
+        },
+        "card_11": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-enclosure-abstract-20261021.webp",
+            "title": "Open the door and it stops",
+            "group": "Safety and reliability",
+            "text": "A Class 1 enclosure with a door sensor and an emergency stop.",
+            "lead": "The door has to be shut before the laser fires.",
+            "facts": "Class 1 enclosure|Door sensor|Emergency stop",
+            "sections": "",
+            "items": "vertigo-enclosure-abstract-20261021.webp | It won't fire with the door open | A sensor holds the laser off until the door is shut. An emergency stop is within reach.\nicon:air | Smoke pulled out | Extraction is built in and a 4 in hose is included. Vent it outdoors or connect a filter."
+          }
+        },
+        "card_12": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-lens-abstract-20261021.webp",
+            "title": "Easy to keep clean",
+            "group": "Safety and reliability",
+            "text": "The lens slides out for cleaning, and dust stays off the electronics.",
+            "lead": "A clean lens keeps the engraving sharp. Here it takes a moment.",
+            "facts": "Slide-out lens|Separate electronics bay|Quick to clean",
+            "sections": "",
+            "items": "vertigo-lens-abstract-20261021.webp | The lens slides out | Turn the machine off, slide the holder out, clean or change the lens, and slide it back.\nvertigo-isolation-abstract-20261021.webp | Electronics kept separate | The electronics sit in their own compartment, away from the work area."
+          }
+        },
+        "card_13": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-workflow-ready-animated-20261021.webp",
+            "title": "Ready in about 15 minutes",
+            "group": "Size and setup",
+            "text": "It arrives 99% assembled. Unpack, connect, load a cup.",
+            "lead": "Most of the work is done before it reaches you.",
+            "facts": "99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included",
+            "sections": "",
+            "items": "vertigo-workflow-ready-animated-20261021.webp | Out of the box and working | Check your power, venting, clamping and focus, then run a first cup.\nicon:box | What comes in the box | Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive."
+          }
+        },
+        "card_14": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/vertigo-footprint-checkout-side-20261022.webp",
+            "title": "Takes up little counter space",
+            "group": "Size and setup",
+            "text": "24.8 × 21.65 in on the counter and 27.95 in tall.",
+            "lead": "About as wide as a microwave, and sized for a shop counter.",
+            "facts": "24.8 × 21.65 in base|27.95 in tall|115V or 220V version",
+            "sections": "",
+            "items": "vertigo-footprint-checkout-side-20261022.webp | Measure the spot first | The base is 24.8 × 21.65 in (630 × 550 mm) and the machine 27.95 in (710 mm) tall. Leave room for the hose and the door. | wide"
+          }
+        }
+      },
+      "block_order": [
+        "card_6",
+        "card_7",
+        "card_8",
+        "card_9",
+        "card_10",
+        "card_11",
+        "card_12",
+        "card_13",
+        "card_14"
+      ],
+      "settings": {
+        "heading": "More VertiGo features.",
+        "text": "",
+        "popup_only": "",
+        "anchor": "More-features"
+      }
+    },
+    "slide_introduction_imgs_mig8DG": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=G9fXsZAbUXs",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-G9fXsZAbUXs.jpg",
+            "subtitle": "VERTIGO · REVIEW",
+            "content": "<p>If you sell tumblers, watch this first</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=wlpuuP4DtHU",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-wlpuuP4DtHU.jpg",
+            "subtitle": "VERTIGO · BATCH TEST",
+            "content": "<p>20 tumblers against the clock</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=tyvjqkY0ZF8",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-tyvjqkY0ZF8.jpg",
+            "subtitle": "VERTIGO · FULL WRAP",
+            "content": "<p>Full wraps on tapered tumblers</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=j4eXCvOsSkg",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-j4eXCvOsSkg.jpg",
+            "subtitle": "VERTIGO · GLASS",
+            "content": "<p>Engraving glass on VertiGo</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=CwMCGw1aPTA",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-CwMCGw1aPTA.jpg",
+            "subtitle": "VERTIGO · TRADE SHOW",
+            "content": "<p>Makers try VertiGo at a trade show</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=RwzgXkNNXC8",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-RwzgXkNNXC8.jpg",
+            "subtitle": "VERTIGO · PITCHER",
+            "content": "<p>A handled pitcher, engraved upright</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Reviews",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "See VertiGo put to the test.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Reviews, a batch test, full wraps and glass.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
+      }
+    },
+    "slide_introduction_imgs_os26s": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=Yhfbj7ujNXQ",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-Yhfbj7ujNXQ.jpg",
+            "subtitle": "VERTIGO · PRODUCT FILM",
+            "content": "<p>Meet VertiGo in motion</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=1WOh36-VBWs",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-1WOh36-VBWs.jpg",
+            "subtitle": "VERTIGO · UNBOXING",
+            "content": "<p>Unboxing the VertiGo</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Maker Studio",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=qAn4HhGjRDs",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-qAn4HhGjRDs.jpg",
+            "subtitle": "VERTIGO · SETUP",
+            "content": "<p>The complete setup guide</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=PUctcoaOtiA",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-PUctcoaOtiA.jpg",
+            "subtitle": "VERTIGO · HOW-TO",
+            "content": "<p>3 things a vertical laser can do</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=4HJYrNMQaj4",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-4HJYrNMQaj4.jpg",
+            "subtitle": "VERTIGO · HOW-TO",
+            "content": "<p>Prepare artwork for dark tumblers</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=GvKcqmfL5Ls",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-GvKcqmfL5Ls.jpg",
+            "subtitle": "VERTIGO · SHOW VISIT",
+            "content": "<p>A visitor's look at VertiGo</p>",
+            "head_title": "",
+            "description": "",
+            "author": "ned032002",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "How-to",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "Get to know VertiGo.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Set it up, prepare the artwork and get more out of an upright laser.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
+      }
+    },
+    "product_specs_accordion_qmjcgg": {
+      "type": "Product-specs-accordion",
+      "blocks": {
+        "group_pc4pJD": {
+          "type": "group",
+          "settings": {
+            "group_title": "Machine"
+          }
+        },
+        "row_MCmcVh": {
+          "type": "row",
+          "settings": {
+            "label": "Machine size",
+            "value": "24.8 × 21.65 × 27.95 in",
+            "value_note": "630 × 550 × 710 mm"
+          }
+        },
+        "row_Caf746": {
+          "type": "row",
+          "settings": {
+            "label": "Machine weight",
+            "value": "141.1 lb",
+            "value_note": "64 kg"
+          }
+        },
+        "row_FHawcU": {
+          "type": "row",
+          "settings": {
+            "label": "Vertical travel",
+            "value": "11.81 in (300 mm)",
+            "value_note": "X-axis travel"
+          }
+        },
+        "group_G6mbhK": {
+          "type": "group",
+          "settings": {
+            "group_title": "Laser & Performance"
+          }
+        },
+        "row_a6dBqh": {
+          "type": "row",
+          "settings": {
+            "label": "Laser source",
+            "value": "38W CO₂ RF metal tube",
+            "value_note": ""
+          }
+        },
+        "row_H4ggVF": {
+          "type": "row",
+          "settings": {
+            "label": "Cooling",
+            "value": "Air cooling",
+            "value_note": ""
+          }
+        },
+        "row_Ut8bTt": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum speed",
+            "value": "800 mm/s",
+            "value_note": ""
+          }
+        },
+        "row_kaMy8q": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum acceleration",
+            "value": "3G",
+            "value_note": ""
+          }
+        },
+        "row_YhqQC7": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning accuracy",
+            "value": "≤0.01 mm",
+            "value_note": ""
+          }
+        },
+        "row_yPhyJy": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum scanning precision",
+            "value": "1,000 DPI",
+            "value_note": ""
+          }
+        },
+        "group_RnE4FM": {
+          "type": "group",
+          "settings": {
+            "group_title": "Object Range"
+          }
+        },
+        "row_XKBwYm": {
+          "type": "row",
+          "settings": {
+            "label": "Autofocus diameter",
+            "value": "3.5–9.05 in",
+            "value_note": "89–230 mm"
+          }
+        },
+        "row_epDGQ7": {
+          "type": "row",
+          "settings": {
+            "label": "Manual-focus diameter",
+            "value": "0.62–9.05 in",
+            "value_note": "16–230 mm"
+          }
+        },
+        "group_8Fy8Yx": {
+          "type": "group",
+          "settings": {
+            "group_title": "Control & Optics"
+          }
+        },
+        "row_Mf7kVU": {
+          "type": "row",
+          "settings": {
+            "label": "Software",
+            "value": "LightBurn / RDWorks / MakerBoost",
+            "value_note": ""
+          }
+        },
+        "row_J3RXWY": {
+          "type": "row",
+          "settings": {
+            "label": "Connections",
+            "value": "USB / Ethernet / Wi-Fi",
+            "value_note": ""
+          }
+        },
+        "row_6ci8nE": {
+          "type": "row",
+          "settings": {
+            "label": "Beam expander",
+            "value": "3×",
+            "value_note": ""
+          }
+        },
+        "row_wGGNc8": {
+          "type": "row",
+          "settings": {
+            "label": "Focal lens",
+            "value": "2.5 in",
+            "value_note": ""
+          }
+        },
+        "row_dKaQA4": {
+          "type": "row",
+          "settings": {
+            "label": "Lens / mirror diameter",
+            "value": "20 mm / 25 mm",
+            "value_note": ""
+          }
+        },
+        "group_h4RdmA": {
+          "type": "group",
+          "settings": {
+            "group_title": "Electrical & Support"
+          }
+        },
+        "row_Kjpxic": {
+          "type": "row",
+          "settings": {
+            "label": "Electrical input",
+            "value": "Factory-configured 115V or 220V, 50/60Hz",
+            "value_note": "Single phase; confirm the supplied version and outlet requirements with OneLaser"
+          }
+        },
+        "row_VJGATa": {
+          "type": "row",
+          "settings": {
+            "label": "Power consumption",
+            "value": "706.2W at 115V / 660.5W at 220V",
+            "value_note": ""
+          }
+        },
+        "row_VfhMir": {
+          "type": "row",
+          "settings": {
+            "label": "Limited warranty",
+            "value": "1-year mechanical & electrical warranty",
+            "value_note": "Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions."
+          }
+        },
+        "row_LUfjJJ": {
+          "type": "row",
+          "settings": {
+            "label": "Returns",
+            "value": "30-Day Returns",
+            "value_note": "Non-defect returns: 25% restocking fee; shipping both ways is not refunded."
+          }
+        },
+        "row_xC9knC": {
+          "type": "row",
+          "settings": {
+            "label": "Support",
+            "value": "OneLaser knowledge base and U.S. support",
+            "value_note": ""
+          }
+        },
+        "group_8wXzaF": {
+          "type": "group",
+          "settings": {
+            "group_title": "Included Items"
+          }
+        },
+        "row_ghNEJX": {
+          "type": "row",
+          "settings": {
+            "label": "Cables",
+            "value": "Power cable / USB cable",
+            "value_note": ""
+          }
+        },
+        "row_jDARww": {
+          "type": "row",
+          "settings": {
+            "label": "Exhaust",
+            "value": "4-inch exhaust hose",
+            "value_note": ""
+          }
+        },
+        "row_cfNzCJ": {
+          "type": "row",
+          "settings": {
+            "label": "Tools",
+            "value": "2.5 mm and 4 mm hex keys",
+            "value_note": ""
+          }
+        },
+        "row_6LLdec": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary jaws",
+            "value": "Short and extended chuck jaws",
+            "value_note": ""
+          }
+        },
+        "row_nHhhYq": {
+          "type": "row",
+          "settings": {
+            "label": "Other",
+            "value": "USB drive / labels / stickers",
+            "value_note": "Confirm final bundle contents at checkout"
+          }
+        }
+      },
+      "block_order": [
+        "group_pc4pJD",
+        "row_MCmcVh",
+        "row_Caf746",
+        "row_FHawcU",
+        "group_G6mbhK",
+        "row_a6dBqh",
+        "row_H4ggVF",
+        "row_Ut8bTt",
+        "row_kaMy8q",
+        "row_YhqQC7",
+        "row_yPhyJy",
+        "group_RnE4FM",
+        "row_XKBwYm",
+        "row_epDGQ7",
+        "group_8Fy8Yx",
+        "row_Mf7kVU",
+        "row_J3RXWY",
+        "row_6ci8nE",
+        "row_wGGNc8",
+        "row_dKaQA4",
+        "group_h4RdmA",
+        "row_Kjpxic",
+        "row_VJGATa",
+        "row_VfhMir",
+        "row_LUfjJJ",
+        "row_xC9knC",
+        "group_8wXzaF",
+        "row_ghNEJX",
+        "row_jDARww",
+        "row_cfNzCJ",
+        "row_6LLdec",
+        "row_nHhhYq"
+      ],
+      "name": "Product-specs-accordion",
+      "settings": {
+        "section_id": "Specs",
+        "open_first": true,
+        "subheading": "",
+        "heading": "Specifications.",
+        "description": "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery.",
+        "btn_text": "Download Brochure",
+        "btn_link": "https://webforms.pipedrive.com/f/5VQR6oOIZ6goTJtwTii3KZPJG6eHEYr0E7L2ZBhbMm4wNOTybhP65aH7zL8J6pcA95",
+        "btn_file": "",
+        "open_new_tab": true,
+        "bg_color": "#ffffff",
+        "accent_color": "#e7310e",
+        "text_color": "#000000",
+        "muted_text_color": "#666666",
+        "border_color": "#d2d2d7",
+        "light_border_color": "#eeeeea",
+        "btn_bg_color": "#e7310e",
+        "btn_text_color": "#ffffff",
+        "subheading_size_pc": 12,
+        "heading_size_pc": 48,
+        "desc_size_pc": 16,
+        "btn_size_pc": 14,
+        "group_title_size_pc": 18,
+        "item_text_size_pc": 12,
+        "subheading_size_m": 12,
+        "heading_size_m": 32,
+        "desc_size_m": 14,
+        "btn_size_m": 13,
+        "group_title_size_m": 18,
+        "item_text_size_m": 12,
+        "max_width": 1280,
+        "btn_border_radius": 24,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 40,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 20
+      }
+    },
+    "one_combination_blocks_JLgdhA": {
+      "type": "one-combination-blocks",
+      "blocks": {
+        "trade_up_card_N7J7WD": {
+          "type": "trade_up_card",
+          "settings": {
+            "margin_top": 20,
+            "width_pc": 100,
+            "card_padding_pc": 36,
+            "card_padding_m": 24,
+            "subheading": "TRADE UP TO VertiGo",
+            "heading": "Have an old laser? Explore a VertiGo upgrade.",
+            "description": "Tell OneLaser what you own today and confirm current eligibility and offers for your chosen VertiGo configuration.",
+            "button_text": "Check my trade-up value",
+            "button_link": "https://www.1laser.com/pages/trade-up?utm_source=xrf-gen2-listing&utm_medium=product-page&utm_campaign=xrf-gen2-trade-up",
+            "show_arrow": true,
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "subheading_color": "#e7310e",
+            "heading_color": "#000000",
+            "desc_color": "#777777",
+            "btn_bg_color": "#e7310e",
+            "btn_text_color": "#ffffff"
+          },
+          "disabled": true
+        },
+        "feature_card_4mfF9r": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "correct",
+            "number_text": "01",
+            "title": "30-Day Returns.",
+            "description": "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_3iXNeG": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "safety",
+            "number_text": "02",
+            "title": "1-Year Limited Warranty.",
+            "description": "Mechanical and electrical: 1 year. Laser source: 6 months. Lens and mirror: 1 month.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_DzHgif": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 100,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "star",
+            "number_text": "03",
+            "title": "One Support. Real engineers. Real experience.",
+            "description": "Talk to U.S.-based engineers who have built, tuned and repaired these machines.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        }
+      },
+      "block_order": [
+        "trade_up_card_N7J7WD",
+        "feature_card_4mfF9r",
+        "feature_card_3iXNeG",
+        "feature_card_DzHgif"
+      ],
+      "name": "One Combination Blocks",
+      "settings": {
+        "section_id": "FAQS",
+        "heading": "",
+        "subheading": "",
+        "header_align": "left",
+        "bg_color": "#f4f4f4",
+        "main_title_color": "#000000",
+        "main_sub_color": "#666666",
+        "gap_pc": 20,
+        "gap_m": 16,
+        "card_border_radius": 20,
+        "max_width": 1280,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 20,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 12
+      }
+    },
+    "product_feature_faq_EewpQy": {
+      "type": "product-feature-faq",
+      "blocks": {
+        "faq_item_jpxK9t": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What warranty and return coverage does VertiGo include?",
+            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions. <a href=\"/pages/warranty-policy\">Read the Warranty Policy.</a></p><p>Returns and refunds are governed separately by our <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
+          }
+        },
+        "faq_item_4HVWe6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Do I need a separate rotary attachment?",
+            "answer": "<p>No. VertiGo's Grip2 rotary is integrated and factory-aligned for compatible cylindrical products.</p>"
+          }
+        },
+        "faq_item_RWbJRY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What object diameters can VertiGo focus on?",
+            "answer": "<p>Autofocus covers 89–230 mm; manual focus covers 16–230 mm. Confirm object height, unusual shapes, clamping and handle clearance with OneLaser before ordering.</p>"
+          }
+        },
+        "faq_item_jrgycK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does VertiGo need a water chiller?",
+            "answer": "<p>No. The 38W RF metal tube uses air cooling.</p>"
+          }
+        },
+        "faq_item_8HCCdJ": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which software and connections are supported?",
+            "answer": "<p>The published specification lists LightBurn, RDWorks and MakerBoost, with USB, Ethernet and Wi-Fi connectivity.</p>"
+          }
+        },
+        "faq_item_xPmqfr": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can it engrave bare metal directly?",
+            "answer": "<p>VertiGo is a CO₂ RF system. Use powder-coated, anodized, coated or otherwise laser-compatible surfaces; confirm the material and marking method before production.</p>"
+          }
+        },
+        "faq_item_RWmTPU": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is VertiGo available now?",
+            "answer": "<p>Availability and preorder options are handled on OneLaser’s official product page. Confirm the current ordering status, freight and delivery estimate with sales before payment; delivery estimates are not guarantees.</p>"
+          }
+        },
+        "faq_item_Ge8DdJ": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What comes in the box?",
+            "answer": "<p>The listed bundle includes a power cable, USB cable, 4-inch exhaust hose, 2.5 mm and 4 mm hex keys, short and extended chuck jaws, USB drive, labels and stickers. Confirm final contents with OneLaser before ordering.</p>"
+          }
+        },
+        "faq_item_6HqQVq": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What should I prepare before installation?",
+            "answer": "<p>Confirm the factory-configured 115V or 220V version and suitable single-phase outlet with OneLaser. Plan ventilation, a stable support surface, delivery access and safe handling for the 64 kg machine. Follow the installation and operating instructions.</p>"
+          }
+        },
+        "faq_item_gTdV4x": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which materials should I test first?",
+            "answer": "<p>Test the exact coating, glass composition or wood finish and confirm dimensions and clamping. Ceramic glazes and marking methods vary: ask OneLaser to confirm suitable blanks rather than assuming every glazed mug is compatible.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_jpxK9t",
+        "faq_item_4HVWe6",
+        "faq_item_RWbJRY",
+        "faq_item_jrgycK",
+        "faq_item_8HCCdJ",
+        "faq_item_xPmqfr",
+        "faq_item_RWmTPU",
+        "faq_item_Ge8DdJ",
+        "faq_item_6HqQVq",
+        "faq_item_gTdV4x"
+      ],
+      "name": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#6b6b70",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      }
+    },
+    "product_list_nav_3ibRmK": {
+      "type": "product-list-nav",
+      "blocks": {
+        "product_CRiWMU": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "product_aJiUzf": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "product_tABEUL": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-13-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "product_WqrFrL": {
+          "type": "product",
+          "settings": {
+            "product_item": "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        }
+      },
+      "block_order": [
+        "product_CRiWMU",
+        "product_aJiUzf",
+        "product_tABEUL",
+        "product_WqrFrL"
+      ],
+      "disabled": true,
+      "name": "Product List Nav",
+      "settings": {
+        "show_btn": true,
+        "btn_text": "Request Quote",
+        "btn_url": "shopify://pages/sales-consultation"
       }
     },
     "slide_introduction_imgs_KX7WnE": {
@@ -470,40 +1567,8 @@
         "border_bg": "#dedee3",
         "note_color": "",
         "img_video_radius": "12px"
-      }
-    },
-    "one_grid_video_images_VMXcfX": {
-      "type": "One-grid-video-images",
-      "name": "One-grid-video-images",
-      "settings": {
-        "section_id": "Features",
-        "subtitle": "",
-        "title": "",
-        "description": "",
-        "image": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
-        "image_phone": "shopify://shop_images/vertigo-features-overview-user-20261022.webp",
-        "section_width": "overall-width",
-        "max_width": 1280,
-        "padding_top": 0,
-        "padding_bottm": 0,
-        "padding_left": 0,
-        "padding_right": 0,
-        "padding_top_phone": 30,
-        "padding_bottm_phone": 0,
-        "padding_left_phone": 0,
-        "padding_right_phone": 0,
-        "pc_quantity": 2,
-        "mobile_quantity": 2,
-        "section_background": "",
-        "subcolor_heading": "",
-        "color_heading": "",
-        "color_heading_bold": "",
-        "color_descript": "",
-        "block_color_heading": "",
-        "block_color_descript": "",
-        "show_slide": false,
-        "show_suspension": false
-      }
+      },
+      "disabled": true
     },
     "one_tab_feature_TD6JhT": {
       "type": "one-tab-feature",
@@ -606,7 +1671,8 @@
         "extra_row_gap_pc": 36,
         "extra_row_gap_tablet": 36,
         "extra_row_gap_mobile": 32
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_nim4iB": {
       "type": "product-tech-features",
@@ -716,7 +1782,8 @@
         "title_color": "#000000",
         "show_border_radius": true,
         "show_rf_power_note": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_9KBhhB": {
       "type": "product-tech-features",
@@ -825,7 +1892,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_bdtYNT": {
       "type": "product-tech-features",
@@ -952,7 +2020,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_eAW7zB": {
       "type": "product-tech-features",
@@ -1086,7 +2155,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_MekfAz": {
       "type": "product-tech-features",
@@ -1228,7 +2298,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": false
-      }
+      },
+      "disabled": true
     },
     "product_feature_image_hJGBQa": {
       "type": "product-feature-image",
@@ -1286,7 +2357,8 @@
         "padding_top": 10,
         "padding_bottom": 10,
         "blocks_gap": 20
-      }
+      },
+      "disabled": true
     },
     "one_grid_video_images_prA8hE": {
       "type": "One-grid-video-images",
@@ -1319,7 +2391,8 @@
         "block_color_descript": "",
         "show_slide": false,
         "show_suspension": false
-      }
+      },
+      "disabled": true
     },
     "product_opportunities_KPpEnW": {
       "type": "Product-opportunities",
@@ -1722,329 +2795,6 @@
         "padding_left_m": 16
       }
     },
-    "product_specs_accordion_qmjcgg": {
-      "type": "Product-specs-accordion",
-      "blocks": {
-        "group_pc4pJD": {
-          "type": "group",
-          "settings": {
-            "group_title": "Machine"
-          }
-        },
-        "row_MCmcVh": {
-          "type": "row",
-          "settings": {
-            "label": "Machine size",
-            "value": "24.8 × 21.65 × 27.95 in",
-            "value_note": "630 × 550 × 710 mm"
-          }
-        },
-        "row_Caf746": {
-          "type": "row",
-          "settings": {
-            "label": "Machine weight",
-            "value": "141.1 lb",
-            "value_note": "64 kg"
-          }
-        },
-        "row_FHawcU": {
-          "type": "row",
-          "settings": {
-            "label": "Vertical travel",
-            "value": "11.81 in (300 mm)",
-            "value_note": "X-axis travel"
-          }
-        },
-        "group_G6mbhK": {
-          "type": "group",
-          "settings": {
-            "group_title": "Laser & Performance"
-          }
-        },
-        "row_a6dBqh": {
-          "type": "row",
-          "settings": {
-            "label": "Laser source",
-            "value": "38W CO₂ RF metal tube",
-            "value_note": ""
-          }
-        },
-        "row_H4ggVF": {
-          "type": "row",
-          "settings": {
-            "label": "Cooling",
-            "value": "Air cooling",
-            "value_note": ""
-          }
-        },
-        "row_Ut8bTt": {
-          "type": "row",
-          "settings": {
-            "label": "Maximum speed",
-            "value": "800 mm/s",
-            "value_note": ""
-          }
-        },
-        "row_kaMy8q": {
-          "type": "row",
-          "settings": {
-            "label": "Maximum acceleration",
-            "value": "3G",
-            "value_note": ""
-          }
-        },
-        "row_YhqQC7": {
-          "type": "row",
-          "settings": {
-            "label": "Positioning accuracy",
-            "value": "≤0.01 mm",
-            "value_note": ""
-          }
-        },
-        "row_yPhyJy": {
-          "type": "row",
-          "settings": {
-            "label": "Maximum scanning precision",
-            "value": "1,000 DPI",
-            "value_note": ""
-          }
-        },
-        "group_RnE4FM": {
-          "type": "group",
-          "settings": {
-            "group_title": "Object Range"
-          }
-        },
-        "row_XKBwYm": {
-          "type": "row",
-          "settings": {
-            "label": "Autofocus diameter",
-            "value": "3.5–9.05 in",
-            "value_note": "89–230 mm"
-          }
-        },
-        "row_epDGQ7": {
-          "type": "row",
-          "settings": {
-            "label": "Manual-focus diameter",
-            "value": "0.62–9.05 in",
-            "value_note": "16–230 mm"
-          }
-        },
-        "group_8Fy8Yx": {
-          "type": "group",
-          "settings": {
-            "group_title": "Control & Optics"
-          }
-        },
-        "row_Mf7kVU": {
-          "type": "row",
-          "settings": {
-            "label": "Software",
-            "value": "LightBurn / RDWorks / MakerBoost",
-            "value_note": ""
-          }
-        },
-        "row_J3RXWY": {
-          "type": "row",
-          "settings": {
-            "label": "Connections",
-            "value": "USB / Ethernet / Wi-Fi",
-            "value_note": ""
-          }
-        },
-        "row_6ci8nE": {
-          "type": "row",
-          "settings": {
-            "label": "Beam expander",
-            "value": "3×",
-            "value_note": ""
-          }
-        },
-        "row_wGGNc8": {
-          "type": "row",
-          "settings": {
-            "label": "Focal lens",
-            "value": "2.5 in",
-            "value_note": ""
-          }
-        },
-        "row_dKaQA4": {
-          "type": "row",
-          "settings": {
-            "label": "Lens / mirror diameter",
-            "value": "20 mm / 25 mm",
-            "value_note": ""
-          }
-        },
-        "group_h4RdmA": {
-          "type": "group",
-          "settings": {
-            "group_title": "Electrical & Support"
-          }
-        },
-        "row_Kjpxic": {
-          "type": "row",
-          "settings": {
-            "label": "Electrical input",
-            "value": "Factory-configured 115V or 220V, 50/60Hz",
-            "value_note": "Single phase; confirm the supplied version and outlet requirements with OneLaser"
-          }
-        },
-        "row_VJGATa": {
-          "type": "row",
-          "settings": {
-            "label": "Power consumption",
-            "value": "706.2W at 115V / 660.5W at 220V",
-            "value_note": ""
-          }
-        },
-        "row_VfhMir": {
-          "type": "row",
-          "settings": {
-            "label": "Limited warranty",
-            "value": "1-year mechanical & electrical warranty",
-            "value_note": "Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Starts from order fulfillment; see the Warranty Policy for coverage and exclusions."
-          }
-        },
-        "row_LUfjJJ": {
-          "type": "row",
-          "settings": {
-            "label": "Returns",
-            "value": "30-Day Returns",
-            "value_note": "Non-defect returns: 25% restocking fee; shipping both ways is not refunded."
-          }
-        },
-        "row_xC9knC": {
-          "type": "row",
-          "settings": {
-            "label": "Support",
-            "value": "OneLaser knowledge base and U.S. support",
-            "value_note": ""
-          }
-        },
-        "group_8wXzaF": {
-          "type": "group",
-          "settings": {
-            "group_title": "Included Items"
-          }
-        },
-        "row_ghNEJX": {
-          "type": "row",
-          "settings": {
-            "label": "Cables",
-            "value": "Power cable / USB cable",
-            "value_note": ""
-          }
-        },
-        "row_jDARww": {
-          "type": "row",
-          "settings": {
-            "label": "Exhaust",
-            "value": "4-inch exhaust hose",
-            "value_note": ""
-          }
-        },
-        "row_cfNzCJ": {
-          "type": "row",
-          "settings": {
-            "label": "Tools",
-            "value": "2.5 mm and 4 mm hex keys",
-            "value_note": ""
-          }
-        },
-        "row_6LLdec": {
-          "type": "row",
-          "settings": {
-            "label": "Rotary jaws",
-            "value": "Short and extended chuck jaws",
-            "value_note": ""
-          }
-        },
-        "row_nHhhYq": {
-          "type": "row",
-          "settings": {
-            "label": "Other",
-            "value": "USB drive / labels / stickers",
-            "value_note": "Confirm final bundle contents at checkout"
-          }
-        }
-      },
-      "block_order": [
-        "group_pc4pJD",
-        "row_MCmcVh",
-        "row_Caf746",
-        "row_FHawcU",
-        "group_G6mbhK",
-        "row_a6dBqh",
-        "row_H4ggVF",
-        "row_Ut8bTt",
-        "row_kaMy8q",
-        "row_YhqQC7",
-        "row_yPhyJy",
-        "group_RnE4FM",
-        "row_XKBwYm",
-        "row_epDGQ7",
-        "group_8Fy8Yx",
-        "row_Mf7kVU",
-        "row_J3RXWY",
-        "row_6ci8nE",
-        "row_wGGNc8",
-        "row_dKaQA4",
-        "group_h4RdmA",
-        "row_Kjpxic",
-        "row_VJGATa",
-        "row_VfhMir",
-        "row_LUfjJJ",
-        "row_xC9knC",
-        "group_8wXzaF",
-        "row_ghNEJX",
-        "row_jDARww",
-        "row_cfNzCJ",
-        "row_6LLdec",
-        "row_nHhhYq"
-      ],
-      "name": "Product-specs-accordion",
-      "settings": {
-        "section_id": "Specs",
-        "open_first": true,
-        "subheading": "COMPLETE DETAILS",
-        "heading": "Specifications.",
-        "description": "Core published specifications for the VertiGo platform. Final bundle content and electrical requirements should be confirmed at checkout.",
-        "btn_text": "Download Brochure",
-        "btn_link": "https://webforms.pipedrive.com/f/5VQR6oOIZ6goTJtwTii3KZPJG6eHEYr0E7L2ZBhbMm4wNOTybhP65aH7zL8J6pcA95",
-        "btn_file": "",
-        "open_new_tab": true,
-        "bg_color": "#ffffff",
-        "accent_color": "#e7310e",
-        "text_color": "#000000",
-        "muted_text_color": "#666666",
-        "border_color": "#d2d2d7",
-        "light_border_color": "#eeeeea",
-        "btn_bg_color": "#e7310e",
-        "btn_text_color": "#ffffff",
-        "subheading_size_pc": 12,
-        "heading_size_pc": 48,
-        "desc_size_pc": 16,
-        "btn_size_pc": 14,
-        "group_title_size_pc": 18,
-        "item_text_size_pc": 12,
-        "subheading_size_m": 12,
-        "heading_size_m": 32,
-        "desc_size_m": 14,
-        "btn_size_m": 13,
-        "group_title_size_m": 18,
-        "item_text_size_m": 12,
-        "max_width": 1280,
-        "btn_border_radius": 24,
-        "padding_top_pc": 60,
-        "padding_bottom_pc": 60,
-        "padding_left_pc": 40,
-        "padding_top_m": 30,
-        "padding_bottom_m": 30,
-        "padding_left_m": 20
-      }
-    },
     "product_comparison_table_pLLd6f": {
       "type": "product-comparison-table",
       "blocks": {
@@ -2144,143 +2894,6 @@
         "padding_left_m": 15
       }
     },
-    "slide_introduction_imgs_mig8DG": {
-      "type": "Slide-introduction-imgs",
-      "blocks": {
-        "slide_introduction_imgs_nyRyQW": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=G9fXsZAbUXs",
-            "subtitle": "CREATOR REVIEW",
-            "content": "<p>If You Sell Tumblers, Buy This Laser</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Make or Break Shop",
-            "video_tags": "01 / 06"
-          }
-        },
-        "slide_introduction_imgs_GcHehj": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=1WOh36-VBWs&t=4s",
-            "subtitle": "OWNER UNBOXING",
-            "content": "<p>Unboxing the VertiGo</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Maker Studio",
-            "video_tags": "02 / 06"
-          }
-        },
-        "slide_introduction_imgs_pcwUqV": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=tyvjqkY0ZF8",
-            "subtitle": "APPLICATION DEMO",
-            "content": "<p>Perfect Full-Wrap Engraving on Tapered Tumblers</p>",
-            "head_title": "",
-            "description": "",
-            "author": "LensDigital",
-            "video_tags": "03 / 06"
-          }
-        },
-        "slide_introduction_imgs_UkJwqH": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=wlpuuP4DtHU",
-            "subtitle": "BATCH ENGRAVING DEMO",
-            "content": "<p>20 Tumblers: The APA Show Production Challenge</p>",
-            "head_title": "",
-            "description": "",
-            "author": "LensDigital",
-            "video_tags": "04 / 06"
-          }
-        },
-        "slide_introduction_imgs_KL3mmT": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=j4eXCvOsSkg",
-            "subtitle": "GLASS APPLICATION DEMO",
-            "content": "<p>Glass Engraving on VertiGo</p>",
-            "head_title": "",
-            "description": "",
-            "author": "LensDigital",
-            "video_tags": "05 / 06"
-          }
-        },
-        "slide_introduction_imgs_AyBtJQ": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=PUctcoaOtiA",
-            "subtitle": "APPLICATION WALKTHROUGH",
-            "content": "<p>3 Things a Vertical Laser Can Do</p>",
-            "head_title": "",
-            "description": "",
-            "author": "LensDigital",
-            "video_tags": "06 / 06"
-          }
-        }
-      },
-      "block_order": [
-        "slide_introduction_imgs_nyRyQW",
-        "slide_introduction_imgs_GcHehj",
-        "slide_introduction_imgs_pcwUqV",
-        "slide_introduction_imgs_UkJwqH",
-        "slide_introduction_imgs_KL3mmT",
-        "slide_introduction_imgs_AyBtJQ"
-      ],
-      "name": "Slide introduction imgs",
-      "settings": {
-        "section_id": "Reviews",
-        "subtitle": "<p><strong>REVIEWS & REAL-WORLD APPLICATIONS</strong></p>",
-        "subtitle_size": 10,
-        "subtitle_phone_size": 10,
-        "title": "See VertiGo in creators' hands.",
-        "title_size": 48,
-        "title_phone_size": 20,
-        "text_row": "left",
-        "text_row_phone": "left",
-        "description": "<p>Explore creator reviews, owner unboxing, full-wrap artwork, glass engraving and a 20-tumbler production challenge. Each video identifies its creator and purpose.</p>",
-        "descr_size": 16,
-        "descr_phone_size": 14,
-        "text_links": "",
-        "text_links_size": 14,
-        "text_links_phone_size": 14,
-        "content_note": "",
-        "note_text_row": "left",
-        "note_text_row_phone": "center",
-        "max_width": 1280,
-        "padding_top": 60,
-        "padding_bottm": 60,
-        "padding_left": 40,
-        "padding_right": 40,
-        "padding_top_phone": 40,
-        "padding_bottm_phone": 40,
-        "padding_left_phone": 12,
-        "padding_right_phone": 12,
-        "arrange_pc": 3,
-        "arrange_ipad": 3,
-        "arrange_iphone": 1.3,
-        "note_size": 14,
-        "note_phone_size": 10,
-        "border_radius_size": 24,
-        "border_radius_phone_size": 24,
-        "show_pagination": true,
-        "show_sliding_width": true,
-        "show_height_content": true,
-        "slide_center": false,
-        "show_loop": false,
-        "show_buttons": true,
-        "background_color": "#f5f5f7",
-        "subcolor_heading": "#e73101",
-        "text_color": "",
-        "description_color": "#808080",
-        "text_links_color": "",
-        "content_bg": "#ffffff",
-        "border_bg": "#dedee3",
-        "note_color": "",
-        "img_video_radius": "24px 24px 0px 0px"
-      }
-    },
     "feature_card_product_imYk7d": {
       "type": "feature-card-product",
       "blocks": {
@@ -2336,323 +2949,23 @@
         "card_border_color": "#e5e5e5",
         "card_radius": 28,
         "card_padding": 28
-      }
-    },
-    "one_combination_blocks_JLgdhA": {
-      "type": "one-combination-blocks",
-      "blocks": {
-        "trade_up_card_N7J7WD": {
-          "type": "trade_up_card",
-          "settings": {
-            "margin_top": 20,
-            "width_pc": 100,
-            "card_padding_pc": 36,
-            "card_padding_m": 24,
-            "subheading": "TRADE UP TO VertiGo",
-            "heading": "Have an old laser? Explore a VertiGo upgrade.",
-            "description": "Tell OneLaser what you own today and confirm current eligibility and offers for your chosen VertiGo configuration.",
-            "button_text": "Check my trade-up value",
-            "button_link": "https://www.1laser.com/pages/trade-up?utm_source=xrf-gen2-listing&utm_medium=product-page&utm_campaign=xrf-gen2-trade-up",
-            "show_arrow": true,
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "subheading_color": "#e7310e",
-            "heading_color": "#000000",
-            "desc_color": "#777777",
-            "btn_bg_color": "#e7310e",
-            "btn_text_color": "#ffffff"
-          },
-          "disabled": true
-        },
-        "feature_card_4mfF9r": {
-          "type": "feature_card",
-          "settings": {
-            "width_pc": 50,
-            "layout_direction": "vertical",
-            "card_padding_pc": 28,
-            "card_padding_m": 24,
-            "icon": "correct",
-            "number_text": "01",
-            "title": "30-Day Returns.",
-            "description": "Take a full 30 days to get to know your VertiGo. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded.)",
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "icon_color": "#e54d26",
-            "number_color": "#777777",
-            "title_color": "#000000",
-            "desc_color": "#666666"
-          }
-        },
-        "feature_card_3iXNeG": {
-          "type": "feature_card",
-          "settings": {
-            "width_pc": 50,
-            "layout_direction": "vertical",
-            "card_padding_pc": 28,
-            "card_padding_m": 24,
-            "icon": "safety",
-            "number_text": "02",
-            "title": "VertiGo Limited Warranty",
-            "description": "Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions.",
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "icon_color": "#e54d26",
-            "number_color": "#777777",
-            "title_color": "#000000",
-            "desc_color": "#666666"
-          }
-        },
-        "feature_card_DzHgif": {
-          "type": "feature_card",
-          "settings": {
-            "width_pc": 100,
-            "layout_direction": "vertical",
-            "card_padding_pc": 28,
-            "card_padding_m": 24,
-            "icon": "star",
-            "number_text": "03",
-            "title": "One Support. Real engineers. Real experience.",
-            "description": "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.",
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "icon_color": "#e54d26",
-            "number_color": "#777777",
-            "title_color": "#000000",
-            "desc_color": "#666666"
-          }
-        }
       },
-      "block_order": [
-        "trade_up_card_N7J7WD",
-        "feature_card_4mfF9r",
-        "feature_card_3iXNeG",
-        "feature_card_DzHgif"
-      ],
-      "name": "One Combination Blocks",
-      "settings": {
-        "section_id": "FAQS",
-        "heading": "",
-        "subheading": "",
-        "header_align": "left",
-        "bg_color": "#f4f4f4",
-        "main_title_color": "#000000",
-        "main_sub_color": "#666666",
-        "gap_pc": 20,
-        "gap_m": 16,
-        "card_border_radius": 20,
-        "max_width": 1280,
-        "padding_top_pc": 60,
-        "padding_bottom_pc": 60,
-        "padding_left_pc": 20,
-        "padding_top_m": 30,
-        "padding_bottom_m": 30,
-        "padding_left_m": 12
-      }
-    },
-    "product_feature_faq_EewpQy": {
-      "type": "product-feature-faq",
-      "blocks": {
-        "faq_item_jpxK9t": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What warranty and return coverage does VertiGo include?",
-            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions. <a href=\"/pages/warranty-policy\">Read the Warranty Policy.</a></p><p>Returns and refunds are governed separately by our <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
-          }
-        },
-        "faq_item_4HVWe6": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Do I need a separate rotary attachment?",
-            "answer": "<p>No. VertiGo's Grip2 rotary is integrated and factory-aligned for compatible cylindrical products.</p>"
-          }
-        },
-        "faq_item_RWbJRY": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What object diameters can VertiGo focus on?",
-            "answer": "<p>Autofocus covers 89–230 mm; manual focus covers 16–230 mm. Confirm object height, unusual shapes, clamping and handle clearance with OneLaser before ordering.</p>"
-          }
-        },
-        "faq_item_jrgycK": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Does VertiGo need a water chiller?",
-            "answer": "<p>No. The 38W RF metal tube uses air cooling.</p>"
-          }
-        },
-        "faq_item_8HCCdJ": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Which software and connections are supported?",
-            "answer": "<p>The published specification lists LightBurn, RDWorks and MakerBoost, with USB, Ethernet and Wi-Fi connectivity.</p>"
-          }
-        },
-        "faq_item_xPmqfr": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Can it engrave bare metal directly?",
-            "answer": "<p>VertiGo is a CO₂ RF system. Use powder-coated, anodized, coated or otherwise laser-compatible surfaces; confirm the material and marking method before production.</p>"
-          }
-        },
-        "faq_item_RWmTPU": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Is VertiGo available now?",
-            "answer": "<p>Availability and preorder options are handled on OneLaser’s official product page. Confirm the current ordering status, freight and delivery estimate with sales before payment; delivery estimates are not guarantees.</p>"
-          }
-        },
-        "faq_item_Ge8DdJ": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What comes in the box?",
-            "answer": "<p>The listed bundle includes a power cable, USB cable, 4-inch exhaust hose, 2.5 mm and 4 mm hex keys, short and extended chuck jaws, USB drive, labels and stickers. Confirm final contents with OneLaser before ordering.</p>"
-          }
-        },
-        "faq_item_6HqQVq": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What should I prepare before installation?",
-            "answer": "<p>Confirm the factory-configured 115V or 220V version and suitable single-phase outlet with OneLaser. Plan ventilation, a stable support surface, delivery access and safe handling for the 64 kg machine. Follow the installation and operating instructions.</p>"
-          }
-        },
-        "faq_item_gTdV4x": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Which materials should I test first?",
-            "answer": "<p>Test the exact coating, glass composition or wood finish and confirm dimensions and clamping. Ceramic glazes and marking methods vary: ask OneLaser to confirm suitable blanks rather than assuming every glazed mug is compatible.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "faq_item_jpxK9t",
-        "faq_item_4HVWe6",
-        "faq_item_RWbJRY",
-        "faq_item_jrgycK",
-        "faq_item_8HCCdJ",
-        "faq_item_xPmqfr",
-        "faq_item_RWmTPU",
-        "faq_item_Ge8DdJ",
-        "faq_item_6HqQVq",
-        "faq_item_gTdV4x"
-      ],
-      "name": "product-feature-faq",
-      "settings": {
-        "container_width": 1200,
-        "subtitle": "BUYING QUESTIONS",
-        "title": "Good answers before you commit.",
-        "title_size_pc": 48,
-        "title_size_mobile": 32,
-        "subtitle_color": "#e7310e",
-        "title_color": "#000000",
-        "block_title_color": "#000000",
-        "content_color": "#6b6b70",
-        "app_spacing_top": 30,
-        "app_spacing_bottom": 30,
-        "app_spacing_top_ph": 30,
-        "app_spacing_bottom_ph": 30
-      }
-    },
-    "os26_highlights": {
-      "type": "os26-pdp-highlights",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-vertical-motion-animated-20261020.webp",
-            "title": "Drinkware stands upright",
-            "text": "A built-in rotary, with nothing extra to attach.",
-            "sections": "product_tech_features_9KBhhB"
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-rf-speed-comparison-20261021.webp",
-            "title": "Why a vertical laser?",
-            "text": "VertiGo next to a flatbed with a rotary.",
-            "sections": "product_comparison_table_pLLd6f"
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-rf-detail-logo-20261020.webp",
-            "title": "Fine detail on curves",
-            "text": "A 38W RF metal tube with up to 1,000 DPI.",
-            "sections": "one_tab_feature_TD6JhT,product_tech_features_nim4iB"
-          }
-        },
-        "card_4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-workflow-positioning-animated-20261021.webp",
-            "title": "Simple touchscreen control",
-            "text": "Red-light positioning and real-time updates.",
-            "sections": "product_tech_features_bdtYNT"
-          }
-        },
-        "card_5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-footprint-checkout-side-20261022.webp",
-            "title": "Fits on a counter",
-            "text": "Air-cooled, so there is no water chiller.",
-            "sections": "product_tech_features_eAW7zB"
-          }
-        },
-        "card_6": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/vertigo-lens-abstract-20261021.webp",
-            "title": "Built for daily work",
-            "text": "Isolated electronics and a quick-release lens.",
-            "sections": "product_tech_features_MekfAz"
-          }
-        },
-        "card_7": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
-            "title": "Software you already know",
-            "text": "LightBurn, RDWorks and MakerBoost.",
-            "sections": "product_feature_image_hJGBQa"
-          }
-        },
-        "card_8": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/home-project-vertigo-mountain-rambler.webp",
-            "title": "What you could sell",
-            "text": "Product ideas with price and margin estimates.",
-            "sections": "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4",
-        "card_5",
-        "card_6",
-        "card_7",
-        "card_8"
-      ],
-      "settings": {
-        "heading": "Take a closer look",
-        "text": "",
-        "popup_only": "",
-        "zoom": "one_grid_video_images_VMXcfX"
-      }
+      "disabled": true
     }
   },
   "order": [
-    "product_list_nav_3ibRmK",
     "main",
     "sticky_tab_nav_BfN6Xk",
     "one_grid_video_images_6dgjaC",
-    "os26_highlights",
     "one_grid_video_images_VMXcfX",
+    "os26_highlights",
+    "os26_more",
+    "slide_introduction_imgs_mig8DG",
+    "slide_introduction_imgs_os26s",
+    "product_specs_accordion_qmjcgg",
+    "one_combination_blocks_JLgdhA",
+    "product_feature_faq_EewpQy",
+    "product_list_nav_3ibRmK",
     "slide_introduction_imgs_KX7WnE",
     "one_tab_feature_TD6JhT",
     "product_tech_features_nim4iB",
@@ -2664,11 +2977,7 @@
     "one_grid_video_images_prA8hE",
     "product_opportunities_KPpEnW",
     "one_material_showcase_tabs_9DHTic",
-    "product_specs_accordion_qmjcgg",
     "product_comparison_table_pLLd6f",
-    "slide_introduction_imgs_mig8DG",
-    "feature_card_product_imYk7d",
-    "one_combination_blocks_JLgdhA",
-    "product_feature_faq_EewpQy"
+    "feature_card_product_imYk7d"
   ]
 }

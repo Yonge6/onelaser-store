@@ -6,14 +6,17 @@
 Reads the team's templates as they are in the draft theme right now and writes the changed copies; nothing is written
 by hand, so it can be run again on a newer copy. What it changes is listed in theme-patches/README.md.
 Every section stays in the template. Sections named by a card open in a popup instead of showing on the page."""
-import io, json, os, re, sys
+import importlib.util, io, json, os, re, sys
 
 HEAD = "/*\n * ------------------------------------------------------------\n * IMPORTANT: The contents of this file are auto-generated.\n *\n * This file may be updated by the Shopify admin theme editor\n * or related systems. Please exercise caution as any changes\n * made to this file may be overwritten.\n * ------------------------------------------------------------\n */\n"
 # A picture is either a file of the shop or "@section:n", the nth picture (from 0) that section already shows.
 HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 # Pictures with sentences or sizes to read in them, each the only picture of its popup: shown as wide as the popup, words
 # under them ("wide", the user 12-21: "这个图 放大展示"). Every other popup picture takes two thirds of the width.
-WORDED = ("dual-air-assist", "rf-lifespan", "workspace-sizes")
+WORDED = ("dual-air-assist", "rf-lifespan", "workspace-sizes",
+          # the other machines' (scripts/pdp-plans.py)
+          "SmartWorkflowSeeFullBed", "SmartWorkflowControlMachine", "SmartWorkflowPrintCut", "RFLongerLifespan", "RFFasterResponse", "ReliabilitySafetyRunCleaner",
+          "vertical-comparison", "rf-speed-comparison", "footprint-checkout", "DSP_5f57c37d", "5f8093a7", "654d3e67")
 
 # The selling points of Hydra Gen2 and how much each one matters (P0 = big card, P1 = card, the rest = button) come from
 # the team's workbook "[Hydra+G2] 卖点参数发布汇总"; slogan lines are the official ones, word for word, and shown once.
@@ -107,7 +110,7 @@ def hydra(n):
              proof="“I like having the RF tube … not having any water cooling.”", proof_by="David F, OneLaser XRF owner, on Trustpilot",
              image_asset="os26-hydra-tile-tube.webp", sections="", items=[
                  (HY + "hydra-gen2-rf-lifespan-v2.webp", "Fewer tubes to buy", "The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one."),
-                 ("icon:no-water", "No water to look after", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop." + ("" if seven else " On the Hybrid, the glass tube still needs its chiller."))]),
+                 ("icon:no-water", "No water to maintain", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop." + ("" if seven else " On the Hybrid, the glass tube still needs its chiller."))]),
         dict(size="top", claim="0.07 mm · 2,000 DPI", title="Detail your customers can see.", text="Fine hair, soft shading and tiny text all come out crisp.",
              lead="The RF beam focuses to a 0.07 mm spot—fine enough for photos, smooth gradients, and tiny text.",
              facts="0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
@@ -167,7 +170,7 @@ def hydra(n):
              image_asset="os26-hydra-lens.webp", sections="", items=[
                  ("os26-hydra-lens.webp", "It looks after the lens", "A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns."),
                  ("os26-hydra-rail.webp", "Too hot? The laser stops", "If it gets too hot under the rail, an alarm sounds and the laser shuts off."),
-                 ("icon:power", "Power cut? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
+                 ("icon:power", "Power outage? Pick up where you stopped", "When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap."),
                  ("icon:air", "It checks the air too", "A built-in PM2.5 monitor keeps track of fine smoke particles in the room.")]),
         dict(title="Steady quality on long runs", group="Safety and reliability", text="No mirrors to align and a frame tuned against vibration, so big orders stay consistent.",
              lead="Fixed optics and a stiff, vibration-tuned frame keep quality the same on long, fast runs.",
@@ -218,114 +221,22 @@ def hydra(n):
            (GUARANTEE, "Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.", "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year."),
            (GUARANTEE, "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")],
 )
-XRF1 = dict(
-    heading="Take a closer look",
-    cards=[
-        ("Sharper detail with RF", "Clean small text, photos and fine lines.", "@one_tab_feature_tkerVA:0", "one_tab_feature_tkerVA,one_tab_feature_Yr7Mkq,one_banner_column_rcTPLH"),
-        ("RF or glass tube?", "XRF next to a typical 55W glass-tube desktop.", "@one_tab_feature_tkerVA:2", "product_comparison_table_qmTHYU"),
-        ("1,200 mm/s at true 3G", "Working speed from Leadshine motors.", "@one_tab_feature_66ePpd:0", "one_tab_feature_66ePpd"),
-        ("Less setup between jobs", "Camera, autofocus and touchscreen control.", "@product_tech_features_grLwkz:0", "product_tech_features_grLwkz"),
-        ("Room to grow", "Optional riser base, rotary and conveyor.", "@product_tech_features_GNQcfr:1", "product_tech_features_GNQcfr"),
-        ("Built-in safety", "Class 1 design, lid interlock and heat alarm.", "@product_tech_features_gFab4z:2", "product_tech_features_gFab4z"),
-        ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_7Q4Uqj:1", "product_feature_image_7Q4Uqj"),
-        ("What you could sell", "Product ideas with price and margin estimates.", "@product_opportunities_6GMftq:0", "one_grid_video_images_3NLdAK,product_opportunities_6GMftq"),
-    ],
-    after="one_grid_video_images_eWxBfz", materials="one_material_showcase_tabs_bLB6kd",
-)
-XRF2 = dict(
-    heading="Take a closer look",
-    cards=[
-        ("38W or 70W RF", "Fine detail, or more power for deeper work.", "@one_tab_feature_Hgg9YY:0", "one_tab_feature_Hgg9YY"),
-        ("What is new in Gen2", "Side by side with the first XRF.", "@one_grid_video_images_VMXcfX:0", "product_comparison_table_WkQxih"),
-        ("Sharper detail with RF", "Clean small text, photos and fine lines.", "@one_tab_feature_TD6JhT:0", "one_tab_feature_TD6JhT"),
-        ("1,200 mm/s at true 3.5G", "Working speed from Leadshine motors.", "@one_tab_feature_CVRTer:0", "one_tab_feature_CVRTer"),
-        ("Less setup between jobs", "Camera, autofocus and touchscreen control.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB"),
-        ("Room to grow", "Optional riser base, rotary and conveyor.", "@product_tech_features_bhwMCk:2", "product_tech_features_bhwMCk"),
-        ("Built-in safety", "Class 1 design, lid interlock and heat alarm.", "@product_tech_features_MekfAz:2", "product_tech_features_MekfAz"),
-        ("Software you already know", "LightBurn, RDWorks and MakerBoost AI.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
-    ],
-    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic", overview="one_grid_video_images_VMXcfX",
-)
-VERTIGO = dict(
-    heading="Take a closer look",
-    cards=[
-        ("Drinkware stands upright", "A built-in rotary, with nothing extra to attach.", "@product_tech_features_9KBhhB:0", "product_tech_features_9KBhhB"),
-        ("Why a vertical laser?", "VertiGo next to a flatbed with a rotary.", "@one_tab_feature_TD6JhT:1", "product_comparison_table_pLLd6f"),
-        ("Fine detail on curves", "A 38W RF metal tube with up to 1,000 DPI.", "@one_tab_feature_TD6JhT:0", "one_tab_feature_TD6JhT,product_tech_features_nim4iB"),
-        ("Simple touchscreen control", "Red-light positioning and real-time updates.", "@product_tech_features_bdtYNT:0", "product_tech_features_bdtYNT"),
-        ("Fits on a counter", "Air-cooled, so there is no water chiller.", "@product_tech_features_eAW7zB:0", "product_tech_features_eAW7zB"),
-        ("Built for daily work", "Isolated electronics and a quick-release lens.", "@product_tech_features_MekfAz:1", "product_tech_features_MekfAz"),
-        ("Software you already know", "LightBurn, RDWorks and MakerBoost.", "@product_feature_image_hJGBQa:1", "product_feature_image_hJGBQa"),
-        ("What you could sell", "Product ideas with price and margin estimates.", "@product_opportunities_KPpEnW:0", "one_grid_video_images_prA8hE,product_opportunities_KPpEnW"),
-    ],
-    after="one_grid_video_images_6dgjaC", materials="one_material_showcase_tabs_9DHTic", overview="one_grid_video_images_VMXcfX",
-)
-HYDRA1 = dict(
-    heading="Take a closer look",
-    cards=[
-        ("Two lasers in one machine", "Glass tube for cutting, RF for fine engraving.", "@features_tab_UErd96:0", "features_tab_UErd96"),
-        ("Detail up to 2,000 DPI", "Photo-quality engraving with the RF tube.", "@image_with_text_6FkFzH:0", "image_with_text_YdtzGX,image_with_text_6FkFzH"),
-        ("1,200 mm/s at true 3G", "Faster engraving on full-size jobs.", "@rich_text_bLVAgw:0", "rich_text_bLVAgw"),
-        ("Less setup between jobs", "Camera, autofocus and red-dot positioning.", "@image_with_text_LLJ3Lj:0", "image_with_text_LLJ3Lj,image_with_text_VKBywX,image_banner_qwWTnk,image_with_text_BHHCTa"),
-        ("Room for bigger pieces", "A 1.5-inch pass-through for long material.", "@img_text_1_BriLDe:0", "img_text_1_BriLDe"),
-        ("Built-in safety", "Fume control and a lid interlock.", "@image_banner_h8LezH:0", "image_with_text_d7rFTP,image_with_text_JjWRhY,image_banner_h8LezH"),
-        ("Touchscreen and Wi-Fi", "Run and monitor jobs your way.", "@image_with_text_VKBywX:0", "rich_text_qMh3A6,o_support_bAkhay"),
-        ("Software you already know", "Works with LightBurn and RDWorks.", "@rich_text_6jrBPq:0", "rich_text_6jrBPq"),
-    ],
-    after="rich_text_BgHjDY",
-)
-XT = dict(
-    heading="Take a closer look",
-    cards=[
-        ("Fast for a desktop", "Up to 1,000 mm/s with true 3G acceleration.", "@rich_text_bLVAgw:0", "rich_text_bLVAgw"),
-        ("XT or XRF?", "55W glass tube or 38W RF, side by side.", "@image_with_text_YdtzGX:0", "img_text_1_BriLDe,image_with_text_YdtzGX"),
-        ("Detail up to 1,000 DPI", "Crisp artwork on wood, leather and more.", "@image_with_text_6FkFzH:0", "image_with_text_6FkFzH"),
-        ("Less setup between jobs", "Camera, autofocus and red-dot positioning.", "@image_with_text_LLJ3Lj:0", "image_with_text_LLJ3Lj,image_with_text_VKBywX,image_with_text_BHHCTa,image_banner_qwWTnk"),
-        ("Room for tall tumblers", "The Riser Base add-on fits 40 oz tumblers.", "@image_with_text_7bGECp:0", "image_with_text_7bGECp,rich_text_APWkRM"),
-        ("Long boards, one job", "Add the automatic feeder for long material.", "@image_banner_h8LezH:0", "image_banner_h8LezH"),
-        ("Easier on your workshop", "Fume control and less than 65 dB.", "@image_with_text_KtpDfL:0", "image_with_text_d7rFTP,image_with_text_KtpDfL"),
-        ("Touchscreen and Wi-Fi", "Works with LightBurn and RDWorks.", "@rich_text_6jrBPq:0", "image_banner_Pc9mFb,rich_text_6jrBPq,o_support_bAkhay"),
-    ],
-    after="rich_text_BgHjDY",
-)
+# the older Hydra 16 page showed a Hydra 9 in its feature list; the same angle, the right machine, is hydra-16-gen1-features.jpg
 
-# the older Hydra 16 page showed a Hydra 9 in its feature list; same angle, the right machine
-H16_PICTURE = ("features_tab_UErd96", "shopify://shop_images/Hydra-PC__20.jpg", "shopify://shop_images/hydra-16-gen1-features.jpg")
-
-
-def cobra(workflow, factory, support):
-    """The three Cobra pages are the same page with a few section names of their own."""
-    return dict(
-        heading="Take a closer look",
-        cards=[
-            ("1,200 mm/s at 2G", "Fast engraving for a glass-tube laser.", "@product_banner_video_36NxDA:0", "product_banner_video_36NxDA"),
-            ("Shorter job times", "DSP path planning with smoother, faster moves.", "@one_banner_column_eD6ng8:0", "one_banner_column_eD6ng8"),
-            ("Cleaner cuts and engraving", "Dual air assist that switches automatically.", "@one_banner_column_qH4WfW:0", "one_banner_column_qH4WfW"),
-            ("Autofocus and red dot", "Focuses the lens and shows where the job lands.", "@%s:3" % workflow, "one_image_grid_text_ncQRbb"),
-            ("Camera and pass-through", "Plus touchscreen control for daily jobs.", "@%s:1" % workflow, workflow),
-            ("Software you already know", "Works with LightBurn and RDWorks.", "@one_banner_column_PWJPUH:0", "one_banner_column_PWJPUH"),
-            ("Inside our factory", "See how each machine is built.", "@%s:0" % factory, factory),
-            ("U.S. support and warranty", "A real team behind your machine.", "@%s:0" % support, support),
-        ],
-        after="one_grid_video_images_VzAijb", zoom="one_grid_video_images_T8k4Vd",
-    )
-
-
+HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = {
     "product.hydra-7-gen2-new20261012.json": hydra(7),
     "product.hydra-9-gen2-new202610.json": hydra(9),
     "product.hydra-13-gen2-new-202610.json": hydra(13),
     "product.hydra-16-gen2-new-202610.json": hydra(16),
-    "product.xrf-model.json": XRF1,
-    "product.demo-host-detail.json": XRF2,
-    "product.vertigo-new-202610126.json": VERTIGO,
-    "product.hydra-9-new.json": HYDRA1,
-    "product.hydra-16-new.json": dict(HYDRA1, swap=H16_PICTURE),
-    "product.xt-model.json": XT,
-    "product.cobra8.json": cobra("one_image_grid_text_iGz8mD", "one_banner_column_X4ARDj", "one_banner_column_DcXgwc"),
-    "product.cobra-2.json": cobra("one_image_grid_text_PVKUMe", "one_banner_column_DcXgwc", "one_banner_column_FHUnNc"),
-    "product.cobra14.json": cobra("one_image_grid_text_K3LKTj", "one_banner_column_CBCgXJ", "one_banner_column_DcXgwc"),
 }
+
+# every other machine, after the Hydra Gen2 page (scripts/pdp-plans.py)
+_spec = importlib.util.spec_from_file_location("plans", HERE + "/pdp-plans.py")
+PLANS = importlib.util.module_from_spec(_spec)
+sys.dont_write_bytecode = True
+_spec.loader.exec_module(PLANS)
+PAGES.update(PLANS.PAGES)
 
 PLAIN = lambda v: re.sub(r"[^A-Za-z0-9_]", "", v)
 NAV = [("Highlights", "Highlights"), ("Materials", "Materials"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")]
@@ -439,6 +350,49 @@ FEE = [
 DOORS = ("Practical through-feed door design (front and rear feeding, up to 45mm thickness)", "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick)")
 
 
+def ship_words(main):
+    for block in main["blocks"].values():
+        s = block.get("settings", {})
+        if block["type"] == "delivery_estimate" and s.get("preorder_text") == "Expected dispatch: [date].":
+            s["preorder_text"] = "Estimated ship date: [date]."
+        if block["type"] == "delivery_estimate":
+            for k in ("preorder_pending", "unavailable_text"):
+                s[k] = s.get(k, "").replace("Dispatch timing to be confirmed.", "Ship date to be confirmed.").replace("Dispatch timing will be confirmed when back in stock.", "We'll confirm the ship date once it's back in stock.")
+                if not s[k]:
+                    s.pop(k)
+        if block["type"] == "activities_top":
+            s["show_view_more_btn"] = True  # the description: five lines, then "View More"
+        if block["type"] == "product_configuration":
+            block["disabled"] = True  # repeats the choice and price the buy bar shows
+
+
+def make_cards(sections, plan):
+    """The blocks of the cards' sections and the first section's settings."""
+    blocks, names = {}, []
+    for i, card in enumerate([c for c in plan["cards"] if FIBER or isinstance(c, tuple) or not c.get("tag")], 1):
+        if isinstance(card, tuple):
+            card = dict(zip(("title", "text", "image", "sections"), card))
+        for k in filter(None, card["sections"].split(",")):
+            if k not in sections:
+                raise SystemExit("card %r opens section %r, which this template does not have" % (card["title"], k))
+        names.append("card_%d" % i)
+        if card.get("image"):
+            card = dict({"image": ""}, **card)
+            card["image"] = picture(sections, card["image"])
+        # the machine's own number in the pictures of the theme, the group of features as lines "picture | title | text"
+        number = plan.get("number", "")
+        if card.get("image_asset"):
+            card = dict(card, image_asset=card["image_asset"].replace("{n}", number))
+        if card.get("items"):
+            card = dict(card, items="\n".join(" | ".join((p.replace("shopify://shop_images/", "").replace("{n}", number), t, x) + (("wide",) if any(w in p for w in WORDED) else ())) for p, t, x in card["items"]))
+        blocks[names[-1]] = {"type": "card", "settings": card}
+    head = {"heading": plan["heading"], "text": plan.get("text", ""), "popup_only": plan.get("popup_only", "")}
+    for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):
+        if v:
+            head[k] = v
+    return blocks, names, head
+
+
 def shorten(data, plan):
     sections, order = data["sections"], data["order"]
     for key in sections:
@@ -483,28 +437,7 @@ def shorten(data, plan):
         for old, new in FEE:
             raw = raw.replace(old, new)
         sections[key] = json.loads(raw)
-    blocks, names = {}, []
-    for i, card in enumerate([c for c in plan["cards"] if FIBER or isinstance(c, tuple) or not c.get("tag")], 1):
-        if isinstance(card, tuple):
-            card = dict(zip(("title", "text", "image", "sections"), card))
-        for k in filter(None, card["sections"].split(",")):
-            if k not in sections:
-                raise SystemExit("card %r opens section %r, which this template does not have" % (card["title"], k))
-        names.append("card_%d" % i)
-        if card.get("image"):
-            card = dict({"image": ""}, **card)
-            card["image"] = picture(sections, card["image"])
-        # the machine's own number in the pictures of the theme, the group of features as lines "picture | title | text"
-        number = plan.get("number", "")
-        if card.get("image_asset"):
-            card = dict(card, image_asset=card["image_asset"].replace("{n}", number))
-        if card.get("items"):
-            card = dict(card, items="\n".join(" | ".join((p.replace("shopify://shop_images/", "").replace("{n}", number), t, x) + (("wide",) if any(w in p for w in WORDED) else ())) for p, t, x in card["items"]))
-        blocks[names[-1]] = {"type": "card", "settings": card}
-    head = {"heading": plan["heading"], "text": plan.get("text", ""), "popup_only": plan.get("popup_only", "")}
-    for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):
-        if v:
-            head[k] = v
+    blocks, names, head = make_cards(sections, plan)
     if plan.get("grid"):
         # the team's all-features picture first (the user, 12-18: "上移一个模块", above the core tiles), then the big cards
         # as the core tiles of one grid under the heading, then the other cards in a second section
@@ -544,20 +477,7 @@ def shorten(data, plan):
     # switched off, not taken out: the section stays in the template as the team made it
     for key in plan.get("off", []):
         sections[key]["disabled"] = True
-    main = sections["main"]["blocks"]
-    for block in main.values():
-        s = block.get("settings", {})
-        if block["type"] == "delivery_estimate" and s.get("preorder_text") == "Expected dispatch: [date].":
-            s["preorder_text"] = "Estimated ship date: [date]."
-        if block["type"] == "delivery_estimate":
-            for k in ("preorder_pending", "unavailable_text"):
-                s[k] = s.get(k, "").replace("Dispatch timing to be confirmed.", "Ship date to be confirmed.").replace("Dispatch timing will be confirmed when back in stock.", "We'll confirm the ship date once it's back in stock.")
-                if not s[k]:
-                    s.pop(k)
-        if block["type"] == "activities_top":
-            s["show_view_more_btn"] = True  # the description: five lines, then "View More"
-        if block["type"] == "product_configuration":
-            block["disabled"] = True  # repeats the choice and price the buy bar shows
+    ship_words(sections["main"])
     # the page menu: one entry for each part that is still on the page
     us_units(sections)
     copy_errors(sections)
@@ -576,16 +496,147 @@ def shorten(data, plan):
     return data
 
 
+SAMPLE = "product.hydra-9-gen2-new202610.json"  # new sections take their looks (settings) from the sample page
+NOTE = "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery."
+
+
+def follow(data, plan, sample):
+    """Another machine's page after the Hydra Gen2 one (docs/machine-page-sample.md). plan["flow"] is the page from top to
+    bottom; every other section must be one a card opens, switched off, or in plan["drop"]. A dropped section stays in the
+    copy in theme-patches/before, and what it says is in the cards or the spec list. Run on its own output it changes nothing."""
+    sections, order = data["sections"], data["order"]
+    copy = lambda v: json.loads(json.dumps(v))
+    like = lambda kind: copy(next(x for x in sample["sections"].values() if x["type"] == kind))
+    for key in sections:
+        raw = json.dumps(sections[key], ensure_ascii=False)
+        for old, new in [DOORS, *FEE]:
+            raw = raw.replace(old, new)
+        sections[key] = json.loads(raw)
+    # the questions of the old folding list, word for word, in the list the newer pages use
+    if plan.get("faq_from") in sections:
+        rows = [b["settings"] for b in (sections[plan["faq_from"]]["blocks"][k] for k in sections[plan["faq_from"]]["block_order"]) if not b.get("disabled")]
+        faq = {"type": "product-feature-faq", "settings": copy(load(HERE + "/../theme-patches/product.xrf-model.json")["sections"]["product_feature_faq_RjWAgE"]["settings"]),
+               "blocks": {"faq_item_%d" % i: {"type": "faq_item", "settings": {"question": r["heading"], "answer": r["row_content"]}} for i, r in enumerate(rows, 1)}}
+        faq["block_order"] = list(faq["blocks"])
+        faq["settings"]["subtitle"] = ""
+        sections["product_feature_faq_os26"] = faq
+        sections.pop(plan["faq_from"])
+    for key in plan.get("drop", []) + ["os26_highlights", "os26_more"] + [k for k in sections if sections[k]["type"] == "sticky-anchor-features"]:
+        sections.pop(key, None)
+    # what the older pages did not have: the page menu, the spec list, the three promises, a second block of videos
+    if "sticky_tab_nav_os26" in plan["flow"]:
+        sections["sticky_tab_nav_os26"] = like("sticky-tab-nav")
+        sections["sticky_tab_nav_os26"]["settings"]["trigger_target_id"] = "Highlights"
+    if plan.get("spec_table"):
+        spec = like("Product-specs-accordion")
+        spec["blocks"] = {}
+        for g, (title, rows) in enumerate(plan["spec_table"], 1):
+            spec["blocks"]["group_%d" % g] = {"type": "group", "settings": {"group_title": title}}
+            for r, row in enumerate(rows, 1):
+                spec["blocks"]["row_%d_%d" % (g, r)] = {"type": "row", "settings": {"label": row[0], "value": row[1], "value_note": row[2] if len(row) > 2 else ""}}
+        spec["block_order"] = list(spec["blocks"])
+        spec["settings"].update(btn_text=plan["button"][0], btn_link="", btn_file=plan["button"][1])
+        sections[plan["specs"]] = spec
+    trust, kind = plan["trust"]
+    if trust not in sections or trust.endswith("_os26"):
+        sections[trust] = like("one-combination-blocks")
+        sections[trust]["blocks"] = {k: b for k, b in sections[trust]["blocks"].items() if b["type"] == "feature_card"}
+        sections[trust]["block_order"] = [k for k in sections[trust]["block_order"] if k in sections[trust]["blocks"]]
+    for b in sections[trust]["blocks"].values():
+        words = {"correct": ("30-Day Returns.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."),
+                 "safety": (PLANS.WARRANTY[kind][0] + ".", PLANS.WARRANTY[kind][1]),
+                 "star": ("One Support. Real engineers. Real experience.", "Talk to U.S.-based engineers who have built, tuned and repaired these machines.")}.get(b["settings"].get("icon"))
+        if b["type"] == "feature_card" and words:
+            b["settings"].update(title=words[0], description=words[1])
+    # the videos
+    videos = dict(plan.get("videos", {}))
+    for key, names in plan.get("reels", {}).items():
+        videos[key] = ([globals()[n] for n in names] + plan.get("more_films", {}).get(key, []), plan["lines"][key])
+    for key, (films, line) in videos.items():
+        old = sections.get(key)
+        kept = next((b for b in (old or {}).get("blocks", {}).values() if b["settings"].get("video_url")), None)
+        s = sections[key] = like("Slide-introduction-imgs") if key.endswith(("_os26t", "_os26s")) or not old else old
+        s["settings"].update({k: v for k, v in like("Slide-introduction-imgs")["settings"].items() if k not in ("section_id", "title", "description")})
+        s["settings"].update(description="<p>%s</p>" % line, subtitle="", title=plan["titles"][key], section_id=plan["anchors"][key], content_note="")
+        blocks = {}
+        for i, (v, tag, title, who, ext) in enumerate(films, 1):
+            own = v == "film"
+            cover = "" if own else ("shopify://shop_images/" + PLANS.COVER.get(v, "OneLaser-machine-video-%s.jpg" % v) if v in PLANS.V else "%shydra-video-%s.%s" % (HY, v, ext))
+            blocks["video_%d" % i] = {"type": "Slide-introduction-imgs", "settings": {
+                "youtube_url": "" if own else "https://www.youtube.com/watch?v=" + v, **({"video_url": kept["settings"]["video_url"]} if own else {}), "video_imgs": cover, "subtitle": tag,
+                "content": "<p>%s</p>" % title, "head_title": "", "description": "", "author": who, "video_tags": "%02d / %02d" % (i, len(films))}}
+        s["blocks"], s["block_order"] = blocks, list(blocks)
+    for key, name in plan.get("anchors", {}).items():
+        sections[key]["settings"]["section_id"] = name
+    for key in plan.get("plain", []):  # no small red line above a title on these pages
+        for k in ("subtitle", "subheading"):
+            if k in sections[key]["settings"]:
+                sections[key]["settings"][k] = ""
+    # the cards
+    blocks, names, head = make_cards(sections, plan)
+    tops = [n for n in names if blocks[n]["settings"].get("size") == "top"]
+    for n in tops:
+        blocks[n]["settings"]["size"] = "core"
+    rest = [n for n in names if n not in tops]
+    sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in tops}, "block_order": tops, "settings": head}
+    sections["os26_more"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in rest}, "block_order": rest, "settings": {"heading": plan["more_heading"], "text": "", "popup_only": "", "anchor": "More-features"}}
+    for key in plan["off"]:
+        if key in sections:
+            sections[key]["disabled"] = True
+    # the order of the page, then what stays out of sight; 25 sections at most, a switched-off one makes room
+    hidden = [k for k in order if k in sections and k not in plan["flow"]]
+    opened = {k for b in blocks.values() for k in b["settings"].get("sections", "").split(",") if k}
+    lost = [k for k in hidden if k not in opened and not sections[k].get("disabled")] + [k for k in plan["flow"] if k not in sections]
+    if lost:
+        raise SystemExit("sections the plan does not place, or that are gone from the template: %s" % ", ".join(lost))
+    while len(plan["flow"]) + len(hidden) > 25:
+        gone = next((k for k in hidden if sections[k].get("disabled")), None)
+        if not gone:
+            raise SystemExit("more than 25 sections and none is switched off")
+        hidden.remove(gone)
+        sections.pop(gone)
+    data["order"] = plan["flow"] + hidden
+    data["sections"] = {k: sections[k] for k in data["order"]}
+    # the buy box: four points under the title, the four lines under the pictures
+    main = sections["main"]
+    if plan.get("tiles"):
+        main["settings"].update(plan["tiles"])
+    if plan.get("bullets"):
+        main["blocks"]["os26_points"] = {"type": "feature-description", "settings": {"feature_desc": plan["bullets"], "desk_size": 12, "phone_size": 12, "text_color": "#000000", "text_bold_color": "#000000"}}
+        if "os26_points" not in main["block_order"]:
+            main["block_order"].insert(main["block_order"].index("title") + 1, "os26_points")
+        for b in main["blocks"].values():
+            if b["type"] == "activities_top":  # the long list said the same, further down; it stays in the template
+                b["disabled"] = True
+    ship_words(main)
+    us_units(sections)
+    copy_errors(sections)
+    spec = sections[plan["specs"]]
+    spec["settings"].update(section_id="Specs", subheading="", heading="Specifications.", description=NOTE)
+    for b in spec["blocks"].values():
+        v = b["settings"]
+        if b["type"] == "row" and v.get("label") in plan.get("spec_rows", {}):
+            v["value"] = plan["spec_rows"][v["label"]][1] or v["value"]
+    nav = sections[next(k for k in plan["flow"] if k.startswith("sticky_tab_nav"))]
+    nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan["nav"]}
+    nav["block_order"] = list(nav["blocks"])
+    return data
+
+
 if __name__ == "__main__":
     src, out = sys.argv[1:3]
     ready = {}
+    sample = load("%s/%s" % (src, SAMPLE))
     for name, plan in PAGES.items():
         data = load("%s/%s" % (src, name))
+        if plan is None:  # a page that stays as it is
+            ready[name] = data
+            continue
         # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
-        ours, theirs = [[d["sections"].get(k) for k in ["os26_highlights", "os26_more"] + list(plan.get("videos", {}))] for d in (load("%s/../theme-patches/%s" % (os.path.dirname(os.path.abspath(__file__)), name)), data)]
+        ours, theirs = [[d["sections"].get(k) for k in ["os26_highlights", "os26_more"] + list(plan.get("videos", {}))] for d in (load("%s/../theme-patches/%s" % (HERE, name)), data)]
         if any(theirs) and ours != theirs:
             raise SystemExit("%s: the cards or the videos were edited in the theme editor. Bring those edits into the plan here and into theme-patches/%s first." % (name, name))
-        data = shorten(data, plan)
+        data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
         ready[name] = data
     # nothing is written until every page came out right

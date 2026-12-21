@@ -366,7 +366,7 @@
     if (isCall(a)) asBook(a);
     else if (/\/pages\/warranty-policy/.test(href)) asDoc(a, words(a), POLICY.warranty);
     else if (/\/pages\/contact-us/.test(href)) asHelp(a, words(a));
-    else if (/^https?:/.test(href) && !href.includes(location.hostname)) asFrame(a, words(a)); // the brochure form, another site
+    else if (/^https?:/.test(href) && !/\.pdf(\?|$)/i.test(href) && !href.includes(location.hostname)) asFrame(a, words(a)); // the brochure form, another site (a PDF opens on its own)
   }
   // the same two things wherever else a machine's page links to them (the user, 12-20: "用弹窗"): the shop's forms (brochure,
   // advice) and the free call. The lenders' application pages stay links: a bank's site may not be framed.
@@ -387,18 +387,32 @@
   const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const priceShown = () => [...box.querySelectorAll('[id^="price-"] .price-item--last, [id^="price-"] .price__regular .price-item')].find(seen);
   const freightShown = () => box.querySelector(".ol-shipping-cost__value");
-  // the list itself: the store's prices, read when it opens (Hydra Gen2)
+  /* What each machine needs on day one, from its own page and spec table (scripts/pdp-plans.py; the user, 12-21: every machine
+     page after the Hydra one, the XT left as it was). "glass": a water-cooled glass tube without a chiller of its own ("hybrid": only that option
+     has one). No entry: no list, only the cost box. */
+  const NEEDS = [
+    [/^hydra-\d+-gen-2/, { glass: "hybrid", vent: ["An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included"], soft: "Works with LightBurn, RDWorks, and MakerBoost AI." }],
+    [/^onelaser-hydra-(9|16)-/, { glass: "always", vent: ["Vent outdoors through the exhaust port, or filter indoors.", "", "Plan ahead"], soft: "Works with LightBurn and RDWorks." }],
+    [/^cobra-(8|10|14)-/, { glass: "always", vent: ["Vent outdoors with an exhaust fan (not included), or filter indoors.", "", "Plan ahead"], soft: "Works with LightBurn and RDWorks." }],
+    [/^(onelaser-xrf-desktop|xrf-gen2)-/, { desk: true, vent: ["An exhaust fan is built in. Run its duct outdoors.", "$0", "Built in"], riser: true, soft: "Works with LightBurn, RDWorks, and MakerBoost AI." }],
+    [/^vertigo-/, { desk: true, vent: ["Smoke extraction is built in, and a 4 in exhaust hose comes with it.", "$0", "Included"], round: true, soft: "Works with LightBurn, RDWorks, and MakerBoost." }],
+  ];
+  const handleNow = (location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || "";
+  const needs = (NEEDS.find(([re]) => re.test(handleNow)) || [])[1] || null;
+  const glassTube = (title) => needs?.glass === "always" || (needs?.glass === "hybrid" && /hybrid/i.test(title || ""));
   // the filter each unit's own page names for the size (FILTRA_FOR, src/data/supplies.js): the Micro is for desktop lasers
-  const hydraSize = Number((location.pathname.match(/hydra-(\d+)-gen-2/) || [])[1] || 0);
+  const hydraSize = Number((handleNow.match(/hydra-(\d+)-/) || [])[1] || 0);
   const PARTS_OF = {
-    chiller: "onelaser-industrial-chiller-for-hydra-laser-engraver",
-    filter: hydraSize > 9 ? "filtrabox-expand-x-2" : "filtrabox-compact-x",
-    rotary: "multi-function-rotary-axis-57-motor",
+    chiller: needs?.glass ? "onelaser-industrial-chiller-for-hydra-laser-engraver" : "",
+    filter: needs?.desk ? "filtrabox-micro" : hydraSize > 9 ? "filtrabox-expand-x-2" : "filtrabox-compact-x",
+    rotary: needs?.round ? "" : "multi-function-rotary-axis-57-motor",
     lightburn: "lightburn-software-pro-license-key",
   };
+  const FILTER_NAME = { "filtrabox-micro": "FiltraBox Micro", "filtrabox-compact-x": "FiltraBox Compact X", "filtrabox-expand-x-2": "FiltraBox Expand X-2" };
   // a part's price, and whether it can be bought now (id: the first variant in stock; none when it is sold out)
   const infos = new Map(); // handle -> its answer, read once (a failed one is asked again)
   const infoOf = (handle) => {
+    if (!handle) return Promise.resolve(null); // this machine has no such part
     if (!infos.has(handle)) infos.set(handle, readInfo(handle).then((i) => { if (!i) infos.delete(handle); return i; }));
     return infos.get(handle);
   };
@@ -444,7 +458,6 @@
     || (picked.length ? null : (variants || []).find((x) => String(x.id) === String(formId))) || null;
   /* </cart-math> */
   const deliveryBox = box.querySelector(".ol-delivery");
-  const hydraGen2 = /\/products\/hydra-\d+-gen-2/.test(location.pathname);
   /* One count for the box and the list (gpt-review 12-18): the machine's price comes from the store by the variant the
      form will add (never the price on screen, which lags a moment behind a switch), times the quantity; a Hybrid's
      chiller is required, one per machine. A price the store has not given yet (still loading, or failed) is no price:
@@ -475,8 +488,8 @@
     const v = pickVariant(product.variants, picked, variantId());
     if (!v) return null;
     const qty = quantity();
-    const hybrid = /hybrid/i.test(v.title || "");
-    const chiller = hydraGen2 && hybrid ? (PARTS_OF.chiller in known ? known[PARTS_OF.chiller] : (ask(PARTS_OF.chiller, then), null)) : 0;
+    const hybrid = glassTube(v.title); // its glass tube is water-cooled
+    const chiller = hybrid ? (PARTS_OF.chiller in known ? known[PARTS_OF.chiller] : (ask(PARTS_OF.chiller, then), null)) : 0;
     const sEl = freightShown();
     const s = sEl ? (usdIn(sEl) ?? (/free/i.test(sEl.textContent) ? 0 : null)) : null;
     const machine = (v.price / 100) * qty;
@@ -495,10 +508,10 @@
     total.innerHTML = '<p class="os26-total-head">Cost to get up and running</p>'
       + '<p class="os26-total-row"><span>Machine</span><b data-k="m"></b></p>'
       + '<p class="os26-total-row"><span>Freight shipping <small>lower 48 states</small></span><b data-k="s"></b></p>'
-      + '<p class="os26-total-row" data-row="c" hidden><span>Water chiller (Hybrid)</span><b data-k="c"></b></p>'
+      + '<p class="os26-total-row" data-row="c" hidden><span>' + (needs?.glass === "always" ? "Water chiller" : "Water chiller (Hybrid)") + '</span><b data-k="c"></b></p>'
       + '<p class="os26-total-row os26-total-sum"><span data-k="tl">Subtotal</span><b data-k="t"></b></p>'
       + '<p class="os26-total-note"><span>Tax is calculated at checkout.</span></p>';
-    if (hydraGen2) {
+    if (needs) {
       const more = document.createElement("button");
       more.type = "button";
       more.className = "os26-total-more";
@@ -607,11 +620,13 @@
       [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required", machinePic(), machine],
       c.hybrid
         ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", c.chiller != null ? usd(c.chiller) : "", "Required", chillerInfo?.pic || COOL, chiller]
-        : ["Cooling", "The RF tube is air-cooled. Nothing to add.", "$0", "Built in", COOL],
-      ["Ventilation", "An exhaust fan and duct come with the machine for venting outdoors.", "$0", "Included", AIR],
-      ["Indoor filtration", PARTS_OF.filter === "filtrabox-compact-x" ? "Can't vent outdoors? The FiltraBox Compact X filters fumes indoors." : "Can't vent outdoors? The FiltraBox Expand X-2 filters fumes indoors.", filter ? usd(filter.price) : "", "Optional", filter?.pic || AIR, part(filter)],
-      ["Rotary", "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
-      ["Software", "Works with LightBurn, RDWorks, and MakerBoost AI. LightBurn Pro license, final sale.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
+        : ["Cooling", needs.cool || "The RF tube is air-cooled. Nothing to add.", "$0", "Built in", COOL],
+      ["Ventilation", ...needs.vent, AIR],
+      ["Indoor filtration", "Can't vent outdoors? The " + FILTER_NAME[PARTS_OF.filter] + " filters fumes indoors.", filter ? usd(filter.price) : "", "Optional", filter?.pic || AIR, part(filter)],
+      needs.round
+        ? ["Rotary", "The rotary is part of the machine. Nothing to add.", "$0", "Built in", "M6 4h12M8 4v13a4 4 0 0 0 8 0V4M4 21h16"]
+        : ["Rotary", needs.riser ? "For tumblers, cups, and bottles. Use it with the Riser Base." : "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
+      ["Software", needs.soft + " LightBurn Pro license, final sale.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
       ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
     ];
     panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
@@ -749,7 +764,7 @@
       acts.append(b);
     };
     act(tileLink(/sales-consultation/), "os26-assure-btn--main", "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2");
-    act(tileLink(/pipedrive|brochure/), "", "M12 4v11m0 0-4-4m4 4 4-4M5 19h14");
+    act(tileLink(/pipedrive|brochure|manual/i), "", "M12 4v11m0 0-4-4m4 4 4-4M5 19h14");
     const list = document.createElement("div");
     list.className = "os26-assure-list";
     const card = (a, title, sub) => {
@@ -969,6 +984,22 @@
     });
   }, true);
 
+  /* ---------- the review app's own list, in a popup: every review and the form to write one ----------
+     The page shows them once, in the home page's look (src/components/PdpReviews.jsx); pdp.css hides the app's list on the
+     page while that block is there (html.os26-revs-on). The stars under the title lead to the block. */
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-os26-judge]")) {
+      const list = document.querySelector("#MainContent :is(.jdgm-review-widget, #judgeme_product_reviews)");
+      const block = list && (list.closest(".shopify-app-block") || list);
+      if (block) open("Customer reviews", [block]);
+      return;
+    }
+    if (!document.documentElement.classList.contains("os26-revs-on") || !e.target.closest('.os26-pdp [id*="judge_me_reviews"]')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById("os26-revs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, true);
+
   /* ---------- the feature cards' row: arrows on a computer (a trackpad or a swipe scrolls it too) ---------- */
   const row = document.querySelector("#More-features .os26-hl-list");
   const rowHead = document.querySelector("#More-features .os26-hl-head");
@@ -1016,7 +1047,7 @@
     const bar = document.createElement("div");
     bar.className = "os26-reel-tabs";
     bar.setAttribute("role", "tablist");
-    const names = ["Tests & reviews", "Owner stories"];
+    const names = ["Tests & reviews", reels[1].querySelector("#How-to") ? "Setup & how-to" : "Owner stories"];
     const pick = (n, byTab) => {
       // the tabs stand inside the block they switch, under its heading and on its colour (the user, 12-20), and stay
       // where they are on the screen when the other block's heading is longer or shorter
@@ -1054,7 +1085,7 @@
       if (!title || d.querySelector(".os26-spec-peek")) continue;
       const peek = document.createElement("span");
       peek.className = "os26-spec-peek";
-      const told = [...d.querySelectorAll(".spec-value")].map((v) => v.textContent.trim().replace(/\s*\([^)]*mm\)/, ""));
+      const told = [...d.querySelectorAll(".spec-value")].map((v) => v.textContent.trim().split("\n")[0].trim().replace(/\s*\([^)]*mm\)/, ""));
       for (const v of told.slice(0, /^Up to [\d,]+ mm\/s$/.test(told[0] || "") || told[1] === "4G" ? 2 : 1)) { const s = document.createElement("span"); s.textContent = v; peek.append(s); }
       title.after(peek);
     }

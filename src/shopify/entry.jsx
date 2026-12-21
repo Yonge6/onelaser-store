@@ -164,16 +164,19 @@ function start() {
   /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
   const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
   if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} talk={talks} />);
-  /* A machine page with no owner reviews of its own: the store's, said as they are (src/components/PdpReviews.jsx),
-     after the videos and before the specs. */
-  const ownReviews = handle && homeReviews.machines.some((m) => m.handle === decodeURIComponent(handle));
+  /* What owners say, after the videos and before the specs: this machine's owners, or the store's reviews said as they are
+     (src/components/PdpReviews.jsx). Where the page has the review app's own list, that list opens in a popup from here
+     (src/shopify/pdp.js, data-os26-judge), so nothing is told twice and a customer can still write a review. */
   const revSpot = document.getElementById("os26-revs"); // an empty place in sections/os26-pdp-highlights.liquid
-  if (handle && !ownReviews && revSpot && document.querySelector(".os26-pdp")) {
+  const asItWas = /^onelaser-xt-desktop/.test(handle || ""); // the XT page keeps the review app's own list (the user, 12-21)
+  if (handle && !asItWas && revSpot && document.querySelector(".os26-pdp")) {
     const at = document.querySelector('#MainContent > .shopify-section[id*="__product_specs_accordion_"]') || document.querySelector("#MainContent > .shopify-section:has(#FAQS)");
     if (at) {
       at.before(revSpot);
-      const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/™/g, "").trim();
-      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} />);
+      const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
+      const list = !!document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews");
+      if (list) document.documentElement.classList.add("os26-revs-on");
+      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} list={list} />);
     }
   }
   document.documentElement.classList.add("os26-on");

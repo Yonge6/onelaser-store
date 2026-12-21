@@ -213,13 +213,13 @@
         "cus_text2_color": "",
         "show_lins_icont": true,
         "icon1": "shopify://shop_images/01-book-free-call-phone.png",
-        "tcvx1": "<p><a href=\"/pages/sales-consultation\" target=\"_blank\" title=\"Book a Free OneLaser Sales Consultation Call\"><strong>Book A Free Call</strong></a></p>",
+        "tcvx1": "<p><a href=\"/pages/sales-consultation\" target=\"_blank\" title=\"Book A Free Call\"><strong>Book A Free Call</strong></a></p>",
         "icon2": "shopify://shop_images/02-download-brochure.png",
-        "tcvx2": "<p><a href=\"https://webforms.pipedrive.com/f/6jZHBZYZj5RYvb19lgBUBK4GTtUUbWz0cUfOwDIomdTJNcNAny0xnvTwBB0DNxGY4H\" target=\"_blank\" title=\"https://webforms.pipedrive.com/f/6jZHBZYZj5RYvb19lgBUBK4GTtUUbWz0cUfOwDIomdTJNcNAny0xnvTwBB0DNxGY4H\"><strong>Download Brochure</strong></a></p>",
+        "tcvx2": "<p><a href=\"https://webforms.pipedrive.com/f/6b3sr0VikjgNp46sfPtXwJnkbsDaS87ioNpFZUVHpchjEVa2A5OgkjuryXaLFIWpz5\" target=\"_blank\" title=\"Download Brochure\"><strong>Download Brochure</strong></a></p>",
         "icon3": "shopify://shop_images/03-lifetime-support-headset.png",
-        "tcvx3": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\"><strong>100% U.S.-based Engineers with  <br/>Lifetime Support</strong></a></p>",
+        "tcvx3": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"100% U.S.-based Engineers with Lifetime Support\"><strong>100% U.S.-based Engineers with Lifetime Support</strong></a></p>",
         "icon4": "shopify://shop_images/04-warranty-shield-check.png",
-        "tcvx4": "<p><strong>Max 3-Year Warranty: Unmatched  <br/>Reliability</strong></p>",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.\"><strong>3/2/1-Year Limited Warranty</strong></a></p>",
         "tcvx5": "",
         "tcvx6": "",
         "padding_top": 60,
@@ -254,18 +254,11 @@
             "target_id": "Highlights"
           }
         },
-        "tab_Materials": {
+        "tab_Morefeatures": {
           "type": "tab",
           "settings": {
-            "title": "Materials",
-            "target_id": "Materials"
-          }
-        },
-        "tab_Specs": {
-          "type": "tab",
-          "settings": {
-            "title": "Specs",
-            "target_id": "Specs"
+            "title": "Features",
+            "target_id": "More-features"
           }
         },
         "tab_Reviews": {
@@ -273,6 +266,13 @@
           "settings": {
             "title": "Reviews",
             "target_id": "Reviews"
+          }
+        },
+        "tab_Specs": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
           }
         },
         "tab_FAQS": {
@@ -285,9 +285,9 @@
       },
       "block_order": [
         "tab_Highlights",
-        "tab_Materials",
-        "tab_Specs",
+        "tab_Morefeatures",
         "tab_Reviews",
+        "tab_Specs",
         "tab_FAQS"
       ],
       "name": "Sticky Tab Nav",
@@ -333,245 +333,6 @@
         "show_suspension": false
       }
     },
-    "slide_introduction_imgs_KX7WnE": {
-      "type": "Slide-introduction-imgs",
-      "blocks": {
-        "slide_introduction_imgs_i4MFBU": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "",
-            "video_url": "shopify://files/videos/XRF Gen 2 Product Walkthrough v10_compressed.mp4",
-            "subtitle": "",
-            "content": "",
-            "author": "",
-            "video_tags": ""
-          }
-        }
-      },
-      "block_order": [
-        "slide_introduction_imgs_i4MFBU"
-      ],
-      "name": "Slide introduction imgs",
-      "settings": {
-        "section_id": "",
-        "subtitle": "<p>OFFICIAL XRF GEN2 FILM</p>",
-        "subtitle_size": 12,
-        "subtitle_phone_size": 12,
-        "title": "Why professionals take XRF seriously.",
-        "title_size": 48,
-        "title_phone_size": 32,
-        "text_row": "left",
-        "text_row_phone": "left",
-        "description": "<p>Start with independent hands-on evaluations and performance testing from experienced laser reviewers.</p>",
-        "descr_size": 16,
-        "descr_phone_size": 14,
-        "content_note": "",
-        "note_text_row": "center",
-        "note_text_row_phone": "left",
-        "max_width": 1280,
-        "padding_top": 60,
-        "padding_bottm": 60,
-        "padding_left": 40,
-        "padding_right": 40,
-        "padding_top_phone": 40,
-        "padding_bottm_phone": 40,
-        "padding_left_phone": 12,
-        "padding_right_phone": 12,
-        "arrange_pc": 1,
-        "arrange_ipad": 1,
-        "arrange_iphone": 1,
-        "note_size": 16,
-        "note_phone_size": 12,
-        "border_radius_size": 8,
-        "border_radius_phone_size": 8,
-        "show_pagination": true,
-        "slide_center": true,
-        "show_loop": false,
-        "show_buttons": true,
-        "background_color": "",
-        "subcolor_heading": "#e7310e",
-        "text_color": "#000000",
-        "description_color": "#6b6b70",
-        "note_color": "",
-        "img_video_radius": "12px"
-      },
-      "disabled": true
-    },
-    "featured_media_video_tBRP8t": {
-      "type": "featured-media-video",
-      "blocks": {
-        "badge_9aVp7c": {
-          "type": "badge",
-          "settings": {
-            "label": "As Seen on TV"
-          }
-        },
-        "badge_kPrF4b": {
-          "type": "badge",
-          "settings": {
-            "label": "FOX & Friends Weekend"
-          }
-        }
-      },
-      "block_order": [
-        "badge_9aVp7c",
-        "badge_kPrF4b"
-      ],
-      "name": "Featured Media Video",
-      "settings": {
-        "section_id": "Feartures",
-        "subheading": "AS SEEN ON TV",
-        "heading": "Featured on FOX & Friends Weekend.",
-        "description": "Discover why OneLaser was featured as a standout tool for makers, creators and small businesses.",
-        "cover_image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_FoxFriendsOneLaserHD_EN_v3.webp",
-        "video_url": "https://www.youtube.com/watch?v=8tn7O69iCnQ",
-        "video_tag_label": "FOX & FRIENDS WEEKEND · VIDEO",
-        "max_width": 1280,
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "padding_left": 30,
-        "padding_right": 30,
-        "padding_top_m": 30,
-        "padding_bottom_m": 30,
-        "padding_left_m": 10,
-        "padding_right_m": 10,
-        "background": "",
-        "subtitle_color": "#E7310E",
-        "title_color": "#000000",
-        "desc_color": "#6b6b70",
-        "btns_background": "#f5f5f7",
-        "btns_color": "#000000",
-        "subtitle_size": 12,
-        "ph_subtitle_size": 12,
-        "title_size": 48,
-        "ph_title_size": 32,
-        "desc_size": 16,
-        "ph_desc_size": 14
-      }
-    },
-    "slide_introduction_imgs_6zAiXQ": {
-      "type": "Slide-introduction-imgs",
-      "blocks": {
-        "slide_introduction_imgs_mwbQKE": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
-            "video_imgs": "shopify://shop_images/02-performance-test-r5m8As2oOJ4.jpg",
-            "subtitle": "PERFORMANCE TEST",
-            "content": "<p>We tested a hobby laser against the OneLaser XRF</p>",
-            "author": "OneLaser",
-            "video_tags": "02 / 06"
-          }
-        },
-        "slide_introduction_imgs_bEidPR": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=jNaj50MkKiE",
-            "video_imgs": "shopify://shop_images/03-long-term-perspective-jNaj50MkKiE.jpg",
-            "subtitle": "LONG-TERM PERSPECTIVE",
-            "content": "<p>\"I was wrong about OneLaser.\"</p>",
-            "author": "Make or Break Shop",
-            "video_tags": "03 / 06"
-          }
-        },
-        "slide_introduction_imgs_bRQgp7": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
-            "video_imgs": "shopify://shop_images/04-full-xrf-review-hwtVOBUCGxw.jpg",
-            "subtitle": "INDEPENDENT HANDS-ON REVIEW",
-            "content": "<p>Full XRF review</p>",
-            "author": "The Louisiana Hobby Guy",
-            "video_tags": "04 / 06"
-          }
-        },
-        "slide_introduction_imgs_EJaaRQ": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=87PrP4Vigzo&t=1s",
-            "video_imgs": "shopify://shop_images/05-before-you-buy-87PrP4Vigzo.jpg",
-            "subtitle": "COMPLETE BUYER OVERVIEW",
-            "content": "<p>Before you buy the XRF</p>",
-            "author": "Velf Creations",
-            "video_tags": "05 / 06"
-          }
-        },
-        "slide_introduction_imgs_m4ijM3": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=zHtW_nGm19U",
-            "video_imgs": "shopify://shop_images/06-creator-review-zHtW_nGm19U.jpg",
-            "subtitle": "CREATOR REVIEW",
-            "content": "<p>Pro desktop laser at a budget price</p>",
-            "author": "Make or Break Shop",
-            "video_tags": "06 / 06"
-          }
-        },
-        "slide_introduction_imgs_os26Film": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "",
-            "video_url": "shopify://files/videos/XRF Gen 2 Product Walkthrough v10_compressed.mp4",
-            "subtitle": "OFFICIAL XRF GEN2 FILM",
-            "content": "<p>Tour the XRF Gen2 desktop laser</p>",
-            "author": "OneLaser",
-            "video_tags": "01 / 06"
-          }
-        }
-      },
-      "block_order": [
-        "slide_introduction_imgs_os26Film",
-        "slide_introduction_imgs_mwbQKE",
-        "slide_introduction_imgs_bEidPR",
-        "slide_introduction_imgs_bRQgp7",
-        "slide_introduction_imgs_EJaaRQ",
-        "slide_introduction_imgs_m4ijM3"
-      ],
-      "name": "Slide introduction imgs",
-      "settings": {
-        "section_id": "",
-        "subtitle": "<p>INDUSTRY & MEDIA VALIDATION</p>",
-        "subtitle_size": 12,
-        "subtitle_phone_size": 12,
-        "title": "Why professionals take XRF seriously.",
-        "title_size": 37,
-        "title_phone_size": 20,
-        "text_row": "left",
-        "text_row_phone": "left",
-        "description": "<p>Start with independent hands-on evaluations and performance testing from experienced laser reviewers.</p>",
-        "descr_size": 16,
-        "descr_phone_size": 14,
-        "content_note": "",
-        "note_text_row": "left",
-        "note_text_row_phone": "center",
-        "max_width": 1280,
-        "padding_top": 60,
-        "padding_bottm": 60,
-        "padding_left": 40,
-        "padding_right": 40,
-        "padding_top_phone": 40,
-        "padding_bottm_phone": 40,
-        "padding_left_phone": 12,
-        "padding_right_phone": 12,
-        "arrange_pc": 3,
-        "arrange_ipad": 3,
-        "arrange_iphone": 1.3,
-        "note_size": 14,
-        "note_phone_size": 10,
-        "border_radius_size": 24,
-        "border_radius_phone_size": 24,
-        "show_pagination": true,
-        "slide_center": false,
-        "show_loop": false,
-        "show_buttons": true,
-        "background_color": "#f5f5f7",
-        "subcolor_heading": "#e73101",
-        "text_color": "",
-        "description_color": "#808080",
-        "note_color": "",
-        "img_video_radius": "24px 24px 0px 0px"
-      }
-    },
     "one_grid_video_images_VMXcfX": {
       "type": "One-grid-video-images",
       "name": "One-grid-video-images",
@@ -603,6 +364,1161 @@
         "block_color_descript": "",
         "show_slide": false,
         "show_suspension": false
+      }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "1,200 mm/s · True 3.5G",
+            "title": "Finish orders in less time.",
+            "text": "Desktop size, 1,200 mm/s, and the detail stays sharp.",
+            "lead": "Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
+            "facts": "1,200 mm/s engraving|True 3.5G acceleration|Timed on four materials",
+            "image_asset": "os26-hero-still-xrf-maker.webp",
+            "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4",
+            "sections": "one_tab_feature_CVRTer",
+            "proof": "Speed test on the first XRF",
+            "proof_by": "OneLaser",
+            "proof_video": "r5m8As2oOJ4"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power70WResult_EN_v2.webp",
+            "size": "core",
+            "claim": "38W or 70W RF",
+            "title": "Pick the power your work needs.",
+            "text": "38W for fine everyday work. 70W for deeper relief and more cutting headroom.",
+            "lead": "Both powers sit in the same machine. The difference is how deep and how thick you want to go.",
+            "facts": "38W: photos, text, daily orders|70W: deeper relief|Both air-cooled",
+            "sections": "one_tab_feature_Hgg9YY"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Up to 30,000 hrs",
+            "title": "Years of work from the RF tube.",
+            "text": "Rated for up to 30,000 hours and cooled by air. Less downtime for you.",
+            "lead": "A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
+            "facts": "Rated up to 30,000 hours|No water chiller|Sealed, low maintenance",
+            "image_asset": "os26-hydra-tile-tube.webp",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_RFLongerLifespan_EN_v3.webp | Fewer tubes to buy | The RF source is rated for up to 30,000 hours and keeps its power steady. That means fewer replacements to buy and fewer days waiting on one. | wide\nicon:no-water | No water to maintain | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power38WResult_EN_v2.webp",
+            "size": "core",
+            "claim": "0.07 mm · 2,000 DPI",
+            "title": "Detail your customers can see.",
+            "text": "Photos, small text and thin lines all come out crisp.",
+            "lead": "The RF beam focuses to a 0.07 mm spot, fine enough for photos, smooth shading and tiny text.",
+            "facts": "0.07 mm spot|Up to 2,000 DPI|≤ 0.01 mm repeat accuracy",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_XRFDetailProof_EN_v3.webp | Small text stays readable | Here a full logo is engraved on the stick of a cotton swab. Fine control of the beam keeps small letters from scorching shut.\nOneLaser_XRFGen2_Product_Image_RFFasterResponseVariant2_EN_v3.webp | Clean edges at speed | RF energy switches on and off fast, so edges stay clean and contrast stays even at speed. | wide"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Print + cut camera",
+            "title": "Contours that land where you drew them.",
+            "text": "A camera in the laser head finds your printed marks and corrects the cut.",
+            "lead": "Print a sheet, lay it on the bed, and the head camera lines the cut up with the print.",
+            "facts": "Camera in the laser head|Finds printed marks|Corrects the cut path",
+            "image_asset": "os26-xrf-camera.webp",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_SmartWorkflowPrintCut_EN_v3.webp | Print and cut without lining up by hand | The camera reads the marks you printed, works out where the sheet really lies, and shifts the cut to match. Fewer ruined prints and less calibrating. | wide\nOneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.webp | See the whole bed from the lid | The lid camera shows the material where it lies, so you can place a design on a scrap or an odd shape and check on the job from your computer. | wide\nicon:target | Focus sets itself | XFocus™ moves to the right distance on its own. A red dot shows where the laser will start."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "heading": "Why makers pick XRF Gen2.",
+        "text": "Five things you notice from the first job.",
+        "popup_only": ""
+      }
+    },
+    "os26_more": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialWood_EN_v3.webp",
+            "title": "See what you could sell",
+            "group": "Materials and projects",
+            "text": "Materials and finished pieces.",
+            "lead": "See what you can make from each material.",
+            "facts": "Wood, acrylic, leather, glass & more|Coated metal, too",
+            "sections": "one_material_showcase_tabs_9DHTic"
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power38WResult_EN_v2.webp",
+            "title": "What's new in Gen2",
+            "group": "Materials and projects",
+            "text": "Power, motion, camera and extraction, next to the first XRF.",
+            "lead": "The same desktop size as the first XRF, with more power on offer and a steadier, cleaner machine around it.",
+            "facts": "70W option|20% lighter laser head|3× extraction",
+            "sections": "product_comparison_table_WkQxih"
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionContinuousJob_EN_v2.webp",
+            "title": "Say yes to longer, taller jobs",
+            "group": "Materials and projects",
+            "text": "Add the Riser Base for work up to 8.5 in tall, and feed long boards straight through.",
+            "lead": "Too long or too tall for most desktops? Two add-ons open XRF up.",
+            "facts": "Up to 8.5 in tall with the riser|No length limit|Rotary-ready",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionContinuousJob_EN_v2.webp | Long boards feed themselves | The optional conveyor moves the board in step with the job, so a long sign comes out as one piece. It needs the Riser Base.\nOneLaser_XRFGen2_Product_Image_BusinessExpansionOptionalHeightVariant2_EN_v2.webp | Room for tall pieces | The optional Riser Base makes room for work up to 8.5 in tall, 40 oz tumblers included. Long stock slides straight through.\nos26-hydra-rotary.webp | Cups and bottles | Add a rotary to engrave tumblers, cups and bottles all the way around. Sold separately; use it with the Riser Base."
+          }
+        },
+        "card_9": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowControlMachine_EN_v2.webp",
+            "title": "Run jobs from the touchscreen",
+            "group": "Ease of use",
+            "text": "Move the head, change settings and check the job on the machine itself.",
+            "lead": "The controls sit where you work, so you don't walk back to the computer for every change.",
+            "facts": "Full touchscreen|Live status and alerts|Wi-Fi, USB or Ethernet",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_SmartWorkflowControlMachine_EN_v2.webp | The whole job at your fingertips | Move the laser head, adjust settings and see the machine's status on one screen. Alarms and faults show up in plain view. | wide\nicon:wifi | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.\nicon:power | Power outage? Pick up where you stopped | When the power comes back, the machine goes on with the job it was on."
+          }
+        },
+        "card_10": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
+            "title": "Keep the software you know",
+            "group": "Ease of use",
+            "text": "LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
+            "lead": "Keep the software you know, or let MakerBoost AI suggest the settings.",
+            "facts": "LightBurn and RDWorks|MakerBoost AI|Windows and macOS",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. It takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your XRF Gen2."
+          }
+        },
+        "card_11": {
+          "type": "card",
+          "settings": {
+            "title": "Swap lenses without tools",
+            "group": "Ease of use",
+            "text": "The lens holder snaps out by magnet, so cleaning takes a moment.",
+            "lead": "A clean lens cuts better. Getting to it should take seconds, not tools.",
+            "facts": "MagSwitch™ magnetic holder|2.5 in lens fitted|Optional 2 in lens",
+            "image_asset": "os26-xrf-magswitch.webp",
+            "sections": "",
+            "items": "os26-xrf-magswitch.webp | Out by magnet, back in place | The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back.\nicon:lens | Two lenses for two jobs | The 2.5 in lens it comes with covers most work. The optional 2 in lens is for finer detail."
+          }
+        },
+        "card_12": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp",
+            "title": "Open the lid and the laser stops",
+            "group": "Safety and reliability",
+            "text": "A Class 1 enclosure with a lid interlock and a heat alarm.",
+            "lead": "The beam stays inside: the laser won't fire while the lid is open.",
+            "facts": "Class 1 enclosure|Lid interlock|Stops when it runs too hot",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp | Closed while it works | The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut.\nicon:heat | Too hot? It stops | A heat alarm watches the machine and stops the laser.\nOneLaser_XRFGen2_Product_Image_SafetyFireProtection_EN_v2.webp | Fire protection in the electronics | Heat-sensing nozzles in the electronics bay respond to flame or to heat of 338°F (170°C)."
+          }
+        },
+        "card_13": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/xseries_65db.jpg",
+            "title": "Easy to share a room with",
+            "group": "Safety and reliability",
+            "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
+            "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
+            "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "sections": "",
+            "items": "xseries_65db.jpg | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+          }
+        },
+        "card_14": {
+          "type": "card",
+          "settings": {
+            "title": "Accurate week after week",
+            "group": "Safety and reliability",
+            "text": "No beam to align at home, and electronics kept away from the smoke.",
+            "lead": "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
+            "facts": "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning",
+            "image_asset": "os26-xrf-counter.webp",
+            "sections": "",
+            "items": "os26-xrf-counter.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
+          }
+        },
+        "card_15": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp",
+            "title": "Full sheets fit without trimming",
+            "group": "Size and setup",
+            "text": "A true 24 × 12 in work area, the size most sheet stock is sold in.",
+            "lead": "Load a standard 24 × 12 in sheet and run it whole.",
+            "facts": "24 × 12 in work area|25.6 × 13.7 in table|No trimming first",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it."
+          }
+        },
+        "card_16": {
+          "type": "card",
+          "settings": {
+            "title": "Add what your shop needs",
+            "group": "Size and setup",
+            "text": "Start with the machine. Add automatic air or indoor filtering when the work asks for it.",
+            "lead": "Nothing here is needed on day one. Each one takes a chore off your hands.",
+            "facts": "Smart Air Assist|Fume extractor|All sold separately",
+            "image_asset": "os26-hot-filtrabox.jpg",
+            "sections": "",
+            "items": "OneLaser_XRFGen2_Product_Image_ReliabilitySafetyRunCleanerVariant2_EN_v2.webp | Air that switches by itself | The optional Smart Air Assist gives strong air for cutting and soft air for engraving, and changes over for you. | wide\nos26-hot-filtrabox.jpg | No window? Filter indoors | A fume extractor cleans the air in the room when you can't vent outdoors."
+          }
+        }
+      },
+      "block_order": [
+        "card_6",
+        "card_7",
+        "card_8",
+        "card_9",
+        "card_10",
+        "card_11",
+        "card_12",
+        "card_13",
+        "card_14",
+        "card_15",
+        "card_16"
+      ],
+      "settings": {
+        "heading": "More XRF Gen2 features.",
+        "text": "",
+        "popup_only": "",
+        "anchor": "More-features"
+      }
+    },
+    "featured_media_video_tBRP8t": {
+      "type": "featured-media-video",
+      "blocks": {
+        "badge_9aVp7c": {
+          "type": "badge",
+          "settings": {
+            "label": "As Seen on TV"
+          }
+        },
+        "badge_kPrF4b": {
+          "type": "badge",
+          "settings": {
+            "label": "FOX & Friends Weekend"
+          }
+        }
+      },
+      "block_order": [
+        "badge_9aVp7c",
+        "badge_kPrF4b"
+      ],
+      "name": "Featured Media Video",
+      "settings": {
+        "section_id": "",
+        "subheading": "",
+        "heading": "Featured on FOX & Friends Weekend.",
+        "description": "Discover why OneLaser was featured as a standout tool for makers, creators and small businesses.",
+        "cover_image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_FoxFriendsOneLaserHD_EN_v3.webp",
+        "video_url": "https://www.youtube.com/watch?v=8tn7O69iCnQ",
+        "video_tag_label": "FOX & FRIENDS WEEKEND · VIDEO",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_left": 30,
+        "padding_right": 30,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 10,
+        "padding_right_m": 10,
+        "background": "",
+        "subtitle_color": "#E7310E",
+        "title_color": "#000000",
+        "desc_color": "#6b6b70",
+        "btns_background": "#f5f5f7",
+        "btns_color": "#000000",
+        "subtitle_size": 12,
+        "ph_subtitle_size": 12,
+        "title_size": 48,
+        "ph_title_size": 32,
+        "desc_size": 16,
+        "ph_desc_size": 14
+      }
+    },
+    "slide_introduction_imgs_6zAiXQ": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "",
+            "video_url": "shopify://files/videos/XRF Gen 2 Product Walkthrough v10_compressed.mp4",
+            "video_imgs": "",
+            "subtitle": "XRF GEN2 · OFFICIAL FILM",
+            "content": "<p>Tour the XRF Gen2 desktop laser</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-r5m8As2oOJ4.jpg",
+            "subtitle": "XRF GEN1 · SPEED TEST",
+            "content": "<p>Hobby laser vs. XRF: does speed matter?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-hwtVOBUCGxw.jpg",
+            "subtitle": "XRF GEN1 · FULL REVIEW",
+            "content": "<p>He tried to find flaws in the XRF</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Louisiana Hobby Guy",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=jNaj50MkKiE",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-jNaj50MkKiE.jpg",
+            "subtitle": "X SERIES · LONG-TERM REVIEW",
+            "content": "<p>“I was wrong about OneLaser”</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=87PrP4Vigzo",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-87PrP4Vigzo.jpg",
+            "subtitle": "XRF GEN1 · BUYER'S GUIDE",
+            "content": "<p>What to know before you buy an XRF</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Velf Creations",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=zHtW_nGm19U",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-zHtW_nGm19U.jpg",
+            "subtitle": "X SERIES · FULL REVIEW",
+            "content": "<p>A pro desktop laser on a budget?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Reviews",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "See XRF put to the test.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Hands-on reviews and speed tests. Each card names the machine in the video.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px",
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3"
+      }
+    },
+    "slide_introduction_imgs_mig8DG": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=WD5has9K3IY",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-WD5has9K3IY.jpg",
+            "subtitle": "DEMO HOST · OWNER STORY",
+            "content": "<p>A firefighter builds a laser business</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HOh6qitWLqI",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-HOh6qitWLqI.jpg",
+            "subtitle": "XRF GEN1 · SMALL BUSINESS",
+            "content": "<p>Which laser fits a small business?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Bearded Builds Co",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=5q2-Iy9Nhdc",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-5q2-Iy9Nhdc.jpg",
+            "subtitle": "XRF GEN1 · UNBOXING",
+            "content": "<p>Out of the box and into first tests</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Bearded Builds Co",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=RMR_8i4D5n8",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-RMR_8i4D5n8.jpg",
+            "subtitle": "XRF GEN1 · TUMBLERS",
+            "content": "<p>Engrave a 20 oz tumbler, step by step</p>",
+            "head_title": "",
+            "description": "",
+            "author": "NTX Laser Engraving & Prints",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=f2cJ7G0t_cw",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-f2cJ7G0t_cw.jpg",
+            "subtitle": "XT / XRF · RISER BASE",
+            "content": "<p>Adding the Riser Base</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Edmonds Woodshop",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=arBKtqSz21o",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-arBKtqSz21o.jpg",
+            "subtitle": "XRF GEN1 · TEST CUTS",
+            "content": "<p>Unboxing and first test cuts</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Peachy Creations",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Owner-stories",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "Real businesses. Real results.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>How owners set up, test and earn with their desktop laser.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px",
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3"
+      }
+    },
+    "product_specs_accordion_qmjcgg": {
+      "type": "Product-specs-accordion",
+      "blocks": {
+        "group_pc4pJD": {
+          "type": "group",
+          "settings": {
+            "group_title": "Laser source"
+          }
+        },
+        "row_MCmcVh": {
+          "type": "row",
+          "settings": {
+            "label": "RF metal tube",
+            "value": "38W / 70W"
+          }
+        },
+        "row_Caf746": {
+          "type": "row",
+          "settings": {
+            "label": "Cooling",
+            "value": "Air-cooled"
+          }
+        },
+        "row_FHawcU": {
+          "type": "row",
+          "settings": {
+            "label": "Rated lifespan",
+            "value": "Up to 30,000 hours"
+          }
+        },
+        "row_7aQ6q8": {
+          "type": "row",
+          "settings": {
+            "label": "Laser type",
+            "value": "Sealed CO₂ RF metal tube, 10.6 µm"
+          }
+        },
+        "group_G6mbhK": {
+          "type": "group",
+          "settings": {
+            "group_title": "Performance"
+          }
+        },
+        "row_a6dBqh": {
+          "type": "row",
+          "settings": {
+            "label": "Real working speed",
+            "value": "1,200 mm/s"
+          }
+        },
+        "row_H4ggVF": {
+          "type": "row",
+          "settings": {
+            "label": "Real working acceleration",
+            "value": "3.5G"
+          }
+        },
+        "row_Ut8bTt": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning accuracy",
+            "value": "≤ 0.01 mm"
+          }
+        },
+        "row_kaMy8q": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum scanning precision",
+            "value": "2,000 DPI"
+          }
+        },
+        "group_RnE4FM": {
+          "type": "group",
+          "settings": {
+            "group_title": "Workspace"
+          }
+        },
+        "row_XKBwYm": {
+          "type": "row",
+          "settings": {
+            "label": "True engraving area",
+            "value": "24 × 12 in (610mm × 305mm)"
+          }
+        },
+        "row_aV4BaE": {
+          "type": "row",
+          "settings": {
+            "label": "Honeycomb table",
+            "value": "25.6 × 13.7 in (650 × 350 mm)"
+          }
+        },
+        "row_F3MriR": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum work height",
+            "value": "8.5 in with optional Riser Base"
+          }
+        },
+        "row_MbY6mk": {
+          "type": "row",
+          "settings": {
+            "label": "Maximum length",
+            "value": "Unlimited with pass-through workflow"
+          }
+        },
+        "group_8Fy8Yx": {
+          "type": "group",
+          "settings": {
+            "group_title": "Control & software"
+          }
+        },
+        "row_Mf7kVU": {
+          "type": "row",
+          "settings": {
+            "label": "Connectivity",
+            "value": "Wi-Fi / USB / Ethernet"
+          }
+        },
+        "row_J3RXWY": {
+          "type": "row",
+          "settings": {
+            "label": "Software",
+            "value": "LightBurn / MakerBoost AI / RDWorks"
+          }
+        },
+        "row_6ci8nE": {
+          "type": "row",
+          "settings": {
+            "label": "Operating systems",
+            "value": "Windows / macOS"
+          }
+        },
+        "row_wGGNc8": {
+          "type": "row",
+          "settings": {
+            "label": "Control panel",
+            "value": "Integrated full touchscreen"
+          }
+        },
+        "row_dKaQA4": {
+          "type": "row",
+          "settings": {
+            "label": "Autofocus",
+            "value": "Integrated XFocus™ motorized autofocus"
+          }
+        },
+        "group_h4RdmA": {
+          "type": "group",
+          "settings": {
+            "group_title": "Machine & electrical"
+          }
+        },
+        "row_Kjpxic": {
+          "type": "row",
+          "settings": {
+            "label": "Standalone size",
+            "value": "42.7 × 28.5 × 10.6 in (1085 × 725 × 268 mm)"
+          }
+        },
+        "row_VJGATa": {
+          "type": "row",
+          "settings": {
+            "label": "Standalone weight",
+            "value": "127 lb"
+          }
+        },
+        "row_VfhMir": {
+          "type": "row",
+          "settings": {
+            "label": "Voltage / frequency",
+            "value": "110–240V AC, 50/60Hz"
+          }
+        },
+        "row_LUfjJJ": {
+          "type": "row",
+          "settings": {
+            "label": "Rated power draw",
+            "value": "672.9W at 115V / 653.5W at 225V"
+          }
+        },
+        "group_8wXzaF": {
+          "type": "group",
+          "settings": {
+            "group_title": "Optics & safety"
+          }
+        },
+        "row_ghNEJX": {
+          "type": "row",
+          "settings": {
+            "label": "Standard focal lens",
+            "value": "2.5 in"
+          }
+        },
+        "row_jDARww": {
+          "type": "row",
+          "settings": {
+            "label": "Laser safety",
+            "value": "Class 1 design"
+          }
+        },
+        "row_cfNzCJ": {
+          "type": "row",
+          "settings": {
+            "label": "Protection",
+            "value": "Lid interlock / heat alarm"
+          }
+        },
+        "row_6LLdec": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning",
+            "value": "Top-cover camera / head camera / RedDot™"
+          }
+        },
+        "group_WQpcUy": {
+          "type": "group",
+          "settings": {
+            "group_title": "Optional expansion"
+          }
+        },
+        "row_rtD4qH": {
+          "type": "row",
+          "settings": {
+            "label": "Smart Air Control",
+            "value": "Optional"
+          }
+        },
+        "row_UiVKJ9": {
+          "type": "row",
+          "settings": {
+            "label": "Riser Base",
+            "value": "Optional · up to 8.5 in work height"
+          }
+        },
+        "row_Ja6VcL": {
+          "type": "row",
+          "settings": {
+            "label": "Automatic Conveyor",
+            "value": "Optional · unlimited-length workflow"
+          }
+        },
+        "row_4UekcM": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary / Fume Extractor / 2 in lens",
+            "value": "Optional"
+          }
+        },
+        "row_os26MgSw": {
+          "type": "row",
+          "settings": {
+            "label": "Lens swaps",
+            "value": "MagSwitch™ tool-free lens swaps"
+          }
+        },
+        "row_os26Path": {
+          "type": "row",
+          "settings": {
+            "label": "Optical path",
+            "value": "Three-mirror optical path"
+          }
+        },
+        "row_os26Expd": {
+          "type": "row",
+          "settings": {
+            "label": "Beam expander",
+            "value": "3× beam expander"
+          }
+        }
+      },
+      "block_order": [
+        "group_pc4pJD",
+        "row_MCmcVh",
+        "row_Caf746",
+        "row_FHawcU",
+        "row_7aQ6q8",
+        "group_G6mbhK",
+        "row_a6dBqh",
+        "row_H4ggVF",
+        "row_Ut8bTt",
+        "row_kaMy8q",
+        "group_RnE4FM",
+        "row_XKBwYm",
+        "row_aV4BaE",
+        "row_F3MriR",
+        "row_MbY6mk",
+        "group_8Fy8Yx",
+        "row_Mf7kVU",
+        "row_J3RXWY",
+        "row_6ci8nE",
+        "row_wGGNc8",
+        "row_dKaQA4",
+        "group_h4RdmA",
+        "row_Kjpxic",
+        "row_VJGATa",
+        "row_VfhMir",
+        "row_LUfjJJ",
+        "group_8wXzaF",
+        "row_ghNEJX",
+        "row_os26MgSw",
+        "row_os26Path",
+        "row_os26Expd",
+        "row_jDARww",
+        "row_cfNzCJ",
+        "row_6LLdec",
+        "group_WQpcUy",
+        "row_rtD4qH",
+        "row_UiVKJ9",
+        "row_Ja6VcL",
+        "row_4UekcM"
+      ],
+      "name": "Product-specs-accordion",
+      "settings": {
+        "section_id": "Specs",
+        "open_first": true,
+        "subheading": "",
+        "heading": "Specifications.",
+        "description": "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery.",
+        "btn_text": "Download Brochure",
+        "btn_link": "",
+        "btn_file": "",
+        "open_new_tab": true,
+        "bg_color": "#ffffff",
+        "accent_color": "#e7310e",
+        "text_color": "#000000",
+        "muted_text_color": "#666666",
+        "border_color": "#d2d2d7",
+        "light_border_color": "#eeeeea",
+        "btn_bg_color": "#e7310e",
+        "btn_text_color": "#ffffff",
+        "subheading_size_pc": 12,
+        "heading_size_pc": 48,
+        "desc_size_pc": 16,
+        "btn_size_pc": 14,
+        "group_title_size_pc": 18,
+        "item_text_size_pc": 12,
+        "subheading_size_m": 12,
+        "heading_size_m": 32,
+        "desc_size_m": 14,
+        "btn_size_m": 13,
+        "group_title_size_m": 18,
+        "item_text_size_m": 12,
+        "max_width": 1280,
+        "btn_border_radius": 24,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 40,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 20
+      }
+    },
+    "one_combination_blocks_JLgdhA": {
+      "type": "one-combination-blocks",
+      "blocks": {
+        "trade_up_card_N7J7WD": {
+          "type": "trade_up_card",
+          "settings": {
+            "margin_top": 20,
+            "width_pc": 100,
+            "card_padding_pc": 36,
+            "card_padding_m": 24,
+            "subheading": "TRADE UP TO XRF",
+            "heading": "Have an old laser? Get up to $300 in XRF trade-up credit.",
+            "description": "Tell OneLaser what you own today and get a trade-up response by email—usually within 24 hours.",
+            "button_text": "Check my trade-up value",
+            "button_link": "https://www.1laser.com/pages/trade-up?utm_source=xrf-gen2-listing&utm_medium=product-page&utm_campaign=xrf-gen2-trade-up",
+            "show_arrow": true,
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "subheading_color": "#e7310e",
+            "heading_color": "#000000",
+            "desc_color": "#777777",
+            "btn_bg_color": "#e7310e",
+            "btn_text_color": "#ffffff"
+          },
+          "disabled": true
+        },
+        "feature_card_4mfF9r": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "correct",
+            "number_text": "01",
+            "title": "30-Day Returns.",
+            "description": "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_3iXNeG": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "safety",
+            "number_text": "02",
+            "title": "3/2/1-Year Limited Warranty.",
+            "description": "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_DzHgif": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 100,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "star",
+            "number_text": "03",
+            "title": "One Support. Real engineers. Real experience.",
+            "description": "Talk to U.S.-based engineers who have built, tuned and repaired these machines.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        }
+      },
+      "block_order": [
+        "trade_up_card_N7J7WD",
+        "feature_card_4mfF9r",
+        "feature_card_3iXNeG",
+        "feature_card_DzHgif"
+      ],
+      "name": "One Combination Blocks",
+      "settings": {
+        "section_id": "FAQS",
+        "heading": "",
+        "subheading": "",
+        "header_align": "left",
+        "bg_color": "#f4f4f4",
+        "main_title_color": "#000000",
+        "main_sub_color": "#666666",
+        "gap_pc": 20,
+        "gap_m": 16,
+        "card_border_radius": 20,
+        "max_width": 1280,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 20,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 12
+      }
+    },
+    "product_feature_faq_8ppdJj": {
+      "type": "product-feature-faq",
+      "blocks": {
+        "faq_item_V86dPY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Should I choose 38W or 70W RF?",
+            "answer": "<p>Choose 38W for fine-detail engraving, photography, text and balanced everyday production. Choose 70W for heavier workloads, visibly deeper 3D relief, sharper high-DPI grayscale at speed and more cutting headroom.</p>"
+          }
+        },
+        "faq_item_8D9dgW": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does XRF Gen2 need water cooling or beam alignment?",
+            "answer": "<p>No water chiller is required for the air-cooled RF source. The optical path is calibrated and locked at the factory, so routine field beam alignment is not part of the normal workflow.</p>"
+          }
+        },
+        "faq_item_eBcrpp": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which accessories are included?",
+            "answer": "<p>The base machine includes integrated autofocus, air assist, the honeycomb table, pass-through access and connectivity. Smart Air, Riser Base, Conveyor, Rotary, Fume Extractor and optional focal lenses are sold separately unless a bundle explicitly lists them.</p>"
+          }
+        },
+        "faq_item_AH6UkY": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which software can I use?",
+            "answer": "<p>XRF Gen2 supports LightBurn, RDWorks and MakerBoost AI on Windows and macOS, including common vector and bitmap formats such as AI, PDF, DXF, SVG, LBRN, BMP, JPG, PNG and TIFF.</p>"
+          }
+        },
+        "faq_item_gJAJqh": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What support is available after purchase?",
+            "answer": "<p>OneLaser provides U.S.-based engineer support and a 3-2-1 warranty: three years on the frame, two years on electronics and one year on the laser source.</p>"
+          }
+        },
+        "faq_item_N9YehE": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does XRF Gen2 plug into a standard outlet?",
+            "answer": "<p>Yes. The US configuration is designed for a standard 110V single-phase outlet, so it does not require the dedicated high-voltage service common to many larger metal laser systems. Confirm the final regional electrical configuration and circuit capacity before installation.</p>"
+          }
+        },
+        "faq_item_TtyfjB": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How much is shipping, and when will my XRF arrive?",
+            "answer": "<p>OneLaser publishes fixed shipping rates for the lower 48 states. Orders typically require 2–4 business days for processing, with average delivery in 3–12 business days after payment. Final freight cost and timing depend on the destination, configuration and carrier conditions.</p>"
+          }
+        },
+        "faq_item_wCrDFU": {
+          "type": "faq_item",
+          "disabled": true,
+          "settings": {
+            "question": "Why does the 70W configuration cost $1,000 more?",
+            "answer": "<p>The 70W source is exactly $1,000 above the equivalent 38W configuration. Both use the same professional XRF Gen2 platform: choose 38W for fine-detail everyday production, or 70W for heavier workloads, deeper relief and more cutting headroom.</p>"
+          }
+        },
+        "judge_me_reviews_review_widget_jFQDLA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          },
+          "disabled": true
+        }
+      },
+      "block_order": [
+        "faq_item_V86dPY",
+        "faq_item_8D9dgW",
+        "faq_item_eBcrpp",
+        "faq_item_AH6UkY",
+        "faq_item_gJAJqh",
+        "faq_item_N9YehE",
+        "faq_item_TtyfjB",
+        "faq_item_wCrDFU",
+        "judge_me_reviews_review_widget_jFQDLA"
+      ],
+      "name": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#000000",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
       }
     },
     "one_tab_feature_TD6JhT": {
@@ -700,7 +1616,8 @@
         "max_width_header": 600,
         "columns_pc": 3,
         "columns_mb": 3
-      }
+      },
+      "disabled": true
     },
     "one_tab_feature_Hgg9YY": {
       "type": "one-tab-feature",
@@ -1149,7 +2066,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_bhwMCk": {
       "type": "product-tech-features",
@@ -1281,7 +2199,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": true
-      }
+      },
+      "disabled": true
     },
     "product_tech_features_MekfAz": {
       "type": "product-tech-features",
@@ -1429,7 +2348,8 @@
         "subtitle_color": "#e7310e",
         "title_color": "#000000",
         "show_border_radius": false
-      }
+      },
+      "disabled": true
     },
     "product_feature_image_hJGBQa": {
       "type": "product-feature-image",
@@ -1487,7 +2407,8 @@
         "padding_top": 10,
         "padding_bottom": 10,
         "blocks_gap": 20
-      }
+      },
+      "disabled": true
     },
     "one_grid_video_images_rypbe6": {
       "type": "One-grid-video-images",
@@ -1927,358 +2848,6 @@
         "padding_left_m": 16
       }
     },
-    "product_specs_accordion_qmjcgg": {
-      "type": "Product-specs-accordion",
-      "blocks": {
-        "group_pc4pJD": {
-          "type": "group",
-          "settings": {
-            "group_title": "Laser source"
-          }
-        },
-        "row_MCmcVh": {
-          "type": "row",
-          "settings": {
-            "label": "RF metal tube",
-            "value": "38W / 70W"
-          }
-        },
-        "row_Caf746": {
-          "type": "row",
-          "settings": {
-            "label": "Cooling",
-            "value": "Air-cooled"
-          }
-        },
-        "row_FHawcU": {
-          "type": "row",
-          "settings": {
-            "label": "Rated lifespan",
-            "value": "Up to 30,000 hours"
-          }
-        },
-        "row_7aQ6q8": {
-          "type": "row",
-          "settings": {
-            "label": "Laser type",
-            "value": "Sealed CO₂ RF metal tube, 10.6 µm"
-          }
-        },
-        "group_G6mbhK": {
-          "type": "group",
-          "settings": {
-            "group_title": "Performance"
-          }
-        },
-        "row_a6dBqh": {
-          "type": "row",
-          "settings": {
-            "label": "Real working speed",
-            "value": "1,200 mm/s"
-          }
-        },
-        "row_H4ggVF": {
-          "type": "row",
-          "settings": {
-            "label": "Real working acceleration",
-            "value": "3.5G"
-          }
-        },
-        "row_Ut8bTt": {
-          "type": "row",
-          "settings": {
-            "label": "Positioning accuracy",
-            "value": "≤ 0.01 mm"
-          }
-        },
-        "row_kaMy8q": {
-          "type": "row",
-          "settings": {
-            "label": "Maximum scanning precision",
-            "value": "2,000 DPI"
-          }
-        },
-        "group_RnE4FM": {
-          "type": "group",
-          "settings": {
-            "group_title": "Workspace"
-          }
-        },
-        "row_XKBwYm": {
-          "type": "row",
-          "settings": {
-            "label": "True engraving area",
-            "value": "24 × 12 in (610mm × 305mm)"
-          }
-        },
-        "row_aV4BaE": {
-          "type": "row",
-          "settings": {
-            "label": "Honeycomb table",
-            "value": "25.6 × 13.7 in (650 × 350 mm)"
-          }
-        },
-        "row_F3MriR": {
-          "type": "row",
-          "settings": {
-            "label": "Maximum work height",
-            "value": "8.5 in with optional Riser Base"
-          }
-        },
-        "row_MbY6mk": {
-          "type": "row",
-          "settings": {
-            "label": "Maximum length",
-            "value": "Unlimited with pass-through workflow"
-          }
-        },
-        "group_8Fy8Yx": {
-          "type": "group",
-          "settings": {
-            "group_title": "Control & software"
-          }
-        },
-        "row_Mf7kVU": {
-          "type": "row",
-          "settings": {
-            "label": "Connectivity",
-            "value": "Wi-Fi / USB / Ethernet"
-          }
-        },
-        "row_J3RXWY": {
-          "type": "row",
-          "settings": {
-            "label": "Software",
-            "value": "LightBurn / MakerBoost AI / RDWorks"
-          }
-        },
-        "row_6ci8nE": {
-          "type": "row",
-          "settings": {
-            "label": "Operating systems",
-            "value": "Windows / macOS"
-          }
-        },
-        "row_wGGNc8": {
-          "type": "row",
-          "settings": {
-            "label": "Control panel",
-            "value": "Integrated full touchscreen"
-          }
-        },
-        "row_dKaQA4": {
-          "type": "row",
-          "settings": {
-            "label": "Autofocus",
-            "value": "Integrated XFocus™ motorized autofocus"
-          }
-        },
-        "group_h4RdmA": {
-          "type": "group",
-          "settings": {
-            "group_title": "Machine & electrical"
-          }
-        },
-        "row_Kjpxic": {
-          "type": "row",
-          "settings": {
-            "label": "Standalone size",
-            "value": "42.7 × 28.5 × 10.6 in (1085 × 725 × 268 mm)"
-          }
-        },
-        "row_VJGATa": {
-          "type": "row",
-          "settings": {
-            "label": "Standalone weight",
-            "value": "127 lb"
-          }
-        },
-        "row_VfhMir": {
-          "type": "row",
-          "settings": {
-            "label": "Voltage / frequency",
-            "value": "110–240V AC, 50/60Hz"
-          }
-        },
-        "row_LUfjJJ": {
-          "type": "row",
-          "settings": {
-            "label": "Rated power draw",
-            "value": "672.9W at 115V / 653.5W at 225V"
-          }
-        },
-        "group_8wXzaF": {
-          "type": "group",
-          "settings": {
-            "group_title": "Optics & safety"
-          }
-        },
-        "row_ghNEJX": {
-          "type": "row",
-          "settings": {
-            "label": "Standard focal lens",
-            "value": "2.5 in"
-          }
-        },
-        "row_jDARww": {
-          "type": "row",
-          "settings": {
-            "label": "Laser safety",
-            "value": "Class 1 design"
-          }
-        },
-        "row_cfNzCJ": {
-          "type": "row",
-          "settings": {
-            "label": "Protection",
-            "value": "Lid interlock / thermal alarm / electrical-bay suppression"
-          }
-        },
-        "row_6LLdec": {
-          "type": "row",
-          "settings": {
-            "label": "Positioning",
-            "value": "Top-cover camera / IVS camera / RedDot™"
-          }
-        },
-        "group_WQpcUy": {
-          "type": "group",
-          "settings": {
-            "group_title": "Optional expansion"
-          }
-        },
-        "row_rtD4qH": {
-          "type": "row",
-          "settings": {
-            "label": "Smart Air Control",
-            "value": "Optional"
-          }
-        },
-        "row_UiVKJ9": {
-          "type": "row",
-          "settings": {
-            "label": "Riser Base",
-            "value": "Optional · up to 8.5 in work height"
-          }
-        },
-        "row_Ja6VcL": {
-          "type": "row",
-          "settings": {
-            "label": "Automatic Conveyor",
-            "value": "Optional · unlimited-length workflow"
-          }
-        },
-        "row_4UekcM": {
-          "type": "row",
-          "settings": {
-            "label": "Rotary / Fume Extractor / 2 in lens",
-            "value": "Optional"
-          }
-        },
-        "row_os26MgSw": {
-          "type": "row",
-          "settings": {
-            "label": "Lens swaps",
-            "value": "MagSwitch™ tool-free lens swaps"
-          }
-        },
-        "row_os26Path": {
-          "type": "row",
-          "settings": {
-            "label": "Optical path",
-            "value": "Three-mirror optical path"
-          }
-        },
-        "row_os26Expd": {
-          "type": "row",
-          "settings": {
-            "label": "Beam expander",
-            "value": "3× beam expander"
-          }
-        }
-      },
-      "block_order": [
-        "group_pc4pJD",
-        "row_MCmcVh",
-        "row_Caf746",
-        "row_FHawcU",
-        "row_7aQ6q8",
-        "group_G6mbhK",
-        "row_a6dBqh",
-        "row_H4ggVF",
-        "row_Ut8bTt",
-        "row_kaMy8q",
-        "group_RnE4FM",
-        "row_XKBwYm",
-        "row_aV4BaE",
-        "row_F3MriR",
-        "row_MbY6mk",
-        "group_8Fy8Yx",
-        "row_Mf7kVU",
-        "row_J3RXWY",
-        "row_6ci8nE",
-        "row_wGGNc8",
-        "row_dKaQA4",
-        "group_h4RdmA",
-        "row_Kjpxic",
-        "row_VJGATa",
-        "row_VfhMir",
-        "row_LUfjJJ",
-        "group_8wXzaF",
-        "row_ghNEJX",
-        "row_os26MgSw",
-        "row_os26Path",
-        "row_os26Expd",
-        "row_jDARww",
-        "row_cfNzCJ",
-        "row_6LLdec",
-        "group_WQpcUy",
-        "row_rtD4qH",
-        "row_UiVKJ9",
-        "row_Ja6VcL",
-        "row_4UekcM"
-      ],
-      "name": "Product-specs-accordion",
-      "settings": {
-        "section_id": "Specs",
-        "open_first": true,
-        "subheading": "COMPLETE DETAILS",
-        "heading": "Specifications.",
-        "description": "Core published specifications for the XRF Gen2 platform. Final bundle content and electrical requirements should be confirmed at checkout.",
-        "btn_text": "Download Brochure",
-        "btn_link": "",
-        "btn_file": "",
-        "open_new_tab": true,
-        "bg_color": "#ffffff",
-        "accent_color": "#e7310e",
-        "text_color": "#000000",
-        "muted_text_color": "#666666",
-        "border_color": "#d2d2d7",
-        "light_border_color": "#eeeeea",
-        "btn_bg_color": "#e7310e",
-        "btn_text_color": "#ffffff",
-        "subheading_size_pc": 12,
-        "heading_size_pc": 48,
-        "desc_size_pc": 16,
-        "btn_size_pc": 14,
-        "group_title_size_pc": 18,
-        "item_text_size_pc": 12,
-        "subheading_size_m": 12,
-        "heading_size_m": 32,
-        "desc_size_m": 14,
-        "btn_size_m": 13,
-        "group_title_size_m": 18,
-        "item_text_size_m": 12,
-        "max_width": 1280,
-        "btn_border_radius": 24,
-        "padding_top_pc": 60,
-        "padding_bottom_pc": 60,
-        "padding_left_pc": 40,
-        "padding_top_m": 30,
-        "padding_bottom_m": 30,
-        "padding_left_m": 20
-      }
-    },
     "product_comparison_table_WkQxih": {
       "type": "product-comparison-table",
       "blocks": {
@@ -2467,117 +3036,6 @@
         "padding_left_m": 15
       }
     },
-    "slide_introduction_imgs_mig8DG": {
-      "type": "Slide-introduction-imgs",
-      "blocks": {
-        "slide_introduction_imgs_nyRyQW": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=WD5has9K3IY",
-            "video_imgs": "shopify://shop_images/08-customer-success-WD5has9K3IY.jpg",
-            "subtitle": "CUSTOMER SUCCESS",
-            "content": "<p>From side project to six-figure business</p>",
-            "author": "OneLaser Demo Host Program",
-            "video_tags": "01 / 05"
-          }
-        },
-        "slide_introduction_imgs_GcHehj": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=HOh6qitWLqI",
-            "video_imgs": "shopify://shop_images/09-business-fit-HOh6qitWLqI.jpg",
-            "subtitle": "SMALL BUSINESS",
-            "content": "<p>Is the XRF right for your business?</p>",
-            "author": "Bearded Builds Co",
-            "video_tags": "02 / 05"
-          }
-        },
-        "slide_introduction_imgs_TPWMty": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=5q2-Iy9Nhdc",
-            "video_imgs": "shopify://shop_images/10-owner-setup-5q2-Iy9Nhdc.jpg",
-            "subtitle": "OWNER SETUP",
-            "content": "<p>OneLaser XRF unboxing and first tests</p>",
-            "author": "Bearded Builds Co · YouTube",
-            "video_tags": "03 / 05"
-          }
-        },
-        "slide_introduction_imgs_4g4bA4": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=f2cJ7G0t_cw",
-            "video_imgs": "shopify://shop_images/11-riser-base-f2cJ7G0t_cw.jpg",
-            "subtitle": "WORKSHOP EXPANSION",
-            "content": "<p>Expand XRF with the Riser Base</p>",
-            "author": "Edmonds Woodshop · YouTube",
-            "video_tags": "04 / 05"
-          }
-        },
-        "slide_introduction_imgs_PdegGE": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=arBKtqSz21o",
-            "video_imgs": "shopify://shop_images/12-maker-test-run-arBKtqSz21o.jpg",
-            "subtitle": "MAKER TEST RUN",
-            "content": "<p>XRF 38W unboxing and test cutting</p>",
-            "author": "Peachy Creations · YouTube",
-            "video_tags": "05 / 05"
-          }
-        }
-      },
-      "block_order": [
-        "slide_introduction_imgs_nyRyQW",
-        "slide_introduction_imgs_GcHehj",
-        "slide_introduction_imgs_TPWMty",
-        "slide_introduction_imgs_4g4bA4",
-        "slide_introduction_imgs_PdegGE"
-      ],
-      "name": "Slide introduction imgs",
-      "settings": {
-        "section_id": "Reviews",
-        "subtitle": "<p><strong>CUSTOMER SUCCESS · OWNER STORIES</strong></p>",
-        "subtitle_size": 10,
-        "subtitle_phone_size": 10,
-        "title": "Real businesses. Real results.",
-        "title_size": 37,
-        "title_phone_size": 20,
-        "text_row": "left",
-        "text_row_phone": "left",
-        "description": "<p>See how business owners use XRF in their workflow, then hear directly from customers who bought and built with it.<br/><br/></p>",
-        "descr_size": 16,
-        "descr_phone_size": 14,
-        "content_note": "",
-        "note_text_row": "left",
-        "note_text_row_phone": "center",
-        "max_width": 1280,
-        "padding_top": 60,
-        "padding_bottm": 60,
-        "padding_left": 40,
-        "padding_right": 40,
-        "padding_top_phone": 40,
-        "padding_bottm_phone": 40,
-        "padding_left_phone": 12,
-        "padding_right_phone": 12,
-        "arrange_pc": 3,
-        "arrange_ipad": 3,
-        "arrange_iphone": 1.3,
-        "note_size": 14,
-        "note_phone_size": 10,
-        "border_radius_size": 24,
-        "border_radius_phone_size": 24,
-        "show_pagination": true,
-        "slide_center": false,
-        "show_loop": false,
-        "show_buttons": true,
-        "background_color": "#f5f5f7",
-        "subcolor_heading": "#e73101",
-        "text_color": "",
-        "description_color": "#808080",
-        "note_color": "",
-        "img_video_radius": "24px 24px 0px 0px"
-      }
-    },
     "feature_card_product_imYk7d": {
       "type": "feature-card-product",
       "blocks": {
@@ -2633,321 +3091,23 @@
         "card_border_color": "#e5e5e5",
         "card_radius": 28,
         "card_padding": 28
-      }
-    },
-    "one_combination_blocks_JLgdhA": {
-      "type": "one-combination-blocks",
-      "blocks": {
-        "trade_up_card_N7J7WD": {
-          "type": "trade_up_card",
-          "settings": {
-            "margin_top": 20,
-            "width_pc": 100,
-            "card_padding_pc": 36,
-            "card_padding_m": 24,
-            "subheading": "TRADE UP TO XRF",
-            "heading": "Have an old laser? Get up to $300 in XRF trade-up credit.",
-            "description": "Tell OneLaser what you own today and get a trade-up response by email—usually within 24 hours.",
-            "button_text": "Check my trade-up value",
-            "button_link": "https://www.1laser.com/pages/trade-up?utm_source=xrf-gen2-listing&utm_medium=product-page&utm_campaign=xrf-gen2-trade-up",
-            "show_arrow": true,
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "subheading_color": "#e7310e",
-            "heading_color": "#000000",
-            "desc_color": "#777777",
-            "btn_bg_color": "#e7310e",
-            "btn_text_color": "#ffffff"
-          },
-          "disabled": true
-        },
-        "feature_card_4mfF9r": {
-          "type": "feature_card",
-          "settings": {
-            "width_pc": 50,
-            "layout_direction": "vertical",
-            "card_padding_pc": 28,
-            "card_padding_m": 24,
-            "icon": "correct",
-            "number_text": "01",
-            "title": "30-Day Returns.",
-            "description": "Take a full 30 days to get to know your XRF. If it's not the right fit for you, just reach out — we'll help you send it back, no hard feelings, no hassle. We'd rather you find the perfect machine than keep one that isn't. (Returns not due to damage or defects carry a 25% restocking fee; original and return shipping are not refunded.)",
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "icon_color": "#e54d26",
-            "number_color": "#777777",
-            "title_color": "#000000",
-            "desc_color": "#666666"
-          }
-        },
-        "feature_card_3iXNeG": {
-          "type": "feature_card",
-          "settings": {
-            "width_pc": 50,
-            "layout_direction": "vertical",
-            "card_padding_pc": 28,
-            "card_padding_m": 24,
-            "icon": "safety",
-            "number_text": "02",
-            "title": "We built it to last. We back it to prove it.",
-            "description": "Every XRF is backed by our 3-2-1 warranty: three years on the frame and structure, two years on electronics, and one year on the laser source — among the strongest coverage in its class. It's not fine print; it's what confidence in our own build quality looks like.",
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "icon_color": "#e54d26",
-            "number_color": "#777777",
-            "title_color": "#000000",
-            "desc_color": "#666666"
-          }
-        },
-        "feature_card_DzHgif": {
-          "type": "feature_card",
-          "settings": {
-            "width_pc": 100,
-            "layout_direction": "vertical",
-            "card_padding_pc": 28,
-            "card_padding_m": 24,
-            "icon": "star",
-            "number_text": "03",
-            "title": "One Support. Real engineers. Real experience.",
-            "description": "When you call OneLaser, you talk to a U.S.-based engineer with more than five years of laser-industry experience on average—people who've built, tuned and repaired these machines, not script readers. That experience means faster answers, first-call solutions and real support. You're not just buying a machine; you're buying the team behind it.",
-            "card_bg_color": "#ffffff",
-            "card_border_color": "rgba(0,0,0,0)",
-            "icon_color": "#e54d26",
-            "number_color": "#777777",
-            "title_color": "#000000",
-            "desc_color": "#666666"
-          }
-        }
       },
-      "block_order": [
-        "trade_up_card_N7J7WD",
-        "feature_card_4mfF9r",
-        "feature_card_3iXNeG",
-        "feature_card_DzHgif"
-      ],
-      "name": "One Combination Blocks",
-      "settings": {
-        "section_id": "FAQS",
-        "heading": "",
-        "subheading": "",
-        "header_align": "left",
-        "bg_color": "#f4f4f4",
-        "main_title_color": "#000000",
-        "main_sub_color": "#666666",
-        "gap_pc": 20,
-        "gap_m": 16,
-        "card_border_radius": 20,
-        "max_width": 1280,
-        "padding_top_pc": 60,
-        "padding_bottom_pc": 60,
-        "padding_left_pc": 20,
-        "padding_top_m": 30,
-        "padding_bottom_m": 30,
-        "padding_left_m": 12
-      }
-    },
-    "product_feature_faq_8ppdJj": {
-      "type": "product-feature-faq",
-      "blocks": {
-        "faq_item_V86dPY": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Should I choose 38W or 70W RF?",
-            "answer": "<p>Choose 38W for fine-detail engraving, photography, text and balanced everyday production. Choose 70W for heavier workloads, visibly deeper 3D relief, sharper high-DPI grayscale at speed and more cutting headroom.</p>"
-          }
-        },
-        "faq_item_8D9dgW": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Does XRF Gen2 need water cooling or beam alignment?",
-            "answer": "<p>No water chiller is required for the air-cooled RF source. The optical path is calibrated and locked at the factory, so routine field beam alignment is not part of the normal workflow.</p>"
-          }
-        },
-        "faq_item_eBcrpp": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Which accessories are included?",
-            "answer": "<p>The base machine includes integrated autofocus, air assist, the honeycomb table, pass-through access and connectivity. Smart Air, Riser Base, Conveyor, Rotary, Fume Extractor and optional focal lenses are sold separately unless a bundle explicitly lists them.</p>"
-          }
-        },
-        "faq_item_AH6UkY": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Which software can I use?",
-            "answer": "<p>XRF Gen2 supports LightBurn, RDWorks and MakerBoost AI on Windows and macOS, including common vector and bitmap formats such as AI, PDF, DXF, SVG, LBRN, BMP, JPG, PNG and TIFF.</p>"
-          }
-        },
-        "faq_item_gJAJqh": {
-          "type": "faq_item",
-          "settings": {
-            "question": "What support is available after purchase?",
-            "answer": "<p>OneLaser provides U.S.-based engineer support and a 3-2-1 warranty: three years on the frame, two years on electronics and one year on the laser source.</p>"
-          }
-        },
-        "faq_item_N9YehE": {
-          "type": "faq_item",
-          "settings": {
-            "question": "Does XRF Gen2 plug into a standard outlet?",
-            "answer": "<p>Yes. The US configuration is designed for a standard 110V single-phase outlet, so it does not require the dedicated high-voltage service common to many larger metal laser systems. Confirm the final regional electrical configuration and circuit capacity before installation.</p>"
-          }
-        },
-        "faq_item_TtyfjB": {
-          "type": "faq_item",
-          "settings": {
-            "question": "How much is shipping, and when will my XRF arrive?",
-            "answer": "<p>OneLaser publishes fixed shipping rates for the lower 48 states. Orders typically require 2–4 business days for processing, with average delivery in 3–12 business days after payment. Final freight cost and timing depend on the destination, configuration and carrier conditions.</p>"
-          }
-        },
-        "faq_item_wCrDFU": {
-          "type": "faq_item",
-          "disabled": true,
-          "settings": {
-            "question": "Why does the 70W configuration cost $1,000 more?",
-            "answer": "<p>The 70W source is exactly $1,000 above the equivalent 38W configuration. Both use the same professional XRF Gen2 platform: choose 38W for fine-detail everyday production, or 70W for heavier workloads, deeper relief and more cutting headroom.</p>"
-          }
-        },
-        "judge_me_reviews_review_widget_jFQDLA": {
-          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-          "settings": {
-            "review_data": "sample_data",
-            "max_width": 1200,
-            "show_shop_reviews": false,
-            "empty_state": "empty_widget"
-          },
-          "disabled": true
-        }
-      },
-      "block_order": [
-        "faq_item_V86dPY",
-        "faq_item_8D9dgW",
-        "faq_item_eBcrpp",
-        "faq_item_AH6UkY",
-        "faq_item_gJAJqh",
-        "faq_item_N9YehE",
-        "faq_item_TtyfjB",
-        "faq_item_wCrDFU",
-        "judge_me_reviews_review_widget_jFQDLA"
-      ],
-      "name": "product-feature-faq",
-      "settings": {
-        "container_width": 1200,
-        "subtitle": "BUYING QUESTIONS",
-        "title": "Good answers before you commit.",
-        "title_size_pc": 48,
-        "title_size_mobile": 32,
-        "subtitle_color": "#e7310e",
-        "title_color": "#000000",
-        "block_title_color": "#000000",
-        "content_color": "#000000",
-        "app_spacing_top": 30,
-        "app_spacing_bottom": 30,
-        "app_spacing_top_ph": 30,
-        "app_spacing_bottom_ph": 30
-      }
-    },
-    "os26_highlights": {
-      "type": "os26-pdp-highlights",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power38WResult_EN_v2.webp",
-            "title": "38W or 70W RF",
-            "text": "Fine detail, or more power for deeper work.",
-            "sections": "one_tab_feature_Hgg9YY"
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_FeatureOverviewCapabilitiesVariant4_EN_v3.webp",
-            "title": "What is new in Gen2",
-            "text": "Side by side with the first XRF.",
-            "sections": "product_comparison_table_WkQxih"
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFDetailProof_EN_v3.webp",
-            "title": "Sharper detail with RF",
-            "text": "Clean small text, photos and fine lines.",
-            "sections": "one_tab_feature_TD6JhT"
-          }
-        },
-        "card_4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SpeedMotionWood_EN_v3.webp",
-            "title": "1,200 mm/s at true 3.5G",
-            "text": "Working speed from Leadshine motors.",
-            "sections": "one_tab_feature_CVRTer"
-          }
-        },
-        "card_5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.webp",
-            "title": "Less setup between jobs",
-            "text": "Camera, autofocus and touchscreen control.",
-            "sections": "product_tech_features_9KBhhB"
-          }
-        },
-        "card_6": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionContinuousJob_EN_v2.webp",
-            "title": "Room to grow",
-            "text": "Optional riser base, rotary and conveyor.",
-            "sections": "product_tech_features_bhwMCk"
-          }
-        },
-        "card_7": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp",
-            "title": "Built-in safety",
-            "text": "Class 1 design, lid interlock and heat alarm.",
-            "sections": "product_tech_features_MekfAz"
-          }
-        },
-        "card_8": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
-            "title": "Software you already know",
-            "text": "LightBurn, RDWorks and MakerBoost AI.",
-            "sections": "product_feature_image_hJGBQa"
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4",
-        "card_5",
-        "card_6",
-        "card_7",
-        "card_8"
-      ],
-      "settings": {
-        "heading": "Take a closer look",
-        "text": "",
-        "popup_only": "",
-        "zoom": "one_grid_video_images_VMXcfX"
-      }
+      "disabled": true
     }
   },
   "order": [
     "main",
     "sticky_tab_nav_BfN6Xk",
     "one_grid_video_images_6dgjaC",
-    "os26_highlights",
     "one_grid_video_images_VMXcfX",
-    "slide_introduction_imgs_KX7WnE",
+    "os26_highlights",
+    "os26_more",
     "featured_media_video_tBRP8t",
     "slide_introduction_imgs_6zAiXQ",
+    "slide_introduction_imgs_mig8DG",
+    "product_specs_accordion_qmjcgg",
+    "one_combination_blocks_JLgdhA",
+    "product_feature_faq_8ppdJj",
     "one_tab_feature_TD6JhT",
     "one_tab_feature_Hgg9YY",
     "one_banner_column_wbjLae",
@@ -2959,11 +3119,7 @@
     "one_grid_video_images_rypbe6",
     "product_opportunities_KPpEnW",
     "one_material_showcase_tabs_9DHTic",
-    "product_specs_accordion_qmjcgg",
     "product_comparison_table_WkQxih",
-    "slide_introduction_imgs_mig8DG",
-    "feature_card_product_imYk7d",
-    "one_combination_blocks_JLgdhA",
-    "product_feature_faq_8ppdJj"
+    "feature_card_product_imYk7d"
   ]
 }

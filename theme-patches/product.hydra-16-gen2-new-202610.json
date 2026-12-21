@@ -2990,7 +2990,7 @@
             "proof_by": "David F, OneLaser XRF owner, on Trustpilot",
             "image_asset": "os26-hydra-tile-tube.webp",
             "sections": "",
-            "items": "OneLaser-Hydra_Gen2-hydra-gen2-rf-lifespan-v2.webp | Fewer tubes to buy | The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one. | wide\nicon:no-water | No water to look after | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop. On the Hybrid, the glass tube still needs its chiller."
+            "items": "OneLaser-Hydra_Gen2-hydra-gen2-rf-lifespan-v2.webp | Fewer tubes to buy | The RF source lasts several times as long as a glass tube and loses power more slowly. That means fewer replacements to buy and fewer days waiting on one. | wide\nicon:no-water | No water to maintain | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop. On the Hybrid, the glass tube still needs its chiller."
           }
         },
         "card_5": {
@@ -3127,7 +3127,7 @@
             "facts": "Live lens temperature|Laser stops on overheating|PM2.5 air monitor",
             "image_asset": "os26-hydra-lens.webp",
             "sections": "",
-            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\nicon:power | Power cut? Pick up where you stopped | When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap.\nicon:air | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
+            "items": "os26-hydra-lens.webp | It looks after the lens | A sensor reads the lens temperature while you work and warns you about heat or dirt before the lens burns.\nos26-hydra-rail.webp | Too hot? The laser stops | If it gets too hot under the rail, an alarm sounds and the laser shuts off.\nicon:power | Power outage? Pick up where you stopped | When the power comes back, Hydra finishes the job it was on, so the piece isn't scrap.\nicon:air | It checks the air too | A built-in PM2.5 monitor keeps track of fine smoke particles in the room."
           }
         },
         "card_14": {

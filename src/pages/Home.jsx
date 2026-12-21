@@ -782,7 +782,7 @@ export function OwnerReviews({ note, series = "" }) {
     <>
       <span className="irv-stars" aria-hidden="true">★★★★★</span>
       <b>{own.average}</b>
-      <em>{t("out of 5")} · {series === "hydra" ? tf("{n} Hydra reviews", { n: own.count }) : `${own.count} ${t("machine reviews")}`}</em>
+      <em>{t("out of 5")} · {series ? tf("{n} {name} reviews", { n: own.count, name: series === "hydra" ? "Hydra" : series.toUpperCase() }) : `${own.count} ${t("machine reviews")}`}</em>
     </>
   );
   return (

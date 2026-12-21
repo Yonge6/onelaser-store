@@ -78,9 +78,22 @@ if (!/const addAll = \(items\) => \(unsure\(true\), Promise\.race\(/.test(js) ||
 if (!/sheet\.addEventListener\("cancel", \(e\) => \{ if \(buying\) e\.preventDefault\(\); \}\)/.test(js) || !/closest\("\.os26-sheet-x"\)\) \{\n\s*if \(buying\) return;/.test(js)) fails.push("src/shopify/pdp.js: the popup must not close (cross, backdrop, Esc) while an add is on its way (buying)");
 if (!/\|\| !unsure\(\)\) return;\n\s*e\.preventDefault\(\);\n\s*e\.stopImmediatePropagation\(\);/.test(js)) fails.push("src/shopify/pdp.js: after an unanswered add the page's own buy buttons (BUY) must lead to the cart for as long as unsure() holds");
 // the filter for the size
-const filter = /filter: hydraSize > (\d+) \? "([\w-]+)" : "([\w-]+)"/.exec(js);
+const filter = /filter: needs\?\.desk \? "filtrabox-micro" : hydraSize > (\d+) \? "([\w-]+)" : "([\w-]+)"/.exec(js);
 if (!filter) fails.push("src/shopify/pdp.js: PARTS_OF.filter must go by the machine's size (hydraSize)");
 else for (const size of [7, 9, 13, 16]) { const h = size > Number(filter[1]) ? filter[2] : filter[3]; if (!new RegExp(`Hydra[^;]*\\b${size}\\b`).test(FILTRA_FOR[h]?.[1] || "")) fails.push(`Hydra ${size} is offered ${h}, which suits "${FILTRA_FOR[h]?.[1]}" (FILTRA_FOR, src/data/supplies.js)`); }
+// every machine page has its list, and a chiller for each glass tube without one of its own (Cobra, first Hydra, Gen2 Hybrid)
+{
+  const list = /const NEEDS = (\[[\s\S]*?\n  \]);/.exec(js);
+  const NEEDS = list ? new Function(`return ${list[1]}`)() : [];
+  const WANT = { "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "hybrid", "onelaser-hydra-9-laser-engraving-machine": "always", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube": "always", "cobra-8-90w-co2-laser-engraver-cutter": "always", "cobra-10-100w-co2-laser-engraver-cutter": "always", "cobra-14-130w-co2-laser-engraver-cutter": "always",
+    "onelaser-xrf-desktop-laser-machine": undefined, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": undefined, "vertigo-vertical-laser-engraver": undefined };
+  for (const [handle, glass] of Object.entries(WANT)) {
+    const hits = NEEDS.filter(([re]) => re.test(handle));
+    if (hits.length !== 1) fails.push(`src/shopify/pdp.js, NEEDS: ${handle} matches ${hits.length} entries, it must be one`);
+    else if (hits[0][1].glass !== glass) fails.push(`src/shopify/pdp.js, NEEDS: ${handle}: a water-cooled glass tube needs the chiller in the cost and the list ("glass": ${glass}), it says ${hits[0][1].glass}`);
+  }
+  for (const h of ["onelaser-industrial-chiller-for-hydra-laser-engraver", "piburn-lite-for-onelaser"]) if (NEEDS.some(([re]) => re.test(h))) fails.push(`src/shopify/pdp.js, NEEDS: ${h} is no machine`);
+}
 // how the cost box counts
 const need = [
   [/if \(!product\) \{ productOnce\(\)\.then\(\(j\) => j && then\(\)\); return null; \}\n\s*const v = pickVariant\(product\.variants, picked, variantId\(\)\);\n\s*if \(!v\) return null;/, "count() waits only for the product to load; a variant that matches nothing is not asked again (it redrew forever)"],

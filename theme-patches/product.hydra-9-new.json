@@ -177,7 +177,8 @@
             "limit_text": 5,
             "block_background": "",
             "block_color": ""
-          }
+          },
+          "disabled": true
         },
         "description": {
           "type": "description",
@@ -228,11 +229,22 @@
             "custom_liquid": "{% render 'bfcm-product-badge', product: product %}"
           },
           "disabled": true
+        },
+        "os26_points": {
+          "type": "feature-description",
+          "settings": {
+            "feature_desc": "<ul><li><strong>100W glass + 38W RF:</strong> two lasers in one machine.</li><li><strong>True speed 1,200 mm/s, 3G:</strong> 29,430 mm/s² acceleration.</li><li><strong>Professional detail:</strong> 2,000 DPI · 0.07 mm RF dot · ≤ 0.01 mm accuracy.</li><li><strong>Work area:</strong> 35.4 × 23.6 in bed · 1.5 in pass-through.</li></ul>",
+            "desk_size": 12,
+            "phone_size": 12,
+            "text_color": "#000000",
+            "text_bold_color": "#000000"
+          }
         }
       },
       "block_order": [
         "bfcm_campaign_badge",
         "title",
+        "os26_points",
         "trustpilot_rating_dDjHeQ",
         "judge_me_reviews_preview_badge_VfatD6",
         "rating",
@@ -279,18 +291,18 @@
         "cus_link2_background": "",
         "cus_text2_color": "",
         "show_lins_icont": false,
-        "icon1": "shopify://shop_images/1_fafcdbc6-6f27-4489-ab1a-ae100646b1cb.png",
-        "tcvx1": "<p><a href=\"https://www.1laser.com/pages/laser-engraving-community\" target=\"_blank\" title=\"https://www.1laser.com/pages/laser-engraving-community\">Join Our Maker Community</a></p>",
-        "icon2": "shopify://shop_images/2_b1a4a2f2-f06d-47cc-9b7e-b372dc963bbb.png",
-        "tcvx2": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\">100% U.S.-Based Engineers  with Lifetime Support</a></p>",
-        "icon3": "shopify://shop_images/90409ec96c75e1231ba84fbdd1676712.png",
-        "tcvx3": "<p><a href=\"https://www.1laser.com/pages/sales-consultation\" target=\"_blank\" title=\"https://www.1laser.com/pages/sales-consultation\">Complimentary Business Consultation</a></p>",
-        "icon4": "shopify://shop_images/4_84871775-3695-42f5-836c-19f18062338c.png",
-        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.\">3/2/1-Year Limited Warranty</a></p>",
+        "icon1": "shopify://shop_images/01-book-free-call-phone.png",
+        "tcvx1": "<p><a href=\"/pages/sales-consultation\" target=\"_blank\" title=\"Book A Free Call\"><strong>Book A Free Call</strong></a></p>",
+        "icon2": "shopify://shop_images/02-download-brochure.png",
+        "tcvx2": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097\" target=\"_blank\" title=\"Download User Manual\"><strong>Download User Manual</strong></a></p>",
+        "icon3": "shopify://shop_images/03-lifetime-support-headset.png",
+        "tcvx3": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"100% U.S.-based Engineers with Lifetime Support\"><strong>100% U.S.-based Engineers with Lifetime Support</strong></a></p>",
+        "icon4": "shopify://shop_images/04-warranty-shield-check.png",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.\"><strong>3/2/1-Year Limited Warranty</strong></a></p>",
         "icon5": "shopify://shop_images/2e8d85413a2e6d8da73a5728323f292b.png",
-        "tcvx5": "<p>Revolutionary Performance at Remarkable Prices!</p>",
+        "tcvx5": "",
         "icon6": "shopify://shop_images/649c4463bf83cf7be66bd4d99848c888.png",
-        "tcvx6": "<p>Designed, Engineered, and Perfected in the USA!</p>",
+        "tcvx6": "",
         "padding_top": 60,
         "padding_bottom": 60,
         "show_tag": false,
@@ -311,6 +323,627 @@
         "more_loan_btn_url": "shopify://pages/financing",
         "switch_section": false,
         "switch_section_id": ""
+      }
+    },
+    "sticky_tab_nav_os26": {
+      "type": "sticky-tab-nav",
+      "blocks": {
+        "tab_Highlights": {
+          "type": "tab",
+          "settings": {
+            "title": "Highlights",
+            "target_id": "Highlights"
+          }
+        },
+        "tab_Morefeatures": {
+          "type": "tab",
+          "settings": {
+            "title": "Features",
+            "target_id": "More-features"
+          }
+        },
+        "tab_Reviews": {
+          "type": "tab",
+          "settings": {
+            "title": "Reviews",
+            "target_id": "Reviews"
+          }
+        },
+        "tab_Specs": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
+          }
+        },
+        "tab_FAQS": {
+          "type": "tab",
+          "settings": {
+            "title": "Support",
+            "target_id": "FAQS"
+          }
+        }
+      },
+      "block_order": [
+        "tab_Highlights",
+        "tab_Morefeatures",
+        "tab_Reviews",
+        "tab_Specs",
+        "tab_FAQS"
+      ],
+      "name": "Sticky Tab Nav",
+      "settings": {
+        "trigger_target_id": "Highlights",
+        "header_offset": 72,
+        "header_offset_phone": 60,
+        "bg_color": "#f3f3f3",
+        "text_color": "#7d7d7d",
+        "active_color": "#ff3b00"
+      }
+    },
+    "rich_text_BgHjDY": {
+      "type": "rich-text",
+      "blocks": {
+        "image_ejtqTT": {
+          "type": "image",
+          "settings": {
+            "img": "shopify://shop_images/Hydra_core_advantage.jpg",
+            "mimg": "shopify://shop_images/Hydra_advantage.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_ejtqTT"
+      ],
+      "settings": {
+        "class": "new__rtext",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
+        "full_width": true,
+        "padding_top": 80,
+        "padding_bottom": 100,
+        "h1_title": false,
+        "scroll_to_form": false,
+        "section_background": ""
+      }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "1,200 mm/s · 3G",
+            "title": "Get more orders out the door.",
+            "text": "Engrave at up to 1,200 mm/s, job after job.",
+            "lead": "Quick starts and stops keep big engraving jobs moving, so more pieces leave the shop each day.",
+            "facts": "Up to 1,200 mm/s|True 3G acceleration|≤ 0.01 mm positioning",
+            "image_asset": "os26-hydra1-inside.webp",
+            "sections": "",
+            "items": "os26-hydra1-inside.webp | Fast across the whole bed | The head reaches up to 1,200 mm/s with 3G (29,430 mm/s²) acceleration, so it spends less time turning around at each end.\nicon:target | Lands where it should | Positioning is accurate to 0.01 mm or better, pass after pass.",
+            "proof": "“The 3G acceleration and 1200mm/s speed crush intricate designs without blurring.”",
+            "proof_by": "Tony Lee, Hydra 9 owner"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "100W glass + 38W RF",
+            "title": "Engrave fine, then cut thick.",
+            "text": "Two lasers in one machine. RF engraves, the glass tube cuts.",
+            "lead": "Use each laser for what it does best, in the same job and on the same piece.",
+            "facts": "38W RF for engraving|100W glass tube for cutting|Switches from your software",
+            "image_asset": "os26-hydra-tile-hybrid.webp",
+            "sections": "",
+            "items": "os26-hydra-fine.webp | Both lasers, one job | RF engraves and the glass tube cuts without moving the piece. The hybrid system is our own patented U.S. design.\nicon:drop | Plan for a chiller | The 100W glass tube is water-cooled and needs a chiller, sold separately. The RF tube is cooled by air.",
+            "proof": "“switching between engraving and cutting in one job via LightBurn saves me hours.”",
+            "proof_by": "Garry C, Hydra 9 owner"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "1.5 in pass-through",
+            "title": "Long boards slide right through.",
+            "text": "Doors front and back, so the bed doesn't limit the length.",
+            "lead": "Feed a long board through the front and out the back, and work it section by section.",
+            "facts": "1.5 in high opening|Front and rear doors|Longer than the bed",
+            "image_asset": "os26-hydra1-board.webp",
+            "sections": "",
+            "items": "os26-hydra1-board.webp | Longer than the bed? Feed it through | The pass-through takes stock up to 1.5 in thick, so signs, planks and long panels go through in sections.",
+            "proof": "“the pass-through door lets me engrave long boards.”",
+            "proof_by": "Ben Murphy, Hydra 9 owner"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "0.07 mm · 2,000 DPI",
+            "title": "Detail your customers can see.",
+            "text": "Fine hair, soft shading and tiny text all come out crisp.",
+            "lead": "The RF beam focuses to a 0.07 mm spot, fine enough for photos and smooth shading.",
+            "facts": "0.07 mm RF spot|Up to 2,000 DPI|Photos and fine lines",
+            "image_asset": "os26-hydra-tile-detail.webp",
+            "sections": "",
+            "items": "22.webp | Fine work stays fine | Layered maps, lace-thin lines and photo engraving keep their detail at up to 2,000 DPI.",
+            "proof": "“The level of detail the Hydra 9 can get with the RF tube is INSANE …”",
+            "proof_by": "Marcus Lane, Hydra 9 owner"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Up to 30,000 hrs",
+            "title": "Years of work from the RF tube.",
+            "text": "The engraving laser is rated for up to 30,000 hours and cooled by air.",
+            "lead": "The laser you engrave with every day is rated for up to 30,000 hours.",
+            "facts": "Rated up to 30,000 hours|RF tube cooled by air|Glass tube can be replaced",
+            "image_asset": "os26-hydra-tile-tube.webp",
+            "sections": "",
+            "items": "4_47e4e667-5fa5-4cc2-88ab-917b15a444b3.png | Fewer tubes to buy | The RF source is rated for up to 30,000 hours. Do the fine work on it, and save the glass tube for cutting.",
+            "proof": "RF vs. glass tube: which engraves better?",
+            "proof_by": "Wrico Goods",
+            "proof_video": "g6Dcglv9sxE"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "heading": "Why shops pick Hydra 9.",
+        "text": "Five things that matter when orders start stacking up.",
+        "popup_only": "1743494324cf198a9c",
+        "zoom": "rich_text_BgHjDY"
+      }
+    },
+    "os26_more": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-material-wood-production-v2.webp",
+            "title": "See what you could make",
+            "group": "Materials and projects",
+            "text": "Signs, décor, leather goods and glass from one machine.",
+            "lead": "Engraving and cutting in one job opens up more kinds of work.",
+            "facts": "Wood and acrylic|Leather and glass|Coated metal",
+            "sections": "",
+            "items": "OneLaser-Hydra_Gen2-hydra-material-wood-production-v2.webp | Wood | Photo engraving, relief, parts and signs. Engrave with RF, then cut the piece out with the glass tube.\nOneLaser-Hydra_Gen2-hydra-material-acrylic-production-v2.webp | Acrylic | Layered signs, displays and organizers with clean outlines.\nOneLaser-Hydra_Gen2-hydra-material-leather-production-v2.webp | Leather | Wallets, straps, tags and patches with even contrast.\nOneLaser-Hydra_Gen2-hydra-material-glass-stone-production-v2.webp | Glass and stone | Frosted artwork on awards, slate, glassware and coasters."
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "title": "Thick, heavy and round work",
+            "group": "Materials and projects",
+            "text": "The bed drops 9.06 in and holds up to 66 lb.",
+            "lead": "Too thick or too heavy for a small laser? Bring it to this one.",
+            "facts": "9.06 in of bed travel|Holds up to 66 lb (30 kg)|Rotary port built in",
+            "image_asset": "os26-hydra-cut.webp",
+            "sections": "",
+            "items": "os26-hydra-cut.webp | Thick pieces | Slabs, boxes and stacked parts fit under the head: the bed travels 9.06 in.\nicon:weight | Heavy stock | The bed holds up to 66 lb (30 kg).\nos26-hydra-rotary.webp | Cups and bottles | Plug a 4-pin rotary into the port to engrave tumblers, cups and bottles. Sold separately."
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/cec4c8e35a07b695b6eb340d263bc10c.png",
+            "title": "Smart setup, less wasted stock",
+            "group": "Ease of use",
+            "text": "See the bed on screen. Autofocus sets the height, and a red dot marks the start.",
+            "lead": "Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
+            "facts": "5 MP camera in the lid|XFocus™ autofocus|Red-dot positioning",
+            "sections": "",
+            "items": "cec4c8e35a07b695b6eb340d263bc10c.png | See the bed on your screen | The camera shows the material where it lies, so you can place a design on a scrap or an odd shape and check on the job from your computer.\nsd.png | Focus sets itself | A sensor and a motorized head find the right distance on their own. Then the red dot shows where the laser will start."
+          }
+        },
+        "card_9": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/654d3e6757084160305a21992fd910ea.png",
+            "title": "Touch the screen or press a key",
+            "group": "Ease of use",
+            "text": "A touchscreen with real buttons beside it, and Wi-Fi to send jobs.",
+            "lead": "Run the job at the machine, or send it from your desk.",
+            "facts": "Touchscreen + real keys|Wi-Fi|1 GB of memory",
+            "sections": "",
+            "items": "654d3e6757084160305a21992fd910ea.png | OneTouch™ control | Move the head, adjust the job and see the machine's status in one place, with real buttons for quick moves. | wide\nicon:wifi | Send jobs without a cable | Start, adjust and check jobs over Wi-Fi."
+          }
+        },
+        "card_10": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Laser_Machine_Sofrware.jpg",
+            "title": "Keep the software you know",
+            "group": "Ease of use",
+            "text": "LightBurn and RDWorks both run it.",
+            "lead": "Keep the software and the files you already have.",
+            "facts": "LightBurn|RDWorks|AI, PDF, DXF, SVG and more",
+            "sections": "",
+            "items": "Laser_Machine_Sofrware.jpg | Open the files you have | It takes AI, PDF, DXF, SVG, PLT, RD, BMP, JPG, PNG, GIF, TIFF and more."
+          }
+        },
+        "card_11": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/565s.png",
+            "title": "Open the lid and the laser stops",
+            "group": "Safety and reliability",
+            "text": "A lid interlock and a heat alarm watch over the job.",
+            "lead": "The laser won't fire while a cover is open.",
+            "facts": "Lid interlock|Stops when it runs too hot|Fully enclosed",
+            "sections": "",
+            "items": "565s.png | Open a cover and it won't fire | Sensors hold the laser off until everything is closed.\nicon:heat | Too hot? It stops | If the temperature climbs, an alarm goes off and the laser stops.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust."
+          }
+        },
+        "card_12": {
+          "type": "card",
+          "settings": {
+            "title": "Cleaner cuts, cleaner air",
+            "group": "Safety and reliability",
+            "text": "Adjustable air keeps edges clean, and FumeGuard™ keeps watch on the smoke.",
+            "lead": "Less scorching on the piece and less smoke in the room.",
+            "facts": "Adjustable air assist|Built-in air switch|FumeGuard™",
+            "image_asset": "os26-hydra-tile-air.webp",
+            "sections": "",
+            "items": "os26-hydra-tile-air.webp | Air that follows the job | Set the airflow to suit the material. A built-in solenoid turns it on and off with the job.\nicon:tested | FumeGuard™ | A built-in system helps manage the fumes while you work.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+          }
+        },
+        "card_13": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/571.png",
+            "title": "Steady on long runs",
+            "group": "Safety and reliability",
+            "text": "A bed that stays level and a honeycomb that doesn't drift.",
+            "lead": "The last piece of the run should look like the first.",
+            "facts": "Synchronized bed belts|Locking honeycomb pins|Tool-free lens change",
+            "sections": "",
+            "items": "571.png | The honeycomb stays put | Locking pins hold the table in place, so repeat jobs line up.\nicon:level | The bed moves as one | Synchronized belts raise and lower the whole bed evenly, even after years of use.\nos26-hydra1-lens-tube.webp | Change lenses by hand | QuickSwitch™ lens tubes swap without tools."
+          }
+        },
+        "card_14": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Hydra-PC__20.jpg",
+            "title": "Room for big sheets",
+            "group": "Size and setup",
+            "text": "A 35.4 × 23.6 in bed.",
+            "lead": "Run full sheets, or fill the bed with small parts and let it work.",
+            "facts": "35.4 × 23.6 in work area|Honeycomb table included|628 lb (285 kg)",
+            "sections": "",
+            "items": "Hydra-PC__20.jpg | 35.4 × 23.6 in of work area | Enough for large signs, or a batch of small orders in one go."
+          }
+        },
+        "card_15": {
+          "type": "card",
+          "settings": {
+            "title": "Plan the delivery",
+            "group": "Size and setup",
+            "text": "It comes apart in layers to get through the door, and runs on a regular 110–120V outlet.",
+            "lead": "Check the doorway, the outlet, the exhaust and the chiller before it ships. We'll help.",
+            "facts": "Comes apart in three layers|110–120V, 15 A or more|Chiller sold separately",
+            "image_asset": "os26-cobra-chiller.webp",
+            "sections": "",
+            "items": "icon:layers | Through a standard door | The top and middle layers together stand 31.5 in tall and the bottom layer 9.25 in. Take it apart, bring it in, put it back together.\nicon:plug | Power and exhaust | It needs a 110–120V outlet on a breaker of 15 A or more. The exhaust port is 5.91 in across.\nos26-cobra-chiller.webp | A chiller for the glass tube | The glass tube is water-cooled. The OneLaser chiller fits it and is sold separately."
+          }
+        }
+      },
+      "block_order": [
+        "card_6",
+        "card_7",
+        "card_8",
+        "card_9",
+        "card_10",
+        "card_11",
+        "card_12",
+        "card_13",
+        "card_14",
+        "card_15"
+      ],
+      "settings": {
+        "heading": "More Hydra 9 features.",
+        "text": "",
+        "popup_only": "",
+        "anchor": "More-features"
+      }
+    },
+    "slide_introduction_imgs_os26t": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=y0YUu-4rx7A",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-y0YUu-4rx7A.webp",
+            "subtitle": "HYDRA 9 GEN1 · FULL REVIEW",
+            "content": "<p>Should you get an industrial-size laser?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Make or Break Shop",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=sJx0-QZcXWo",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-sJx0-QZcXWo.jpg",
+            "subtitle": "HYDRA 9 GEN1 · SETUP",
+            "content": "<p>From crate to first cut: the full setup</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Rise N Grind Workshop",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=g6Dcglv9sxE",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-g6Dcglv9sxE.jpg",
+            "subtitle": "HYDRA 9 GEN1 · ENGRAVING TEST",
+            "content": "<p>RF vs. glass tube: which engraves better?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Wrico Goods",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=ZQ_VhgOepXE",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-ZQ_VhgOepXE.webp",
+            "subtitle": "HYDRA 9 GEN1 · CUT TEST",
+            "content": "<p>RF vs. glass tube: which cuts better?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Wrico Goods",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=0gGxQMZZhOs",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-0gGxQMZZhOs.jpg",
+            "subtitle": "HYDRA 9 GEN1 · PROJECT",
+            "content": "<p>How to make leather patch hats</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Wrico Goods",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=PLChFiyF-hs",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-PLChFiyF-hs.jpg",
+            "subtitle": "HYDRA 9 GEN1 · DELIVERY",
+            "content": "<p>Will a Hydra 9 fit through a door?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Wrico Goods",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Reviews",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "See Hydra put to the test.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Hands-on reviews and side-by-side tests. Each card names the machine in the video.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
+      }
+    },
+    "slide_introduction_imgs_8akjPp": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HhpgAgg2ZCs",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-HhpgAgg2ZCs.jpg",
+            "subtitle": "HYDRA 9 · OWNER STORY",
+            "content": "<p>The truth after a year with a Hydra 9</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=mUyYcwdeC1g",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-mUyYcwdeC1g.jpg",
+            "subtitle": "HYDRA 9 · OWNER REVIEW",
+            "content": "<p>One year in with a Hydra 9</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Ash & Ember Woodshop",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=Fqtlsk_NsKM",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-Fqtlsk_NsKM.webp",
+            "subtitle": "HYDRA 13 · OWNER STORY",
+            "content": "<p>A pottery owner on her Hydra 13</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HdP62cQVzs0",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-HdP62cQVzs0.webp",
+            "subtitle": "HYDRA 16 GEN1 · OWNER STORY",
+            "content": "<p>The machine behind his best-selling maps</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=xTiWwD_oB3U",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-xTiWwD_oB3U.jpg",
+            "subtitle": "HYDRA 7 · OWNER REVIEW",
+            "content": "<p>Six months with a Hydra 7</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Bandit Laser Co.",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=77h3hifh4kM",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-77h3hifh4kM.jpg",
+            "subtitle": "HYDRA · PASS-THROUGH",
+            "content": "<p>Using the pass-through doors</p>",
+            "head_title": "",
+            "description": "",
+            "author": "Woodwork by Allan",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide-introduction-imgs",
+      "settings": {
+        "section_id": "Owner-stories",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "Real businesses. Real results.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>From pottery tools to best-selling maps: see how owners put Hydra to work.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
       }
     },
     "video_local_ugc_zbM9XB": {
@@ -369,1409 +1002,528 @@
         "title": "Why do so many people love OneLaser? Just let them tell you."
       }
     },
-    "rich_text_BgHjDY": {
-      "type": "rich-text",
+    "product_specs_accordion_os26": {
+      "type": "Product-specs-accordion",
       "blocks": {
-        "image_ejtqTT": {
-          "type": "image",
+        "group_1": {
+          "type": "group",
           "settings": {
-            "img": "shopify://shop_images/Hydra_core_advantage.jpg",
-            "mimg": "shopify://shop_images/Hydra_advantage.webp"
+            "group_title": "Laser source"
+          }
+        },
+        "row_1_1": {
+          "type": "row",
+          "settings": {
+            "label": "Glass CO₂ tube",
+            "value": "100W",
+            "value_note": ""
+          }
+        },
+        "row_1_2": {
+          "type": "row",
+          "settings": {
+            "label": "RF metal tube",
+            "value": "38W",
+            "value_note": ""
+          }
+        },
+        "row_1_3": {
+          "type": "row",
+          "settings": {
+            "label": "Cooling",
+            "value": "Glass tube: water. RF tube: air",
+            "value_note": ""
+          }
+        },
+        "row_1_4": {
+          "type": "row",
+          "settings": {
+            "label": "Water chiller",
+            "value": "Required, sold separately",
+            "value_note": ""
+          }
+        },
+        "row_1_5": {
+          "type": "row",
+          "settings": {
+            "label": "RF tube life",
+            "value": "Up to 30,000 hours",
+            "value_note": ""
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "group_title": "Performance"
+          }
+        },
+        "row_2_1": {
+          "type": "row",
+          "settings": {
+            "label": "Max speed",
+            "value": "Up to 1,200 mm/s",
+            "value_note": ""
+          }
+        },
+        "row_2_2": {
+          "type": "row",
+          "settings": {
+            "label": "Acceleration",
+            "value": "3G",
+            "value_note": ""
+          }
+        },
+        "row_2_3": {
+          "type": "row",
+          "settings": {
+            "label": "Resolution",
+            "value": "Up to 2,000 DPI",
+            "value_note": ""
+          }
+        },
+        "row_2_4": {
+          "type": "row",
+          "settings": {
+            "label": "Laser spot",
+            "value": "RF 0.07 mm, glass tube 0.25 mm",
+            "value_note": ""
+          }
+        },
+        "row_2_5": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning accuracy",
+            "value": "≤ 0.01 mm",
+            "value_note": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "group_title": "Workspace"
+          }
+        },
+        "row_3_1": {
+          "type": "row",
+          "settings": {
+            "label": "Work area",
+            "value": "35.4 × 23.6 in (900 × 600 mm)",
+            "value_note": ""
+          }
+        },
+        "row_3_2": {
+          "type": "row",
+          "settings": {
+            "label": "Bed travel",
+            "value": "9.06 in (230 mm)",
+            "value_note": ""
+          }
+        },
+        "row_3_3": {
+          "type": "row",
+          "settings": {
+            "label": "Pass-through",
+            "value": "1.5 in (38 mm)",
+            "value_note": ""
+          }
+        },
+        "row_3_4": {
+          "type": "row",
+          "settings": {
+            "label": "Max workpiece weight",
+            "value": "66 lb (30 kg)",
+            "value_note": ""
+          }
+        },
+        "row_3_5": {
+          "type": "row",
+          "settings": {
+            "label": "Honeycomb table",
+            "value": "Included",
+            "value_note": ""
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "group_title": "Control & software"
+          }
+        },
+        "row_4_1": {
+          "type": "row",
+          "settings": {
+            "label": "Control panel",
+            "value": "OneTouch+™ touchscreen with keys",
+            "value_note": ""
+          }
+        },
+        "row_4_2": {
+          "type": "row",
+          "settings": {
+            "label": "Software",
+            "value": "LightBurn / RDWorks",
+            "value_note": ""
+          }
+        },
+        "row_4_3": {
+          "type": "row",
+          "settings": {
+            "label": "Connectivity",
+            "value": "Wi-Fi",
+            "value_note": ""
+          }
+        },
+        "row_4_4": {
+          "type": "row",
+          "settings": {
+            "label": "Camera",
+            "value": "5 MP, in the lid",
+            "value_note": ""
+          }
+        },
+        "row_4_5": {
+          "type": "row",
+          "settings": {
+            "label": "Autofocus",
+            "value": "XFocus™",
+            "value_note": ""
+          }
+        },
+        "row_4_6": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning",
+            "value": "Red dot",
+            "value_note": ""
+          }
+        },
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "group_title": "Machine & electrical"
+          }
+        },
+        "row_5_1": {
+          "type": "row",
+          "settings": {
+            "label": "Machine size",
+            "value": "59.05 × 45.07 × 40.74 in",
+            "value_note": "Some builds are 74.8 in long: check with us before delivery"
+          }
+        },
+        "row_5_2": {
+          "type": "row",
+          "settings": {
+            "label": "Machine weight",
+            "value": "628 lb (285 kg)",
+            "value_note": ""
+          }
+        },
+        "row_5_3": {
+          "type": "row",
+          "settings": {
+            "label": "Outlet",
+            "value": "110–120V, 15 A breaker or more",
+            "value_note": ""
+          }
+        },
+        "row_5_4": {
+          "type": "row",
+          "settings": {
+            "label": "Exhaust port",
+            "value": "5.91 in across",
+            "value_note": ""
+          }
+        },
+        "group_6": {
+          "type": "group",
+          "settings": {
+            "group_title": "Safety"
+          }
+        },
+        "row_6_1": {
+          "type": "row",
+          "settings": {
+            "label": "Covers",
+            "value": "Laser stops when a cover opens",
+            "value_note": ""
+          }
+        },
+        "row_6_2": {
+          "type": "row",
+          "settings": {
+            "label": "Overheating",
+            "value": "Alarm, then the laser stops",
+            "value_note": ""
+          }
+        },
+        "row_6_3": {
+          "type": "row",
+          "settings": {
+            "label": "Fume control",
+            "value": "FumeGuard™",
+            "value_note": ""
+          }
+        },
+        "row_6_4": {
+          "type": "row",
+          "settings": {
+            "label": "Air assist",
+            "value": "Built-in solenoid",
+            "value_note": ""
           }
         }
       },
       "block_order": [
-        "image_ejtqTT"
+        "group_1",
+        "row_1_1",
+        "row_1_2",
+        "row_1_3",
+        "row_1_4",
+        "row_1_5",
+        "group_2",
+        "row_2_1",
+        "row_2_2",
+        "row_2_3",
+        "row_2_4",
+        "row_2_5",
+        "group_3",
+        "row_3_1",
+        "row_3_2",
+        "row_3_3",
+        "row_3_4",
+        "row_3_5",
+        "group_4",
+        "row_4_1",
+        "row_4_2",
+        "row_4_3",
+        "row_4_4",
+        "row_4_5",
+        "row_4_6",
+        "group_5",
+        "row_5_1",
+        "row_5_2",
+        "row_5_3",
+        "row_5_4",
+        "group_6",
+        "row_6_1",
+        "row_6_2",
+        "row_6_3",
+        "row_6_4"
       ],
+      "name": "Product-specs-accordion",
       "settings": {
-        "class": "new__rtext",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "full_width": true,
-        "padding_top": 80,
-        "padding_bottom": 100,
-        "h1_title": false,
-        "scroll_to_form": false,
-        "section_background": ""
+        "section_id": "Specs",
+        "open_first": true,
+        "subheading": "",
+        "heading": "Specifications.",
+        "description": "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery.",
+        "btn_text": "User Manual",
+        "btn_link": "",
+        "btn_file": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097",
+        "open_new_tab": true,
+        "bg_color": "#ffffff",
+        "accent_color": "#e7310e",
+        "text_color": "#000000",
+        "muted_text_color": "#666666",
+        "border_color": "#d2d2d7",
+        "light_border_color": "#eeeeea",
+        "btn_bg_color": "#e7310e",
+        "btn_text_color": "#ffffff",
+        "subheading_size_pc": 12,
+        "heading_size_pc": 48,
+        "desc_size_pc": 16,
+        "btn_size_pc": 14,
+        "group_title_size_pc": 18,
+        "item_text_size_pc": 12,
+        "subheading_size_m": 12,
+        "heading_size_m": 32,
+        "desc_size_m": 14,
+        "btn_size_m": 13,
+        "group_title_size_m": 18,
+        "item_text_size_m": 12,
+        "max_width": 1280,
+        "btn_border_radius": 24,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 40,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 20
       }
     },
-    "img_text_1_BriLDe": {
-      "type": "img_text-1",
-      "custom_css": [
-        "section {background: #111111;}",
-        "strong,p,div {color: #fff;}"
-      ],
-      "settings": {
-        "he": "",
-        "he_special": "",
-        "img2": "shopify://shop_images/Hydra-PC__07.jpg",
-        "text1": "<p><strong>Go Big Or Go Home</strong></p><p>Industry-leading 1.5″ pass-through door design handles oversized materials effortlessly; created without constraints.</p>",
-        "text1_special": "",
-        "text2": "<p><strong>Adjustable Airflow</strong></p><p>Say goodbye to smoke and burn marks with adjustable airflow for cleaner, sharper cuts—maximize laser efficiency, safety, and material versatility.</p>",
-        "text2_special": "",
-        "text3": "<p><strong>QuickSwitch™</strong></p><p>Switch focusing lenses quickly and easily, with no tools required.</p>",
-        "text3_special": "",
-        "text4": "<p><strong>The Right Size for Your Projects</strong></p><p>The Hydra 9 boasts a bed size of 35.43'' x 23.62'', making it suitable for any creative project you have in mind.</p>",
-        "text4_special": ""
-      }
-    },
-    "rich_text_qMh3A6": {
-      "type": "rich-text",
+    "one_combination_blocks_os26": {
+      "type": "one-combination-blocks",
       "blocks": {
-        "image_DqRipY": {
-          "type": "image",
+        "feature_card_4mfF9r": {
+          "type": "feature_card",
           "settings": {
-            "img": "shopify://shop_images/654d3e6757084160305a21992fd910ea.png",
-            "mimg": "shopify://shop_images/2_87888726-d003-431c-be0e-3a1d7c07689f.png"
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "correct",
+            "number_text": "01",
+            "title": "30-Day Returns.",
+            "description": "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_3iXNeG": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "safety",
+            "number_text": "02",
+            "title": "3/2/1-Year Limited Warranty.",
+            "description": "Mechanical parts: 3 years. Electrical: 2 years. Optics and laser source: 1 year.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_DzHgif": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 100,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "star",
+            "number_text": "03",
+            "title": "One Support. Real engineers. Real experience.",
+            "description": "Talk to U.S.-based engineers who have built, tuned and repaired these machines.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
           }
         }
       },
       "block_order": [
-        "image_DqRipY"
+        "feature_card_4mfF9r",
+        "feature_card_3iXNeG",
+        "feature_card_DzHgif"
       ],
+      "name": "One Combination Blocks",
       "settings": {
-        "class": "new__rtext2",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 100,
-        "h1_title": false,
-        "scroll_to_form": false,
-        "section_background": ""
+        "section_id": "FAQS",
+        "heading": "",
+        "subheading": "",
+        "header_align": "left",
+        "bg_color": "#f4f4f4",
+        "main_title_color": "#000000",
+        "main_sub_color": "#666666",
+        "gap_pc": 20,
+        "gap_m": 16,
+        "card_border_radius": 20,
+        "max_width": 1280,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 20,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 12
       }
     },
-    "image_banner_h8LezH": {
-      "type": "image-banner",
+    "product_feature_faq_os26": {
+      "type": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#000000",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      },
       "blocks": {
-        "heading_pjinwP": {
-          "type": "heading",
-          "disabled": true,
+        "faq_item_1": {
+          "type": "faq_item",
           "settings": {
-            "heading": "<p>Panoramic Visibility</p>",
-            "heading_special": "",
-            "heading_size": "h1"
+            "question": "What is the Dual-Laser System?",
+            "answer": "<p>The <a href=\"https://www.1laser.com/collections/hydra-series\" target=\"_blank\" title=\"Hydra Dual-Laser System\">Hydra Dual-Laser System</a> is a cutting-edge dual-power-source laser platform combining a <a href=\"https://www.1laser.com/blogs/topic/rf-co2-laser-vs-glass-tube-co2-laser\" target=\"_blank\" title=\"glass CO2 laser tube and an RF metal tube\">glass CO2 laser tube and an RF metal tube</a>. The design of these two laser tubes optimizes their performance for various laser processing tasks, offering unparalleled cutting versatility and precision.</p>"
           }
         },
-        "text_rpUX3g": {
-          "type": "text",
+        "faq_item_2": {
+          "type": "faq_item",
           "settings": {
-            "text": "<h2>Panoramic Visibility</h2><p>Our expansive panel design offers a seamless connection to every process of your projects.</p>",
-            "text_special": "",
-            "text_style": "body"
+            "question": "How fast can Hydra engrave?",
+            "answer": "<p>The maximum engraving speed is an impressive 1200 mm/s, paired with 3G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How fast can Hydra cut?",
+            "answer": "<p>This will depend on the model, the glass tube's wattage, and how thick the material is.<br/><br/><em>For example, if you are cutting ⅛” acrylic on the Hydra 9, you can cut this with the glass tube going about 25 mm/s, but with the Hydra 16, you will be able to cut it going 35 mm/s or faster.</em></p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I engrave on metal with Hydra?",
+            "answer": "<p>You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-projects\" title=\"laser engraving projects\">laser engraving projects</a>.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I engrave cups with Hydra?",
+            "answer": "<p>Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-tumbler\" target=\"_blank\" title=\"engrave cylindrical objects\">engrave cylindrical objects</a> such as cups.  <br/><br/><em>Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality </em><a href=\"https://www.1laser.com/collections/laser-rotary-attachments\" target=\"_blank\" title=\"rotary attachments\"><em>rotary attachments</em></a><em>.</em></p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does the Hydra come with a built-in solenoid?",
+            "answer": "<p>Yes, the Hydra comes with a built-in solenoid, allowing automatic control of the air assist system for improved laser cutting and engraving efficiency. <br/><br/>The solenoid is a crucial component in laser machines for controlling the air assist system. Its function not only enhances the efficiency and quality of cutting and engraving but also optimizes the workflow through automated control. <br/><br/>If your laser machine does not come equipped with a solenoid, you may need to manually operate the airflow switch, which can increase workload and lead to resource wastage. <br/><br/>Choosing a solenoid can significantly improve productivity and product quality, especially in scenarios involving frequent cutting and engraving tasks.</p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I plug Hydra into a regular outlet?",
+            "answer": "<p>Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.</p>"
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can Hydra fit through a regular door?",
+            "answer": "<p>It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers, totaling 40.75″ in height: The top and middle layers combined measure 31.50″. The bottom layer measures 9.25″.</p>"
           }
         }
       },
       "block_order": [
-        "heading_pjinwP",
-        "text_rpUX3g"
-      ],
-      "custom_css": [
-        ".banner--desktop-transparent .banner__box {padding-top: 0;}"
-      ],
-      "settings": {
-        "class": "",
-        "head": "",
-        "page_name": "",
-        "show_bread_crumbs": false,
-        "image": "shopify://shop_images/Hydra-PC__20_e8abb260-edcf-4e74-9a0d-6f291b6a7d6f.webp",
-        "image_overlay_opacity": 40,
-        "image_height": "adapt",
-        "desktop_content_position": "top-center",
-        "show_text_box": false,
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true,
-        "use_h1_tag_for_title": true,
-        "show_top_image": false
-      }
-    },
-    "rich_text_bLVAgw": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_xphPi8": {
-          "type": "heading",
-          "settings": {
-            "heading": "Speed is the King",
-            "heading_special": "",
-            "heading_size": "h1"
-          }
-        },
-        "text_pYwMyJ": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Maximize productivity with high-speed engraving—true 3G acceleration (29,430 mm/s²) and engraving speeds up to 1200 mm/s on all Hydra Series. Elevate your efficiency and creativity with the <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\" target=\"_blank\" title=\"OneLaser solution\">OneLaser solution</a>.</p>",
-            "text_special": "",
-            "enable_collapse": false,
-            "collapse_lines": 3
-          }
-        },
-        "image_qwL8yp": {
-          "type": "image",
-          "settings": {
-            "img": "shopify://shop_images/cec4c8e35a07b695b6eb340d263bc10c_62231541-8f11-4169-b0fc-fde7504c3ef1.webp",
-            "mimg": "shopify://shop_images/3_aa15cd49-3bcc-4d93-a7ea-45732b7513fd.webp"
-          }
-        }
-      },
-      "block_order": [
-        "heading_xphPi8",
-        "text_pYwMyJ",
-        "image_qwL8yp"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "class": "",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "full_width": true,
-        "padding_top": 100,
-        "padding_bottom": 100,
-        "h1_title": false,
-        "scroll_to_form": false,
-        "section_background": ""
-      }
-    },
-    "image_with_text_YdtzGX": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_hzpiLA": {
-          "type": "heading",
-          "settings": {
-            "heading": "3D Photorealistic",
-            "heading_size": "h1"
-          }
-        },
-        "text_PJqYxG": {
-          "type": "text",
-          "settings": {
-            "text": "<p>The 3D photorealistic solution offers unmatched accuracy of 0.05mm and features a long-lasting <a href=\"https://www.1laser.com/blogs/topic/rf-co2-laser-vs-glass-tube-co2-laser\" target=\"_blank\" title=\"RF metal tube\">RF metal tube</a> with a maximum lifespan of 30,000 hours. (Up to 2000 DPI)</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_hzpiLA",
-        "text_PJqYxG"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/4_47e4e667-5fa5-4cc2-88ab-917b15a444b3.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "image_with_text_d7rFTP": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_KQ9QpY": {
-          "type": "heading",
-          "settings": {
-            "heading": "FumeGuard™",
-            "heading_size": "h1"
-          }
-        },
-        "text_wpatE9": {
-          "type": "text",
-          "settings": {
-            "text": "<p>The Industrial First FumeWatch system is engineered to control harmful fumes, thereby protecting your home, children, and pets.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_KQ9QpY",
-        "text_wpatE9"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/2_15213194-9ac1-492b-a1ab-14577dde912d.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "image_with_text_LLJ3Lj": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_r99YMY": {
-          "type": "heading",
-          "settings": {
-            "heading": "See Clearly, Create Precisely",
-            "heading_size": "h1"
-          }
-        },
-        "text_VryqKH": {
-          "type": "text",
-          "settings": {
-            "text": "<p>With a high-precision 5M camera capturing every detail, remotely monitor, grab contours, and position with pinpoint alignment made easy.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_r99YMY",
-        "text_VryqKH"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/cec4c8e35a07b695b6eb340d263bc10c.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 100,
-        "padding_bottom": 100,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "image_with_text_6FkFzH": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_nGQ7db": {
-          "type": "heading",
-          "settings": {
-            "heading": "Precision Meets Artistry",
-            "heading_size": "h1"
-          }
-        },
-        "text_XHEkY6": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Delivering the finest carvings with intricate detail at 2000 DPI, each cut is a masterpiece of delicate craftsmanship.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_nGQ7db",
-        "text_XHEkY6"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/22.webp",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 100,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "image_with_text_JjWRhY": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_HhKAty": {
-          "type": "heading",
-          "settings": {
-            "heading": "Sealed for Safety",
-            "heading_size": "h1"
-          }
-        },
-        "text_CmzJLK": {
-          "type": "text",
-          "settings": {
-            "text": "<p>No Covered Lids, No Operation, No Risks</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_HhKAty",
-        "text_CmzJLK"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/565s.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 100,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "image_banner_qwWTnk": {
-      "type": "image-banner",
-      "blocks": {
-        "heading_WkPmcT": {
-          "type": "heading",
-          "disabled": true,
-          "settings": {
-            "heading": "<p>RedDot Enabled</p>",
-            "heading_special": "",
-            "heading_size": "h1"
-          }
-        },
-        "text_imxda4": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>RedDot Enabled</h2><p>Achieve precision with confidence every time with red laser positioning—safe, reliable, and eliminates misalignment.</p>",
-            "text_special": "<p>Give customers details about the banner image(s) or content on the template.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_WkPmcT",
-        "text_imxda4"
-      ],
-      "custom_css": [
-        "h2 {font-size: 45px;}",
-        "@media screen and (max-width: 768px) {h2 {font-size: 32px; }}"
-      ],
-      "settings": {
-        "class": "",
-        "head": "",
-        "page_name": "",
-        "show_bread_crumbs": false,
-        "image": "shopify://shop_images/Hydra-PC__32.webp",
-        "image_overlay_opacity": 40,
-        "image_height": "adapt",
-        "desktop_content_position": "middle-center",
-        "show_text_box": false,
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": true,
-        "show_text_below": true,
-        "use_h1_tag_for_title": true,
-        "show_top_image": false
-      }
-    },
-    "image_with_text_BHHCTa": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_XPn9wt": {
-          "type": "heading",
-          "settings": {
-            "heading": "Fixed Right",
-            "heading_size": "h1"
-          }
-        },
-        "text_aiTx79": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Deep locking pins prevent honeycomb plate drift, ensuring consistent accuracy.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_XPn9wt",
-        "text_aiTx79"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/571.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "text_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 100,
-        "padding_bottom": 100,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "image_with_text_VKBywX": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading_NnkVER": {
-          "type": "heading",
-          "settings": {
-            "heading": "XFocus™",
-            "heading_size": "h1"
-          }
-        },
-        "text_GDQmyH": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Our integrated sensing technology achieved industry-level autofocus with a motorized laser head, simplifying your workflow.</p>",
-            "text_style": "body"
-          }
-        }
-      },
-      "block_order": [
-        "heading_NnkVER",
-        "text_GDQmyH"
-      ],
-      "custom_css": [
-        "p {color: #fff;}"
-      ],
-      "settings": {
-        "image": "shopify://shop_images/sd.png",
-        "height": "adapt",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "section_color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "color_scheme": "scheme-00d5e531-0d24-4e5a-81ab-3e020ab22ddc",
-        "image_behavior": "none",
-        "mobile_content_alignment": "left",
-        "padding_top": 0,
-        "padding_bottom": 100,
-        "change_bg_color": false,
-        "bg_color": "#f2f2f2",
-        "is_community": false
-      }
-    },
-    "features_tab_UErd96": {
-      "type": "features_tab",
-      "blocks": {
-        "item_rDnQJi": {
-          "type": "item",
-          "settings": {
-            "title1": "Dual Laser Sources",
-            "content": "<p>The Hydra 9 <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\" target=\"_blank\" title=\"laser engraving cutting machine\">laser engraving cutting machine</a> combines two lasers into one machine, forces of RF metal (38w-75w) and glass tube (100W).</p>",
-            "top": 30,
-            "left": 12
-          }
-        },
-        "item_yXhcHd": {
-          "type": "item",
-          "settings": {
-            "title1": "Modular Upgrade Hybrid System™",
-            "content": "<p>The MUHS™ System (U.S.-designed and patented) allows you to upgrade laser modules anytime and operate them seamlessly together. <a href=\"https://www.1laser.com/\" target=\"_blank\" title=\"OneLaser\">OneLaser</a> grows with your business, adapting to every stage of success.</p>",
-            "top": 34,
-            "left": 47
-          }
-        },
-        "item_bqJtL7": {
-          "type": "item",
-          "settings": {
-            "title1": "Adjustable Airflow",
-            "content": "<p>Adjustable airflow helps reduce smoke residue and burn marks for cleaner cuts.</p>",
-            "top": 34,
-            "left": 70
-          }
-        },
-        "item_HXzXbU": {
-          "type": "item",
-          "settings": {
-            "title1": "Flawless Z-Motion",
-            "content": "<p>The Synchronized Belt System guarantees smooth and reliable performance of your Z-Bed, even after years of use.</p>",
-            "top": 54,
-            "left": 30
-          }
-        },
-        "item_8rY7Tf": {
-          "type": "item",
-          "settings": {
-            "title1": "Next-level Reliability",
-            "content": "<p>Our robust, scientifically rigorous circuit and machine structural engineering offers unmatched stability and reliability, ensuring its resilience and toughness in harsh working conditions.</p>",
-            "top": 72,
-            "left": 77
-          }
-        },
-        "item_yyzeyG": {
-          "type": "item",
-          "settings": {
-            "title1": "No Door Too Small",
-            "content": "<p>Our CO2 laser engraver/cutter can be disassembled for effortless entry into any narrow doorway.</p>",
-            "top": 60,
-            "left": 30
-          }
-        },
-        "item_VyHpAC": {
-          "type": "item",
-          "settings": {
-            "title1": "Fully Enclosed",
-            "content": "<p>The fully enclosed working area and isolated internal circuit design protect against dust, guaranteeing safety, enhancing overall stability, and reducing the need for post-maintenance.</p>",
-            "top": 0,
-            "left": 0
-          }
-        },
-        "item_UgYzjn": {
-          "type": "item",
-          "settings": {
-            "title1": "Effortless Debris Collection",
-            "content": "<p>The pull-out debris drawer makes cleanup quick and easy.</p>",
-            "top": 0,
-            "left": 0
-          }
-        }
-      },
-      "block_order": [
-        "item_rDnQJi",
-        "item_yXhcHd",
-        "item_bqJtL7",
-        "item_HXzXbU",
-        "item_8rY7Tf",
-        "item_yyzeyG",
-        "item_VyHpAC",
-        "item_UgYzjn"
-      ],
-      "settings": {
-        "title": "features",
-        "image": "shopify://shop_images/Hydra-PC__20.jpg",
-        "variant_special": false
-      }
-    },
-    "slide_introduction_imgs_8akjPp": {
-      "type": "Slide-introduction-imgs",
-      "blocks": {
-        "slide_introduction_imgs_9YfxNz": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=Fqtlsk_NsKM&t=16s",
-            "video_imgs": "shopify://shop_images/hydra_testimonial1.jpg",
-            "subtitle": "",
-            "content": "",
-            "head_title": "",
-            "description": "",
-            "author": "",
-            "video_tags": "01 / 05"
-          }
-        },
-        "slide_introduction_imgs_TJ6aDT": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=HdP62cQVzs0&t=1s",
-            "video_imgs": "shopify://shop_images/hydra_testimonial2.jpg",
-            "subtitle": "",
-            "content": "",
-            "head_title": "",
-            "description": "",
-            "author": "",
-            "video_tags": "01 / 05"
-          }
-        }
-      },
-      "block_order": [
-        "slide_introduction_imgs_9YfxNz",
-        "slide_introduction_imgs_TJ6aDT"
-      ],
-      "name": "Slide-introduction-imgs",
-      "settings": {
-        "section_id": "",
-        "subtitle": "<p>Real Growth Stories</p>",
-        "subtitle_size": 20,
-        "subtitle_phone_size": 14,
-        "title": "How Business Owners Grew with the Hydra Series",
-        "title_size": 37,
-        "title_phone_size": 20,
-        "text_row": "left",
-        "text_row_phone": "center",
-        "description": "<p>Watch real customers share how the Hydra Series helped them increase production, expand orders, and grow revenue faster than ever.</p>",
-        "descr_size": 16,
-        "descr_phone_size": 14,
-        "text_links": "",
-        "text_links_size": 14,
-        "text_links_phone_size": 14,
-        "content_note": "",
-        "note_text_row": "left",
-        "note_text_row_phone": "center",
-        "max_width": 1200,
-        "padding_top": 60,
-        "padding_bottm": 60,
-        "padding_left": 40,
-        "padding_right": 40,
-        "padding_top_phone": 20,
-        "padding_bottm_phone": 20,
-        "padding_left_phone": 12,
-        "padding_right_phone": 12,
-        "arrange_pc": 2,
-        "arrange_ipad": 2,
-        "arrange_iphone": 1,
-        "note_size": 14,
-        "note_phone_size": 10,
-        "border_radius_size": 8,
-        "border_radius_phone_size": 8,
-        "show_pagination": true,
-        "show_sliding_width": false,
-        "show_height_content": true,
-        "slide_center": false,
-        "show_loop": false,
-        "show_buttons": false,
-        "background_color": "#f5f5f7",
-        "subcolor_heading": "#e7310e",
-        "text_color": "",
-        "description_color": "#808080",
-        "text_links_color": "",
-        "content_bg": "#ffffff",
-        "border_bg": "#dedee3",
-        "note_color": "#a8a8a8",
-        "img_video_radius": "12px"
-      }
-    },
-    "rich_text_6jrBPq": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_xDhfm6": {
-          "type": "heading",
-          "settings": {
-            "heading": "Software",
-            "heading_special": "",
-            "heading_size": "h1"
-          }
-        },
-        "text_XFhWkk": {
-          "type": "text",
-          "settings": {
-            "text": "<p><a href=\"https://www.1laser.com/products/lightburn-software-pro-license-key\" target=\"_blank\" title=\"Lightburn\">LightBurn</a> / RDWorks Compatible with Most Supported Formats: AI, PDF, SC, DXF, HPGL, PLT, RD, SCPRO2, SVG, LBRN, BMP, JPG, JPEG, PNG, GIF, TIF, TIFF, TGA</p>",
-            "text_special": "",
-            "enable_collapse": false,
-            "collapse_lines": 3
-          }
-        },
-        "image_xare9C": {
-          "type": "image",
-          "settings": {
-            "img": "shopify://shop_images/Laser_Machine_Sofrware.jpg",
-            "mimg": "shopify://shop_images/Laser_Machine_Sofrware.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "heading_xDhfm6",
-        "text_XFhWkk",
-        "image_xare9C"
-      ],
-      "settings": {
-        "class": "new__rtext4",
-        "desktop_content_position": "center",
-        "content_alignment": "center",
-        "color_scheme": "",
-        "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 100,
-        "h1_title": false,
-        "scroll_to_form": false,
-        "section_background": ""
-      }
-    },
-    "o_support_bAkhay": {
-      "type": "o-support",
-      "blocks": {
-        "item_Tjwmnj": {
-          "type": "item",
-          "settings": {
-            "icon": "shopify://shop_images/PC__03.jpg",
-            "title": "When Things Heat Up, We Cool Down",
-            "title_sepcial": "",
-            "content1": "<p>Our System Alerts Instantly When Temperatures Rise, Ensuring Safety by Stopping the Laser Firing Before Any Damage Is Done. Protection, Precision, and Peace of Mind</p>",
-            "content1_sepcial": ""
-          }
-        },
-        "item_9dM3pa": {
-          "type": "item",
-          "settings": {
-            "icon": "shopify://shop_images/WIFI_Connectivity.jpg",
-            "title": "WIFI Connectivity",
-            "title_sepcial": "",
-            "content1": "<p>From Anywhere—Seamlessly Operate, Adjust, and Monitor Equipment Remotely, Maximizing Flexibility and Efficiency with Every Move</p>",
-            "content1_sepcial": ""
-          }
-        },
-        "item_BxWd8c": {
-          "type": "item",
-          "settings": {
-            "icon": "shopify://shop_images/PC__11.jpg",
-            "title": "Sealed for Safety",
-            "title_sepcial": "",
-            "content1": "<p>No Covered Lids, No Operation, No Risks</p>",
-            "content1_sepcial": ""
-          }
-        },
-        "item_cym7Vn": {
-          "type": "item",
-          "settings": {
-            "icon": "shopify://shop_images/PC__17.jpg",
-            "title": "\"One\" Streamlined Beauty",
-            "title_sepcial": "",
-            "content1": "<p>Our All-In-One Design Has Everything Built-in, From Cooling, Airflow to Extraction, with Minimal Setup and Maximum Simplicity.</p>",
-            "content1_sepcial": ""
-          }
-        },
-        "item_etzWng": {
-          "type": "item",
-          "disabled": true,
-          "settings": {
-            "icon": "shopify://shop_images/PC__19.jpg",
-            "title": "FDA Class 1",
-            "title_sepcial": "",
-            "content1": "<p>Our Class 1 Laser Design Ensure Top-tier performance While Eiminating Any Exposure to Harmful Radiation, Offering A Risk-free Work Environment.</p>",
-            "content1_sepcial": ""
-          }
-        },
-        "item_pYFHQc": {
-          "type": "item",
-          "settings": {
-            "icon": "shopify://shop_images/PC__21.jpg",
-            "title": "Contact Us",
-            "title_sepcial": "",
-            "content1": "<p>Expect a response within 24 hours</p>",
-            "content1_sepcial": ""
-          }
-        }
-      },
-      "block_order": [
-        "item_Tjwmnj",
-        "item_9dM3pa",
-        "item_BxWd8c",
-        "item_cym7Vn",
-        "item_etzWng",
-        "item_pYFHQc"
-      ],
-      "settings": {
-        "text": "Extra Features",
-        "text_sepcial": "",
-        "icon1": "shopify://shop_images/1_e813e5d3-a226-40ab-949e-61b9bddf8f4e.png",
-        "title_images": "",
-        "content": "<p>Achieve Precision with Confidence Every Time With Red Laser Positioning—Safe, Reliable, and Eliminates Misalignment.</p>",
-        "content_sepcial": "",
-        "img": "shopify://shop_images/Laser-engraver-sales-consultation.jpg",
-        "buttons_text": "",
-        "buttons_url": "",
-        "max_width": 1200,
-        "padding_top": 30,
-        "padding_left_pc": 24,
-        "padding_bottom": 60,
-        "padding_left_m": 24,
-        "background": "#FFFFFF",
-        "btns_background": "#E7310E",
-        "btns_text": "#FFFFFF"
-      }
-    },
-    "specs_RGdMMU": {
-      "type": "Specs",
-      "blocks": {
-        "item_ayzfUm": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Workspace Area</p>",
-            "value1": "<p>28'' x 20''</p>",
-            "value2": "<p>35.43'' x 23.62''</p>",
-            "value3": "<p>51.18'' x 35.43''</p>",
-            "value4": "<p>62.99'' x 39.37''</p>",
-            "show_only_one": false
-          }
-        },
-        "item_LhRr8F": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Machine Weight</p>",
-            "value1": "<p>556 lb (252 kg)</p>",
-            "value2": "<p>628 lb (285 kg)</p>",
-            "value3": "<p>933 lb (423 kg)</p>",
-            "value4": "<p>1,058 lb (480 kg)</p>",
-            "show_only_one": false
-          }
-        },
-        "item_pcHD7J": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Machine Dimensions(L×W×H)</p>",
-            "value1": "<p>66.92”x 41.14”x 40.74”</p>",
-            "value2": "<p>59.05”x 45.07”x 40.74” (100W)/<br/>74.8”x 45.07”x 40.74”</p>",
-            "value3": "<p>74.80”x 56.88”x 40.74”</p>",
-            "value4": "<p>86.61”x 60.82”x 40.74”</p>",
-            "show_only_one": false
-          }
-        },
-        "item_cytzra": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Exhaust Diameter</p>",
-            "value1": "<p>5.91″</p>",
-            "value2": "<p>5.91″</p>",
-            "value3": "<p>7.87″</p>",
-            "value4": "<p>7.87″</p>",
-            "show_only_one": false
-          }
-        },
-        "item_gbxybP": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Maximum Workpiece Weight</p>",
-            "value1": "<p>44 lb (20 kg)</p>",
-            "value2": "<p>66 lb (30 kg)</p>",
-            "value3": "<p>66 lb (30 kg)</p>",
-            "value4": "<p>66 lb (30 kg)</p>",
-            "show_only_one": false
-          }
-        },
-        "item_LwjmiP": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Laser Source(Glass Tube)</p>",
-            "value1": "<p>80W </p>",
-            "value2": "<p>100W </p>",
-            "value3": "<p>130W</p>",
-            "value4": "<p>150W </p>",
-            "show_only_one": false
-          }
-        },
-        "item_FKUh9B": {
-          "type": "item",
-          "disabled": true,
-          "settings": {
-            "label": "<p>Dual Source Add-On(RF Tube)</p>",
-            "value1": "<p>38W/75W</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_YwVaw7": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Laser Dot Size</p>",
-            "value1": "<p>CO2(0.25mm),RF(0.07mm)</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_i7A3yg": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Cooling Method</p>",
-            "value1": "<p>Water cooling for the glass tube; air cooling for the RF tube.</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_BaBw6T": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Max Acceleration</p>",
-            "value1": "<p>3G (29,430mm/s²)</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_QXTDmW": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Max Speeds</p>",
-            "value1": "<p>1200mm/s</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_ramMEG": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Positioning Accuracy</p>",
-            "value1": "<p>&lt;=0.01mm</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_DU8jbJ": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Z-depth</p>",
-            "value1": "<p>9.06″</p>",
-            "value2": "<p>9.06″</p>",
-            "value3": "<p>9.06″</p>",
-            "value4": "<p>9.06″</p>",
-            "show_only_one": false
-          }
-        },
-        "item_MR3ifY": {
-          "type": "item",
-          "settings": {
-            "label": "<p>3D Photorealistic Engraving(RF)</p>",
-            "value1": "<p>Upgradable</p>",
-            "value2": "",
-            "value3": "",
-            "value4": "",
-            "show_only_one": true
-          }
-        },
-        "item_pP4bMR": {
-          "type": "item",
-          "settings": {
-            "label": "<p>FumeGuard™</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_QdVdH4": {
-          "type": "item",
-          "settings": {
-            "label": "<p>XFocus™</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_Cny4dp": {
-          "type": "item",
-          "settings": {
-            "label": "<p>OneTouch+™ Control Panel</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_BGrkUX": {
-          "type": "item",
-          "settings": {
-            "label": "<p>WiFi Connectivity</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_FaKHY3": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Red Dot Positioning</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_aC68td": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Open Door Protection</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_WyQnqd": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Air Assist Intake</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_ALtKUV": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Honeycomb Table</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_deJXJa": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Open cover protection</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_fKD8V4": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Hassle-Free Alignment</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_9e3Uwm": {
-          "type": "item",
-          "settings": {
-            "label": "<p>High-Precision 5M Camera</p>",
-            "value1": "<p>√</p>",
-            "value2": "<p>√</p>",
-            "value3": "<p>√</p>",
-            "value4": "<p>√</p>",
-            "show_only_one": false
-          }
-        },
-        "item_ydrXdV": {
-          "type": "item",
-          "settings": {
-            "label": "<p>Pass-Through</p>",
-            "value1": "<p>1.5″</p>",
-            "value2": "<p>1.5″</p>",
-            "value3": "<p>1.5″</p>",
-            "value4": "<p>1.5″</p>",
-            "show_only_one": false
-          }
-        },
-        "item_AGjL8D": {
-          "type": "item",
-          "disabled": true,
-          "settings": {
-            "label": "<p>Firmware Upgrade</p>",
-            "value1": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-1G-LY-GT5-DL-V7.17.01-LIB-20241210_hydra.upd?v=1755692039\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-1G-LY-GT5-DL-V7.17.01-LIB-20241210_hydra.upd?v=1755692039\">Mainboard Firmware</a></p>",
-            "value2": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/HMI-V20.14.01_20241205_-Hydra.hmt?v=1755692039\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/HMI-V20.14.01_20241205_-Hydra.hmt?v=1755692039\">Control Panel Firmware</a></p>",
-            "value3": "",
-            "value4": "",
-            "show_only_one": false
-          }
-        }
-      },
-      "block_order": [
-        "item_ayzfUm",
-        "item_LhRr8F",
-        "item_pcHD7J",
-        "item_cytzra",
-        "item_gbxybP",
-        "item_LwjmiP",
-        "item_FKUh9B",
-        "item_YwVaw7",
-        "item_i7A3yg",
-        "item_BaBw6T",
-        "item_QXTDmW",
-        "item_ramMEG",
-        "item_DU8jbJ",
-        "item_MR3ifY",
-        "item_pP4bMR",
-        "item_QdVdH4",
-        "item_Cny4dp",
-        "item_BGrkUX",
-        "item_FaKHY3",
-        "item_aC68td",
-        "item_WyQnqd",
-        "item_ALtKUV",
-        "item_deJXJa",
-        "item_fKD8V4",
-        "item_9e3Uwm",
-        "item_ydrXdV",
-        "item_AGjL8D"
-      ],
-      "settings": {
-        "title": "ONELASER Hydra Specs",
-        "title1": "<p>Hydra 7</p>",
-        "title2": "<p>Hydra 9</p>",
-        "title3": "<p>Hydra 13</p>",
-        "title4": "<p>Hydra 16</p>",
-        "show_pdf": true,
-        "show_table": true,
-        "table_text": "Material Cutting Settings",
-        "table_url": "shopify://pages/laser-cutter-engraving-settings-for-different-materials",
-        "show_pro_pdf": true,
-        "pro_pdf_name": "Hydra series User's Manual",
-        "pro_pdf_url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097",
-        "variant_special": false
-      }
-    },
-    "collapsible_content_APX4Jz": {
-      "type": "collapsible-content",
-      "blocks": {
-        "collapsible_row_8NPQzq": {
-          "type": "collapsible_row",
-          "disabled": true,
-          "settings": {
-            "heading": "Does the Hydra come with a built-in solenoid?",
-            "icon": "clipboard",
-            "row_content": "<p>Yes, the Hydra comes with a built-in solenoid, allowing automatic control of the air assist system for improved cutting and engraving efficiency.                               The solenoid is a crucial component in laser machines for controlling the air assist system. Its function not only enhances the efficiency and quality of cutting and engraving but also optimizes the workflow through automated control. If your laser machine does not come equipped with a solenoid, you may need to manually operate the air flow switch, which can increase workload and lead to resource wastage. Choosing a solenoid can significantly improve productivity and product quality, especially in scenarios involving frequent cutting and engraving tasks.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_rQFAMB": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "What is the Dual-Laser System?",
-            "icon": "check_mark",
-            "row_content": "<p>The <a href=\"https://www.1laser.com/collections/hydra-series\" target=\"_blank\" title=\"Hydra Dual-Laser System\">Hydra Dual-Laser System</a> is a cutting-edge dual-power-source laser platform combining a <a href=\"https://www.1laser.com/blogs/topic/rf-co2-laser-vs-glass-tube-co2-laser\" target=\"_blank\" title=\"glass CO2 laser tube and an RF metal tube\">glass CO2 laser tube and an RF metal tube</a>. The design of these two laser tubes optimizes their performance for various laser processing tasks, offering unparalleled cutting versatility and precision.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_zYWE3L": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How fast can Hydra engrave?",
-            "icon": "check_mark",
-            "row_content": "<p>The maximum engraving speed is an impressive 1200 mm/s, paired with 3G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_hCYdy8": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "How fast can Hydra cut?",
-            "icon": "check_mark",
-            "row_content": "<p>This will depend on the model, the glass tube's wattage, and how thick the material is.<br/><br/><em>For example, if you are cutting ⅛” acrylic on the Hydra 9, you can cut this with the glass tube going about 25 mm/s, but with the Hydra 16, you will be able to cut it going 35 mm/s or faster.</em></p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_pn7rhh": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I engrave on metal with Hydra?",
-            "icon": "check_mark",
-            "row_content": "<p>You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-projects\" title=\"laser engraving projects\">laser engraving projects</a>.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_LimiGh": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I engrave cups with Hydra?",
-            "icon": "check_mark",
-            "row_content": "<p>Absolutely! The Hydra laser model comes with a connection point for a rotary attachment. Ensure the rotary device utilizes a 4-pin aviation-style plug to effortlessly <a href=\"https://www.1laser.com/blogs/topic/laser-engraving-tumbler\" target=\"_blank\" title=\"engrave cylindrical objects\">engrave cylindrical objects</a> such as cups.  <br/><br/><em>Pro Tip: We highly recommend the PiBurn rotary, an excellent product from a trusted US-based company that specializes in high-quality </em><a href=\"https://www.1laser.com/collections/laser-rotary-attachments\" target=\"_blank\" title=\"rotary attachments\"><em>rotary attachments</em></a><em>.</em></p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_HpTtCd": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Does the Hydra come with a built-in solenoid?",
-            "icon": "check_mark",
-            "row_content": "<p>Yes, the Hydra comes with a built-in solenoid, allowing automatic control of the air assist system for improved laser cutting and engraving efficiency. <br/><br/>The solenoid is a crucial component in laser machines for controlling the air assist system. Its function not only enhances the efficiency and quality of cutting and engraving but also optimizes the workflow through automated control. <br/><br/>If your laser machine does not come equipped with a solenoid, you may need to manually operate the airflow switch, which can increase workload and lead to resource wastage. <br/><br/>Choosing a solenoid can significantly improve productivity and product quality, especially in scenarios involving frequent cutting and engraving tasks.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_NwHrwV": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can I plug Hydra into a regular outlet?",
-            "icon": "check_mark",
-            "row_content": "<p>Yes! ONELASER Hydra Laser engraving cutting machines run on standard 110-120V outlets with at least a 15 AMP breaker.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_row_kUcWij": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Can Hydra fit through a regular door?",
-            "icon": "check_mark",
-            "row_content": "<p>It might not fit in its assembled state, but the Hydra machine’s modular design allows you to easily disassemble any side as needed, making it simple to fit through a standard door. The entire machine consists of three layers, totaling 40.75″ in height: The top and middle layers combined measure 31.50″. The bottom layer measures 9.25″.</p>",
-            "page": ""
-          }
-        }
-      },
-      "block_order": [
-        "collapsible_row_8NPQzq",
-        "collapsible_row_rQFAMB",
-        "collapsible_row_zYWE3L",
-        "collapsible_row_hCYdy8",
-        "collapsible_row_pn7rhh",
-        "collapsible_row_LimiGh",
-        "collapsible_row_HpTtCd",
-        "collapsible_row_NwHrwV",
-        "collapsible_row_kUcWij"
-      ],
-      "settings": {
-        "caption": "",
-        "heading": "FAQ",
-        "heading_size": "h1",
-        "heading_alignment": "center",
-        "layout": "none",
-        "color_scheme": "",
-        "container_color_scheme": "",
-        "open_first_collapsible_row": false,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "is_community": false,
-        "is_financing": false,
-        "show_btn": false,
-        "btn_text": "",
-        "btn_url": "",
-        "set_page_width": false,
-        "page_width": 1160,
-        "page_padding": 40,
-        "variant_special": false
-      }
-    },
-    "blocks_w8h9jX": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_e9b1873_whz9cC": {
-          "type": "ai_gen_block_e9b1873",
-          "settings": {
-            "section_bg_color": "#f5f5f7",
-            "content_width_desktop": 1200,
-            "content_width_mobile": 500,
-            "section_padding_top_desktop": 60,
-            "section_padding_bottom_desktop": 60,
-            "section_padding_top_mobile": 30,
-            "section_padding_bottom_mobile": 30,
-            "title": "Still Have Questions?",
-            "subtitle": "",
-            "description": "",
-            "text_color": "#333333",
-            "header_alignment_desktop": "center",
-            "header_alignment_mobile": "center",
-            "title_font_size_desktop": 36,
-            "title_font_size_mobile": 24,
-            "subtitle_font_size_desktop": 20,
-            "subtitle_font_size_mobile": 16,
-            "description_font_size_desktop": 16,
-            "description_font_size_mobile": 14,
-            "title_subtitle_spacing_desktop": 10,
-            "title_subtitle_spacing_mobile": 10,
-            "subtitle_description_spacing_desktop": 10,
-            "subtitle_description_spacing_mobile": 10,
-            "columns_desktop": 4,
-            "columns_mobile": "2",
-            "column_bg_color": "#ffffff",
-            "column_border_thickness": 1,
-            "column_border_color": "#fb4616",
-            "column_border_radius": 20,
-            "column_padding_desktop": 20,
-            "column_padding_mobile": 10,
-            "column_horizontal_alignment": "center",
-            "column_vertical_alignment": "center",
-            "icon_size_desktop": 80,
-            "icon_size_mobile": 60,
-            "icon_spacing_desktop": 10,
-            "icon_spacing_mobile": 5,
-            "column_title_color": "#333333",
-            "column_description_color": "#666666",
-            "column_title_font_size_desktop": 20,
-            "column_title_font_size_mobile": 14,
-            "column_description_font_size_desktop": 16,
-            "column_description_font_size_mobile": 12,
-            "column_title_spacing_desktop": 10,
-            "column_title_spacing_mobile": 5,
-            "column_1_enabled": true,
-            "column_1_icon": "shopify://shop_images/icons8-_-100.png",
-            "column_1_title": "Phone Number",
-            "column_1_description": "626-800-4130",
-            "column_1_link": "tel:626-800-4130",
-            "column_2_enabled": true,
-            "column_2_icon": "shopify://shop_images/icons8-email-100.png",
-            "column_2_title": "Email",
-            "column_2_description": "sales@1laser.com",
-            "column_2_link": "mailto:sales@1laser.com",
-            "column_3_enabled": true,
-            "column_3_icon": "shopify://shop_images/icons8-document-100.png",
-            "column_3_title": "Get Expert Advice",
-            "column_3_description": "Submit an Inquiry for a Prompt Response",
-            "column_3_link": "https://webforms.pipedrive.com/f/73R8JCxSTUUd2GYnxKzPidB9Jxf9Co2PqEAMOVNs6fAerGDCx9m77MDagx7GTnSPbt",
-            "column_4_enabled": true,
-            "column_4_icon": "shopify://shop_images/icons8-address-100.png",
-            "column_4_title": "Visit Showroom",
-            "column_4_description": "20472 Crescent Bay Dr, Lake Forest, CA 92630",
-            "column_4_link": "",
-            "column_5_enabled": false,
-            "column_5_title": "Feature 5",
-            "column_5_description": "Describe your feature here",
-            "column_5_link": "",
-            "column_6_enabled": false,
-            "column_6_title": "Feature 6",
-            "column_6_description": "Describe your feature here",
-            "column_6_link": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_e9b1873_whz9cC"
-      ],
-      "name": "Multi column",
-      "settings": {}
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8"
+      ]
     },
     "1743494324cf198a9c": {
       "type": "apps",
@@ -1792,125 +1544,21 @@
       "settings": {
         "include_margins": true
       }
-    },
-    "os26_highlights": {
-      "type": "os26-pdp-highlights",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Hydra-PC__20.jpg",
-            "title": "Two lasers in one machine",
-            "text": "Glass tube for cutting, RF for fine engraving.",
-            "sections": "features_tab_UErd96"
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/22.webp",
-            "title": "Detail up to 2,000 DPI",
-            "text": "Photo-quality engraving with the RF tube.",
-            "sections": "image_with_text_YdtzGX,image_with_text_6FkFzH"
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/cec4c8e35a07b695b6eb340d263bc10c_62231541-8f11-4169-b0fc-fde7504c3ef1.webp",
-            "title": "1,200 mm/s at true 3G",
-            "text": "Faster engraving on full-size jobs.",
-            "sections": "rich_text_bLVAgw"
-          }
-        },
-        "card_4": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/cec4c8e35a07b695b6eb340d263bc10c.png",
-            "title": "Less setup between jobs",
-            "text": "Camera, autofocus and red-dot positioning.",
-            "sections": "image_with_text_LLJ3Lj,image_with_text_VKBywX,image_banner_qwWTnk,image_with_text_BHHCTa"
-          }
-        },
-        "card_5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Hydra-PC__07.jpg",
-            "title": "Room for bigger pieces",
-            "text": "A 1.5-inch pass-through for long material.",
-            "sections": "img_text_1_BriLDe"
-          }
-        },
-        "card_6": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Hydra-PC__20_e8abb260-edcf-4e74-9a0d-6f291b6a7d6f.webp",
-            "title": "Built-in safety",
-            "text": "Fume control and a lid interlock.",
-            "sections": "image_with_text_d7rFTP,image_with_text_JjWRhY,image_banner_h8LezH"
-          }
-        },
-        "card_7": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/sd.png",
-            "title": "Touchscreen and Wi-Fi",
-            "text": "Run and monitor jobs your way.",
-            "sections": "rich_text_qMh3A6,o_support_bAkhay"
-          }
-        },
-        "card_8": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/Laser_Machine_Sofrware.jpg",
-            "title": "Software you already know",
-            "text": "Works with LightBurn and RDWorks.",
-            "sections": "rich_text_6jrBPq"
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4",
-        "card_5",
-        "card_6",
-        "card_7",
-        "card_8"
-      ],
-      "settings": {
-        "heading": "Take a closer look",
-        "text": "",
-        "popup_only": ""
-      }
     }
   },
   "order": [
     "product_list_nav_VxAmND",
     "main",
-    "video_local_ugc_zbM9XB",
+    "sticky_tab_nav_os26",
     "rich_text_BgHjDY",
     "os26_highlights",
-    "img_text_1_BriLDe",
-    "rich_text_qMh3A6",
-    "image_banner_h8LezH",
-    "rich_text_bLVAgw",
-    "image_with_text_YdtzGX",
-    "image_with_text_d7rFTP",
-    "image_with_text_LLJ3Lj",
-    "image_with_text_6FkFzH",
-    "image_with_text_JjWRhY",
-    "image_banner_qwWTnk",
-    "image_with_text_BHHCTa",
-    "image_with_text_VKBywX",
-    "features_tab_UErd96",
+    "os26_more",
+    "slide_introduction_imgs_os26t",
     "slide_introduction_imgs_8akjPp",
-    "rich_text_6jrBPq",
-    "o_support_bAkhay",
-    "specs_RGdMMU",
-    "collapsible_content_APX4Jz",
-    "blocks_w8h9jX",
+    "video_local_ugc_zbM9XB",
+    "product_specs_accordion_os26",
+    "one_combination_blocks_os26",
+    "product_feature_faq_os26",
     "1743494324cf198a9c"
   ]
 }

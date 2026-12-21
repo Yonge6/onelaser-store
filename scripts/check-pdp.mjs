@@ -13,7 +13,16 @@ const fails = [];
 const BANNER_WORDS = {
   "OneLaser_Hydra_Gen2_listing.jpg": ["the endgame of industrial co2 lasers", "built for nonstop, repeatable output"],
 };
-const OVERVIEWS = /feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738/;
+// every machine page follows the Hydra Gen2 one (the user, 12-21; docs/machine-page-sample.md)
+const FAMILY = (name) => (/hydra-\d+-gen2/.test(name) ? "hydra2" : /hydra-(9|16)-new/.test(name) ? "hydra1" : /xrf-model/.test(name) ? "xrf" : /demo-host/.test(name) ? "xrf2" : /xt-model/.test(name) ? "xt" : /vertigo/.test(name) ? "vertigo" : /cobra/.test(name) ? "cobra" : "");
+// what must not be said about a machine, and why
+const NEVER = {
+  xrf: [[/Leadshine|20% lighter|Hydra-derived/i, "the XRF Gen2 page lists it as new in Gen2"], [/\b(5|12) ?MP\b/, "the team's page gives the first XRF's camera as 5 MP and as 12 MP"], [/IVS|print and cut/i, "the print-and-cut camera is new in Gen2"]],
+  vertigo: [[/30,000/, "the team's own note says the tube life is not a confirmed VertiGo figure"]],
+  cobra: [[/\bRF\b/, "the Cobra has a glass tube"], [/300\+ materials/, "300+ counts the optional infrared module"], [/2,000 DPI|0\.07 mm/, "that is an RF machine's figure"]],
+  hydra1: [[/2,000 mm\/s|\b4G\b/, "that is Hydra Gen2's speed"], [/MakerBoost/, "the first Hydra's page names LightBurn and RDWorks only"]],
+};
+const OVERVIEWS = /web\.webp"|Hydra_core_advantage|feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738/;
 const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
 if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine templates, expected 13: run scripts/pdp-templates.py`);
@@ -31,9 +40,10 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
 {
   const hydra = reviewSet(reviewSeries("hydra-9-gen-2-70w-rf-co2-dual-laser-machine"));
   for (const r of [...hydra.items, ...hydra.quotes, ...hydra.machines.map((m) => ({ name: "score", product: m.name }))]) if (!/^Hydra/.test(r.product)) fails.push(`src/data/site.js, reviewSets.hydra: ${r.name} is about ${r.product}; a Hydra page shows Hydra owners only`);
-  for (const [set, items] of [[hydra, hydra.items], [reviewSet(""), [...homeReviews.items, ...trustpilot.items]]]) for (const x of set.quotes) if (!items.some((r) => r.name === x.name && r.text.replace(/\s+\./g, ".").includes(x.q.replace(/[.!]$/, "")))) fails.push(`src/data/site.js: the large quote "${x.q}" is not word for word in ${x.name}'s review`);
+  for (const [set, items] of [[hydra, hydra.items], [reviewSet("xrf"), reviewSet("xrf").items], [reviewSet(""), [...homeReviews.items, ...trustpilot.items]]]) for (const x of set.quotes) if (!items.some((r) => r.name === x.name && r.text.replace(/\s+\./g, ".").includes(x.q.replace(/[.!]$/, "")))) fails.push(`src/data/site.js: the large quote "${x.q}" is not word for word in ${x.name}'s review`);
+  for (const [k, re] of [["xrf", /^XRF/]]) for (const r of [...reviewSet(k).items, ...reviewSet(k).quotes]) if (!re.test(r.product)) fails.push(`src/data/site.js, reviewSets.${k}: ${r.name} is about ${r.product}`);
   if (!/<PdpReviews [^>]*series=\{reviewSeries\(handle\)\}/.test(read("src/shopify/entry.jsx"))) fails.push("src/shopify/entry.jsx: PdpReviews needs series={reviewSeries(handle)}, or a Hydra page shows the reviews of other machines");
-  if (!/if \(series === "hydra"\) return <OwnerReviews series=\{series\} \/>;/.test(read("src/components/PdpReviews.jsx"))) fails.push("src/components/PdpReviews.jsx: a Hydra page shows its reviews without a line above them (the user, 12-20)");
+  if (!/if \(series\) return <><OwnerReviews series=\{series\} \/>/.test(read("src/components/PdpReviews.jsx"))) fails.push("src/components/PdpReviews.jsx: a Hydra page shows its reviews without a line above them (the user, 12-20)");
   if (!/openPopup\("reviews", \{ series \}\)/.test(read("src/pages/Home.jsx")) || !/const own = reviewSet\(start\?\.series\)/.test(read("src/pages/Home.jsx"))) fails.push("src/pages/Home.jsx: the reviews popup must show the same owners as the section it was opened from (series)");
   // "详情，都用蓝色": the text links of a machine's page
   for (const sel of [".os26-hl-more", ".os26-card-more", ".os26-pdp-which", ".os26-proof-all"]) if (!read("src/shopify/pdp.css").split("\n").some((l) => l.startsWith(`${sel} {`) && /[ ;]color: var\(--pdp-link\)/.test(l))) fails.push(`src/shopify/pdp.css: ${sel} is a text link and must be blue (color: var(--pdp-link)), red is for price, promotions and the main button`);
@@ -78,7 +88,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (cut && /^[.#:@a-z]/i.test(cut[0]) && !cut[0].split("\n")[0].includes("{")) fails.push(`src/shopify/pdp.css: a comment starts in the middle of a selector list, after "${cut[0].split("\n")[0].trim()}": that selector takes the next rule. End the list or move the comment`);
 }
 // "os26-hydra-frame.webp" is public/assets/hydra/frame.webp: the build clears the theme's own pictures and copies these anew
-const themePic = (name) => existsSync(`public/assets/${name.replace(/^os26-/, "").replace("-", "/")}`);
+const themePic = (name) => { const f = name.replace(/^os26-/, ""); return existsSync(`public/assets/${f}`) || existsSync(`public/assets/${f.replace("-", "/")}`); };
 const keysOf = (c) => (c.sections || "").split(",").filter(Boolean);
 const itemsOf = (c) => (c.items || "").split("\n").filter((l) => l.trim()).map((l) => l.split("|").map((x) => x.trim()));
 for (const name of names) {
@@ -102,8 +112,15 @@ for (const name of names) {
   if (blocks.some((c) => c.size === "open")) say('a card is set to "open", which the section no longer has: core points are tiles ("core")');
   // the Hydra Gen2 pages (re-planned 12-17, approved by the user): 5 core tiles and 10 feature cards in one format, no
   // plain buttons; every card's popup answers first: a sentence (lead) and up to three facts (facts, separated by |)
-  if (/hydra-\d+-gen2/.test(name)) {
-    if (cores.length !== 5 || tier("card") !== 11 || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 11 cards, no buttons`);
+  const family = FAMILY(name);
+  if (family === "xt") { // left as it was (the user, 12-21: "XT 可以不要改了"): 8 equal cards, each opening sections of the page
+    if (blocks.length !== 8) say(`${blocks.length} cards; the XT page keeps its 8`);
+    for (const c of blocks) for (const k of keysOf(c)) if (!sections[k] || sections[k].disabled) say(`card "${c.title}" opens "${k}", which is not on the page`);
+    continue;
+  }
+  if (!family) { say("which machine is this? Add it to FAMILY in scripts/check-pdp.mjs and give it a plan in scripts/pdp-plans.py"); continue; }
+  {
+    if (cores.length !== 5 || (family === "hydra2" ? tier("card") !== 11 : tier("card") < 8 || tier("card") > 11) || tier("top") || tier("line")) say(`${cores.length} core tiles, ${tier("card")} cards, ${tier("line")} plain buttons: the page plan is 5 core tiles and 8 to 11 cards (Hydra Gen2: 11), no buttons`);
     for (const c of blocks) {
       const facts = (c.facts || "").split("|").filter((f) => f.trim());
       if (!c.lead || !facts.length || facts.length > 3) say(`card "${c.title}": its popup must start with one sentence (lead) and 1 to 3 facts (facts, separated by |)`);
@@ -115,9 +132,13 @@ for (const name of names) {
     // the user (12-18, "按推荐改"): every core point shows its proof, since 12-20 in its popup. Proof is an owner's words exactly as in
     // a real review of the store (src/data/site.js; "…" marks a cut) by the owner the line names, or one of this page's
     // own test videos, named by its YouTube id. Nothing else counts: no words made up, none moved to another person.
-    const REVIEWS = [...homeReviews.items, ...trustpilot.items, ...reviewSet("hydra").items];
+    const REVIEWS = [...homeReviews.items, ...trustpilot.items, ...reviewSet("hydra").items, ...reviewSet("xrf").items];
+    // a machine without owner reviews of its own (Cobra, VertiGo, XRF Gen2) quotes nobody: it shows a video, or nothing
+    const QUOTES = { hydra2: /Hydra|XRF/, hydra1: /Hydra/, xrf: /XRF/ }[family];
     const flat = (s) => s.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
     for (const c of cores) {
+      if (!c.proof && !QUOTES) continue;
+      if (c.proof && !c.proof_video && !QUOTES?.test(c.proof_by || "")) say(`core tile "${c.title}": "${c.proof_by}" owns another machine than this page's`);
       if (!c.proof || !c.proof_by) { say(`core tile "${c.title}" shows no proof: give it an owner's words (proof, proof_by) or a test video (proof_video)`); continue; }
       if (c.proof_video) {
         if (!JSON.stringify(sections).includes(`youtube.com/watch?v=${c.proof_video}`)) say(`core tile "${c.title}": video ${c.proof_video} is not one of this page's test videos`);
@@ -135,27 +156,29 @@ for (const name of names) {
     const sizes = [...new Set(qs)].map((q) => qs.filter((x) => x === q).length);
     if (qs.some((q) => !q)) say("a feature card has no buyer question (group): the cards show one question at a time");
     else if (runs.length !== new Set(qs).size) say("the cards of one buyer question are not next to each other: the tabs follow the card order");
-    else if (![3, 4].includes(sizes.length) || sizes.some((n) => n < 2 || n > 3)) say(`the tabs hold ${sizes.join(", ")} cards: the plan is 3 or 4 tabs of 2 or 3 cards`);
+    else if (![3, 4].includes(sizes.length) || sizes.some((n) => n < (family === "hydra2" ? 2 : 1) || n > 3)) say(`the tabs hold ${sizes.join(", ")} cards: the plan is 3 or 4 tabs of 2 or 3 cards`);
     for (const q of new Set(qs)) if (q.length > 26) say(`buyer question "${q}" is too long for a tab on a phone`);
-  } else if (cores.length ? ![3, 5].includes(cores.length) || tier("card") !== 6 || tier("top") : tier("top") ? ![3, 5].includes(tier("top")) || tier("card") !== 6 : cards.length !== 8)
-    say(`${cores.length} core tiles, ${tier("top")} big and ${tier("card")} small cards; made for 8 equal cards, or 5 core points (3 without the fiber kit) as tiles or big cards and 6 small ones`);
+  }
   if (hls.some((s) => s.disabled || s.block_order.some((k) => s.blocks[k].disabled))) say("the highlight cards, or one of them, are switched off: their sections would be out of reach");
   if (new Set(hls.map((s) => s.settings.anchor || "Highlights")).size !== hls.length) say("two sections of cards share one link name (anchor): the page menu would find only the first");
   // the core points (P0): one grid of tiles, first on the page after the banner, each with its claim in view
   // the guarantee cards (the user, 12-17): one short line each, "Details" opens the policy; three in one row
-  if (/hydra-\d+-gen2/.test(name)) {
-    for (const [id, b] of Object.entries(sections.one_combination_blocks_JLgdhA?.blocks || {})) {
+  {
+    const promises = Object.values(sections).find((x) => x.type === "one-combination-blocks");
+    if (Object.values(promises?.blocks || {}).filter((b) => b.type === "feature_card" && !b.disabled).length !== 3) say("the three promises (returns, warranty, support) are not all there");
+    for (const [id, b] of Object.entries(promises?.blocks || {})) {
       if (b.type !== "feature_card") continue;
       const words = (b.settings.description || "").replace(/<[^>]+>/g, "").trim();
       if (words.length > 110) say(`guarantee card ${id} says ${words.length} characters: one short line (110 at most), the full terms are in its "Details" popup (short= in scripts/pdp-templates.py)`);
     }
   }
-  if (/hydra-\d+-gen2/.test(name)) {
+  {
     if (!cores.length) say("the user chose one grid of photo tiles for the core selling points (P0) on the Hydra Gen2 pages");
     const at = order.indexOf("os26_highlights");
     if (cores.some((c) => !hl.block_order.some((k) => hl.blocks[k].settings === c))) say("the core tiles belong in the first section of cards (os26_highlights)");
     // the user (12-18, "上移一个模块"): the all-features picture comes right before the core tiles, the other cards right after them
-    if (!OVERVIEWS.test(JSON.stringify(sections[order[at - 1]])) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
+    // (the first XRF's page has no such picture)
+    if ((family !== "xrf" && !OVERVIEWS.test(JSON.stringify(sections[order[at - 1]]))) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
   }
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);
@@ -164,8 +187,8 @@ for (const name of names) {
   }
   // the user (12-20): "让每个模块讲一组功能，点开弹窗尽量不要重复": on the Hydra Gen2 pages a section, a picture and a feature belong to
   // one popup only, no card opens a part of a section another card opens, and what a card says is true of this size
-  if (/hydra-\d+-gen2/.test(name)) {
-    const size = /hydra-(\d+)-gen2/.exec(name)[1], seenIn = new Map();
+  {
+    const hy2 = family === "hydra2", size = /hydra-(\d+)-gen2/.exec(name)?.[1] || "", seenIn = new Map();
     const once = (what, where) => { if (seenIn.has(what)) say(`"${what}" is told by two popups, "${seenIn.get(what)}" and "${where}": one group of features each`); seenIn.set(what, where); };
     for (const c of blocks) {
       const items = itemsOf(c);
@@ -181,7 +204,7 @@ for (const name of names) {
         if (pic && !icon) once(pic, c.title);
         once(title, c.title);
         if (title.length > 40) say(`card "${c.title}": the feature title "${title}" is too long (40)`);
-        if (/dual-air-assist|rf-lifespan|workspace-sizes/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
+        if (/dual-air-assist|rf-lifespan|workspace-sizes|SmartWorkflow(See|Control|Print)|RFLongerLifespan|RFFasterResponse|RunCleaner|vertical-comparison|speed-comparison|footprint-checkout|DSP_5f57|654d3e67/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
         if (words.length > 240) say(`card "${c.title}": "${title}" has ${words.length} characters of text; 240 at most`);
         if (pic.startsWith("os26-") && !themePic(pic)) say(`card "${c.title}": the theme has no picture ${pic}`);
         if (/-three-parts/.test(pic) && !pic.includes(`-${size}-`)) say(`card "${c.title}" shows another size's machine (${pic})`);
@@ -191,32 +214,38 @@ for (const name of names) {
     const pics = cards.map((c) => c.image_asset || c.image);
     if (new Set(pics).size !== pics.length) say("two feature cards show the same picture");
     const told = blocks.map((c) => c.items || "").join(" ");
-    if (!told.includes(size === "7" ? "44 lb (20 kg)" : "65 lb (30 kg)")) say("the bed's load is 44 lb (20 kg) on the Hydra 7 and 65 lb (30 kg) on the others (the team's workbook)");
+    for (const [re, why] of NEVER[family] || []) { const hit = re.exec(blocks.map((c) => [c.claim, c.title, c.text, c.lead, c.facts, c.items].join(" ")).join(" ")); if (hit) say(`a card says "${hit[0]}": ${why}`); }
+    // the Cobra 10's film has "COBRA 10" on the machine; the 8 and the 14 show a clip without a number
+    if (/cobra(8|14)/.test(name) && /699cc51ffcc24fb7a98952e2bdcd44dc|hero-still-cobra10/.test(JSON.stringify(blocks))) say("a tile shows the Cobra 10 (its number is on the machine): use the clip without a number");
+    if (family === "hydra1" && /2_15213194/.test(JSON.stringify(blocks))) say("the FumeGuard picture shows a Hydra 9's side: it would be on the Hydra 16 page too");
+    if (hy2 && !told.includes(size === "7" ? "44 lb (20 kg)" : "65 lb (30 kg)")) say("the bed's load is 44 lb (20 kg) on the Hydra 7 and 65 lb (30 kg) on the others (the team's workbook)");
     if (size === "7" && /Hybrid/.test(told + cores.map((c) => c.title + c.text + c.lead + c.facts).join(" "))) say("the Hydra 7 comes as the Pro only: no word about the Hybrid");
     // the videos (the user, 12-20): every card names the machine it shows, none twice, none of those taken out, and the
     // Hydra 7 (one RF tube) gets no glass-tube cutting test
     const films = Object.values(sections).filter((s) => s.type === "Slide-introduction-imgs" && !s.disabled).flatMap((s) => s.block_order.map((k) => s.blocks[k].settings));
     const ids = films.map((f) => /v=([\w-]{11})/.exec(f.youtube_url)?.[1]);
     if (new Set(ids).size !== ids.length) say("a video stands on the page twice");
-    for (const s of Object.values(sections).filter((x) => x.type === "Slide-introduction-imgs" && !x.disabled)) if (s.block_order.length !== 6) say(`"${s.settings.title}" shows ${s.block_order.length} videos: six in each tab (docs/machine-page-sample.md)`);
+    // six in each block; the Cobra has three videos in all (12-21)
+    for (const s of Object.values(sections).filter((x) => x.type === "Slide-introduction-imgs" && !x.disabled)) if (s.block_order.length !== (family === "cobra" ? 3 : 6)) say(`"${s.settings.title}" shows ${s.block_order.length} videos: six in each tab (docs/machine-page-sample.md)`);
     // the sample for the other machine pages (the user, 12-21; docs/machine-page-sample.md)
-    const parts = Object.values(sections.sticky_tab_nav_BfN6Xk.blocks).map((b) => b.settings.target_id), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
+    const parts = Object.values(Object.values(sections).find((x) => x.type === "sticky-tab-nav")?.blocks || {}).map((b) => b.settings.target_id), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
     if (parts.some((p, i) => i && where(p) < where(parts[i - 1]))) say(`the page menu (${parts.join(", ")}) is not in the order of the page`);
     for (const [k, s] of Object.entries(sections)) {
       const title = ["os26-pdp-highlights", "Slide-introduction-imgs", "Product-specs-accordion"].includes(s.type) && !s.disabled ? s.settings.title || s.settings.heading : "";
       if (title && !/[.?!]$/.test(title.replace(/<[^>]+>/g, "").trim())) say(`the title "${title}" has no full stop: titles are sentences, as on the home page`);
       if (s.type === "Product-specs-accordion") for (const b of Object.values(s.blocks)) {
-        const v = b.settings || {}, other = /Hydra (7|9|13|16)\b/.exec(v.label || "");
+        const v = b.settings || {}, other = hy2 && /Hydra (7|9|13|16)\b/.exec(v.label || "");
         if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
       }
     }
-    for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
-    for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
-    films.forEach((f, i) => { if (!/^HYDRA (7|9|13|16)( GEN[12])? · /.test(f.subtitle) || !f.video_imgs.includes(ids[i])) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
+    if (!parts.includes("Reviews") || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
+    if (hy2) for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
+    if (hy2) for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
+    films.forEach((f, i) => { if (f.video_url) return; if (!{ hydra2: /^HYDRA (7|9|13|16)( GEN[12])? · /, hydra1: /^HYDRA( \d+)?( GEN1)? · /, xrf: /^(XRF GEN1|X SERIES|XT \/ XRF|DEMO HOST) · /, xrf2: /^(XRF GEN[12]|X SERIES|XT \/ XRF|DEMO HOST) · /, vertigo: /^VERTIGO · /, cobra: /^COBRA 10 · / }[family].test(f.subtitle) || !(f.video_imgs.includes(ids[i]) || f.video_imgs.endsWith("Meet_CO2_Laser_Cobra_Series.webp"))) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
     if (size === "7" && ids.includes("ZQ_VhgOepXE")) say("the Hydra 7 has no glass tube: the glass-tube cutting test does not belong here");
     // printed in the picture, so no search of the words finds it: "we developed the new Q-Switch Fiber 30W / 50W Upgrade Kit"
     if (order.some((k) => !sections[k].disabled && JSON.stringify(sections[k]).includes("hydra-all-material-banner"))) say("the banner hydra-all-material-banner sells the fiber kit, which is not for sale yet");
-    if (/fiber|metal marking/i.test(told)) say("the fiber kit is not for sale yet: no word about it");
+    if (hy2 && /fiber|metal marking/i.test(told)) say("the fiber kit is not for sale yet: no word about it");
   }
   if ((read("shopify-theme/sections/os26-pdp-highlights.liquid").match(/if block\.settings\.image_asset != blank/g) || []).length < 2) say("the core tiles and the cards must both draw a picture of the theme (image_asset in os26-pdp-highlights.liquid)");
   const opened = new Set();
@@ -241,13 +270,13 @@ for (const name of names) {
     if (!OVERVIEWS.test(JSON.stringify(sections[k]))) continue;
     if (sections[k].disabled || !order.includes(k)) say(`the all-features picture ("${k}") is switched off or left out`);
   }
-  if (/hydra-\d+-gen2/.test(name)) {
+  {
     const { heading, lead = "", text: line = "" } = hl.settings;
     // the user (12-20): plain words an American shop owner would use, true for the one-laser Pro too, and no slogan here
     // (the banner and the all-features picture right above carry them)
     if (lead || /two lasers/i.test(heading + line) || /^(\S+ ){0,3}\S+\. (\S+ ){0,3}\S+\. /.test(heading) || heading.length > 40 || !line || line.length > 90)
       say(`the heading over the core points is "${heading}" / "${line}": one plain heading (40 characters at most) and one line (90), no slogan and no "two lasers" (HYDRA in scripts/pdp-templates.py)`);
-    if (!order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
+    if (family !== "xrf" && !order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
   }
   const shown = JSON.stringify(order.filter((k) => !sections[k].disabled).map((k) => sections[k]));
   for (const [pic, said] of Object.entries(BANNER_WORDS)) {
@@ -284,7 +313,7 @@ if (/\.os26-fold\s*\{[^}]*display:\s*none/.test(css) || /classList\.(add|remove)
   fails.push("a popup uses .os26-fold, the older pages' spec-table fold: give the popup's own folding its own class (os26-part-off)");
 // one type for every section, as on the new home page (?view=os26; the user, 12-17): section titles 40px semibold
 // (phone 24px), intros 18px (phone 16px)
-if (!/\.tech-showcase__title, \.spec-header \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title\) \{ font-size: 40px !important; line-height: 48px !important; font-weight: 600/.test(css))
+if (!/\.tech-showcase__title, \.spec-header \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title, \.faq-title, \.featured-media-video__title, \.main-title, \.h2\.heading\) \{ font-size: 40px !important; line-height: 48px !important; font-weight: 600/.test(css))
   fails.push("pdp.css: every section title of a machine page (.spec-title only inside .spec-header: the figures in .spec-item share its name and are 24px) takes the new home page's 40px semibold (24px on a phone): keep the shared title rule");
 if (!/--pdp-accent: #38bdf8/.test(css) || !/\.os26-hl-claim \{[^}]*color: var\(--pdp-accent\)/.test(css)) fails.push("pdp.css: the core tiles' claim (.os26-hl-claim) must use the secondary blue, --pdp-accent: #38bdf8");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");
