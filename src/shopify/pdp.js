@@ -386,7 +386,7 @@
   const usdIn = (el) => { const m = (el?.textContent || "").match(/\$\s?([\d,]+(?:\.\d+)?)/); return m ? Number(m[1].replace(/,/g, "")) : null; };
   const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   const priceShown = () => [...box.querySelectorAll('[id^="price-"] .price-item--last, [id^="price-"] .price__regular .price-item')].find(seen);
-  const FREE = /free|免费|包邮|無料|kostenlos|gratis|gratuit|offert/i; // "Free" as the page's five languages say it (scripts/check-needs-cart.mjs)
+  const FREE = /free|免费|免运费|包邮|無料|kostenlos|gratis|gratuit|offert/i; // "Free" as the page's five languages say it (scripts/check-needs-cart.mjs)
   const freightShown = () => box.querySelector(".ol-shipping-cost__value");
   /* What each machine needs on day one, from its own page and spec table (scripts/pdp-plans.py; the user, 12-21: every machine
      page after the Hydra one, the XT left as it was). "glass": a water-cooled glass tube without a chiller of its own ("hybrid": only that option

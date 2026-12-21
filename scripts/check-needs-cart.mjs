@@ -80,8 +80,8 @@ if ((js.match(/\bcoolerCost\(/g) || []).length !== 2 || !/each: partCost\(items,
 {
   const free = /const FREE = \/(.+)\/i;/.exec(js)?.[1];
   for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "cobra", "hydra-gen1"]) for (const code of ["zh", "ja", "de", "es", "fr"]) {
-    const word = JSON.parse(readFileSync(`src/locales/pages/${page}/${code}.json`, "utf8")).Free;
-    if (word && !(free && new RegExp(free, "i").test(word))) fails.push(`src/shopify/pdp.js: FREE does not know "${word}" (${page}/${code}.json): the cost box would disappear`);
+    const list = JSON.parse(readFileSync(`src/locales/pages/${page}/${code}.json`, "utf8"));
+    for (const word of [list.Free, list["Free shipping"]]) if (word && !(free && new RegExp(free, "i").test(word))) fails.push(`src/shopify/pdp.js: FREE does not know "${word}" (${page}/${code}.json): the cost box would disappear`);
   }
 }
 // one way in: a single request, in a single place, from the one button; extras start unticked
