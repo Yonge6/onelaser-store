@@ -85,7 +85,7 @@ const draft = !!window.Shopify?.theme && window.Shopify.theme.role !== "main" &&
     window.location.replace(u.href);
   }
 }
-const { view, keep } = previewView({ search: window.location.search, suffix: shopData().view, oldPage: OLD_PAGE(), remembered: remembered(), draft });
+const { view, keep } = previewView({ search: window.location.search, suffix: shopData().view, oldPage: OLD_PAGE(), remembered: remembered(), draft, onlyNew: ["catalog", "search", "notfound"].includes(shopData().page) });
 try { if (keep) sessionStorage.setItem(VIEW_KEY, keep); else sessionStorage.removeItem(VIEW_KEY); } catch { /* links from old pages then lead to the default pages */ }
 if (view) {
   document.addEventListener("click", (e) => {

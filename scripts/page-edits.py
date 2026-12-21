@@ -28,6 +28,7 @@ EDITS = {
     "page.support-and-feedback.json": [
         ("zoho_form_title", "Departments", "Get support"),
         ("monday_form_title", "Departments", "Share your ideas"),
+        ("btn_text@form_iten_GMnWpP", "Submit Ticket", "Send feedback"),
     ],
     # three cartoon drawings → photographs
     "page.trade-up.json": [
@@ -44,7 +45,7 @@ def walk(o, path=()):
         for k, v in o.items():
             if isinstance(v, (dict, list)): yield from walk(v, path + (k,))
             else: yield o, k, v, path
-fails = []
+fails, done = [], []
 for name, edits in EDITS.items():
     raw = open(os.path.join(src, name), encoding="utf8").read()
     head = re.match(r"\s*/\*.*?\*/\s*", raw, re.S)
@@ -60,7 +61,8 @@ for name, edits in EDITS.items():
         hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and v == old]
         if not hits and not any(k == key and v == new for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {old[:50]!r} is not there any more")
         for o, k in hits[:1]: o[k] = new
-    os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, name), "w", encoding="utf8").write((head.group(0) if head else "") + json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+    done.append((name, (head.group(0) if head else "") + json.dumps(d, indent=2, ensure_ascii=False) + "\n"))
 if fails: sys.exit("page edits stopped, the team changed these since:\n  " + "\n  ".join(fails))
+os.makedirs(out, exist_ok=True)
+for name, body in done: open(os.path.join(out, name), "w", encoding="utf8").write(body)  # all or none
 print(f"{len(EDITS)} pages edited")

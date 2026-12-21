@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, img } from "../lib.js";
+import { byHandle, go, img } from "../lib.js";
 import { shopData, SHOP } from "../shopify/shop.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { Card } from "./Collection.jsx";
 import "../list.css";
 
 /* The store's search results: /search?q=… (templates/search.json, sections/os26-search.liquid lists what the store found:
-   shopData().search = { q, products: [handle], articles: [{ t, u, i }], pages: [{ t, u }] }). */
+   shopData().search = { q, page, pages, products: [handle], articles: [{ t, u, i }], infos: [{ t, u }] }). */
 export function SearchField({ q = "" }) {
   return (
-    <form className="sr-field" action={SHOP ? "/search" : "#/search"} role="search">
+    <form className="sr-field" action="/search" role="search" onSubmit={SHOP ? undefined : (e) => { e.preventDefault(); go(`/search?q=${encodeURIComponent(e.currentTarget.elements.q.value)}`); }}>
       <Icon name="search" size={20} />
       <input type="search" name="q" defaultValue={q} placeholder={t("Search machines, accessories and guides")} aria-label={t("Search")} enterKeyHint="search" />
       {SHOP && <input type="hidden" name="options[prefix]" value="last" />}
@@ -22,9 +22,9 @@ export function SearchField({ q = "" }) {
 const TRY = [["Tumblers", "tumbler"], ["Rotary", "rotary"], ["Acrylic", "acrylic"], ["Filters", "filter"], ["Lens", "lens"]];
 
 export default function Search() {
-  const s = shopData().search || { q: "", products: [], articles: [], pages: [] };
+  const s = shopData().search || { q: "", products: [], articles: [], infos: [] };
   const items = s.products.map((h) => byHandle[h]).filter(Boolean);
-  const tabs = [["products", t("Products"), items.length], ["articles", t("Guides"), s.articles.length], ["pages", t("Pages"), s.pages.length]].filter(([, , n]) => n);
+  const tabs = [["products", t("Products"), items.length], ["articles", t("Guides"), s.articles.length], ["infos", t("Pages"), s.infos.length]].filter(([, , n]) => n);
   const [tab, setTab] = useState("");
   const on = tab || tabs[0]?.[0];
   return (
@@ -39,7 +39,14 @@ export default function Search() {
       <section className="container sup-sec">
         {on === "products" && <div className="il-grid sr-grid">{items.map((p) => <Card key={p.handle} product={p} />)}</div>}
         {on === "articles" && <ul className="sr-guides">{s.articles.map((a) => <li key={a.u}><a href={a.u}>{a.i && <img src={img(a.i, 600)} alt="" width="600" height="400" loading="lazy" />}<b>{a.t}</b></a></li>)}</ul>}
-        {on === "pages" && <ul className="sr-pages">{s.pages.map((a) => <li key={a.u}><a href={a.u}>{a.t}<Icon name="arrow" size={18} /></a></li>)}</ul>}
+        {on === "infos" && <ul className="sr-pages">{s.infos.map((a) => <li key={a.u}><a href={a.u}>{a.t}<Icon name="arrow" size={18} /></a></li>)}</ul>}
+        {s.pages > 1 && (
+          <nav className="sr-turn" aria-label={t("Pages")}>
+            {s.page > 1 && <a className="ih-btn line" href={`/search?q=${encodeURIComponent(s.q)}&page=${s.page - 1}`}>{t("Previous")}</a>}
+            <span>{s.page} / {s.pages}</span>
+            {s.page < s.pages && <a className="ih-btn line" href={`/search?q=${encodeURIComponent(s.q)}&page=${s.page + 1}`}>{t("Next")}</a>}
+          </nav>
+        )}
         {!tabs.length && (
           <div className="sr-none">
             {s.q && <h2 className="sup-h2">{t("No results found")}</h2>}

@@ -1,7 +1,8 @@
 /* What a visitor already filled in on a page drawn ahead of time, carried over when the script takes the page over
    (entry.jsx, mount). Text is put back as text; a choice (a ticked box, a picked option) is made again the way a
    visitor makes it (a click, a change event), so the page's own state follows. Review finding of 2026-12-13: the
-   contact form lost the topic and the SMS box picked before the script arrived. Checked by scripts/check-carry.mjs. */
+   contact form lost the topic and the SMS box picked before the script arrived. A field the page came with filled (the
+   search page's words) counts as typed in only when it was changed, also when it was emptied (12-21). Checked by scripts/check-carry.mjs. */
 const FIELDS = "input[name]:not([type=hidden]), textarea[name], select[name]";
 const isBox = (f) => f.type === "checkbox";
 const isList = (f) => f.tagName === "SELECT";
@@ -11,7 +12,7 @@ const startIndex = (f) => Math.max(0, [...f.options].findIndex((o) => o.defaultS
 export function filled(el) {
   const fields = [...el.querySelectorAll(FIELDS)].filter((f) => f.type !== "radio");
   return {
-    typed: fields.filter((f) => !isBox(f) && !isList(f) && f.value).map((f) => [f.name, f.value]),
+    typed: fields.filter((f) => !isBox(f) && !isList(f) && f.value !== (f.defaultValue || "")).map((f) => [f.name, f.value]),
     boxes: fields.filter((f) => isBox(f) && f.checked !== f.defaultChecked).map((f) => [f.name, f.value, f.checked]),
     lists: fields.filter((f) => isList(f) && f.selectedIndex !== startIndex(f)).map((f) => [f.name, f.value]),
   };
@@ -21,7 +22,7 @@ export function filled(el) {
 export function refill(el, { typed, boxes, lists }, change = () => new Event("change", { bubbles: true })) {
   const fields = [...el.querySelectorAll(FIELDS)];
   const named = (name) => fields.filter((f) => f.name === name);
-  for (const [name, value] of typed) { const f = named(name).find((x) => !isBox(x) && !isList(x)); if (f && !f.value) f.value = value; }
+  for (const [name, value] of typed) { const f = named(name).find((x) => !isBox(x) && !isList(x)); if (f && (!f.value || f.value === f.defaultValue)) f.value = value; }
   for (const [name, value, checked] of boxes) { const f = named(name).find((x) => isBox(x) && x.value === value); if (f && f.checked !== checked) f.click(); }
   for (const [name, value] of lists) {
     const f = named(name).find(isList);

@@ -18,9 +18,10 @@ const cases = [
   ["topic page opened straight in the draft's preview: starts one", { search: "", suffix: "os26-topic", oldPage: false, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
   ["machine page opened straight in the draft's preview: leads to the new pages", { search: "", suffix: "hydra", oldPage: true, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
   ["machine page on the published theme: nothing", { search: "", suffix: "hydra", oldPage: true, remembered: "", draft: false }, { view: "", keep: "" }],
-  ["all collections / search / 404 (new design in the default template) in the draft's preview", { search: "?q=rotary", suffix: "", oldPage: false, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
-  ["search during a preview: the preview goes on", { search: "?q=rotary", suffix: "", oldPage: false, remembered: "os26", draft: false }, { view: "os26", keep: "os26" }],
-  ["search on the published theme: nothing", { search: "?q=rotary", suffix: "", oldPage: false, remembered: "", draft: false }, { view: "", keep: "" }],
+  ["all collections / search / 404 (new design in the default template) in the draft's preview", { search: "?q=rotary", suffix: "", oldPage: false, onlyNew: true, remembered: "", draft: true }, { view: "os26", keep: "os26" }],
+  ["search during a preview: the preview goes on", { search: "?q=rotary", suffix: "", oldPage: false, onlyNew: true, remembered: "os26", draft: false }, { view: "os26", keep: "os26" }],
+  ["search on the published theme: nothing", { search: "?q=rotary", suffix: "", oldPage: false, onlyNew: true, remembered: "", draft: false }, { view: "", keep: "" }],
+  ["home in place after launch, after a preview: the preview ends", { search: "", suffix: "", oldPage: false, remembered: "os26", draft: false }, { view: "", keep: "" }],
   ["topic page on the published theme, no preview", { search: "", suffix: "os26-topic", oldPage: false, remembered: "", draft: false }, { view: "", keep: "" }],
 ];
 for (const [name, input, want] of cases) {

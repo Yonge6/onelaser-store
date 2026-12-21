@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import postcss from "postcss";
-import { LIST_LEAD, LIST_PICS } from "../src/data/listPages.js";
+import { LIST_LEAD, LIST_PICS, reviewTime, startPrice } from "../src/data/listPages.js";
 import { COLLECTION_URL, hasOwnCollection } from "../src/shopify/shop.js";
 
 const fails = [];
@@ -40,6 +40,7 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
   const { sections } = JSON.parse(read(join(dir, f)).replace(/^\s*\/\*[\s\S]*?\*\//, ""));
   for (const s of Object.values(sections)) for (const b of Object.values(s.blocks || {})) {
     const x = b.settings || {};
+    if (/monday/.test(x.btn_link || x.url || "") && /ticket/i.test(x.btn_text || "")) fails.push(`${dir}/${f}: "${x.btn_text}" opens the feedback form for the management, not a ticket`);
     if (x.btn_text && !Object.entries(x).some(([k, v]) => /url|link/.test(k) && v)) fails.push(`${dir}/${f}: the button "${x.btn_text}" leads nowhere (EDITS in scripts/page-edits.py)`);
     if (/ticket/i.test(x.btn_text || "") && /customer-feedback/.test(x.url || "")) fails.push(`${dir}/${f}: "${x.btn_text}" opens the feedback form, not a ticket`);
   }
@@ -49,5 +50,16 @@ for (const k of Object.keys(COLLECTION_URL).filter(hasOwnCollection)) {
   if (!LIST_LEAD[k]) fails.push(`src/data/listPages.js: LIST_LEAD has no sentence for "${k}"`);
   if (!LIST_PICS[k] || !existsSync(`public/assets/${LIST_PICS[k]}`)) fails.push(`src/data/listPages.js: "${k}" has no picture (public/assets/${LIST_PICS[k] || "list/…"})`);
 }
+/* The card's "From" price: what the store has in the collection, and only what can be bought (review findings 12-21) */
+{
+  const m = [{ handle: "xt", price: 3599, available: true }, { handle: "xrf", price: 4499, available: true, x: 1 }, { handle: "cobra-8", price: 3999, available: false }, { handle: "cobra-10", price: 4999, available: true }];
+  const got = [startPrice(m, (p) => p.x, ["xrf", "xt"]), startPrice(m, (p) => /cobra/.test(p.handle)), startPrice(m, () => false), startPrice([m[2]], () => true)];
+  if (got.join() !== "3599,4999,0,0") fails.push(`src/data/listPages.js: startPrice gives ${got.join(", ")}, expected 3599, 4999, 0, 0`);
+  if (!/__OS26__\.sets = /.test(read("shopify-theme/sections/os26-info.liquid"))) fails.push("sections/os26-info.liquid must hand over which products each collection holds (window.__OS26__.sets)");
+  for (const u of Object.entries(COLLECTION_URL).filter(([k, v]) => hasOwnCollection(k) && v.startsWith("/collections/") && !["machines", "accessories", "materials", "previous-generation"].includes(k)).map(([, v]) => v.replace("/collections/", ""))) if (!read("shopify-theme/sections/os26-info.liquid").includes(u)) fails.push(`sections/os26-info.liquid: os26_cols lacks "${u}", so its card would guess the "From" price`);
+}
+if (!(reviewTime("Nov 2, 2026") > reviewTime("Oct 2026") && reviewTime("Nov 2026") < reviewTime("Nov 2, 2026") && reviewTime("May 2025") > 0)) fails.push("src/data/listPages.js: reviewTime puts the reviews in the wrong order");
+/* the pages' word list must not be empty: they would stay English */
+if (JSON.parse(read("src/locales/pages/team-pages/keys.json")).length < 500) fails.push("src/locales/pages/team-pages/keys.json is (nearly) empty: the team's pages would stay English in every language");
 if (fails.length) { console.error(`\n[team pages] ${fails.length} problem(s):\n  ${fails.slice(0, 30).join("\n  ")}\n(see the notes at the top of scripts/check-team-pages.mjs)`); process.exit(1); }
 console.log(`team pages: ${look.length} pages in the new look and translated, ${Object.keys(LIST_PICS).length} listing pictures`);

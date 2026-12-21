@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { t, tf } from "../i18n.js";
 import { homeReviews, reviewSets, trustpilot } from "../data/site.js";
+import { reviewTime } from "../data/listPages.js";
 import { MAKER_PLAYLIST, STORIES } from "../data/supportPages.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { Crumb, External, VideoCard } from "./supportParts.jsx";
@@ -11,8 +12,7 @@ import "../list.css";
 const once = (list) => { const seen = new Set(); return list.filter((r) => { const k = `${r.name}|${r.product}`; return !seen.has(k) && seen.add(k); }); };
 const family = (r) => (/^Hydra/.test(r.product) ? "Hydra" : /^XRF/.test(r.product) ? "XRF" : r.product === "XT" ? "XT" : "Trustpilot");
 const ALL = once([...reviewSets.xrf.items, ...reviewSets.hydra.items, ...homeReviews.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))]);
-const when = (r) => Date.parse(`1 ${r.date}`) || Date.parse(r.date) || 0;
-const LIST = [...ALL].sort((a, b) => when(b) - when(a));
+const LIST = [...ALL].sort((a, b) => reviewTime(b.date) - reviewTime(a.date));
 const TABS = ["All", "XRF", "Hydra", "XT", "Trustpilot"].map((k) => [k, k === "All" ? LIST : LIST.filter((r) => family(r) === k)]).filter(([, l]) => l.length);
 const STEP = 12;
 

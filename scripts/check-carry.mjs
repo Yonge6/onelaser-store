@@ -28,6 +28,14 @@ if (topic.value !== "Technical support" || topic.changes !== 1) fails.push("a pi
 if (!sms.checked || sms.clicks !== 1) fails.push("a ticked box must be ticked again with one click (so the page's own state follows)");
 if (red.checked || !blue.checked) fails.push("of several boxes with one name, only the ticked one must be ticked again");
 
+/* The search page comes with the words searched for: new words typed (or the field emptied) before the script stay. */
+for (const now of ["rotary", ""]) {
+  const was = { ...text("q", now), defaultValue: "laser" }, next = { ...text("q", "laser"), defaultValue: "laser" };
+  refill(page([next]), filled(page([was])), () => ({}));
+  if (next.value !== now) fails.push(`search words changed to "${now}" before the script came back as "${next.value}"`);
+}
+if (filled(page([{ ...text("q", "laser"), defaultValue: "laser" }])).typed.length) fails.push("a field nobody changed must carry nothing over");
+
 /* Nothing touched: nothing to do, and no event may fire (a click would tick a box the visitor never ticked). */
 const untouched = [text("name"), list("topic", TOPICS), box("sms_consent", "yes")];
 const none = filled(page(untouched));

@@ -9,7 +9,7 @@
    in the admin, e.g. the blog's topic pages) is never asked for with "?view=": it keeps a preview remembered in this tab,
    and in a draft theme's preview (draft: the theme shown is not the published one) it starts one, so its menu leads to
    the new home and listings and not to the draft's old pages. Kept by scripts/check-view-links.mjs. */
-export function previewView({ search, suffix, oldPage, remembered, draft }) {
+export function previewView({ search, suffix, oldPage, remembered, draft, onlyNew = false }) {
   if (oldPage) {
     const view = remembered || (draft ? "os26" : "");
     return { view, keep: view };
@@ -19,8 +19,9 @@ export function previewView({ search, suffix, oldPage, remembered, draft }) {
     return { view, keep: view };
   }
   /* all collections, search and "page not found" have the new design in the theme's default template (no name to ask for):
-     they keep a preview, like an old page, or their links would end it */
-  if (!suffix) { const view = remembered || (draft ? "os26" : ""); return { view, keep: view }; }
+     they keep a preview, like an old page, or their links would end it (onlyNew: said by entry.jsx for those three only,
+     so the published home page still ends a preview) */
+  if (onlyNew && !suffix) { const view = remembered || (draft ? "os26" : ""); return { view, keep: view }; }
   const asked = new URLSearchParams(search || "").get("view") || "";
   const view = asked && asked === suffix ? asked : "";
   return { view, keep: view };

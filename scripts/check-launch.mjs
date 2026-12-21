@@ -37,6 +37,10 @@ const pages = [
   ["/", "new", "index"],
   ...collections.map((u) => [u, "new", "collection"]),
   ...PAGE_TEMPLATES.map(([path, view]) => [path, "new", "page", view]),
+  // written into the draft's default templates: in place as soon as the theme is published
+  ["/collections", "new", "collections"],
+  ["/search", "new", "search"],
+  ["/pages/there-is-no-such-page", "new", "404"],
   ["/products/vertigo-vertical-laser-engraver", "old", "product"],
   ["/cart", "old", "cart"],
   ["/pages/xmas26", "old", "page"],
@@ -45,7 +49,7 @@ const pages = [
 export function judge({ path, want, kind, status, html, finalPath, theme, launched, view }) {
   const servedTheme = (html.match(/Shopify\.theme = \{[^}]*"id":(\d+)/) || [])[1];
   if (theme && servedTheme !== theme) return { mark: "✗", state: "other theme", fail: `served by theme ${servedTheme || "?"}, not ${theme} (preview not applied)` };
-  if (status !== 200) return { mark: "✗", state: `HTTP ${status}`, fail: `HTTP ${status}` };
+  if (status !== (kind === "404" ? 404 : 200)) return { mark: "✗", state: `HTTP ${status}`, fail: `HTTP ${status}` };
   if (finalPath !== path) return { mark: "✗", state: `ended at ${finalPath}`, fail: `redirected to ${finalPath} instead of showing ${path}` };
   const pageType = (html.match(/"pageType":"([a-z_]+)"/) || [])[1];
   if (pageType !== kind) return { mark: "✗", state: `a ${pageType || "?"} page`, fail: `shows a ${pageType || "?"} page, not a ${kind} page` };

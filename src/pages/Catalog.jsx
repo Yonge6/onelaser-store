@@ -1,8 +1,8 @@
 import { t } from "../i18n.js";
 import { asset, money, popupLink, products } from "../lib.js";
 import { collections } from "../data/site.js";
-import { LIST_LEAD, LIST_PICS } from "../data/listPages.js";
-import { CONSULT_URL, PRERENDER } from "../shopify/shop.js";
+import { LIST_LEAD, LIST_PICS, startPrice } from "../data/listPages.js";
+import { COLLECTION_URL, CONSULT_URL, PRERENDER, shopData } from "../shopify/shop.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { goToFinder } from "../components/Finder.jsx";
 import { Crumb } from "./supportParts.jsx";
@@ -18,8 +18,7 @@ const GROUPS = [
 ];
 
 function PicCard({ k, title }) {
-  const here = PRERENDER ? [] : products.filter(collections[k].filter);
-  const from = here.length ? Math.min(...here.map((p) => p.price)) : 0;
+  const from = PRERENDER ? 0 : startPrice(products, collections[k].filter, shopData().sets?.[(COLLECTION_URL[k] || "").replace("/collections/", "")]);
   return (
     <Link to={k === "vertigo" ? "/products/vertigo-vertical-laser-engraver" : `/collections/${k}`} className="ct-card">
       <img src={asset(LIST_PICS[k])} alt="" width="1200" height="800" loading="lazy" />
