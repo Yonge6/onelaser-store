@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { OLD_PAGE, shopData, toast } from "./shop.js";
-import { langReady, t } from "../i18n.js";
+import { langReady, t, tf } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers, refillDrawer } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
 import { cartCosts } from "./costs.js";
@@ -17,6 +17,8 @@ const json = { Accept: "application/json", "Content-Type": "application/json" };
 const FAILED = "This item could not be added to the cart.";
 const DOUBLE = "This item may have gone into your cart twice. Please check the quantity before checkout.";
 const UNSURE = "We couldn't confirm this was added. Check your cart before adding again.";
+const EARLIER = "Your earlier add is now in your cart. Please check the quantity before checkout.";
+const SOME = "We could only add {n} of {m}. That's all we have in stock right now.";
 /* How many of each option the cart holds (option id → quantity), as last read from the store; null when not known.
    Only used to tell whether an add went through when the store's answer to it never arrived. */
 const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };
@@ -42,7 +44,7 @@ const refresh = async () => {
 /* Coming back to this tab (the cart may have changed in another one) or to this page with the Back button. */
 if (typeof window !== "undefined" && window.addEventListener) {
   const again = () => { if (!adding) refresh(); };
-  window.addEventListener("pageshow", (e) => { if (e.persisted) again(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { recall(); again(); } }); // brought back as it was left: what the pages after it noted comes first
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") again(); });
 }
 
@@ -71,17 +73,23 @@ const box = (() => { try { return typeof sessionStorage === "undefined" ? null :
 const sending = new Map();
 let sent = 0;
 const save = () => { try { box?.setItem(KEY, JSON.stringify({ u: [...unsure], d: [...doubles], s: [...sending] })); } catch { /* storage full or blocked */ } };
-try {
-  const kept = JSON.parse(box?.getItem(KEY) || "null");
-  for (const [id, e] of kept?.u || []) unsure.set(id, e);
-  for (const [id, d] of kept?.d || []) doubles.set(id, d);
-  for (const [, s] of kept?.s || []) { // the page was left while these were on their way
-    const e = unsure.get(s.id);
-    if (e) { e.extra = (e.extra || 0) + s.qty; e.seen = false; } // two of it may now land; the visitor must look again
-    else unsure.set(s.id, { want: s.want, seen: false, qty: s.qty, extra: s.extra || 0 });
-    doubles.delete(s.id); // a second copy could no longer be told from this add
-  }
-} catch { /* nothing kept */ }
+function recall() {
+  try {
+    const kept = JSON.parse(box?.getItem(KEY) || "null");
+    if (!kept) return;
+    unsure.clear(); doubles.clear();
+    for (const [id, e] of kept.u || []) unsure.set(id, e);
+    for (const [id, d] of kept.d || []) doubles.set(id, d);
+    for (const [token, s] of kept.s || []) { // the page was left while these were on their way
+      if (sending.has(token)) continue; // this page's own: its answer is still awaited here
+      const e = unsure.get(s.id);
+      if (e) { e.extra = (e.extra || 0) + s.qty; e.seen = false; } // two of it may now land; the visitor must look again
+      else unsure.set(s.id, { want: s.want, seen: false, qty: s.qty, extra: s.extra || 0 });
+      doubles.delete(s.id); // a second copy could no longer be told from this add
+    }
+  } catch { /* nothing kept */ }
+}
+recall();
 const LOOKS = [4000, 12000, 30000, 60000]; // when the cart is read again by itself after such an add
 const LIMIT = 8000; // a cart read that takes longer counts as "could not be read"
 const POST_LIMIT = 20000; // an add with no answer by then is handled as "no answer" (it may still arrive)
@@ -101,26 +109,36 @@ const afterLanding = (id, extra, keep) => {
   else if (d) doubles.delete(id); // what the cart holds is not known: a second copy could not be told any more
   save();
 };
+let redrawing = false; // the cart page is being drawn anew: nothing is asked on the way out
 let busy = 0; // an add is under way: its own item must not be mistaken for a second copy
 function settle() {
-  if (busy || !lines || !doubles.size) return;
+  if (redrawing || busy || !lines || !doubles.size) return;
   for (const [id, d] of [...doubles]) {
     const q = lines.get(id) || 0;
     if (Date.now() > d.until || q < d.keep) { doubles.delete(id); continue; } // too late to tell, or the visitor took some out
     if (q < d.keep + d.extra) continue;
+    if (staleCartPage() && !d.again) { d.again = 1; redrawing = true; save(); location.reload(); return; } // the list and total below still show one: drawn anew first, the question comes then
     doubles.delete(id);
     toast(t(DOUBLE), [t("View cart"), "/cart"]); // once; the visitor decides
   }
   save();
 }
+/* The store's own cart page is drawn by the store: a number read later is not in its list or total until it is drawn again. */
+const drawn = lines;
+const staleCartPage = () => onCartPage() && lines !== drawn;
 const onCartPage = () => typeof location !== "undefined" && /(^|\/)cart\/?$/.test(location.pathname || "");
-const landed = (handle, variantId, qty, cart) => {
+/* "more": one of several options added together; only the last one is announced, so Check out is not offered while the rest are on their way. */
+const landed = (handle, variantId, qty, cart, more) => {
+  if (more) return true;
   /* On an old page the theme's cart drawer slides in instead (oldtheme.js); on the redesign's pages ours does (CartDrawer.jsx), unless a popup of ours is open. */
   if (!oldDrawerAnswers() && !(window.__os26Drawer && !dialogOpen())) toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 };
-const notKnown = () => { toast(t(UNSURE), [t("View cart"), "/cart"]); return null; };
+const notKnown = (say = UNSURE) => { toast(t(say), [t("View cart"), "/cart"]); return null; };
+/* A click is answered by an earlier add only when both ask for the same quantity. Otherwise the cart holds another
+   number than the one just chosen: nothing more is sent, and the visitor looks before paying. */
+const answered = (entry, handle, variantId, qty, cart, more) => (entry.qty == null || entry.qty === qty ? landed(handle, variantId, qty, cart, more) : notKnown(EARLIER));
 /* The item of an unconfirmed add turned up in the cart after all: say so (once), and show the new count. */
 const lookLater = (handle, variantId, qty, entry) => {
   const id = String(variantId);
@@ -147,7 +165,7 @@ for (const [id, d] of doubles) if (Date.now() <= d.until) for (const ms of WATCH
    one lands, and the option can be added straight away again). */
 for (const [id, entry] of unsure) for (const ms of LOOKS) setTimeout(async () => {
   if (unsure.get(id) !== entry || adding || busy) return;
-  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
+  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); if (staleCartPage()) location.reload(); }
 }, ms);
 langReady().then(settle); // a question asked on arrival is asked in the visitor's language
 
@@ -158,18 +176,18 @@ langReady().then(settle); // a question asked on arrival is asked in the visitor
     option means added. Anything else is "not known", never "failed": the request may still be on its way, and a
     visitor told "failed" adds the item again and ends up with two. For the same reason the same option is then held
     back (see "unsure" above). What happens after the add (refreshing the number shown) never changes the result. */
-async function add(handle, variantId, qty = 1) {
+async function add(handle, variantId, qty = 1, more = false) {
   if (isBooked(handle)) { window.location.assign(bookingUrl(handle)); return null; } // never in the cart without a booked time
   busy += 1;
-  try { return await put(handle, variantId, qty); } finally { busy -= 1; settle(); }
+  try { return await put(handle, variantId, qty, more); } finally { busy -= 1; settle(); }
 }
-async function put(handle, variantId, qty) {
+async function put(handle, variantId, qty, more) {
   const id = String(variantId);
   const before = unsure.get(id);
   if (before) { // an earlier add of this option has no known result yet: look at the cart before anything is sent
     const now = await within(refresh(), LIMIT);
-    if (unsure.get(id) !== before) return true; // found in the cart and announced meanwhile (lookLater)
-    if (now && arrived(id, before)) { unsure.delete(id); afterLanding(id, before.extra, before.want); return landed(handle, variantId, qty, now); } // that add did arrive: this click is answered by it
+    if (unsure.get(id) !== before) return before.qty == null || before.qty === qty ? true : notKnown(EARLIER); // found in the cart and announced meanwhile (lookLater)
+    if (now && arrived(id, before)) { unsure.delete(id); afterLanding(id, before.extra, before.want); return answered(before, handle, variantId, qty, now, more); } // that add did arrive: this click is answered by it
     if (!now || !before.seen) return notKnown();
     unsure.delete(id); save(); // the visitor has opened the cart since, it can be read and does not hold the item: this is a new add
   }
@@ -195,9 +213,11 @@ async function put(handle, variantId, qty) {
   if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)
     const e = await answer.json().catch(() => ({}));
     count = Math.max(0, count - qty); emit();
+    /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
+    const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
     done(); save();
+    if (got > 0 && got < qty) { toast(tf(SOME, { n: got, m: qty }), [t("View cart"), "/cart"]); return null; }
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
-    refresh();
     return false;
   }
   if (!answer || !answer.ok) { // no answer, or an error on the way (5xx, time-out): the item may be in the cart anyway, so ask the store
@@ -215,7 +235,7 @@ async function put(handle, variantId, qty) {
   if (!cart) lines = null; // the item is in, but the number read earlier is now too low: never compare against it
   done();
   afterLanding(id, extra, had === null ? null : had + qty); // saves
-  return landed(handle, variantId, qty, cart);
+  return landed(handle, variantId, qty, cart, more);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why

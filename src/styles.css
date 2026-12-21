@@ -1322,7 +1322,7 @@ ul { list-style: none; }
   .ih-btns { gap: 8px; margin-top: 20px; }
   .ih-btns .ih-btn { min-width: 132px; height: 36px; padding: 0 14px; font-size: 14px; line-height: 37px; border-radius: 6px; gap: 6px; }
   .ih-btns .ih-btn.ghost { line-height: 34px; } .ih-btns .ih-btn svg { width: 15px; height: 15px; }
-  .ih-pages { left: 18px; right: 18px; bottom: 16px; } .ih-pages button { flex: 1 1 0; padding: 0 3px; } .ih-pages em, .ih-hero-arrow { display: none; }
+  .ih-pages { left: 18px; right: 18px; bottom: 0; } .ih-pages button { flex: 1 1 0; padding: 20px 3px 16px; } .ih-pages em, .ih-hero-arrow { display: none; }
   .ih-sticky { top: 49px; margin-top: 16px; }
   .ih-tabs { gap: 6px; padding: 8px 0; }
   .ih-tabs button { height: 36px; padding: 0 16px; font-size: 14px; line-height: 36px; }
@@ -1447,7 +1447,7 @@ ul { list-style: none; }
 .irv .fd-links { margin-top: 32px; }
 @media (max-width: 1180px) { .irv-row { gap: 16px; } .irv-row figure { width: 340px; padding: 24px; } }
 @media (max-width: 860px) {
-  .irv-head .irv-score { margin: 0; } .irv-score b { font-size: 20px; line-height: 28px; }
+  .irv-head .irv-score { flex-wrap: wrap; gap: 2px 10px; margin: 0; } .irv-score em { flex-basis: 100%; text-align: left; } .irv-score b { font-size: 20px; line-height: 28px; }
   .irv-row { gap: 12px; margin-top: 20px; } .irv-row figure { width: 82%; padding: 20px; border-radius: 16px; }
   .irv-row blockquote { font-size: 16px; line-height: 24px; }
 }
@@ -5935,3 +5935,12 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .is-modal > div { border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { :is(.tdlg-x, .tp-close, .cm-sheet-x, .ff-x, .ic-terms-x, .qx-x, .cd-x, .addbtn-close, .lead-x, .is-modal > button) svg { transition: none; } }
+
+/* Phones: short text links and thin controls get a finger-sized touch area around them; nothing drawn moves. A new small
+   link joins the list. */
+@media (max-width: 860px) {
+  .footer-contact { padding-bottom: 28px; }
+  .footer-bottom { margin-top: 0; }
+  .footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a { position: relative; }
+  :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a)::after { content: ""; position: absolute; inset: -11px -6px; }
+}

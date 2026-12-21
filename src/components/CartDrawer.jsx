@@ -44,6 +44,21 @@ export default function CartDrawer() {
     document.addEventListener("os26:cart-added", on);
     return () => { window.__os26Drawer = false; document.removeEventListener("os26:cart-added", on); };
   }, []);
+  /* The cart may have changed in another tab: coming back to this one, the open list is read again, and Check out waits for it. */
+  const [reading, setReading] = useState(false);
+  useEffect(() => {
+    if (!open || !SHOP) return undefined;
+    const back = async () => {
+      if (document.visibilityState !== "visible") return;
+      setReading(true);
+      const c = await Promise.race([fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null), new Promise((r) => { setTimeout(r, 8000); })]);
+      if (c && !c.item_count) setOpen(false); // emptied there
+      else if (c) { setCart({ ...fromStore(c), raw: c }); setShip({ of: c }); shippingOf(c).then((cents) => setShip((s) => (s?.of === c ? { of: c, cents } : s))); }
+      setReading(false);
+    };
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
+  }, [open]);
   useFocusTrap(box, open);
   useEffect(() => {
     if (!open) return undefined;
@@ -85,7 +100,7 @@ export default function CartDrawer() {
           ) : <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>}
           <div className="cd-btns">
             <button type="button" className="buy" onClick={() => go("/cart")}>{t("View cart")}</button>
-            <button type="button" className="buy-now" disabled={leaving} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>
+            <button type="button" className="buy-now" disabled={leaving || reading} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>
           </div>
           <button type="button" className="cd-more" onClick={() => setOpen(false)}>{t("Keep shopping")}</button>
         </div>

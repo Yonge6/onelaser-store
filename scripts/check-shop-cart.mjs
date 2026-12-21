@@ -231,6 +231,43 @@ await on("504, reloaded while the cart was read back, adds again: nothing is sen
 cases += 1; expect("the page never changes the cart by itself", changes, []);
 location.pathname = "/";
 
+/* 12-21: three more ways the page and the cart could disagree. */
+const EARLIER = "Your earlier add is now in your cart. Please check the quantity before checkout.";
+const buy = async (name, m, qty, p, want, more) => { cases += 1; toasts.length = 0; plan = p; const sent = posts, was = events; const ok = await m.addToShopCart("y", 7, qty, more); expect(`${name} → result`, ok, want.ok); expect(`${name} → message`, toasts[0], want.toast); if ("sent" in want) expect(`${name} → sent`, posts - sent, want.sent); if ("told" in want) expect(`${name} → told`, events - was, want.told); };
+// three were asked for and got lost on the way, then the visitor changes to one and presses Buy Now: the cart holds three, so not straight to checkout
+kept.clear(); timers.length = 0; location.pathname = "/products/y";
+m = await page("/products/y", [], 61);
+await buy("three packs, no answer", m, 3, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+await buy("then one pack, the three have landed", m, 1, { add: answer(true, {}), cart: cartOf(3, 7) }, { ok: null, toast: EARLIER, sent: 0 });
+// five asked for, two left: the store puts in two and answers with an error
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 62);
+await buy("five asked for, two in stock", m, 5, { add: answer(false, { description: "Only 2 left." }), cart: cartOf(2, 7) }, { ok: null, toast: "We could only add 2 of 5. That's all we have in stock right now." });
+// several colours together: only the last one opens the cart
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 63);
+await buy("first of two colours", m, 1, { add: answer(true, {}), cart: cartOf(1, 7) }, { ok: true, toast: undefined, told: 0 }, true);
+await buy("last of two colours", m, 1, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED, told: 1 });
+// the Back button brings a page back as it was left: an add that got lost on a later page is known there
+kept.clear(); timers.length = 0; let back = null;
+window.addEventListener = (k, f) => { if (k === "pageshow") back = f; }; document.addEventListener = () => {};
+m = await page("/products/y", [], 64);
+const older = back;
+const later = await page("/products/y", [], 65);
+await buy("an add gets lost on the later page", later, 1, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+older({ persisted: true }); await new Promise((r) => { setImmediate(r); });
+await buy("back on the earlier page: not sent a second time", m, 1, { add: answer(true, {}), cart: cartOf(0, 7) }, { ok: null, toast: UNSURE, sent: 0 });
+delete window.addEventListener; delete document.addEventListener;
+// the store's cart page: a second copy that lands later is not in its list, so the page is drawn anew, then the question comes once
+kept.clear(); timers.length = 0; reloads = 0; toasts.length = 0;
+kept.set("os26-cart-unsure", JSON.stringify({ u: [], d: [["7", { keep: 1, extra: 1, until: clock + 600000 }]], s: [] }));
+await page("/cart", [[7, 1]], 66);
+plan = { cart: cartOf(2, 7) }; for (const f of timers.splice(0)) await f(); await new Promise((r) => { setImmediate(r); });
+expect("cart page out of date → drawn anew", reloads, 1); asked("cart page out of date, before it is drawn anew", 0);
+timers.length = 0; await page("/cart", [[7, 2]], 67);
+asked("cart page drawn anew", 1); expect("cart page drawn anew → not again", reloads, 1);
+location.pathname = "/";
+
 /* A one-click "Add" puts in the option whose price the card shows: the cheapest in stock (lowestOption in
    src/shopify/shop.js), never simply the first option, which may be sold out. */
 const { readdirSync, readFileSync, statSync } = await import("node:fs");

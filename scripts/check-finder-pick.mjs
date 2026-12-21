@@ -19,7 +19,7 @@ await build({
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { pickFor, pickedOption, pickedVersion, M, SIZES, STEPS, fits, fitsExactly, byHandle } = await import(pathToFileURL(out).href);
+const { pickFor, pickedOption, pickedVersion, M, SIZES, STEPS, fits, fitsExactly, rank, byHandle } = await import(pathToFileURL(out).href);
 
 const opts = (id) => STEPS.find((s) => s.id === id).options.map(([v]) => v);
 const keyOf = Object.fromEntries(Object.entries(M).map(([k, m]) => [m.handle, k]));
@@ -54,6 +54,10 @@ for (const size of opts("size")) for (const work of opts("work")) for (const sho
     }
   }
 }
+/* VertiGo engraves round items only: it must not be offered to anyone who also cuts. */
+for (const work of ["both", "cut"]) for (const size of opts("size")) for (const shop of opts("shop")) for (const round of opts("round")) for (const material of [...mats, ["wood", "drinkware"]])
+  if (rank({ size, work, shop, round, material }).some((r) => r.key === "vertigo")) bad.add(`vertigo is offered for "${work}" work (${material.join(" + ")}, ${round}): it cannot cut`);
+if (rank({ size: "s", work: "engrave", shop: "side", round: "most", material: ["drinkware"] })[0]?.key !== "vertigo") bad.add("vertigo is no longer the pick for engraving tumblers");
 /* The result card shows, finances and adds the version the panel recommends: Hybrid for cutting, Pro for engraving
    (a Hydra 16 Hybrid recommendation must not show the cheaper Pro's price). */
 for (const key of ["hydra9", "hydra13", "hydra16"]) {

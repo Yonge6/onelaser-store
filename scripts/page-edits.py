@@ -17,7 +17,8 @@ EDITS = {
         ("url", "shopify://pages/customer-feedback", "shopify://pages/after-sales-service"),
         ("btn_text", "Submit Now!", "Submit a ticket"),
         ("title", "Direct Contact", "Call or email us"),
-        ("btn_text", "Call Us Now!", "Call 626-800-4130"),
+        ("btn_text", ("Call Us Now!", "Call 626-800-4130"), "Call (626) 800-4130"),
+        ("text", "Need immediate help? Reach out to us at ts@1laser.com or call us at 626-800-4130 for direct support.", "Need immediate help? Reach out to us at ts@1laser.com or call us at (626) 800-4130 for direct support."),
         ("url@item_yK8WBn", None, "tel:+16268004130"),
     ],
     "page.after-sales-service.json": [
@@ -36,6 +37,8 @@ EDITS = {
         ("image", PIC + "FFA987.png", PIC + "OneLaser-trade-up-offer-by-email.jpg"),
         ("image", PIC + "04_7b11b24f-f97b-429d-bb4d-d0aea1eff113.png", PIC + "OneLaser-trade-up-new-hydra-9-gen2.jpg"),
     ],
+    # the phone number written as on the rest of the site (scripts/check-phone.mjs)
+    "page.sample-lab.json": [("description~", "Phone: 626-800-4130", "Phone: (626) 800-4130")],
     "page.find-demo-host.json": [
         ("main_title", "What You Gain from Our FREE Demo!", "What you get from a free demo"),
     ],
@@ -51,16 +54,23 @@ for name, edits in EDITS.items():
     head = re.match(r"\s*/\*.*?\*/\s*", raw, re.S)
     d = json.loads(raw[head.end():] if head else raw)
     for key, old, new in edits:
+        if key.endswith("~"):  # a piece of a longer text
+            key = key[:-1]
+            hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and isinstance(v, str) and old in v]
+            if not hits and not any(k == key and isinstance(v, str) and new in v for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {old[:50]!r} is not there any more")
+            for o, k in hits: o[k] = o[k].replace(old, new)
+            continue
         key, _, where = key.partition("@")
+        olds = old if isinstance(old, tuple) else (old,)  # several earlier wordings
         if where:  # a named block or section: the setting may be missing there
             box = next((b for b in [*d["sections"].items(), *[i for s in d["sections"].values() for i in s.get("blocks", {}).items()]] if b[0].startswith(where) and b[1].get("type") != "assist-banner"), None)
             if not box: fails.append(f"{name}: no {where}"); continue
             now = box[1]["settings"].get(key) or ""
             if now not in (old or "", new): fails.append(f"{name}: {where}.{key} is now {now!r}"); continue
             box[1]["settings"][key] = new; continue
-        hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and v == old]
-        if not hits and not any(k == key and v == new for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {old[:50]!r} is not there any more")
-        if len(hits) > 1: fails.append(f"{name}: {key} {old[:50]!r} stands in {len(hits)} places: name its block with @"); continue
+        hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and v in olds]
+        if not hits and not any(k == key and v == new for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {str(old)[:50]!r} is not there any more")
+        if len(hits) > 1: fails.append(f"{name}: {key} {str(old)[:50]!r} stands in {len(hits)} places: name its block with @"); continue
         for o, k in hits: o[k] = new
     done.append((name, (head.group(0) if head else "") + json.dumps(d, indent=2, ensure_ascii=False) + "\n"))
 if fails: sys.exit("page edits stopped, the team changed these since:\n  " + "\n  ".join(fails))

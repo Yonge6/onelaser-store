@@ -3,6 +3,7 @@
   change the component in the onelaser-store repository and run the build again.
 {% enddoc %}
 {%- liquid
+  assign os26_fams = ','
   assign os26_want = ''
   assign os26_have = ','
   for item in cart.items
@@ -10,12 +11,16 @@
     case item.product.handle
     when 'onelaser-xrf-desktop-laser-machine', 'onelaser-xt-desktop-laser-machine', 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,filtrabox-micro'
+      assign os26_fams = os26_fams | append: 'xrf,'
     when 'cobra-8-90w-co2-laser-engraver-cutter', 'cobra-10-100w-co2-laser-engraver-cutter', 'cobra-14-130w-co2-laser-engraver-cutter'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-industrial-chiller-for-hydra-laser-engraver,piburn-omni-for-onelaser,filtrabox-compact-x'
+      assign os26_fams = os26_fams | append: 'cobra,'
     when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine', 'onelaser-hydra-9-laser-engraving-machine', 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,piburn-omni-for-onelaser,filtrabox-compact-x,2-inch-focal-lens-laser-engraver'
+      assign os26_fams = os26_fams | append: 'hydra,'
     when 'vertigo-vertical-laser-engraver'
       assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support,filtrabox-micro'
+      assign os26_fams = os26_fams | append: 'vertigo,'
     else
       if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support'
@@ -37,11 +42,35 @@
       {%- assign p = all_products[h] -%}
       {%- if p.id == blank or p.available == false -%}{%- continue -%}{%- endif -%}
       {%- assign v = p.selected_or_first_available_variant -%}
+      {%- liquid
+        assign os26_names = ''
+        assign os26_version = ''
+        case h
+        when 'piburn-omni-for-onelaser'
+          if os26_fams contains ',cobra,'
+            assign os26_names = os26_names | append: '|Hydra/Cobra Series'
+          endif
+          if os26_fams contains ',hydra,'
+            assign os26_names = os26_names | append: '|Hydra/Cobra Series'
+          endif
+        endcase
+        if os26_names != ''
+          assign os26_all = os26_names | remove_first: '|' | split: '|' | uniq
+          if os26_all.size > 1
+            continue
+          endif
+          assign os26_version = os26_all.first
+          assign v = p.variants | where: 'title', os26_version | first
+          if v == blank or v.available == false
+            continue
+          endif
+        endif
+      -%}
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
       <li class="os26-cd-pair">
         <a class="os26-cd-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
-        <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% if os26_version != '' %} ({{ os26_version }}){% endif %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
         <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>
         {%- else -%}

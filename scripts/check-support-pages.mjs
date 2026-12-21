@@ -24,7 +24,7 @@ const LIVE_HOOK = "https://hooks.zapier.com/hooks/catch/20175189/3Vv3chg5Nb7Eoro
 const LIVE_TOPICS = ["Sales question", "Quote request", "Order or shipping", "Technical support", "Other"];
 const FIELDS = ["name", "email", "phone", "topic", "message", "sms_consent", "consent_text", "page_url", "website"];
 const KEEP = {
-  contact: ["tel:+16268004130", "626-800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "https://zohodesk.1laser.com/portal/en/newticket",
+  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "https://zohodesk.1laser.com/portal/en/newticket",
     "/pages/sales-consultation", "/pages/laser-engraving-community", "/pages/privacy-policy", "/pages/sms-terms"],
   community: ["https://www.facebook.com/groups/onelaserofficial/", "https://www.facebook.com/onelaser.official", "/pages/partners", "/pages/testimonials",
     "One_Laser_Engraved_Wooden_Ornaments.jpg", "One_Laser_Engraved_Phone_Case.jpg", "One_Laser_Engraved_Wooden_Coasters.jpg", "One_Laser_Engraved_Leather.jpg", "One_Laser_Engraved_Leather-1.jpg",

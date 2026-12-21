@@ -60,7 +60,7 @@ function Bar({ watch, name, line, button }) {
 function Shipping({ free, lead, final, secure }) {
   return (
     <ul className="su-notes">
-      {secure && <li><Icon name="lock" size={20} /><span>{t("Safe & Secure Checkout")}</span></li>}
+      {secure && <li><Icon name="lock" size={20} /><span>{t("Safe & secure checkout")}</span></li>}
       {!final && <li><Icon name="truck" size={20} /><span><b>{free}</b>{lead ? t(lead) : tf(SHIP_TEXT.lower48[1], SHIP_VARS)}</span></li>}
       <li><Icon name="refresh" size={20} /><span>{final ? t("Final sale: this can't be returned.") : t(SHOP_COPY.returnsPromise)} <Link href="https://www.1laser.com/policies/refund-policy">{t("Refund Policy")}</Link></span></li>
     </ul>
@@ -121,12 +121,12 @@ function Material({ product }) {
   const commit = async (thenCheckout) => {
     setBusy(true);
     let all = true;
-    for (const [v, n] of chosen) { // one after the other: a colour that went in leaves the list, one that did not stays
-      const ok = await add(product.handle, v.id, n);
+    for (const [i, [v, n]] of chosen.entries()) { // one after the other: a colour that went in leaves the list, one that did not stays
+      const ok = await add(product.handle, v.id, n, i < chosen.length - 1); // the cart opens after the last one, so Check out is never offered with half of them in
       if (ok === false || ok === null) { all = false; break; }
       if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; });
     }
-    if (!many) setQty(1);
+    if (!many && all) setQty(1); // not added: the number the visitor chose stays
     setBusy(false);
     if (all && thenCheckout === true) go("/checkout");
   };
@@ -296,16 +296,17 @@ function Accessory({ product }) {
   const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
   const btn = useRef(null);
-  const forMine = product.variants.find((v) => v.title && v.title === VERSION_FOR[product.handle]?.[machine]);
+  const suits = (VERSION_FOR[product.handle]?.[machine] || []).map((x) => product.variants.find((v) => v.title === x)).filter(Boolean); // the versions made for this machine, the one to start on first
+  const forMine = suits.find((v) => v.available) || suits[0];
   const variant = product.variants.find((v) => v.id === picked) || forMine || product.variants.find((v) => v.available) || product.variants[0];
   // every picture the store has for this product (window.__OS26__.product.images), as the live page shows them
   const pics = own().handle === product.handle && own().images?.length ? own().images : product.images;
   const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...pics].filter(Boolean))];
-  const other = !!forMine && variant.id !== forMine.id; // made for this machine, but in another version than the one shown
+  const other = !!forMine && !suits.includes(variant); // made for this machine, but in another version than the one shown
   const fit = other ? "no" : fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
-  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty); setQty(1); setBusy(false); if (ok !== false && ok !== null && thenCheckout === true) go("/checkout"); };
+  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty), all = ok !== false && ok !== null; if (all) setQty(1); setBusy(false); if (all && thenCheckout === true) go("/checkout"); };
   const ready = variant.available && !busy;
   const button = a.booked ? <button type="button" className="buy-now" onClick={() => openBooking()}>{t("Schedule Your Time")}</button>
     : <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;

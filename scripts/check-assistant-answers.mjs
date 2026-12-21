@@ -1,0 +1,56 @@
+/* The shopping assistant is really asked (its code bundled as in the theme build). Fails the build when it
+   - offers a machine for bare metal (a CO₂ laser does not mark it), in any of the site's languages, or stops offering one for coated metal;
+   - promises 30-day returns for software or training, which the Refund Policy makes final sale, or calls a machine final sale.
+   - offers PVC or vinyl as something to cut, or does not understand an everyday question (order, sample, visit, hello).
+   Refurbished machines have their own check (check-refurb.mjs). Run by npm run theme. */
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { build } from "esbuild";
+
+const out = join(mkdtempSync(join(tmpdir(), "os26-answers-")), "assistant.mjs");
+await build({ stdin: { contents: 'export { reply, normalize } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
+  define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" },
+  banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
+const store = { getItem: () => null, setItem() {}, removeItem() {} };
+const el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}, setAttribute() {}, append() {}, addEventListener() {} });
+globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {} }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
+for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
+globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
+const { reply, normalize, byHandle } = await import(pathToFileURL(out).href);
+rmSync(dirname(out), { recursive: true, force: true });
+
+const flat = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? flat(x.tpl) : String(x));
+const ask = (q, handle) => { const a = reply(normalize(q), handle ? byHandle[handle] : null) || {}; return { text: flat(a.text), cards: (a.cards || []).filter((p) => p.kind === "machine").length }; };
+const bad = [];
+const NOTE = /can't mark bare metal/, FINAL = /can't be returned/;
+for (const q of ["Which laser should I buy to engrave bare steel name plates without marking spray?", "best machine for raw aluminum", "recommend a laser for uncoated stainless steel", "Which laser engraves brass?", "which machine marks steel without any spray",
+  "推荐一台能雕刻裸钢铭牌的机器", "¿Qué láser recomiendan para metal desnudo?", "Quel laser pour du métal brut ?", "Welche Maschine für blankes Metall?", "素地の金属におすすめの機種はどれ？"]) {
+  const a = ask(q); if (!NOTE.test(a.text)) bad.push(`"${q}": does not say that bare metal can't be marked ("${a.text.slice(0, 90)}")`); if (a.cards) bad.push(`"${q}": offers ${a.cards} machine(s) for bare metal`);
+}
+for (const q of ["Which laser should I buy for powder-coated steel tumblers?", "recommend a laser for anodized aluminum", "best laser for coated metal", "best machine for wood signs", "which machine is best for cutting acrylic"]) {
+  const a = ask(q); if (NOTE.test(a.text) || !a.cards) bad.push(`"${q}": must get a pick (coated metal is what the machines do mark; \"machine\" is not a Mac) ("${a.text.slice(0, 90)}")`);
+}
+{ const a = ask("Which laser should I buy to cut wood and engrave bare steel?"); if (!NOTE.test(a.text) || !a.cards) bad.push(`wood and bare steel: must say both, the bare metal note and a pick for the wood ("${a.text.slice(0, 120)}")`); }
+for (const [q, h] of [["Can I return this?", "lightburn-software-pro-license-key"], ["Can I get a refund?", "engineer-1-on-1-training-support"], ["Can I return the LightBurn license?"], ["Is training refundable?"], ["这个能退吗", "lightburn-software-pro-license-key"]]) {
+  const a = ask(q, h); if (!FINAL.test(a.text) || /30[- ]day/.test(a.text)) bad.push(`"${q}" (${h || "no product page"}): software and training are final sale ("${a.text.slice(0, 90)}")`);
+}
+for (const q of ["Does it work on a Mac?", "Can I use a Windows PC?"]) if (!/LightBurn/.test(ask(q).text)) bad.push(`"${q}": must get the software answer`);
+for (const [q, h] of [["Can I return this?", "onelaser-xrf-desktop-laser-machine"], ["Can I return a machine?"], ["Can I return the machine if the software does not work for me?"], ["Can I return it if I don't like the software?", "onelaser-xrf-desktop-laser-machine"]]) {
+  const a = ask(q, h); if (FINAL.test(a.text)) bad.push(`"${q}": a new machine can be returned, it is not final sale`);
+}
+/* Everyday questions that got "Sorry, I didn't catch that" or an answer to something else (12-21). */
+const says = (re, list) => { for (const [q, h] of list) { const a = ask(q, h); if (!re.test(a.text)) bad.push(`"${q}"${h ? ` (${h})` : ""}: expected ${re}, got "${a.text.slice(0, 90)}"`); } };
+says(/^No\. Never cut or engrave PVC/, [["Can it cut PVC?"], ["can I engrave vinyl"], ["Can the XRF cut vinyl?", "onelaser-xrf-desktop-laser-machine"], ["能切PVC吗"], ["Best machine for cutting vinyl"]]);
+says(/tracking number/, [["Where is my order?"], ["track my package"], ["Order status"], ["我的订单到哪了"], ["¿Dónde está mi pedido?"], ["Where is my order?", "onelaser-xrf-desktop-laser-machine"]]);
+says(/can't be canceled/, [["How do I cancel my order?"], ["cancel order"]]);
+says(/samples lab/, [["Can I get a sample?"], ["Do you test my material first?"], ["free samples?"]]);
+says(/demo hosts/, [["Do you have a showroom?"], ["Can I see a machine in person?"], ["demo"]]);
+says(/^Hi!/, [["hi"], ["Hello!"], ["你好"]]); says(/welcome/, [["thanks"], ["Thank you so much!"], ["谢谢"]]);
+says(/^Wood, acrylic, leather/, [["Can it engrave glass?"], ["can it engrave slate"], ["Can it engrave glass?", "onelaser-xrf-desktop-laser-machine"], ["Can it cut MDF?"]]);
+says(/sharp spot/, [["What is the difference between an RF laser and a glass tube?"]]);
+says(/does not cut flat sheets/, [["Can it cut acrylic?", "vertigo-vertical-laser-engraver"]]);
+says(/30[- ]day/, [["Can I return my order?"]]);
+if (bad.length) { console.error(`assistant answers: ${bad.length} problem(s)\n  - ${bad.join("\n  - ")}\nFix in src/components/Assistant.jsx (BARE, NAKED, finalSale, PVC, ORDER, SAMPLE, VISIT…).`); process.exit(1); }
+console.log("assistant answers: bare metal and final sale are right, and everyday questions get their answer");

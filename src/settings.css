@@ -125,3 +125,5 @@
   .lset-help ul { grid-template-columns: 1fr; gap: 12px; }
   .lset-help li { padding: 20px; }
 }
+
+@media (max-width: 860px) { .lset-missing, .lset-shop, .lset-help a { position: relative; } :is(.lset-missing, .lset-shop, .lset-help a)::after { content: ""; position: absolute; inset: -12px -6px; } }

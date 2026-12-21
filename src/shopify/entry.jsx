@@ -45,6 +45,7 @@ import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
+import { teamPages } from "./teampages.js";
 import { translateOldPage } from "./pagetext.js";
 import { langReady, useLang } from "../i18n.js";
 
@@ -187,6 +188,7 @@ function start() {
   document.documentElement.classList.add("os26-on");
   liftOverAppBars(); // a store app's bar pinned to the bottom pushes our floating buttons up (src/shopify/dock.js)
   if (document.querySelector(".os26-pdp")) warmBooking(); // a machine page: its call popup opens with the calendar ready
+  teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
 }

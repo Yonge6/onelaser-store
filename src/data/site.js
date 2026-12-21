@@ -111,7 +111,7 @@ export const nav = [
         { title: "Knowledge Center", to: "/wiki", desc: "Guides, fixes and manuals", photo: `${FILES}megamenu-support-knowledge.webp?v=1796867688` },
         { title: "Policy", to: `${SITE}/pages/policies`, desc: "Shipping, returns and warranty terms", photo: `${FILES}megamenu-support-policy-3.webp?v=1796868789` },
         { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "Live training with a OneLaser engineer", photo: `${FILES}1-on-1_training.png?v=1764920272` },
-        { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our US support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
+        { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our U.S. support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
       ] },
       { title: "Community", kind: "cards", tiles: [
         { title: "Join Community", to: `${SITE}/pages/laser-engraving-community`, photo: `${FILES}megamenu-support-community-3.webp?v=1796868788` },
@@ -125,17 +125,17 @@ export const nav = [
     action: ["Book a free call", "book"],
   },
 ];
-export const contact = { phone: "626 800 4130", tel: "+16268004130", call: "/pages/sales-consultation" };
+export const contact = { phone: "(626) 800-4130", tel: "+16268004130", call: "/pages/sales-consultation" };
 
 // Footer: columns, links, contact lines and social accounts as on www.1laser.com (read 2026-11-18).
 export const footer = {
   groups: [
     ["Community", [["Purchase Rewards", `${SITE}/pages/onelaser-rewards`], ["Become Affiliate", "https://af.uppromote.com/OneLaser/register"], ["Join Community", `${SITE}/pages/laser-engraving-community`], ["Testimonials", `${SITE}/pages/testimonials`]]],
     ["Machines", [["OneLaser Machines", "/collections/machines"], ["X Series", "/collections/xrf-series"], ["Cobra Series", "/collections/cobra-series"], ["Hydra Gen2 Series", "/collections/hydra-gen2"], ["Hydra Series", "/collections/previous-generation"], ["VertiGo", "/products/vertigo-vertical-laser-engraver"], ["Laser Accessories", "/collections/accessories"]]],
-    ["Support", [["About Us", `${SITE}/pages/about-us`], ["Contact Us", `${SITE}/pages/contact-us`], ["Financing", "/pages/financing"], ["Blog Center", `${SITE}/blogs/topic`], ["Payment Methods", `${SITE}/pages/payment-methods`], ["Common FAQ", `${SITE}/pages/faq`], ["Product Knowledge Base", "/wiki"], ["Laser Engraving & Cutting Chart", `${SITE}/pages/laser-cutter-engraving-settings-for-different-materials`]]],
-    ["Policy", [["Shipping Policy", `${SITE}/pages/shipping-policy`], ["Privacy Policy", `${SITE}/pages/privacy-policy`], ["Refund Policy", `${SITE}/pages/refund-policy`], ["Terms of Service", `${SITE}/pages/terms-of-service`], ["Warranty Policy", `${SITE}/pages/warranty-policy`], ["Pre & Backorder Policy", `${SITE}/pages/pre-order-backorder-policy`], ["Giveaway General Terms & Conditions", `${SITE}/pages/onelaser-giveaway-general-terms-conditions`]]],
+    ["Support", [["About Us", `${SITE}/pages/about-us`], ["Contact Us", `${SITE}/pages/contact-us`], ["Financing", "/pages/financing"], ["Blog Center", `${SITE}/blogs/topic`], ["Payment Methods", `${SITE}/pages/payment-methods`], ["Common FAQ", `${SITE}/pages/knowledge`], ["Product Knowledge Base", "/wiki"], ["Laser Engraving & Cutting Chart", `${SITE}/pages/laser-cutter-engraving-settings-for-different-materials`]]],
+    ["Policy", [["Shipping Policy", `${SITE}/policies/shipping-policy`], ["Privacy Policy", `${SITE}/policies/privacy-policy`], ["Refund Policy", `${SITE}/policies/refund-policy`], ["Terms of Service", `${SITE}/policies/terms-of-service`], ["Warranty Policy", `${SITE}/pages/warranty-policy`], ["Pre & Backorder Policy", `${SITE}/pages/pre-order-backorder-policy`], ["Giveaway General Terms & Conditions", `${SITE}/pages/onelaser-giveaway-general-terms-conditions`]]],
   ],
-  contact: [["Phone", "626-800-4130", "tel:+16268004130"], ["Tech Support", "ts@1laser.com", "mailto:ts@1laser.com"], ["Customer Support", "cs@1laser.com", "mailto:cs@1laser.com"], ["Sales Consultation", "sales@1laser.com", "mailto:sales@1laser.com"]],
+  contact: [["Phone", "(626) 800-4130", "tel:+16268004130"], ["Tech Support", "ts@1laser.com", "mailto:ts@1laser.com"], ["Customer Support", "cs@1laser.com", "mailto:cs@1laser.com"], ["Sales Consultation", "sales@1laser.com", "mailto:sales@1laser.com"]],
   address: "20472 Crescent Bay Dr, STE 104, Lake Forest, CA 92630",
   social: [["Facebook", "https://www.facebook.com/onelaser.official"], ["Instagram", "https://www.instagram.com/onelaser.official/"], ["YouTube", "https://www.youtube.com/@OneLaser.Official"], ["TikTok", "https://www.tiktok.com/@onelaser.official"], ["X (Twitter)", "https://x.com/OneLaserHQ"]],
   legal: [["Privacy Policy", `${SITE}/policies/privacy-policy`], ["Terms of Service", `${SITE}/policies/terms-of-service`]],

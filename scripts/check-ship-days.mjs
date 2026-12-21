@@ -13,7 +13,8 @@ import { PROCESS, DELIVER } from "../checkout-app/extensions/after-order/src/con
 const ROOTS = ["src", "scripts/cart-drawer-snippets.mjs", "theme-patches"];
 if (process.argv.includes("--out")) ROOTS.push("shopify-theme/sections", "shopify-theme/snippets", "shopify-theme/templates");
 // Copies of other people's text, word for word: they say what the policy said when they were read, not what we promise.
-const SKIP = [/src\/data\/policies\.json$/, /src\/data\/catalog\.json$/, /\.(webp|png|jpg|mp4)$/];
+// The samples lab says how long a tested sample takes to come back: not an order.
+const SKIP = [/theme-patches\/pages\/page\.sample-lab\.json$/, /src\/data\/policies\.json$/, /src\/data\/catalog\.json$/, /\.(webp|png|jpg|mp4)$/];
 const ok = new Set([SHIP_DAYS.process.join("-"), SHIP_DAYS.deliver.join("-")]);
 
 const files = [];

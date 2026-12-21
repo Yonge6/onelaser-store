@@ -6,7 +6,7 @@ const FILES = "https://www.1laser.com/cdn/shop/files/";
 /** A store file at a given width (the store's image server scales it). */
 export const storePic = (name, width) => `${FILES}${name}?width=${width}`;
 
-export const PHONE = { text: "626-800-4130", href: "tel:+16268004130" };
+export const PHONE = { text: "(626) 800-4130", href: "tel:+16268004130" };
 export const MAIL = { support: "cs@1laser.com", sales: "sales@1laser.com", media: "bd@1laser.com", reseller: "cs@1laser.com" };
 export const TICKET = "https://zohodesk.1laser.com/portal/en/newticket";
 export const FACEBOOK_GROUP = "https://www.facebook.com/groups/onelaserofficial/";

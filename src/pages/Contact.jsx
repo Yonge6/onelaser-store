@@ -37,7 +37,7 @@ function MessageForm() {
        server trouble) is told apart from a received one: only a received one clears the form. */
     const sent = SHOP ? fetch(MESSAGE_HOOK, { method: "POST", body }).then(received) : new Promise((done) => setTimeout(done, 400));
     sent.then(() => { f.reset(); setSms(false); setState({ kind: "ok", text: t("Thanks. Your message is on its way. We reply within one business day.") }); },
-      () => setState({ kind: "bad", text: t("That did not go through. Please email sales@1laser.com or call 626-800-4130.") }));
+      () => setState({ kind: "bad", text: t("That did not go through. Please email sales@1laser.com or call (626) 800-4130.") }));
   };
   return (
     <form className="sup-form" id="send-message" method="post" onSubmit={send} noValidate>

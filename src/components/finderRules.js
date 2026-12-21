@@ -93,10 +93,9 @@ export function rank(a, available = () => true, price = () => 0) {
 
       if (m.vertical) {
         // VertiGo: cylinders only, engraving only, small pieces only
-        if (answered && (!focus || a.work === "cut" || big)) out = true;
+        if (answered && (!focus || a.work === "cut" || a.work === "both" || big)) out = true; // it cannot cut at all
         if (focus) add(8, "Built-in vertical rotary for drinkware");
         if (a.work === "engrave") add(2, "RF laser: fast, clean engraving");
-        if (a.work === "both") add(0.5);
         if (a.shop === "side") add(2, "Desktop size and price to start with");
         if (a.shop === "full") add(1.5);
         return { key, score, out, reasons: tidy(reasons) };

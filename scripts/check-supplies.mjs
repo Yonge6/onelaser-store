@@ -17,7 +17,12 @@ for (const p of products.filter((x) => x.kind === "material")) {
 }
 /* Names whose family is easy to get wrong. */
 for (const [name, want] of [["Dark Sage Green", "green"], ["Matte Coffee Brown", "orange"], ["Matte Arctic Blue", "blue"], ["Fluorescent Orange", "orange"], ["Matte Olive Green", "green"], ["Walnut to Black", "orange"], ["Black to Gold", "neutral"], ["Pastel Dusty Rose Pink", "pink"], ["Yellow Gold", "yellow"]]) if (family(name) !== want) fails.push(`family("${name}") is ${family(name)}, expected ${want}`);
-for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions)) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
+for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions).flat()) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
+/* Versions whose names speak of different machines ("For X Series Only" / "For Hydra & X Series"): the page and the cart must know which goes with which. */
+for (const p of products.filter((x) => x.kind !== "machine" && x.variants.length > 1)) {
+  const kinds = new Set(p.variants.map((v) => ["X Series", "Hydra", "Cobra"].filter((k) => v.title?.includes(k)).join("+")).filter(Boolean));
+  if (kinds.size > 1 && !VERSION_FOR[p.handle]) fails.push(`${p.handle}: its versions are for different machines (${[...kinds].join(" / ")}): say which goes with which in VERSION_FOR (src/data/supplies.js)`);
+}
 const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
 if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");

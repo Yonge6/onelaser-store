@@ -128,9 +128,12 @@ export const ROTARY_SPECS = [
   ["Repeat jobs", "L-shaped alignment module, so you line up once"],
   ["Motor", "57 motor"],
 ];
-/* An accessory sold in versions for different machines: which version goes with which machine (MACHINE_FITS key). */
+/* An accessory sold in versions for different machines: the versions that go with each machine (MACHINE_FITS key), the one
+   to start on first. A machine that takes every version is left out. The version names say it ("For X Series Only"). */
 export const VERSION_FOR = {
-  "piburn-omni-for-onelaser": { x: "X Series (XRF)", cobra: "Hydra/Cobra Series", hg2rf: "Hydra/Cobra Series", hg2hy: "Hydra/Cobra Series", hg1: "Hydra/Cobra Series" },
+  "piburn-omni-for-onelaser": { x: ["X Series (XRF)"], cobra: ["Hydra/Cobra Series"], hg2rf: ["Hydra/Cobra Series"], hg2hy: ["Hydra/Cobra Series"], hg1: ["Hydra/Cobra Series"] },
+  "mirror-mounting-bracket-replacement-kit": Object.fromEntries(["hg2rf", "hg2hy", "hg1"].map((k) => [k, ["Reflective Mirror (For Hydra & X Series)"]])),
+  "2-inch-focal-lens-laser-engraver": { x: ['2" for X Series & Hydra Series', '2.5" for X Series & Hydra Series'] },
 };
 
 /* Accessory pages: facts from each product's own store page and, for the PiBurn rotaries, the spec tables of their

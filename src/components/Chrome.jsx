@@ -488,7 +488,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2026, OneLaser {t("All rights reserved.")}</p>
+        <p>{`© 2026 OneLaser. ${t("All rights reserved.")}`}</p>
         <p>{footer.legal.map(([l, url]) => <Go key={l} url={url}>{t(l)}</Go>)}<button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{t("Back to top")} ↑</button></p>
         {!SHOP && <small>{t("Design draft for internal review — not the live store. Content and prices from 1laser.com.")}</small>}
       </div>

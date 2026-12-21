@@ -8,7 +8,7 @@ export default {
   "Please fill in your name, a valid email and your message.": "Indica tu nombre, un correo válido y tu mensaje.",
   "Sending…": "Enviando…",
   "Thanks. Your message is on its way. We reply within one business day.": "Gracias. Tu mensaje está en camino. Respondemos en un día hábil.",
-  "That did not go through. Please email sales@1laser.com or call 626-800-4130.": "No se pudo enviar. Escribe a sales@1laser.com o llama al 626-800-4130.",
+  "That did not go through. Please email sales@1laser.com or call (626) 800-4130.": "No se pudo enviar. Escribe a sales@1laser.com o llama al (626) 800-4130.",
   "Send us a message": "Envíanos un mensaje",
   "Ask about a machine, a quote or your order. We reply within one business day.": "Pregunta por una máquina, un presupuesto o tu pedido. Respondemos en un día hábil.",
   "Full name": "Nombre completo",
