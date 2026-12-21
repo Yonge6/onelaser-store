@@ -1,0 +1,282 @@
+{%- comment -%}
+  Out-of-stock variants that have a pre-order selling plan (syncX: Preorder, display condition "out of stock")
+  must be told apart from a normal in-stock order.
+  Since 2026-12-21 (the user's decision) they go to the cart WITHOUT the plan, with a note on the line instead:
+  "Pre-order: Ships within 30 business days" (a line item property, on the cart, the checkout, the order and its emails).
+  Shopify draws no express buttons (Shop Pay, Amazon Pay, PayPal, Google Pay) on a cart that holds a selling plan.
+  The plan stays on the product: it says which variants are on pre-order and when they ship.
+  Campaign pages add items with their own fetch('/cart/add.js') calls, which never send selling_plan.
+  This guard runs first in <head> and puts the note on every cart/add request for those variants.
+  It also relabels the campaign page's "Limited stock" tags as "Pre-order" for those variants whose
+  syncX plan has a shipping message, or a ship date still in the future (both read from the plan). Variants whose date has passed
+  (stock on its way, user decision 2026-12-14) keep the campaign's own label.
+  Product pages pass guard_product: only that product is read, and the bottom buy bar says "Pre-order"
+  (and adds the note) while the chosen variant is out of stock.
+{%- endcomment -%}
+{%- liquid
+  assign preorder_entries = ''
+  assign ship_entries = ''
+  assign soldout_entries = ''
+  if guard_product
+    for v in guard_product.variants
+      if v.available == false and v.inventory_management == 'shopify'
+        assign soldout_entries = soldout_entries | append: ',"' | append: v.id | append: '":1'
+      endif
+      if v.available and v.inventory_management == 'shopify' and v.inventory_quantity <= 0 and v.selling_plan_allocations.size > 0
+        assign plan = v.selling_plan_allocations.first.selling_plan
+        for a in v.selling_plan_allocations
+          if a.selling_plan.description contains '"deliveryMessage":"'
+            assign plan = a.selling_plan
+            break
+          endif
+        endfor
+        assign entry = '"' | append: v.id | append: '":' | append: plan.id
+        assign ship_date = ''
+        if plan.description contains '"deliveryDate":"'
+          assign ship_date = plan.description | split: '"deliveryDate":"' | last | split: '"' | first
+        endif
+        if plan.description contains '"deliveryMessage":"'
+          assign ship_date = plan.description | split: '"deliveryMessage":"' | last | split: '"' | first
+        endif
+        assign ship_entry = '"' | append: v.id | append: '":"' | append: ship_date | append: '"'
+        if preorder_entries == ''
+          assign preorder_entries = entry
+          assign ship_entries = ship_entry
+        else
+          assign preorder_entries = preorder_entries | append: ',' | append: entry
+          assign ship_entries = ship_entries | append: ',' | append: ship_entry
+        endif
+      endif
+    endfor
+  else
+  paginate collections.all.products by 250
+    for p in collections.all.products
+      for v in p.variants
+        if v.available == false and v.inventory_management == 'shopify'
+          assign soldout_entries = soldout_entries | append: ',"' | append: v.id | append: '":1'
+        endif
+        if v.available and v.inventory_management == 'shopify' and v.inventory_quantity <= 0 and v.selling_plan_allocations.size > 0
+          assign plan = v.selling_plan_allocations.first.selling_plan
+          for a in v.selling_plan_allocations
+            if a.selling_plan.description contains '"deliveryMessage":"'
+              assign plan = a.selling_plan
+              break
+            endif
+          endfor
+          assign entry = '"' | append: v.id | append: '":' | append: plan.id
+          assign ship_date = ''
+          if plan.description contains '"deliveryDate":"'
+            assign ship_date = plan.description | split: '"deliveryDate":"' | last | split: '"' | first
+          endif
+          if plan.description contains '"deliveryMessage":"'
+            assign ship_date = plan.description | split: '"deliveryMessage":"' | last | split: '"' | first
+          endif
+          assign ship_entry = '"' | append: v.id | append: '":"' | append: ship_date | append: '"'
+          if preorder_entries == ''
+            assign preorder_entries = entry
+            assign ship_entries = ship_entry
+          else
+            assign preorder_entries = preorder_entries | append: ',' | append: entry
+            assign ship_entries = ship_entries | append: ',' | append: ship_entry
+          endif
+        endif
+      endfor
+    endfor
+  endpaginate
+  endif
+-%}
+{%- assign plans_json = preorder_entries | prepend: '{' | append: '}' -%}
+{%- assign ship_json = ship_entries | prepend: '{' | append: '}' -%}
+{%- assign soldout_json = soldout_entries | remove_first: ',' | prepend: '{' | append: '}' -%}
+<script>
+(function () {
+  var plans = {{ plans_json }};
+  var ship = {{ ship_json }};
+  window.OneLaserPreorderPlans = plans;
+  var soldout = {{ soldout_json }};
+  window.OneLaserPreorderShip = ship;
+  window.OneLaserSoldOut = soldout;
+  if (window.__oneLaserPreorderGuard) return;
+  window.__oneLaserPreorderGuard = true;
+  var NOTE = 'Pre-order';
+  function noteOf(id) {
+    id = String(id || '');
+    if (!plans[id]) return '';
+    var text = shipText([id]);
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : 'Yes';
+  }
+  window.OneLaserPreorderNote = noteOf;
+  function fix(item) {
+    if (!item || !noteOf(item.id)) return;
+    if (item.selling_plan && String(item.selling_plan) !== String(plans[String(item.id)])) return; // another plan, chosen on purpose
+    delete item.selling_plan;
+    item.properties = Object.assign({}, item.properties);
+    item.properties[NOTE] = noteOf(item.id);
+  }
+  function fixForm(form) { // FormData and URLSearchParams alike
+    var id = form.get('id'), own = form.get('selling_plan');
+    if (!noteOf(id) || (own && String(own) !== String(plans[String(id)]))) return;
+    form.delete('selling_plan');
+    form.set('properties[' + NOTE + ']', noteOf(id));
+  }
+  var nativeFetch = window.fetch;
+  window.fetch = function (input, init) {
+    try {
+      var url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (Object.keys(plans).length && /\/cart\/add(\.js)?(\?|$)/.test(url) && init && init.body) {
+        if (typeof init.body === 'string') {
+          var body = JSON.parse(init.body);
+          if (Array.isArray(body.items)) body.items.forEach(fix); else fix(body);
+          init = Object.assign({}, init, { body: JSON.stringify(body) });
+        } else if (typeof FormData !== 'undefined' && init.body instanceof FormData) {
+          fixForm(init.body);
+        }
+      }
+    } catch (e) {}
+    return nativeFetch.call(this, input, init);
+  };
+
+  var nativeOpen = XMLHttpRequest.prototype.open;
+  var nativeSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) { this.__olUrl = String(url); return nativeOpen.apply(this, arguments); };
+  XMLHttpRequest.prototype.send = function (data) {
+    try {
+      if (/\/cart\/add(\.js)?(\?|$)/.test(this.__olUrl) && data) {
+        if (typeof FormData !== 'undefined' && data instanceof FormData) {
+          fixForm(data);
+        } else if (typeof data === 'string' && data.charAt(0) === '{') {
+          var json = JSON.parse(data);
+          if (Array.isArray(json.items)) json.items.forEach(fix); else fix(json);
+          data = JSON.stringify(json);
+        } else if (typeof data === 'string') {
+          var q = new URLSearchParams(data);
+          fixForm(q);
+          data = q.toString();
+        }
+      }
+    } catch (e) {}
+    return nativeSend.call(this, data);
+  };
+
+  function isPreorder(ids) {
+    ids = ids.filter(Boolean);
+    return ids.length > 0 && ids.every(function (id) { return plans[id]; });
+  }
+  function shipText(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var info = ship[ids[i]];
+      if (!info) continue;
+      if (!/^\d{4}-\d\d-\d\dT/.test(info)) return info.charAt(0).toLowerCase() + info.slice(1).replace(/\.$/, '');
+      if (new Date(info) > new Date()) {
+        return 'ships by ' + new Date(info).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' });
+      }
+    }
+    return '';
+  }
+  function cartIds(root) {
+    var found = root ? root.querySelectorAll('[data-cart-items]') : [];
+    var sets = {};
+    for (var i = 0; i < found.length; i++) sets[found[i].dataset.cartItems] = true;
+    var keys = Object.keys(sets);
+    return keys.length === 1 ? keys[0].split(',') : [];
+  }
+  function tagIds(tag) {
+    var link = tag.closest('a[href^="#"]');
+    if (link) return cartIds(document.getElementById(link.getAttribute('href').slice(1)));
+    var scope = tag.parentElement;
+    while (scope && !scope.querySelector('[data-cart-items]')) scope = scope.parentElement;
+    return cartIds(scope);
+  }
+  function setLeafText(el, from, to) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && n.nodeValue.indexOf(from) > -1) n.nodeValue = n.nodeValue.replace(from, to);
+    }
+  }
+  function isSoldOut(ids) {
+    ids = ids.filter(Boolean);
+    return ids.length > 0 && ids.every(function (id) { return soldout[id]; });
+  }
+  function buttonIds(el) {
+    return String(el.dataset.cartItems || '').split(',').map(function (id) { return id.trim().split(':')[0]; });
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest && e.target.closest('[data-cart-items]');
+    if (btn && isSoldOut(buttonIds(btn))) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  function labelDate(ids) {
+    return isPreorder(ids) ? shipText(ids) : '';
+  }
+  function relabel() {
+    relabelBuyBars();
+    document.querySelectorAll('[data-cart-items]').forEach(function (btn) {
+      if (/^\s*add to cart\s*$/i.test(btn.textContent) && isPreorder(buttonIds(btn))) btn.textContent = 'Pre-order';
+      if (btn.dataset.soldOut || !isSoldOut(buttonIds(btn))) return;
+      btn.dataset.soldOut = '1';
+      btn.textContent = 'Sold out';
+      btn.setAttribute('aria-disabled', 'true');
+      btn.removeAttribute('href');
+      btn.style.setProperty('background', '#2b2b2b', 'important');
+      btn.style.setProperty('border-color', '#2b2b2b', 'important');
+      btn.style.setProperty('color', '#fff', 'important');
+      btn.style.cursor = 'not-allowed';
+    });
+    document.querySelectorAll('.ls[data-inventory-variant]').forEach(function (row) {
+      if (!/Limited stock/.test(row.textContent)) return;
+      var text0 = row.querySelector('span');
+      if (soldout[row.dataset.inventoryVariant] && text0) { text0.innerHTML = '<b>Sold out</b>'; return; }
+      var date = labelDate([row.dataset.inventoryVariant]);
+      var text = row.querySelector('span');
+      if (date && text) text.innerHTML = '<b>Pre-order,</b> <span class="amb">' + date + '</span>';
+    });
+    document.querySelectorAll('.tag.ls').forEach(function (tag) {
+      if (!/Limited stock/.test(tag.textContent)) return;
+      var ids = tagIds(tag);
+      if (isSoldOut(ids)) setLeafText(tag, 'Limited stock', 'Sold out');
+      else if (labelDate(ids)) setLeafText(tag, 'Limited stock', 'Pre-order');
+    });
+    var barTitle = document.getElementById('sbK');
+    if (barTitle && /Limited stock/.test(barTitle.textContent)) {
+      var barIds = cartIds(document.getElementById('sbA'));
+      if (isSoldOut(barIds)) barTitle.textContent = barTitle.textContent.replace('Limited stock', 'Sold out');
+      else if (labelDate(barIds)) barTitle.textContent = barTitle.textContent.replace('Limited stock', 'Pre-order');
+    }
+  }
+  function relabelBuyBars() {
+    var main = document.querySelector('form[action*="/cart/add"] [name="id"]');
+    document.querySelectorAll('#spb__pre-order-button, .ewck-s-atc-b, .os26-bar-buy, .sticky-cart-bar__btn').forEach(function (btn) {
+      if (btn.disabled) return;
+      var bar = btn.closest('[class*="ewck-s-atc"]:not(button)');
+      var pick = bar && bar.parentElement && bar.parentElement.querySelector('select.ewck-s-atc-v-s');
+      var id = (pick && pick.value) || (main && main.value);
+      var leaf = btn.querySelector('span') || btn;
+      var pre = Boolean(id && plans[id]);
+      if (pre && /^\s*add to cart\s*$/i.test(leaf.textContent)) leaf.textContent = 'Pre-order';
+      else if (!pre && /^\s*pre-order\s*$/i.test(leaf.textContent)) leaf.textContent = 'Add to Cart';
+    });
+    // Pages without the delivery card still say when a pre-order ships, right under the button.
+    var box = document.getElementById('spb__pre-order-button-container');
+    var note = document.getElementById('ol-preorder-ship');
+    var text = !document.querySelector('.ol-delivery') && box && main ? labelDate([main.value]) : '';
+    if (!text) { if (note) note.remove(); return; }
+    text = text.charAt(0).toUpperCase() + text.slice(1) + '.';
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'ol-preorder-ship';
+      note.style.cssText = 'margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:600;color:#242424;text-align:center';
+      box.insertAdjacentElement('afterend', note);
+    }
+    if (note.textContent !== text) note.textContent = text;
+  }
+  var queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; relabel(); });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    relabel();
+    document.addEventListener('change', schedule, true);
+    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+})();
+</script>

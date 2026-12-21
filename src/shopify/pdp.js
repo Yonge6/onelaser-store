@@ -537,12 +537,12 @@
     fetch(ROOT + "cart.js", { cache: "no-store", headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null)).then((c) => (c ? c.items || [] : null)),
     new Promise((done) => setTimeout(done, 8000, null)),
   ]).catch(() => null);
-  // through the team's own gift rules when they are there; the pre-order plan is added by the theme's guard, and named here too
+  // through the team's own gift rules when they are there; the pre-order note is put on by the theme's guard, and here too
   const addAll = (items) => (unsure(true), Promise.race([
     Promise.resolve().then(() => (window.OneLaserGiftCart?.mutate || window.fetch.bind(window))(ROOT + "cart/add.js", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ items: items.map((i) => { const plan = window.OneLaserPreorderPlans?.[i.id]; return plan ? { ...i, selling_plan: plan } : i; }) }),
+      body: JSON.stringify({ items: items.map((i) => { const note = window.OneLaserPreorderNote?.(i.id); return note ? { ...i, properties: { "Pre-order": note } } : i; }) }),
     })).then(async (r) => answerOf(r.status, await r.json().catch(() => null))),
     new Promise((done) => setTimeout(done, 25000, "unknown")),
   ]).catch(() => "unknown").then((end) => { if (end !== "unknown") unsure(false); return end; }));

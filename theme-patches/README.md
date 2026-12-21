@@ -98,3 +98,7 @@ them again without re-reading the draft theme first, since someone may have chan
     (`src/shopify/kb.css`), so the hub, the lists and every article changed at once.
   - The files as they were are in `before/`. Financing, payment methods, about us and the credit application are new
     templates (`page.os26-*.json`). Guarded by `scripts/check-old-pages.mjs`.
+- 2026-12-21 `preorder-selling-plan-guard.liquid` (snippets/, machine pages and the campaign layout): a pre-order goes to
+  the cart with a note on the line ("Pre-order: Ships within 30 business days") instead of the syncX selling plan, so the
+  store draws its real express buttons (the user's decision). Draft theme only; the live theme still sends the plan until
+  launch. Kept by scripts/check-preorder.mjs.

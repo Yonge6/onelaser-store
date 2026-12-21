@@ -79,3 +79,10 @@
 1. 发布草稿主题后，在后台把这个页面的模板改成 `page.os26-settings`。先记下它现在用的模板，回退时改回去。
 2. 打开这个地址（不带参数）：手机和电脑各看一次，换功率、搜索材料、点分类都要有反应。
 3. 参数全部来自旧页面，逐格核对过（`node scripts/check-laser-settings.mjs --live`）。以后旧页面改了参数：先跑 `node scripts/fetch-live-settings.mjs`，看改动，再重新构建上传。
+
+## 预订改用备注（随草稿主题一起生效）
+
+- 草稿主题里，缺货机器加购时写一行备注 "Pre-order: Ships within 30 business days"，不再带预订应用（syncX）的方案，购物车才会出现真实的快捷支付。正式店上线前仍带方案。
+- 上线前告诉处理订单的同事：上线后的预订单看商品下面的 "Pre-order" 备注识别，预订应用不再统计这些订单。
+- syncX 的活动不要停：哪些机器在预订、几天发货，都从它读。
+- 回退：把 `snippets/preorder-selling-plan-guard.liquid` 换回上一个正式主题里的版本，并回退 `src/shopify/preorder.js` 的对应改动。

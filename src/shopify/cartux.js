@@ -7,7 +7,8 @@
    Kept by scripts/check-cart-ux.mjs. */
 import { t, tf } from "../i18n.js";
 import { PAGES, oldPageKey } from "./pagetext.js";
-import { COLLECTION_URL, shopAsset } from "./shop.js";
+import { NOTE } from "./preorder.js";
+import { COLLECTION_URL } from "./shop.js";
 
 const ADDS = '#spb__pre-order-button, product-form button[name="add"], .os26-bar-buy';
 const OUTS = 'button[name="checkout"], a[href="/checkout"]';
@@ -66,6 +67,7 @@ function addFeedback() {
       clearInterval(look);
       working = false;
       all.forEach(idle);
+      if (err) real?.removeAttribute("aria-disabled"); // the theme locks its button after any refusal: a second press did nothing
     }, 120);
   }, true);
 }
@@ -85,8 +87,10 @@ function checkoutFeedback() {
   document.querySelectorAll("#cart-errors, #CartDrawer-CartErrors").forEach((el) => new MutationObserver(clear).observe(el, { childList: true, characterData: true, subtree: true }));
 }
 
-/** "Ships within 30 business days", from the plan's description (the app keeps its delivery message there). */
+/** "Ships within 30 business days": the line's note (preorder.js), or for a cart from before 12-21 the plan's description. */
 export function shipsOf(item) {
+  const note = item?.properties?.[NOTE];
+  if (note) return note === "Yes" ? "" : note;
   const plan = item?.selling_plan_allocation?.selling_plan;
   if (!plan) return null;
   return (/"deliveryMessage":"((?:[^"\\]|\\.)*)"/.exec(plan.description || "")?.[1] || "").trim();
@@ -100,13 +104,13 @@ export function shipWords(msg, sayf = tf) {
 /** Marks the pre-orders among the drawn lines (they are drawn in the cart's order). Written in English like the rest of
     these pages: pagetext.js puts it in the visitor's language, and follows a change of it. */
 export function markPreorders(cart) {
-  expressRow(); // the foot is drawn anew with the lines
   (cart.items || []).forEach((item, i) => {
     const ships = shipsOf(item);
     if (ships === null) return;
     for (const row of [document.getElementById(`CartItem-${i + 1}`), document.getElementById(`CartDrawer-Item-${i + 1}`)]) {
       if (!row || row.querySelector(".os26-pre")) continue;
-      const old = [...row.querySelectorAll("p.product-option")].find((x) => x.textContent.trim()); // the plan's bare name (options and prices are not a p)
+      const old = [...row.querySelectorAll(".product-option")].find((x) => x.querySelector("dt")?.textContent.trim().startsWith(NOTE)) // the note as the theme writes it
+        || [...row.querySelectorAll("p.product-option")].find((x) => x.textContent.trim()); // the plan's bare name (options and prices are not a p)
       const p = document.createElement("p");
       p.className = "os26-pre";
       const tag = document.createElement("b");
@@ -116,38 +120,6 @@ export function markPreorders(cart) {
       if (old) old.replaceWith(p); else row.querySelector(".cart-item__details")?.append(p);
     }
   });
-}
-
-/* Express pay with a pre-order in the cart (the user, 12-21: "下面加上那4个快速结算按钮"). The store draws no express buttons
-   on the cart then (its component comes with wallet-configs="[]"), but its checkout page offers these four at the top
-   (seen 12-21; Amazon Pay is not among them). So ours lead there, through the page's own Check out, and say so. */
-export const EXPRESS = [["shop-pay", "Shop Pay"], ["paypal", "PayPal"], ["apple-pay", "Apple Pay"], ["google-pay", "Google Pay"]];
-export function expressRow() {
-  for (const none of document.querySelectorAll('shopify-accelerated-checkout-cart[has-selling-plan][wallet-configs="[]"]')) {
-    const place = none.closest(".additional-checkout-buttons");
-    const foot = place?.closest("cart-drawer, #main-cart-footer"); // in the drawer one short row, no words (the user, 12-21)
-    if (!foot || foot.querySelector(".os26-express")) continue;
-    const row = document.createElement("div");
-    row.className = "os26-express";
-    const p = document.createElement("p");
-    p.textContent = "Or pay faster on the checkout page";
-    row.append(p);
-    for (const [file, name] of EXPRESS) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = `os26-express-${file}`;
-      b.setAttribute("aria-label", name);
-      const i = document.createElement("img");
-      i.src = shopAsset(`pay/${file}.svg`);
-      i.alt = "";
-      b.append(i);
-      const rest = file === "shop-pay" ? name.slice(5) : file === "paypal" ? name : ""; // these two logo files hold only part of the name
-      if (rest) { const s = document.createElement("span"); s.textContent = rest; b.append(s); }
-      b.addEventListener("click", () => foot.querySelector('button[name="checkout"]')?.click());
-      row.append(b);
-    }
-    place.before(row);
-  }
 }
 
 /* The cart page on a phone. */
@@ -192,5 +164,5 @@ function emptyCart() {
 export function cartUx() {
   addFeedback();
   checkoutFeedback();
-  if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressRow(); }
+  if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); }
 }

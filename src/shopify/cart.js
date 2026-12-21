@@ -5,7 +5,7 @@ import { bridgeOldTheme, oldDrawerAnswers } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
 import { cartCosts } from "./costs.js";
 import { cartUx } from "./cartux.js";
-import { guardPreorders, planOf, preorderWithExtras } from "./preorder.js";
+import { NOTE, guardPreorders, noteOf, preorderWithExtras } from "./preorder.js";
 import { bookingUrl, isBooked } from "../data/supplies.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
@@ -186,7 +186,7 @@ async function put(handle, variantId, qty) {
     /* The theme's gift script (onelaser-bfcm-gift.js) offers "mutate": the same request, after which it puts the free
        gifts that belong to a machine into the cart. Without it (script not loaded yet) the store adds them on the next page. */
     const send = window.OneLaserGiftCart?.mutate || ((url, options) => fetch(url, options));
-    answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty, ...(planOf(id) && { selling_plan: planOf(id) }) }] }) }), POST_LIMIT); // no answer in time: as if none came
+    answer = await within(send("/cart/add.js", { method: "POST", headers: json, body: JSON.stringify({ items: [{ id: Number(variantId), quantity: qty, ...(noteOf(id) && { properties: { [NOTE]: noteOf(id) } }) }] }) }), POST_LIMIT); // no answer in time: as if none came
   } catch { /* no answer: handled below */ }
   adding -= 1;
   /* The record stays until what became of the add is known and written down in the same save (refused, added, or
@@ -218,7 +218,7 @@ async function put(handle, variantId, qty) {
   return landed(handle, variantId, qty, cart);
 }
 export { add as addToShopCart, looked as cartLookedAt }; // for scripts/check-shop-cart.mjs
-guardPreorders(); // every pre-order line goes out with its plan; a refused one says why
+guardPreorders(); // every pre-order line goes out with its note; a refused one says why
 if (OLD_PAGE()) cartUx(); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
 if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals

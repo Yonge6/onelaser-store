@@ -19,6 +19,7 @@ const plan = (description) => ({ selling_plan_allocation: { selling_plan: { name
 is("a pre-order's ship time", shipsOf(plan('{"deliveryMessage":"Ships within 30 business days","x":1}')), "Ships within 30 business days");
 is("a pre-order without one", shipsOf(plan("")), "");
 is("an item in stock", shipsOf({}), null);
+is("the note on the line", shipsOf({ properties: { "Pre-order": "Ships within 30 business days" } }), "Ships within 30 business days");
 is("the usual words", shipWords("Ships within 30 business days", (s, v) => `${s}|${v.n}`), "Ships within {n} business days|30");
 is("other words stay", shipWords("Ships by March 3"), "Ships by March 3");
 const went = [];
@@ -31,7 +32,8 @@ const read = (f) => readFileSync(f, "utf8");
 const cart = read("src/shopify/cart.js"), ux = read("src/shopify/cartux.js");
 if (cart.indexOf("cartUx();") < 0 || cart.indexOf("cartUx();") > cart.indexOf("preorderWithExtras, true)")) fails.push("cart.js: cartUx() comes before the pre-order button's rerouting, or its press is never seen");
 for (const s of ["#spb__pre-order-button", 'button[name="add"]', ".os26-bar-buy", 'button[name="checkout"]']) if (!ux.includes(s)) fails.push(`cartux.js: ${s} must say that it is under way`);
-if (!/export const EXPRESS = \[\["shop-pay"[^;]*"paypal"[^;]*"apple-pay"[^;]*"google-pay"/.test(ux) || /EXPRESS[^;]*amazon/.test(ux) || (ux.match(/expressRow\(\)/g) || []).length < 3) fails.push("cartux.js: with a pre-order the four express ways of the checkout page are offered under Check out (Amazon Pay is not one of them), on the cart page and in the drawer");
+if (!/if \(err\) real\?\.removeAttribute\("aria-disabled"\)/.test(ux)) fails.push("cartux.js: after a refused add the button must work again");
+if (/express/i.test(ux.replace(/\/\*[^]*?\*\//g, ""))) fails.push("cartux.js: no express buttons of our own: the store draws the real ones (a cart without a selling plan)");
 for (const f of ["src/shopify/cart.css", "src/shopify/pdp.css", "scripts/cart-drawer-snippets.mjs"]) if (!read(f).includes(".os26-busy-in")) fails.push(`${f}: the look of a button under way is missing (.os26-busy-in)`);
 if (/setAdded\(true\)/.test(read("src/components/ui.jsx").split("const addNow")[1]?.split("};")[0].split("await")[0] || "")) fails.push('ui.jsx: a listing card may say "Added" only after the cart has answered');
 for (const f of ["src/shopify/cart.css", "scripts/cart-drawer-snippets.mjs", "src/styles.css"]) {

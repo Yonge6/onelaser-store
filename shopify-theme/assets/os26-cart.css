@@ -85,24 +85,12 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 /* pre-orders say when they ship (cartux.js) */
 #main-cart-items .os26-pre { margin: 4px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; }
 #main-cart-items .os26-pre b { margin-right: 4px; color: #b3400e; font-weight: 600; }
-/* no express button for a cart with a pre-order: the store leaves an empty frame, and its terms */
+/* a cart with a selling plan (one filled before 12-21): the store draws no express buttons, only an empty frame and its terms */
 .cart__footer-wrapper shopify-accelerated-checkout-cart[wallet-configs="[]"] { display: none; }
 /* its terms are on the checkout page, where every button of this cart then leads */
 .cart__footer-wrapper :has(> shopify-accelerated-checkout-cart[wallet-configs="[]"]) #shopify-buyer-consent { display: none !important; }
 .cart__footer-wrapper #shopify-buyer-consent { display: block; margin: 8px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: left; }
 .cart__footer-wrapper #shopify-buyer-consent * { font: inherit !important; }
-/* express pay with a pre-order: on the checkout page (cartux.js) */
-.os26-express { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 0; }
-.os26-express p { grid-column: 1 / -1; margin: 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; text-align: center; }
-.os26-express button { display: flex; align-items: center; justify-content: center; height: 44px; padding: 0; overflow: hidden; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; cursor: pointer; transition: border-color .15s, transform .15s; }
-.os26-express button:hover { border-color: #262629; } .os26-express button:active { transform: scale(.985); }
-.os26-express button:focus-visible { outline: 2px solid #262629; outline-offset: 2px; }
-.os26-express img { display: block; width: auto; height: 36px; }
-.os26-express button span { font: 700 16px/24px Poppins, sans-serif; letter-spacing: 0; }
-.os26-express .os26-express-paypal img { width: 20px; margin-right: 6px; object-fit: cover; clip-path: inset(6px 0); } .os26-express .os26-express-paypal span { color: #003087; font-style: italic; }
-.os26-express .os26-express-shop-pay img { width: 38px; object-fit: cover; } .os26-express .os26-express-shop-pay span { margin-left: 4px; padding: 0 6px; border-radius: 4px; background: #fff; color: #5a31f4; font-size: 14px; line-height: 20px; }
-.cart__footer-wrapper .os26-express + .cart__dynamic-checkout-buttons { margin: 0; }
-.os26-express .os26-express-shop-pay { border-color: #5a31f4; background: #5a31f4; }
 /* under way (cartux.js) */
 .os26-busy { position: relative !important; cursor: progress; }
 .os26-busy > .os26-busy-in { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: inherit; background: inherit; color: #fff; font: 600 16px/24px Poppins, sans-serif !important; }
