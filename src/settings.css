@@ -141,7 +141,9 @@
   .lset-work { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
   .lset-answer { position: static; scroll-margin-top: 64px; }
   .lset-card { padding: 16px; grid-template-columns: 136px minmax(0, 1fr); }
-  .lset-card h2 { font-size: 20px; line-height: 28px; }
+  .lset-card h2 { font-size: 20px; line-height: 28px; hyphens: auto; overflow-wrap: anywhere; }
+  .lset-job .ih-btn.sm { padding: 0 6px; letter-spacing: 0; gap: 6px; }
+  .lset-job .ih-btn.sm svg { flex: none; }
   .lset-card th, .lset-card td { padding: 10px 4px 10px 0; font-size: 14px; line-height: 20px; }
   .lset-card thead th { padding: 0 4px 4px 0; font-size: 12px; line-height: 16px; }
   .lset-card table { table-layout: fixed; }
@@ -165,4 +167,12 @@
   .lset-shelf .il-card h3 { font-size: 14px; line-height: 20px; min-height: 40px; }
   .lset-help { flex-wrap: wrap; align-items: flex-start; }
   .lset-help .btn-soft { width: 100%; text-align: center; justify-content: center; }
+}
+/* small phones: German "Pulverbeschichtete", French "Ajouter au panier" */
+@media (max-width: 400px) {
+  .lset-card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 12px; }
+  .lset-card h2 { font-size: 18px; line-height: 26px; }
+  .lset-job { padding: 16px 12px; }
+  .lset-job li { padding: 8px; }
+  .lset-job .ih-btn.sm svg { display: none; }
 }
