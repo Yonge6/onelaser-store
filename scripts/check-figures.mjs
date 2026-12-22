@@ -22,6 +22,12 @@ const read = (code, file, key, value) => {
     if (m[0] !== want) bad.push(`${file}: "${m[0]}" in "${value.slice(0, 70)}": write ${want.replace("\u00a0", "\\u00a0")}`);
   }
 };
+const { spec } = await import("../src/shopify/pagetext.js");
+globalThis.document = { documentElement: {} };
+const i18n = await import("../src/i18n.js"); i18n.setLang("de");
+for (const [s, around, want] of [["1,200 mm/s", "", "1200 mm/s"], ["1,200", " 1,200mm/s Speed", "1200"], ["1,200", "$1,200 for 600 mm/s", "1,200"], ["8,399", "8,399", "8,399"], ["$8,399", "", "$8,399"]]) if (spec(s, around) !== want) bad.push(`pagetext.js spec("${s}", "${around}") gives "${spec(s, around)}", expected "${want}"`);
+if (i18n.tf("${off} off orders of ${min}+", { off: "100", min: "1,000" }).includes("1000")) bad.push("tf() took a price for a figure: the $ stands outside its slot");
+for (const [f, was] of [["components/CompareMachines.jsx", ": figure(v))"], ["components/Assistant.jsx", ": figure(v[i])"], ["components/Assistant.jsx", "<dd>{figure(v)}</dd>"]]) if (!fs.readFileSync(path.resolve(root, "..", f), "utf8").includes(was)) bad.push(`src/${f}: spec values are shown without t(), so they must go through figure() (${was})`);
 const src = fs.readFileSync(path.resolve(root, "../i18n.js"), "utf8");
 if (!/export const tf = \(s, vars = \{\}\) => figure\(Object/.test(src) || !/return figure\(hit \?\? s\)/.test(src)) bad.push("src/i18n.js: t() and tf() must pass the finished sentence through figure(), so a price whose $ stands outside the slot stays a price");
 let files = 0;

@@ -73,11 +73,16 @@ export function translate(text, words) {
   return lead + figure(hit.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? "")) + trail;
 }
 
+/* A value the list does not have ("1,200 mm/s", "2,000 DPI"; or "1,200" with its "mm/s" in the next element) still gets the
+   language's figures. A lone number without a unit is left alone: it may be a price whose $ stands in another element. */
+const UNIT = /\d\s*(?:mm|DPI|W|lbs?|h|hours)\b/;
+export const spec = (text, around = "") => (UNIT.test(text) || (/^\s*[\d,]+\s*$/.test(text) && UNIT.test(around) && !/[$€£¥]|\b(?!DPI)[A-Z]{3}\b/.test(around)) ? figure(text) : text);
+
 function swapText(node) {
   if (!node.parentElement || node.parentElement.closest(SKIP)) return;
   const was = texts.get(node);
   const orig = was && node.nodeValue === was.shown ? was.orig : node.nodeValue; // the page may have written new text since
-  const next = (dict && translate(orig, dict)) || orig;
+  const next = (dict && translate(orig, dict)) || (/\d,\d{3}/.test(orig) ? spec(orig, node.parentElement.parentElement?.textContent) : orig);
   texts.set(node, { orig, shown: next });
   // a heading keeps its English words, so a card that opens at "Supercharged GT5" still finds it (src/shopify/pdp.js)
   const el = node.parentElement;
