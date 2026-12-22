@@ -9,7 +9,7 @@ import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
 import { SISTERS } from "../src/data/supplies.js";
 import { ROW_GROUPS, SPEC_WORDS } from "../src/data/compare.js";
-import { REFURB_LIST_POINTS, REFURB_MODELS, REFURB_POINTS, REFURB_WORDS } from "../src/data/refurb.js";
+import { REFURB_LIST_POINTS, REFURB_NOT, REFURB_MODELS, REFURB_POINTS, REFURB_WORDS } from "../src/data/refurb.js";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -158,6 +158,8 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   const words = new Set([...SPEC_WORDS, ...REFURB_WORDS, ...ROW_GROUPS.flatMap(([, rows]) => rows)]);
   const safe = (x) => x.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const word = (tag, x) => (words.has(x) ? `<${tag} data-t="${safe(x)}">${safe(x)}</${tag}>` : `<${tag}>${safe(x)}</${tag}>`);
+  const tr = (tag, x) => `<${tag} data-t="${safe(x)}">${safe(x)}</${tag}>`; // always put into the visitor's language
+  for (const [group] of ROW_GROUPS) words.add(group);
   const models = Object.entries(REFURB_MODELS);
   const point = (m, [label, icon]) => (m.specs[label] ? `<li>{% render 'os26-feature-icon', name: '${icon}' %}<p>${word("b", label)} ${word("span", m.specs[label])}</p></li>` : "");
   writeFileSync("shopify-theme/snippets/os26-refurb-model.liquid", `{% doc %}
@@ -165,19 +167,23 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   What is published about the model of a refurbished machine; prints nothing for a model it does not know.
   @param {string} sku - the RMA number
   @param {string} [model] - the "refurb.model" metafield; wins over the RMA number
-  @param {string} part - 'list' (short lines), 'points' (lines under the name) 'specs' (every figure) or 'pics' (pictures of the series)
+  @param {string} part - 'list' (short lines), 'points' (lines under the name) 'specs' (every figure, in groups) or 'cards' (selling points with a picture)
 {% enddoc %}
 {%- assign rf_m = model | default: '' -%}
 {%- if rf_m == '' -%}
-  {%- assign rf_from = sku | split: '-US' | first -%}
+  {%- comment -%} The model is what stands before the last two parts, site and serial; without a real site there it is no RMA number. {%- endcomment -%}
+  {%- assign rf_bits = sku | split: '-' | reverse -%}{%- assign rf_site = rf_bits[1] -%}{%- assign rf_us = rf_site | slice: 0, 2 -%}{%- assign rf_from = '' -%}
+  {%- if rf_us == 'US' and rf_site.size == 4 -%}
+    {%- assign rf_tail = rf_site | append: '-' | append: rf_bits[0] -%}{%- assign rf_keep = sku.size | minus: rf_tail.size | minus: 1 -%}{%- assign rf_from = sku | slice: 0, rf_keep -%}
+  {%- endif -%}
   {%- case rf_from -%}
 ${models.flatMap(([id, m]) => m.rma.map((r) => `  {%- when 'RE-${r}' -%}{%- assign rf_m = '${id}' -%}`)).join("\n")}
   {%- endcase -%}
 {%- endif -%}
 {%- case rf_m -%}
 ${models.map(([id, m]) => `{%- when '${id}' -%}
-  {%- if part == 'specs' -%}${ROW_GROUPS.flatMap(([, rows]) => rows).filter((r) => m.specs[r]).map((r) => `<div>${word("dt", r)}${word("dd", m.specs[r])}</div>`).join("")}
-  {%- elsif part == 'pics' -%}${(m.pics || []).map((f) => { statSync(join(out, `os26-${f}`)); return `<img src="{{ 'os26-${f}' | asset_url }}" alt="" loading="lazy">`; }).join("")}
+  {%- if part == 'specs' -%}${ROW_GROUPS.map(([group, all]) => [group, all.filter((r) => m.specs[r] && !REFURB_NOT.includes(r))]).filter(([, rows]) => rows.length).map(([group, rows]) => `<details><summary>${word("b", group)}${word("span", m.specs[rows[0]])}</summary><dl>${rows.map((r) => `<div>${word("dt", r)}${word("dd", m.specs[r])}</div>`).join("")}</dl></details>`).join("")}
+  {%- elsif part == 'cards' -%}${(m.cards || []).map(([claim, title, text, f]) => { statSync(join(out, `os26-${f}`)); return `<li><img src="{{ 'os26-${f}' | asset_url }}" alt="" loading="lazy"><div>${tr("p", claim)}${tr("h3", title)}${tr("p", text)}</div></li>`; }).join("")}
   {%- else -%}${REFURB_POINTS.slice(0, REFURB_LIST_POINTS).map((x) => point(m, x)).join("")}{%- if part == 'points' -%}${REFURB_POINTS.slice(REFURB_LIST_POINTS).map((x) => point(m, x)).join("")}{%- endif -%}
   {%- endif -%}`).join("\n")}
 {%- endcase -%}

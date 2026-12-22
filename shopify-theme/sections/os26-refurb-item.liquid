@@ -31,6 +31,7 @@
   <nav class="ob-crumbs" aria-label="Breadcrumb"><a href="/" data-t="Home">Home</a> › <a href="/collections/refurbished" data-t="Refurbished">Refurbished</a> › <span aria-current="page">{{ rf_title | escape }}</span></nav>
   <div class="rf-item">
     <div class="rf-media">
+      <div class="rf-stage">
       <div class="rf-photos" tabindex="0" role="group" aria-label="Photos">
         {%- if rf_sample -%}
           {%- assign rf_pics = rf_sample.pictures | newline_to_br | strip_newlines | split: '<br />' -%}
@@ -46,11 +47,24 @@
           {%- endfor -%}
         {%- endif -%}
       </div>
+      {%- comment -%} counter, arrows and magnifier work with src/shopify/refurb.js, which shows them {%- endcomment -%}
+      <span class="rf-count" hidden></span>
+      <button type="button" class="rf-arrow prev" data-a="Previous" aria-label="Previous" hidden>{% render 'os26-feature-icon', name: 'chevron' %}</button><button type="button" class="rf-arrow next" data-a="Next" aria-label="Next" hidden>{% render 'os26-feature-icon', name: 'chevron' %}</button>
+      <button type="button" class="rf-lens" data-a="Zoom in" aria-label="Zoom in" hidden>{% render 'os26-feature-icon', name: 'zoom' %}</button>
+      </div>
       {%- if rf_sample and rf_pics.size > 1 -%}
         <div class="rf-thumbs rf-cut">{%- for x in rf_pics -%}<a href="#rf-photo-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ forloop.index }} / {{ forloop.length }}"><img src="{{ x | strip | escape }}{% if x contains '?' %}&{% else %}?{% endif %}width=160" alt="" loading="lazy"></a>{%- endfor -%}</div>
       {%- elsif rf_sample == false and product.images.size > 1 -%}
         <div class="rf-thumbs">{%- for im in product.images -%}<a href="#rf-photo-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ forloop.index }} / {{ forloop.length }}"><img src="{{ im | image_url: width: 160 }}" alt="" loading="lazy"></a>{%- endfor -%}</div>
       {%- endif -%}
+      <div class="rf-assure">
+        <div><a class="main" href="/pages/sales-consultation">{% render 'os26-feature-icon', name: 'calendar' %}<span data-t="Book a free call">Book a free call</span></a><a href="tel:+16268004130">{% render 'os26-feature-icon', name: 'phone' %}<span>(626) 800-4130</span></a></div>
+        <ul>
+          <li><a href="#rf-returns"><i>{% render 'os26-feature-icon', name: 'box' %}</i><b data-t="Final sale">Final sale</b><small data-t="No returns or exchanges">No returns or exchanges</small></a></li>
+          <li><a href="#rf-warranty"><i>{% render 'os26-feature-icon', name: 'tested' %}</i><b data-t="{n}-day limited warranty" data-n="{{ rf_days }}">{{ rf_days }}-day limited warranty</b><small data-t="Ask what it covers">Ask what it covers</small></a></li>
+          <li><a href="/pages/contact-us"><i>{% render 'os26-feature-icon', name: 'headset' %}</i><b data-t="U.S.-based support">U.S.-based support</b><small>cs@1laser.com</small></a></li>
+        </ul>
+      </div>
     </div>
     <div class="rf-buy">
       {%- if rf_sample or product.available and rf_todo == blank -%}<p class="rf-tag" data-t="Refurbished · One available">Refurbished · One available</p>{%- endif -%}
@@ -58,10 +72,12 @@
       {%- unless rf_rma == blank or rf_todo contains 'RMA number' and rf_sample == false -%}<p class="rf-rma" id="rf-rma-{{ rf_v.id }}">RMA {{ rf_rma | escape }}</p>{%- endunless -%}
       <ul class="rf-points">{%- if rf_condition != blank -%}<li>{% render 'os26-feature-icon', name: 'tested' %}<p><b data-t="Condition">Condition</b> <span>{{ rf_condition | escape }}</span></p></li>{%- endif -%}{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'points' -%}</ul>
       {%- if product.available or rf_todo != blank -%}
-        <p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p>
-        {%- if rf_new and rf_new.price > 0 -%}
-          <p class="rf-new"><span data-t="Compare to new:">Compare to new:</span> <a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a><span>, </span>{{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</p>
-        {%- endif -%}
+        <div class="rf-cost">
+          <div><small data-t="Refurbished price">Refurbished price</small><p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p></div>
+          {%- if rf_new and rf_new.price > 0 -%}
+            <div><small data-t="New machine price">New machine price</small><span>{{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</span><a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a></div>
+          {%- endif -%}
+        </div>
         <ul class="rf-terms">
           <li>{% render 'os26-feature-icon', name: 'box' %}<span data-t="Final sale: no returns or exchanges">Final sale: no returns or exchanges</span></li>
           <li>{% render 'os26-feature-icon', name: 'tested' %}<span data-t="{n}-day limited warranty" data-n="{{ rf_days }}">{{ rf_days }}-day limited warranty</span></li>
@@ -82,10 +98,9 @@
         <p class="rf-wait"><b data-t="This machine has been sold.">This machine has been sold.</b></p>
         <a class="ob-btn ob-btn-dark" href="/collections/refurbished" data-t="See other refurbished machines">See other refurbished machines</a>
       {%- endif -%}
-      <p class="rf-note"><span data-t="Questions?">Questions?</span> <a href="tel:+16268004130">(626) 800-4130</a>, <a href="mailto:sales@1laser.com">sales@1laser.com</a></p>
     </div>
   </div>
-  <h2 class="rf-h2" data-t="About this exact machine">About this exact machine</h2>
+  <h2 class="rf-h2" data-t="About this exact machine.">About this exact machine.</h2>
   <div class="rf-facts">
     <section>{% render 'os26-feature-icon', name: 'target' %}<h3 data-t="Condition">Condition</h3>
       <p>{{ rf_condition | default: 'To be confirmed' | escape }}</p>
@@ -94,16 +109,27 @@
     {%- if rf_work != blank -%}<section>{% render 'os26-feature-icon', name: 'tested' %}<h3 data-t="What we did">What we did</h3><ul>{%- for x in rf_work -%}<li>{{ x | strip | escape }}</li>{%- endfor -%}</ul></section>{%- endif -%}
     {%- if rf_included != blank -%}<section>{% render 'os26-feature-icon', name: 'box' %}<h3 data-t="What’s included">What’s included</h3><ul>{%- for x in rf_included -%}<li>{{ x | strip | escape }}</li>{%- endfor -%}</ul></section>{%- endif -%}
   </div>
+  {%- capture rf_cards -%}{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'cards' -%}{%- endcapture -%}
   {%- capture rf_specs -%}{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'specs' -%}{%- endcapture -%}
-  {%- if rf_about != blank or rf_specs != blank -%}
-    <h2 class="rf-h2" data-t="About this model">About this model</h2>
+  {%- if rf_cards contains '<li' -%}
+    <h2 class="rf-h2" data-t="What this model does well.">What this model does well.</h2>
     {%- if rf_about != blank -%}<div class="rf-about">{{ rf_about }}</div>{%- endif -%}
-    {%- capture rf_shots -%}{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'pics' -%}{%- endcapture -%}
-    {%- if rf_shots contains '<img' -%}<div class="rf-shots">{{ rf_shots }}</div><p class="rf-note" data-t="Example photos, not this exact machine">Example photos, not this exact machine</p>{%- endif -%}
-    {%- if rf_specs != blank -%}<dl class="rf-specs">{{ rf_specs }}</dl>{%- endif -%}
+    <ul class="rf-cards">{{ rf_cards }}</ul>
+    <p class="rf-note" data-t="Example photos, not this exact machine">Example photos, not this exact machine</p>
+  {%- endif -%}
+  {%- if rf_specs contains '<details' -%}
+    <h2 class="rf-h2" data-t="Specs">Specs</h2>
+    {%- if rf_about != blank and rf_cards contains '<li' -%}{%- else -%}{%- if rf_about != blank -%}<div class="rf-about">{{ rf_about }}</div>{%- endif -%}{%- endif -%}
+    <div class="rf-fold rf-specs">{{ rf_specs }}</div>
+  {%- elsif rf_about != blank -%}
+    <h2 class="rf-h2" data-t="About this model">About this model</h2><div class="rf-about">{{ rf_about }}</div>
   {%- endif -%}
   {%- assign rf_real = false -%}{%- if rf_todo == blank and rf_sample == false -%}{%- assign rf_real = true -%}{%- endif -%}
   {%- render 'os26-refurb-more', days: rf_days, real: rf_real -%}
+{%- if rf_sample or product.available and rf_todo == blank -%}
+  {%- comment -%} The bar at the bottom once the button is out of sight, as on the machine pages; it presses that very button. {%- endcomment -%}
+  <div class="ip-bar rf-bar" hidden><div><p><b>{% if rf_sample %}Price to be set{% else %}{{ product.price | money_without_trailing_zeros }}{% endif %}</b><span data-t="Final sale: no returns or exchanges">Final sale: no returns or exchanges</span></p><button type="button" class="rf-now" data-t="Buy now"{% if rf_sample %} disabled{% endif %}>Buy now</button></div></div>
+{%- endif -%}
 </div>
 {% schema %}
 {
