@@ -69,3 +69,5 @@ XRF、XRF Gen2、VertiGo、一代 Hydra 9 和 16、Cobra 8 / 10 / 14。XT 按用
 常一起购买的配件（在 Selleasy 后台设）是否适合这台机器、运费、预订活动、整图里的字、视频里拍的是哪台。
 
 改了机器页的生成脚本或文案后：重新生成到 `theme-patches/`，再跑 `python3 -I scripts/pdp-templates.py --known`，把这一版记进 `theme-patches/known.json`。脚本靠它分清"我们自己的旧版"和"团队在编辑器里改过的"（`scripts/check-pdp-upgrade.mjs` 守着）。
+- 视频区每组 6 条，用户点名的排最前，顺序照用户给的（XRF、Cobra、VertiGo 各一份，在 `scripts/pdp-plans.py` 的 `videos`）；已在页面别处大图播放的不重复放。
+- 小卖点卡的封面：主体放在画面上半部，下半部留深色给文字；画的是这台机器本身，不用抽象图形。
