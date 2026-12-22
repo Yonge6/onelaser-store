@@ -204,6 +204,17 @@ for (const name of names) {
     // (the first XRF's page has no such picture)
     if ((family !== "xrf" && !OVERVIEWS.test(JSON.stringify(sections[order[at - 1]]))) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
   }
+  // the user (12-22, "以 Hydra 为蓝本来做"): what the Hydra Gen2 page has around its cards, the XRF Gen2 page has too
+  if (/^(hydra2|xrf2)$/.test(family)) {
+    const buy = sections.main, has = (kind) => buy.block_order.some((k) => buy.blocks[k].type === kind && !buy.blocks[k].disabled);
+    if (!has("delivery_estimate") || !has("shipping_cost")) say("the buy box does not say when the machine ships and what freight costs (blocks delivery_estimate, shipping_cost), and without them there is no cost box: plan[\"delivery\"] in scripts/pdp-plans.py");
+    if (sections[order[0]]?.type !== "product-list-nav") say("the bar of the machines of the series is not at the top of the page: plan[\"series\"] in scripts/pdp-plans.py");
+  }
+  // the film under the core tiles: from the shop's own files, with a still for readers who asked for less motion, and its parts named in text
+  if (hl.settings.film) {
+    if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(hl.settings.film)) say("the film under the core tiles is not the shop's own file");
+    if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !(hl.settings.film_parts || "").includes("|")) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts)");
+  } else if (family === "xrf2") say("the film of the machine taken apart is gone from the feature section (the user, 12-22)");
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);
     else if (c.claim.length > 24) say(`core tile claim "${c.claim}" is too long for a small tile on a phone`);

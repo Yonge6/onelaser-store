@@ -9,6 +9,43 @@
  */
 {
   "sections": {
+    "product_list_nav_os26": {
+      "type": "product-list-nav",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product_item": "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube",
+            "label": "XRF Gen2"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product_item": "onelaser-xrf-desktop-laser-machine",
+            "label": "XRF Gen1"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product_item": "onelaser-xt-desktop-laser-machine",
+            "label": "XT"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3"
+      ],
+      "name": "Product List Nav",
+      "settings": {
+        "show_btn": false,
+        "btn_text": "Request Quote",
+        "btn_url": "shopify://pages/sales-consultation"
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -164,6 +201,38 @@
           "settings": {
             "custom_liquid": "<style>/* XRF Gen2: one corner size for every big picture and card (the team sections each use their own: 4, 8, 12, 16, 20, 24, 28, 32px) */ main{--os26-r:32px} @media (max-width:749px){main{--os26-r:24px}} main .product__media img,main .product-media-container,main [class*=\"__one_banner_column\"] .zoom-image,main [class*=\"__one_banner_column\"] .main-content-grid,main .main-content-grid,main .zoom-image,main .featured-media-video__card,main .Slide-introduction-auto .video-popup-trigger img,main .tech-showcase__banner-media,main .tech-showcase__card,main .tech-showcase__card-img,main .feature-block__image,main .product-card,main .detail-panel-left,main .detail-panel-right,main [class*=\"__one_material_showcase\"] .main-container-content,main .cmp-table-scroll,main .cmp-container,main .decision-card,main .one-block-inner{border-radius:var(--os26-r)!important} main .tech-showcase__card-media{border-radius:var(--os26-r) var(--os26-r) 0 0!important} main [class*=\"__one_grid_video_images\"] .zoom-image{border-radius:0!important} main .Slide-introduction-auto .video-popup-trigger img{border-radius:var(--os26-r) var(--os26-r) 0 0!important} main .Slide-introduction-footenote{border-radius:0 0 var(--os26-r) var(--os26-r)!important}</style>"
           }
+        },
+        "shipping_cost": {
+          "type": "shipping_cost",
+          "settings": {
+            "shipping_message": "",
+            "rate_mode": "fixed",
+            "rate_usd": 399
+          }
+        },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "enabled": true,
+            "heading": "Shipping & delivery",
+            "mode": "auto",
+            "dispatch_hours": 24,
+            "dispatch_text": "Ships within [hours] hours.",
+            "transit_min": 5,
+            "transit_max": 7,
+            "transit_text": "Estimated transit: [min]–[max] business days after dispatch.",
+            "preorder_label": "Pre-order",
+            "preorder_date": "",
+            "preorder_text": "Estimated ship date: [date].",
+            "preorder_pending": "Ship date to be confirmed.",
+            "unavailable_text": "Currently unavailable. We'll confirm the ship date once it's back in stock.",
+            "show_peak": true,
+            "peak_text": "Transit times are estimates. Peak-season delays may occur.",
+            "background": "#f8f9fd",
+            "border_color": "#e3e7ed",
+            "text_color": "#242424",
+            "accent_color": "#23804a"
+          }
         }
       },
       "block_order": [
@@ -173,6 +242,8 @@
         "feature_description_mbtqRV",
         "separator_pxHxiB",
         "price",
+        "delivery_estimate",
+        "shipping_cost",
         "affirm_pay_over_time_messaging_product_block_dXcnxm",
         "installment_prompt_zd4z8z",
         "custom_liquid_ErCUXw",
@@ -453,7 +524,12 @@
       "settings": {
         "heading": "Why makers pick XRF Gen2.",
         "text": "Five things you notice from the first job.",
-        "popup_only": ""
+        "popup_only": "",
+        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/d18b3b48ca7e488eb37330087bc2b48a.mp4",
+        "film_still": "os26-xrf-gen2-apart.webp",
+        "film_title": "See what's inside.",
+        "film_text": "XRF Gen2, taken apart piece by piece.",
+        "film_parts": "Safety lid | The laser stops when you open it\nLaser head | Autofocus sets the height\nAll-steel axes | Up to 1,200 mm/s\nHoneycomb table | A true 24 × 12 in work area"
       }
     },
     "os26_more": {
@@ -2411,40 +2487,6 @@
       },
       "disabled": true
     },
-    "one_grid_video_images_rypbe6": {
-      "type": "One-grid-video-images",
-      "name": "One-grid-video-images",
-      "settings": {
-        "section_id": "",
-        "subtitle": "",
-        "title": "",
-        "description": "",
-        "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFProfitProductsVariant2_EN_v3.1.webp",
-        "image_phone": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_XRFProfitProductsVariant2_EN_v3.1.webp",
-        "section_width": "overall-width",
-        "max_width": 1280,
-        "padding_top": 0,
-        "padding_bottm": 0,
-        "padding_left": 0,
-        "padding_right": 0,
-        "padding_top_phone": 0,
-        "padding_bottm_phone": 0,
-        "padding_left_phone": 0,
-        "padding_right_phone": 0,
-        "pc_quantity": 2,
-        "mobile_quantity": 2,
-        "section_background": "",
-        "subcolor_heading": "",
-        "color_heading": "",
-        "color_heading_bold": "",
-        "color_descript": "",
-        "block_color_heading": "",
-        "block_color_descript": "",
-        "show_slide": false,
-        "show_suspension": false
-      },
-      "disabled": true
-    },
     "product_opportunities_KPpEnW": {
       "type": "Product-opportunities",
       "blocks": {
@@ -3097,6 +3139,7 @@
     }
   },
   "order": [
+    "product_list_nav_os26",
     "main",
     "sticky_tab_nav_BfN6Xk",
     "one_grid_video_images_6dgjaC",
@@ -3117,7 +3160,6 @@
     "product_tech_features_bhwMCk",
     "product_tech_features_MekfAz",
     "product_feature_image_hJGBQa",
-    "one_grid_video_images_rypbe6",
     "product_opportunities_KPpEnW",
     "one_material_showcase_tabs_9DHTic",
     "product_comparison_table_WkQxih",
