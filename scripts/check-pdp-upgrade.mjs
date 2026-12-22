@@ -61,12 +61,12 @@ try {
   const nocard = (d) => { const m = d.sections.main; for (const k of KINDS) { delete m.blocks[k]; m.block_order = m.block_order.filter((x) => x !== k); } };
   const rename = (d, k, to) => { const m = d.sections.main; m.blocks[to] = m.blocks[k]; delete m.blocks[k]; m.block_order = m.block_order.map((x) => (x === k ? to : x)); };
   const oldG2 = (d) => { unbar(d); nocard(d); };
-  // comes out as today's page, whole: bar, freight, card and their places; the poster gone
-  const asToday = (what) => { if (fails.length) return; const a = parse(readFileSync(join(tmp, `out${n}`, G2), "utf8")), b = parse(today[G2]); if (JSON.stringify([a.order, a.sections.main.block_order]) !== JSON.stringify([b.order, b.sections.main.block_order]) || !isDeepStrictEqual(a, b)) fails.push(`${what}: comes out different from today's page`); };
+  // comes out as today's page: bar, freight, card and their places; the poster gone. The words in the two delivery blocks are the team's to change, so they are not compared
+  const asToday = (what) => { if (fails.length) return; const [a, b] = [readFileSync(join(tmp, `out${n}`, G2), "utf8"), today[G2]].map((t) => { const d = parse(t); for (const k of KINDS) if (d.sections.main.blocks[k]) d.sections.main.blocks[k].settings = {}; return d; }); if (main().blocks.shipping_cost?.settings.rate_usd !== 399) fails.push(`${what}: the freight is not $399`); if (JSON.stringify([a.order, a.sections.main.block_order]) !== JSON.stringify([b.order, b.sections.main.block_order]) || !isDeepStrictEqual(a, b)) fails.push(`${what}: comes out different from today's page`); };
   draft("XRF Gen2 before the bar and the delivery card", G2, oldG2, null, false, true); asToday("XRF Gen2 before the bar and the delivery card");
   // a block of the team's own under our block's name stays as it is
   draft("a text of the team's named shipping_cost", G2, (d) => { oldG2(d); const m = d.sections.main; m.blocks.shipping_cost = { type: "text", settings: { text: "Ask us." } }; m.block_order.push("shipping_cost"); }, null, false, true);
-  if (!fails.length) { const m = main(); if (m.blocks.shipping_cost?.settings.text !== "Ask us." || new Set(m.block_order).size !== m.block_order.length || Object.values(m.blocks).filter((b) => b.type === "shipping_cost").length !== 1) fails.push("a text of the team's named shipping_cost: lost, or the freight is not there once"); }
+  if (!fails.length) { const m = main(); if (m.blocks.shipping_cost?.settings.text !== "Ask us." || new Set(m.block_order).size !== m.block_order.length || m.block_order.filter((k) => m.blocks[k].type === "shipping_cost" && m.blocks[k].settings.rate_usd === 399).length !== 1) fails.push("a text of the team's named shipping_cost: lost, or the freight is not there once"); }
   // the sample page's card under another name (the sample is another file, so the draft is made by hand here)
   {
     const s = "product.hydra-9-gen2-new202610.json", was = today[s], d = parse(was); rename(d, "delivery_estimate", "delivery_estimate_abc"); today[s] = JSON.stringify(d);

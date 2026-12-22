@@ -11,7 +11,7 @@ const langs = ["zh", "ja", "es", "fr", "de"];
 const keys = new Set(JSON.parse(fs.readFileSync(path.join(root, "src/locales/_keys.json"), "utf8")));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === "locales" ? [] : walk(path.join(d, e.name))) : /\.(jsx?|mjs)$/.test(e.name) ? [path.join(d, e.name)] : []));
 for (const f of walk(path.join(root, "src"))) {
-  if (path.basename(f) === "spin.js") continue; // its own five languages: check-spin.mjs
+  if (path.relative(root, f) === "src/shopify/spin.js") continue; // its own five languages: check-spin.mjs
   const s = fs.readFileSync(f, "utf8");
   const code = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1"); // skip comments
   for (const m of code.matchAll(/\bt[fx]?\("((?:[^"\\]|\\.)+)"/g)) keys.add(JSON.parse(`"${m[1]}"`));
@@ -35,7 +35,7 @@ const same = new Set([...sameFile.text, ...(sameFile.ids || [])]);
 // and English written straight into the markup (which never gets translated).
 const { scan } = await import(pathToFileURL(path.join(root, "scripts/i18n-scan.mjs")).href);
 // pdp.js works on the team's own machine pages, which are in English only; spin.js carries its own five languages, kept whole by check-spin.mjs
-const sources = ["src/pages", "src/components", "src/shopify"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.jsx?$/.test(f) && f !== "pdp.js" && f !== "spin.js").map((f) => path.join(root, d, f))).concat([path.join(root, "src/App.jsx")]);
+const sources = ["src/pages", "src/components", "src/shopify"].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.jsx?$/.test(f) && f !== "pdp.js" && !(d === "src/shopify" && f === "spin.js")).map((f) => path.join(root, d, f))).concat([path.join(root, "src/App.jsx")]);
 const found = scan(sources);
 found.needed.forEach((k) => keys.add(k));
 // site.js data the pages show through t(variable). Exports not listed here are either not shown or quoted

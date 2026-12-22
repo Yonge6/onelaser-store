@@ -733,7 +733,7 @@ def follow(data, plan, sample):
                     block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
                 else:
                     block["settings"]["preorder_date"] = ""  # the sample's date is another machine's: blank reads "to be confirmed"
-                main["block_order"].insert(main["block_order"].index("price") + 1, name)
+                main["block_order"].insert(next(i for i, k in enumerate(main["block_order"]) if main["blocks"][k]["type"] == "price") + 1, name)
     ship_words(main)
     us_units(sections)
     copy_errors(sections)
