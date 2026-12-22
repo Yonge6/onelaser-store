@@ -39,6 +39,11 @@ try {
   draft("today's draft", H7, () => {});
   draft("the draft of 12-20", H7, older, null, true);
   draft("a draft with our first question list", H7, (d) => { d.sections[FAQ] = JSON.parse(readFileSync("scripts/fixtures/hydra-7-faq-first-version.json", "utf8")); }, null, true);
+  draft("VertiGo with its heavy animated pictures", "product.vertigo-new-202610126.json", (d) => {
+    const t = JSON.stringify(d), was = t.replace(/(vertical-(?:motion|rotary))-light-20261222/g, "$1-animated-20261020").replace(/(workflow-(?:positioning|ready))-light-20261222/g, "$1-animated-20261021");
+    if (was === t) fails.push("VertiGo: no light pictures left in the template, update this test");
+    Object.assign(d, JSON.parse(was));
+  });
   draft("a question list taken out", C8, (d) => without(d, FAQ), /question list .* was taken out/);
   draft("a question the team changed", H7, (d) => { Object.values(d.sections[FAQ].blocks)[0].settings.answer = "<p>New.</p>"; }, /product_feature_faq_os26 edited/);
   draft("a card the team changed", C8, (d) => { Object.values(d.sections.os26_highlights.blocks)[0].settings.title = "New."; }, /os26_highlights edited/);

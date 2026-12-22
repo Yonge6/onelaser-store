@@ -51,21 +51,42 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
 {
   // several cards beside each other only where there is room: the rule for five was stronger than the phone's two columns
   postcss.parse(read(css)).walkRules((r) => { if (/:has\(/.test(r.selector)) r.walkDecls("grid-template-columns", (d) => {
-    let p = r.parent; while (p && !(p.type === "atrule" && /min-width/.test(p.params))) p = p.parent;
-    if (/repeat\([4-9]/.test(d.value) && !p) fails.push(`${css}:${r.source.start.line}: ${d.value} also holds on phones, one letter a line: put it inside @media (min-width: …)`);
+    let p = r.parent; while (p && !(p.type === "atrule" && +(/min-width: *(\d+)px/.exec(p.params)?.[1] || 0) > 749)) p = p.parent;
+    if (/repeat\([4-9]/.test(d.value) && !p) fails.push(`${css}:${r.source.start.line}: ${d.value} also holds on phones, one letter a line: put it inside @media (min-width: 750px or more)`);
   }); });
   // addresses that lead nowhere, and a machine no longer sold
   const GONE = ["youtube.com/@OneLaserHQ", "forms.monday.com/forms/4bb8489409be", "/pages/data-sale-opt-out", "onelaser-hydra-7-cabinet-dual-laser-system"];
   for (const f of readdirSync(dir)) for (const g of GONE) if (read(join(dir, f)).includes(g)) fails.push(`${dir}/${f}: ${g} no longer exists (EDITS in scripts/page-edits.py)`);
   if (!/block\.settings\.main_product\.id != blank/.test(read("theme-patches/one-promotion-product.liquid"))) fails.push("theme-patches/one-promotion-product.liquid must leave out the card of a machine that is off sale: it showed no name, $19.99 and an error");
+  // the same card: nothing is drawn in place of the missing machine, and the choice in the list is what goes into the cart
+  // (Hydra 9 showed the Pro's price and added the dearer Hybrid: the prices' script stopped before the hidden field, review 12-22)
+  {
+    const card = read("theme-patches/one-promotion-product.liquid");
+    if (/\{% else %\}\s*<picture>/.test(card) || !/\{% elsif block\.type == "banner_item" %\}\s*<picture>/.test(card)) fails.push("theme-patches/one-promotion-product.liquid: the banner picture is for banner_item only, not for whatever is left");
+    const body = /select\.addEventListener\('change', (function\(e\) \{[\s\S]*?\n      \})\)/.exec(card)?.[1];
+    for (const [save, was] of [["$1.00", "$11.00"], ["", ""]]) {
+      const el = () => ({ textContent: "", style: {}, value: "" }), els = { ".current-price": el(), ".origin-price": el(), ".save-price": el(), ".product-variant-id": el() };
+      const option = { value: "42", getAttribute: (k) => ({ "data-price": "$10.00", "data-compare-price": was, "data-save-price": save })[k] };
+      try { new Function("item", "console", `return ${body}`)({ querySelector: (q) => els[q] || null }, { log() {} })({ target: { options: [option], selectedIndex: 0 } }); } catch (e) { fails.push(`theme-patches/one-promotion-product.liquid: choosing a version fails: ${e.message}`); }
+      if (els[".product-variant-id"].value !== "42" || els[".current-price"].textContent !== "$10.00" || els[".origin-price"].textContent !== was || (els[".save-price"].style.display === "none") !== !save) fails.push(`theme-patches/one-promotion-product.liquid: a choice ${save ? "with" : "without"} a saving must set the cart's version, its price and ${save ? "show" : "hide"} the old price`);
+    }
+    if (/<div class="(origin|save)-price"/.test((/\{%- if target\.compare_at_price[\s\S]*?endif/.exec(card) || [""])[0])) fails.push("theme-patches/one-promotion-product.liquid: the old price's place must always be there (hidden), or its script stops");
+  }
+  // prices and promises written by hand: the XRF's price is the store's, returns are the refund policy's
+  {
+    const find = (o) => (o && typeof o === "object" ? (o.handle === "onelaser-xrf-desktop-laser-machine" && o.price ? o : Object.values(o).map(find).find(Boolean)) : null);
+    const price = find(JSON.parse(read("src/data/catalog.json")))?.price, said = /'Price Range': '[^']*?\$([\d,]+)/.exec(read(`${dir}/page.why-choose-onelaser.json`))?.[1];
+    if (!price || +String(said).replace(/,/g, "") !== price) fails.push(`${dir}/page.why-choose-onelaser.json: the XRF starts at $${price} in the store, the page says $${said} (EDITS in scripts/page-edits.py)`);
+    if (/return window for every item/i.test(read(`${dir}/page.faq.json`))) fails.push(`${dir}/page.faq.json: not every item can be returned: name what the refund policy leaves out`);
+  }
   // every "Download Brochure" has its form; the animated pictures of VertiGo are the light ones (a visitor loaded 12 MB of them, now 4)
   for (const f of readdirSync("theme-patches").filter((x) => /^product\..*\.json$/.test(x))) {
     const raw = read(join("theme-patches", f));
     for (const s of Object.values(JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections)) if (s.type === "Product-specs-accordion" && !s.disabled && s.settings.btn_text && !s.settings.btn_link && !s.settings.btn_file) fails.push(`theme-patches/${f}: "${s.settings.btn_text}" leads nowhere: give it btn_file`);
     if (/-animated-2026/.test(raw)) fails.push(`theme-patches/${f}: use the "-light-20261222" copies of the animated pictures`);
   }
-  // the demo hosts' buttons ask for a call only while the store has no host to show
-  if (!/hosts: \{\{ collections\['demo-host'\]\.products_count/.test(read("shopify-theme/snippets/os26-data.liquid")) || !/__OS26__\?\.hosts !== 0\) return/.test(read("src/shopify/teampages.js"))) fails.push("src/shopify/teampages.js: the demo hosts' buttons must follow the number of hosts in the store (os26-data.liquid, hosts)");
+  // the demo hosts' buttons ask for a call only for a host the store does not show
+  if (!/hosts: \[\{% for p in collections\['demo-host'\]\.products %\}/.test(read("shopify-theme/snippets/os26-data.liquid")) || !/!window\.__OS26__\.hosts\.includes\(/.test(read("src/shopify/teampages.js"))) fails.push("src/shopify/teampages.js: the demo hosts' buttons must follow the hosts the store has (os26-data.liquid, hosts)");
   // small words must stand out from their ground (4.5 : 1)
   const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };

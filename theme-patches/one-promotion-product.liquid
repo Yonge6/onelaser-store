@@ -730,8 +730,9 @@
                     <option 
                       value="{{ variant.id }}" 
                       data-price="{{ variant.price | money }}" 
-                      data-compare-price="{{ variant.compare_at_price | money }}" 
-                      data-save-price={{ variant.compare_at_price | minus: variant.price | money }}>
+                      data-compare-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}" 
+                      data-save-price="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | minus: variant.price | money }}{% endif %}"
+                      {% if variant.id == block.settings.main_product.selected_or_first_available_variant.id %}selected{% endif %}>
                       {{ variant.title }}
                     </option>
                     {% endif %}
@@ -745,10 +746,15 @@
                   -%}
                 <div class="product-price" style="--font-size-mobile: {{ block.settings.price_font_size_mobile }}px">
                   <div class="current-price">{{ money_price }}</div>
-            {%- if target.compare_at_price and target.compare_at_price != target.price -%}
-                  <div class="origin-price">{{ compare_at_price }}</div>
-                  <div class="save-price"> save {{ target.compare_at_price | minus: target.price | money }}</div>
-            {%- endif -%}
+            {%- comment -%} always there, so another choice can show them; hidden without a saving {%- endcomment -%}
+            {%- liquid
+              assign target_save = 0
+              if target.compare_at_price > target.price
+                assign target_save = target.compare_at_price | minus: target.price
+              endif
+            -%}
+                  <div class="origin-price"{% if target_save == 0 %} style="display:none"{% endif %}>{% if target_save > 0 %}{{ compare_at_price }}{% endif %}</div>
+                  <div class="save-price"{% if target_save == 0 %} style="display:none"{% endif %}>{% if target_save > 0 %}save {{ target_save | money }}{% endif %}</div>
                 </div>
                 <div class="product-financing">
                   <div class="financing-item">{{ block.settings.financing_text_1 }}</div>
@@ -834,7 +840,7 @@
           </div>
         {% endif %}
         </div>
-        {% else %}
+        {% elsif block.type == "banner_item" %}
           
         <picture>
           <source srcset="{{ block.settings.main_img_mb | image_url }}" media="(max-width: 768px)">
@@ -882,10 +888,12 @@
         const savePriceEl = item.querySelector('.save-price');
         const variantIdInput = item.querySelector('.product-variant-id')
 
+        // what is added to the cart first: it must follow the choice whatever happens to the prices below
+        variantIdInput.value = variantId
         currentPriceEl.textContent  = currentPrice;
         originPriceEl.textContent  = originPrice;
-        savePriceEl.textContent  = 'save ' + savePrice;
-        variantIdInput.value = variantId
+        savePriceEl.textContent  = savePrice ? 'save ' + savePrice : '';
+        originPriceEl.style.display = savePriceEl.style.display = savePrice ? '' : 'none';
 
 
         console.log('changed')

@@ -370,6 +370,11 @@ EARLIER = [
      "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds."),
     ("Non-defect returns: 25% restocking fee; shipping both ways is not refunded.",
      "Non-defect returns: 25% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines."),
+    # VertiGo's animated pictures, re-encoded lighter (12-22); the switched-off sections name them too
+    ("vertigo-vertical-motion-animated-20261020.webp", "vertigo-vertical-motion-light-20261222.webp"),
+    ("vertigo-vertical-rotary-animated-20261020.webp", "vertigo-vertical-rotary-light-20261222.webp"),
+    ("vertigo-workflow-positioning-animated-20261021.webp", "vertigo-workflow-positioning-light-20261222.webp"),
+    ("vertigo-workflow-ready-animated-20261021.webp", "vertigo-workflow-ready-light-20261222.webp"),
 ]
 
 

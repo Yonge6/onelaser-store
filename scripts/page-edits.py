@@ -58,9 +58,15 @@ EDITS = {
     "page.why-choose-onelaser.json": [
         ("img_pc@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
         ("img_mobile@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
+        ("product_parame~", "Original Price starting from $4295", "Starting from $4499"),  # the XRF's price in the store (scripts/check-team-pages.mjs)
     ],
     # a page that no longer exists
-    "page.faq.json": [("row_content~", "https://www.1laser.com/pages/data-sale-opt-out", "https://www.1laser.com/policies/privacy-policy")],
+    "page.faq.json": [
+        ("row_content~", "https://www.1laser.com/pages/data-sale-opt-out", "https://www.1laser.com/policies/privacy-policy"),
+        # "every items": the refund policy leaves out software, leased or financed machines and other brands' products
+        ("row_content~", "We offer a 30-day return window for every items. The products must be in their original condition and packaging. There will be restocking and less shipping fee for all product return unless it is confirmed with manufacture defects. All sales are final, items are not eligible for returns after 30 days. For more information, please visit our",
+         "You can return most items within 30 days of delivery, in their original condition and packaging. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. Software and services are final sale, and leased or financed equipment can't be returned for a refund. Products from other brands follow their own return policies. For more information, please visit our"),
+    ],
     "page.find-demo-host.json": [
         ("main_title", "What You Gain from Our FREE Demo!", "What you get from a free demo"),
     ],

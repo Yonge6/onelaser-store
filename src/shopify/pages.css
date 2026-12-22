@@ -486,3 +486,4 @@
   #MainContent .accordion__title { font-size: 16px; line-height: 24px; }
   #MainContent .accordion__content { padding-right: 0; }
 }
+#MainContent .one-promotion-product .origin-price { color: #6e6e73; } /* #d4d3d3 on white cannot be read */
