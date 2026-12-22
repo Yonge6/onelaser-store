@@ -4428,10 +4428,10 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
 
 /* Countdown flip: changed digits drop in like a split-flap card; tiles get a glassy split line; the seconds tile glows. */
 .countdown strong { display: inline-flex; justify-content: center; perspective: 300px; }
-.countdown strong i { display: inline-block; font-style: normal; transform-origin: 50% 0; animation: cd-flip .55s cubic-bezier(.2, .8, .25, 1.2) both; backface-visibility: hidden; }
+.countdown strong i { display: inline-block; font-style: normal; transform-origin: 50% 0; backface-visibility: hidden; } .countdown strong i.turn { animation: cd-flip .55s cubic-bezier(.2, .8, .25, 1.2) both; }
 @keyframes cd-flip { 0% { opacity: 0; transform: rotateX(-95deg) translateY(-2px); filter: blur(1px); } 60% { opacity: 1; } 100% { transform: none; } }
 @keyframes cd-pulse { 0% { box-shadow: inset 0 0 0 1px rgba(255, 138, 110, 0.7), 0 0 0 0 rgba(231, 49, 14, 0.55); } 100% { box-shadow: inset 0 0 0 1px rgba(255, 138, 110, 0.7), 0 0 0 12px rgba(231, 49, 14, 0); } }
-@media (prefers-reduced-motion: reduce) { .countdown strong i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .countdown strong i.turn { animation: none; } }
 
 /* Badge celebration: as each multiple badge pops, a ring of confetti bursts out of it and a light sweep crosses it. */
 /* faster reel: words and author arrive sooner */

@@ -199,13 +199,16 @@ export function CollectionCard({ product }) {
   );
 }
 
-/** Countdown with flip digits: each digit is keyed by its value, so only the digits that change replay the flip. */
+/** Countdown with flip digits: each digit is keyed by its value, so only the digits that change play the flip;
+    the ones first drawn stand there at once (on a slow phone the bar opened with four empty boxes, 12-22). */
 export function Countdown({ endsAt }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
+  const drawn = useRef({}); // place → { d, turn }: the digit there, and whether it came by turning
+  const turned = (at, d) => { if (drawn.current[at]?.d !== d) drawn.current[at] = { d, turn: !!drawn.current[at] }; return drawn.current[at].turn; };
   const left = Math.max(0, new Date(endsAt).getTime() - now);
   const pre = typeof window === "undefined"; // drawn ahead of time (theme build): no clock yet, show dashes
   const parts = [
@@ -215,7 +218,7 @@ export function Countdown({ endsAt }) {
   return (
     <div className="countdown" role="timer">
       {parts.map(([label, n]) => (
-        <span key={label} className={`cd-${label.toLowerCase()}`}><strong aria-label={pre ? undefined : String(n)}>{(pre ? "––" : String(n).padStart(2, "0")).split("").map((d, i) => <i key={`${i}-${d}`} aria-hidden="true">{d}</i>)}</strong><small>{t(label)}</small></span>
+        <span key={label} className={`cd-${label.toLowerCase()}`}><strong aria-label={pre ? undefined : String(n)}>{(pre ? "––" : String(n).padStart(2, "0")).split("").map((d, i) => <i key={`${i}-${d}`} className={turned(`${label}${i}`, d) ? "turn" : undefined} aria-hidden="true">{d}</i>)}</strong><small>{t(label)}</small></span>
       ))}
     </div>
   );

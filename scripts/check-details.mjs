@@ -29,5 +29,10 @@ need((cart.match(/<h1\b/g) || []).length === 0 && (cart.match(/\{% if cart == em
 const wrong = ["data-source/machine-specs.json", "src/data/catalog.json", "src/data/compare.js", "src/data/site.js", "src/components/Assistant.jsx", "src/components/answers.js"].filter((f) => /\b2W ?\/ ?3W/.test(read(f)));
 need(!wrong.length, `${wrong.join(", ")}: Cobra's infrared option is 3W / 5W (live product pages), not 2W`);
 
+/* 9. The countdown's digits stand there from the start; only one that changes turns over (the bar opened with four empty boxes). */
+need(/\.countdown strong i\.turn \{ animation: cd-flip/.test(css) && !/\.countdown strong i \{[^}]*animation: cd-/.test(css) && /className=\{turned\(/.test(read("src/components/ui.jsx")), "countdown: the first digits must show at once, without the flip");
+/* 10. "See real power" in the buying column is a link too. */
+need(/\.os26-rf-note a \{ color: #0a70aa;/.test(read("shopify-theme/snippets/os26-rf-note.liquid")), "os26-rf-note.liquid: links are blue (#0a70aa)");
+
 if (fails.length) { console.error(`details: ${fails.length} problem(s)\n- ${fails.join("\n- ")}`); process.exit(1); }
 console.log("details: headings, cards, links and the first screen are as decided");
