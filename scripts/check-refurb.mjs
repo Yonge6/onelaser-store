@@ -20,7 +20,8 @@ need(/collections\['refurbished'\]\.products limit: 50/.test(data) && /collectio
 need(/if theme\.role != 'main' and product\.type != 'Refurbished machine'[^%]*-%}\s*\{%- assign rf_sample = section/.test(item), "os26-refurb-item: the sample may be shown only when theme.role is not 'main'");
 need(/os26-refurb-check/.test(data) && /os26_refurb == 'none'[^]*display:none/.test(data), "os26-data: the menu link must stay hidden while no refurbished machine can be bought");
 need(/product\.type == 'Refurbished machine' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: a refurbished machine opened with another template must be sent to its own, or it can be bought while unfinished");
-need(/label: "Refurbished", to: REFURB_URL/.test(readFileSync("src/data/site.js", "utf8")) && /\.mobile-nav a\[href\*="\/collections\/refurbished"\]/.test(data), "site.js: Refurbished is a first-level menu entry (the boss: easy to find), and os26-data must hide it on phones too while nothing is on sale");
+need(/\["All laser machines", "\/collections\/machines"\], \.\.\.\(SHOP \? \[\["Refurbished", REFURB_URL\]\] : \[\]\)/.test(readFileSync("src/data/site.js", "utf8")) && (readFileSync("src/data/site.js", "utf8").match(/"Refurbished"/g) || []).length === 1, "site.js: Refurbished stands in the Lasers menu right under \"All laser machines\", and only there (the user, 12-21)");
+need(/\.mobile-nav a\[href\*="\/collections\/refurbished"\]/.test(data), "os26-data: the menu link must be hidden on phones too while nothing is on sale");
 need(!/warranty_days/.test(list + item + todo), "refurbished pages: the warranty is one length for all (snippets/os26-refurb-days.liquid); a length per machine would contradict the line above the list");
 /* Fixed words of the pages in every language (data-t, src/shopify/refurb.js). */
 {
