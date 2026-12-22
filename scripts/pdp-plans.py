@@ -240,12 +240,14 @@ def xrf(two):
                      ("os26-hot-filtrabox.jpg", "No window? Filter indoors", "A fume extractor cleans the air in the room when you can't vent outdoors.")]),
         ],
         off=off,
+        # both XRF pages carry the bar (the user, 12-22)
+        series=[("xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "XRF Gen2"), ("onelaser-xrf-desktop-laser-machine", "XRF Gen1"), ("onelaser-xt-desktop-laser-machine", "XT")],
         **(dict(delivery=399,  # the store's own rate for both powers, read at checkout 12-22 (delivery profile "XRF $399")
-                series=[("xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "XRF Gen2"), ("onelaser-xrf-desktop-laser-machine", "XRF Gen1"), ("onelaser-xt-desktop-laser-machine", "XT")],
                 room={"one_grid_video_images_rypbe6": "xrf-gen2-poster.section.json"},  # taken off by the user 12-11; makes room for the bar of machines; its copy is in theme-patches/before
                 film=dict(film=CLIP + "c/o/v/d18b3b48ca7e488eb37330087bc2b48a.mp4", film_still="os26-xrf-gen2-apart.webp", film_title="See what's inside.", film_text="XRF Gen2, taken apart piece by piece.",
-                          film_parts="Safety lid | The laser stops when you open it\nLaser head | Autofocus sets the height\nAll-steel axes | Up to 1,200 mm/s\nHoneycomb table | A true 24 × 12 in work area")) if two else {}),
-        flow=(["product_list_nav_os26"] if two else []) + ["main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
+                          film_parts="Safety lid | The laser stops when you open it\nLaser head | Autofocus sets the height\nAll-steel axes | Up to 1,200 mm/s\nHoneycomb table | A true 24 × 12 in work area")) if two else
+           dict(room={"related-products": "xrf-related.section.json"})),  # the theme's empty "You may also like", switched off by the team from the start; makes room for the bar
+        flow=["product_list_nav_os26", "main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
              + ["os26_highlights", "os26_more", k["fox"], k["tests"], k["stories"], k["specs"], k["trust"], k["faq"]],
         trust=(k["trust"], "3/2/1"), specs=k["specs"], brochure=BROCHURE["x2"] if two else None, nav=NAV,
         spec_rows=dict({"Positioning": ("Positioning", "Top-cover camera / head camera / RedDot™" if two else "Top-cover camera / RedDot™"),

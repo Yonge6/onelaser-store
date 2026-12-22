@@ -143,3 +143,5 @@ them again without re-reading the draft theme first, since someone may have chan
   (`os26_highlights`, settings `film*`).
 - 2026-12-22 `product-list-nav.liquid` (sections/, the bar of machines): an optional short name per machine (`label`);
   without it the bar reads as before.
+- 2026-12-22 `product.xrf-model.json`: the same bar (XRF Gen2, XRF Gen1, XT) on the first XRF's page, asked for by the user. The
+  empty, switched-off `related-products` made room; its copy is `theme-patches/before/xrf-related.section.json`.

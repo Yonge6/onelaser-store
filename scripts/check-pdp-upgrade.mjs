@@ -72,6 +72,9 @@ try {
     const s = "product.hydra-9-gen2-new202610.json", was = today[s], d = parse(was); rename(d, "delivery_estimate", "delivery_estimate_abc"); today[s] = JSON.stringify(d);
     draft("the sample page's delivery card under another name", G2, oldG2, null, false, true, [s]); asToday("the sample page's delivery card under another name"); today[s] = was;
   }
+  const G1 = "product.xrf-model.json", REL = "related-products", rel = () => JSON.parse(readFileSync("theme-patches/before/xrf-related.section.json", "utf8"));
+  draft("the first XRF's page before the bar", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); d.order.push(REL); });
+  draft("the first XRF's page with \"You may also like\" in use", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); delete d.sections[REL].disabled; d.order.push(REL); }, /related-products or switched it on again/);
   draft("the bar of machines taken out", G2, (d) => without(d, BAR), /product_list_nav_os26 edited/);
   draft("the poster switched on again", G2, (d) => { unbar(d); delete d.sections[POSTER].disabled; }, /one_grid_video_images_rypbe6 or switched it on again/);
   draft("another freight set by the team", G2, (d) => { d.sections.main.blocks.shipping_cost.settings.rate_usd = 499; }, /the freight on the page is 499/);

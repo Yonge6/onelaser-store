@@ -204,8 +204,8 @@ for (const name of names) {
     // (the first XRF's page has no such picture)
     if ((family !== "xrf" && !OVERVIEWS.test(JSON.stringify(sections[order[at - 1]]))) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
   }
-  // the user (12-22, "以 Hydra 为蓝本来做"): what the Hydra Gen2 page has around its cards, the XRF Gen2 page has too
-  if (/^(hydra2|xrf2)$/.test(family)) {
+  // the user (12-22, "以 Hydra 为蓝本来做"): what the Hydra Gen2 page has around its cards, the XRF pages have too
+  if (/^(hydra2|xrf2?)$/.test(family)) {
     const buy = sections.main, has = (kind) => buy.block_order.some((k) => buy.blocks[k].type === kind && !buy.blocks[k].disabled && buy.blocks[k].settings.enabled !== false);
     if (!has("delivery_estimate") || !has("shipping_cost")) say("the buy box does not say when the machine ships and what freight costs (blocks delivery_estimate, shipping_cost), and without them there is no cost box: plan[\"delivery\"] in scripts/pdp-plans.py");
     if ((sections[order[0]]?.type !== "product-list-nav" || sections[order[0]].disabled)) say("the bar of the machines of the series is not at the top of the page: plan[\"series\"] in scripts/pdp-plans.py");
