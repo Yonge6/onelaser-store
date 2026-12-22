@@ -101,7 +101,7 @@ export default function Product({ handle }) {
   const isMachine = product.kind === "machine";
   const many = product.variants.length > 6;
   const models = isMachine && product.series !== "legacy" ? machines.filter((m) => m.series === product.series).sort((x, y) => x.price - y.price) : [];
-  const compare = isMachine ? comparable() : [];
+  const compare = isMachine ? comparable(product.handle) : [];
   const questions = [...story.qa, ...faq];
   const specGroups = story.specs || (product.specs ? [{ group: "Key specifications", rows: [["Best for", product.bestFor], ...Object.entries(product.specs)] }] : null);
   const bullets = story.bullets || (product.specs ? Object.entries(product.specs).slice(0, 6).map(([k, v]) => `${k}: ${v}`) : [product.tagline]);

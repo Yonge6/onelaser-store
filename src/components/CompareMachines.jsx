@@ -17,7 +17,7 @@ import { createPortal } from "react-dom";
 import { t, tf } from "../i18n.js";
 import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap } from "../lib.js";
 import { layer } from "../shopify/shop.js";
-import { COMPARE_EXTRA, COMPARE_LINES } from "../data/site.js";
+import { COMPARE_EXTRA, COMPARE_LINES, COMPARE_NOT_BESIDE } from "../data/site.js";
 import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
 import TalkBand from "./TalkBand.jsx";
 import { Icon, Link } from "./ui.jsx";
@@ -27,9 +27,11 @@ const value = (v) => (v ? (WORDS.has(v) ? t(v) : v) : "—");
 
 /* Every machine that can be compared, by product line (COMPARE_LINES), with its spec rows. A machine of COMPARE_EXTRA
    (not in the bundled catalog yet) takes its short name from there, its price and picture from the store; the GitHub
-   preview has no store, so there it is not offered. */
-export function comparable() {
+   preview has no store, so there it is not offered. handle: the machine whose page this is; the machines of
+   COMPARE_NOT_BESIDE are left out there, except on their own page. */
+export function comparable(handle = null) {
   return COMPARE_LINES.flatMap(([line, handles]) => handles.map((h) => {
+    if (handle && h !== handle && COMPARE_NOT_BESIDE.includes(h)) return null;
     const p = byHandle[h];
     const x = COMPARE_EXTRA[h];
     return p && SPECS[h] ? { ...p, ...x, line, spec: SPECS[h] } : null;
@@ -75,7 +77,7 @@ function HeadPicture({ src }) {
   return <img className="framed" src={img(src, 1000)} alt="" loading="lazy" style={{ width: `min(${(82 / (r - l)).toFixed(1)}cqw, ${((78 * a) / (b - t0)).toFixed(1)}cqh)`, translate: `${pct((l + r) / 2)} ${pct((t0 + b) / 2)}` }} />;
 }
 export default function CompareMachines({ handle = null, picks: given, onPicks, dark = false, id = "compare" }) {
-  const list = useMemo(comparable, []);
+  const list = useMemo(() => comparable(handle), [handle]);
   const [own, setOwn] = useState(() => startSet(list, handle));
   const [diffOnly, setDiffOnly] = useState(false);
   const n = useCompareColumns();
@@ -202,7 +204,7 @@ export function bandWords(show) {
    the comparison with this one and that one in the first two columns; the button opens it as it is. */
 /** talk: the "Not ready to order yet?" band under it; off where the page has a block of its own for that (XRF, VertiGo). */
 export function CompareEntry({ handle, dark = false, talk = !dark }) {
-  const list = useMemo(comparable, []);
+  const list = useMemo(() => comparable(handle), [handle]);
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
   if (!here || list.length < 2) return null;

@@ -123,7 +123,7 @@ export function Header({ path }) {
   const overLang = useRef(false);
   const submit = (e) => {
     e.preventDefault();
-    if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
+    if (q.trim()) { setSearch(false); go(`/search?q=${encodeURIComponent(q.trim())}`); }
   };
   /* The bar is tightened by measuring, not by screen width (fitHeader.js): after every drawing whose words or width
      differ from the last one measured, when the window changes size, and once the web font has arrived. */
@@ -265,7 +265,8 @@ export function Header({ path }) {
         ))}
         {search && (
           <div className="mega search-panel">
-            <form className="mega-inner" onSubmit={submit}>
+            {/* any link in it closes it: from one result page to another only the "?q=" changes, and the panel stood over the new results */}
+            <form className="mega-inner" onSubmit={submit} onClick={(e) => { if (e.target.closest("a")) setSearch(false); }}>
               <div className="search-field">
                 <Icon name="search" />
                 <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search machines, accessories, materials")} aria-label={t("Search")} />

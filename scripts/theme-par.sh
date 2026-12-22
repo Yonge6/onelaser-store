@@ -13,17 +13,21 @@ run() { # commands from stdin, at most 6 at once
     ( eval "$c" > $L/$n.log 2>&1; echo $? > $L/$n.rc; echo "$c" > $L/$n.cmd ) &
     n=$((n+1)); (( n % 6 == 0 )) && wait
   done; wait
+  for ((c = 0; c < n; c++)); do [ -s $L/$c.rc ] || { bad=1; echo "FAILED: step $((c+1)) of this round never finished"; }; done
   for f in $L/*.rc(N); do [ "$(cat $f)" = 0 ] || { bad=1; echo "FAILED: $(cat ${f%.rc}.cmd)"; tail -15 ${f%.rc}.log | cut -c1-300; }; done
   rm -f "${L:?}"/*(N)
 }
-steps=("${(@f)$(node -e 'const s=require("./package.json").scripts;console.log(s.theme.split(/\s*&&\s*/).join("\n"))')}")
+read_steps() { node -e 'const s=require("./package.json").scripts[process.argv[1]];if(!s||!s.trim())throw Error("package.json has no script \""+process.argv[1]+"\"");console.log(s.split(/\s*&&\s*/).join("\n"))' $1; }
+text=$(read_steps theme) && site=$(read_steps build) || { echo "the steps could not be read from $PWD/package.json: nothing was checked"; exit 1; }
+steps=("${(@f)text}")
 i=${steps[(i)*shopify-theme.mjs*]}
+(( i <= ${#steps} )) || { echo "no shopify-theme.mjs in the theme script: nothing would be built"; exit 1; }
 print -l $steps[1,i-1] > $L.a; { print -l $steps[i+1,-1]; } > $L.b
 run < $L.a
 [ $bad = 0 ] || { echo "a check before the build failed: the theme was not built"; exit 1; }
 eval $steps[i] > $L.build 2>&1 || { echo "FAILED: build"; tail -20 $L.build; exit 1; }
 run < $L.b
-node -e 'const s=require("./package.json").scripts;console.log(s.build.split(/\s*&&\s*/).join("\n"))' | sort -u > $L.c
+print -r -- "$site" | sort -u > $L.c
 grep -vxFf <(cat $L.a $L.b) $L.c > $L.d
 run < $L.d
 [ $bad = 0 ] && echo "all ${#steps} theme steps and the site build passed"

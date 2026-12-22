@@ -346,7 +346,10 @@ const HERITAGE = "makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-
 const SHEETS = [HERITAGE, "1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", "1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", NO_FOAM, "1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting"];
 export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting"] };
 /* "Compare models" on machine pages (src/components/CompareMachines.jsx): the machines a picker offers, by product line,
-   in the menu's order. Only machines the store sells right now are offered (prices and stock come from the store). */
+   in the menu's order. Only machines the store sells right now are offered (prices and stock come from the store).
+   COMPARE_NOT_BESIDE: not offered on another machine's page (the user, 12-22: "购买页的机器对比 不要放 XT"); the XT's own page
+   and the machines listing keep it. */
+export const COMPARE_NOT_BESIDE = ["onelaser-xt-desktop-laser-machine"];
 export const COMPARE_LINES = [
   ["X Series", ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "onelaser-xrf-desktop-laser-machine", "onelaser-xt-desktop-laser-machine"]],
   ["VertiGo", ["vertigo-vertical-laser-engraver"]],
