@@ -98,6 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
     {{ 'os26-style.css' | asset_url | stylesheet_tag }}
+    {% render 'os26-klaviyo' %}
     {% style %}
       /* Positions of app widgets, as in layout/theme.liquid */
       .sca_aff_customer_refer_container{left:0;top:auto;bottom:64px;padding-left:0}

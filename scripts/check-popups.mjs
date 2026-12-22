@@ -28,5 +28,9 @@ for (const [what, re] of [["feature popup", /dialog\.os26-sheet \{[^}]*border-ra
 const drawer = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
 if (!/cart\.total_price > 2000000[\s\S]*data-os26-fin[\s\S]*os26-cd-fin-go/.test(drawer) || !/addEventListener\("click", payOverTime\)/.test(readFileSync("src/shopify/cartux.js", "utf8"))) fails.push("the cart drawer's Affirm line must open the ways-to-pay popup above $20,000, where Affirm has none");
 if (!/:is\(#os26-header,#os26-layer\) \.tdlg-scrim\{z-index:1000000001\}/.test(readFileSync("scripts/cart-drawer-snippets.mjs", "utf8"))) fails.push("a popup opened from the cart drawer must lie over the drawer (cart-drawer-snippets.mjs)");
+// the coupon popup of the mail app: our look on every page, whichever layout draws it, and its tab never over an open panel
+const kl = readFileSync("shopify-theme/snippets/os26-klaviyo.liquid", "utf8");
+for (const f of ["layout/os26.liquid", "snippets/os26-chrome.liquid"]) if (!readFileSync(`shopify-theme/${f}`, "utf8").includes("{% render 'os26-klaviyo' %}")) fails.push(`${f} must render os26-klaviyo: without it the coupon popup keeps the mail app's look there, and its tab lies over the chat and the cart`);
+for (const [what, s] of [["24px corners", "border-radius:24px!important"], ["the popups' shadow", "0 32px 96px -24px rgba(0,0,0,.45)"], ["the popups' veil", "rgba(17,17,20,.5)!important"], ["the sheet's corners on phones", "20px 20px 0 0"], ["the tab waiting for the chat, the popups, the cart and the feature sheet", 'html:has(.ai-panel,#os26-layer [aria-modal="true"],.cd,.os26-sheet[open])']]) if (!kl.includes(s)) fails.push(`os26-klaviyo.liquid lacks ${what}`);
 if (fails.length) { console.error("popups:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("popups: one look, one close button");

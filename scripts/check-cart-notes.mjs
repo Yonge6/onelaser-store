@@ -27,9 +27,16 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
   const engine = new Liquid({ strictFilters: false }); for (const x of ["money", "image_url", "image_tag"]) engine.registerFilter(x, () => "");
   const src = readFileSync("shopify-theme/snippets/os26-cart-pairs.liquid", "utf8").replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
   const only = products.find((p) => p.handle === OMNI), pick = (h) => products.find((p) => p.handle.startsWith(h)).handle;
+  const LENS = "2-inch-focal-lens-laser-engraver", lens = products.find((p) => p.handle === LENS), of = (h, title, vs) => ({ id: 1, available: true, handle: h, title, url: "/o", has_only_default_variant: vs.length < 2, selected_or_first_available_variant: { id: vs[0].id, title: vs[0].title, available: true }, variants: vs.map((v) => ({ id: v.id, title: v.title, available: true })) });
+  const drawnLens = (...hs) => engine.parseAndRender(src, { all_products: { [LENS]: of(LENS, "Lens", lens.variants) }, cart: { items: hs.map((h) => ({ product: { handle: h, type: "Laser" } })) } });
   const drawn = (...hs) => engine.parseAndRender(src, { all_products: { [OMNI]: { id: 1, available: true, handle: OMNI, title: "OMNI", url: "/o", variants: only.variants.map((v) => ({ id: v.id, title: v.title, available: true })) } }, cart: { items: hs.map((h) => ({ product: { handle: h, type: "Laser" } })) } });
   const X = pick("onelaser-xrf"), H = pick("hydra-9-gen-2"), C = pick("cobra-10"), hyd = VERSION_FOR[OMNI].hg2rf[0];
   for (const [hs, want] of [[[H], true], [[C, H], true], [[X, H], false], [[H, X], false], [[X, C], false]]) if ((await drawn(...hs)).includes(`(${hyd})`) !== want) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: the PiBurn OMNI for Hydra/Cobra must ${want ? "" : "not "}be offered (versionOf in scripts/cart-drawer-snippets.mjs counts every machine in the cart)`);
+  /* third round (blocked): next to a Hydra and an XRF the first lens in stock went in, 1.5", which is for Hydra only, and nothing said so */
+  for (const hs of [[H, X], [X, H]]) { const d = await drawnLens(...hs), named = (d.match(/Lens \(([^)]*)\)/)?.[1] || "").replace(/&#34;|&quot;/g, '"').replace(/&amp;/g, "&");
+    const sold = d.includes("os26-cd-add"); const ok = VERSION_FOR[LENS].x.includes(named);
+    if (sold && !ok) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: the lens offered is "${named}"; it must be one for the X Series, and named (versions in scripts/cart-drawer-snippets.mjs)`);
+    if (!sold) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: no lens is offered`); }
 }
 if (bad.length) { console.error(`${f}:\n  ${bad.join("\n  ")}\nFix the "notes" snippet in scripts/cart-drawer-snippets.mjs.`); process.exit(1); }
 console.log("cart notes: the returns promise is shown only with returnable items");

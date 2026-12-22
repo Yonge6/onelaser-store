@@ -431,9 +431,9 @@
             "text": "Cooling, airflow and exhaust are built in. No chiller to buy and no water to manage.",
             "lead": "Everything the laser needs to run is inside one desktop body, so setup is short and the bench stays clear.",
             "facts": "Air-cooled, no chiller|Airflow and exhaust built in|42.7 × 28.5 in on the bench",
-            "image_asset": "os26-home-product-xrf-scene.webp",
+            "image_asset": "os26-xrf-all-in-one.webp",
             "sections": "",
-            "items": "os26-home-product-xrf-scene.webp | One body, nothing beside it | Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer.\nicon:plug | Runs on a regular outlet | It takes 110–240V and draws about 673W at 115V.",
+            "items": "os26-xrf-all-in-one.webp | One body, nothing beside it | Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer.\nicon:plug | Runs on a regular outlet | It takes 110–240V and draws about 673W at 115V.",
             "proof": "“Smooth, solid, relatively quiet, accurate. I love it!”",
             "proof_by": "James Kirk, XRF owner"
           }
@@ -595,14 +595,14 @@
         "card_13": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/xseries_65db.jpg",
             "title": "Easy to share a room with",
             "group": "Safety and reliability",
             "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
             "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
             "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "image_asset": "os26-xrf-quiet.webp",
             "sections": "",
-            "items": "xseries_65db.jpg | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
           }
         },
         "card_14": {
@@ -613,9 +613,9 @@
             "text": "No beam to align at home, and electronics kept away from the smoke.",
             "lead": "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
             "facts": "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning",
-            "image_asset": "os26-xrf-counter.webp",
+            "image_asset": "os26-xrf-steady.webp",
             "sections": "",
-            "items": "os26-xrf-counter.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
+            "items": "os26-xrf-steady.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
           }
         },
         "card_15": {
@@ -723,10 +723,10 @@
         "video_1": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-r5m8As2oOJ4.jpg",
-            "subtitle": "XRF GEN1 · SPEED TEST",
-            "content": "<p>Hobby laser vs. XRF: does speed matter?</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=RxgWwJg5kAk",
+            "video_imgs": "shopify://shop_images/RxgWwJg5kAk-HD.jpg",
+            "subtitle": "XRF GEN1 · OWNER STORY",
+            "content": "<p>Behind the Maker: nurse and maker Holly Whiteside</p>",
             "head_title": "",
             "description": "",
             "author": "OneLaser",
@@ -736,19 +736,6 @@
         "video_2": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-hwtVOBUCGxw.jpg",
-            "subtitle": "XRF GEN1 · FULL REVIEW",
-            "content": "<p>He tried to find flaws in the XRF</p>",
-            "head_title": "",
-            "description": "",
-            "author": "The Louisiana Hobby Guy",
-            "video_tags": "02 / 06"
-          }
-        },
-        "video_3": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=jNaj50MkKiE",
             "video_imgs": "shopify://shop_images/OneLaser-machine-video-jNaj50MkKiE.jpg",
             "subtitle": "X SERIES · LONG-TERM REVIEW",
@@ -756,23 +743,10 @@
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "03 / 06"
+            "video_tags": "02 / 06"
           }
         },
-        "video_4": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=87PrP4Vigzo",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-87PrP4Vigzo.jpg",
-            "subtitle": "XRF GEN1 · BUYER'S GUIDE",
-            "content": "<p>What to know before you buy an XRF</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Velf Creations",
-            "video_tags": "04 / 06"
-          }
-        },
-        "video_5": {
+        "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=zHtW_nGm19U",
@@ -782,10 +756,23 @@
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "05 / 06"
+            "video_tags": "03 / 06"
           }
         },
-        "video_6": {
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-r5m8As2oOJ4.jpg",
+            "subtitle": "XRF GEN1 · SPEED TEST",
+            "content": "<p>Hobby laser vs. XRF: does speed matter?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=j0WL-yfH3wE",
@@ -795,6 +782,19 @@
             "head_title": "",
             "description": "",
             "author": "ESENTL LASERHYDE",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-hwtVOBUCGxw.jpg",
+            "subtitle": "XRF GEN1 · FULL REVIEW",
+            "content": "<p>He tried to find flaws in the XRF</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Louisiana Hobby Guy",
             "video_tags": "06 / 06"
           }
         }
@@ -818,7 +818,7 @@
         "title_phone_size": 20,
         "text_row": "left",
         "text_row_phone": "left",
-        "description": "<p>Hands-on reviews and speed tests. Each card names the machine in the video.</p>",
+        "description": "<p>An owner's story, hands-on reviews and a speed test. Each card names the machine in the video.</p>",
         "descr_size": 16,
         "descr_phone_size": 14,
         "text_links": "",

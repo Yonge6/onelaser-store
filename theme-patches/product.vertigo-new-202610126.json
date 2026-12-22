@@ -637,6 +637,19 @@
         "video_1": {
           "type": "Slide-introduction-imgs",
           "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=CwMCGw1aPTA",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-CwMCGw1aPTA.jpg",
+            "subtitle": "VERTIGO · TRADE SHOW",
+            "content": "<p>Makers try VertiGo at a trade show</p>",
+            "head_title": "",
+            "description": "",
+            "author": "LensDigital",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=G9fXsZAbUXs",
             "video_imgs": "shopify://shop_images/OneLaser-machine-video-G9fXsZAbUXs.jpg",
             "subtitle": "VERTIGO · REVIEW",
@@ -644,10 +657,10 @@
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "01 / 06"
+            "video_tags": "02 / 06"
           }
         },
-        "video_2": {
+        "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=wlpuuP4DtHU",
@@ -657,10 +670,10 @@
             "head_title": "",
             "description": "",
             "author": "LensDigital",
-            "video_tags": "02 / 06"
+            "video_tags": "03 / 06"
           }
         },
-        "video_3": {
+        "video_4": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=tyvjqkY0ZF8",
@@ -670,29 +683,16 @@
             "head_title": "",
             "description": "",
             "author": "LensDigital",
-            "video_tags": "03 / 06"
-          }
-        },
-        "video_4": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=j4eXCvOsSkg",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-j4eXCvOsSkg.jpg",
-            "subtitle": "VERTIGO · GLASS",
-            "content": "<p>Engraving glass on VertiGo</p>",
-            "head_title": "",
-            "description": "",
-            "author": "LensDigital",
             "video_tags": "04 / 06"
           }
         },
         "video_5": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=CwMCGw1aPTA",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-CwMCGw1aPTA.jpg",
-            "subtitle": "VERTIGO · TRADE SHOW",
-            "content": "<p>Makers try VertiGo at a trade show</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=j4eXCvOsSkg",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-j4eXCvOsSkg.jpg",
+            "subtitle": "VERTIGO · GLASS",
+            "content": "<p>Engraving glass on VertiGo</p>",
             "head_title": "",
             "description": "",
             "author": "LensDigital",
@@ -732,7 +732,7 @@
         "title_phone_size": 20,
         "text_row": "left",
         "text_row_phone": "left",
-        "description": "<p>Reviews, a batch test, full wraps and glass.</p>",
+        "description": "<p>A trade show visit, a review, a batch test, full wraps and glass.</p>",
         "descr_size": 16,
         "descr_phone_size": 14,
         "text_links": "",

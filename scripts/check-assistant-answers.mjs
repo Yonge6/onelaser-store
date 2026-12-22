@@ -3,7 +3,7 @@
    - promises 30-day returns for software or training, which the Refund Policy makes final sale, or calls a machine final sale.
    - offers PVC or vinyl as something to cut, or does not understand an everyday question (order, sample, visit, hello).
    Refurbished machines have their own check (check-refurb.mjs). Run by npm run theme. */
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -74,5 +74,43 @@ for (const q of ["Which laser for bare steel signs?", "best machine for bare met
 for (const q of ["Which laser for bare steel signs and acrylic?", "which laser for wood signs and bare steel tags", "Which laser for bare steel signs and anodized aluminum?"]) { const a = ask(q); if (!NOTE.test(a.text) || !a.cards) bad.push(`"${q}": the note, and a pick for the other material ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
 { const a = ask("Which laser for steel signs?"); if (/wood/.test(a.text)) bad.push("steel signs: a steel sign is not wood"); }
 says(/does not cut them/, [["Can it cut glass?"], ["Can it cut glass?", XRF], ["can I cut slate and tile"], ["Which laser cuts glass?"], ["Can it cut glass and wood?"]]); not(/does not cut them/, [["Can it engrave glass?"], ["Can it cut wood?"], ["Does a glass tube cut faster?"]]);
+/* gpt-review 12-21, third round (blocked): a machine or part named in the question decides, however it is worded, whatever page it is asked on. */
+not(/Hybrid|130 ?W/i, [["Can the Hydra 7 cut wood?"], ["Can the Hydra 7 cut wood?", XRF]]); says(/\S/, [["Can the Hydra 7 cut wood?"]]);
+says(/does not cut flat sheets/, [["Can the VertiGo cut 3 mm wood?", XRF], ["Can the VertiGo cut 1/8 inch acrylic?", XRF], ["Can the VertiGo cut 3 mm wood?"]]);
+for (const q of ["Which laser for steel that is not coated?", "Which machine should I buy to engrave non-coated stainless steel tags?", "best laser for steel without a coating", "recommend a laser for noncoated aluminum", "which machine for steel that isn't coated"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards) bad.push(`"${q}": bare metal, the note and no machine ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+says(/^No\. Never cut or engrave PVC/, [["Help me choose a laser for cutting PVC"], ["Help me choose a laser for cutting PVC", XRF], ["Which laser fits me for PVC?"]]);
+says(/don't|book|talk|specialist|person|demo|return/i, [["Can I return my order in person?", LB]]); not(/demo host/i, [["Can I return my order in person?"], ["Can I return my order in person?", LB], ["Can I exchange it in person?", XRF]]);
+says(/^Wood, acrylic, leather/, [["What materials can it engrave or cut?"], ["What materials can it engrave or cut?", XRF], ["What materials can it engrave or cut?", LB]]);
+for (const q of ["online machine guidance", "remote machine guidance", "guidance sessions"]) says(/can't be returned/, [[`Can I get a refund for ${q}?`], [`Can I get a refund for ${q}?`, XRF]]);
+/* every product of the catalog, by its own name: a thing that is shipped can be returned from the software's page too, and is shipped */
+const GOODS = Object.values(byHandle).filter((p) => p.kind !== "machine" && !/software|license|training|guidance|installation|service|gift card|warranty/i.test(`${p.name} ${p.handle}`));
+if (GOODS.length < 20) bad.push(`only ${GOODS.length} accessories and materials found in the catalog: the names are not read any more`);
+for (const p of [...GOODS.map((x) => x.name.replace(/[™®]/g, "")), "air assist", "auto feeder", "rotary", "chiller", "riser base"]) not(/can't be returned|aren't shipped/, [[`Can I return my ${p}?`, LB], [`When will the ${p} ship?`, LB]]);
+/* the chat's own buttons lead to an answer, and its links to pages there are (in the preview: the redesign's, or the store's full address) */
+const SORRY = /I didn't catch that/;
+const todo = [];
+for (const q of ["What materials can it engrave or cut?", "Shipping and returns", "Which laser fits me?", "Can I pay monthly?", "Talk to a person", "Can I cut PVC?", "Where is my order?", "Can I see one in person?", "Can I get a sample?", "hello", "Can I return this?", "What do owners say?", "Is it on sale?"]) todo.push(q);
+for (const h of [null, XRF, LB, "vertigo-vertical-laser-engraver"]) { // on each page: what is offered there is asked there
+  const list = [...todo], seen = new Set(list);
+  for (let i = 0; i < list.length && i < 200; i += 1) {
+    const a = reply(normalize(list[i]), h ? byHandle[h] : null) || {};
+    if (SORRY.test(flat(a.text))) bad.push(`the chat offers "${list[i]}" (${h || "no product page"}) and then does not understand it`);
+    for (const n of a.next || []) if (typeof n === "string" && !seen.has(n)) { seen.add(n); list.push(n); }
+  }
+}
+if (!/\(PVC\.test\(s\) \|\| START\.test\(s\)\) return reply\(raw, null\)/.test(readFileSync("src/components/Assistant.jsx", "utf8")) || /START\.test[^\n]*startFinder|ask\([^)]*\) \{[^}]*help me choose/i.test(readFileSync("src/components/Assistant.jsx", "utf8"))) bad.push("Assistant.jsx: every message goes through reply(), also on the Knowledge Base; no shortcut in ask() or guideReply() before the PVC warning");
+{ // the same answers in the preview, where only the redesign's own pages exist
+  const pre = join(mkdtempSync(join(tmpdir(), "os26-answers-")), "preview.mjs");
+  await build({ stdin: { contents: 'export { reply, normalize } from "./src/components/Assistant.jsx";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: pre, jsx: "automatic", logLevel: "error",
+    define: { "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" }, banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
+  const p = await import(pathToFileURL(pre).href); rmSync(dirname(pre), { recursive: true, force: true });
+  const app = readFileSync("src/App.jsx", "utf8");
+  for (const q of todo) for (const [, to] of (p.reply(p.normalize(q), null) || {}).links || []) {
+    if (!/^\//.test(to)) continue;
+    const parts = to.split(/[?#]/)[0].split("/").filter(Boolean);
+    if (parts.length && !app.includes(`"/${parts.join("/")}"`) && !app.includes(`"${parts.join("/")}"`) && !app.includes(`"${parts[parts.length - 1]}"`) && !app.includes(`"${parts[0]}"`)) bad.push(`"${q}": its link ${to} is no page of the preview: use store("${to}")`);
+    if (/^\/(account|pages\/(sample-testing|find-demo-host))/.test(to)) bad.push(`"${q}": ${to} falls back to the home page in the preview: use store("${to}")`);
+  }
+}
 if (bad.length) { console.error(`assistant answers: ${bad.length} problem(s)\n  - ${bad.join("\n  - ")}\nFix in src/components/Assistant.jsx (BARE, NAKED, finalSale, PVC, ORDER, SAMPLE, VISIT…).`); process.exit(1); }
 console.log("assistant answers: bare metal and final sale are right, and everyday questions get their answer");

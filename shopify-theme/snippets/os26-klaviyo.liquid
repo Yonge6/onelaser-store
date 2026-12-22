@@ -1,0 +1,60 @@
+{% doc %}
+  The coupon popup (Klaviyo, "Sign Up to Get $50 Off") in the look of our own popups (the user, 12-21: "优化下，统一设计标准"):
+  white card with 24px corners, a sheet from the bottom on phones, the grey round close button, our fields, letters and
+  button. Only the look: its picture, words, fields and what it sends stay what the team sets in Klaviyo, and the picture
+  is never cropped, whatever its shape. Forms inside a page (blog sign-up) are left alone. Rendered by layout/os26.liquid
+  and snippets/os26-chrome.liquid. Kept by scripts/check-popups.mjs.
+{% enddoc %}
+<style>
+  /* The tab "Get $50 Code" lies over everything: it waits while a panel or popup of ours is open */
+  html:has(.ai-panel,#os26-layer [aria-modal="true"],.cd,.os26-sheet[open]) :is([class*="kl-teaser"],[class*="kl-teaser"] *){visibility:hidden!important}
+  [role="dialog"]:has(>div>[data-testid="POPUP"]){background:rgba(17,17,20,.5)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  [data-testid="modal-form-container"]{margin:24px!important;border-radius:24px!important;box-shadow:0 32px 96px -24px rgba(0,0,0,.45)!important}
+  [data-testid="modal-form-container"] form.klaviyo-form{align-items:center!important;gap:32px!important;box-sizing:border-box!important;padding:16px 32px 16px 16px!important;border-radius:24px!important;background:#fff!important;font-family:Poppins,system-ui,sans-serif!important}
+  /* the picture: whole, in its own shape */
+  [data-testid="modal-form-container"] form.klaviyo-form>div{margin:0!important;padding:0!important;min-height:0!important;border-radius:0!important}
+  [data-testid="modal-form-container"] form.klaviyo-form>div:has(>div>img){flex:none!important;width:384px!important;min-width:0!important;overflow:visible!important}
+  [data-testid="modal-form-container"] form.klaviyo-form>div:has(>div>img)>div{height:auto!important}
+  [data-testid="modal-form-container"] form.klaviyo-form>div:has(>div>img) img{display:block;width:100%!important;height:auto!important;border-radius:16px}
+  /* words */
+  [data-testid="modal-form-container"] form.klaviyo-form [data-testid="form-component"]{padding:0!important}
+  [data-testid="modal-form-container"] form.klaviyo-form [data-testid="form-row"]+[data-testid="form-row"]{margin-top:12px!important}
+  [data-testid="modal-form-container"] form.klaviyo-form :is(h1,h2,h3,h4,p,span,strong,a,label,li){font-family:inherit!important;letter-spacing:0!important}
+  [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-form-richtext :is(p,p *){color:#4b4b52!important;font-size:16px!important;line-height:24px!important}
+  [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-form-richtext :is(h1,h2,h3,h1 *,h2 *,h3 *){color:#1d1d1f!important;font-size:32px!important;line-height:40px!important;font-weight:700!important}
+  [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-form-richtext :is(h1,h2,h3){margin:0!important;padding-right:40px!important}
+  [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-disclosure :is(p,p *){color:#6e6e73!important;font-size:12px!important;line-height:16px!important}
+  [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-disclosure p{margin:0!important}
+  [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-disclosure a,[data-testid="modal-form-container"] form.klaviyo-form .klaviyo-disclosure a *{color:#1d1d1f!important;text-decoration:underline!important}
+  /* fields: the ones of our booking and contact forms */
+  [data-testid="modal-form-container"] form.klaviyo-form :is(.klaviyo-textinput,.klaviyo-emailinput)>input,[data-testid="modal-form-container"] form.klaviyo-form .klaviyo-phoneinput>div:has(>input){box-sizing:border-box!important;width:100%!important;height:48px!important;border:1px solid #d2d5d9!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important}
+  [data-testid="modal-form-container"] form.klaviyo-form :is(.klaviyo-textinput,.klaviyo-emailinput)>input{padding:0 14px!important}
+  [data-testid="modal-form-container"] form.klaviyo-form input:not([type=submit]){font-family:Poppins,system-ui,sans-serif!important;font-size:16px!important;font-weight:400!important;letter-spacing:0!important;color:#1d1d1f!important}
+  [data-testid="modal-form-container"] form.klaviyo-form input::placeholder{color:#6e6e73!important;font:400 16px/24px Poppins,system-ui,sans-serif!important;letter-spacing:0!important;opacity:1}
+  [data-testid="modal-form-container"] form.klaviyo-form :is(.klaviyo-textinput,.klaviyo-emailinput)>input:focus,[data-testid="modal-form-container"] form.klaviyo-form .klaviyo-phoneinput>div:has(>input:focus){border-color:#1d1d1f!important;box-shadow:0 0 0 3px rgba(29,29,31,.08)!important;outline:0!important}
+  [data-testid="modal-form-container"] form.klaviyo-form [aria-invalid="true"]{border-color:#e7310e!important}
+  /* the one button */
+  [data-testid="modal-form-container"] form.klaviyo-form button.klaviyo-form-button{height:48px!important;margin:4px 0 0!important;border-radius:999px!important;background:#e7310e!important;color:#fff!important;font:600 16px/24px Poppins,system-ui,sans-serif!important;letter-spacing:0!important;transition:background-color .2s!important}
+  [data-testid="modal-form-container"] form.klaviyo-form button.klaviyo-form-button:hover{background:#c9290b!important}
+  [data-testid="modal-form-container"] form.klaviyo-form button.klaviyo-form-button:focus-visible{outline:2px solid #1d1d1f!important;outline-offset:2px!important}
+  /* close: a 40px grey circle with a thin cross that turns under the mouse */
+  [data-testid="modal-form-container"]>button.klaviyo-close-form{display:block!important;box-sizing:border-box!important;top:12px!important;right:12px!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#f3f3f5!important;transform:none!important;transition:background-color .2s!important}
+  [data-testid="modal-form-container"]>button.klaviyo-close-form svg{display:none!important}
+  [data-testid="modal-form-container"]>button.klaviyo-close-form::before{content:"";position:absolute;inset:11px;background:#3c3c43;-webkit-mask:var(--os26-kx) center/contain no-repeat;mask:var(--os26-kx) center/contain no-repeat;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  [data-testid="modal-form-container"]>button.klaviyo-close-form:hover{background:#e6e6ea!important}
+  [data-testid="modal-form-container"]>button.klaviyo-close-form:focus-visible{outline:2px solid #1d1d1f!important;outline-offset:2px!important}
+  :root{--os26-kx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){[data-testid="modal-form-container"]>button.klaviyo-close-form:hover::before{transform:rotate(90deg)}}
+  /* phones: Klaviyo shrinks the whole desktop card to the screen's width (letters of 6px). Ours is a sheet from the bottom in
+     its real size, without the picture: the form fits one screen, and the page behind shows the same sale */
+  @media (max-width:749px){
+    [role="dialog"]:has(>div>[data-testid="POPUP"]){align-items:flex-end!important}
+    [role="dialog"]>div:has(>[data-testid="POPUP"]){align-self:flex-end!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;transform:none!important}
+    [data-testid="POPUP"]>div{margin:0!important}
+    [data-testid="modal-form-container"]{margin:0!important;border-radius:20px 20px 0 0!important}
+    [data-testid="modal-form-container"] form.klaviyo-form{width:100%!important;min-width:0!important;max-height:92dvh!important;overflow-y:auto!important;overscroll-behavior:contain;padding:24px 18px calc(20px + env(safe-area-inset-bottom))!important;border-radius:20px 20px 0 0!important}
+    [data-testid="modal-form-container"] form.klaviyo-form>div:has(>div>img){display:none!important}
+    [data-testid="modal-form-container"] form.klaviyo-form>div{width:100%!important;min-width:0!important}
+    [data-testid="modal-form-container"] form.klaviyo-form .klaviyo-form-richtext :is(h1,h2,h3,h1 *,h2 *,h3 *){font-size:24px!important;line-height:32px!important}
+  }
+</style>

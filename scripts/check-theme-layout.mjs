@@ -83,6 +83,7 @@ if (missing.length || stale.length) {
   const need = ['<div id="os26-header">', '<div id="os26-footer">', '<div id="os26-layer">', 'id="cart-icon-bubble"', "{% render 'os26-seo' %}", "{% render 'os26-data' %}",
     "'os26-chrome.css'", "'os26-app.js'", "render 'os26-pre-header', home: false", "render 'os26-pre-footer'",
     "html body a.return_top.return_top{display:none!important}", // the old layout's back-to-top button; the new menu has its own (two showed, 12-12; again on the Christmas page, 12-21)
+    "{% render 'os26-klaviyo' %}", // the coupon popup's look, and its tab waiting behind our panels (12-21)
     "html .sticky-tab-nav{z-index:39}"]; // the machine pages' 01-07 bar sat over the menu's dropdowns and closed them (12-12)
   const gone = need.filter((x) => !chrome.includes(x));
   if (chrome.includes("'os26-style.css'")) gone.push("(must not load 'os26-style.css': that stylesheet is not tied to our places and restyles the old page)");

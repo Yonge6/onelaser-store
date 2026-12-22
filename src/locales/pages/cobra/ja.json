@@ -297,7 +297,7 @@
  "Power": "電源",
  "{0}V at {1} Hz, {2} A, {3}W.": "{0}V、{1} Hz、{2} A、{3}W。",
  "See Cobra put to the test.": "Cobraの実機テストを見る",
- "A long-time laser user's review, the product tour and a patch test. All three show the Cobra {0}.": "レーザー加工歴の長いユーザーのレビュー、製品紹介、パッチ加工テストの3本ともCobra {0}を使用しています。",
+ "A patch test, the product tour and a long-time laser user's review. All three show the Cobra {0}.": "パッチ加工テスト、製品紹介、レーザー加工歴の長いユーザーのレビューの3本ともCobra {0}を使用しています。",
  "COBRA {0} · REVIEW": "COBRA {0} · レビュー",
  "Why he chose the Cobra after {0} years": "{0}年を経て彼がCobraを選んだ理由",
  "OneLaser": "OneLaser",

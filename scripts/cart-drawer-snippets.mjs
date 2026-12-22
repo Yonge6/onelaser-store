@@ -38,14 +38,13 @@ export function cartSnippets(drawer, machines) {
   const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'`).join("\n");
 
   /* An accessory sold in versions for different machines: the version for the machine in the cart, by its name, never
-     simply the first one in stock. With machines of two kinds in the cart it is left out (the visitor picks on its page):
+     simply the first one in stock; it is named whenever there are several. With machines of two kinds in the cart it is left out (the visitor picks on its page):
      every machine in the cart counts, also one next to which this accessory is not offered (PiBurn OMNI next to an XRF).
      The kinds are the families; a version list by machine (VERSION_FOR) must give one version per family. */
   const KEYS = { xrf: ["x"], cobra: ["cobra"], hydra: ["hg2rf", "hg2hy", "hg1"], hydra7: ["hg2rf"], vertigo: [] };
   const versionOf = (h, fam) => [...new Set((KEYS[fam] || Object.keys(VERSION_FOR[h])).map((k) => VERSION_FOR[h][k]?.[0]).filter(Boolean))];
   const versions = Object.keys(VERSION_FOR).filter((h) => Object.values(lists).flat().includes(h)).flatMap((h) => {
     const offered = (fam) => lists[fam].includes(h);
-    if (!Object.keys(byFamily).some((fam) => offered(fam) && versionOf(h, fam).length)) return []; // every version fits the machines it is offered next to
     const by = Object.keys(byFamily).map((fam) => {
       const v = versionOf(h, fam);
       if (offered(fam) && v.length > 1) throw new Error(`theme build: "${h}" is offered next to a machine of the family "${fam}", but VERSION_FOR (src/data/supplies.js) names more than one version for it.`);
@@ -105,7 +104,7 @@ ${versions}
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
       <li class="os26-cd-pair">
         <a class="os26-cd-pair-img" href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
-        <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% if os26_version != '' %} ({{ os26_version }}){% endif %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% unless p.has_only_default_variant %} ({{ v.title | escape }}){% endunless %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
         <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>
         {%- else -%}

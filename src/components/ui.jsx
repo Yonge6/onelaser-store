@@ -121,12 +121,12 @@ export function Price({ product, variant, from = false }) {
   );
 }
 
-export function QtyStepper({ value, onChange, min = 0 }) {
+export function QtyStepper({ value, onChange, min = 0, disabled = false }) {
   return (
     <span className="qty">
-      <button type="button" aria-label={t("Decrease quantity")} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
+      <button type="button" aria-label={t("Decrease quantity")} disabled={disabled || value <= min} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
       <span aria-live="polite">{value}</span>
-      <button type="button" aria-label={t("Increase quantity")} onClick={() => onChange(value + 1)}>+</button>
+      <button type="button" aria-label={t("Increase quantity")} disabled={disabled} onClick={() => onChange(value + 1)}>+</button>
     </span>
   );
 }

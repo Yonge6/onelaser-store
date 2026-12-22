@@ -550,14 +550,14 @@
         "card_13": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/xseries_65db.jpg",
             "title": "Easy to share a room with",
             "group": "Safety and reliability",
             "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
             "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
             "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "image_asset": "os26-xrf-quiet.webp",
             "sections": "",
-            "items": "xseries_65db.jpg | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
           }
         },
         "card_14": {
@@ -568,9 +568,9 @@
             "text": "No beam to align at home, and electronics kept away from the smoke.",
             "lead": "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
             "facts": "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning",
-            "image_asset": "os26-xrf-counter.webp",
+            "image_asset": "os26-xrf-steady.webp",
             "sections": "",
-            "items": "os26-xrf-counter.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
+            "items": "os26-xrf-steady.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
           }
         },
         "card_15": {

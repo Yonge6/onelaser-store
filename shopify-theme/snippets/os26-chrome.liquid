@@ -37,6 +37,7 @@
       body.xmas26 .shopify-section:has(> .snav){top:64px}
       @media (max-width:860px){body.xmas26 .shopify-section:has(> .snav){top:49px}}
     </style>
+    {% render 'os26-klaviyo' %}
     {%- comment -%} Policies and terms (src/shopify/doc.css, snippets/ol-shipping-policy.liquid) {%- endcomment -%}
     {%- if request.page_type == 'policy' or request.path contains '/policies/' or request.path contains '/pages/warranty-policy' or request.path contains '/pages/policies' or os26_doc_pages contains page.handle -%}
       {{ 'os26-doc.css' | asset_url | stylesheet_tag }}

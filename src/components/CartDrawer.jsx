@@ -34,9 +34,12 @@ export default function CartDrawer() {
     const on = async (e) => {
       if (dialogOpen() && !box.current) return;
       if (SHOP) {
+        const mine = (turn.current += 1); // newer than any reading still on its way
         const c = e.detail?.cart?.items ? e.detail.cart : await fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (mine !== turn.current) { setOpen(true); return; } // a newer reading fills the list
+        setReading(false);
+        setStale(!c); // could not be read: the list may be old, the drawer says so
         if (!c) return;
-        turn.current += 1; setStale(false); setReading(false); // newer than any reading still on its way
         setCart({ ...fromStore(c), raw: c });
         setShip({ of: c });
         settleNotes(c).then((n) => n.changed && setCart((now) => (now?.raw === c ? { ...fromStore(n.cart), raw: c } : now))); // more than in stock: the line says how many wait

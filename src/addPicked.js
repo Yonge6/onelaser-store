@@ -3,23 +3,38 @@
    again after a failure sends only the rest. Kept apart from the page so scripts/check-shop-cart.mjs can run it. */
 
 /** The list without "n" packs of an option that is now in the cart (all of it when n is not given). */
-export const less = (list, id, n) => {
+const less = (list, id, n) => {
   const left = { ...list };
   if (n && left[id] > n) left[id] -= n; else delete left[id];
   return left;
 };
 
-/** Adds everything on the list. now(): the list as it is this moment (an option whose earlier add had no answer can turn
-    up in the cart, and leave the list, while others are being added); took(id): it is in the cart, or there is no more of
-    it. Only the last add opens the cart ("more" false), so Checkout is not offered with half of them in.
-    Resolves true when nothing is left to add. */
-export async function addPicked({ now, took, add, gone }) {
-  const ids = Object.keys(now());
-  for (const [i, id] of ids.entries()) {
-    if (!now()[id]) continue;
-    const ok = await add(id, now()[id], ids.slice(i + 1).some((x) => now()[x]));
-    if (ok || gone(id)) took(id); // refused for lack of stock: what there was is in the cart, no more of it to wait for
-    if (!ok) return false; // the rest stays on the list
-  }
-  return true;
+/** The list and the only ways to change it. show: draws it. While it is being added the visitor's changes are not taken
+    (edit does nothing): emptying it halfway once made the rest look added, and Buy Now went to checkout with one colour. */
+export function pickList(show = () => {}) {
+  let list = {}, sending = false;
+  const set = (l) => { list = l; show(l); };
+  return {
+    now: () => list,
+    edit: (f) => { if (!sending) set(typeof f === "function" ? f(list) : f); },
+    /** An option turned up in the cart by itself (its earlier add had no answer): off the list. Is there still something on it? */
+    arrived: (id, n) => { if (list[id]) set(less(list, id, n)); return Object.keys(list).length > 0; },
+    /** Adds everything on the list. add(id, packs, more): true once it is in the cart; gone(id): there is no more of it.
+        Only the last add opens the cart ("more" false), so Checkout is not offered with half of them in.
+        Resolves true when everything that was on the list at the press is in the cart. */
+    async send({ add, gone }) {
+      if (sending) return false;
+      sending = true;
+      try {
+        const ids = Object.keys(list);
+        for (const [i, id] of ids.entries()) {
+          if (!list[id]) continue; // it arrived by itself meanwhile
+          const ok = await add(id, list[id], ids.slice(i + 1).some((x) => list[x]));
+          if (ok || gone(id)) set(less(list, id)); // refused for lack of stock: what there was is in the cart, no more of it to wait for
+          if (!ok) return false; // the rest stays on the list
+        }
+        return ids.length > 0;
+      } finally { sending = false; }
+    },
+  };
 }

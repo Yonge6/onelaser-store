@@ -297,7 +297,7 @@
  "Power": "供电",
  "{0}V at {1} Hz, {2} A, {3}W.": "{0}V，{1} Hz，{2} A，{3}W。",
  "See Cobra put to the test.": "看 Cobra 接受实测。",
- "A long-time laser user's review, the product tour and a patch test. All three show the Cobra {0}.": "资深激光机用户评测、产品导览和皮标测试，三段视频展示的都是 Cobra {0}。",
+ "A patch test, the product tour and a long-time laser user's review. All three show the Cobra {0}.": "皮标测试、产品导览和资深激光机用户评测，三段视频展示的都是 Cobra {0}。",
  "COBRA {0} · REVIEW": "COBRA {0} · 评测",
  "Why he chose the Cobra after {0} years": "{0} 年后，他为什么选择 Cobra",
  "OneLaser": "OneLaser",

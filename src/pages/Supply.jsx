@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { byHandle, go, img, monthlyText } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { addPicked, less } from "../addPicked.js";
+import { pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
 import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
@@ -101,13 +101,9 @@ function Material({ product }) {
   const [qty, setQty] = useState(1);
   const [many, setMany] = useState(false);
   const [picks, showPicks] = useState({}); // option id → packs, while several colours are being picked
-  /* The same list as it is this very moment: a colour whose add got no answer can turn up in the cart while the others are being added. */
-  const now = useRef({});
-  const setPicks = (f) => { now.current = typeof f === "function" ? f(now.current) : f; showPicks(now.current); };
-  useEffect(() => onArrival?.((k, n) => {
-    if (now.current[k]) setPicks((p) => less(p, k, n));
-    return Object.keys(now.current).length > 0; // colours still to be added: the cart is not opened yet
-  }), [onArrival]);
+  const keep = useRef(null); // the same list as it is this very moment (src/addPicked.js)
+  const picked = (keep.current ||= pickList(showPicks));
+  useEffect(() => onArrival?.(picked.arrived), [onArrival]); // colours still to be added: the cart is not opened yet
   const [group, setGroup] = useState("");
   const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -117,19 +113,20 @@ function Material({ product }) {
 
   const choose = (v) => {
     setId(v.id); setAt(0);
-    if (many && v.available) setPicks((p) => { const n = { ...p }; if (n[v.id]) delete n[v.id]; else n[v.id] = 1; return n; });
+    if (many && v.available) picked.edit((p) => { const n = { ...p }; if (n[v.id]) delete n[v.id]; else n[v.id] = 1; return n; });
     if (SHOP) { const u = new URL(window.location.href); u.searchParams.set("variant", v.id); window.history.replaceState(window.history.state, "", u); }
   };
-  const several = () => { setMany(!many); setPicks(!many && variant.available ? { [id]: qty } : {}); };
+  const several = () => { setMany(!many); picked.edit(!many && variant.available ? { [id]: qty } : {}); };
   const chosen = many ? Object.entries(picks).map(([k, n]) => [product.variants.find((v) => v.id === k), n]) : [[variant, qty]];
   const packs = chosen.reduce((s, [, n]) => s + n, 0);
+  const packsText = packs === 1 ? t("1 pack") : tf("{n} packs", { n: packs });
   const total = chosen.reduce((s, [v, n]) => s + v.price * n, 0);
   const ready = packs > 0 && chosen.every(([v]) => v.available) && !busy;
 
   const commit = async (thenCheckout) => {
     setBusy(true);
     let all;
-    if (many) all = await addPicked({ now: () => now.current, took: (k) => setPicks((p) => less(p, k)), add: (k, n, more) => add(product.handle, k, n, more), gone });
+    if (many) all = await picked.send({ add: (k, n, more) => add(product.handle, k, n, more), gone });
     else { all = !!(await add(product.handle, variant.id, qty)); if (all || gone(variant.id)) setQty(1); } // not added: the number the visitor chose stays
     setBusy(false);
     if (all && thenCheckout === true) go("/checkout");
@@ -165,22 +162,22 @@ function Material({ product }) {
             <div className="su-types">{family4.map((h) => <Link key={h} to={pageOf(h)} className={h === product.handle ? "on" : ""} aria-current={h === product.handle ? "page" : undefined}>{t(MATERIALS[h].short)}</Link>)}</div>
           </>}
 
-          <div className="ip-label su-color"><span>{t("Color")}: <b>{variant.title}</b>{!variant.available && <i> ({t("Sold Out")})</i>}</span><button type="button" aria-pressed={many} onClick={several}>{many ? t("Just one color") : t("Mix colors")}</button></div>
+          <div className="ip-label su-color"><span>{t("Color")}: <b>{variant.title}</b>{!variant.available && <i> ({t("Sold Out")})</i>}</span><button type="button" aria-pressed={many} disabled={busy} onClick={several}>{many ? t("Just one color") : t("Mix colors")}</button></div>
           {groups.length > 2 && list.length > 10 && <div className="su-fams">
             {[["", tf("All {n}", { n: list.length })], ...groups.map(([k, l]) => [k, t(l)])].map(([k, l]) => <button key={k} type="button" aria-pressed={group === k} onClick={() => setGroup(k)}>{l}</button>)}
           </div>}
           <div className="su-swatches">
             {list.filter((v) => !group || family(v.title, colors[v.id]) === group).map((v) => {
               const on = many ? !!picks[v.id] : v.id === id;
-              return <button key={v.id} type="button" title={v.title} aria-label={v.available ? v.title : `${v.title} (${t("Sold Out")})`} aria-pressed={on} className={v.available ? "" : "out"} style={{ background: colors[v.id] }} onClick={() => choose(v)}><img src={swatch(pictureOf(v), m.group, 160)} alt="" loading="lazy" />{on && <Icon name="check" size={18} />}</button>;
+              return <button key={v.id} type="button" title={v.title} aria-label={v.available ? v.title : `${v.title} (${t("Sold Out")})`} aria-pressed={on} className={v.available ? "" : "out"} style={{ background: colors[v.id] }} disabled={busy} onClick={() => choose(v)}><img src={swatch(pictureOf(v), m.group, 160)} alt="" loading="lazy" />{on && <Icon name="check" size={18} />}</button>;
             })}
           </div>
 
           {many
-            ? packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} onChange={(q) => setPicks((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>
-            : <div className="su-qty"><span>{t("Packs")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>}
+            ? packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} disabled={busy} onChange={(q) => picked.edit((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>
+            : <div className="su-qty"><span>{t("Packs")}</span><QtyStepper value={qty} min={1} disabled={busy} onChange={setQty} /></div>}
 
-          {(many || qty > 1) && packs > 0 && <p className="su-total"><span>{tf("{n} packs", { n: packs })}</span><b>{usd(total)}</b></p>}
+          {(many || qty > 1) && packs > 0 && <p className="su-total"><span>{packsText}</span><b>{usd(total)}</b></p>}
           <div className="su-add" ref={btn}>{button}</div>
           {m.group === "acrylic" && <div className="su-free">
             <p>{more > 0 ? (more === 1 ? t("Add 1 more pack and it all ships free.") : tf("Add {n} more packs and it all ships free.", { n: more })) : t("Your acrylic ships free.")}</p>
@@ -213,7 +210,7 @@ function Material({ product }) {
           </section>
         </More>
       </div>
-      <Bar watch={btn} name={m.name} line={many ? tf("{n} packs", { n: packs }) : variant.title} button={button} />
+      <Bar watch={btn} name={m.name} line={many ? packsText : variant.title} button={button} />
     </div>
   );
 }

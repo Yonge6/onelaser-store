@@ -56,6 +56,10 @@
           if os26_fams contains ',hydra,'
             assign os26_names = os26_names | append: '|Hydra/Cobra Series'
           endif
+        when '2-inch-focal-lens-laser-engraver'
+          if os26_fams contains ',xrf,'
+            assign os26_names = os26_names | append: '|2" for X Series & Hydra Series'
+          endif
         endcase
         if os26_names != ''
           assign os26_all = os26_names | remove_first: '|' | split: '|' | uniq
@@ -73,7 +77,7 @@
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
       <li class="os26-cd-pair">
         <a class="os26-cd-pair-img" href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
-        <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% if os26_version != '' %} ({{ os26_version }}){% endif %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% unless p.has_only_default_variant %} ({{ v.title | escape }}){% endunless %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
         <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>
         {%- else -%}

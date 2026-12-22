@@ -8,6 +8,8 @@
 .os26-pdp .product__info-container > * { order: 60; margin: 0; max-width: none; }
 .os26-pdp .product__info-container > .product__title { order: 1; margin: 0; }
 .os26-pdp .product__info-container > [id*="judge_me_reviews"] { order: 2; }
+/* where the stars follow the four points (XRF), they keep the distance of a line of their own; an empty row takes none */
+.os26-pdp .product__info-container > .feature-description-wrapper ~ [id*="judge_me_reviews"]:has(.jdgm-prev-badge__stars) { margin-top: 16px; }
 .os26-pdp .product__info-container > [id^="price-"] { order: 3; margin-top: 20px; }
 .os26-pdp .product__info-container > .ol-options { order: 4; margin-top: 0; }
 .os26-pdp .product__info-container > .feature-description-wrapper { order: 2; margin-top: 16px; }

@@ -142,11 +142,18 @@ const WORDS = [
 export const normalize = (q) => WORDS.reduce((s, [re, w]) => (re.test(s) ? `${s}${w}` : s), q);
 const has = (s, words) => words.some((w) => s.includes(w));
 /* Metal with nothing on it: a CO₂ laser does not mark it, so no machine is offered for it. A coating that is named
-   ("powder-coated steel", "anodized titanium") is the case the machines do handle. */
+   ("powder-coated steel", "anodized titanium") is the case the machines do handle. Metal with nothing said about it gets
+   the note and, for the coated kind, a pick (pickReply): an unusual way of saying "uncoated" can then never lead to a
+   machine without the note. */
 const BARE = /\b(bare|raw|uncoated|unpainted|not coated|un-?anodized)\b[^.?!]{0,24}\b(metals?|steel|stainless|alumini?um|brass|copper|titanium)\b|\b(metals?|steel|stainless|alumini?um|brass|copper|titanium)\b[^.?!]{0,30}\b(no|without)( any| a)?( marking| laser)? (spray|coating|paint)|裸(露)?(的)?(金属|钢|铝|不锈钢)|(无|没有|未)涂层|metal (desnudo|sin recubrimiento)|métal (nu|brut|non revêtu)|(blanke[nsmr]?|unbeschichtete[nsmr]?) (metall|stahl|edelstahl)|(無塗装|未塗装|コーティングなし).{0,4}(金属|鋼|ステンレス|アルミ)|素地の金属/gi;
+const UNCOATED = /\b(?:un|non)[- ]?(?:coat|paint|anodi|finish|treat|plat|lacquer)\w*|\b(?:not|never|no|without|nothing|isn['’]?t|aren['’]?t|wasn['’]?t|hasn['’]?t|haven['’]?t|don['’]?t|doesn['’]?t)\b[^.?!,;]{0,24}\b(?:coat|paint|anodi|spray|finish|treat|plat|lacquer)\w*/gi;
+const METAL = /\b(?:metals?|metallic|steel|stainless|alumini?um|iron|acero|aluminio|acier|métal\w*|metall\w*|(?:edel)?stahl\w*)\b|金属|钢|铝|鋼|ステンレス|アルミ/gi;
 const NAKED = /\b(brass|copper|titanium)\b/gi; // sold uncoated unless the question says otherwise
-const COATED = /(?<!un|non-|not )coated|anodi[sz]ed|(?<!un)painted/; // "uncoated" is the opposite
-const bareMetal = (s) => (BARE.lastIndex = 0, BARE.test(s)) ? BARE : (NAKED.lastIndex = 0, NAKED.test(s)) && !COATED.test(s) ? NAKED : null;
+const COATED = /coated|anodi[sz]ed|painted|lacquered|plated/; // read after UNCOATED is taken out
+const without = (s, ...res) => res.reduce((x, re) => x.replace(re, " "), s);
+const isCoated = (s) => COATED.test(without(s, UNCOATED));
+const says = (re, s) => { re.lastIndex = 0; const y = re.test(s); re.lastIndex = 0; return y; };
+const isBare = (s) => says(BARE, s) || (says(UNCOATED, s) && (says(METAL, s) || says(NAKED, s))) || (says(NAKED, s) && !isCoated(s));
 /* PVC and vinyl give off chlorine gas under a laser. This comes before every other answer, whatever else is asked. */
 const PVC = /\b(pvc|vinyl|polyvinyl|teflon|ptfe)\b|聚氯乙烯|特氟龙|ビニール|塩ビ|テフロン|\bvinilo\b|\bvinyle\b/i;
 const PVC_NOTE = "No. Never cut or engrave PVC, vinyl or Teflon with a laser: the fumes are toxic and can damage the machine.";
@@ -162,7 +169,7 @@ const THANKS = /^\s*(thanks|thank you|thx|ty|great,? thanks|gracias|merci|danke|
 const ORDER = /\b(track(ing)?|order status|status of my order|my order|my package|my shipment)\b|订单|物流|注文|mi pedido|ma commande|meine bestellung/i;
 const CANCEL = /\bcancel|取消|キャンセル|cancelar|annuler|stornier/i;
 const SAMPLE = /\b(free )?samples?\b|\btest (my|our|a) (material|file|design)|样品|打样|サンプル|\bmuestras?\b|échantillon|\bmuster\b/i;
-const VISIT = /\b(showroom|demo|visit|see (it|one|a machine|the machine)( working| running| at work)? in person|in person)\b|展厅|ショールーム|démonstration|vorführ/i;
+const VISIT = /\b(showroom|demo|visit)\b|\b(see|try|watch|view|look at|check out|test)\b.{0,40}\bin person\b|展厅|ショールーム|démonstration|vorführ/i;
 /* What a CO₂ laser works on, by the name of the material. Next to bare metal only one of these (or a coated metal) gets
    a machine: what is made of it ("signs", "tags", "photos") says nothing, the sign may be the bare steel itself. */
 const SURFACE = /wood|plywood|\bmdf\b|acrylic|leather|fabric|\bpaper|cardboard|\bglass|stone|slate|\btiles?\b|ceramic/;
@@ -171,6 +178,7 @@ const CUPS = /\b(tumbler|cup|mug|bottle)s?\b|drinkware|yeti/g;
 /* Glass and stone are engraved, never cut: said when the question is about cutting them. */
 const HARD = /\bglass(?![- ]tube)\b|\bstone\b|\bslate\b|\btiles?\b|\bceramics?\b/g;
 const HARD_NOTE = "Glass, stone, slate and tile take a light, frosted engraving. A CO₂ laser marks them but does not cut them.";
+const FOR_COATED = "For coated or anodized metal:";
 const BARE_NOTE = "Our CO₂ lasers can't mark bare metal. Cobra takes an optional IR module for that; ask an engineer which one you need.";
 
 /** Turn a message into finder answers (only what the words say). */
@@ -251,7 +259,7 @@ function productReply(s, p) {
   if (has(s, ["ship", "deliver", "return", "refund", "warranty"])) return null; // store-wide answers, even on a product page ("how much is shipping")
   // "Compare Cobra and Hydra by work area" on a Cobra page is a cross-series question, answered by the general rules
   if (has(s, ["compare", " vs", "versus", "difference", " or "]) && ["xrf", "cobra", "hydra", "vertigo"].some((k) => k !== p.series && s.includes(k))) return null;
-  if (has(s, ["review", "owners say", "customers say", "people say", "rating", "reliable", "worth it"])) return { ...reviewsReply(p), next: ["Key specs", "Is it on sale?", "Talk to a person"] };
+  if (has(s, ["review", "owners say", "customers say", "people say", "rating", "reliable", "worth it"])) return { ...reviewsReply(p), next: [...(p.kind === "machine" ? ["Key specs"] : []), "Is it on sale?", "Talk to a person"] };
   if (has(s, ["best for", "good for", "what can", "use it", "made for", "who is"])) return { text: [tx("{name}:", { name: short(p) }), p.tagline, tx("Best for: {what}.", { what: p.bestFor ? { tpl: p.bestFor } : { tpl: "see the product details" } })], src: ["Product page"], next: ["Key specs", "What do owners say?", "Which accessories fit?"] };
   if (has(s, ["compare", "other size", "bigger", "smaller", " vs", "difference"])) {
     const sib = siblings(p).filter((x) => x.handle !== p.handle);
@@ -284,18 +292,37 @@ const finalSale = (p) => !!p && (!!ACCESSORIES[p.handle]?.final || DRAWER_FINAL_
    for, not what. "When can I return LightBurn?" asks, it is no condition: every part with the asked word counts.
    "final" (software, training: never sent back), "both", "usual" (a machine, a part…), or "" when it names nothing.
    A thing of the first kind named anywhere else in the question gives "both", so its terms are always said. */
-const SOFT = /lightburn|licen[cs]e|licencia|lizenz|software|logiciel|training|lesson|1-on-1|软件|许可|授权|培训|课程|ソフト|ライセンス|トレーニング|schulung|\bformation\b|capacitación/;
-const GOODS = /machine|engraver|cutter|\blasers?\b|xrf|\bxt\b|hydra|cobra|vertigo|rotary|piburn|chiller|filtrabox|\blens|mirror|acrylic|leatherette|material|机器|激光机|雕刻机|máquina|maschine|マシン|本体/;
+const SOFT = /lightburn|licen[cs]e|licencia|lizenz|software|logiciel|training|\bguidance\b|\blessons?\b|\bsessions?\b|1-on-1|软件|许可|授权|培训|课程|ソフト|ライセンス|トレーニング|schulung|\bformation\b|capacitación/;
+const GOODS = /machine|engraver|cutter|\blasers?\b|xrf|\bxt\b|hydra|cobra|vertigo|rotary|piburn|\bgrip\b|chuck|chiller|filtrabox|\bfilters?\b|\bfume|extractor|\blens|mirror|bracket|holder|magswitch|expander|combiner|\btubes?\b|air assist|feeder|conveyor|\briser|booster|\bbase\b|accessor|attachment|\bparts?\b|\bkit\b|acrylic|leatherette|\bsheets?\b|material|机器|激光机|雕刻机|máquina|maschine|マシン|本体/;
+/* "Online machine guidance", "laser software": the machine in it is part of a service's name, not a thing to send back. */
+const SERVICE = /(?:\b(?:online|live|video|remote|laser|machine|engraver|engineer|1-on-1)[\s-]+)*(?:guidance|training|lessons?|sessions?|software|licen[cs]es?)\b/g;
+const goodsIn = (s) => GOODS.test(s.replace(SERVICE, " ")); // every physical product of the catalog is recognised by its name: scripts/check-assistant-answers.mjs
 const RETURNS = /\b(return|refund|exchange|money back)|\b(send|take|bring)(ing)?\b.{0,40}\bback\b/;
 const CARE = /\bship(?!s? with\b|ped with\b|ping with\b)|deliver|warrant|guarant/; // "what does it ship with?" is about the box
 const subject = (s, topic) => {
   const lead = /^\W*(if|because|after|since|once|when (i|we|my|the|it|this))\b/.test(s); // "If I don't like it, can I return LightBurn?"
   const parts = s.split(lead ? /\b(?:if|because|when|after|since|once)\b|[,;，；]/ : /\b(?:if|because|when|after|since|once)\b/);
   const what = (parts.filter((p) => topic.test(p)).join(" ") || s).replace(new RegExp(`(${SOFT.source})(.*?)\\bfor (my|the|a|an|our)\\b.*`), "$1$2");
-  if (SOFT.test(what) && !GOODS.test(what)) return "final";
-  return SOFT.test(s) ? "both" : GOODS.test(what) ? "usual" : "";
+  if (SOFT.test(what) && !goodsIn(what)) return "final";
+  return SOFT.test(s) ? "both" : goodsIn(what) ? "usual" : "";
 };
 const plain = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(plain).join(" ") : typeof x === "object" ? `${x.tpl || ""} ${plain(x.list)}` : String(x));
+
+/* "Which laser fits me?", "Help me choose a laser for wood": a pick for what the message says, or the three questions
+   when it says nothing to go by. Asked after the safety notes (PVC, bare metal, glass), wherever it was typed. */
+const START = /which laser fits|help me choose|find my laser/;
+function pickReply(s) {
+  const a = parse(s);
+  const top = rank(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0).slice(0, 3).map((r) => ({ p: byHandle[M[r.key].handle], why: r.reasons })).filter((x) => x.p);
+  const MAT = { wood: "wood and acrylic", leather: "leather and fabric", drinkware: "tumblers", stone: "glass and stone", coated: "coated metal", photo: "photos" };
+  const WORK = { engrave: "mostly engraving", cut: "mostly cutting", both: "cutting and engraving" };
+  const USE = { side: "just starting out", full: "a full-time shop", high: "high-volume production" };
+  const heard = [a.material && { list: a.material.map((m) => MAT[m]), sep: ", " }, WORK[a.work], a.size && (a.size === "s" ? "small pieces" : "large pieces"), USE[a.shop]].filter(Boolean);
+  if (!heard.length) return guide({}, "Let's find your match in 3 quick taps.");
+  if (!top.length) return NO_MATCH;
+  const pick = tx("Got it: {heard}. Best match for you: {name}. Why each one fits is under its card.", { heard: { list: heard, sep: "; " }, name: top[0].p.name });
+  return { text: a.material?.includes("coated") && !isCoated(s) ? [BARE_NOTE, FOR_COATED, pick] : pick, cards: top.map((x) => x.p), why: Object.fromEntries(top.map((x) => [x.p.handle, x.why.slice(0, 2)])), finder: true, src: ["Our machine finder", "Product specs and prices"], next: ["What do owners say?", "Can I pay monthly?", "Talk to a person"] };
+}
 
 /** Preset replies. Returns { text, cards?, links?, chips? }.
     Refurbished machines have their own terms: never the new machines' warranty or the 30-day returns. The answer itself
@@ -308,7 +335,7 @@ export function reply(raw, product) {
   const s = raw.toLowerCase(), d = shopData(), cart = d.cart?.refurb || "";
   if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
   let a = usualReply(s, product);
-  if (finalSale(product) && !GOODS.test(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
+  if (finalSale(product) && !goodsIn(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
   const named = s.includes("refurb"), terms = TERMS.test(s), delivery = !terms && has(s, ["ship", "deliver"]);
   const promise = NEW_TERMS.test(plain(a.text));
   if (!named && !terms && !promise) return a;
@@ -317,9 +344,31 @@ export function reply(raw, product) {
     return { text: [...(terms || !delivery ? REFURB_TERMS : []), ...(has(s, ["ship", "deliver"]) ? [SHIPPING] : [])], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: [], next: ["Talk to a person"] };
   return cart ? { ...a, text: [...REFURB_TERMS, FOR_NEW, ...[].concat(a.text)] } : a;
 }
-/* One machine of each series: its answers stand for the series when a question names it. */
-const ONE_OF = { xrf: "onelaser-xrf-desktop-laser-machine", cobra: "cobra-10-100w-co2-laser-engraver-cutter", hydra: "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", vertigo: "vertigo-vertical-laser-engraver" };
-const account = ["Sign in to your account", "/account"], write = ["Contact us", "/pages/contact-us"];
+/* The machine a question names: the exact model ("Hydra 7", "Cobra 14"), or one machine of a series that is only named as
+   a series, whose answers then stand for it. */
+const MODEL = { xrf: "onelaser-xrf-desktop-laser-machine", vertigo: "vertigo-vertical-laser-engraver", xt: "onelaser-xt-desktop-laser-machine", "cobra 8": "cobra-8-90w-co2-laser-engraver-cutter", "cobra 10": "cobra-10-100w-co2-laser-engraver-cutter", "cobra 14": "cobra-14-130w-co2-laser-engraver-cutter", "hydra 7": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra 9": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra 13": "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra 16": "hydra-16-gen-2-70w-rf-co2-dual-laser-machine", cobra: "cobra-10-100w-co2-laser-engraver-cutter", hydra: "hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
+const ONLY = ["xrf", "vertigo", "xt"]; // a series of one machine: its name is the exact model
+function machinesIn(s) {
+  const out = [];
+  for (const series of ["xrf", "xt", "cobra", "hydra", "vertigo"]) {
+    const sizes = Object.keys(MODEL).filter((k) => k.startsWith(`${series} `) && new RegExp(`\\b${k.replace(" ", "[\\s-]*")}\\b`).test(s));
+    if (sizes.length) out.push(...sizes.map((k) => ({ h: MODEL[k], exact: true })));
+    else if (series === "xt" ? /\bxt\b/.test(s) : s.includes(series)) out.push({ h: MODEL[series], exact: ONLY.includes(series) });
+  }
+  return out;
+}
+const COMPARES = (s) => has(s, [" vs", "versus", "compare", "difference", " or "]);
+/** The one machine the question is about when it is not the one on the page: it answers for itself, wherever it is asked. */
+function otherMachine(s, product) {
+  const named = machinesIn(s);
+  if (named.length !== 1 || COMPARES(s)) return null;
+  const [{ h, exact }] = named, m = byHandle[h];
+  if (!m || m === product || (!exact && product?.series === m.series)) return null;
+  return exact || (/\b(can|could|does|do|will|is|are|need|warranty)\b/.test(s) && !has(s, ["how much", "price", "cost"])) ? m : null; // "How much is the Hydra?" is answered by the whole series
+}
+/* Pages the store has and the preview has not: there they open on the store's site. */
+const store = (path) => (SHOP ? path : `https://www.1laser.com${path}`);
+const account = ["Sign in to your account", store("/account")], write = ["Contact us", "/pages/contact-us"];
 /* Returns, shipping and warranty of the machines and parts, the one that was asked about first. */
 function termsReply(s) {
   return { text: ((x) => (has(s, ["ship", "deliver"]) ? [x[2], x[1], x[0]] : has(s, ["return", "refund"]) ? [x[1], x[0], x[2]] : x))([faq("What warranty"), faq("Can I return"), SHIPPING]), links: [["Read the warranty policy", "https://www.1laser.com/pages/warranty-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
@@ -331,21 +380,24 @@ const finalReply = (s) => ({
   text: RETURNS.test(s) ? FINAL_NOTE : has(s, ["ship", "deliver"]) ? [NOT_SHIPPED, SOFT_FINAL] : SOFT_FINAL,
   links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"], write], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"],
 });
+const letters = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
 function usualReply(s, product) {
   const line = [tx("Call {phone}", { phone }), `tel:${contact.tel}`];
   if (PVC.test(s)) return { text: PVC_NOTE, src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
+  const own1 = product?.series === "vertigo" ? quickAnswers(product)[0][1] : null; // "engraves only": said whenever cutting comes up
+  const asked = GENERAL.find(([q]) => letters(s).startsWith(letters(q))); // one of our own suggested questions: its own answer, never a guess
+  if (asked) return { text: own1 && /cut/.test(asked[0]) ? [own1, asked[1]] : asked[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
   if (HELLO.test(s)) return { text: HELLO_NOTE, src: [], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };
   if (THANKS.test(s)) return { text: THANKS_NOTE, src: [], next: ["Which laser fits me?", "Talk to a person"] };
   if (CANCEL.test(s) && /order|订单|注文|pedido|commande|bestell/.test(s)) return { text: CANCEL_NOTE, links: withChat([line, write]), src: ["OneLaser policies"], next: ["Talk to a person"] };
   if (ORDER.test(s) && !/return|refund|exchange|warrant/.test(s)) return { text: ORDER_NOTE, links: withChat([account, line, write]), src: ["OneLaser policies"], next: ["Shipping and returns", "Talk to a person"] };
-  if (SAMPLE.test(s)) return { text: SAMPLE_NOTE, links: [["Request a sample test", "/pages/sample-testing"]], src: ["OneLaser samples lab"], next: ["Which laser fits me?", "Talk to a person"] };
-  if (VISIT.test(s)) return { text: VISIT_NOTE, links: [["Find a demo host", "/pages/find-demo-host"], ["Book a free call", "/pages/sales-consultation"]], src: ["OneLaser demo hosts"], next: ["Which laser fits me?", "Talk to a person"] };
-  const bare = bareMetal(s);
-  if (bare) {
-    const left = s.replace(BARE, " ").replace(NAKED, " "), coated = COATED.test(left);
-    if (coated || SURFACE.test(left)) { // "wood and bare steel": the note, then the answer for the wood
+  if (SAMPLE.test(s) && !RETURNS.test(s)) return { text: SAMPLE_NOTE, links: [["Request a sample test", store("/pages/sample-testing")]], src: ["OneLaser samples lab"], next: ["Which laser fits me?", "Talk to a person"] };
+  if (VISIT.test(s) && !RETURNS.test(s)) return { text: VISIT_NOTE, links: [["Find a demo host", store("/pages/find-demo-host")], ["Book a free call", "/pages/sales-consultation"]], src: ["OneLaser demo hosts"], next: ["Which laser fits me?", "Talk to a person"] };
+  if (isBare(s)) {
+    const left = without(s, BARE, UNCOATED), coated = COATED.test(left), rest = coated ? left : without(left, NAKED, METAL);
+    if (coated || SURFACE.test(rest)) { // "wood and bare steel": the note, then the answer for the wood
       // "bare steel tumblers", "bare steel signs": the tumbler and the sign are the bare steel, not one more material
-      const a = usualReply((coated ? left : left.replace(CUPS, " ")).replace(SHAPES, " "), product);
+      const a = usualReply((coated ? rest : rest.replace(CUPS, " ")).replace(SHAPES, " "), product);
       return { ...a, text: [BARE_NOTE, ...[].concat(a.text)] };
     }
     return { text: BARE_NOTE, links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
@@ -356,25 +408,27 @@ function usualReply(s, product) {
     const a = usualReply(left, product); // "glass and wood": the note, then the answer for the wood
     return { ...a, text: [HARD_NOTE, ...[].concat(a.text)] };
   }
+  if (START.test(s)) return pickReply(s);
   /* Software, training and other services are final sale (Refund Policy) and nothing is shipped: never the machines'
      returns, freight or warranty for them, whichever of the three is asked about. */
   const topic = RETURNS.test(s) ? RETURNS : CARE.test(s) ? CARE : null;
   if (topic) {
     const what = subject(s, topic), here = finalSale(product);
-    if (what === "final" || (here && (!what || !GOODS.test(s)))) return finalReply(s); // nothing else named: the item on this page
+    if (what === "final" || (here && (!what || !goodsIn(s)))) return finalReply(s); // nothing else named: the item on this page
     if (what === "both") { const a = termsReply(s); return { ...a, text: [SOFT_FINAL, FOR_NEW, ...a.text] }; }
     if (what === "usual" && here) return usualReply(s, null); // another item than the one on this page
   }
   if (!product && has(s, ["need a chiller", "chiller"]) && has(s, ["need", "do i"])) return { text: "Only for Cobra and Hydra Hybrid: their glass tubes are water-cooled. XRF, VertiGo, Hydra 7 Gen2 and Hydra Pro use air-cooled RF lasers, so they need no chiller.", cards: products.filter((p) => p.category === "cooling"), src: ["Product specs"], next: ["Which accessories fit?", "Talk to a person"] };
-  /* "Can it engrave glass?": the list of materials, not the difference between an RF laser and a glass tube. A machine
-     named in the question ("Can the VertiGo cut wood?") answers for itself wherever it is asked. For a machine that only
-     takes round items (VertiGo), and for cutting, that machine's own answers are the right ones. */
-  if (/\b(can|could|does|do|will|able to)\b/.test(s) && /engrav|\bcut|\bmark|\betch/.test(s) && (/\bbrick\b/.test(s) || parse(s).material) && !/thick|deep|inch|\bmm\b|need|tumbler|mug|cup|bottle|round/.test(s) && !/glass[- ]tube|\brf\b/.test(s)) {
-    const said = Object.keys(ONE_OF).filter((k) => s.includes(k));
-    const about = said.length === 1 && product?.series !== said[0] ? byHandle[ONE_OF[said[0]]] : product;
-    if (!about || (about.kind === "machine" && about.series !== "vertigo" && !/\bcut/.test(s)))
+  const other = otherMachine(s, product);
+  if (other) return usualReply(s, other);
+  /* "Can it engrave glass?", "Can it cut steel?": the list of materials, not the difference between an RF laser and a glass
+     tube. For cutting, the machine's own answer is the right one; VertiGo only takes round items and cuts nothing. */
+  if (/\b(can|could|does|do|will|able to)\b/.test(s) && /engrav|\bcut|\bmark|\betch/.test(s) && !/glass[- ]tube|\brf\b/.test(s)) {
+    const cuts = /\bcut/.test(s);
+    if (cuts && own1) return { text: own1, src: ["Product specs", "OneLaser FAQ"] };
+    const metal = says(METAL, s) && !SURFACE.test(s);
+    if (metal || ((/\bbrick\b/.test(s) || parse(s).material) && !/thick|deep|inch|\bmm\b|need|tumbler|mug|cup|bottle|round/.test(s) && (!product || (product.kind === "machine" && !own1 && !cuts))))
       return { text: GENERAL.find(([q]) => q.startsWith("What materials"))[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
-    if (about.kind === "machine" && about !== product) return usualReply(s, about);
   }
   if (product) {
     const hit = lookup(s, quickAnswers(product).map(([q, ans]) => [q, typeof ans === "string" ? ans : { ...ans }]));
@@ -398,15 +452,10 @@ function usualReply(s, product) {
     return { text: faq("Which software"), cards: list(["lightburn-software-pro-license-key"]) };
   if (has(s, ["support", "help after", "broken", "repair", "service"]))
     return { text: faq("How does support"), links: withChat([["Contact support", "https://zohodesk.1laser.com/portal/en/newticket"]]) };
-  // the table shows the series the visitor named (one representative model each), or three by default
   // the table shows the models the visitor named ("Cobra 8 and Hydra 13"), else one representative per named series, else three
-  const MODEL = { xrf: "onelaser-xrf-desktop-laser-machine", vertigo: "vertigo-vertical-laser-engraver", "cobra 8": "cobra-8-90w-co2-laser-engraver-cutter", "cobra 10": "cobra-10-100w-co2-laser-engraver-cutter", "cobra 14": "cobra-14-130w-co2-laser-engraver-cutter", "hydra 7": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra 9": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra 13": "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra 16": "hydra-16-gen-2-70w-rf-co2-dual-laser-machine", cobra: "cobra-10-100w-co2-laser-engraver-cutter", hydra: "hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
-  const named = [];
-  for (const series of ["xrf", "cobra", "hydra", "vertigo"]) {
-    const sizes = Object.keys(MODEL).filter((k) => k.startsWith(`${series} `) && new RegExp(`\\b${k.replace(" ", "[\\s-]*")}\\b`).test(s));
-    if (sizes.length) named.push(...sizes.map((k) => MODEL[k])); else if (s.includes(series)) named.push(MODEL[series]);
-  }
-  if (has(s, [" vs", "versus", "compare", "difference", " or "]) && has(s, ["cobra", "hydra", "xrf", "vertigo"]))
+  const named = machinesIn(s).map((m) => m.h);
+  const lineUp = letters(s) === "showmelasermachines"; // our own button on accessory and material pages
+  if (lineUp || (COMPARES(s) && has(s, ["cobra", "hydra", "xrf", "vertigo"])))
     return has(s, ["cobra"]) && has(s, ["hydra"]) && !has(s, ["xrf", "vertigo"])
       ? { text: "Cobra (90–130W glass tube) is the budget-friendly choice, built mainly for cutting wood and acrylic. Hydra Gen2 is built for all-day production at up to 2,000 mm/s. Choose Pro (70W RF) for fine engraving, or Hybrid (38W RF plus a 100–150W glass tube) to engrave fine detail and cut heavier material.", table: table(list(named.length > 1 ? named : ["cobra-10-100w-co2-laser-engraver-cutter", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"])), links: [["Compare every spec", "/compare"]], src: ["Product specs", "Today's prices"], next: ["Which laser fits me?", "Do I need a chiller?", "What do owners say?"] }
       : { text: "The line-up at a glance:\n• XRF (38W RF): a desktop laser for detailed engraving.\n• Cobra (90–130W glass tube): the budget-friendly choice for cutting wood and acrylic.\n• Hydra Gen2 (up to 2,000 mm/s): all-day production, as Pro (70W RF) or Hybrid (RF plus a glass tube).\n• VertiGo: made only for round items, like tumblers.", table: table(list(named.length > 1 ? named : ["onelaser-xrf-desktop-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"])), links: [["Compare every spec", "/compare"]], src: ["Product specs", "Today's prices"], next: ["Which laser fits me?", "What do owners say?"] };
@@ -419,24 +468,15 @@ function usualReply(s, product) {
   const asksForPick = has(s, ["which laser", "which machine", "which one", "recommend", "best laser", "best machine", "should i get", "should i buy", "help me choose", "find my", "suggest"]);
   const known = !asksForPick && lookup(s, [...GENERAL, ...homeFaq.slice(1), ...storeFaq]);
   if (known) return { text: known[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
-  const a = parse(s);
   const question = /\?|^(can|does|do|is|are|how|what|why|where|when)\b/.test(s.trim());
-  if (asksForPick || (Object.keys(a).length >= 2 && !question)) {
-    const top = rank(a, (h) => !!byHandle[h], (h) => byHandle[h]?.price || 0).slice(0, 3).map((r) => ({ p: byHandle[M[r.key].handle], why: r.reasons })).filter((x) => x.p);
-    const MAT = { wood: "wood and acrylic", leather: "leather and fabric", drinkware: "tumblers", stone: "glass and stone", coated: "coated metal", photo: "photos" };
-    const WORK = { engrave: "mostly engraving", cut: "mostly cutting", both: "cutting and engraving" };
-    const USE = { side: "just starting out", full: "a full-time shop", high: "high-volume production" };
-    const heard = [a.material && { list: a.material.map((m) => MAT[m]), sep: ", " }, WORK[a.work], a.size && (a.size === "s" ? "small pieces" : "large pieces"), USE[a.shop]].filter(Boolean);
-    if (!heard.length) return guide({}, "Let's find your match in 3 quick taps.");
-    if (!top.length) return NO_MATCH;
-    return { text: tx("Got it: {heard}. Best match for you: {name}. Why each one fits is under its card.", { heard: { list: heard, sep: "; " }, name: top[0].p.name }), cards: top.map((x) => x.p), why: Object.fromEntries(top.map((x) => [x.p.handle, x.why.slice(0, 2)])), finder: true, src: ["Our machine finder", "Product specs and prices"], next: ["What do owners say?", "Can I pay monthly?", "Talk to a person"] };
-  }
+  if (asksForPick || (Object.keys(parse(s)).length >= 2 && !question)) return pickReply(s);
   return { text: tx("Sorry, I didn't catch that. Tap a topic below, or call a real person at {phone}.", { phone }), src: [], links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), next: ["Which laser fits me?", SALE.ask, "Can I pay monthly?", "Talk to a person"] };
 }
 
 /** Knowledge Base replies: support on request, store questions as usual, otherwise the best matching guides. */
 function guideReply(raw, guides) {
   const s = raw.toLowerCase();
+  if (PVC.test(s) || START.test(s)) return reply(raw, null);
   // whole words only: "automatically" is not a request to call, "return the head to origin" is not about returns
   if (/\b(talk to|person|human|call|phone|ticket|contact|technician|agent)\b/.test(s))
     return { text: liveChatOn() ? tx("Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.", { phone }) : tx("Our U.S. support team can help. Open a support ticket, or call {phone}.", { phone }), links: withChat([["Open a support ticket", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser contact details"], next: GUIDE_CHIPS.slice(0, 3) };
@@ -610,9 +650,10 @@ export default function Assistant({ product, guides }) {
     setMsgs((m) => [...m, { me: true, text: shown }]);
     setText("");
     setTyping(true);
-    if (/which laser fits|help me choose|find my laser/i.test(v)) { setAns({}); setTimeout(() => answer(guide({}, "Let's find your match in 3 quick taps.")), 500); return; }
-    if (guides) { Promise.all([guides.prepare?.(), new Promise((r) => setTimeout(r, 600))]).then(() => answer(guideReply(v, guides))); return; }
-    setTimeout(() => answer(reply(v, product)), 600);
+    // every message goes through reply(): a shortcut here once skipped the PVC warning
+    const done = (r) => { if (r.quick) setAns({}); answer(r); };
+    if (guides) { Promise.all([guides.prepare?.(), new Promise((r) => setTimeout(r, 600))]).then(() => done(guideReply(v, guides))); return; }
+    setTimeout(() => done(reply(v, product)), 600);
   };
   const pick = (id, val, label) => {
     if (typing) return;
