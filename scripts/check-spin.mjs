@@ -19,5 +19,9 @@ const words = new Function(`return ${js.match(/const WORDS = (\{[\s\S]*?\n {2}\}
 const said = new Set([...js.matchAll(/\b(?:t|say)\("([^"]+)"\)/g)].map((m) => m[1]).concat("Drag to turn", "Open the lid", "Close the lid", "Try again"));
 for (const code of ["zh", "ja", "es", "fr", "de"]) for (const w of said) if (!words[code]?.[w]) bad.push(`spin.js WORDS.${code} has no "${w}"`);
 if (!/^\.os26-spin-tab \{ box-sizing: border-box;[^}]* height: 32px;/m.test(css)) bad.push("spin.css: .os26-spin-tab must be 32px high (border-box), like the theme's two tabs beside it");
+// three faults of the 12-22 review, each kept out by the shape of the code
+if (js.split("cancelAnimationFrame(").length !== 2) bad.push("spin.js: stop a turn with halt() only; cancelAnimationFrame anywhere else leaves the lid button locked when the view is closed mid-turn");
+if (!js.includes(".map(load))")) bad.push("spin.js swing(): load the lid-open, lid-closed and in-between pictures as sets of their own; in one count, lost open pictures go unnoticed");
+if (!js.includes("const deg = k.slice(1) * 10")) bad.push("spin.js draw(): the angle read out must be that of the picture on show (k), not the one asked for (i)");
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${want.length} pictures each, 5 languages`);

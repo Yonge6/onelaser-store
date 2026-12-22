@@ -1,7 +1,7 @@
 /* "360°" in a machine page's picture area (snippets/os26-spin.liquid, only on machines that have the pictures): a way in
    of its own next to the video's, not one of the small pictures (the user, 12-22): a capsule on computers, a third tab
    beside "Image / Video" on phones. A machine without a video has no such row: there a button lies on the big picture.
-   Nothing is fetched before that tap. Drag, swipe or the arrow keys turn the machine; "Open the lid" plays the lid and
+   Nothing but the capsule's small picture is fetched before that tap. Drag, swipe or the arrow keys turn the machine; "Open the lid" plays the lid and
    turns the open machine. A small picture, the Image or Video tab, or ×, closes it.
    The pictures: c00-c35 lid closed, m1-m7 the lid going up at 30°, o00-o35 lid open; one every 10°. */
 (() => {
@@ -79,7 +79,8 @@
     if (!ready(k)) { let best = 99; for (let j = 0; j < N; j++) { const d = Math.min(mod(j - i), mod(i - j)); if (ready(id(p, j)) && d < best) { best = d; k = id(p, j); } } }
     if (k === shown) return;
     paint(ready(k)); shown = k;
-    cv.setAttribute("aria-valuenow", i * 10); cv.setAttribute("aria-valuetext", `${i * 10}°`);
+    const deg = k.slice(1) * 10; // of the picture on show, which may stand in for a lost one
+    cv.setAttribute("aria-valuenow", deg); cv.setAttribute("aria-valuetext", `${deg}°`);
   };
   const size = () => {
     if (!box || box.hidden) return;
@@ -89,12 +90,16 @@
     cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
     shown = ""; draw();
   };
-  const glide = () => { cancelAnimationFrame(raf); const step = () => { pos += vel; vel *= 0.94; draw(); if (Math.abs(vel) > 0.01) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+  // stops whatever turns the machine; a turn that others wait for counts as finished, so nothing stays locked behind it
+  let done = null;
+  const halt = () => { cancelAnimationFrame(raf); const d = done; done = null; d?.(); };
+  const glide = () => { halt(); const step = () => { pos += vel; vel *= 0.94; draw(); if (Math.abs(vel) > 0.01) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
   const tween = (to, ms) => new Promise((ok) => {
-    cancelAnimationFrame(raf);
+    halt();
     if (calm || ms < 1) { pos = to; draw(); return ok(); }
+    done = ok;
     const a = pos, t0 = performance.now();
-    const f = (now) => { const u = Math.min(1, Math.max(0, (now - t0) / ms)), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2; pos = a + (to - a) * e; draw(); if (u < 1) raf = requestAnimationFrame(f); else ok(); };
+    const f = (now) => { const u = Math.min(1, Math.max(0, (now - t0) / ms)), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2; pos = a + (to - a) * e; draw(); if (u < 1) raf = requestAnimationFrame(f); else halt(); };
     raf = requestAnimationFrame(f);
   });
   const words = () => {
@@ -116,7 +121,7 @@
     cv = box.querySelector("canvas"); cx = cv.getContext("2d");
     hint = box.querySelector(".os26-spin-hint"); lidB = box.querySelector(".os26-spin-lid"); xB = box.querySelector(".os26-spin-x");
     let drag = null;
-    cv.addEventListener("pointerdown", (e) => { if (busy || !started) return; cancelAnimationFrame(raf); vel = 0; drag = { x: e.clientX, t: e.timeStamp }; try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ } });
+    cv.addEventListener("pointerdown", (e) => { if (busy || !started) return; halt(); vel = 0; drag = { x: e.clientX, t: e.timeStamp }; try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ } });
     cv.addEventListener("pointermove", (e) => {
       if (!drag) return;
       const d = ((e.clientX - drag.x) / box.clientWidth) * N * 0.9;
@@ -124,7 +129,7 @@
     });
     const up = (e) => { if (!drag) return; if (e.timeStamp - drag.t > 80) vel = 0; drag = null; if (!calm) glide(); };
     cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    cv.addEventListener("keydown", (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s || busy || !started) return; e.preventDefault(); cancelAnimationFrame(raf); pos = Math.round(pos) + s; draw(); });
+    cv.addEventListener("keydown", (e) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!s || busy || !started) return; e.preventDefault(); halt(); pos = Math.round(pos) + s; draw(); });
     box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
     xB.addEventListener("click", () => close(true));
     lidB.addEventListener("click", () => (started ? swing() : start()));
@@ -144,12 +149,13 @@
     if (busy) return;
     busy = true; lidB.disabled = true; say("Loading…");
     const mid = [1, 2, 3, 4, 5, 6, 7].map((k) => `m${k}`);
-    try { await load([...mid, ...round("c").slice(0, N / 3), ...round("o").slice(0, N / 3)]); } catch { lidB.disabled = false; busy = false; say("Drag to turn"); return; }
+    // the lid moves only when the machine can be shown both ways: each set has to arrive, one cannot make up for the other
+    try { await Promise.all([mid, round("c").slice(0, N / 3), round("o").slice(0, N / 3)].map(load)); } catch { lidB.disabled = false; busy = false; say("Try again"); return; }
     load(round("o").slice(N / 3)).then(draw, () => {});
     pos = mod(pos);
     let to = HERO; if (to - pos > N / 2) to -= N; if (pos - to > N / 2) to += N;
     await tween(to, Math.abs(to - pos) * 45); pos = HERO;
-    if (!calm) for (const k of lid ? mid.reverse() : mid) { paint(ready(k)); await new Promise((r) => setTimeout(r, 75)); }
+    if (!calm) for (const k of lid ? mid.reverse() : mid) { if (box.hidden) break; paint(ready(k)); await new Promise((r) => setTimeout(r, 75)); }
     lid = !lid; shown = ""; draw();
     lidB.disabled = false; busy = false; say("Drag to turn");
   }
@@ -167,7 +173,7 @@
   }
   function close(back) {
     if (!box || box.hidden) return;
-    cancelAnimationFrame(raf); vel = 0;
+    halt(); vel = 0;
     box.hidden = true; gallery.classList.remove("os26-spinning"); press(false);
     if (back) from.focus({ preventScroll: true });
   }
