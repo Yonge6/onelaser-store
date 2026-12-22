@@ -7,9 +7,10 @@
 {% enddoc %}
 {%- assign rf_m = model | default: '' -%}
 {%- if rf_m == '' -%}
-  {%- comment -%} The model is what stands before the last two parts, site and serial; without a real site there it is no RMA number. {%- endcomment -%}
+  {%- comment -%} The model is what stands before the last two parts, site and serial; only a right RMA number counts (the same rule as snippets/os26-refurb-check.liquid). {%- endcomment -%}
   {%- assign rf_bits = sku | split: '-' | reverse -%}{%- assign rf_site = rf_bits[1] -%}{%- assign rf_us = rf_site | slice: 0, 2 -%}{%- assign rf_from = '' -%}
-  {%- if rf_us == 'US' and rf_site.size == 4 -%}
+  {%- assign rf_two = rf_site | slice: 2, 9 | prepend: '1' -%}{%- assign rf_two_no = rf_two | plus: 0 | append: '' -%}{%- assign rf_no = rf_bits[0] | plus: 0 -%}{%- assign rf_no_text = rf_no | append: '' -%}
+  {%- if rf_us == 'US' and rf_site.size == 4 and rf_two == rf_two_no and rf_no > 999 and rf_no_text == rf_bits[0] -%}
     {%- assign rf_tail = rf_site | append: '-' | append: rf_bits[0] -%}{%- assign rf_keep = sku.size | minus: rf_tail.size | minus: 1 -%}{%- assign rf_from = sku | slice: 0, rf_keep -%}
   {%- endif -%}
   {%- case rf_from -%}
