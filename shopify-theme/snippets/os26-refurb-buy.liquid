@@ -9,7 +9,7 @@
 {%- if sample -%}
   <button type="button" class="rf-now" disabled data-t="Buy now">Buy now</button>
 {%- else -%}
-  <form action="{{ routes.cart_add_url }}" method="post" class="rf-form" data-rf-buy="{{ p.variants.first.id }}">
+  <form action="{{ routes.cart_add_url }}" method="post" class="rf-form" data-rf-buy="{{ p.variants.first.id }}" data-rf-url="/products/{{ p.handle }}">
     <input type="hidden" name="id" value="{{ p.variants.first.id }}">
     <input type="hidden" name="quantity" value="1">
     <input type="hidden" name="return_to" value="/checkout">

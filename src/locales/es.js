@@ -438,7 +438,7 @@ export default {
   "Stock photo of this model, not this exact machine": "Foto de este modelo, no de esta máquina",
   "Compare to new:": "Nueva:",
   "Sorry, this machine was just sold.": "Lo sentimos, esta máquina se acaba de vender.",
-  "That didn't go through. Please try again.": "No se pudo completar. Inténtelo de nuevo.",
+  "That didn't go through. Please try again, or call (626) 800-4130.": "No se pudo completar. Inténtelo de nuevo o llame al (626) 800-4130.",
   "Refurbished machines are final sale: they can't be returned or exchanged.": "Las máquinas reacondicionadas son venta final: no se pueden devolver ni cambiar.",
   "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "Su garantía limitada es más corta que la de una máquina nueva. La duración exacta está en la página de cada máquina.",
   "For new machines:": "Para máquinas nuevas:",
