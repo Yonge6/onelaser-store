@@ -67,6 +67,7 @@ for (const [handle, c] of Object.entries(cardVideo)) {
   if (!/e\.pointerType === "mouse"/.test(hook)) bad.push("Home.jsx useCardClip: only a mouse may stop a card; a finger that touched it would leave it stopped");
   if (!/!NO_MOTION &&[^;]*saveData/.test(home)) bad.push("Home.jsx mayTurn: visitors who asked for less motion or less data keep the still picture");
 }
+if (!/\.ih-card-clip \{[^}]*object-fit: contain;/.test(fs.readFileSync(path.join(root, "src/styles.css"), "utf8"))) bad.push("styles.css .ih-card-clip: object-fit contain, a card taller than 3:4 (phones) must not cut the machine");
 const seen = new Map();
 for (const [handle, c] of Object.entries(cardVideo)) {
   if (seen.has(c.src)) bad.push(`cards ${seen.get(c.src)} and ${handle} play the same clip: each card shows its own model, cut one from that model's photos`);

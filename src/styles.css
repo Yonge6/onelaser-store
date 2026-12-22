@@ -1196,7 +1196,7 @@ ul { list-style: none; }
 .ih-card:not(.fc):hover .ih-card-media img { transform: scale(1.06); }
 /* the machine's clip fills the card from its first frame on (Home.jsx, useCardClip): the machine turning
    on white, which the card blends into its own colour; the words stay on top as they are */
-.ih-card-clip { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity .3s ease; }
+.ih-card-clip { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 34%; /* whole machine: on narrow cards "cover" cut its sides off; 34% sets it where the still picture stands */ border-radius: inherit; opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity .3s ease; }
 .ih-card.clip-on .ih-card-clip { opacity: 1; }
 .ih-card.clip-on > .ih-card-info, .ih-card.clip-on > .ih-card-media, .ih-card.clip-on > .ih-card-price, .ih-card.clip-on > .ih-card-monthly, .ih-card.clip-on > .ih-card-btns { position: relative; z-index: 2; }
 .ih-card-media img, .ih-card-info h3 a, .ih-card-info p, .ih-card-price, .ih-card-price b, .ih-card-price s, .ih-card-monthly, .ih-card-monthly b { transition-property: color, opacity, transform; transition-duration: .3s; }
