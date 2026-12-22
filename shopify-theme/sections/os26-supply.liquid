@@ -34,7 +34,7 @@
     {%- if op_img -%}<img src="{{ op_img | image_url: width: 1400 }}" alt="{{ product.title | escape }}" width="1400" height="{{ 1400 | divided_by: op_img.aspect_ratio | round }}" fetchpriority="high">{%- endif -%}
   </li></ul></div></div></div>
   <div class="ip-col">
-    <h1>{{ product.title | escape }}</h1>
+    <h1>{{ product.title | escape | replace: '12&quot; × 12&quot;', '<span class="nb">12&quot; × 12&quot;</span>' | replace: '1-on-1', '<span class="nb">1-on-1</span>' }}</h1>
     <div class="su-price"><div><small>{% if op_v.compare_at_price > op_v.price %}Final price{% else %}Price{% endif %}</small><b>{{ op_v.price | money_without_trailing_zeros }}</b></div>{% if op_v.compare_at_price > op_v.price %}<div><small>Regular price</small><s>{{ op_v.compare_at_price | money_without_trailing_zeros }}</s></div>{% endif %}</div>
     {%- if op_booked -%}
       {%- comment -%} The booking app turns this into its own button; data-os26-keep: the page script moves it into the new

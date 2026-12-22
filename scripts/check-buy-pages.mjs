@@ -27,7 +27,7 @@ if (val(S, ".su .buy", "height") !== "54px" || val(S, ".su .buy", "border-radius
 // what the head is made of, on both kinds of page
 for (const [kind, from, to] of [["material", "function Material(", "function Accessory("], ["accessory", "function Accessory(", "export default function Supply"]]) {
   const part = page.slice(page.indexOf(from), page.indexOf(to));
-  for (const [tag, name] of [["<Sisters ", "the row of sister products"], ["<Stage ", "the pictures"], ["<Promises ", "the promise cards"], ["<h1>{product.title", "the store's own title"], ["<Points ", "the four points"], ["<Cost ", "the price between two lines"], ["<Shipping ", "the delivery card"], ["<Pay />", "the ways to pay"], ["<Bar ", "the bottom bar"]]) if (!part.includes(tag)) fails.push(`src/pages/Supply.jsx: the ${kind} page has lost ${name}`);
+  for (const [tag, name] of [["<Sisters ", "the row of sister products"], ["<Stage ", "the pictures"], ["<Promises ", "the promise cards"], ["<h1>{whole(product.title", "the store's own title"], ["<Points ", "the four points"], ["<Cost ", "the price between two lines"], ["<Shipping ", "the delivery card"], ["<Pay />", "the ways to pay"], ["<Bar ", "the bottom bar"]]) if (!part.includes(tag)) fails.push(`src/pages/Supply.jsx: the ${kind} page has lost ${name}`);
 }
 // gift cards take the machine pages' own buy box
 if (!readFileSync("theme-patches/main-product.liquid", "utf8").includes("product.type == 'Laser' or product.gift_card? %} os26-pdp")) fails.push("theme-patches/main-product.liquid: a gift card's page needs the class os26-pdp too");

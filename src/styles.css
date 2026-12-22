@@ -5741,6 +5741,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* ---------- material and accessory pages (src/pages/Supply.jsx), in the .ip frame of the product page ---------- */
 /* The buy area of the material and accessory pages: the Hydra page's (src/shopify/pdp.css), value for value, so every page
    a visitor can buy on reads as one site (the user, 12-21). A value changed there is changed here too: scripts/check-buy-pages.mjs. */
+.su h1 .nb { white-space: nowrap; }
 .su { --su-ink: #111; --su-soft: #5c5c62; --su-line: #e5e6ea; --su-link: #0b7fc0; }
 .su-sisters { border-bottom: 1px solid var(--su-line); }
 .su-sisters > div { position: relative; display: flex; justify-content: safe center; max-width: 1348px; margin: 0 auto; padding: 14px 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }

@@ -24,8 +24,8 @@
 {%- assign rf_new = false -%}
 {%- assign rf_new_handle = rf_sample.new_handle | default: rf.new_handle.value -%}
 {%- if rf_new_handle != blank -%}{%- assign rf_new = all_products[rf_new_handle] -%}{%- endif -%}
-<div class="rf container">
-  <nav class="ob-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/collections/refurbished" data-t="Refurbished">Refurbished</a> › <span aria-current="page">{{ rf_title | escape }}</span></nav>
+<div class="rf rf-one container">
+  <nav class="ob-crumbs" aria-label="Breadcrumb"><a href="/" data-t="Home">Home</a> › <a href="/collections/refurbished" data-t="Refurbished">Refurbished</a> › <span aria-current="page">{{ rf_title | escape }}</span></nav>
   <div class="rf-item">
     <div class="rf-photos" tabindex="0" role="group" aria-label="Photos">
       {%- if rf_sample -%}

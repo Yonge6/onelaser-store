@@ -67,6 +67,8 @@ function Stage({ photos, first, name }) {
   );
 }
 
+/** The store's title as it is; a size (12" × 12") or "1-on-1" never breaks over two lines. */
+const whole = (title) => title.split(/(\d+" × \d+"|\d+-on-\d+)/).map((part, i) => (i % 2 ? <span key={i} className="nb">{part}</span> : part));
 /* What it weighs and measures is for the details further down: it is a point only when there is nothing better to say. */
 const LATER = ["Weight", "Net weight", "Size", "Power"];
 const byUse = (facts) => [...facts].sort((a, b) => LATER.includes(a[0]) - LATER.includes(b[0]));
@@ -233,7 +235,7 @@ function Material({ product }) {
         </div>
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/materials">{t("Materials")}</Link> / <Link to={`/collections/${m.group}`}>{m.group === "acrylic" ? t("Acrylic") : t("Leatherette")}</Link></p>
-          <h1>{product.title || m.name}</h1>
+          <h1>{whole(product.title || m.name)}</h1>
           <Points list={[["Finish", t(m.line)], ["Sheet size", [m.size, m.thick].filter(Boolean).join(", ")], ["In the pack", tf("{n} sheets", { n: m.sheets })], ["Good for", t(m.uses)]]} />
           <Cost variant={variant} sheet={variant.price / m.sheets} />
           <Monthly amount={total} />
@@ -407,7 +409,7 @@ function Accessory({ product }) {
         </div>
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/accessories">{t("Accessories")}</Link>{r && <> / <Link to="/collections/rotary">{t("Rotary attachments")}</Link></>}</p>
-          <h1>{product.title || name}</h1>
+          <h1>{whole(product.title || name)}</h1>
           <p className="su-line">{t(r?.line || product.tagline)}</p>
           <Points list={byUse(multi ? ROTARY_SPECS : specs).map(([k, v]) => [k, fact(v)])} />
           <Cost variant={variant} />

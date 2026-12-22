@@ -1,6 +1,7 @@
 /* Refurbished machines (shopify-theme/sections/os26-refurb.liquid, os26-refurb-item.liquid), drawn by the theme.
    Breadcrumb and line buttons are the blog's (.ob-crumbs, .ob-btn in blog.css). */
 .rf { padding-top: 32px; padding-bottom: 64px; }
+@media (min-width: 1181px) { .rf-one { width: min(1300px, calc(100% - 80px)); max-width: none; padding-left: 0; padding-right: 0; } } /* as wide as the machine pages */
 .rf a:not(.ob-btn):hover { color: var(--brand); }
 .rf-head { max-width: 760px; margin: 0 0 24px; }
 .rf-head h1 { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.02em; color: var(--title); }
