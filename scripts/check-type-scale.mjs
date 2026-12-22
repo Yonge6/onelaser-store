@@ -2,10 +2,10 @@
    other than 400/500/600/700, or a font other than the store's (Poppins via var(--font) / inherit) fails the build.
    Fix: pick the nearest step of the scale (node scripts/type-scale.mjs --apply <file> does it for a whole file). */
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import postcss from "postcss";
 import { SIZES, WEIGHTS, EXEMPT, nearest } from "./type-scale.mjs";
 
 const fails = [];
-const HEAVY = new Set([".ob-head h1", ".ob-row-head h2, .ob-mats h2", ".ob-help h2, .ob-news h2", ".os26-pdp .product__title h1", ".rf-head h1", ".rf-none h2", ".rf-facts h2", ".rf-buy h1", ".hero-copy h1", ".module h2", ".pdp-overview h2", ".pdp-glance h2", ".ls-head h2", ".pdp-section > h2", ".is h2", ".iw > h2", ".ik-done h1", ".fr-copy h2", ".lead-body h2", ".wk-hero h1", ".wk-h1", ".wk-h2"]), heavySeen = new Set(); // still 700: old previews, the blog and the Help Center drafts. Only ever fewer.
 // every stylesheet the pages load (src/**/*.css), not a list that a new file can slip past
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
 const css = Object.fromEntries(walk("src").filter((f) => f.endsWith(".css")).map((f) => [f, readFileSync(f, "utf8")]));
@@ -22,10 +22,6 @@ for (const [file, text] of Object.entries(css)) {
     for (const [, w] of m[2].matchAll(/font-weight:\s*([^;]+)/g)) {
       const n = w.trim().replace(/\s*!important$/, "");
       if (/^\d+$/.test(n) && !WEIGHTS.includes(Number(n))) fails.push(`${at}: font-weight ${w.trim()} (use ${WEIGHTS.join(", ")})`);
-    }
-    // a page's heading (h1, h2, .xx-h2 of 24 px and more) is 600, as on the home page (12-21: half the pages had 700)
-    if (/(^|[\s>.-])h[12]$/.test(sel) && /font-weight:\s*700/.test(m[2]) && Number(m[2].match(/font-size:\s*(\d+)/)?.[1]) >= 24) {
-      if (HEAVY.has(sel)) heavySeen.add(sel); else fails.push(`${at}: a page's heading is font-weight 600, not 700`);
     }
     // the shorthand "font: 500 14px/20px Poppins" carries a size, a weight and a font too
     for (const [, f] of m[2].matchAll(/(?:^|[;\s])font:\s*([^;]+)/g)) {
@@ -44,6 +40,31 @@ for (const f of walk("src").filter((f) => /\.jsx?$/.test(f))) readFileSync(f, "u
   for (const [, n] of l.matchAll(/fontSize:\s*["'`]?(\d+)/g)) if (!SIZES[Number(n)]) fails.push(`${f}:${i + 1}: fontSize ${n} is not on the scale: use ${nearest(Number(n))}`);
   for (const [, n] of l.matchAll(/font-size:\s*(\d+)px/g)) if (!SIZES[Number(n)]) fails.push(`${f}:${i + 1}: font-size ${n}px is not on the scale: use ${nearest(Number(n))}px`);
 });
-for (const h of HEAVY) if (!heavySeen.has(h)) fails.push(`"${h}" is not 700 any more: take it off HEAVY (scripts/check-type-scale.mjs)`);
+/* A page's heading (h1, h2, .xx-h2 of 24 px and more) is 600, as on the home page (12-21: half the pages had 700).
+   HEAVY: still 700 (old previews, the blog, the Help Center drafts, the machine pages' own style). Only ever fewer. */
+const HEAVY = new Set(JSON.parse(readFileSync("scripts/heading-debt.json", "utf8")));
+const heavy = (text, file) => {
+  const out = [];
+  postcss.parse(text, { from: file }).walkRules((r) => {
+    let size, weight;
+    r.each((d) => {
+      if (d.type !== "decl") return;
+      const f = d.prop === "font" && d.value.match(/^(?:.*?\s)?(\d+(?:\.\d+)?)px/);
+      if (f) { size = Number(f[1]); weight = d.value.match(/^(?:italic\s+)?(\d{3}|bold)\b/)?.[1] || "400"; }
+      if (d.prop === "font-size") size = parseFloat(d.value);
+      if (d.prop === "font-weight") weight = d.value;
+    });
+    if (!(size >= 24) || !/^(700|bold)/.test(weight || "")) return;
+    for (const sel of r.selectors) if (/(^|[\s>+~.-])h[12]$/.test(sel.trim())) out.push(`${file} ${sel.trim()}`);
+  });
+  return out;
+};
+{ // the two ways past the first version of this check (gpt-review 12-21)
+  const n = heavy('h2 { font: 700 32px/40px Poppins; } .a h1, .b { font-size: 24px; font-weight: 700; }', "x").length, no = heavy('h2 { font-size: 32px; font-weight: 600; /* was font-weight: 700 */ }', "x").length;
+  if (n !== 2 || no) fails.push("scripts/check-type-scale.mjs: the heading check no longer sees both ways of writing a weight");
+}
+const now = new Set(Object.entries(css).flatMap(([f, text]) => heavy(text, f)));
+for (const h of now) if (!HEAVY.has(h)) fails.push(`${h}: a page's heading is weight 600, not 700`);
+for (const h of HEAVY) if (!now.has(h)) fails.push(`"${h}" is not 700 any more: take it off scripts/heading-debt.json`);
 if (fails.length) { console.error(`Type scale (docs/ui-spec.md):\n  ${fails.slice(0, 40).join("\n  ")}${fails.length > 40 ? `\n  … ${fails.length - 40} more` : ""}`); process.exit(1); }
 console.log(`type scale: every text size is one of ${Object.keys(SIZES).length} steps`);

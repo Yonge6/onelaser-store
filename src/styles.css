@@ -5043,7 +5043,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .il-finder { margin-bottom: 16px; }
 .il-finder:hover { background: var(--accent-soft); } /* a box with two buttons, not one big button */
 .il-finder-btns { flex: none; display: flex; align-items: center; gap: 10px; }
-@media (max-width: 760px) { .il-finder-btns { width: 100%; flex-wrap: wrap; gap: 8px; } .il-finder-btns .ih-btn { flex: 1 1 auto; width: auto; padding: 0 12px; white-space: nowrap; } .il-finder .ih-finder-text em { font-size: 14px; line-height: 20px; } } /* side by side where both fit: the list starts higher */
+@media (max-width: 760px) { .il-finder-btns { width: 100%; flex-wrap: wrap; gap: 8px; } .il-finder .il-finder-btns .ih-btn.sm { flex: 1 1 auto; width: auto; padding: 0 12px; white-space: nowrap; } .il-finder .ih-finder-text em { font-size: 14px; line-height: 20px; } } /* side by side where both fit: the list starts higher */
 .ff-brand { white-space: nowrap; } @media (max-width: 760px) { .ff-time { display: none; } }
 .sale-ended { position: fixed; left: 50%; bottom: 24px; z-index: 160; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #111; color: #fff; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); font-size: 16px; line-height: 24px; }
 .sale-ended button { flex: none; height: 40px; padding: 0 16px; border-radius: var(--radius); background: #fff; color: #111; font-weight: 600; }
@@ -5948,8 +5948,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a, .lset-missing, .lset-shop, .lset-help a)::after { content: ""; position: absolute; inset: -11px -6px; }
   /* the menu bar's icons are drawn at 28 to 32 px and stand 4 px apart */
   .site-header-bar .store-btn { position: relative; }
-  :is(.site-header-bar .icon-btn, .site-header-bar .store-btn, .promo-bar-close)::after { content: ""; position: absolute; inset: -8px -2px; }
-  .promo-bar-close::after { inset: -8px; }
+  :is(.site-header-bar .icon-btn, .site-header-bar .store-btn)::after { content: ""; position: absolute; inset: -8px -2px; }
+  .promo-bar-close::after { content: ""; position: absolute; inset: -8px; } /* a rule of its own: inside :is() the longer selector wins */
   /* the home page asks for the call in its last block: the footer under it does not ask again */
   body:has(.ih) .footer-rep { display: none; }
   /* the booking page's own bar (.cs-bar): the floating buttons stand over it */

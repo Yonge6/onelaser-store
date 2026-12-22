@@ -145,6 +145,8 @@ export const VERSION_FOR = {
 const MAKER = "Ships from the maker in about 3–5 weeks.";
 const FILTERS = "Ships from the maker in about 1–3 weeks.";
 const FILTRA = [["Warranty", "1 year (filters not included)"], ["Made in", "North America, with PAT Technology"]];
+/** "Up to 4.5×", "Up to 300 mm/s": a figure, shown through tf("Up to {x}"). With other words in it the value has a translation of its own. */
+export const UP_TO = /^Up to [^a-z]*(mm\/s|mm|dB|W)?$/;
 export const ACCESSORIES = {
   "piburn-grip-lite-for-onelaser": { lead: "Ships in about 2–3 weeks.", specs: [["Holds with", "6-jaw chuck"], ["Rail", "330 mm, no rear support"], ["Good for", "Pens, tumblers, mugs, handled cups"], ["Not for", "Long or heavy pieces"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], box: "Grip head, 6 jaws, normal and short finger jaws, mounting hardware" },
   "piburn-v-for-onelaser": { lead: "Ships in about 1–3 weeks.", specs: [["Holds with", "Roller"], ["Weight", "125 oz"], ["Size", "24 × 10 × 10 in"], ["Gear reduction", "Up to 4.5×"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], video: [["PiBurn Rotary V", "https://cdn.shopify.com/videos/c/vp/358ae2c918964e97baf333da475503c1/358ae2c918964e97baf333da475503c1.HD-720p-1.6Mbps-40622424.mp4", "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/358ae2c918964e97baf333da475503c1.thumbnail.0000000000.jpg?v=1736239903"]] },

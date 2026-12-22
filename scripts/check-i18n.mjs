@@ -53,7 +53,7 @@ for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/d
 { // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
   const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
   // a lowercase word, or one that opens the value ("Included", "Under 150W": 12-21 they stayed English); "Up to …" goes through tf
-  const worded = (v) => !/^Up to [^a-z]*(mm\/s|mm|dB|W)?$/.test(v) && (/\b[a-z]{3,}\b/.test(v) || /^[A-Z][a-z]{3,}(?![A-Za-z])/.test(v));
+  const worded = (v) => !sup.UP_TO.test(v) && (/\b[a-z]{3,}\b/.test(v) || /^[A-Z][a-z]{3,}(?![A-Za-z])/.test(v));
   for (const a of Object.values(sup.ACCESSORIES)) {
     for (const k of ["lead", "works", "note", "box"]) if (a[k]) keys.add(a[k]);
     if (a.needs?.[1]) keys.add(a.needs[1]);

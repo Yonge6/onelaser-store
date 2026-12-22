@@ -4,7 +4,7 @@ import { byHandle, go, img, monthlyText } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
-import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
+import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch, UP_TO } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
 import { Icon, Link, Price, QtyStepper, usd } from "../components/ui.jsx";
@@ -74,7 +74,7 @@ const Monthly = ({ amount }) => (amount >= 1000 ? <p className="su-month">{t("or
 
 /** The product's own questions and long description, as written in the store. */
 /** A fact's value in the visitor's language; "Up to 4.5×" is one sentence with any figure in it. */
-const fact = (v) => (v.startsWith("Up to ") && t(v) === v ? tf("Up to {x}", { x: v.slice(6) }) : t(v));
+const fact = (v) => (UP_TO.test(v) ? tf("Up to {x}", { x: v.slice(6) }) : t(v));
 
 function More({ children }) {
   const { faq = [], desc = "" } = own();

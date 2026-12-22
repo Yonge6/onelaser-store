@@ -325,6 +325,8 @@ if (!/warranty-policy[^>]*data-os26-doc=/.test(rows)) fails.push("os26-pdp.liqui
 if (/data-os26-anchor="FAQS"/.test(rows)) fails.push("os26-pdp.liquid: a line opens the page's guarantee section, whose return fee differs from the policy; open the policy page (data-os26-doc)");
 // the user wants the add-ons list open on the page, never folded behind a line
 if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("src/shopify/pdp.css"))) fails.push("the add-ons list is folded again; it stays open on the page");
+// on phones too, and no row of it hidden: 12-21 the last two went behind a "See 2 more" button
+if (/lb-upsell-ppa-card-(?:product|cont)[^{}]*\{[^}]*(?:display:\s*none|max-height|visibility:\s*hidden)/.test(read("src/shopify/pdp.css").replace(/\/\*[\s\S]*?\*\//g, "")) || /See \$\{[^}]*\} more/.test(read("src/shopify/pdp.js"))) fails.push("a row of the add-ons list (Frequently bought together) is hidden: all of them show, on phones too (the user's decision)");
 
 const css = read("src/shopify/pdp.css");
 if (!/\.lb-upsell-ppa-card-product:has\(\.lb-spc-details-checkbox:checked\)/.test(css) || !/closest\?\.\("\.os26-pdp \.lb-upsell-ppa-card-product"\)/.test(read("src/shopify/pdp.js"))) fails.push("the add-ons (Selleasy) keep their one-card look, a ticked row in blue, and a click anywhere on a row ticks it (pdp.css, pdp.js)");

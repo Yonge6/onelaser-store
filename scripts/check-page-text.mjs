@@ -41,7 +41,7 @@ let words = 0;
 // written by the pre-order app and the delivery box, not by a template: on every machine's page (12-21: English on three)
 for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra"]) {
   const has = JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"));
-  for (const k of ["Ships within {0} business days.", "Pre-order. Ships within {0} business days.", "See {0} more"]) if (!has.includes(k)) bad.push(`${page}/keys.json: "${k}" is missing (the pre-order app or src/shopify/pdp.js writes it)`);
+  for (const k of ["Ships within {0} business days.", "Pre-order. Ships within {0} business days."]) if (!has.includes(k)) bad.push(`${page}/keys.json: "${k}" is missing (the pre-order app writes it)`);
 }
 // the popups' and buttons' own words (src/shopify/pdp.js) that the Hydra Gen2 list has belong in every machine's list
 {

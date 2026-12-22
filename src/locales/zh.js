@@ -3181,6 +3181,6 @@ export default {
   "New Arrivals": "新品",
   "Included": "附带",
   "Up to {x}": "最大 {x}",
-  "Under 150W": "150W 以下",
+  "Under 150W": "低于 150W",
   "Water, 15–25°C": "水冷，15–25°C",
 };
