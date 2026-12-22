@@ -782,20 +782,21 @@ export default function Assistant({ product, guides }) {
     const id = setTimeout(() => setNudge(true), 12000);
     return () => clearTimeout(id);
   }, [product]);
-  // phones: the pill shrinks to its icon while scrolling down, grows back on the way up or when scrolling stops
+  // the pill shrinks to its icon while scrolling down, grows back on the way up or when scrolling stops.
+  // On a product's page it stays an icon after a few seconds or the first scroll: its words lay over the options (12-21).
   const [mini, setMini] = useState(false);
   useEffect(() => {
-    let y = window.scrollY, idle;
+    let y = window.scrollY, idle = product ? setTimeout(() => setMini(true), 5000) : 0;
     const on = () => {
       const ny = window.scrollY;
-      if (Math.abs(ny - y) > 6) setMini(ny > y && ny > 160);
+      if (Math.abs(ny - y) > 6) setMini(product ? true : ny > y && ny > 160);
       y = ny;
       clearTimeout(idle);
-      idle = setTimeout(() => setMini(false), 1400);
+      if (!product) idle = setTimeout(() => setMini(false), 1400);
     };
     window.addEventListener("scroll", on, { passive: true });
     return () => { window.removeEventListener("scroll", on); clearTimeout(idle); };
-  }, []);
+  }, [product]);
   // phones: the drawer takes a history entry, so the system back gesture closes it instead of leaving the page
   // Only an entry this drawer pushed itself is ever popped (a reload keeps history.state, so that cannot be trusted).
   const pushed = useRef(false);

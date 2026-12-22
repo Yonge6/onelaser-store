@@ -35,9 +35,9 @@
     assign money_price_max = price_max | money_with_currency
   endif
 
-  # Machines: whole dollars, without the cents and the currency code US shops leave out
+  # A product's own page: whole dollars, without the cents and the currency code US shops leave out
   assign os26_whole = false
-  if product.type == 'Laser' and template.name == 'product' and cart.currency.iso_code == 'USD'
+  if template.name == 'product' and cart.currency.iso_code == 'USD'
     assign os26_whole = true
     assign money_price = price | money_without_trailing_zeros
   endif
