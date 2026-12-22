@@ -1,44 +1,93 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, go, img, monthlyText } from "../lib.js";
+import { byHandle, go, img, money, monthlyText, popupLink } from "../lib.js";
 import { useCart } from "../cart.jsx";
+import { pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
-import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
+import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, sisters, family, part, swatch, UP_TO } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
-import { Icon, Link, Price, QtyStepper, usd } from "../components/ui.jsx";
+import { Icon, Link, QtyStepper } from "../components/ui.jsx";
+import Lightbox, { two } from "../components/Lightbox.jsx";
 import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
-   machine?). Same frame as the machine page (.ip: gray stage, 464px column, bottom bar). Facts come from
-   src/data/supplies.js, prices, options and stock from the store, questions and the long description from the product
-   itself (window.__OS26__.product, sections/os26-supply.liquid). No machine selling points and no empty review box. */
+   machine?). The buy area is the Hydra page's (the user, 12-21: "头部样式应该要和Hydra购买页差不多…整体要看上去是一个网站的";
+   its values are src/shopify/pdp.css, docs/machine-page-sample.md): the row of sister products under the menu, white
+   pictures with a counter, arrows and a full-screen view, the title, four points, the price between two lines, choice
+   cards, the delivery card, one orange Add to Cart with the red "Buy it now" under it, the promise cards under the
+   pictures, the bottom bar. Their own: the machine check, the colours, the free-shipping bar, the booking button.
+   Facts come from src/data/supplies.js, prices, options and stock from the store, questions and the long description from
+   the product itself (window.__OS26__.product, sections/os26-supply.liquid). Kept by scripts/check-buy-pages.mjs. */
 
 /* While these pages are only tried out with "?view=os26-…", a link to another one keeps the new design. */
 const trying = () => SHOP && (new URLSearchParams(window.location.search).get("view") || "").startsWith("os26-");
 const pageOf = (handle) => `/products/${handle}${trying() ? `?view=os26-${MATERIALS[handle] ? "material" : "accessory"}` : ""}`;
 const own = () => shopData().product || {};
 
-function Stage({ photos, at, setAt, name }) {
-  const go = (n) => setAt((at + n + photos.length) % photos.length);
+/** The products of the same kind (the four acrylics, the rotaries, the FiltraBoxes), in a row under the menu like the machine pages' sizes. */
+function Sisters({ handle }) {
+  const row = sisters(handle).filter(([h]) => byHandle[h]);
+  const box = useRef(null);
+  useEffect(() => { const a = box.current?.querySelector(".on"); if (a) box.current.scrollLeft = a.offsetLeft - (box.current.clientWidth - a.offsetWidth) / 2; }, [handle]); // the one shown is in sight on a phone
+  if (row.length < 2) return null;
+  return <nav className="su-sisters" aria-label={t("More like this")}><div ref={box}><p>{row.map(([h, name]) => <Link key={h} to={pageOf(h)} className={h === handle ? "on" : ""} aria-current={h === handle ? "page" : undefined}>{t(name)}</Link>)}</p></div></nav>;
+}
+
+/** The pictures: a strip to swipe (finger or trackpad), arrows, a counter and small ones on a computer; a click shows one full
+    screen. first: changes when another option is chosen, and the strip starts over with that option's picture. */
+function Stage({ photos, first, name }) {
+  const strip = useRef(null), thumbs = useRef(null);
+  const [at, setAt] = useState(0), [open, setOpen] = useState(null);
+  const step = () => { const [a, b] = strip.current?.children || []; return b ? b.offsetLeft - a.offsetLeft : 1; };
+  const show = (n, smooth = true) => { const i = (n + photos.length) % photos.length; strip.current?.scrollTo({ left: i * step(), behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" }); };
+  useEffect(() => { show(0, false); setAt(0); }, [first]);
+  useEffect(() => { const box = thumbs.current, b = box?.children[at]; if (b) box.scrollTo({ left: b.offsetLeft - (box.clientWidth - b.offsetWidth) / 2 }); }, [at]);
   return (
     <div className="ip-stage">
       <div className="ip-stage-view">
-        <img src={img(photos[at] || photos[0], 1400)} alt={name} />
+        <ul className="su-strip" ref={strip} onScroll={(e) => setAt(Math.min(photos.length - 1, Math.round(e.currentTarget.scrollLeft / step())))}>
+          {photos.map((p, i) => <li key={p}><button type="button" aria-label={tf("Enlarge image {n}", { n: i + 1 })} onClick={() => setOpen(i)}><img src={img(p, 1400)} alt={i ? "" : name} loading={i ? "lazy" : undefined} /></button></li>)}
+        </ul>
         {photos.length > 1 && <>
-          <button type="button" className="ip-arrow prev" aria-label={t("Previous image")} onClick={() => go(-1)}><Icon name="chevron" size={20} /></button>
-          <button type="button" className="ip-arrow next" aria-label={t("Next image")} onClick={() => go(1)}><Icon name="chevron" size={20} /></button>
+          <span className="su-count" aria-hidden="true">{two(at + 1)} / {two(photos.length)}</span>
+          <button type="button" className="ip-arrow prev" aria-label={t("Previous image")} onClick={() => show(at - 1)}><Icon name="chevron" size={20} /></button>
+          <button type="button" className="ip-arrow next" aria-label={t("Next image")} onClick={() => show(at + 1)}><Icon name="chevron" size={20} /></button>
         </>}
+        <span className="su-lens" aria-hidden="true"><Icon name="search" size={20} /></span>
       </div>
-      {photos.length > 1 && <div className="ip-thumbs">
-        {photos.map((p, i) => <button key={p} type="button" className={i === at ? "on" : ""} aria-label={tf("Image {n}", { n: i + 1 })} aria-current={i === at || undefined} onClick={() => setAt(i)}><img src={img(p, 160)} alt="" loading="lazy" /></button>)}
+      {photos.length > 1 && <div className="ip-thumbs" ref={thumbs}>
+        {photos.map((p, i) => <button key={p} type="button" className={i === at ? "on" : ""} aria-label={tf("Image {n}", { n: i + 1 })} aria-current={i === at || undefined} onClick={() => show(i)}><img src={img(p, 160)} alt="" loading="lazy" /></button>)}
       </div>}
+      {open !== null && <Lightbox photos={photos} from={open} name={name} onClose={() => setOpen(null)} />}
+    </div>
+  );
+}
+
+/** The store's title as it is; a size (12" × 12") or "1-on-1" never breaks over two lines. */
+const whole = (title) => title.split(/(\d+" × \d+"|\d+-on-\d+)/).map((part, i) => (i % 2 ? <span key={i} className="nb">{part}</span> : part));
+/* What it weighs and measures is for the details further down: it is a point only when there is nothing better to say. */
+const LATER = ["Weight", "Net weight", "Size", "Power"];
+const byUse = (facts) => [...facts].sort((a, b) => LATER.includes(a[0]) - LATER.includes(b[0]));
+/** Up to four facts, as the machine pages' points: [name, text]. */
+const Points = ({ list }) => (list.length ? <ul className="su-points">{list.slice(0, 4).map(([k, v]) => <li key={k}><b>{tf("{x}:", { x: t(k) })}</b> {v}</li>)}</ul> : null);
+
+/** The price between two lines; beside it the price before the saving, or what one sheet of the pack costs. */
+/** The version the address names: in the store after "?", in our own preview after the "?" of its "#/products/…" address. */
+const askedVariant = () => new URLSearchParams(SHOP ? window.location.search : window.location.hash.split("?")[1] || "").get("variant");
+
+function Cost({ variant, sheet }) {
+  const save = variant.compareAt > variant.price ? variant.compareAt - variant.price : 0;
+  return (
+    <div className="su-price">
+      <div><small>{save ? t("Final price") : t("Price")}</small><b>{money(variant.price)}</b>{save > 0 && <span className="su-save">{t("Save")} {money(save)}</span>}</div>
+      {save > 0 ? <div><small>{t("Regular price")}</small><s>{money(variant.compareAt)}</s>{sheet != null && <em>{t("Per sheet")} {money(sheet)}</em>}</div> : sheet != null ? <div><small>{t("Per sheet")}</small><span>{money(sheet)}</span></div> : null}
     </div>
   );
 }
 
 /** The bottom bar: only while the page's own button is out of view. */
-function Bar({ watch, name, line, button }) {
+function Bar({ watch, price, line, button }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     if (!watch.current) return undefined;
@@ -48,36 +97,69 @@ function Bar({ watch, name, line, button }) {
   }, [watch]);
   if (!on) return null;
   return (
-    <div className="ip-bar su-bar">
-      <div className="ip-bar-name"><strong>{name}</strong><span>{line}</span></div>
-      <div className="ip-bar-btns">{button}</div>
+    <div className="ip-bar su-bar"><div>
+      <p><b>{price}</b><span>{line}</span></p>
+      {button}
+    </div></div>
+  );
+}
+
+/** Shipping and returns, on the machine pages' card. lead: the product's own ship time instead of the store's usual one;
+    final: final sale, and nothing is shipped (software, training). children: the acrylics' way to free shipping. */
+function Shipping({ free, lead, final, children }) {
+  const terms = <Link href="/policies/refund-policy">{t("Refund Policy")}</Link>;
+  if (final) return <div className="su-deliv"><Icon name="shield" size={22} /><div><p><b>{t("Final sale: this can't be returned.")}</b></p><p>{terms}</p></div></div>;
+  return (
+    <div className="su-deliv">
+      <Icon name="truck" size={22} />
+      <div>
+        <p><b>{t("Shipping & delivery")}</b></p>
+        <p><strong>{lead ? t(lead) : tf(SHIP_TEXT.lower48[1], SHIP_VARS)}</strong></p>
+        <p>{free}</p>
+        {children}
+        <p className="su-deliv-end">{t(SHOP_COPY.returnsPromise)} {terms}</p>
+      </div>
     </div>
   );
 }
 
-/** Shipping and returns. lead: the product's own ship time instead of the store's usual one; final: final sale, and
-    nothing is shipped (software, training). */
-function Shipping({ free, lead, final, secure }) {
+/** "Safe & secure checkout" with the ways to pay the store takes, as on the machine pages. */
+const Pay = () => <div className="su-pay"><p>{t("Safe & secure checkout")}</p>{own().pay?.length > 0 && <ul>{own().pay.map((svg) => <li key={svg} dangerouslySetInnerHTML={{ __html: svg }} />)}</ul>}</div>;
+
+/** Under the pictures: talk to us, one more thing worth a look, and what the store stands for. */
+function Promises({ second, final }) {
+  const [to, icon, text] = second;
   return (
-    <ul className="su-notes">
-      {secure && <li><Icon name="lock" size={20} /><span>{t("Safe & Secure Checkout")}</span></li>}
-      {!final && <li><Icon name="truck" size={20} /><span><b>{free}</b>{lead ? t(lead) : tf(SHIP_TEXT.lower48[1], SHIP_VARS)}</span></li>}
-      <li><Icon name="refresh" size={20} /><span>{final ? t("Final sale: this can't be returned.") : t(SHOP_COPY.returnsPromise)} <Link href="https://www.1laser.com/policies/refund-policy">{t("Refund Policy")}</Link></span></li>
-    </ul>
+    <div className="su-assure">
+      <div className="su-assure-acts">
+        <a {...popupLink("book", {}, "#/pages/sales-consultation")} className="main"><Icon name="phone" size={20} /><span>{t("Book a free call")}</span></a>
+        <Link to={to}><Icon name={icon} size={20} /><span>{t(text)}</span></Link>
+      </div>
+      <ul>{[
+        final ? ["/policies/refund-policy", "refresh", "Final sale", "See the refund policy"] : ["/policies/refund-policy", "refresh", "30-Day Returns", "See terms and fees"],
+        !final && ["/pages/shipping-policy", "truck", "Shipping", "See times and areas"],
+        ["contact", "headset", "U.S.-based support", "(626) 800-4130"],
+      ].filter(Boolean).map(([href, name, title, sub]) => <li key={title}><Link {...(href === "contact" ? { to: "/pages/contact-us" } : { href })}><i><Icon name={name} size={20} /></i><b>{t(title)}</b><small>{t(sub)}</small></Link></li>)}</ul>
+    </div>
   );
 }
-/* The same monthly estimate as the machine pages, from $1,000. */
-/* Under $1,000 the live pages still offer to pay over time (Affirm from $50): a link to the financing page, no figure. */
-const Monthly = ({ amount }) => (amount >= 1000 ? <p className="su-month">{t("or")} <b>{monthlyText(amount)}</b>{t("/mo for 24 months (est. 15% APR)")}</p>
-  : amount >= 50 ? <p className="su-month"><Link to="/pages/financing">{t("Prequalify or view other financing options")}</Link></p> : null);
+
+/* The same monthly estimate as before, from $1,000. Under it the live pages still offer to pay over time (Affirm from
+   $50): a link to the financing page, no figure. */
+const Monthly = ({ amount }) => (amount < 50 ? null : <div className="su-month">
+  {amount >= 1000 && <p>{t("or")} <b>{monthlyText(amount)}</b>{t("/mo for 24 months (est. 15% APR)")}</p>}
+  <Link to="/pages/financing">{t("Prequalify or view other financing options")}</Link></div>);
 
 /** The product's own questions and long description, as written in the store. */
+/** A fact's value in the visitor's language; "Up to 4.5×" is one sentence with any figure in it. */
+const fact = (v) => (UP_TO.test(v) ? tf("Up to {x}", { x: v.slice(6) }) : t(v));
+
 function More({ children }) {
   const { faq = [], desc = "" } = own();
   return (
     <>
       {children}
-      {faq.length > 0 && <section className="su-sec"><h2>{t("Common questions")}</h2><div className="su-faq">{faq.map((f) => <details key={f.q}><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}</div></section>}
+      {faq.length > 0 && <section className="su-sec"><h2>{t("Good answers before you commit.")}</h2><div className="su-faq">{faq.map((f) => <details key={f.q}><summary>{f.q}<Icon name="chevron" size={18} /></summary><p>{f.a}</p></details>)}</div></section>}
       {desc && <section className="su-sec"><details className="su-desc" open={desc.replace(/<[^>]+>/g, "").length < 900 || undefined}><summary>{t("Full description")}<Icon name="chevron" size={18} /></summary><div dangerouslySetInnerHTML={{ __html: desc.replace(/<img(?![^>]*\ssrc=)[^>]*>/gi, "") }} /></details></section>}
     </>
   );
@@ -87,7 +169,7 @@ const pictureOf = (v) => v.image || own().pics?.[v.id] || null;
 
 function Material({ product }) {
   const m = MATERIALS[product.handle];
-  const { add, held } = useCart();
+  const { add, held, gone = () => false, onArrival } = useCart();
   /* Colours in the order of their family, light to dark inside it. */
   const list = useMemo(() => {
     const light = (v) => { const h = colors[v.id]; return h ? [1, 3, 5].reduce((s, i) => s + parseInt(h.slice(i, i + 2), 16), 0) : 0; };
@@ -95,49 +177,47 @@ function Material({ product }) {
     return [...product.variants].sort((a, b) => rank(a) - rank(b) || light(b) - light(a));
   }, [product]);
   const groups = FAMILIES.map(([k, label]) => [k, label, list.filter((v) => family(v.title, colors[v.id]) === k).length]).filter((g) => g[2]);
-  const asked = SHOP ? new URLSearchParams(window.location.search).get("variant") : null;
+  const asked = askedVariant();
   const [id, setId] = useState(() => (product.variants.find((v) => v.id === asked) || product.variants.find((v) => v.available) || product.variants[0]).id);
   const [qty, setQty] = useState(1);
   const [many, setMany] = useState(false);
-  const [picks, setPicks] = useState({}); // option id → packs, while several colours are being picked
+  const [picks, showPicks] = useState({}); // option id → packs, while several colours are being picked
+  const keep = useRef(null); // the same list as it is this very moment (src/addPicked.js)
+  const picked = (keep.current ||= pickList(showPicks));
+  useEffect(() => onArrival?.(picked.arrived), [onArrival]); // colours still to be added: the cart is not opened yet
   const [group, setGroup] = useState("");
-  const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
   const btn = useRef(null);
   const variant = product.variants.find((v) => v.id === id);
   const photos = [...new Set([pictureOf(variant), ...(m.photos || []), ...(m.photos ? [] : product.images.slice(0, 4))].filter(Boolean))];
 
   const choose = (v) => {
-    setId(v.id); setAt(0);
-    if (many && v.available) setPicks((p) => { const n = { ...p }; if (n[v.id]) delete n[v.id]; else n[v.id] = 1; return n; });
+    setId(v.id);
+    if (many && v.available) picked.edit((p) => { const n = { ...p }; if (n[v.id]) delete n[v.id]; else n[v.id] = 1; return n; });
     if (SHOP) { const u = new URL(window.location.href); u.searchParams.set("variant", v.id); window.history.replaceState(window.history.state, "", u); }
   };
-  const several = () => { setMany(!many); setPicks(!many && variant.available ? { [id]: qty } : {}); };
+  const several = () => { setMany(!many); picked.edit(!many && variant.available ? { [id]: qty } : {}); };
   const chosen = many ? Object.entries(picks).map(([k, n]) => [product.variants.find((v) => v.id === k), n]) : [[variant, qty]];
   const packs = chosen.reduce((s, [, n]) => s + n, 0);
+  const packsText = packs === 1 ? t("1 pack") : tf("{n} packs", { n: packs });
   const total = chosen.reduce((s, [v, n]) => s + v.price * n, 0);
   const ready = packs > 0 && chosen.every(([v]) => v.available) && !busy;
 
   const commit = async (thenCheckout) => {
     setBusy(true);
-    let all = true;
-    for (const [v, n] of chosen) { // one after the other: a colour that went in leaves the list, one that did not stays
-      const ok = await add(product.handle, v.id, n);
-      if (ok === false || ok === null) { all = false; break; }
-      if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; });
-    }
-    if (!many) setQty(1);
+    let all;
+    if (many) all = await picked.send({ add: (k, n, more) => add(product.handle, k, n, more), gone });
+    else { all = !!(await add(product.handle, variant.id, qty)); if (all || gone(variant.id)) setQty(1); } // not added: the number the visitor chose stays
     setBusy(false);
     if (all && thenCheckout === true) go("/checkout");
   };
 
   /* Free shipping: checked in the store's shipping calculator for acrylic only, so only acrylic counts and shows it. */
   const acrylics = Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === "acrylic" && byHandle[h]).flatMap((h) => byHandle[h].variants);
-  const sum = m.group === "acrylic" ? acrylics.reduce((s, v) => s + held([v.id]) * v.price, 0) + total : 0;
+  const sum = m.group === "acrylic" ? acrylics.reduce((s, v) => s + held([v.id]) * v.price, 0) + chosen.reduce((s, [v, n]) => s + (gone(v.id) ? 0 : v.price * n), 0) : 0; // in the cart, and what this click would add
   const more = Math.ceil((FREE_SHIP_OVER - sum) / variant.price);
-  const family4 = Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === m.group && byHandle[h]);
   const label = !variant.available && !many ? t("Sold Out") : busy ? t("Adding…") : many && !packs ? t("Pick your colors") : t("Add to Cart");
-  const button = <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{label}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
+  const button = <button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{label}</button>;
 
   const table = <table><thead><tr><th scope="col">{t("Job")}</th><th scope="col">{t("Laser speed")}</th><th scope="col">{t("Laser power")}</th></tr></thead><tbody>
                 <tr><th scope="row">{t("Engrave")}<small>{ENGRAVE[2]}</small></th><td>{ENGRAVE[0]}</td><td>{ENGRAVE[1]}</td></tr>
@@ -147,42 +227,46 @@ function Material({ product }) {
 
   return (
     <div className="su">
+      <Sisters handle={product.handle} />
       <section className="ip">
-        <Stage photos={photos} at={Math.min(at, photos.length - 1)} setAt={setAt} name={`${m.name}, ${variant.title}`} />
+        <div className="su-side">
+          <Stage photos={photos} first={id} name={`${m.name}, ${variant.title}`} />
+          <Promises second={["/wiki/materials", "bolt", "Settings for every material"]} />
+        </div>
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/materials">{t("Materials")}</Link> / <Link to={`/collections/${m.group}`}>{m.group === "acrylic" ? t("Acrylic") : t("Leatherette")}</Link></p>
-          <h1>{product.title || m.name}</h1>
-          <p className="ip-sub"><span>{m.size}</span>{m.thick && <span>{m.thick}</span>}<span>{tf("{n} sheets", { n: m.sheets })}</span></p>
-          <p className="su-line">{t(m.line)}</p>
-          <p className="su-price"><Price product={product} variant={variant} /><small>{tf("{price} a sheet", { price: usd(variant.price / m.sheets) })}</small></p>
+          <h1>{whole(product.title || m.name)}</h1>
+          <Points list={[["Finish", t(m.line)], ["Sheet size", [m.size, m.thick].filter(Boolean).join(", ")], ["In the pack", tf("{n} sheets", { n: m.sheets })], ["Good for", t(m.uses)]]} />
+          <Cost variant={variant} sheet={variant.price / m.sheets} />
+          <Monthly amount={total} />
 
-          {family4.length > 1 && <>
-            <div className="ip-label"><span>{m.group === "acrylic" ? t("Acrylic type") : t("Leatherette type")}</span></div>
-            <div className="su-types">{family4.map((h) => <Link key={h} to={pageOf(h)} className={h === product.handle ? "on" : ""} aria-current={h === product.handle ? "page" : undefined}>{t(MATERIALS[h].short)}</Link>)}</div>
-          </>}
-
-          <div className="ip-label su-color"><span>{t("Color")}: <b>{variant.title}</b>{!variant.available && <i> ({t("Sold Out")})</i>}</span><button type="button" aria-pressed={many} onClick={several}>{many ? t("Just one color") : t("Mix colors")}</button></div>
+          <div className="ip-label su-color"><span>{t("Color")}: <b>{variant.title}</b>{!variant.available && <i> ({t("Sold Out")})</i>}</span><button type="button" aria-pressed={many} disabled={busy} onClick={several}>{many ? t("Just one color") : t("Mix colors")}</button></div>
           {groups.length > 2 && list.length > 10 && <div className="su-fams">
             {[["", tf("All {n}", { n: list.length })], ...groups.map(([k, l]) => [k, t(l)])].map(([k, l]) => <button key={k} type="button" aria-pressed={group === k} onClick={() => setGroup(k)}>{l}</button>)}
           </div>}
           <div className="su-swatches">
             {list.filter((v) => !group || family(v.title, colors[v.id]) === group).map((v) => {
               const on = many ? !!picks[v.id] : v.id === id;
-              return <button key={v.id} type="button" title={v.title} aria-label={v.available ? v.title : `${v.title} (${t("Sold Out")})`} aria-pressed={on} className={v.available ? "" : "out"} style={{ background: colors[v.id] }} onClick={() => choose(v)}><img src={swatch(pictureOf(v), m.group, 160)} alt="" loading="lazy" />{on && <Icon name="check" size={18} />}</button>;
+              return <button key={v.id} type="button" title={v.title} aria-label={v.available ? v.title : `${v.title} (${t("Sold Out")})`} aria-pressed={on} className={v.available ? "" : "out"} style={{ background: colors[v.id] }} disabled={busy} onClick={() => choose(v)}><img src={swatch(pictureOf(v), m.group, 160)} alt="" loading="lazy" />{on && <Icon name="check" size={18} />}</button>;
             })}
           </div>
 
-          {many
-            ? packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} onChange={(q) => setPicks((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>
-            : <div className="su-qty"><span>{t("Packs")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>}
+          {many && packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} disabled={busy} onChange={(q) => picked.edit((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>}
 
-          {(many || qty > 1) && packs > 0 && <p className="su-total"><span>{tf("{n} packs", { n: packs })}</span><b>{usd(total)}</b></p>}
-          <div className="su-add" ref={btn}>{button}</div>
-          {m.group === "acrylic" && <div className="su-free">
-            <p>{more > 0 ? (more === 1 ? t("Add 1 more pack and it all ships free.") : tf("Add {n} more packs and it all ships free.", { n: more })) : t("Your acrylic ships free.")}</p>
-            <i><b style={{ width: `${Math.min(100, Math.round((sum / FREE_SHIP_OVER) * 100))}%` }} /></i>
-          </div>}
-          <Shipping free={m.group === "acrylic" ? tf("Acrylic orders over {price} ship free in the lower 48 states.", { price: `$${FREE_SHIP_OVER}` }) : t("Shipping is calculated at checkout.")} />
+          <Shipping free={m.group === "acrylic" ? tf("Acrylic orders over {price} ship free in the lower 48 states.", { price: `$${FREE_SHIP_OVER}` }) : t("Shipping is calculated at checkout.")}>
+            {m.group === "acrylic" && variant.price > 0 && <div className="su-free">
+              <p>{more > 0 ? (more === 1 ? t("Add 1 more pack and it all ships free.") : tf("Add {n} more packs and it all ships free.", { n: more })) : t("Your acrylic ships free.")}</p>
+              <i><b style={{ width: `${Math.min(100, Math.round((sum / FREE_SHIP_OVER) * 100))}%` }} /></i>
+            </div>}
+          </Shipping>
+
+          {(many || qty > 1) && packs > 0 && <p className="su-total"><span>{packsText}</span><b>{money(total)}</b></p>}
+          <div className="su-add" ref={btn}>
+            {!many && <QtyStepper value={qty} min={1} disabled={busy} onChange={setQty} />}
+            {button}
+            {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy it now")}</button>}
+          </div>
+          {(packs ? total : variant.price) > 0 && <Pay />}
         </div>
       </section>
 
@@ -209,7 +293,7 @@ function Material({ product }) {
           </section>
         </More>
       </div>
-      <Bar watch={btn} name={m.name} line={many ? tf("{n} packs", { n: packs }) : variant.title} button={button} />
+      <Bar watch={btn} price={money(many || packs ? total : variant.price)} line={many ? packsText : variant.title} button={button} />
     </div>
   );
 }
@@ -286,30 +370,29 @@ const fitOf = (handle, machine) => (!machine ? "" : FITS_ASK.includes(handle) ? 
 function Accessory({ product }) {
   const r = ROTARIES[product.handle];
   const name = r?.name || product.name;
-  const { add } = useCart();
+  const { add, gone = () => false } = useCart();
   const [machine, setMachine0] = useState(mine);
   const setMachine = (k) => { setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
-  const [picked, setPicked0] = useState(() => (SHOP ? new URLSearchParams(window.location.search).get("variant") : null)); // a version the address names (a search find, a shared link)
+  const [picked, setPicked0] = useState(askedVariant); // a version the address names (a search find, a shared link)
   // the address follows the choice, so a reload or a shared link shows the same version
   const setPicked = (v) => { setPicked0(v); if (SHOP) { const u = new URL(window.location.href); if (v) u.searchParams.set("variant", v); else u.searchParams.delete("variant"); window.history.replaceState(window.history.state, "", u); } };
   const [qty, setQty] = useState(1);
-  const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
   const btn = useRef(null);
-  const forMine = product.variants.find((v) => v.title && v.title === VERSION_FOR[product.handle]?.[machine]);
+  const suits = (VERSION_FOR[product.handle]?.[machine] || []).map((x) => product.variants.find((v) => v.title === x)).filter(Boolean); // the versions made for this machine, the one to start on first
+  const forMine = suits.find((v) => v.available) || suits[0];
   const variant = product.variants.find((v) => v.id === picked) || forMine || product.variants.find((v) => v.available) || product.variants[0];
   // every picture the store has for this product (window.__OS26__.product.images), as the live page shows them
   const pics = own().handle === product.handle && own().images?.length ? own().images : product.images;
   const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...pics].filter(Boolean))];
-  const other = !!forMine && variant.id !== forMine.id; // made for this machine, but in another version than the one shown
+  const other = !!forMine && !suits.includes(variant); // made for this machine, but in another version than the one shown
   const fit = other ? "no" : fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
-  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty); setQty(1); setBusy(false); if (ok !== false && ok !== null && thenCheckout === true) go("/checkout"); };
+  const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty), all = ok !== false && ok !== null; if (all || gone(variant.id)) setQty(1); setBusy(false); if (all && thenCheckout === true) go("/checkout"); };
   const ready = variant.available && !busy;
   const button = a.booked ? <button type="button" className="buy-now" onClick={() => openBooking()}>{t("Schedule Your Time")}</button>
-    : <><button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>{ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy Now")}</button>}</>;
-  const save = variant.compareAt > variant.price ? variant.compareAt - variant.price : 0;
+    : <button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>;
   const specs = [...(a.specs || []), ...(Object.entries(a.version || {}).find(([k]) => variant.title?.startsWith(k))?.[1] || [])];
   const need = a.needs && byHandle[a.needs[0]];
   const filtra = FILTRA_FOR[product.handle] ? Object.keys(FILTRA_FOR).filter((h) => byHandle[h]) : [];
@@ -318,18 +401,23 @@ function Accessory({ product }) {
 
   return (
     <div className="su">
+      <Sisters handle={product.handle} />
       <section className="ip">
-        <Stage photos={photos} at={Math.min(at, photos.length - 1)} setAt={setAt} name={name} />
+        <div className="su-side">
+          <Stage photos={photos} first={variant.id} name={name} />
+          <Promises second={r ? ["/collections/rotary", "refresh", "See all rotaries"] : ["/collections/accessories", "layers", "See all accessories"]} final={a.final} />
+        </div>
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/accessories">{t("Accessories")}</Link>{r && <> / <Link to="/collections/rotary">{t("Rotary attachments")}</Link></>}</p>
-          <h1>{product.title || name}</h1>
+          <h1>{whole(product.title || name)}</h1>
           <p className="su-line">{t(r?.line || product.tagline)}</p>
-          <p className="su-price"><Price product={product} variant={variant} />{save > 0 && <span className="su-save">{t("Save")} {usd(save)}</span>}</p>
+          <Points list={byUse(multi ? ROTARY_SPECS : specs).map(([k, v]) => [k, fact(v)])} />
+          <Cost variant={variant} />
           <Monthly amount={variant.price * qty} />
 
           {a.works ? <p className="su-fit info"><Icon name="check" size={20} /><span>{t(a.works)}{need && !a.needs[1] && <> <Link to={pageOf(need.handle)}>{tf("See the {name}", { name: need.name })}</Link></>}</span></p> : <>
           <div className="ip-label"><span>{t("Which machine do you have?")}</span></div>
-          <div className="su-types" role="group" aria-label={t("Which machine do you have?")}>{MACHINE_FITS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === machine} className={k === machine ? "on" : ""} onClick={() => { setMachine(k === machine ? "" : k); if (VERSION_FOR[product.handle]) setPicked(null); /* only where we know the version for each machine: a chosen C150 tube must not turn into a C100 */ }}>{t(l)}</button>)}</div>
+          <div className="su-types" role="group" aria-label={t("Which machine do you have?")}>{MACHINE_FITS.map(([k, l]) => <button key={k} type="button" aria-pressed={k === machine} className={k === machine ? "on" : ""} onClick={() => { setMachine(k === machine ? "" : k); const made = k !== machine && VERSION_FOR[product.handle]?.[k]; if (made && !made.includes(variant.title)) setPicked(null); /* a version that fits stays; only where we know the version for each machine: a chosen C150 tube must not turn into a C100 */ }}>{t(l)}</button>)}</div>
           <div aria-live="polite">{fit && <p className={`su-fit ${fit}`}><Icon name={fit === "yes" ? "check" : fit === "no" ? "close" : "help"} size={20} /><span>
             {other ? tf("This version doesn't fit {machine}. Pick {version}.", { machine: t(label), version: forMine.title }) : fit === "yes" ? tf("Fits your {machine}.", { machine: t(label) }) : fit === "no" ? tf("Doesn't fit {machine}.", { machine: t(label) }) : tf("We're not sure about {machine}. Ask us before you order.", { machine: t(label) })}
             {fit === "no" && machine === "vertigo" && r && ` ${t("VertiGo already has a rotary built in.")}`}
@@ -338,14 +426,23 @@ function Accessory({ product }) {
 
           {product.variants.length > 1 && <>
             <div className="ip-label"><span>{t(product.optionName || "Version")}</span></div>
-            <div className="su-types">{product.variants.map((v) => <button key={v.id} type="button" aria-pressed={v.id === variant.id} className={v.id === variant.id ? "on" : ""} onClick={() => { setPicked(v.id); setAt(0); }}>{v.title}</button>)}</div>
+            <div className="su-types cards">{product.variants.map((v) => <button key={v.id} type="button" aria-pressed={v.id === variant.id} className={v.id === variant.id ? "on" : ""} onClick={() => setPicked(v.id)}>{v.title}</button>)}</div>
+          </>}
+
+          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />
+          {need && a.needs[1] && <>
+            <div className="ip-label"><span>{t("Goes with it")}</span></div>
+            <Link to={pageOf(need.handle)} className="su-need"><img src={img(need.images[0], 240)} alt="" loading="lazy" /><span><b>{need.name}</b><small>{t(a.needs[1])}</small></span><em>{money(need.price)}</em></Link>
           </>}
 
           {a.booked ? <div ref={btn}><BookButton handle={product.handle} /></div> : <>
-          <div className="su-qty"><span>{t("Quantity")}</span><QtyStepper value={qty} min={1} onChange={setQty} /></div>
-          {qty > 1 && <p className="su-total"><span>{tf("Quantity {n}", { n: qty })}</span><b>{usd(variant.price * qty)}</b></p>}
-          <div className="su-add" ref={btn}>{button}</div></>}
-          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} secure={a.secure} />
+          {qty > 1 && <p className="su-total"><span>{tf("Quantity {n}", { n: qty })}</span><b>{money(variant.price * qty)}</b></p>}
+          <div className="su-add" ref={btn}>
+            <QtyStepper value={qty} min={1} disabled={busy} onChange={setQty} />
+            {button}
+            {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy it now")}</button>}
+          </div></>}
+          {variant.price > 0 && <Pay />}
           {a.trust && <ul className="su-trust">{a.trust.map(([icon, text, to]) => {
             const inner = <><img src={`https://www.1laser.com/cdn/shop/files/${icon}?width=80`} alt="" width="32" height="32" loading="lazy" /><span>{t(text)}</span></>;
             return <li key={icon}>{to ? <Link to={to}>{inner}</Link> : inner}</li>;
@@ -369,12 +466,8 @@ function Accessory({ product }) {
           </section>}
           {specs.length > 0 && <section className="su-sec">
             <h2>{t("Details")}</h2>
-            <dl className="su-dl">{specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}{a.box && <div><dt>{t("In the box")}</dt><dd>{t(a.box)}</dd></div>}</dl>
+            <dl className="su-dl">{specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{fact(v)}</dd></div>)}{a.box && <div><dt>{t("In the box")}</dt><dd>{t(a.box)}</dd></div>}</dl>
             {a.note && <p className="su-note">{t(a.note)}</p>}
-          </section>}
-          {need && a.needs[1] && <section className="su-sec">
-            <h2>{t("Goes with it")}</h2>
-            <Link to={pageOf(need.handle)} className="su-need"><img src={img(need.images[0], 240)} alt="" loading="lazy" /><span><b>{need.name}</b><small>{t(a.needs[1])}</small></span><em>{usd(need.price)}</em></Link>
           </section>}
           {a.video && <section className="su-sec">
             <h2>{t("See it at work")}</h2>
@@ -388,8 +481,8 @@ function Accessory({ product }) {
               return <li key={h} className={here ? "here" : ""}>
                 <Link to={pageOf(h)} className="su-rot-pic" tabIndex={-1} aria-hidden="true"><img src={img(p.images[0], 400)} alt="" loading="lazy" /></Link>
                 <h3>{here ? p.name.split(" – ")[0] : <Link to={pageOf(h)}>{p.name.split(" – ")[0]}</Link>}</h3>
-                <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{usd(p.price)}</p>
-                <dl><div><dt>{t("Duty")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{t(row("Noise"))}</dd></div>}</dl>
+                <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{money(p.price)}</p>
+                <dl><div><dt>{t("Duty")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{fact(row("Noise"))}</dd></div>}</dl>
               </li>;
             })}</ul>
           </section>}
@@ -400,7 +493,7 @@ function Accessory({ product }) {
               return <li key={h} className={here ? "here" : ""}>
                 <Link to={pageOf(h)} className="su-rot-pic" tabIndex={-1} aria-hidden="true"><img src={img(p.images[0], 400)} alt="" loading="lazy" /></Link>
                 <h3>{here ? o.name : <Link to={pageOf(h)}>{o.name}</Link>}</h3>
-                <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{usd(p.price)}</p>
+                <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{money(p.price)}</p>
                 <dl><div><dt>{t("Holds with")}</dt><dd>{t(o.holds)}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(o.best)}</dd></div>{o.not && <div><dt>{t("Not for")}</dt><dd>{t(o.not)}</dd></div>}</dl>
                 {f && <p className={`su-rot-fit ${f}`}>{f === "yes" ? t("Fits your machine") : f === "no" ? t("Doesn't fit your machine") : t("Ask us about your machine")}</p>}
               </li>;
@@ -408,7 +501,7 @@ function Accessory({ product }) {
           </section>}
         </More>
       </div>
-      <Bar watch={btn} name={name} line={variant.title || (label && fit === "yes" ? tf("Fits your {machine}.", { machine: t(label) }) : "")} button={button} />
+      <Bar watch={btn} price={money(variant.price * qty)} line={variant.title || name} button={button} />
     </div>
   );
 }
@@ -416,5 +509,6 @@ function Accessory({ product }) {
 export default function Supply({ handle }) {
   const product = byHandle[handle];
   if (!product) return null;
-  return MATERIALS[handle] ? <Material key={handle} product={product} /> : <Accessory key={handle} product={product} />;
+  const key = SHOP ? handle : `${handle} ${askedVariant() || ""}`; // in our own preview a link to another version of the same product changes only the address
+  return MATERIALS[handle] ? <Material key={key} product={product} /> : <Accessory key={key} product={product} />;
 }

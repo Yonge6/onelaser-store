@@ -8,9 +8,10 @@ import { goToFinder } from "../components/Finder.jsx";
 import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { jobFit } from "../data/compare.js";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
-import { LIST_LEAD, LIST_PICS, LIST_SERIES } from "../data/listPages.js";
+import { LIST_LEAD, LIST_PICS, LIST_SERIES, LIST_TILES, TILE_OF } from "../data/listPages.js";
 import { SERIES_COPY } from "../data/site.js";
 import { Crumb } from "./supportParts.jsx";
+import Clearance from "./Clearance.jsx";
 import "../list.css";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -80,7 +81,9 @@ const TREE = [
   ["Accessories", "accessories", [["Rotary Attachments", "rotary"], ["Fume Extractors", "fume"], ["Lens, Mirrors & Tubes", "optics"], ["Chillers", "cooling"], ["Expansion", "expansion"], ["Software & Training", "software"]]],
   ["Materials", "materials", [["Acrylic Sheets", "acrylic"], ["Leatherette", "leatherette"]]],
 ];
-const thumb = (h) => products.find(collections[h]?.filter || (() => false))?.images[0];
+/* The picture of a category tile. "All" shows several products together (LIST_TILES), never the first one's own photo, which
+   is also the picture of the category next to it; a machine series shows the front view its cards use. */
+const thumb = (h) => (LIST_TILES[h] ? asset(LIST_TILES[h]) : img(frontImg(products.find((p) => p.handle === TILE_OF[h]) || products.find(collections[h]?.filter || (() => false))), 200));
 
 /* While the pointer is on a card its photos take turns (up to 5, one a second); leaving shows the first again.
    The others are loaded only once someone points at the card. Not on touch screens (no pointer resting on a card),
@@ -116,7 +119,9 @@ function FitMeter({ handle }) {
 
 /* option: the one color or version this card is about (a search that matched it): its picture, price and stock, and "Add to
    cart" adds that one. `to` is then the store's address of it. */
-export function Card({ product, option = null, to = `/products/${product.handle}` }) {
+/* brief: without the machine's facts and meters (search results mix machines with accessories: beside a machine's card a
+   rotary's stood half empty). */
+export function Card({ product, option = null, to = `/products/${product.handle}`, brief = false, pop = false }) {
   const machine = product.kind === "machine";
   const sale = option || product;
   const pics = useMemo(() => [...new Set([option?.image || (machine ? frontImg(product) : product.images[0]), ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
@@ -129,13 +134,13 @@ export function Card({ product, option = null, to = `/products/${product.handle}
       </Link>
       <h3><Link to={to}>{product.name}</Link></h3>
       {option?.title && <p className="il-match">{option.title}</p>}
-      {machine && (
+      {machine && !brief && (
         <ul className="il-specs">
           {glanceRows(product, { full: false }).slice(0, 2).map(([icon, value, label]) => <li key={label}><Icon name={icon} size={15} /><span><b>{t(value)}</b> {t(label)}</span></li>)}
           {product.bestFor && <li><Icon name="target" size={15} /><span><b>{t("Best for")}:</b> {t(product.bestFor)}</span></li>}
         </ul>
       )}
-      {machine && <FitMeter handle={product.handle} />}
+      {machine && !brief && <FitMeter handle={product.handle} />}
       {/* every card: the home page's pair of buttons (Home.jsx, product cards), same look and order:
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">
@@ -145,7 +150,7 @@ export function Card({ product, option = null, to = `/products/${product.handle}
           {(!sale.available || sale.compareAt > sale.price) && <i className="ih-card-break" aria-hidden="true" />}
           {!sale.available ? <em className="out">{t("Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>
         <div className="ih-card-btns">
-          <AddButton product={product} option={option} className="ih-btn line sm" drop="up" />
+          <AddButton product={product} option={option} className="ih-btn line sm" drop="up" pop={pop} />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
         </div>
       </div>
@@ -182,7 +187,12 @@ function Group({ title, children }) {
   );
 }
 
-export default function Collection({ handle, search, shop }) {
+/* Clearance has a page of its own: a few machines need no filters. */
+export default function Collection(props) {
+  return props.handle === "clearance" ? <Clearance shop={props.shop} /> : <Listing {...props} />;
+}
+
+function Listing({ handle, search, shop }) {
   /* Inside the theme (shop = { title, handles }) the store decides which products are in the collection and their order. */
   const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
   const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
@@ -250,7 +260,7 @@ export default function Collection({ handle, search, shop }) {
         <div>
           {strip.map(([label, h]) => (
             <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>
-              <span><img src={img(thumb(h), 200)} alt="" loading="lazy" /></span>
+              <span><img src={thumb(h)} alt="" loading="lazy" /></span>
               <b>{t(label)}</b>
             </Link>
           ))}

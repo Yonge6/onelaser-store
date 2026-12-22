@@ -11,6 +11,10 @@
   cart-drawer.os26-added .os26-cd-title{display:none}
   cart-drawer .os26-cd-ok{flex:none}
   cart-drawer .os26-cd-pair{display:flex;align-items:center}
+  /* the drawer shows two add-ons and two materials, the cart page all six (cartux.js, pairsOnPage) */
+  cart-drawer .os26-cd-more{display:none}
+  cart-drawer .os26-cd-pair-opt{display:block;color:#5f5f64;font-size:12px;line-height:1.35}
+  cart-drawer .os26-cd-pair-opt span{display:inline-block}
   cart-drawer .os26-cd-pairs ul{list-style:none;margin:0;padding:0;display:grid}
   cart-drawer .os26-cd-pair-img{flex:none;overflow:hidden;display:block}
   cart-drawer .os26-cd-pair-img img{width:100%;height:100%;object-fit:contain;display:block}
@@ -103,7 +107,7 @@
   @property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
   @keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
   @keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
-  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
   cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { animation: none; } }
   /* Check out under way, pre-orders with their ship time (src/shopify/cartux.js) */
@@ -121,7 +125,7 @@
   cart-drawer #CartDrawer .os26-cost-note{display:none!important}
   cart-drawer #CartDrawer .os26-cd-final{margin:8px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-cd-info{margin:8px 0 0}
-  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0b7fc0;cursor:pointer;list-style:none}
+  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0a70aa;cursor:pointer;list-style:none}
   cart-drawer #CartDrawer .os26-cd-info summary::-webkit-details-marker{display:none}
   cart-drawer #CartDrawer .os26-cd-info summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
   cart-drawer #CartDrawer .os26-cd-info[open] summary::after{margin-top:3px;transform:rotate(225deg)}
@@ -149,7 +153,7 @@
   /* over $20,000 Affirm shows a sentence without its popup, over $30,000 nothing: our ways-to-pay popup opens there */
   cart-drawer #CartDrawer .os26-cd-fin{margin:8px 0 0;font-size:12px;line-height:18px;cursor:pointer}
   cart-drawer #CartDrawer .os26-cd-fin .affirm-as-low-as{display:inline!important;margin:0!important}
-  cart-drawer #CartDrawer .os26-cd-fin a{color:#0b7fc0;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  cart-drawer #CartDrawer .os26-cd-fin a{color:#0a70aa;font-weight:600;text-decoration:underline;text-underline-offset:2px}
   cart-drawer #CartDrawer .os26-cd-fin:has(.affirm-modal-trigger) .os26-cd-fin-go{display:none}
   body:has(cart-drawer.active) :is(#os26-header,#os26-layer) .tdlg-scrim{z-index:1000000001}
   cart-drawer #CartDrawer .cart__ctas{margin-top:10px}

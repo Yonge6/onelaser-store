@@ -126,3 +126,6 @@
   .ob-news-form .ob-btn { padding: 0 20px; }
   .ob-pager { margin-top: 32px; }
 }
+
+/* phones: a finger-sized touch area around the short text links */
+@media (max-width: 860px) { .ob :is(.ob-lbl, .ob-more) { position: relative; z-index: 1; } .ob .ob-more::after { content: ""; position: absolute; inset: -12px -6px; } .ob .ob-lbl::after { content: ""; position: absolute; inset: -10px -6px -4px; } }

@@ -270,7 +270,9 @@
       note.style.cssText = 'margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:600;color:#242424;text-align:center';
       box.insertAdjacentElement('afterend', note);
     }
-    if (note.textContent !== text) note.textContent = text;
+    // compared with what was written last, not with what is shown: pagetext.js translates the line, and writing the
+    // English back each time made the two take turns for ever (12-21, XRF Gen2 70W)
+    if (note.dataset.said !== text) { note.dataset.said = text; note.textContent = text; }
   }
   var queued = false;
   function schedule() {

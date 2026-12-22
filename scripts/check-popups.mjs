@@ -5,10 +5,13 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const BOXES = ["tdlg", "tp-dialog", "ic-ask", "ic-offer", "qx", "lead-box"]; // cards over the page
 const WHOLE = ["cd", "cm-sheet", "addbtn-sheet", "ai-panel", "is-modal", "lead"]; // side panel, whole page, chat, video, a card's veil
-const CLOSES = ["tdlg-x", "tp-close", "cm-sheet-x", "ff-x", "ic-terms-x", "qx-x", "cd-x", "addbtn-close", "lead-x"];
+const CLOSES = ["tdlg-x", "tp-close", "cm-sheet-x", "ff-x", "ic-terms-x", "qx-x", "cd-x", "addbtn-close", "lead-x", "lb-x"];
 const BARS = ["promo-bar-close", "icon-btn", "icon-btn only-mobile", "ai-icon"]; // the promo bar, the header's menus, the chat: no popups
 const fails = [];
 const css = readFileSync("src/styles.css", "utf8"), pdp = readFileSync("src/shopify/pdp.css", "utf8");
+/* The added-to-cart message sits in the middle: without its own width it was squeezed to half the screen, one word a line (12-21) */
+const toast = /\.os26-toast \{([^}]*)\}/.exec(readFileSync("src/shopify/shop.css", "utf8"))?.[1] || "";
+if (!/[; ]width: max-content;/.test(toast) || !/max-width: min\(/.test(toast)) fails.push("src/shopify/shop.css .os26-toast: give it width: max-content and a max-width of min(…vw, …px), or the message breaks into a narrow column");
 const shared = css.slice(css.indexOf("/* Every popup alike"));
 for (const dir of ["src/components", "src/pages"]) for (const f of readdirSync(dir).filter((n) => n.endsWith(".jsx"))) {
   const code = readFileSync(`${dir}/${f}`, "utf8");
@@ -28,5 +31,9 @@ for (const [what, re] of [["feature popup", /dialog\.os26-sheet \{[^}]*border-ra
 const drawer = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
 if (!/cart\.total_price > 2000000[\s\S]*data-os26-fin[\s\S]*os26-cd-fin-go/.test(drawer) || !/addEventListener\("click", payOverTime\)/.test(readFileSync("src/shopify/cartux.js", "utf8"))) fails.push("the cart drawer's Affirm line must open the ways-to-pay popup above $20,000, where Affirm has none");
 if (!/:is\(#os26-header,#os26-layer\) \.tdlg-scrim\{z-index:1000000001\}/.test(readFileSync("scripts/cart-drawer-snippets.mjs", "utf8"))) fails.push("a popup opened from the cart drawer must lie over the drawer (cart-drawer-snippets.mjs)");
+// the coupon popup of the mail app: our look on every page, whichever layout draws it, and its tab never over an open panel
+const kl = readFileSync("shopify-theme/snippets/os26-klaviyo.liquid", "utf8");
+for (const f of ["layout/os26.liquid", "snippets/os26-chrome.liquid"]) if (!readFileSync(`shopify-theme/${f}`, "utf8").includes("{% render 'os26-klaviyo' %}")) fails.push(`${f} must render os26-klaviyo: without it the coupon popup keeps the mail app's look there, and its tab lies over the chat and the cart`);
+for (const [what, s] of [["24px corners", "border-radius:24px!important"], ["the popups' shadow", "0 32px 96px -24px rgba(0,0,0,.45)"], ["the popups' veil", "rgba(17,17,20,.5)!important"], ["the sheet's corners on phones", "20px 20px 0 0"], ["the tab waiting for the chat, the popups, the cart and the feature sheet", 'html:has(.ai-panel,#os26-layer [aria-modal="true"],.cd,.os26-sheet[open])']]) if (!kl.includes(s)) fails.push(`os26-klaviyo.liquid lacks ${what}`);
 if (fails.length) { console.error("popups:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("popups: one look, one close button");

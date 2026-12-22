@@ -17,7 +17,15 @@ for (const p of products.filter((x) => x.kind === "material")) {
 }
 /* Names whose family is easy to get wrong. */
 for (const [name, want] of [["Dark Sage Green", "green"], ["Matte Coffee Brown", "orange"], ["Matte Arctic Blue", "blue"], ["Fluorescent Orange", "orange"], ["Matte Olive Green", "green"], ["Walnut to Black", "orange"], ["Black to Gold", "neutral"], ["Pastel Dusty Rose Pink", "pink"], ["Yellow Gold", "yellow"]]) if (family(name) !== want) fails.push(`family("${name}") is ${family(name)}, expected ${want}`);
-for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions)) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
+for (const [h, versions] of Object.entries(VERSION_FOR)) for (const title of Object.values(versions).flat()) if (!by[h]?.variants.some((v) => v.title === title)) fails.push(`${h} has no version "${title}" (VERSION_FOR)`);
+/* Versions whose names speak of different machines ("For X Series Only" / "For Hydra & X Series"): the page and the cart must know which goes with which. */
+for (const p of products.filter((x) => x.kind !== "machine" && x.variants.length > 1)) {
+  const kinds = new Set(p.variants.map((v) => ["X Series", "Hydra", "Cobra"].filter((k) => v.title?.includes(k)).join("+")).filter(Boolean));
+  if (kinds.size > 1 && !VERSION_FOR[p.handle]) fails.push(`${p.handle}: its versions are for different machines (${[...kinds].join(" / ")}): say which goes with which in VERSION_FOR (src/data/supplies.js)`);
+}
+/* gpt-review 12-21 (blocked): two packs asked for, one in stock: "ships free" was worked out with the two that could not be added. */
+const page = readFileSync("src/pages/Supply.jsx", "utf8");
+if (!/const sum = .*gone\(v\.id\) \? 0 : v\.price \* n/.test(page) || !/if \(all \|\| gone\(variant\.id\)\) setQty\(1\)/.test(page) || !/if \(ok \|\| gone\(id\)\) set\(less\(list, id\)\)/.test(readFileSync("src/addPicked.js", "utf8"))) fails.push("src/pages/Supply.jsx: an option the store has no more of (gone) must leave the picked list and the free-shipping sum");
 const section = readFileSync("shopify-theme/sections/os26-supply.liquid", "utf8").replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "");
 if (/ld\+json|structured_data/.test(section)) fails.push("sections/os26-supply.liquid prints search-engine data StoreSEO already prints");
 if (/image_url(?!\s*:)/.test(section)) fails.push("sections/os26-supply.liquid: image_url needs a size (image_url: width: 1400), without one Shopify prints an error in its place");
@@ -35,7 +43,7 @@ for (const [h, m] of Object.entries(MATERIALS)) {
 }
 /* The gallery is square (the user asked for it): the frame and the small pictures. */
 const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
-if (!/\.su \.ip-stage-view \{[^}]*aspect-ratio: 1;/.test(css) || !/\.su \.ip-thumbs button \{ width: 64px; height: 64px;/.test(css)) fails.push("src/styles.css: the pictures on material and accessory pages must be square (.su .ip-stage-view and .su .ip-thumbs button)");
+if (!/\.su \.ip-stage-view \{[^}]*aspect-ratio: 1;/.test(css) || !/\.su \.ip-thumbs button \{ width: 70px; height: 70px;/.test(css)) fails.push("src/styles.css: the pictures on material and accessory pages must be square (.su .ip-stage-view and .su .ip-thumbs button)");
 /* The store's photos of a rotary at work show PiBurn rotaries: they may not stand in for the Multi-Function Rotary Axis. */
 for (const [title, , src] of CLOSER) if (/piburn|kb-how-to|Laser_Rotary|Rotary_Passthrough|How_to_Set_Up/i.test(src)) fails.push(`src/data/supplies.js CLOSER "${title}": this photo shows another rotary, use one of the rotary axis itself`);
 /* Shopify drops a section whose name is longer than 25 characters, and the upload reports no error. */

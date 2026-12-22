@@ -297,7 +297,7 @@
  "Power": "Strom",
  "{0}V at {1} Hz, {2} A, {3}W.": "{0}V bei {1} Hz, {2} A, {3}W.",
  "See Cobra put to the test.": "Die Cobra im Test.",
- "A long-time laser user's review, the product tour and a patch test. All three show the Cobra {0}.": "Der Test eines langjährigen Laseranwenders, die Produktvorstellung und ein Patch-Test. Alle drei zeigen die Cobra {0}.",
+ "A patch test, the product tour and a long-time laser user's review. All three show the Cobra {0}.": "Ein Patch-Test, die Produktvorstellung und der Test eines langjährigen Laseranwenders. Alle drei zeigen die Cobra {0}.",
  "COBRA {0} · REVIEW": "COBRA {0} · TESTBERICHT",
  "Why he chose the Cobra after {0} years": "Warum er sich nach {0} Jahren für die Cobra entschied",
  "OneLaser": "OneLaser",
@@ -519,7 +519,7 @@
  "Your cart changed, so we updated this list. Please check it and try again.": "Dein Warenkorb hat sich geändert, deshalb haben wir die Liste aktualisiert. Bitte prüfe sie und versuche es erneut.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
  "Good answers before you commit.": "Gute Antworten, bevor du dich entscheidest.",
- "Cobra {0} {1} or {2}: which size should I get?": "Cobra {0} {1} oder {2}: Welche Größe passt zu mir?",
+ "Cobra {0}, {1} or {2}: which size should I get?": "Cobra {0}, {1} oder {2}: Welche Größe passt zu mir?",
  "Go by the largest piece you make. More watts also give you more cutting power.": "Richten Sie sich nach Ihrem größten Werkstück. Mehr Watt bedeuten auch mehr Schneidleistung.",
  ": {0} × {1} in bed, {2}W": ": Arbeitsfläche {0} × {1} in, {2} W",
  "What materials can Cobra cut or engrave?": "Welche Materialien schneidet oder graviert Cobra?",
@@ -549,5 +549,12 @@
  "Warranty Policy": "Garantiebedingungen",
  "Refund Policy": "Erstattungsrichtlinie",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "Sie können sie innerhalb von {0} Tagen nach Lieferung zurückgeben. Bei Rückgaben ohne Schaden oder Mangel fällt eine Wiedereinlagerungsgebühr von {1} % an, der Versand wird nicht erstattet. Geleaste oder finanzierte Geräte sind von Rückgabe und Erstattung ausgeschlossen. Siehe",
- ".": "."
+ ".": ".",
+ "Ships within {0} business days": "Versand innerhalb von {0} Werktagen",
+ "Or pay faster with": "Oder schneller zahlen mit",
+ "{0} of {1}, ships within {2} business days": "{0} von {1}, Versand innerhalb von {2} Werktagen",
+ "Pairs well with your machine": "Passt gut zu Ihrer Maschine",
+ "Add": "Hinzufügen",
+ "See your payment options": "Zahlungsoptionen ansehen",
+ "{0} sheets, {1}″ × {2}″": "{0} Platten, {1}″ × {2}″"
 }

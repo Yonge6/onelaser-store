@@ -76,12 +76,18 @@
   {%- endif -%}
 {%- endfor -%}
 {%- if os26_refurb == 'none' and theme.role != 'main' -%}{%- assign os26_refurb = 'sample' -%}{%- endif -%}
-{%- if os26_refurb == 'none' -%}<style>#os26-header li:has(> a[href*="/collections/refurbished"]),#os26-header a[href*="/collections/refurbished"],.mnav-links a[href*="/collections/refurbished"]{display:none!important}</style>{%- endif -%}
+{%- comment -%} Clearance: the menu link shows only while a machine of that collection can be bought (draft theme too) {%- endcomment -%}
+{%- assign os26_clear = false -%}
+{%- for p in collections['limited-offers'].products -%}{%- if p.available -%}{%- assign os26_clear = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} The link and its line in the menu; :has in a rule of its own, so a browser without it still hides the link {%- endcomment -%}
+{%- if os26_refurb == 'none' -%}<style>#os26-header a[href*="/collections/refurbished"],.mobile-nav a[href*="/collections/refurbished"]{display:none!important}#os26-header li:has(>a[href*="/collections/refurbished"]){display:none!important}</style>{%- endif -%}
+{%- if os26_clear == false -%}<style>#os26-header a[href*="/collections/limited-offers"],.mobile-nav a[href*="/collections/limited-offers"]{display:none!important}#os26-header li:has(>a[href*="/collections/limited-offers"]){display:none!important}</style>{%- endif -%}
 <script>
 window.__OS26__ = {
   refurb: {{ os26_refurb | json }},
   page: {{ os26_page | json }},
   view: {{ template.suffix | json }},
+  hosts: [{% for p in collections['demo-host'].products %}{{ p.handle | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
   currency: {{ cart.currency.iso_code | json }},

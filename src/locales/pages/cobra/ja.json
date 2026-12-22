@@ -297,7 +297,7 @@
  "Power": "電源",
  "{0}V at {1} Hz, {2} A, {3}W.": "{0}V、{1} Hz、{2} A、{3}W。",
  "See Cobra put to the test.": "Cobraの実機テストを見る",
- "A long-time laser user's review, the product tour and a patch test. All three show the Cobra {0}.": "レーザー加工歴の長いユーザーのレビュー、製品紹介、パッチ加工テストの3本ともCobra {0}を使用しています。",
+ "A patch test, the product tour and a long-time laser user's review. All three show the Cobra {0}.": "パッチ加工テスト、製品紹介、レーザー加工歴の長いユーザーのレビューの3本ともCobra {0}を使用しています。",
  "COBRA {0} · REVIEW": "COBRA {0} · レビュー",
  "Why he chose the Cobra after {0} years": "{0}年を経て彼がCobraを選んだ理由",
  "OneLaser": "OneLaser",
@@ -519,7 +519,7 @@
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
  "Good answers before you commit.": "ご購入を決める前に、疑問を解消できます。",
- "Cobra {0} {1} or {2}: which size should I get?": "Cobra {0} {1}、{2}、どのサイズを選べばいいですか？",
+ "Cobra {0}, {1} or {2}: which size should I get?": "Cobra {0}、{1}、{2}、どのサイズを選べばいいですか？",
  "Go by the largest piece you make. More watts also give you more cutting power.": "作る中で一番大きい作品に合わせて選んでください。ワット数が大きいほどカット力も高くなります。",
  ": {0} × {1} in bed, {2}W": "：作業台 {0} × {1} in、{2}W",
  "What materials can Cobra cut or engrave?": "Cobraではどんな材料をカット・彫刻できますか？",
@@ -549,5 +549,12 @@
  "Warranty Policy": "保証ポリシー",
  "Refund Policy": "返金ポリシー",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "お届けから{0}日以内なら返品できます。破損や不良以外の返品には{1}%の再入庫手数料がかかり、送料は返金されません。リースやファイナンスで購入した機器は返品・返金できません。詳しくはこちら：",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days": "{0}営業日以内に発送",
+ "Or pay faster with": "または簡単決済",
+ "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送",
+ "Pairs well with your machine": "このマシンと相性のいいアイテム",
+ "Add": "追加",
+ "See your payment options": "支払い方法を見る",
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
 }

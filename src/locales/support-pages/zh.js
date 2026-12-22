@@ -8,7 +8,7 @@ export default {
   "Please fill in your name, a valid email and your message.": "请填写姓名、有效的邮箱和留言内容。",
   "Sending…": "正在发送…",
   "Thanks. Your message is on its way. We reply within one business day.": "谢谢，留言已发出。我们会在一个工作日内回复。",
-  "That did not go through. Please email sales@1laser.com or call 626-800-4130.": "没有发送成功。请发邮件到 sales@1laser.com，或致电 626-800-4130。",
+  "That did not go through. Please email sales@1laser.com or call (626) 800-4130.": "没有发送成功。请发邮件到 sales@1laser.com，或致电 (626) 800-4130。",
   "Send us a message": "给我们留言",
   "Ask about a machine, a quote or your order. We reply within one business day.": "机器、报价、订单都可以问。我们会在一个工作日内回复。",
   "Full name": "姓名",

@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.": "Die maximale Gravurgeschwindigkeit liegt bei beeindruckenden {0} mm/s, die Beschleunigung bei {1}G. Damit hält die Maschine mit den schnellsten Profilasern der Branche mit und sorgt bei Ihren Gravurprojekten für Tempo und Präzision.",
  "How fast can Hydra cut?": "Wie schnell schneidet die Hydra?",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.": "Das hängt vom Modell, von der Leistung der Glasröhre und von der Materialstärke ab.",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "Beispiel: Bei ⅛” starkem Acryl schneidet die Hydra {0} mit der Glasröhre mit etwa {1} mm/s. Die Hydra {2} schafft bei derselben Arbeit {3} mm/s oder mehr.",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.": "Beispiel: Bei ⅛” starkem Acryl schneidet die Hydra {0} mit der Glasröhre mit etwa {1} mm/s. Die Hydra {2} schafft bei derselben Arbeit {3} mm/s oder mehr.",
  "Can I engrave on metal with Hydra?": "Kann ich mit der Hydra Metall gravieren?",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "Blankes, unbehandeltes Metall können Sie mit der Hydra derzeit nicht direkt gravieren. Lackierte, eloxierte oder beschichtete Metalle können Sie dagegen gravieren. Durch die Beschichtung oder Oberflächenbehandlung kann der Laser das darunterliegende Metall gut markieren. Das eignet sich für detailreiche",
  "laser engraving projects": "Lasergravurprojekte",
@@ -673,5 +673,14 @@
  "We couldn't load your cart. Please try again.": "Dein Warenkorb konnte nicht geladen werden. Bitte versuche es erneut.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Dein Warenkorb hat sich geändert, deshalb haben wir die Liste aktualisiert. Bitte prüfe sie und versuche es erneut.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
- ".": "."
+ ".": ".",
+ "Ships within {0} business days.": "Versand innerhalb von {0} Werktagen.",
+ "Pre-order. Ships within {0} business days.": "Vorbestellung. Versand innerhalb von {0} Werktagen.",
+ "Ships within {0} business days": "Versand innerhalb von {0} Werktagen",
+ "Or pay faster with": "Oder schneller zahlen mit",
+ "{0} of {1}, ships within {2} business days": "{0} von {1}, Versand innerhalb von {2} Werktagen",
+ "Pairs well with your machine": "Passt gut zu Ihrer Maschine",
+ "Add": "Hinzufügen",
+ "See your payment options": "Zahlungsoptionen ansehen",
+ "{0} sheets, {1}″ × {2}″": "{0} Platten, {1}″ × {2}″"
 }

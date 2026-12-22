@@ -1,13 +1,15 @@
 /* Machine product pages of the old theme (templates/product.*.json, product type "Laser"): a short buy box, the long
    feature sections behind cards and a sheet, and a buy bar. The sections themselves stay the team's: this file only
    changes order, spacing and what is folded. Loaded by snippets/os26-chrome.liquid on machine pages only. */
-:root { --pdp-brand: #e7310e; --pdp-accent: #38bdf8; --pdp-link: #0b7fc0; --pdp-ink: #111; --pdp-soft: #5c5c62; --pdp-line: #e5e6ea; --pdp-bg: #f6f6f7; }
+:root { --pdp-brand: #e7310e; --pdp-accent: #38bdf8; --pdp-link: #0a70aa; --pdp-ink: #111; --pdp-soft: #5c5c62; --pdp-line: #e5e6ea; --pdp-bg: #f6f6f7; }
 
 /* ---------- buy box: what a buyer needs first comes first ---------- */
 .os26-pdp .product__info-container { display: flex; flex-direction: column; gap: 0; }
 .os26-pdp .product__info-container > * { order: 60; margin: 0; max-width: none; }
 .os26-pdp .product__info-container > .product__title { order: 1; margin: 0; }
 .os26-pdp .product__info-container > [id*="judge_me_reviews"] { order: 2; }
+/* where the stars follow the four points (XRF), they keep the distance of a line of their own; an empty row takes none */
+.os26-pdp .product__info-container > .feature-description-wrapper ~ [id*="judge_me_reviews"]:has(.jdgm-prev-badge__stars) { margin-top: 16px; }
 .os26-pdp .product__info-container > [id^="price-"] { order: 3; margin-top: 20px; }
 .os26-pdp .product__info-container > .ol-options { order: 4; margin-top: 0; }
 .os26-pdp .product__info-container > .feature-description-wrapper { order: 2; margin-top: 16px; }
@@ -59,7 +61,7 @@ body:has(.os26-bar) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !import
 /* "Details" and every other text link of a machine's page is blue, never red (the user, 12-20: "详情，都用蓝色"): --pdp-link
    on white, --pdp-accent on the dark tiles. The theme's own ones, in the buy box and the ways-to-pay popup: */
 body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installments__qualify, .ol-installments__retry, .ol-business__apply, .ol-business__retry, .ol-business__note a, .ol-options__dialog-inner a:not([class])) { color: var(--pdp-link) !important; }
-.os26-pdp .ol-options__finance-link { font-size: 14px !important; line-height: 20px !important; font-weight: 600; color: #0b7fc0 !important; }
+.os26-pdp .ol-options__finance-link { font-size: 14px !important; line-height: 20px !important; font-weight: 600; color: #0a70aa !important; }
 .os26-pdp .ol-options__current-plan { display: none; }
 
 .os26-pdp .feature-description-wrapper ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
@@ -106,7 +108,7 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp :is(.product-form__submit.button--primary, #spb__pre-order-button):not(:disabled, [aria-disabled="true"]), .os26-bar-buy:not(:disabled), .os26-needs-add:not(:disabled) { --from: #f27a1e; --to: #e4550c; }
 .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded:not([disabled]) { --from: #f0431c; --to: #d92405; }
 .os26-pdp :is(.product-form__submit.button--primary, #spb__pre-order-button):not(:disabled, [aria-disabled="true"]), .os26-bar-buy:not(:disabled), .os26-needs-add:not(:disabled), .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded:not([disabled]) {
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, var(--from), var(--to)) !important;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, var(--from), var(--to)) !important;
   box-shadow: none !important;
   animation: os26-sweep 6s ease-in-out infinite !important;
 }
@@ -155,12 +157,15 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 /* one red, the brand's: the current size (user, 12-20) and the other places the team's sections had a near miss of it */
 body:has(.os26-pdp) .product-list .product-item.product-item-active { background: var(--pdp-brand) !important; }
 .os26-pdp variant-selects input:checked + label { border-color: var(--pdp-brand) !important; }
+/* the team's greys (#7d7d7d, #9b9ba0, #808080) are hard to read on their grey ground */
+body:has(.os26-pdp) .sticky-tab-nav__item:not(.is-active, :hover) :is(.sticky-tab-nav__title, .sticky-tab-nav__number) { color: #5f5f64; }
+body:has(.os26-pdp) #MainContent .Slide-introduction--box .Slide-introduction--heading .description { color: #5f5f64; }
 body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { color: var(--pdp-brand) !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) .cmp-subheading { color: var(--pdp-brand) !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.tech-showcase__spec-icon, .feature-card-icon) { color: var(--pdp-brand) !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.tech-showcase__spec-icon, .feature-card-icon) svg { color: inherit !important; fill: currentColor; }
 .os26-pdp shopify-accelerated-checkout { --shopify-accelerated-checkout-button-block-size: 54px; --shopify-accelerated-checkout-button-border-radius: 10px; --shopify-accelerated-checkout-inline-alignment: center; }
-.os26-pdp .shopify-payment-button__more-options { display: inline-flex !important; align-items: center; justify-content: center; gap: 4px; margin-top: 12px; color: #0b7fc0 !important; font-size: 14px !important; line-height: 20px !important; font-weight: 600; text-decoration: none !important; }
+.os26-pdp .shopify-payment-button__more-options { display: inline-flex !important; align-items: center; justify-content: center; gap: 4px; margin-top: 12px; color: #0a70aa !important; font-size: 14px !important; line-height: 20px !important; font-weight: 600; text-decoration: none !important; }
 .os26-pdp .shopify-payment-button__more-options::after { content: "↗"; font-size: 14px; }
 
 .os26-pdp-which { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--pdp-link); font: 500 14px/20px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -184,7 +189,7 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-doc li::marker { color: var(--pdp-soft); }
 .os26-doc :is(strong, b) { color: var(--pdp-ink); font-weight: 600; }
 .os26-doc u { text-decoration: none; }
-.os26-doc a { color: #0b7fc0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.os26-doc a { color: #0a70aa; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .os26-doc img { max-width: 100%; height: auto; }
 .os26-doc-page img { width: 100%; height: auto; border-radius: 16px; }
 /* waiting: grey lines in the shape of text */
@@ -200,7 +205,7 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-doc .os26-help > p { margin: 0 0 20px; color: var(--pdp-soft); }
 .os26-doc .os26-help .os26-pdp-row { gap: 14px; min-height: 68px; margin: 0 0 8px; padding: 12px 14px; border: 1px solid var(--pdp-line); border-radius: 16px; background: #fff; color: var(--pdp-ink); text-decoration: none; transition: background-color .15s, border-color .15s; }
 .os26-doc .os26-help .os26-pdp-row:hover { border-color: #d2d2d7; background: #f7f7f9; }
-.os26-doc .os26-help .os26-pdp-row > svg:first-child { width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: #eef7fd; color: #0b7fc0; }
+.os26-doc .os26-help .os26-pdp-row > svg:first-child { width: 40px; height: 40px; padding: 10px; border-radius: 50%; background: #eef7fd; color: #0a70aa; }
 .os26-doc .os26-help .os26-pdp-row > span { font-size: 16px; line-height: 24px; font-weight: 600; }
 .os26-doc .os26-help .os26-pdp-row small { margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
 /* a card's popup: the answer first, then only its part (the rest folds behind one button) */
@@ -299,7 +304,7 @@ dialog.os26-form-sheet:not([open]) { position: fixed; inset: 0; z-index: -1; dis
 @keyframes os26-spin { to { transform: rotate(1turn); } }
 .os26-doc--frame iframe { display: block; flex: 1; width: 100%; min-height: 0; border: 0; opacity: 0; transition: opacity .2s; }
 .os26-doc--frame.os26-ready iframe { opacity: 1; }
-.os26-doc--frame .os26-frame-out { flex: none; width: 100%; margin: 0; padding: 12px 16px; border: 0; border-top: 1px solid var(--pdp-line); border-radius: 0; background: #fff; color: #0b7fc0 !important; font-weight: 600; justify-content: center; }
+.os26-doc--frame .os26-frame-out { flex: none; width: 100%; margin: 0; padding: 12px 16px; border: 0; border-top: 1px solid var(--pdp-line); border-radius: 0; background: #fff; color: #0a70aa !important; font-weight: 600; justify-content: center; }
 
 /* the guarantee cards: a short line and "Details", the whole card opens it */
 /* three in one row, low (the user, 12-17) */
@@ -351,6 +356,9 @@ body:has(.os26-pdp) #MainContent .Slide-introduction-absolute:has(.video-popup-t
 /* the bar of sizes above the page (Hydra 7 Gen2 … Hydra 16 Gen1): in the middle of the page (the user, 12-17) */
 body:has(.os26-pdp) .product-list-nav .main-container { justify-content: center; }
 body:has(.os26-pdp) .product-list-nav .product-list { margin-inline: auto; }
+/* a bar with few sizes (Cobra) does not fill the row and stood at the left (the user, 12-22); "safe": a bar wider than a phone
+   still starts at its first size. The XT's bar has a button beside it and stays as it was. */
+body:has(.os26-pdp) .product-list-nav .product-list:not(:has(> :nth-child(2))) { justify-content: safe center; }
 
 /* the pictures and the four lines under them, as in the design draft (yonge6.github.io/hydra-gen2-listing) */
 /* the call, the brochure and the three promises in one block (src/shopify/pdp.js): the repeated lines are hidden */
@@ -366,7 +374,7 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-assure-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .os26-assure-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px; border: 1px solid transparent; border-radius: 16px; background: #f5f5f7; color: var(--pdp-ink) !important; text-decoration: none !important; transition: background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
 .os26-assure-item:hover { border-color: #d2d2d7; background: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, .07); transform: translateY(-2px); }
-.os26-assure-ic { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: #eef7fd; color: #0b7fc0; }
+.os26-assure-ic { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; border-radius: 50%; background: #eef7fd; color: #0a70aa; }
 .os26-assure-ic svg { width: 20px; height: 20px; }
 .os26-assure-item b { font: 600 14px/20px Poppins, sans-serif; }
 .os26-assure-item small { font: 400 12px/16px Poppins, sans-serif; color: var(--pdp-soft); }
@@ -384,7 +392,7 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-total-sum { margin-top: 6px !important; padding-top: 10px; border-top: 1px solid var(--pdp-line); font-size: 16px; line-height: 24px; }
 .os26-total-sum b { font-size: 18px; line-height: 26px; font-weight: 700; }
 .os26-total-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px !important; color: var(--pdp-soft); font: 400 12px/16px Poppins, sans-serif; }
-.os26-total-more { padding: 0; border: 0; background: none; color: #0b7fc0; font: 600 12px/16px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.os26-total-more { padding: 0; border: 0; background: none; color: #0a70aa; font: 600 12px/16px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .os26-needs-lead { margin: 0 0 20px !important; color: var(--pdp-soft); }
 .os26-needs-list { margin: 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--pdp-line); }
 .os26-needs-list li { margin: 0 !important; padding: 0; }
@@ -491,7 +499,7 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl:not(:has(.os26-hl-list)) { padding-bottom: 8px; }
 .os26-hl:not(:has(.os26-hl-list)) .os26-hl-head { margin-bottom: 0; }
 .os26-hl:not(:has(.os26-hl-head, .os26-hl-list)) { padding: 0; }
-.os26-hl-head h2 { margin: 0; font: 700 32px/40px Poppins, sans-serif; letter-spacing: 0; color: var(--pdp-ink); }
+.os26-hl-head h2 { margin: 0; font: 600 32px/40px Poppins, sans-serif; letter-spacing: 0; color: var(--pdp-ink); }
 .os26-hl-head p { margin: 6px 0 0; font: 400 16px/24px Poppins, sans-serif; color: var(--pdp-soft); }
 .os26-hl-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .os26-hl-card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 20px; background: var(--pdp-bg); color: var(--pdp-ink); text-align: left; cursor: pointer; }
@@ -546,6 +554,12 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 /* "Details" on the dark tiles: the claim's blue (the user, 12-20: "这些可以用蓝色") */
 .os26-hl-core .os26-hl-more { margin-top: 4px; padding-top: 0; color: var(--pdp-accent); }
 .os26-hl-core .os26-hl-more::after { content: " ›"; }
+/* a picture with words of its own shows whole, and the tile's words wait for the film: nothing lies over a number */
+.os26-hl-core .os26-hl-worded { background: #000; }
+.os26-hl-core > li:nth-child(1n) .os26-hl-worded .os26-hl-pic { background: #000; }
+.os26-hl-core > li:nth-child(1n) .os26-hl-worded .os26-hl-pic img { object-fit: contain; object-position: 50% 0; transform: none; }
+.os26-hl-worded::after, .os26-hl-worded .os26-hl-text > :not(.os26-hl-more) { transition: opacity .4s; }
+.os26-hl-worded:not(:has(video.os26-on))::after, .os26-hl-worded:not(:has(video.os26-on)) .os26-hl-text > :not(.os26-hl-more) { opacity: 0; }
 /* the small tiles have less room above their words: a deeper shade, so the words read on any picture (12-21) */
 .os26-hl-core > li:nth-child(n+3) .os26-hl-card::after { background: linear-gradient(0deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .66) 42%, rgba(0, 0, 0, 0) 82%); }
 .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 48px; line-height: 56px; }
@@ -707,7 +721,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-card { flex-direction: column; }
   .os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-pic { width: 100%; aspect-ratio: 16 / 10; }
   /* core tiles: two columns, the first and last tile across both */
-  .os26-hl-core { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; gap: 10px; padding-bottom: 0; overflow: visible; }
+  .os26-hl-core { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(220px, auto); gap: 10px; padding-bottom: 0; overflow: visible; }
   .os26-hl-core > li:nth-child(1n) { grid-column: span 1; grid-row: auto; }
   .os26-hl-core > li:nth-child(-n+2) { grid-column: span 2; grid-row: span 2; }
   .os26-hl-core > li:nth-child(2), .os26-hl-core > li:last-child:nth-child(odd) { grid-column: span 2; }
@@ -718,12 +732,18 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   #More-features:has(.os26-hl-list[data-q="one"]) .os26-hl-list > li { flex-basis: 72%; }
   .os26-hl-core .os26-hl-card::after { background: linear-gradient(0deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .1) 80%); }
   .os26-hl-core .os26-hl-text { padding: 0 14px 14px; }
+  /* on a phone the whole tube and the whole machine show, with the words under them */
+  .os26-hl-core > li:nth-child(1n) .os26-hl-pic:has(img[src*="xrf-cover-tube"]) { background: #080809; }
+  .os26-hl-core > li:nth-child(1n) .os26-hl-pic:has(img[src*="xrf-cover-camera"]) { background: #04060c; }
+  .os26-hl-core > li:nth-child(1n) .os26-hl-pic img:is([src*="xrf-cover-tube"], [src*="xrf-cover-camera"]) { object-fit: contain; }
+  .os26-hl-worded:not(:has(video.os26-on)) .os26-hl-text > :not(.os26-hl-more) { opacity: 1; } /* on a phone the words stand under the picture, not on it */
   .os26-hl-claim { font-size: 20px; line-height: 28px; }
   .os26-hl-core .os26-hl-text h3 { font-size: 16px; line-height: 24px; }
   .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 40px; line-height: 48px; }
   .os26-hl-core > li:nth-child(1) h3 { font-size: 24px; line-height: 32px; }
   .os26-hl-core > li:nth-child(n+2) p { display: none; }
   .os26-hl-core > li:last-child:nth-child(odd):not(:first-child) p { display: block; }
+  .os26-hl-core > li:last-child:nth-child(odd):not(:first-child) { min-height: 292px; } /* it keeps its sentence, so it needs the room: the words lay on the picture's subject */
   .os26-hl-core > li:not(:nth-child(-n+2)):not(:last-child:nth-child(odd)) h3 { display: none; }
   .os26-hl-core > li:not(:nth-child(-n+2)):not(:last-child:nth-child(odd)) .os26-hl-claim { font-size: 18px; line-height: 24px; }
   .os26-hl-line { flex-wrap: nowrap; gap: 8px; }
@@ -925,12 +945,31 @@ details[open] > .spec-accordion-header .os26-spec-peek { visibility: hidden; }
   body:has(.os26-pdp) #FAQS .feature-card-inner { min-height: 0 !important; }
   body:has(.os26-pdp) #FAQS .feature-card-title { margin: 0 0 6px !important; }
 }
-/* the review app's own list opens in a popup (src/shopify/pdp.js, data-os26-judge): the page shows the reviews once */
+/* the review app's own list: the page shows the reviews once, in #os26-revs */
 .os26-revs-on #MainContent .shopify-app-block:has(.jdgm-review-widget, #judgeme_product_reviews) { display: none; }
-#os26-revs > .os26-revs-all { margin: -32px auto 56px !important; text-align: center; }
-#os26-revs .os26-revs-all button { padding: 8px 4px; border: 0; background: none; font: 600 16px/24px Poppins, sans-serif; color: var(--pdp-link); cursor: pointer; }
-#os26-revs .os26-revs-all button:hover { text-decoration: underline; }
 /* titles start at the left, on a phone too (12-21) */
 body:has(.os26-pdp) #MainContent :is(.main-title, .h2.heading) { text-align: left !important; }
 /* the questions stand on the page's left line, like every other block (12-21) */
 body:has(.os26-pdp) #MainContent .faq-container { max-width: 1280px !important; }
+
+/* phones: the FOX strip starts on the same line as the sections around it, and its second "FOX & Friends" label leaves the
+   picture (the same words stand right above it); small links get a finger-sized touch area */
+@media (max-width: 749px) {
+  body:has(.os26-pdp) #MainContent .featured-media-video { padding-left: 0; padding-right: 0; }
+  body:has(.os26-pdp) #MainContent .featured-media-video > .page-width { width: auto; margin: 0; padding: 0 16px; }
+  body:has(.os26-pdp) #MainContent :is(.featured-media-video__grid, .featured-media-video__content) { margin: 0; padding-left: 0; padding-right: 0; }
+  body:has(.os26-pdp) #MainContent .featured-media-video__media-tag { display: none; }
+  body:has(.os26-pdp) #MainContent .faq-section { padding-left: 16px !important; padding-right: 16px !important; }
+  .os26-total-more, .os26-pdp .ol-options__finance-link { position: relative; }
+  :is(.os26-total-more, .os26-pdp .ol-options__finance-link)::after { content: ""; position: absolute; inset: -11px -6px; }
+}
+
+/* ---------- gift cards (theme-patches/main-product.liquid, os26-plain), vouchers and the free call: the same buy box; an empty review box is not shown ---------- */
+.os26-plain .product__info-container > div:has(> product-form) { padding-top: 4px; }
+.os26-plain .product__info-container > .product__description { order: 16; margin-top: 24px; } .os26-plain .product__description p { margin: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
+body:has(.os26-plain) .shopify-app-block:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; } /* that app only: another app may stand beside it */
+body:has(.os26-plain) .shopify-section:has(.shopify-app-block .jdgm-rev-widg[data-number-of-reviews="0"]):not(:has(.os26-plain), :has(.shopify-app-block ~ .shopify-app-block)) { display: none; } /* alone in its section: no empty band either */
+:is(.os26-free, .os26-pdp:has(.product__info-container > [id^="price-"] .os26-zero)) :is(.ol-options, .pro_footer__payment) { display: none; } /* nothing to pay: no monthly payments, no cards. os26-zero: the choice shown costs nothing (theme-patches/price.liquid, drawn again with every choice) */
+.os26-plain .product__info-container #appointo-btn.product-form__submit { --from: #f0431c; --to: #d92405; grid-column: 1 / -1; flex: 1 1 100%; width: 100%; max-width: none; min-height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--from), var(--to)) !important; color: #fff; font: 600 16px/24px Poppins, sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.os26-free .product-form__buttons:has(#appointo-btn) .product-form__quantity { display: none !important; } /* one call at a time */
+.os26-free .product__info-container > div:has(> product-form, .product-form__buttons) { border-top: 0; padding-top: 0; }

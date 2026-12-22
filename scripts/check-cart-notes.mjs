@@ -19,5 +19,51 @@ if (!/os26_final[^]*final sale/i.test(s)) bad.push('when a final-sale item is in
 const w = readFileSync("shopify-theme/snippets/os26-cart-warranty.liquid", "utf8"), drawer = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
 if (!/if os26_three and os26_one == false and os26_other == false -%\}<p>3\/2\/1-Year Warranty/.test(w) || !/contains 'cobra'\s*assign os26_one = true/.test(w) || !/else -%\}<p>Limited Warranty/.test(w)) bad.push("os26-cart-warranty: 3/2/1 years is for X Series and Hydra carts only, 1 year for Cobra, else \"Limited Warranty\"");
 if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer)) bad.push("theme-patches/cart-drawer.liquid: the warranty badge must come from os26-cart-warranty");
+/* "Pairs well with your machine", drawn for real: an accessory sold in versions is offered in the version for every machine
+   in the cart, or not at all. An XRF next to a Hydra once got the Hydra's PiBurn OMNI (gpt-review 12-21). */
+{
+  const { Liquid } = await import("liquidjs"), { VERSION_FOR } = await import("../src/data/supplies.js");
+  const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8")), OMNI = "piburn-omni-for-onelaser";
+  const engine = new Liquid({ strictFilters: false }); for (const x of ["money", "image_url", "image_tag"]) engine.registerFilter(x, () => "");
+  const src = readFileSync("shopify-theme/snippets/os26-cart-pairs.liquid", "utf8").replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
+  const only = products.find((p) => p.handle === OMNI), pick = (h) => products.find((p) => p.handle.startsWith(h)).handle;
+  const LENS = "2-inch-focal-lens-laser-engraver", lens = products.find((p) => p.handle === LENS), of = (h, title, vs) => ({ id: 1, available: true, handle: h, title, url: "/o", has_only_default_variant: vs.length < 2, selected_or_first_available_variant: { id: vs[0].id, title: vs[0].title, available: true }, variants: vs.map((v) => ({ id: v.id, title: v.title, available: true })) });
+  const drawnLens = (...hs) => engine.parseAndRender(src, { all_products: { [LENS]: of(LENS, "Lens", lens.variants) }, cart: { items: hs.map((h) => ({ product: { handle: h, type: "Laser" } })) } });
+  const drawn = (...hs) => engine.parseAndRender(src, { all_products: { [OMNI]: { id: 1, available: true, handle: OMNI, title: "OMNI", url: "/o", variants: only.variants.map((v) => ({ id: v.id, title: v.title, available: true })) } }, cart: { items: hs.map((h) => ({ product: { handle: h, type: "Laser" } })) } });
+  const X = pick("onelaser-xrf"), H = pick("hydra-9-gen-2"), C = pick("cobra-10"), hyd = VERSION_FOR[OMNI].hg2rf[0];
+  for (const [hs, want] of [[[H], true], [[C, H], true], [[X, H], false], [[H, X], false], [[X, C], false]]) if ((await drawn(...hs)).includes(`(${hyd})`) !== want) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: the PiBurn OMNI for Hydra/Cobra must ${want ? "" : "not "}be offered (versionOf in scripts/cart-drawer-snippets.mjs counts every machine in the cart)`);
+  /* third round (blocked): next to a Hydra and an XRF the first lens in stock went in, 1.5", which is for Hydra only, and nothing said so */
+  for (const hs of [[H, X], [X, H]]) { const d = await drawnLens(...hs), named = (d.match(/Lens \(([^)]*)\)/)?.[1] || "").replace(/&#34;|&quot;/g, '"').replace(/&amp;/g, "&");
+    const sold = d.includes("os26-cd-add"); const ok = VERSION_FOR[LENS].x.includes(named);
+    if (sold && !ok) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: the lens offered is "${named}"; it must be one for the X Series, and named (versions in scripts/cart-drawer-snippets.mjs)`);
+    if (!sold) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: no lens is offered`); }
+}
+/* Every machine is offered with sheets to work with (the user, 12-22: "所有机器 都可以搭配材料来卖"): three on the cart page, two in the
+   drawer, in stock, not in the cart yet, and the color that is named is the one "Add" takes. */
+{
+  const { Liquid } = await import("liquidjs"), { MATERIALS } = await import("../src/data/supplies.js"), { DRAWER_MACHINES } = await import("../src/data/site.js");
+  const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8")), engine = new Liquid({ strictFilters: false });
+  engine.registerFilter("money", (x) => `$${x / 100}`); for (const x of ["image_url", "image_tag"]) engine.registerFilter(x, () => "");
+  const src = readFileSync("shopify-theme/snippets/os26-cart-pairs.liquid", "utf8").replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
+  const sheets = Object.keys(MATERIALS), all = (out = []) => Object.fromEntries(products.filter((p) => p.kind !== "machine" && !out.includes(p.handle)).map((p) => { const vs = p.variants.map((v, i) => ({ id: `${p.handle}#${i}`, title: v.title, available: i > 0 || p.variants.length < 2, price: 100 })); return [p.handle, { id: p.handle, handle: p.handle, title: p.title, url: `/products/${p.handle}`, available: true, has_only_default_variant: vs.length < 2, variants: vs, selected_or_first_available_variant: vs.find((v) => v.available) }]; }));
+  const drawn = async (items, out) => { const html = await engine.parseAndRender(src, { all_products: all(out), cart: { items: items.map(([handle, type, now]) => ({ product: { handle, type, metafields: { refurb: { new_handle: { value: now } } } } })) } });
+    return [...html.matchAll(/<li class="([^"]*)">([^]*?)<\/li>/g)].map(([, cls, body]) => ({ sheet: /os26-cd-sheet/.test(cls), more: /os26-cd-more/.test(cls), handle: /products\/([\w-]+)/.exec(body)[1], id: /data-os26-pair="([^"]*)"/.exec(body)?.[1], color: /os26-cd-pair-opt"><span>([^<]*)/.exec(body)?.[1] })); };
+  const machines = [...products.filter((p) => p.kind === "machine").map((p) => p.handle), ...Object.keys(DRAWER_MACHINES), "a-new-machine", "a-refurbished-one"];
+  for (const h of machines) {
+    const got = (await drawn([[h, h === "a-refurbished-one" ? "Refurbished machine" : "Laser"]])).filter((x) => x.sheet);
+    if (got.length !== 3 || got.filter((x) => !x.more).length !== 2) bad.push(`os26-cart-pairs with ${h}: ${got.length} materials, ${got.filter((x) => !x.more).length} of them in the drawer; 3 and 2 expected (DRAWER_MATERIALS in src/data/site.js)`);
+    if (/vertigo/.test(h) && got.some((x) => !/leatherette/.test(x.handle))) bad.push(`os26-cart-pairs with ${h}: a flat acrylic sheet is no use on a machine for round pieces`);
+    for (const x of got) { const v = all()[x.handle].variants.find((y) => y.id === x.id); if (!v?.available || v.title.replace(/"/g, "&#34;") !== x.color) bad.push(`os26-cart-pairs with ${h}: ${x.handle} names "${x.color}" but adds "${v?.title}"`); }
+  }
+  /* refurbished: sheets for the machine it is; one that does not say gets only what every machine can work with */
+  for (const [handle, now, flat] of [["refurbished-a1", "vertigo-vertical-laser-engraver", false], ["refurbished-vertigo-a2", "", false], ["refurbished-a3", "", false], ["refurbished-a4", "onelaser-xrf-desktop-laser-machine", true]]) {
+    const got = (await drawn([[handle, "Refurbished machine", now]])).filter((x) => x.sheet);
+    if (got.length !== 3 || got.some((x) => !/leatherette/.test(x.handle)) !== flat) bad.push(`os26-cart-pairs with ${handle} (new_handle "${now}"): ${got.map((x) => x.handle.slice(0, 40))}; acrylic ${flat ? "must" : "must not"} be among them`);
+  }
+  const M = machines[0], first = (await drawn([[M, "Laser"]])).find((x) => x.sheet).handle;
+  if ((await drawn([[M, "Laser"], [first, ""]])).some((x) => x.handle === first)) bad.push("os26-cart-pairs: a material already in the cart is offered again");
+  if ((await drawn([[M, "Laser"]], [first])).some((x) => x.handle === first)) bad.push("os26-cart-pairs: a material the store does not have is offered");
+  if ((await drawn([[sheets[0], ""]])).length) bad.push("os26-cart-pairs: a cart without a machine has nothing that pairs with it");
+}
 if (bad.length) { console.error(`${f}:\n  ${bad.join("\n  ")}\nFix the "notes" snippet in scripts/cart-drawer-snippets.mjs.`); process.exit(1); }
 console.log("cart notes: the returns promise is shown only with returnable items");

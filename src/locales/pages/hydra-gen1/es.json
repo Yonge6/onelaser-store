@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.": "La velocidad máxima de grabado alcanza unos impresionantes {0} mm/s, con una aceleración de {1}G. Este rendimiento compite con el de los láseres profesionales más rápidos del sector y garantiza rapidez y precisión en tus proyectos de grabado.",
  "How fast can Hydra cut?": "¿Qué tan rápido corta la Hydra?",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.": "Depende del modelo, la potencia del tubo de vidrio y el grosor del material.",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "Por ejemplo, puedes cortar acrílico de ⅛” con el tubo de vidrio de la Hydra {0} a unos {1} mm/s. Con la Hydra {2} puedes cortarlo a {3} mm/s o más.",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.": "Por ejemplo, puedes cortar acrílico de ⅛” con el tubo de vidrio de la Hydra {0} a unos {1} mm/s. Con la Hydra {2} puedes cortarlo a {3} mm/s o más.",
  "Can I engrave on metal with Hydra?": "¿Puedo grabar metal con la Hydra?",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "Por ahora, la Hydra no puede grabar directamente sobre metal sin tratar. Sí puedes grabar metales pintados, anodizados o recubiertos. El recubrimiento o tratamiento superficial permite que el láser marque bien el metal que hay debajo. Así puedes lograr un alto nivel de detalle en tus",
  "laser engraving projects": "proyectos de grabado láser",
@@ -673,5 +673,14 @@
  "We couldn't load your cart. Please try again.": "No pudimos cargar tu carrito. Inténtalo de nuevo.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Tu carrito cambió y actualizamos la lista. Revísala e inténtalo de nuevo.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}.",
- ".": "."
+ ".": ".",
+ "Ships within {0} business days.": "Se envía en un plazo de {0} días hábiles.",
+ "Pre-order. Ships within {0} business days.": "Reserva. Se envía en un plazo de {0} días hábiles.",
+ "Ships within {0} business days": "Se envía en {0} días hábiles",
+ "Or pay faster with": "O paga más rápido con",
+ "{0} of {1}, ships within {2} business days": "{0} de {1}, se envía en {2} días hábiles",
+ "Pairs well with your machine": "Combina bien con tu máquina",
+ "Add": "Añadir",
+ "See your payment options": "Ver tus opciones de pago",
+ "{0} sheets, {1}″ × {2}″": "{0} láminas, {1}″ × {2}″"
 }

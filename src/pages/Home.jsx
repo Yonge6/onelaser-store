@@ -775,7 +775,11 @@ function QuoteReel({ quotes: QUOTES, items }) {
    section and in its dialog. */
 export function OwnerReviews({ note, series = "" }) {
   const own = reviewSet(series);
-  const rows = series ? own.items : [...own.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))];
+  const all = series ? own.items : [...own.items, ...trustpilot.items.map((r) => ({ ...r, product: "Trustpilot" }))];
+  /* On a machine page the row starts with the reviews that fill a card (a few lines), then the long ones, then the one-liners:
+     the same picture on every machine's page as on the Hydra's (the user, 12-21). */
+  const size = (r) => (r.text.length < 120 ? 2 : r.text.length > 260 ? 1 : 0);
+  const rows = series || note ? [...all].sort((a, b) => size(a) - size(b)) : all;
   const rv = useDragScroll();
   const rvSlide = (dir) => rv.current?.scrollBy({ left: dir * rv.current.clientWidth * 0.8, behavior: "smooth" });
   const score = (

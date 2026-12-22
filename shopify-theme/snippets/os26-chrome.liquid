@@ -27,8 +27,8 @@
     <style>
       /* Until the page script has started: a promo bar the visitor closed earlier stays hidden */
       html.os26-nopromo:not(.os26-on) #os26-header .promo-bar{display:none}
-      /* The old layout's own back-to-top button (a.return_top, written in layout/theme.liquid): the new menu brings its own (.to-top) */
-      a.return_top{display:none!important}
+      /* The old layout's own back-to-top button (a.return_top, written in layout/theme.liquid): the new menu brings its own (.to-top). Named twice to win over xmas2026.css, which forces it on */
+      html body a.return_top.return_top{display:none!important}
       /* The machine pages' 01–07 section bar (section sticky-tab-nav, fixed under the menu at z-index 99) covered the menu's
          dropdowns, so moving the mouse down into one closed it. It goes just under the menu (.site-header, z-index 40). */
       html .sticky-tab-nav{z-index:39}
@@ -37,12 +37,15 @@
       body.xmas26 .shopify-section:has(> .snav){top:64px}
       @media (max-width:860px){body.xmas26 .shopify-section:has(> .snav){top:49px}}
     </style>
+    {% render 'os26-klaviyo' %}
     {%- comment -%} Policies and terms (src/shopify/doc.css, snippets/ol-shipping-policy.liquid) {%- endcomment -%}
     {%- if request.page_type == 'policy' or request.path contains '/policies/' or request.path contains '/pages/warranty-policy' or request.path contains '/pages/policies' or os26_doc_pages contains page.handle -%}
       {{ 'os26-doc.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
     {%- if request.page_type == 'page' and os26_team_pages contains page.handle -%}{{ 'os26-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
-    {%- if request.page_type == 'product' and product.type != 'Laser' -%}{{ 'os26-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
+    {%- assign os26_suffix = template.suffix | default: '' -%}
+    {%- unless os26_suffix contains 'os26' or product.type == 'Laser' or request.page_type != 'product' -%}{{ 'os26-pdp.css' | asset_url | stylesheet_tag }}{%- comment -%} gift cards, vouchers, the free call: the machine pages' buy box, without their popups (theme-patches/main-product.liquid) {%- endcomment -%}
+    {%- endunless -%}
     {%- if request.page_type == 'cart' -%}{{ 'os26-cart.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}
       {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}

@@ -163,7 +163,7 @@ export function Header({ path }) {
                           <span className="mega-series-img"><img src={img(frontImg(list.find((x) => g.to.endsWith(x.handle)) || list[0]), 800)} alt="" style={fitCrop(g.crop)} /></span>
                           <b>{t(g.title)}</b>
                           <em>{t(g.desc)}</em>
-                          <strong>{tf("From {price}", { price: usd(from) })}</strong>
+                          <strong>{tf("From {price}", { price: usd(from).replace(".00", "") })}</strong>
                         </Go>
                         {list.length > 1 && (
                           <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={`/products/${p.handle}`} title={p.name}>{(p.name.match(/\d+/) || [p.name])[0]}</Link>)}</p>
@@ -280,9 +280,7 @@ export function Header({ path }) {
                         );
                       })}
                       {!SHOP && <Link to="/compare" className="mnav-soft">{t("Compare all machines")}</Link>}
-                      <button type="button" className="mnav-soft" onClick={openFinder}>{t("Help me choose")}</button>
-                      {/* the Accessories menu is a menu of its own here */}
-                      <div className="mnav-links">{n.more.filter(([, url]) => url !== "/collections/accessories").map(([label, url]) => <Go key={label} url={url} onClick={() => setMobile(false)}>{t(label)}<Icon name="chevron" size={14} /></Go>)}</div>
+                      <div className="mnav-links">{n.more.map(([label, url]) => <Go key={label} url={url} onClick={() => setMobile(false)}>{t(label)}<Icon name="chevron" size={14} /></Go>)}</div>
                     </div>
                   ) : n.groups ? (
                     <div className="mnav-machines">
@@ -488,7 +486,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2026, OneLaser {t("All rights reserved.")}</p>
+        <p>{`© 2026 OneLaser. ${t("All rights reserved.")}`}</p>
         <p>{footer.legal.map(([l, url]) => <Go key={l} url={url}>{t(l)}</Go>)}<button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{t("Back to top")} ↑</button></p>
         {!SHOP && <small>{t("Design draft for internal review — not the live store. Content and prices from 1laser.com.")}</small>}
       </div>

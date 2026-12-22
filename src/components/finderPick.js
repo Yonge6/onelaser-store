@@ -100,7 +100,7 @@ export function pickFor(a, key, alt) {
   if (hasRound(a) && fam !== "vertigo") {
     if (M[key].tier === 1) add(fill(t("Round items need a rotary, sold separately. The {rotary} ({price}) works as a roller or a chuck. For tall tumblers, the Riser Base ({riser}) raises the work height to 8.5 in."), { rotary: "Multi-Function Rotary", price: price("multi-function-rotary-axis-57-motor"), riser: price("onelaser-x-series-riser-base") }));
     else add(fill(t("Round items need a rotary, sold separately. A roller (PiBurn V, {v}) suits batches of straight tumblers; a chuck (PiBurn Grip, {grip}) holds mugs with handles and tapered shapes; PiBurn OMNI ({omni}) does both."), { v: price("piburn-v-for-onelaser"), grip: price("piburn-grip-for-onelaser"), omni: price("piburn-omni-for-onelaser") }));
-    if (roundFocus(a) && byHandle[M.vertigo.handle]) add(fill(t("Mostly tumblers? {name} ({price}) has a vertical rotary built in."), { name: byHandle[M.vertigo.handle].name, price: price(M.vertigo.handle) }));
+    if (roundFocus(a) && !cuts && byHandle[M.vertigo.handle]) add(fill(t("Mostly tumblers? {name} ({price}) has a vertical rotary built in."), { name: byHandle[M.vertigo.handle].name, price: price(M.vertigo.handle) }));
   }
   // fumes
   if (a.vent === "in") {

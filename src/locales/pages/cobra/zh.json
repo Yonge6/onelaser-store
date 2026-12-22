@@ -297,7 +297,7 @@
  "Power": "供电",
  "{0}V at {1} Hz, {2} A, {3}W.": "{0}V，{1} Hz，{2} A，{3}W。",
  "See Cobra put to the test.": "看 Cobra 接受实测。",
- "A long-time laser user's review, the product tour and a patch test. All three show the Cobra {0}.": "资深激光机用户评测、产品导览和皮标测试，三段视频展示的都是 Cobra {0}。",
+ "A patch test, the product tour and a long-time laser user's review. All three show the Cobra {0}.": "皮标测试、产品导览和资深激光机用户评测，三段视频展示的都是 Cobra {0}。",
  "COBRA {0} · REVIEW": "COBRA {0} · 评测",
  "Why he chose the Cobra after {0} years": "{0} 年后，他为什么选择 Cobra",
  "OneLaser": "OneLaser",
@@ -519,7 +519,7 @@
  "Your cart changed, so we updated this list. Please check it and try again.": "购物车有变动，清单已更新，请核对后再试。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
  "Good answers before you commit.": "下单前，先把疑问弄清楚。",
- "Cobra {0} {1} or {2}: which size should I get?": "Cobra {0} {1} 和 {2}，该选哪个尺寸？",
+ "Cobra {0}, {1} or {2}: which size should I get?": "Cobra {0}、{1} 和 {2}，该选哪个尺寸？",
  "Go by the largest piece you make. More watts also give you more cutting power.": "按你要做的最大作品来选。功率越大，切割力也越强。",
  ": {0} × {1} in bed, {2}W": "：台面 {0} × {1} in，{2}W",
  "What materials can Cobra cut or engrave?": "Cobra 能切割或雕刻哪些材料？",
@@ -549,5 +549,12 @@
  "Warranty Policy": "保修政策",
  "Refund Policy": "退款政策",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the": "收货后 {0} 天内可以退货。如果不是因为损坏或质量问题退货，会收取 {1}% 的重新上架费，运费不退。租赁或融资购买的设备不能退货退款。详见",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days": "{0} 个工作日内发货",
+ "Or pay faster with": "或用快捷支付",
+ "{0} of {1}, ships within {2} business days": "{1} 台中有 {0} 台，{2} 个工作日内发货",
+ "Pairs well with your machine": "适合搭配你的机器",
+ "Add": "添加",
+ "See your payment options": "查看分期方式",
+ "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″"
 }

@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { SHOP, cur, layer, lowestOption, ownPath, shopUrl } from "../shopify/shop.js";
+import { SHOP, cur, layer, lowestOption, officialUrl, ownPath, shopUrl } from "../shopify/shop.js";
 import { isBooked } from "../data/supplies.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
@@ -12,9 +12,11 @@ const ShopLink = ({ to, href, children, ...rest }) => {
   if (href && own == null) return <a href={href} {...(/^(tel:|mailto:)/.test(href) ? {} : { target: "_blank", rel: "noreferrer" })} {...rest}>{children}</a>;
   return <a href={own ?? shopUrl(to)} {...rest}>{children}</a>;
 };
+/* Outside the store a store address ("/policies/…") opens on the official site: as it is, it would lead out of the preview's
+   folder (gpt-review 12-21). */
 const PreviewLink = ({ to, href, children, ...rest }) =>
   href ? (
-    <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
+    <a href={officialUrl(href)} target="_blank" rel="noreferrer" {...rest}>{children}</a>
   ) : (
     <a href={`#${to}`} {...rest}>{children}</a>
   );
@@ -121,12 +123,12 @@ export function Price({ product, variant, from = false }) {
   );
 }
 
-export function QtyStepper({ value, onChange, min = 0 }) {
+export function QtyStepper({ value, onChange, min = 0, disabled = false }) {
   return (
     <span className="qty">
-      <button type="button" aria-label={t("Decrease quantity")} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
+      <button type="button" aria-label={t("Decrease quantity")} disabled={disabled || value <= min} onClick={() => onChange(Math.max(min, value - 1))}>−</button>
       <span aria-live="polite">{value}</span>
-      <button type="button" aria-label={t("Increase quantity")} onClick={() => onChange(value + 1)}>+</button>
+      <button type="button" aria-label={t("Increase quantity")} disabled={disabled} onClick={() => onChange(value + 1)}>+</button>
     </span>
   );
 }
@@ -238,7 +240,8 @@ export function Rail({ children, label, className = "" }) {
     screen, so a card in a swipe row or at the screen edge can't cut it off. Confirms with "Added" for a moment. */
 const PHONE = "(max-width: 860px)";
 /* option: add this one option straight away (the version a recommendation is for), without the list of options. */
-export function AddButton({ product, option = null, className = "", drop = "up", iconSize = 16 }) {
+/* pop: the list of options opens as a dialog on every screen, for a card in a row that scrolls sideways (it would cut a list over the button off). */
+export function AddButton({ product, option = null, className = "", drop = "up", iconSize = 16, pop = false }) {
   const { add } = useCart();
   const [open, setOpen] = useState(false);
   const [added, setAdded] = useState(false);
@@ -247,7 +250,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   const menu = useRef(null);
   const sheetRef = useRef(null);
   const many = !option && product.variants.length > 1;
-  const sheet = open && typeof window !== "undefined" && window.matchMedia(PHONE).matches;
+  const sheet = open && typeof window !== "undefined" && (pop || window.matchMedia(PHONE).matches);
   useEffect(() => {
     if (!open) return undefined;
     const r = box.current?.getBoundingClientRect();

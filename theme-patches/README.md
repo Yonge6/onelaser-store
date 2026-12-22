@@ -126,3 +126,11 @@ them again without re-reading the draft theme first, since someone may have chan
     `OneLaser-support-hub-engineer.jpg`, `OneLaser-trade-up-*.jpg`.
   - Guarded by `scripts/check-team-pages.mjs` (part of `npm run theme`).
 
+- 2026-12-22 `cart-drawer.liquid` (snippets/) and `main-cart-items.liquid` (sections/): what a customer typed (a gift card's
+  message) is marked `data-os26-typed`, so the page's word list never translates it (scripts/check-buy-pages.mjs).
+- 2026-12-21 `main-product.liquid`: every product still on the theme's own page has the machine pages' buy box
+  (`os26-pdp`), those that are no machine also `os26-plain`, a $0 one `os26-free`. `price.liquid`: whole dollars on all of them.
+- 2026-12-22 `cart-notification-product.liquid`, `main-order.liquid` (sections/), and the two above: what a customer typed is
+  shown by `snippets/os26-typed.liquid`; only the store's own upload address becomes a link. `price.liquid`: `os26-zero` on a
+  choice that costs nothing, which hides the ways to pay.
+- `one-promotion-product.liquid` (12-22): the machine cards of `/pages/wood-laser-engraving-cutting-ideas`. One added condition: a machine that is off sale has no card (it showed no name, $19.99 and an error). Its script: what the list of versions shows is always what the cart gets, and the old price and the saving appear only for a version that has them. The banner picture is drawn for `banner_item` only.

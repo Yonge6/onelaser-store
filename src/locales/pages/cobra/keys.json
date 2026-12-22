@@ -297,7 +297,7 @@
  "Power",
  "{0}V at {1} Hz, {2} A, {3}W.",
  "See Cobra put to the test.",
- "A long-time laser user's review, the product tour and a patch test. All three show the Cobra {0}.",
+ "A patch test, the product tour and a long-time laser user's review. All three show the Cobra {0}.",
  "COBRA {0} · REVIEW",
  "Why he chose the Cobra after {0} years",
  "OneLaser",
@@ -519,7 +519,7 @@
  "Your cart changed, so we updated this list. Please check it and try again.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
  "Good answers before you commit.",
- "Cobra {0} {1} or {2}: which size should I get?",
+ "Cobra {0}, {1} or {2}: which size should I get?",
  "Go by the largest piece you make. More watts also give you more cutting power.",
  ": {0} × {1} in bed, {2}W",
  "What materials can Cobra cut or engrave?",
@@ -549,5 +549,12 @@
  "Warranty Policy",
  "Refund Policy",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the",
- "."
+ ".",
+ "Ships within {0} business days",
+ "Or pay faster with",
+ "{0} of {1}, ships within {2} business days",
+ "Pairs well with your machine",
+ "Add",
+ "See your payment options",
+ "{0} sheets, {1}″ × {2}″"
 ]

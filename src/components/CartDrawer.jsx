@@ -27,12 +27,18 @@ export default function CartDrawer() {
   const [cart, setCart] = useState(null);
   const [ship, setShip] = useState(null); // { of: the store's cart, cents }
   const box = useRef(null);
+  const turn = useRef(0); // each reading of the cart has its number: a slower, older one changes nothing
+  const [stale, setStale] = useState(false); // the cart could not be read again: what is listed may be old
   useEffect(() => {
     window.__os26Drawer = true; // shopify/cart.js: the drawer answers an add, no message needed
     const on = async (e) => {
       if (dialogOpen() && !box.current) return;
       if (SHOP) {
+        const mine = (turn.current += 1); // newer than any reading still on its way
         const c = e.detail?.cart?.items ? e.detail.cart : await fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (mine !== turn.current) { setOpen(true); return; } // a newer reading fills the list
+        setReading(false);
+        setStale(!c); // could not be read: the list may be old, the drawer says so
         if (!c) return;
         setCart({ ...fromStore(c), raw: c });
         setShip({ of: c });
@@ -44,6 +50,24 @@ export default function CartDrawer() {
     document.addEventListener("os26:cart-added", on);
     return () => { window.__os26Drawer = false; document.removeEventListener("os26:cart-added", on); };
   }, []);
+  /* The cart may have changed in another tab: coming back to this one, the open list is read again, and Check out waits for it. */
+  const [reading, setReading] = useState(false);
+  useEffect(() => {
+    if (!open || !SHOP) return undefined;
+    const back = async () => {
+      if (document.visibilityState !== "visible") return;
+      const mine = (turn.current += 1);
+      setReading(true);
+      const c = await Promise.race([fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null), new Promise((r) => { setTimeout(r, 8000); })]);
+      if (mine !== turn.current) return; // a newer reading is under way and unlocks Checkout itself
+      setStale(!c);
+      if (c && !c.item_count) setOpen(false); // emptied there
+      else if (c) { setCart({ ...fromStore(c), raw: c }); setShip({ of: c }); shippingOf(c).then((cents) => setShip((s) => (s?.of === c ? { of: c, cents } : s))); }
+      setReading(false);
+    };
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
+  }, [open]);
   useFocusTrap(box, open);
   useEffect(() => {
     if (!open) return undefined;
@@ -85,7 +109,7 @@ export default function CartDrawer() {
           ) : <p className="cd-tax">{t("Taxes and shipping are calculated at checkout.")}</p>}
           <div className="cd-btns">
             <button type="button" className="buy" onClick={() => go("/cart")}>{t("View cart")}</button>
-            <button type="button" className="buy-now" disabled={leaving} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>
+            {!stale && <button type="button" className="buy-now" disabled={leaving || reading} onClick={() => { setLeaving(true); setTimeout(() => setLeaving(false), 10000); go("/checkout"); }}>{leaving ? t("Opening checkout…") : t("Checkout")}</button>} {/* not over an old list: the cart page reads it anew */}
           </div>
           <button type="button" className="cd-more" onClick={() => setOpen(false)}>{t("Keep shopping")}</button>
         </div>

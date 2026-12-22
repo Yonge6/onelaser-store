@@ -2747,7 +2747,7 @@
    "kind": "accessory",
    "category": "software",
    "name": "LightBurn \"Pro\" Version - License Key",
-   "tagline": "LightBurn Pro is the “everything” license of LightBurn and covers all supported controllers including GCode lasers (Cohe",
+   "tagline": "The full LightBurn license, for GCode, DSP and EZCad2 galvo controllers.",
    "fit": "",
    "machines": []
   },
@@ -2969,7 +2969,7 @@
    "kind": "accessory",
    "category": "optics",
    "name": "1.5” to 4” Hydra Focal Lens Tube for Hydra Gen1 Series",
-   "tagline": "Specifically engineered for Hydra Series laser heads, this precision-machined focal lens tube is built for performance a",
+   "tagline": "A precision-machined focal lens tube for Hydra laser heads.",
    "fit": "",
    "machines": []
   },

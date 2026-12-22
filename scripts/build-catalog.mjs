@@ -22,10 +22,15 @@ const CATEGORY_BY_HANDLE = {
   "mirror-mounting-bracket-replacement-kit": "optics",
   "lightburn-software-pro-license-key": "software",
 };
-const TAGLINE = { "piburn-grip-lite-for-onelaser": "Chuck rotary attachment for OneLaser machines." };
+const TAGLINE = { "piburn-grip-lite-for-onelaser": "Chuck rotary attachment for OneLaser machines.",
+  "lightburn-software-pro-license-key": "The full LightBurn license, for GCode, DSP and EZCad2 galvo controllers.",
+  "hydra-focal-lens-tube": "A precision-machined focal lens tube for Hydra laser heads." };
 const SKIP = (p) => /gift-card$/.test(p.handle) || p.handle === "sales-consultation-call";
 const num = (v) => (v == null ? null : Number(v));
 const clean = (t) => t.replace(/\s+/g, " ").trim();
+
+/* The product's first sentence. One that is too long would be cut inside a word (12-21: "GCode lasers (Cohe"): give it a TAGLINE. */
+const firstLine = (p) => { const s = p.desc.split(/(?<=[.!?])\s/)[0]; if (s.length > 120) throw new Error(`${p.handle}: the first sentence is too long to stand under the title; write one in TAGLINE (scripts/build-catalog.mjs)`); return s; };
 
 const out = [];
 for (const p of shop) {
@@ -65,7 +70,7 @@ for (const p of shop) {
   out.push({
     ...base, kind: material ? "material" : "accessory", category,
     name: clean(p.title.replace(/\s*[-–|]\s*for Laser Engraving.*$/i, "").replace(/ for Laser Engraving (&|and) Cutting/i, "")),
-    tagline: TAGLINE[p.handle] || c?.description || p.desc.split(/(?<=[.!?])\s/)[0].slice(0, 120),
+    tagline: TAGLINE[p.handle] || c?.description || firstLine(p),
     fit: c?.fit || "", machines: c?.machines || [],
   });
 }

@@ -41,10 +41,12 @@ import { homeReviews, reviewSeries } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
 import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
+import { refurbPages } from "./refurb.js";
 import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
+import { teamPages } from "./teampages.js";
 import { translateOldPage } from "./pagetext.js";
 import { langReady, useLang } from "../i18n.js";
 
@@ -170,8 +172,8 @@ function start() {
   const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
   if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} talk={talks} />);
   /* What owners say, after the videos and before the specs: this machine's owners, or the store's reviews said as they are
-     (src/components/PdpReviews.jsx). Where the page has the review app's own list, that list opens in a popup from here
-     (src/shopify/pdp.js, data-os26-judge), so nothing is told twice and a customer can still write a review. */
+     (src/components/PdpReviews.jsx). The review app's own list is hidden on these pages (html.os26-revs-on, pdp.css), so nothing
+     is told twice. */
   const revSpot = document.getElementById("os26-revs"); // an empty place in sections/os26-pdp-highlights.liquid
   const asItWas = /^onelaser-xt-desktop/.test(handle || ""); // the XT page keeps the review app's own list (the user, 12-21)
   if (handle && !asItWas && revSpot && document.querySelector(".os26-pdp")) {
@@ -179,16 +181,17 @@ function start() {
     if (at) {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
-      const list = !!document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews");
-      if (list) document.documentElement.classList.add("os26-revs-on");
-      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} list={list} />);
+      if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) document.documentElement.classList.add("os26-revs-on");
+      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} />);
     }
   }
   document.documentElement.classList.add("os26-on");
   liftOverAppBars(); // a store app's bar pinned to the bottom pushes our floating buttons up (src/shopify/dock.js)
-  if (document.querySelector(".os26-pdp")) warmBooking(); // a machine page: its call popup opens with the calendar ready
+  if (document.querySelector(".os26-pdp:not(.os26-plain)")) warmBooking(); // a machine page: its call popup opens with the calendar ready
+  teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
 }
 start(); // the page works at once, in English
+refurbPages();
 langReady(); // a visitor who chose another language gets it as soon as its dictionary has arrived

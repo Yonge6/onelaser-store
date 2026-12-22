@@ -1,0 +1,353 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "basic_banner_UNf9y8": {
+      "type": "basic-banner",
+      "settings": {
+        "show_collection_description": false,
+        "image_pc": "shopify://shop_images/1_feb54a6a-5a39-4842-a2a9-34443895dd1b.jpg",
+        "image_mb": "shopify://shop_images/2_bfa1afe7-dd84-487a-b1da-13983c282887.png",
+        "link_url": ""
+      }
+    },
+    "one_compare_table_PrDY3q": {
+      "type": "one-compare-table",
+      "blocks": {
+        "product_nwwkda": {
+          "type": "product",
+          "settings": {
+            "product_type": "main",
+            "name": "Onelaser XRF",
+            "image": "shopify://shop_images/X.png",
+            "product": "onelaser-xrf-desktop-laser-machine",
+            "product_parame": "{\n  'Laser Source': '38W RF laser tube (equivalent to 60W glass tube)',\n  'Price Range': 'Starting from $4499',\n  'Laser Cooling': 'Air-cooled',\n  'Max Speed': '1500 mm/s (max speed)',\n  'Engraving Area': '24\"×12\" ',\n  'Max DPI': '2000 DPI',\n  'Precision': '16K HD precision, 3D photorealistic engraving',\n  'Laser Tube Lifespan': '5-6 years (much longer than CO2)',\n  'Air Assist': 'Brushless motor-driven, the best air assist',\n  'Pass-Through': 'Yes',\n  'Material Handling': 'Automatic feeding system with OneLaser Feeder',\n  'Noise Level': '≤ 65 dB',\n  'Cooling Requirements': 'No water cooling needed',\n  'Display/Control': '5” touchscreen + DSP controller',\n  'Warranty': '3 years (industry longest)',\n  'Support': 'U.S.-based in-house engineers available for online and phone support',\n  'Safety Design': 'Sealed body to minimize gas leakage',\n  '3D Engraving Capability': 'Supports 3D photorealistic engraving',\n  'Software': 'MakerBoost software with CAD, AI, SVG support, AI functions, auto-image fulfillment, Lightburn, CorelDraw, AutoCAD',\n  'Engraving Experience': 'Full aluminum laser head, 5\" touchscreen, DSP controller, autofocus, robust air assist (brushless motor-driven)',\n  'Mechanical Structure': 'Aerospace-grade T6 aluminum',\n  'btn': 'btn',\n}"
+          }
+        },
+        "product_tG7ULt": {
+          "type": "product",
+          "settings": {
+            "product_type": "other",
+            "name": "Brand A",
+            "image": "shopify://shop_images/X_RF_1.png",
+            "product": "",
+            "product_parame": "{\n  'Laser Source': '40W CO2 Metal/Ceramic tube',\n  'Price Range': 'Starting from $12995',\n  'Laser Cooling': 'Air-cooled ',\n  'Max Speed': '60 IPS (1.5 m/s)',\n  'Max Acceleration': '3.5G',\n  'Engraving Area': '24” x 24” ',\n  'Max DPI': '1200 DPI',\n  'Precision': '75 – 1200 DPI (flexible)',\n  'Laser Tube Lifespan': '2-3 years (depending on usage)',\n  'Air Assist': 'Standard air assist via external compressor',\n  'Pass-Through': 'No',\n  'Material Handling': 'Manual feeding',\n  'Noise Level': 'No specific value listed',\n  'Cooling Requirements': 'No water cooling needed',\n  'Display/Control': 'Laser Dashboard (software-based control)',\n  'Warranty': '2 years (standard)',\n  'Special Features': 'High precision air assist, memory buffer',\n  'Support': 'Online & phone support (Lifetime assistance)',\n  'Safety Design': 'Not specified',\n  '3D Engraving Capability': 'Not specified',\n  'Software': 'Compatible with various CAD/design software',\n  'Engraving Experience': 'Not specified, standard air assist',\n  'Mechanical Structure': 'Steel frame',\n  'btn': 'btn',\n}"
+          }
+        },
+        "product_rxYn9N": {
+          "type": "product",
+          "settings": {
+            "product_type": "other",
+            "name": "Brand B",
+            "image": "shopify://shop_images/X_RF_2.png",
+            "product": "",
+            "product_parame": "{\n  'Laser Source': '30W/60W RF Metal/CO2 Glass tube',\n  'Price Range': 'Starting from $6995',\n  'Laser Cooling': 'Air-cooled (RF Metal) or Water-cooled (CO2)',\n  'Max Speed': '3500 mm/s (RF Metal) / 1200 mm/s (DC Glass)',\n  'Max Acceleration': '8G (RF Metal) / 5G (DC Glass)',\n  'Engraving Area': '11.75” x 19.75” ',\n  'Max DPI': '1000 DPI',\n  'Precision': '≤ 0.01mm positioning accuracy',\n  'Laser Tube Lifespan': '2-3 years (depending on tube type)',\n  'Air Assist': 'Built-in 85W air pump',\n  'Pass-Through': 'Yes',\n  'Material Handling': 'Optional accessories (rotary, conveyor) needed',\n  'Noise Level': 'Quieter than typical lasers (due to inline fans)',\n  'Cooling Requirements': 'Water cooling for CO2, Air cooling for RF Metal',\n  'Display/Control': '5” LCD display + keypad, Lightburn software support',\n  'Warranty': '2 years with extended warranty options',\n  'Special Features': 'Modular tube docking, high-res camera for precise monitoring, autofocusing head',\n  'Support': 'Email/Phone/Onsite support, startup training',\n  'Safety Design': 'Not specified',\n  '3D Engraving Capability': 'Not specified',\n  'Software': 'Lightburn, CorelDraw, Photoshop, AutoCAD support',\n  'Engraving Experience': 'Built-in 85W air pump, high-precision air assist',\n  'Mechanical Structure': 'Steel frame with precision rails, modular tube docking',\n  'btn': 'btn',\n}"
+          }
+        }
+      },
+      "block_order": [
+        "product_nwwkda",
+        "product_tG7ULt",
+        "product_rxYn9N"
+      ],
+      "settings": {
+        "main_title": "What Sets Onelaser Apart? Everything.",
+        "btn_text": "Buy Now",
+        "jump_to_section": false,
+        "mt_pc": 80,
+        "mb_pc": 50,
+        "mt_mb": 40,
+        "mb_mb": 40
+      }
+    },
+    "video_list_hor_BtXpF6": {
+      "type": "video-list-hor",
+      "blocks": {
+        "video_item_PdjXVm": {
+          "type": "video_item",
+          "settings": {
+            "video_id": "_dv0xXmHSiA"
+          }
+        },
+        "video_item_Ri8yjd": {
+          "type": "video_item",
+          "settings": {
+            "video_id": "RxgWwJg5kAk"
+          }
+        },
+        "video_item_fwbJiA": {
+          "type": "video_item",
+          "settings": {
+            "video_id": "KAtO7_wkmMk"
+          }
+        },
+        "video_item_KB9QAr": {
+          "type": "video_item",
+          "settings": {
+            "video_id": "1QLHCcEr8js"
+          }
+        },
+        "video_item_dEy8nx": {
+          "type": "video_item",
+          "settings": {
+            "video_id": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_item_PdjXVm",
+        "video_item_Ri8yjd",
+        "video_item_fwbJiA",
+        "video_item_KB9QAr",
+        "video_item_dEy8nx"
+      ],
+      "name": "Video List Hor",
+      "settings": {
+        "main_title": "",
+        "sub_title": "",
+        "mt_pc": 40,
+        "mb_pc": 40,
+        "mt_mb": 80,
+        "mb_mb": 80
+      }
+    },
+    "one_bright_spot_Lj6YTm": {
+      "type": "one-bright-spot",
+      "blocks": {
+        "item_ew4zce": {
+          "type": "item",
+          "settings": {
+            "top_text": "Up to",
+            "middle_text": "10 x",
+            "bottom_text": "Higher Productivity"
+          }
+        },
+        "item_jdktNE": {
+          "type": "item",
+          "settings": {
+            "top_text": "Up to",
+            "middle_text": "5 x",
+            "bottom_text": "Longer Machine Life"
+          }
+        },
+        "item_QgyeD4": {
+          "type": "item",
+          "settings": {
+            "top_text": "Up to",
+            "middle_text": "10",
+            "bottom_text": "Faster ROI"
+          }
+        }
+      },
+      "block_order": [
+        "item_ew4zce",
+        "item_jdktNE",
+        "item_QgyeD4"
+      ],
+      "settings": {
+        "main_title": "Outrun. Outcut. Outlast",
+        "sub_title": "Crafted with precision-engineered American components, the X Series delivers superior speed, accuracy, and durability. While others charge more for less, we give you top-tier performance at the best price. Don’t settle for second best — upgrade to the laser that outperforms them all.",
+        "img_pc": "shopify://shop_images/X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png",
+        "img_mobile": "shopify://shop_images/X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png",
+        "bg_color": "#ffffff",
+        "text_color": "#272727",
+        "top_bottom_text_color": "#5c5c5c",
+        "text_position": "center",
+        "sub_title_size": 18,
+        "left_color": "#ffd256",
+        "right_color": "#dd0f00",
+        "item_gap": 180,
+        "mt_pc": 0,
+        "mb_pc": 0,
+        "mt_mb": 0,
+        "mb_mb": 10
+      }
+    },
+    "one_banner_ym9igT": {
+      "type": "one-banner",
+      "settings": {
+        "img_pc": "shopify://shop_images/Mask_group.png",
+        "img_mb": "shopify://shop_images/Mask_group_1.png",
+        "main_title": "The New King of Desktop Laser",
+        "sub_title": "The flagship of the industry",
+        "first_btn_name": "",
+        "first_btn_url": "https://www.1laser.com/products/onelaser-xrf-desktop-laser-machine",
+        "second_btn_name": "Check it Now",
+        "second_btn_url": "https://www.1laser.com/products/onelaser-xrf-desktop-laser-machine",
+        "btn_color": "#e7310e",
+        "content_position": "center",
+        "text_mt_pc": 80,
+        "text_mt_mb": 60,
+        "mt_pc": 40,
+        "mb_pc": 60,
+        "mt_mb": 20,
+        "mb_mb": 40
+      }
+    },
+    "video_NCYkPL": {
+      "type": "video",
+      "settings": {
+        "heading": "Real Engineers. Real Performance. Real Value",
+        "text_content": "One Laser machines are built in the USA by real engineers who care about every detail. Our RF tubes are assembled, filled, and tested in-house to deliver blazing speeds up to 1500 mm/s, 3G acceleration, and 5× the output of standard machines—because every micron matters. You get a 3-year warranty, lifetime support, and the confidence of owning a machine made for serious work. No fluff—just pure performance, reliability, and value. <strong>Let’s build something better. Together.</strong>",
+        "bottom_text_size": 16,
+        "heading_size": "h1",
+        "enable_video_looping": false,
+        "video_url": "https://www.youtube.com/watch?v=_dv0xXmHSiA",
+        "cover_image": "shopify://shop_images/EE65547E-D986-4d08-BB8C-00369DBCA178.png",
+        "description": "onelaser laser engraver",
+        "full_width": false,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "variant_special": false
+      }
+    },
+    "one_compare_img_EmhHcH": {
+      "type": "one-compare-img",
+      "settings": {
+        "main_title": "Sharper, Cleaner, More Accurate",
+        "img_low": "shopify://shop_images/a9d9afe0b1118ca668c90f459b223b96.jpg",
+        "img_high": "shopify://shop_images/172384480ef3c117a7f43dc753755e92.jpg",
+        "text_low": "Typical glass tube lasers perform well at moderate speeds but can lose precision when pushed harder. This often leads to softer edges, less consistent depth, and reduced clarity—especially on intricate designs and fine text.",
+        "text_high": "OneLaser’s RF tube delivers true 3D photorealistic engraving—with up to 2000 DPI precision, even at top speeds. While others blur under pressure, we stay razor-sharp. This is 16K-level clarity you can see and feel.",
+        "point_low": "2000 DPI",
+        "point_high": "16K HD",
+        "text_bottom": "",
+        "left_color": "#ffd256",
+        "right_color": "#dd0f00",
+        "mt_pc": 60,
+        "mb_pc": 40,
+        "mt_mb": 50,
+        "mb_mb": 40
+      }
+    },
+    "image_pHkWgw": {
+      "type": "image",
+      "custom_css": [
+        ".img__single {padding-top: 40px; padding-bottom: 40px; background: #000;}"
+      ],
+      "name": "Image",
+      "settings": {
+        "img": "shopify://shop_images/3649F151-4344-4fcd-B966-8E95D9429C9D.png",
+        "mimg": "shopify://shop_images/BCFAEF8F-E738-4c61-B330-84A8E1FCCF5D.png",
+        "url": "",
+        "is_richtext": false
+      }
+    },
+    "one_bright_spot_pwf6GD": {
+      "type": "one-bright-spot",
+      "blocks": {
+        "item_8BMzpc": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "top_text": "From just",
+            "middle_text": "$1.96",
+            "bottom_text": "a day"
+          }
+        },
+        "item_kWgMfP": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "top_text": "From just",
+            "middle_text": "$1.96",
+            "bottom_text": "a day"
+          }
+        },
+        "item_mVpczU": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "top_text": "From just",
+            "middle_text": "$1.96",
+            "bottom_text": "a day"
+          }
+        },
+        "item_FBE8wr": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "top_text": "From just",
+            "middle_text": "$1.96",
+            "bottom_text": "a day"
+          }
+        }
+      },
+      "block_order": [
+        "item_8BMzpc",
+        "item_kWgMfP",
+        "item_mVpczU",
+        "item_FBE8wr"
+      ],
+      "disabled": true,
+      "settings": {
+        "main_title": "",
+        "sub_title": "",
+        "img_pc": "shopify://shop_images/3649F151-4344-4fcd-B966-8E95D9429C9D.png",
+        "img_mobile": "shopify://shop_images/BCFAEF8F-E738-4c61-B330-84A8E1FCCF5D.png",
+        "bg_color": "#000000",
+        "text_color": "#ffffff",
+        "top_bottom_text_color": "#ffffff",
+        "text_position": "center",
+        "sub_title_size": 16,
+        "left_color": "#3bf8ff",
+        "right_color": "#1878ff",
+        "item_gap": 40,
+        "mt_pc": 40,
+        "mb_pc": 0,
+        "mt_mb": 80,
+        "mb_mb": 0
+      }
+    },
+    "one_banner_7nAQnA": {
+      "type": "one-banner",
+      "settings": {
+        "img_pc": "shopify://shop_images/Mask_group.png",
+        "img_mb": "shopify://shop_images/Mask_group_1.png",
+        "main_title": "TALK TO A REP",
+        "sub_title": "Have Questions or need help?",
+        "first_btn_name": "",
+        "first_btn_url": "",
+        "second_btn_name": "Get Expert Help",
+        "second_btn_url": "https://www.1laser.com/pages/sales-consultation",
+        "btn_color": "#fb4616",
+        "content_position": "left",
+        "text_mt_pc": 50,
+        "text_mt_mb": 0,
+        "mt_pc": 0,
+        "mb_pc": 0,
+        "mt_mb": 0,
+        "mb_mb": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "basic_banner_UNf9y8",
+    "one_compare_table_PrDY3q",
+    "video_list_hor_BtXpF6",
+    "one_bright_spot_Lj6YTm",
+    "one_banner_ym9igT",
+    "video_NCYkPL",
+    "one_compare_img_EmhHcH",
+    "image_pHkWgw",
+    "one_bright_spot_pwf6GD",
+    "one_banner_7nAQnA"
+  ]
+}

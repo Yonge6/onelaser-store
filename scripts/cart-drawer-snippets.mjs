@@ -4,7 +4,7 @@
    (quantities, savings, gift labels, trust badges, Affirm). These snippets are rendered from it (theme-patches/README.md);
    src/shopify/oldtheme.js switches the heading and runs the Add buttons. Written by scripts/shopify-theme.mjs. */
 
-import { ACCESSORIES } from "../src/data/supplies.js";
+import { ACCESSORIES, MATERIALS, VERSION_FOR } from "../src/data/supplies.js";
 
 /* Booked products (ACCESSORIES[handle].booked) are offered with "Book", a link to their page, where the time is picked
    (the calendar opens on arrival, #book): never a one-tap add, which would put them in the cart with no time.
@@ -19,7 +19,7 @@ const ICON = {
 
 /** { snippet name: Liquid } for the drawer. drawer = draw().drawer (src/shopify/ssr.jsx); machines = the catalog's machines. */
 export function cartSnippets(drawer, machines) {
-  const { addOns, first, returns, process, finalSale } = drawer;
+  const { addOns, first, returns, process, finalSale, materials } = drawer;
   const finalList = finalSale.join(",");
   // each family's list: the rotary, LightBurn and training first (when the family has them), then the rest in order
   // Not offered as a one-tap add next to a lone machine: the conveyor feeder needs the Base Boost riser installed first
@@ -35,10 +35,36 @@ export function cartSnippets(drawer, machines) {
     (byFamily[fam] ||= []).push(h);
   }
   const common = first.filter((h) => !/rotary/.test(h)); // LightBurn and training fit every machine
-  const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'`).join("\n");
+  const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'\n      assign os26_mats = os26_mats | append: ',${(materials[fam] || materials.all).join(",")}'`).join("\n");
+  // a sheet's short name and pack; its own title is a full sentence, and the color would be cut off after it
+  const sheets = [...new Set(Object.values(materials).flat())].map((h) => {
+    const m = MATERIALS[h];
+    if (!m) throw new Error(`theme build: DRAWER_MATERIALS (src/data/site.js) names "${h}", which MATERIALS (src/data/supplies.js) does not have.`);
+    return `        when '${h}'\n          assign os26_name = '${m.name}'\n          assign os26_pack = '${m.sheets} sheets, ${m.size}'`;
+  }).join("\n");
 
+  /* An accessory sold in versions for different machines: the version for the machine in the cart, by its name, never
+     simply the first one in stock; it is named whenever there are several. With machines of two kinds in the cart it is left out (the visitor picks on its page):
+     every machine in the cart counts, also one next to which this accessory is not offered (PiBurn OMNI next to an XRF).
+     The kinds are the families; a version list by machine (VERSION_FOR) must give one version per family. */
+  const KEYS = { xrf: ["x"], cobra: ["cobra"], hydra: ["hg2rf", "hg2hy", "hg1"], hydra7: ["hg2rf"], vertigo: [] };
+  const versionOf = (h, fam) => [...new Set((KEYS[fam] || Object.keys(VERSION_FOR[h])).map((k) => VERSION_FOR[h][k]?.[0]).filter(Boolean))];
+  const versions = Object.keys(VERSION_FOR).filter((h) => Object.values(lists).flat().includes(h)).flatMap((h) => {
+    const offered = (fam) => lists[fam].includes(h);
+    const by = Object.keys(byFamily).map((fam) => {
+      const v = versionOf(h, fam);
+      if (offered(fam) && v.length > 1) throw new Error(`theme build: "${h}" is offered next to a machine of the family "${fam}", but VERSION_FOR (src/data/supplies.js) names more than one version for it.`);
+      return [fam, v[0]]; // none: every version fits that machine
+    }).filter(([, v]) => v);
+    return !by.length ? [] : `        when '${h}'\n${by.map(([fam, v]) => `          if os26_fams contains ',${fam},'\n            assign os26_names = os26_names | append: '|${v.replace(/'/g, "’")}'\n          endif`).join("\n")}`;
+  }).join("\n");
+
+  /* A machine not named in `when`: VertiGo turns round pieces, a flat sheet of acrylic is no use on it. A refurbished one says
+     which new machine it is (metafield refurb.new_handle); while it does not, it gets what every machine can work with. */
   const pairs = `{%- liquid
+  assign os26_fams = ','
   assign os26_want = ''
+  assign os26_mats = ''
   assign os26_have = ','
   for item in cart.items
     assign os26_have = os26_have | append: item.product.handle | append: ','
@@ -47,12 +73,23 @@ ${when}
     else
       if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',${common.join(",")}'
+        assign os26_kind = item.product.handle
+        if item.product.type == 'Refurbished machine'
+          assign os26_kind = item.product.metafields.refurb.new_handle.value | default: 'vertigo' | append: ' ' | append: item.product.handle
+        endif
+        if os26_kind contains 'vertigo'
+          assign os26_mats = os26_mats | append: ',${materials.vertigo.join(",")}'
+        else
+          assign os26_mats = os26_mats | append: ',${materials.all.join(",")}'
+        endif
       endif
     endcase
   endfor
   assign os26_list = os26_want | remove_first: ',' | split: ','
   assign os26_seen = ','
+  assign os26_mats = os26_mats | remove_first: ',' | split: ','
   assign os26_shown = 0
+  assign os26_sheets = 0
   assign os26_booked = ',${BOOKED.join(",")},'
 -%}
 {%- if os26_want != blank -%}
@@ -65,11 +102,29 @@ ${when}
       {%- assign p = all_products[h] -%}
       {%- if p.id == blank or p.available == false -%}{%- continue -%}{%- endif -%}
       {%- assign v = p.selected_or_first_available_variant -%}
+      {%- liquid
+        assign os26_names = ''
+        assign os26_version = ''
+        case h
+${versions}
+        endcase
+        if os26_names != ''
+          assign os26_all = os26_names | remove_first: '|' | split: '|' | uniq
+          if os26_all.size > 1
+            continue
+          endif
+          assign os26_version = os26_all.first
+          assign v = p.variants | where: 'title', os26_version | first
+          if v == blank or v.available == false
+            continue
+          endif
+        endif
+      -%}
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
-      <li class="os26-cd-pair">
-        <a class="os26-cd-pair-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
-        <span class="os26-cd-pair-text"><a href="{{ p.url }}">{{ p.title | escape }}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+      <li class="os26-cd-pair{% if os26_shown > 2 %} os26-cd-more{% endif %}">
+        <a class="os26-cd-pair-img" href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% unless p.has_only_default_variant %} ({{ v.title | escape }}){% endunless %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
         <a class="os26-cd-add os26-cd-book" href="{{ p.url }}#book">Book</a>
         {%- else -%}
@@ -77,8 +132,33 @@ ${when}
         {%- endif -%}
       </li>
     {%- endfor -%}
+    {%- comment -%} the sheets, in the first color in stock, which is named: that is the one "Add" puts in the cart {%- endcomment -%}
+    {%- for h in os26_mats -%}
+      {%- if os26_sheets >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign os26_key = h | prepend: ',' | append: ',' -%}
+      {%- if os26_have contains os26_key or os26_seen contains os26_key -%}{%- continue -%}{%- endif -%}
+      {%- assign os26_seen = os26_seen | append: h | append: ',' -%}
+      {%- assign p = all_products[h] -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- if p.id == blank or p.available == false or v == blank or v.available == false -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign os26_name = p.title
+        assign os26_pack = ''
+        case h
+${sheets}
+        endcase
+      -%}
+      {%- assign os26_sheets = os26_sheets | plus: 1 -%}
+      {%- assign os26_img = v.featured_image | default: p.featured_image -%}
+      <li class="os26-cd-pair os26-cd-sheet{% if os26_sheets > 2 %} os26-cd-more{% endif %}">
+        <a class="os26-cd-pair-img" href="{{ p.url }}?variant={{ v.id }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}?variant={{ v.id }}">{{ os26_name | escape }}</a><small class="os26-cd-pair-opt"><span>{{ v.title | escape }}</span>{% if os26_pack != '' %} · <span>{{ os26_pack }}</span>{% endif %}</small><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
+      </li>
+    {%- endfor -%}
   {%- endcapture -%}
-  {%- if os26_shown > 0 -%}
+  {%- assign os26_offers = os26_shown | plus: os26_sheets -%}
+  {%- if os26_offers > 0 -%}
     <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with your machine</p><ul role="list">{{ os26_items }}</ul></div>
   {%- endif -%}
 {%- endif -%}
@@ -137,6 +217,10 @@ ${when}
   cart-drawer.os26-added .os26-cd-title{display:none}
   cart-drawer .os26-cd-ok{flex:none}
   cart-drawer .os26-cd-pair{display:flex;align-items:center}
+  /* the drawer shows two add-ons and two materials, the cart page all six (cartux.js, pairsOnPage) */
+  cart-drawer .os26-cd-more{display:none}
+  cart-drawer .os26-cd-pair-opt{display:block;color:#5f5f64;font-size:12px;line-height:1.35}
+  cart-drawer .os26-cd-pair-opt span{display:inline-block}
   cart-drawer .os26-cd-pairs ul{list-style:none;margin:0;padding:0;display:grid}
   cart-drawer .os26-cd-pair-img{flex:none;overflow:hidden;display:block}
   cart-drawer .os26-cd-pair-img img{width:100%;height:100%;object-fit:contain;display:block}
@@ -229,7 +313,7 @@ ${when}
   @property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
   @keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
   @keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
-  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
   cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { animation: none; } }
   /* Check out under way, pre-orders with their ship time (src/shopify/cartux.js) */
@@ -247,7 +331,7 @@ ${when}
   cart-drawer #CartDrawer .os26-cost-note{display:none!important}
   cart-drawer #CartDrawer .os26-cd-final{margin:8px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-cd-info{margin:8px 0 0}
-  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0b7fc0;cursor:pointer;list-style:none}
+  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0a70aa;cursor:pointer;list-style:none}
   cart-drawer #CartDrawer .os26-cd-info summary::-webkit-details-marker{display:none}
   cart-drawer #CartDrawer .os26-cd-info summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
   cart-drawer #CartDrawer .os26-cd-info[open] summary::after{margin-top:3px;transform:rotate(225deg)}
@@ -275,7 +359,7 @@ ${when}
   /* over $20,000 Affirm shows a sentence without its popup, over $30,000 nothing: our ways-to-pay popup opens there */
   cart-drawer #CartDrawer .os26-cd-fin{margin:8px 0 0;font-size:12px;line-height:18px;cursor:pointer}
   cart-drawer #CartDrawer .os26-cd-fin .affirm-as-low-as{display:inline!important;margin:0!important}
-  cart-drawer #CartDrawer .os26-cd-fin a{color:#0b7fc0;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  cart-drawer #CartDrawer .os26-cd-fin a{color:#0a70aa;font-weight:600;text-decoration:underline;text-underline-offset:2px}
   cart-drawer #CartDrawer .os26-cd-fin:has(.affirm-modal-trigger) .os26-cd-fin-go{display:none}
   body:has(cart-drawer.active) :is(#os26-header,#os26-layer) .tdlg-scrim{z-index:1000000001}
   cart-drawer #CartDrawer .cart__ctas{margin-top:10px}

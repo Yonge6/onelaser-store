@@ -625,13 +625,13 @@
         "video_1": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=UxN-bVOpAKg",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-UxN-bVOpAKg.jpg",
-            "subtitle": "COBRA 10 · REVIEW",
-            "content": "<p>Why he chose the Cobra after 10 years</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=fdmr7l_crhI",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-fdmr7l_crhI.jpg",
+            "subtitle": "COBRA 10 · PATCH TEST",
+            "content": "<p>Leatherette patches: Cobra 10 vs. XRF</p>",
             "head_title": "",
             "description": "",
-            "author": "OneLaser",
+            "author": "ESENTL LASERHYDE",
             "video_tags": "01 / 03"
           }
         },
@@ -651,13 +651,13 @@
         "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=fdmr7l_crhI",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-fdmr7l_crhI.jpg",
-            "subtitle": "COBRA 10 · PATCH TEST",
-            "content": "<p>Leatherette patches: Cobra 10 vs. XRF</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=UxN-bVOpAKg",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-UxN-bVOpAKg.jpg",
+            "subtitle": "COBRA 10 · REVIEW",
+            "content": "<p>Why he chose the Cobra after 10 years</p>",
             "head_title": "",
             "description": "",
-            "author": "ESENTL LASERHYDE",
+            "author": "OneLaser",
             "video_tags": "03 / 03"
           }
         }
@@ -678,7 +678,7 @@
         "title_phone_size": 20,
         "text_row": "left",
         "text_row_phone": "left",
-        "description": "<p>A long-time laser user's review, the product tour and a patch test. All three show the Cobra 10.</p>",
+        "description": "<p>A patch test, the product tour and a long-time laser user's review. All three show the Cobra 10.</p>",
         "descr_size": 16,
         "descr_phone_size": 14,
         "text_links": "",

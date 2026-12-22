@@ -236,8 +236,9 @@
   const openCard = (card) => show(card.dataset.os26Title, contents(card), partOf(card.dataset.os26Part), card);
   // a core tile's video loads only when the tile comes near, plays while it is in view, and not at all for readers who
   // asked their device for less motion (they see the picture under it)
-  const clips = [...document.querySelectorAll("video[data-os26-src]")];
-  if (clips.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const films = [...document.querySelectorAll("video[data-os26-src]")];
+  const turns = films.filter((v) => v.closest(".os26-hl-worded")), clips = films.filter((v) => !turns.includes(v));
+  if (films.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const look = new IntersectionObserver((seenNow) => {
       for (const { target: v, isIntersecting } of seenNow) {
         if (isIntersecting) {
@@ -247,6 +248,26 @@
       }
     }, { rootMargin: "200px 0px" });
     clips.forEach((v) => look.observe(v));
+    // a picture with words of its own (the XRF speed comparison) is read first: it stands 3.5 seconds once half of it is in
+    // view, then the film plays through once, and the picture comes back
+    const COVER_MS = 3500;
+    for (const v of turns) {
+      let timer = 0, near = false;
+      const pic = v.parentElement.querySelector("img");
+      const cover = () => {
+        clearTimeout(timer);
+        v.classList.remove("os26-on");
+        if (near && pic && !pic.complete) return pic.addEventListener("load", cover, { once: true }); // the time counts from when it can be read
+        if (near) timer = setTimeout(() => { v.play().then(() => v.classList.add("os26-on"), () => {}); }, COVER_MS);
+      };
+      v.addEventListener("ended", cover);
+      new IntersectionObserver(([e]) => {
+        near = e.isIntersecting && e.intersectionRatio >= 0.5; // isIntersecting alone is true for a sliver of it
+        if (near && !v.src) { v.preload = "auto"; v.src = v.dataset.os26Src; }
+        if (!near) { v.pause(); v.currentTime = 0; }
+        cover();
+      }, { threshold: 0.5 }).observe(v.closest(".os26-hl-card"));
+    }
   }
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
@@ -838,6 +859,15 @@
     if (!row || e.defaultPrevented || e.target.closest("input, select, option, label, a, button, .lb-spc-image-cont, .lb-spc-details-name, .lb-spc-details-btm")) return;
     row.querySelector("input.lb-spc-details-checkbox:not(:disabled)")?.click();
   });
+  // the page's section bar marks the part being read: above the first part (the buy area) none, where it kept the last one
+  {
+    const tabs = document.querySelector(".sticky-tab-nav"), first = document.getElementById("Highlights");
+    if (tabs && first) {
+      const clear = () => { if (first.getBoundingClientRect().top > window.innerHeight * 0.4) tabs.querySelector(".sticky-tab-nav__item.is-active")?.classList.remove("is-active"); };
+      window.addEventListener("scroll", clear, { passive: true });
+      clear();
+    }
+  }
   // a video's card plays it wherever it is clicked, its words too, not only the picture
   document.addEventListener("click", (e) => {
     const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest("#MainContent .Slide-introduction-footenote");
@@ -980,14 +1010,15 @@
   /* ---------- a sideways swipe on a trackpad moves a slider (the user, 12-17: "I use a trackpad") ----------
      The team's sliders (Swiper) only follow a drag; a two-finger sideways swipe now turns them one step, once per swipe. */
   const sideways = (el, go) => {
-    let sum = 0, quiet = 0;
+    let sum = 0, seen = -Infinity, turned = false; // the rule of src/swipe.js: a pause ends a swipe, one step each
     el.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
-      e.preventDefault(); // not the browser's back / forward
-      const now = performance.now();
-      if (now - quiet < 450) { quiet = now; return; } // the rest of the same swipe
+      const across = Math.abs(e.deltaX) > Math.abs(e.deltaY), now = performance.now();
+      if (across) e.preventDefault(); // not the browser's back / forward
+      if (now - seen > 200) { sum = 0; turned = false; }
+      seen = now;
+      if (turned || !across) return; // the rest of the same swipe, or up and down
       sum += e.deltaX;
-      if (Math.abs(sum) > 40) { go(sum > 0 ? 1 : -1); sum = 0; quiet = now; }
+      if (Math.abs(sum) > 40) { turned = true; go(sum > 0 ? 1 : -1); }
     }, { passive: false });
   };
   const hookSwipers = (root = document) => {
@@ -1012,16 +1043,9 @@
     });
   }, true);
 
-  /* ---------- the review app's own list, in a popup: every review and the form to write one ----------
-     The page shows them once, in the home page's look (src/components/PdpReviews.jsx); pdp.css hides the app's list on the
-     page while that block is there (html.os26-revs-on). The stars under the title lead to the block. */
+  /* ---------- the stars under the title lead to the owners' reviews (src/components/PdpReviews.jsx) ----------
+     The review app's own list is hidden on the page while that block is there (html.os26-revs-on, pdp.css). */
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-os26-judge]")) {
-      const list = document.querySelector("#MainContent :is(.jdgm-review-widget, #judgeme_product_reviews)");
-      const block = list && (list.closest(".shopify-app-block") || list);
-      if (block) open("Customer reviews", [block]);
-      return;
-    }
     if (!document.documentElement.classList.contains("os26-revs-on") || !e.target.closest('.os26-pdp [id*="judge_me_reviews"]')) return;
     e.preventDefault();
     e.stopPropagation();

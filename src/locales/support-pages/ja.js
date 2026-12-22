@@ -8,7 +8,7 @@ export default {
   "Please fill in your name, a valid email and your message.": "お名前、有効なメールアドレス、メッセージをご入力ください。",
   "Sending…": "送信中…",
   "Thanks. Your message is on its way. We reply within one business day.": "ありがとうございます。メッセージを送信しました。1営業日以内に返信します。",
-  "That did not go through. Please email sales@1laser.com or call 626-800-4130.": "送信できませんでした。sales@1laser.com へメールするか、626-800-4130 までお電話ください。",
+  "That did not go through. Please email sales@1laser.com or call (626) 800-4130.": "送信できませんでした。sales@1laser.com へメールするか、(626) 800-4130 までお電話ください。",
   "Send us a message": "メッセージを送る",
   "Ask about a machine, a quote or your order. We reply within one business day.": "機械、見積もり、ご注文について何でもどうぞ。1営業日以内に返信します。",
   "Full name": "お名前",

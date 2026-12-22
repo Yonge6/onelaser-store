@@ -117,6 +117,26 @@ if (!/inventory_policy == 'continue'[^]*render 'os26-preorder-plan'[^]*os26_note
   win.fetch("/cart/add.js", { body: '{"items":[{"id":11,"selling_plan":77},{"id":11,"selling_plan":55}]}' }); is("guard, an old campaign's plan", JSON.parse(out[3]), { items: [{ id: 11, properties: { "Pre-order": SHIPS } }, { id: 11, selling_plan: 55 }] });
   is("guard, note for the page", [win.OneLaserPreorderNote(11), win.OneLaserPreorderNote(12)], [SHIPS, ""]);
 }
+// the line under the button is translated by pagetext.js; the guard must leave the translation alone, and still follow the option
+{
+  const guard = readFileSync("theme-patches/preorder-selling-plan-guard.liquid", "utf8");
+  const code = guard.slice(guard.lastIndexOf("<script>") + 8, guard.lastIndexOf("</script>")).replace("{{ plans_json }}", '{"11":99,"12":99}').replace("{{ ship_json }}", `{"11":"${SHIPS}","12":"Ships within 5 business days"}`).replace("{{ soldout_json }}", "{}").replace("{{ app_plans | json }}", '",99,"');
+  const main = { value: "11" };
+  let note = null, ready, again, writes = 0;
+  const box = { insertAdjacentElement: (_, el) => { note = el; } };
+  const doc = {
+    addEventListener: (type, fn) => { if (type === "DOMContentLoaded") ready = fn; },
+    querySelectorAll: () => [], querySelector: (q) => (q.includes("cart/add") ? main : null),
+    getElementById: (id) => (id === "spb__pre-order-button-container" ? box : id === "ol-preorder-ship" ? note : null),
+    createElement: () => { let words = ""; return { dataset: {}, style: {}, remove() { note = null; }, get textContent() { return words; }, set textContent(v) { words = v; writes++; } }; },
+  };
+  new Function("window", "document", "XMLHttpRequest", "requestAnimationFrame", "MutationObserver", code)({ fetch() {} }, doc, class { open() {} send() {} }, (fn) => fn(), class { constructor(fn) { again = fn; } observe() {} });
+  ready(); is("the line under the button", note?.textContent, `${SHIPS}.`);
+  note.textContent = "30 个工作日内发货。"; writes = 0;
+  again(); again();
+  is("the line under the button, translated: preorder-selling-plan-guard.liquid must not write the English back", [note.textContent, writes], ["30 个工作日内发货。", 0]);
+  main.value = "12"; again(); is("the line under the button, another option", note.textContent, "Ships within 5 business days.");
+}
 // which campaign speaks for a product that carries several, run through the theme's own files (gpt-review 12-21, blocked: an
 // old campaign's shorter promise was written on the order)
 {

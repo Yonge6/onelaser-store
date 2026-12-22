@@ -13,6 +13,8 @@
      Checkout" (a page must not show less than the live one).
    Fix: write a new calendar rule with the shared selector; keep the card rules under "The same calendar in the app's
    own popup" in src/shopify/shop.css. */
+import { DRAWER_MATERIALS } from "../src/data/site.js";
+import { MATERIALS } from "../src/data/supplies.js";
 import { readFileSync } from "node:fs";
 import { ACCESSORIES } from "../src/data/supplies.js";
 
@@ -50,7 +52,7 @@ const supply = readFileSync("src/pages/Supply.jsx", "utf8");
 if (!supply.includes('takePart("booking-btn")')) fails.push('src/pages/Supply.jsx (BookButton) must move the drawn booking button in with takePart("booking-btn"): drawn again, the app would not wire it');
 if (!/const button = a\.booked \?/.test(supply)) fails.push("src/pages/Supply.jsx: a booked product's button (and bottom bar) must be the booking button only (const button = a.booked ? …)");
 if (!/own\(\)\.images/.test(supply)) fails.push("src/pages/Supply.jsx must show the store's pictures (own().images), not only the catalog's");
-if (!/\.su-book > :is\(#appointo-btn, \.appointo-custom-btn\) \{ display: flex !important;[^}]*line-height: 56px/.test(css)) fails.push("src/shopify/shop.css: the booking button must force display: flex !important and line-height: 56px (the app writes style=\"display: block\" on it, which left the label stuck to the top)");
+if (!/\.su-book > :is\(#appointo-btn, \.appointo-custom-btn\) \{ display: flex !important;[^}]*line-height: 54px/.test(css)) fails.push("src/shopify/shop.css: the booking button must force display: flex !important and line-height: 54px (the app writes style=\"display: block\" on it, which left the label stuck to the top)");
 if (!/html\.os26 #appointo-btn\.appointo-check-avail \{ display: none !important; \}/.test(css)) fails.push("src/shopify/shop.css must hide the app's floating tab (html.os26 #appointo-btn.appointo-check-avail { display: none !important; })");
 /* A booked product never reaches the cart without a booked time: both carts' one "add" (the store's, which the old
    theme's drawer uses too, and the preview's) send it to its page instead; the drawer's suggestions offer "Book", a
@@ -58,11 +60,13 @@ if (!/html\.os26 #appointo-btn\.appointo-check-avail \{ display: none !important
    popup added the training with no time.) */
 const read = (f) => readFileSync(f, "utf8");
 if (!/export const isBooked = \(handle\) => !!ACCESSORIES\[handle\]\?\.booked;/.test(read("src/data/supplies.js"))) fails.push("src/data/supplies.js must export isBooked(handle) from ACCESSORIES[handle].booked");
-if (!/async function add\(handle, variantId, qty = 1\) \{\n  if \(isBooked\(handle\)\) \{ window\.location\.assign\(bookingUrl\(handle\)\); return null; \}/.test(read("src/shopify/cart.js"))) fails.push("src/shopify/cart.js: add() must start with: if (isBooked(handle)) { window.location.assign(bookingUrl(handle)); return null; }  (a booked product is bought only through its booking)");
-if (!/const add = \(handle, variantId, qty = 1\) => \{\n      if \(isBooked\(handle\)\)/.test(read("src/cart.jsx"))) fails.push("src/cart.jsx: the preview cart's add() must start with an isBooked(handle) check that goes to the product page");
+if (!/async function add\(handle, variantId, qty = 1, more = false\) \{\n  if \(isBooked\(handle\)\) \{ window\.location\.assign\(bookingUrl\(handle\)\); return null; \}/.test(read("src/shopify/cart.js"))) fails.push("src/shopify/cart.js: add() must start with: if (isBooked(handle)) { window.location.assign(bookingUrl(handle)); return null; }  (a booked product is bought only through its booking)");
+if (!/const add = \(handle, variantId, qty = 1, more = false\) => \{\n      if \(isBooked\(handle\)\)/.test(read("src/cart.jsx"))) fails.push("src/cart.jsx: the preview cart's add() must start with an isBooked(handle) check that goes to the product page");
 const drawerSrc = read("scripts/cart-drawer-snippets.mjs");
 if (!/assign os26_booked = ',\$\{BOOKED\.join\(","\)\},'/.test(drawerSrc) || !/\{%- if os26_booked contains os26_key -%\}\s*<a class="os26-cd-add os26-cd-book" href="\{\{ p\.url \}\}#book">/.test(drawerSrc)) fails.push('scripts/cart-drawer-snippets.mjs: a booked product in "Pairs well with" must be a "Book" link to {{ p.url }}#book, not the one-tap add button');
-if ((drawerSrc.match(/data-os26-pair=/g) || []).length !== 1) fails.push("scripts/cart-drawer-snippets.mjs: the one-tap add button (data-os26-pair) must appear once, in the not-booked branch");
+// the materials' rows (os26-cd-sheet) have a button of their own: sheets, never something booked
+if (Object.values(DRAWER_MATERIALS).flat().some((h) => !MATERIALS[h])) fails.push("src/data/site.js: DRAWER_MATERIALS may name materials only (MATERIALS in src/data/supplies.js), or a booked product could go into the cart without a time");
+if ((drawerSrc.replace(/<li class="[^"]*os26-cd-sheet[^]*?<\/li>/, "").match(/data-os26-pair=/g) || []).length !== 1) fails.push("scripts/cart-drawer-snippets.mjs: the one-tap add button (data-os26-pair) must appear once, in the not-booked branch");
 if (!/window\.location\.hash === "#book"/.test(supply)) fails.push('src/pages/Supply.jsx (BookButton) must open the calendar when the page is reached with "#book"');
 if (!/isBooked\(product\.handle\) \? <><Icon name="calendar"/.test(read("src/components/ui.jsx"))) fails.push('src/components/ui.jsx: AddButton must say "Schedule Your Time" for a booked product (it leads to the booking, not into the cart)');
 
@@ -89,7 +93,7 @@ for (const lang of ["zh", "es", "fr", "de", "ja"]) for (const file of [`src/loca
 /* What the live training page shows besides the button (read 2026-12-14): the row of six promises under it and
    "Safe & Secure Checkout". A new page must not show less than the live one. */
 if ((training.trust || []).length < 6 || !training.secure) fails.push('src/data/supplies.js: the training product lost what its live page shows under the button (trust: the six promises with the store\'s icons; secure: "Safe & Secure Checkout")');
-if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/secure && <li>/.test(supply)) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
+if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/<Pay \/>\}?\s*\{a\.trust/.test(supply) || !supply.includes('t("Safe & secure checkout")')) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
 /* On the old theme's pages (product pages) our popups sit in places whose reset ("all: revert", outranking class rules)
    would also undo the booking app's own calendar styles: no grid, past days not greyed, time slots as plain text, unlike
    the home page (the user, 12-18). The calendar stays out of the reset in all three of its parts. */

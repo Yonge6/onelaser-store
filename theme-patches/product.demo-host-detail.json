@@ -378,12 +378,13 @@
             "text": "Desktop size, 1,200 mm/s, and the detail stays sharp.",
             "lead": "Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
             "facts": "1,200 mm/s engraving|True 3.5G acceleration|Timed on four materials",
-            "image_asset": "os26-hero-still-xrf-maker.webp",
+            "image_asset": "os26-xrf-cover-speed-gen2.webp",
             "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4",
             "sections": "one_tab_feature_CVRTer",
             "proof": "Speed test on the first XRF",
             "proof_by": "OneLaser",
-            "proof_video": "r5m8As2oOJ4"
+            "proof_video": "r5m8As2oOJ4",
+            "worded": true
           }
         },
         "card_2": {
@@ -408,7 +409,7 @@
             "text": "Rated for up to 30,000 hours and cooled by air. Less downtime for you.",
             "lead": "A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
             "facts": "Rated up to 30,000 hours|No water chiller|Sealed, low maintenance",
-            "image_asset": "os26-hydra-tile-tube.webp",
+            "image_asset": "os26-xrf-cover-tube.webp",
             "sections": "",
             "items": "OneLaser_XRFGen2_Product_Image_RFLongerLifespan_EN_v3.webp | Fewer tubes to buy | The RF source is rated for up to 30,000 hours and keeps its power steady. That means fewer replacements to buy and fewer days waiting on one. | wide\nicon:no-water | No water to maintain | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop."
           }
@@ -550,14 +551,14 @@
         "card_13": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/xseries_65db.jpg",
             "title": "Easy to share a room with",
             "group": "Safety and reliability",
             "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
             "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
             "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "image_asset": "os26-xrf-quiet.webp",
             "sections": "",
-            "items": "xseries_65db.jpg | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
           }
         },
         "card_14": {
@@ -568,9 +569,9 @@
             "text": "No beam to align at home, and electronics kept away from the smoke.",
             "lead": "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
             "facts": "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning",
-            "image_asset": "os26-xrf-counter.webp",
+            "image_asset": "os26-xrf-steady.webp",
             "sections": "",
-            "items": "os26-xrf-counter.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
+            "items": "os26-xrf-steady.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
           }
         },
         "card_15": {
@@ -1279,7 +1280,7 @@
         "description": "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery.",
         "btn_text": "Download Brochure",
         "btn_link": "",
-        "btn_file": "",
+        "btn_file": "https://webforms.pipedrive.com/f/6jZHBZYZj5RYvb19lgBUBK4GTtUUbWz0cUfOwDIomdTJNcNAny0xnvTwBB0DNxGY4H",
         "open_new_tab": true,
         "bg_color": "#ffffff",
         "accent_color": "#e7310e",

@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.": "最高雕刻速度达 {0} mm/s，加速度达 {1}G，性能媲美业内最快的专业级激光机，雕刻兼顾速度与精度。",
  "How fast can Hydra cut?": "Hydra 切割有多快？",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.": "这取决于机型、玻璃管功率和材料厚度。",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "例如，切割 ⅛” 厚的亚克力时，Hydra {0} 用玻璃管约能切到 {1} mm/s，Hydra {2} 则能达到 {3} mm/s 或更快。",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.": "例如，切割 ⅛” 厚的亚克力时，Hydra {0} 用玻璃管约能切到 {1} mm/s，Hydra {2} 则能达到 {3} mm/s 或更快。",
  "Can I engrave on metal with Hydra?": "Hydra 能雕刻金属吗？",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "目前 Hydra 不能直接雕刻未经处理的裸金属，但可以雕刻喷漆、阳极氧化或带涂层的金属。借助涂层或表面处理，激光能在下方的金属上有效打标，适合精细的",
  "laser engraving projects": "激光雕刻项目",
@@ -673,5 +673,14 @@
  "We couldn't load your cart. Please try again.": "购物车没有加载出来，请再试一次。",
  "Your cart changed, so we updated this list. Please check it and try again.": "购物车有变动，清单已更新，请核对后再试。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days.": "{0} 个工作日内发货。",
+ "Pre-order. Ships within {0} business days.": "预订商品，{0} 个工作日内发货。",
+ "Ships within {0} business days": "{0} 个工作日内发货",
+ "Or pay faster with": "或用快捷支付",
+ "{0} of {1}, ships within {2} business days": "{1} 台中有 {0} 台，{2} 个工作日内发货",
+ "Pairs well with your machine": "适合搭配你的机器",
+ "Add": "添加",
+ "See your payment options": "查看分期方式",
+ "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″"
 }

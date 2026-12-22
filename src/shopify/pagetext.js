@@ -23,6 +23,7 @@ export const PAGES = {
   "cobra-8-90w-co2-laser-engraver-cutter": "cobra",
   "cobra-10-100w-co2-laser-engraver-cutter": "cobra",
   "cobra-14-130w-co2-laser-engraver-cutter": "cobra",
+  "100-gift-card": "gift", "150-gift-card": "gift", "200-gift-card": "gift", "300-gift-card": "gift", "1000-gift-card": "gift", "rf-recharge-voucher": "gift", "sales-consultation-call": "gift",
   "/cart": "cart", // the store's cart page
   // the team's own pages (src/shopify/pages.css; the same list is in snippets/os26-chrome.liquid) share one list
   "/pages/troubleshooting": "team-pages",
@@ -47,8 +48,11 @@ export const PAGES = {
 /** This page's place in PAGES: a product's handle, "/cart" or "/pages/<handle>". */
 export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/(cart|pages\/[^/]+)\/?$/.exec(window.location.pathname) || [""])[0].replace(/\/$/, ""));
 
-const SKIP = ".os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, option:not([value]), .develic-map, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
-const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
+/* Our own blocks translate themselves: read once more here, a review word by word became "cuts 和 engraves" (12-21). */
+/* [data-os26-typed]: what a customer wrote (the message on a gift card), shown in the cart as they wrote it. */
+const SKIP = "#os26-revs, #os26-compare, [data-os26-typed], .os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, option:not([value]), .develic-map, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
+/* A comma belongs to a number only between its digits (12,000): in "1 of 2, ships within" it is the sentence's. */
+export const NUM = /(?<![A-Za-z])\$?\d+(?:,\d{3})*(?:\.\d+)?/g;
 const HEADS = ".tab-item, h2, h3, h4, .tech-showcase__badge";
 const ATTRS = ["placeholder"];
 // text node → { orig, shown }: what the page wrote and what we put in its place

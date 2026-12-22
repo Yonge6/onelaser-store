@@ -22,6 +22,9 @@ sup.REWARDS_FAQ.flat().forEach((k) => keys.add(k));
 // the community page's project titles, shown through t(what)
 sup.OWNERS_MADE.forEach(([, , what]) => keys.add(what));
 sup.WORKSHOP.forEach(([, what]) => keys.add(what));
+// the big quote in "What owners say" is shown translated, on the home page and on the machine pages (reviewSets, HOME_QUOTES)
+const site = await import(pathToFileURL(path.join(root, "src/data/site.js")).href);
+["", ...Object.keys(site.reviewSets)].forEach((k) => site.reviewSet(k).quotes.forEach((x) => keys.add(x.q)));
 // shipping rules shown through t(variable) in the cart and checkout
 const ship = await import(pathToFileURL(path.join(root, "src/data/shipping.js")).href);
 Object.values(ship.SHIP_TEXT).flat().forEach((k) => keys.add(k));
@@ -41,19 +44,29 @@ const SHOWN = ["promo", "nav", "footer", "benefits", "heroSlides", "homeTabs", "
 scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(k));
 // the listing pages' sentences (src/pages/Collection.jsx, Catalog.jsx)
 Object.values((await import(pathToFileURL(path.join(root, "src/data/listPages.js")).href)).LIST_LEAD).forEach((k) => keys.add(k));
+// the store's own names of its collections, shown through t(name)
+(await import(pathToFileURL(path.join(root, "src/data/listPages.js")).href)).LIST_TITLES.forEach((k) => keys.add(k));
 // material and accessory pages (src/pages/Supply.jsx): product names, sizes and speeds stay as they are, the rest is shown through t()
 const SIZE = /^[\d.,\/″×() a-z%]+$|^\d+ (mm\/s|DPI)$/;
 scanExports(path.join(root, "src/data/supplies.js"), ["MATERIALS", "FAMILIES", "ROTARIES", "MODES", "ROTARY_SPECS", "CLOSER"]).forEach((k) => { if (!SIZE.test(k)) keys.add(k); });
 for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href)).MATERIALS)) for (const k of ["short", "made", "back", "finish", "line", "uses", "tip"]) if (v[k]) keys.add(v[k]);
+// a machine's bed on its card, "23.6 × 11.8 in": in Chinese some read 英寸 and some "in" side by side (12-21), so every size is asked for
+const beds = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog.json"), "utf8"));
+for (const p of Array.isArray(beds) ? beds : beds.products) { const a = p.specs?.["Work area"]; if (a && / in\b/.test(a)) keys.add(a.replace(/\s*\(.*?\)/g, "").replace(/\d+\.\d{2,}/g, (n) => String(Math.round(parseFloat(n) * 10) / 10))); }
 { // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
   const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
-  const worded = (v) => /\b[a-z]{3,}\b/.test(v);
+  // a lowercase word, or one that opens the value ("Included", "Under 150W": 12-21 they stayed English); "Up to …" goes through tf
+  const worded = (v) => !sup.UP_TO.test(v) && (/^Up to /.test(v) || /\b[a-z]{3,}\b/.test(v) || /^[A-Z][a-z]{3,}(?![A-Za-z])/.test(v));
+  // a figure with a unit is shown through "Up to {x}"; with other words it must have a translation (gpt-review 12-21: "Up to 5 kg" was neither)
+  for (const [v, own] of [["Up to 5 kg", false], ["Up to 8 in", false], ["Up to 4.5×", false], ["Up to 300 mm/s", false], ["Up to 3 of us", true], ["Up to 5 kg, dry", true], ["Under 150W", true], ["150 × 90 mm", false]]) if (worded(v) !== own || (/^Up to /.test(v) && sup.UP_TO.test(v) === own)) { console.error(`check-i18n.mjs reads the accessory fact "${v}" wrong (UP_TO in src/data/supplies.js)`); process.exit(1); }
   for (const a of Object.values(sup.ACCESSORIES)) {
     for (const k of ["lead", "works", "note", "box"]) if (a[k]) keys.add(a[k]);
     if (a.needs?.[1]) keys.add(a.needs[1]);
     for (const [k, v] of [...(a.specs || []), ...Object.values(a.version || {}).flat()]) { keys.add(k); if (worded(v)) keys.add(v); }
   }
   Object.values(sup.FILTRA_FOR).flat().forEach((k) => keys.add(k));
+  sup.SISTERS.flat().forEach(([h, n]) => { if (sup.MATERIALS[h]) keys.add(n); });
+  for (const p of Array.isArray(beds) ? beds : beds.products) if (p.kind !== "machine") { if (p.optionName) keys.add(p.optionName); if (p.kind === "accessory" && p.tagline && !sup.ROTARIES[p.handle]) keys.add(p.tagline); } // "Laser Machine" over the versions stayed English (12-21)
 }
 // "Compare models" (src/data/compare.js): the row and group names, and every spec value made of words (SPEC_WORDS).
 // A value with an ordinary lowercase word that is not in SPEC_WORDS would show in English on every page: refuse it.

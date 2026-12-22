@@ -35,6 +35,23 @@ if (!/addEventListener\("resize", again\)/.test(chrome) || !/document\.fonts\?\.
 /* A button whose words can be hidden needs its name said another way. */
 for (const cls of ["finder-pill", "store-btn"]) if (!new RegExp(`className="${cls}" aria-label=|className="${cls}" onClick=\\{openFinder\\} aria-label=`).test(chrome)) fails.push(`Chrome.jsx: the header's .${cls} loses its words when the bar is tight, so it needs an aria-label.`);
 
+/* The menus keep to their own subject (the user, 12-22): no Accessories under Lasers, no knowledge base under Accessories or
+   Materials (it is under Support and in the footer). */
+{
+  const site = readFileSync("src/data/site.js", "utf8"), menu = (label) => { const at = site.indexOf(`label: "${label}", to: "/collections/`); return at < 0 ? "" : site.slice(at, site.indexOf("\n  },", at)); };
+  for (const [label, url, what] of [["Lasers", '"/collections/accessories"', "Accessories"], ["Accessories", '"/wiki"', "the knowledge base"], ["Materials", '"/wiki"', "the knowledge base"]]) {
+    if (!menu(label)) fails.push(`src/data/site.js: the menu "${label}" was not found, so its links cannot be checked`);
+    else if (menu(label).includes(url)) fails.push(`src/data/site.js: the menu "${label}" must not offer ${what} (${url}); take the link out of nav`);
+  }
+  if (!/title: "Knowledge Center", to: "\/wiki"/.test(site)) fails.push('src/data/site.js: the knowledge base must stay under Support ("Knowledge Center")');
+}
+
+/* "From $" stands on one line across the cards of a menu (the user, 12-22). */
+if (!css.includes(".mega-tiles .mega-series-main strong { margin-top: auto;") || !/\.mega-series-main \{[^}]*flex-direction: column; flex: 1;/.test(css)) fails.push("src/styles.css: the price in a menu card must stand at the card's foot (.mega-tiles .mega-series-main strong { margin-top: auto }), or prices sit at different heights");
+if (!css.includes(".mega-series:not(.mega-tiles) .mega-series-main { display: grid; grid-row: span 4; grid-template-rows: subgrid; }")) fails.push("src/styles.css: the cards of the Lasers menu must share their rows (subgrid), or a longer line in one card (German, French) pushes its price down");
+
+if (!/\.mega-tiles \.mega-series-main strong \{[^}]*white-space: nowrap;/.test(css) || !css.includes("@media (max-width: 1400px) { .mega-tiles.n6 + .mega-more { width: 220px;")) fails.push("src/styles.css: a price in a menu card must not break in two (Spanish, a 1300px window): keep white-space: nowrap on it and the narrower .mega-more beside six cards up to 1400px");
+
 /* 4. The drawn header (before the script arrives) is tightened by the same code. */
 if (process.argv.includes("--theme")) {
   const file = "shopify-theme/snippets/os26-pre-header.liquid";

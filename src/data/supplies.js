@@ -104,6 +104,16 @@ export const ROTARIES = {
   "piburn-omni-for-onelaser": { name: "PiBurn OMNI 2", line: "A roller and a chuck in one, with two motors.", holds: "Roller and chuck", best: "Switching between small and large pieces" },
   "piburn-galvo-grip-a-chuck-rotary-for-onelaser": { name: "PiBurn Galvo Grip", line: "A tilting chuck for fiber and UV galvo lasers.", holds: "Tilting chuck", best: "Fiber and UV lasers only" },
 };
+/* Products of one kind, in the row under the menu on their pages (src/pages/Supply.jsx) and before the script starts
+   (snippets/os26-supply-sisters.liquid, written by scripts/shopify-theme.mjs): [handle, short name]. */
+const FILTRABOX = [["micro", "Micro"], ["compact-x", "Compact X"], ["expand-x-2", "Expand X-2"], ["expand-x-3", "Expand X-3"]];
+export const SISTERS = [
+  ...["acrylic", "leatherette"].map((g) => Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === g).map((h) => [h, MATERIALS[h].short])),
+  Object.entries(ROTARIES).map(([h, r]) => [h, r.name]),
+  FILTRABOX.map(([h, n]) => [`filtrabox-${h}`, `FiltraBox ${n}`]),
+  FILTRABOX.map(([h, n]) => [`${h}-filtrabox-replacement-filters`, n]),
+];
+export const sisters = (handle) => SISTERS.find((row) => row.some(([h]) => h === handle)) || [];
 /* Accessories the store's shipping calculator sends free (checked one by one, this one 2026-12-12). */
 export const SHIPS_FREE = ["multi-function-rotary-axis-57-motor"];
 /* What the rotary axis page says about its four ways of holding a piece, and its parts. */
@@ -128,9 +138,12 @@ export const ROTARY_SPECS = [
   ["Repeat jobs", "L-shaped alignment module, so you line up once"],
   ["Motor", "57 motor"],
 ];
-/* An accessory sold in versions for different machines: which version goes with which machine (MACHINE_FITS key). */
+/* An accessory sold in versions for different machines: the versions that go with each machine (MACHINE_FITS key), the one
+   to start on first. A machine that takes every version is left out. The version names say it ("For X Series Only"). */
 export const VERSION_FOR = {
-  "piburn-omni-for-onelaser": { x: "X Series (XRF)", cobra: "Hydra/Cobra Series", hg2rf: "Hydra/Cobra Series", hg2hy: "Hydra/Cobra Series", hg1: "Hydra/Cobra Series" },
+  "piburn-omni-for-onelaser": { x: ["X Series (XRF)"], cobra: ["Hydra/Cobra Series"], hg2rf: ["Hydra/Cobra Series"], hg2hy: ["Hydra/Cobra Series"], hg1: ["Hydra/Cobra Series"] },
+  "mirror-mounting-bracket-replacement-kit": Object.fromEntries(["hg2rf", "hg2hy", "hg1"].map((k) => [k, ["Reflective Mirror (For Hydra & X Series)"]])),
+  "2-inch-focal-lens-laser-engraver": { x: ['2" for X Series & Hydra Series', '2.5" for X Series & Hydra Series'] },
 };
 
 /* Accessory pages: facts from each product's own store page and, for the PiBurn rotaries, the spec tables of their
@@ -142,6 +155,8 @@ export const VERSION_FOR = {
 const MAKER = "Ships from the maker in about 3–5 weeks.";
 const FILTERS = "Ships from the maker in about 1–3 weeks.";
 const FILTRA = [["Warranty", "1 year (filters not included)"], ["Made in", "North America, with PAT Technology"]];
+/** "Up to 4.5×", "Up to 300 mm/s": a figure, shown through tf("Up to {x}"). With other words in it the value has a translation of its own. */
+export const UP_TO = /^Up to [^a-z]*(mm\/s|mm|cm|m|in|ft|kg|g|lbs?|oz|dB|k?W|k?Hz|psi|ml|rpm)?$/;
 export const ACCESSORIES = {
   "piburn-grip-lite-for-onelaser": { lead: "Ships in about 2–3 weeks.", specs: [["Holds with", "6-jaw chuck"], ["Rail", "330 mm, no rear support"], ["Good for", "Pens, tumblers, mugs, handled cups"], ["Not for", "Long or heavy pieces"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], box: "Grip head, 6 jaws, normal and short finger jaws, mounting hardware" },
   "piburn-v-for-onelaser": { lead: "Ships in about 1–3 weeks.", specs: [["Holds with", "Roller"], ["Weight", "125 oz"], ["Size", "24 × 10 × 10 in"], ["Gear reduction", "Up to 4.5×"], ["Magnetic feet", "Included"], ["Made by", "PiBurn, handmade in the USA"]], video: [["PiBurn Rotary V", "https://cdn.shopify.com/videos/c/vp/358ae2c918964e97baf333da475503c1/358ae2c918964e97baf333da475503c1.HD-720p-1.6Mbps-40622424.mp4", "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/358ae2c918964e97baf333da475503c1.thumbnail.0000000000.jpg?v=1736239903"]] },

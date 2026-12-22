@@ -231,6 +231,131 @@ await on("504, reloaded while the cart was read back, adds again: nothing is sen
 cases += 1; expect("the page never changes the cart by itself", changes, []);
 location.pathname = "/";
 
+/* 12-21: three more ways the page and the cart could disagree. */
+const EARLIER = "Your earlier add is now in your cart. Please check the quantity before checkout.";
+const buy = async (name, m, qty, p, want, more) => { cases += 1; toasts.length = 0; plan = p; const sent = posts, was = events; const ok = await m.addToShopCart("y", 7, qty, more); expect(`${name} → result`, ok, want.ok); expect(`${name} → message`, toasts[0], want.toast); if ("sent" in want) expect(`${name} → sent`, posts - sent, want.sent); if ("told" in want) expect(`${name} → told`, events - was, want.told); };
+// three were asked for and got lost on the way, then the visitor changes to one and presses Buy Now: the cart holds three, so not straight to checkout
+kept.clear(); timers.length = 0; location.pathname = "/products/y";
+m = await page("/products/y", [], 61);
+await buy("three packs, no answer", m, 3, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+await buy("then one pack, the three have landed", m, 1, { add: answer(true, {}), cart: cartOf(3, 7) }, { ok: null, toast: EARLIER, sent: 0 });
+// five asked for, two left: the store puts in two and answers with an error
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 62);
+await buy("five asked for, two in stock", m, 5, { add: answer(false, { description: "Only 2 left." }), cart: cartOf(2, 7) }, { ok: null, toast: "We could only add 2 of 5. That's all we have in stock right now." });
+expect("five asked for, two in stock → no longer counted towards free shipping", m.gone(7), true); expect("another option still counts", m.gone(8), false);
+// several colours together: only the last one opens the cart
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 63);
+await buy("first of two colours", m, 1, { add: answer(true, {}), cart: cartOf(1, 7) }, { ok: true, toast: undefined, told: 0 }, true);
+await buy("last of two colours", m, 1, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED, told: 1 });
+// the Back button brings a page back as it was left: an add that got lost on a later page is known there
+kept.clear(); timers.length = 0; let back = null;
+window.addEventListener = (k, f) => { if (k === "pageshow") back = f; }; document.addEventListener = () => {};
+m = await page("/products/y", [], 64);
+const older = back;
+const later = await page("/products/y", [], 65);
+await buy("an add gets lost on the later page", later, 1, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+timers.length = 0; older({ persisted: true }); await new Promise((r) => { setImmediate(r); });
+await buy("back on the earlier page: not sent a second time", m, 1, { add: answer(true, {}), cart: cartOf(0, 7) }, { ok: null, toast: UNSURE, sent: 0 });
+toasts.length = 0; plan = { cart: cartOf(1, 7) }; for (const f of timers.splice(0)) await f(); await new Promise((r) => { setImmediate(r); }); // it lands while the visitor is back on that page
+await buy("back on the earlier page, it has landed since: a new add goes out", m, 1, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED, sent: 1 });
+/* gpt-review 12-21, second round (blocked): two colours picked, the red one's answer got lost and it lands later. It must
+   leave the list by itself: pressing the button again may send the blue one only. Run with the page's own list (src/addPicked.js). */
+const { pickList } = await import(pathToFileURL(resolve("src/addPicked.js")).href);
+const twoColours = async (name, n, change, settled) => { // change: what the visitor does before pressing the button again
+  kept.clear(); timers.length = 0; toasts.length = 0; cases += 1;
+  const m = await page("/products/y", [], n), cart = { 71: 0, 72: 0 }; let late = true; const sent = [];
+  const list = pickList(); list.edit({ 71: 1, 72: 1 });
+  m.onArrival(list.arrived);
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { if (String(u).includes("/cart/add")) { const [i] = JSON.parse(o.body).items; sent.push(i.id); if (i.id === 71 && late) return timeout; cart[i.id] += i.quantity; return answer(true, {}); } return answer(true, { item_count: 0, items: Object.entries(cart).filter(([, q]) => q).map(([id, q]) => ({ variant_id: Number(id), quantity: q })) }); };
+  const press = () => list.send({ add: (id, q, more) => m.addToShopCart("y", id, q, more), gone: m.gone });
+  expect(`${name}: first press`, await press(), false); expect(`${name}: both still to be added`, list.now(), { 71: 1, 72: 1 });
+  cart[71] = 1; late = false; const was = events; toasts.length = 0; // now the red one lands
+  list.edit(change);
+  if (settled) { for (const f of timers.splice(0)) await f(); expect(`${name}: said, and the cart is not opened over a half-added list`, [toasts[0], events - was], [EARLIER, 0]); }
+  await press(); await press();
+  globalThis.fetch = real; return { cart, sent, picks: list.now() };
+};
+expect("red lands later, then pressed again", await twoColours("red lands later", 71, (p) => p, true), { cart: { 71: 1, 72: 1 }, sent: [71, 72], picks: {} });
+expect("red has landed unnoticed, then pressed again", await twoColours("red unnoticed", 72, (p) => p, false), { cart: { 71: 1, 72: 1 }, sent: [71, 72], picks: {} });
+expect("red raised to 2 meanwhile", (await twoColours("red raised", 73, (p) => ({ ...p, 71: 2 }), true)).cart, { 71: 2, 72: 1 });
+{ // found by a later page, then the Back button brings the list back
+  kept.clear(); timers.length = 0; back = null; cases += 1;
+  const m = await page("/products/y", [], 74), told = []; m.onArrival((id, q) => told.push([id, q])); const older2 = back;
+  await buy("lost, then on to the next page", m, 1, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+  await page("/collections/all", [[7, 1]], 75); older2({ persisted: true }); expect("Back button: the list hears of it", told, [["7", 1]]);
+}
+/* gpt-review 12-21 (blocked): 5 red and 1 blue, "Only 2 available" and nothing put in: red left the list as if sold out, and Buy
+   Now went to checkout with the blue one. A colour leaves the list when it is in the cart, or when there is no more of it. */
+const fewLeft = async (name, n, words, putIn, want) => {
+  kept.clear(); timers.length = 0; toasts.length = 0; cases += 1;
+  const m = await page("/products/y", [], n), cart = { 71: 0, 72: 0 }, sent = [], list = pickList(), real = globalThis.fetch;
+  list.edit({ 71: 5, 72: 1 });
+  globalThis.fetch = async (u, o) => { if (String(u).includes("/cart/add")) { const [i] = JSON.parse(o.body).items; sent.push(i.id); if (i.id === 71 && i.quantity > 2) { cart[71] += putIn; return answer(false, { description: words }); } cart[i.id] += i.quantity; return answer(true, {}); } return answer(true, { item_count: 0, items: Object.entries(cart).filter(([, q]) => q).map(([id, q]) => ({ variant_id: Number(id), quantity: q })) }); };
+  const press = () => list.send({ add: (id, q, more) => m.addToShopCart("y", id, q, more), gone: m.gone });
+  const first = await press(), left = list.now(); await press(); const again = list.now();
+  if (want.fixed) { list.edit((p) => ({ ...p, 71: 2 })); want.fixed = false; expect(`${name}: two asked for instead, both colours go in`, [await press(), { ...cart }], [true, { 71: 2, 72: 1 }]); }
+  globalThis.fetch = real; expect(name, [first, left, again], [false, want.left, want.again]);
+};
+await fewLeft("only 2 available, none put in: red stays on the list", 81, "Only 2 available", 0, { left: { 71: 5, 72: 1 }, again: { 71: 5, 72: 1 }, fixed: true });
+await fewLeft("only 2 left, both put in: red is done, blue follows", 82, "Only 2 left", 2, { left: { 72: 1 }, again: {} });
+await fewLeft("sold out: red leaves the list, blue follows", 83, "The product is already sold out.", 0, { left: { 72: 1 }, again: {} });
+const supply = (await import("node:fs")).readFileSync("src/pages/Supply.jsx", "utf8");
+if (!/pickList\(/.test(supply) || !/\.send\(\{/.test(supply)) fails.push("src/pages/Supply.jsx: several colours are added with pickList(...).send (src/addPicked.js), not a loop of its own");
+if ((supply.match(/disabled=\{busy/g) || []).length < 3) fails.push("src/pages/Supply.jsx: swatches, amounts and the mode button are disabled={busy} while colours are being added");
+/* gpt-review 12-21, third round (blocked): the list emptied while the first colour was on its way counted as "all added", and Buy Now went to checkout with that one. */
+{ cases += 1; const list = pickList(), got = []; list.edit({ 71: 1, 72: 2 });
+  const ok = await list.send({ add: async (id, n) => { list.edit({}); list.edit((l) => ({ ...l, 72: 9 })); got.push([id, n]); return true; }, gone: () => false });
+  expect("changed while adding: what was picked is added", [ok, got, list.now()], [true, [["71", 1], ["72", 2]], {}]);
+  list.edit({ 73: 1 }); expect("after that the list takes changes again", list.now(), { 73: 1 });
+  let let2; const hold = new Promise((f) => { let2 = f; }); const first = list.send({ add: () => hold, gone: () => false });
+  expect("pressed twice: the second press adds nothing", await list.send({ add: async () => { got.push("twice"); return true; }, gone: () => false }), false); let2(true); await first; expect("pressed twice", got.includes("twice"), false); }
+if (!/return true;\n    \};\n    const toggle/.test((await import("node:fs")).readFileSync("src/cart.jsx", "utf8"))) fails.push("src/cart.jsx: the preview's add() answers true like the store's, or a second colour is never added and Buy Now goes nowhere");
+// too many requests (429) says nothing about the stock; sold out (422) does
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 76);
+await buy("429: refused for now", m, 1, { add: answer(false, {}, 429), cart: cartOf(0, 7) }, { ok: false, toast: FAILED }); expect("429 → still in stock", m.gone(7), false);
+await buy("422: sold out", m, 1, { add: answer(false, { description: "Sold out." }), cart: cartOf(0, 7) }, { ok: false, toast: "Sold out." }); expect("422 → no more of it", m.gone(7), true);
+/* fourth round (blocked): a purchase limit is a 422 too. The refused colour stays on the list; it is not sold out. */
+for (const [n, description, out] of [["a purchase limit", "You can only add 3 of this item to the cart.", false], ["a limit, other words", "Quantity must be 2 or less per order.", false], ["a minimum", "You must add at least 2 of this item.", false], ["no reason given", "", false],
+  ["sold out, the store's words", "The product 'Red' is already sold out.", true], ["all of it is in the cart", "All 2 Red - 12 x 20 are in your cart.", true]]) {
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 78);
+  plan = { add: answer(false, { description }), cart: cartOf(0, 7) }; toasts.length = 0;
+  const list = pickList(); list.edit({ 7: 5, 8: 1 }); const all = await list.send({ add: (id, q, more) => m.addToShopCart("x", id, q, more), gone: m.gone });
+  cases += 1; expect(`422, ${n}`, [all, m.gone(7), "7" in list.now(), list.now()[8]], [false, out, !out, 1]);
+}
+/* third round (blocked): coming back to the tab forgot what was sold out, and "ships free" counted it again. Forgotten only when the cart holds less of it than then. */
+const tab = async (cart) => { plan = { cart }; document.visibilityState = "visible"; for (const f of shows) f(); await new Promise((r) => { setImmediate(r); }); await new Promise((r) => { setImmediate(r); }); };
+const shows = []; const listen = document.addEventListener; document.addEventListener = (k, f) => { if (k === "visibilitychange") shows.push(f); };
+kept.clear(); timers.length = 0; m = await page("/products/y", [[7, 2]], 77);
+await buy("422 with two in the cart", m, 1, { add: answer(false, { description: "Sold out." }), cart: cartOf(2, 7) }, { ok: false, toast: "Sold out." });
+await tab(cartOf(2, 7)); expect("back to the tab: still sold out", [shows.length > 0, m.gone(7)], [true, true]);
+await tab(cartOf(1, 7)); expect("one taken out of the cart: there is stock again", m.gone(7), false);
+document.addEventListener = listen;
+delete window.addEventListener; delete document.addEventListener;
+/* last round (blocked): two adds one after the other, the first one's cart reading comes back last: the drawer must never get the older cart. */
+{
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 88);
+  const wait = () => { let go; const p = new Promise((r) => { go = r; }); return [p, go]; }, turn = async () => { for (let i = 0; i < 4; i += 1) await new Promise((r) => { setImmediate(r); }); };
+  const told = document.dispatchEvent, carts = []; document.dispatchEvent = (e) => { carts.push(e.detail?.cart?.item_count); };
+  const [first, goFirst] = wait(), [second, goSecond] = wait(); plan = { add: answer(true, {}), cart: [first, second] };
+  const one = m.addToShopCart("y", 7, 1); await turn(); const two = m.addToShopCart("z", 8, 1); await turn();
+  goSecond(answer(true, { item_count: 2, items: [{ variant_id: 7, quantity: 1 }, { variant_id: 8, quantity: 1 }] })); await turn();
+  goFirst(cartOf(1, 7)); await Promise.all([one, two]); document.dispatchEvent = told;
+  cases += 1; expect("the first add's reading comes back last: the cart handed to the drawer", carts, [2, 2]);
+}
+// the store's cart page: a second copy that lands later is not in its list, so the page is drawn anew, then the question comes once
+kept.clear(); timers.length = 0; reloads = 0; toasts.length = 0;
+kept.set("os26-cart-unsure", JSON.stringify({ u: [], d: [["7", { keep: 1, extra: 1, until: clock + 600000 }]], s: [] }));
+await page("/cart", [[7, 1]], 66);
+plan = { cart: cartOf(2, 7) }; for (const f of timers.splice(0)) await f(); await new Promise((r) => { setImmediate(r); });
+expect("cart page out of date → drawn anew", reloads, 1); asked("cart page out of date, before it is drawn anew", 0);
+timers.length = 0; await page("/cart", [[7, 2]], 67);
+asked("cart page drawn anew", 1); expect("cart page drawn anew → not again", reloads, 1);
+location.pathname = "/";
+
 /* A one-click "Add" puts in the option whose price the card shows: the cheapest in stock (lowestOption in
    src/shopify/shop.js), never simply the first option, which may be sold out. */
 const { readdirSync, readFileSync, statSync } = await import("node:fs");

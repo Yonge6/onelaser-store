@@ -19,7 +19,7 @@ await build({
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { pickFor, pickedOption, pickedVersion, M, SIZES, STEPS, fits, fitsExactly, byHandle } = await import(pathToFileURL(out).href);
+const { pickFor, pickedOption, pickedVersion, M, SIZES, STEPS, fits, fitsExactly, rank, byHandle } = await import(pathToFileURL(out).href);
 
 const opts = (id) => STEPS.find((s) => s.id === id).options.map(([v]) => v);
 const keyOf = Object.fromEntries(Object.entries(M).map(([k, m]) => [m.handle, k]));
@@ -28,6 +28,7 @@ const mats = [["wood"], ["wood", "photo"], ["drinkware"], ["wood", "coated", "st
 for (const size of opts("size")) for (const work of opts("work")) for (const shop of opts("shop")) for (const vent of opts("vent")) for (const material of mats) for (const round of opts("round")) {
   const a = { size, work, shop, vent, material, round };
   for (const key of Object.keys(M)) {
+    if (work !== "engrave" && key !== "vertigo") for (const n of pickFor(a, key, null).notes) if (/VertiGo/.test(n)) bad.add(`${key} / work ${work}, round ${round}: a note offers the VertiGo to someone who also cuts, it cannot cut ("${n.slice(0, 60)}")`);
     if (!M[key].vertical && !fits(M[key], SIZES[size])) continue; // the finder never picks a flatbed the piece does not fit
     const p = pickFor(a, key, null);
     const fam = key.replace(/\d+$/, "");
@@ -54,6 +55,10 @@ for (const size of opts("size")) for (const work of opts("work")) for (const sho
     }
   }
 }
+/* VertiGo engraves round items only: it must not be offered to anyone who also cuts. */
+for (const work of ["both", "cut"]) for (const size of opts("size")) for (const shop of opts("shop")) for (const round of opts("round")) for (const material of [...mats, ["wood", "drinkware"]])
+  if (rank({ size, work, shop, round, material }).some((r) => r.key === "vertigo")) bad.add(`vertigo is offered for "${work}" work (${material.join(" + ")}, ${round}): it cannot cut`);
+if (rank({ size: "s", work: "engrave", shop: "side", round: "most", material: ["drinkware"] })[0]?.key !== "vertigo") bad.add("vertigo is no longer the pick for engraving tumblers");
 /* The result card shows, finances and adds the version the panel recommends: Hybrid for cutting, Pro for engraving
    (a Hydra 16 Hybrid recommendation must not show the cheaper Pro's price). */
 for (const key of ["hydra9", "hydra13", "hydra16"]) {

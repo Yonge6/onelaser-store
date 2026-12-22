@@ -19,41 +19,45 @@
     images: [{%- for im in product.images -%}{{ im | image_url: width: 1400 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}],
     pics: { {%- for v in product.variants -%}{%- if v.featured_image -%}{{ v.id | json }}: {{ v.featured_image | image_url: width: 1400 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{%- endif -%}{%- endfor -%} },
     faq: [{%- for q in op_faq -%}{ q: {{ q.question | json }}, a: {{ q.answer | json }} }{% unless forloop.last %},{% endunless %}{%- endfor -%}],
-    desc: {{ product.description | json }}
+    desc: {{ product.description | json }},
+    pay: [{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag | json }}{% unless forloop.last %},{% endunless %}{%- endfor -%}]
   };
   window.__OS26__.live = Object.assign({ {%- render 'os26-product-data', p: product, kind: section.settings.kind -%}{%- if section.settings.kind == 'accessory' -%}{%- for r in collections['laser-rotary-attachments'].products limit: 30 -%}{%- render 'os26-product-data', p: r, kind: 'accessory' -%}{%- endfor -%}{%- endif -%} }, window.__OS26__.live);
 </script>
 {%- assign op_v = product.selected_or_first_available_variant -%}
 <div id="os26-page">
 <div class="su">
+{%- render 'os26-supply-sisters', handle: product.handle -%}
 <section class="ip">
-  <div class="ip-stage"><div class="ip-stage-view">
+  <div class="su-side"><div class="ip-stage"><div class="ip-stage-view"><ul class="su-strip"><li>
     {%- assign op_img = op_v.featured_image | default: product.featured_image -%}
     {%- if op_img -%}<img src="{{ op_img | image_url: width: 1400 }}" alt="{{ product.title | escape }}" width="1400" height="{{ 1400 | divided_by: op_img.aspect_ratio | round }}" fetchpriority="high">{%- endif -%}
-  </div></div>
+  </li></ul></div></div></div>
   <div class="ip-col">
-    <h1>{{ product.title | escape }}</h1>
-    <p class="su-price"><span class="price"><span>{{ op_v.price | money }} {{ cart.currency.iso_code }}</span>{% if op_v.compare_at_price > op_v.price %}<s>{{ op_v.compare_at_price | money }}</s>{% endif %}</span></p>
+    <h1>{{ product.title | escape | replace: '12&quot; × 12&quot;', '<span class="nb">12&quot; × 12&quot;</span>' | replace: '1-on-1', '<span class="nb">1-on-1</span>' }}</h1>
+    <div class="su-price"><div><small>{% if op_v.compare_at_price > op_v.price %}Final price{% else %}Price{% endif %}</small><b>{{ op_v.price | money_without_trailing_zeros }}</b></div>{% if op_v.compare_at_price > op_v.price %}<div><small>Regular price</small><s>{{ op_v.compare_at_price | money_without_trailing_zeros }}</s></div>{% endif %}</div>
     {%- if op_booked -%}
       {%- comment -%} The booking app turns this into its own button; data-os26-keep: the page script moves it into the new
         page as it is (src/pages/Supply.jsx, BookButton). {%- endcomment -%}
       <div class="su-add su-book" data-os26-keep="booking-btn"><div class="appointo-custom-btn buy-now" data-appointo-product-handle="{{ product.handle }}">Schedule Your Time</div></div>
     {%- else -%}
     {%- form 'product', product, class: 'su-form' -%}
+      {%- comment -%} Without scripts the price above cannot follow the choice, so it steps aside: every choice names its own. {%- endcomment -%}
+      {%- if product.price_varies -%}<noscript><style>.su-price { display: none; }</style></noscript>{%- endif -%}
       {%- if product.has_only_default_variant -%}
         <input type="hidden" name="id" value="{{ op_v.id }}">
       {%- else -%}
         <label>{{ product.options.first }}
-          <select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == op_v.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</option>{%- endfor -%}</select>
+          <select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == op_v.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}{% if product.price_varies %}, {{ v.price | money_without_trailing_zeros }}{% endif %}</option>{%- endfor -%}</select>
         </label>
       {%- endif -%}
-      <button type="submit" class="buy-now"{% unless op_v.available %} disabled{% endunless %}>{% if op_v.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
+      <button type="submit" class="buy"{% unless op_v.available %} disabled{% endunless %}>{% if op_v.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
     {%- endform -%}
     {%- endif -%}
   </div>
 </section>
 <div class="su-more container">
-  {%- if op_faq.size > 0 -%}<section class="su-sec"><h2>Common questions</h2><div class="su-faq">{%- for q in op_faq -%}<details><summary>{{ q.question | escape }}</summary><p>{{ q.answer | escape }}</p></details>{%- endfor -%}</div></section>{%- endif -%}
+  {%- if op_faq.size > 0 -%}<section class="su-sec"><h2>Good answers before you commit.</h2><div class="su-faq">{%- for q in op_faq -%}<details><summary>{{ q.question | escape }}</summary><p>{{ q.answer | escape }}</p></details>{%- endfor -%}</div></section>{%- endif -%}
   <section class="su-sec su-desc"><div>{{ product.description }}</div></section>
 </div>
 </div>

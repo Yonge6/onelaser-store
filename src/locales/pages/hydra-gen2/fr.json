@@ -1007,7 +1007,7 @@
  "Warranty Policy": "Politique de garantie",
  "Refund Policy": "Politique de remboursement",
  "Does Hydra {0} Gen2 come as a Hybrid?": "L'Hydra {0} Gen2 existe-t-elle en version Hybrid ?",
- "No. Hydra {0} Gen2 has one air-cooled {1}W RF tube that engraves and cuts. Hydra {2} {3} and {4} Gen2 also come as a Hybrid, with a glass tube for cutting.": "Non. L'Hydra {0} Gen2 possède un seul tube RF {1} W refroidi par air, qui grave et découpe. Les Hydra {2} {3} et {4} Gen2 existent aussi en Hybrid, avec un tube en verre pour la découpe.",
+ "No. Hydra {0} Gen2 has one air-cooled {1}W RF tube that engraves and cuts. Hydra {2}, {3} and {4} Gen2 also come as a Hybrid, with a glass tube for cutting.": "Non. L'Hydra {0} Gen2 possède un seul tube RF {1} W refroidi par air, qui grave et découpe. Les Hydra {2}, {3} et {4} Gen2 existent aussi en Hybrid, avec un tube en verre pour la découpe.",
  "No. The {0}W RF metal tube is air-cooled.": "Non. Le tube RF métallique {0} W est refroidi par air.",
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "L'expédition se fait par fret. Pour la plupart des livraisons, nous faisons appel à des transporteurs équipés d'un hayon élévateur.",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "Le coût du transport et la date d'expédition sont indiqués à côté du bouton d'achat. Détails dans la",
@@ -1017,5 +1017,7 @@
  "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "Oui ! Les machines de gravure et de découpe laser ONELASER Hydra fonctionnent sur des prises standard de {0}-{1}V protégées par un disjoncteur d’au moins {2} AMP.",
  "Can it cut thick wood or acrylic?": "Peut-elle découper du bois ou de l'acrylique épais ?",
  "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "Oui. Le tube RF {0} W découpe proprement jusqu'à {1} mm d'acrylique et {2} mm de bois en un seul passage, selon la densité du matériau et les réglages d'assistance d'air.",
- "Hydra Gen2 also supports {0}V.": "L'Hydra Gen2 fonctionne aussi en {0} V."
+ "Hydra Gen2 also supports {0}V.": "L'Hydra Gen2 fonctionne aussi en {0} V.",
+ "Ships within {0} business days.": "Expédition sous {0} jours ouvrés.",
+ "{0} sheets, {1}″ × {2}″": "{0} feuilles, {1}″ × {2}″"
 }

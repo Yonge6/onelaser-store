@@ -415,11 +415,12 @@
             "text": "Desktop size, 1,200 mm/s, and the detail stays sharp.",
             "lead": "Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
             "facts": "1,200 mm/s engraving|True 3G acceleration|Timed on four materials",
-            "image_asset": "os26-hero-still-xrf-maker.webp",
+            "image_asset": "os26-xrf-cover-speed.webp",
             "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4",
             "sections": "one_tab_feature_66ePpd",
             "proof": "“I can finish detailed engravings in half the time compared to my old CO2.”",
-            "proof_by": "Ryan Am, XRF owner"
+            "proof_by": "Ryan Am, XRF owner",
+            "worded": true
           }
         },
         "card_2": {
@@ -431,9 +432,9 @@
             "text": "Cooling, airflow and exhaust are built in. No chiller to buy and no water to manage.",
             "lead": "Everything the laser needs to run is inside one desktop body, so setup is short and the bench stays clear.",
             "facts": "Air-cooled, no chiller|Airflow and exhaust built in|42.7 × 28.5 in on the bench",
-            "image_asset": "os26-home-product-xrf-scene.webp",
+            "image_asset": "os26-xrf-cover-allinone.webp",
             "sections": "",
-            "items": "os26-home-product-xrf-scene.webp | One body, nothing beside it | Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer.\nicon:plug | Runs on a regular outlet | It takes 110–240V and draws about 673W at 115V.",
+            "items": "os26-xrf-all-in-one.webp | One body, nothing beside it | Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer.\nicon:plug | Runs on a regular outlet | It takes 110–240V and draws about 673W at 115V.",
             "proof": "“Smooth, solid, relatively quiet, accurate. I love it!”",
             "proof_by": "James Kirk, XRF owner"
           }
@@ -447,7 +448,7 @@
             "text": "Rated for up to 30,000 hours and cooled by air. Less downtime for you.",
             "lead": "A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
             "facts": "Rated up to 30,000 hours|No water chiller|Sealed, low maintenance",
-            "image_asset": "os26-hydra-tile-tube.webp",
+            "image_asset": "os26-xrf-cover-tube.webp",
             "sections": "",
             "items": "OneLaser_XRFGen2_Product_Image_RFLongerLifespan_EN_v3.webp | Fewer tubes to buy | The RF source is rated for up to 30,000 hours and keeps its power steady. That means fewer replacements to buy and fewer days waiting on one. | wide\nicon:no-water | No water to maintain | Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop.",
             "proof": "“I like having the RF tube … not having any water cooling.”",
@@ -457,7 +458,6 @@
         "card_4": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_Power38WResult_EN_v2.webp",
             "size": "core",
             "claim": "0.07 mm · 2,000 DPI",
             "title": "Detail your customers can see.",
@@ -467,7 +467,8 @@
             "sections": "",
             "items": "OneLaser_XRFGen2_Product_Image_XRFDetailProof_EN_v3.webp | Small text stays readable | Here a full logo is engraved on the stick of a cotton swab. Fine control of the beam keeps small letters from scorching shut.\nOneLaser_XRFGen2_Product_Image_CapabilityPrecisionMain_EN_v2.webp | Clean edges at speed | RF energy switches on and off fast, so edges stay clean and contrast stays even at speed.",
             "proof": "“cuts and engraves wood with immense detail.”",
-            "proof_by": "J Tanner, XRF owner"
+            "proof_by": "J Tanner, XRF owner",
+            "image_asset": "os26-xrf-cover-detail.webp"
           }
         },
         "card_5": {
@@ -479,7 +480,7 @@
             "text": "See the bed on your computer, drop the design where you want it, and focus sets itself.",
             "lead": "Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
             "facts": "Camera in the lid|XFocus™ autofocus|Red-dot positioning",
-            "image_asset": "os26-xrf-camera.webp",
+            "image_asset": "os26-xrf-cover-camera.webp",
             "sections": "",
             "items": "OneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.webp | See the bed on your screen | The lid camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape instead of measuring from the edge. | wide\nicon:target | Focus sets itself | XFocus™ moves to the right distance on its own, with no gauge to fiddle with. Then a red dot shows where the laser will start.",
             "proof": "“I’ve never had such consistent focus across uneven materials”",
@@ -506,25 +507,25 @@
         "card_6": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_MaterialWood_EN_v3.webp",
             "title": "See what you could sell",
             "group": "Materials and projects",
             "text": "Materials and finished pieces, with sample price and margin estimates.",
             "lead": "See what you can make from each material, plus product ideas with sample price and margin estimates.",
             "facts": "Wood, acrylic, leather, glass & more|Product ideas by category|A sample price for every idea",
-            "sections": "one_material_showcase_tabs_bLB6kd,product_opportunities_6GMftq"
+            "sections": "one_material_showcase_tabs_bLB6kd,product_opportunities_6GMftq",
+            "image_asset": "os26-xrf-cover-sell.webp"
           }
         },
         "card_7": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_RFLongerLifespan_EN_v3.webp",
             "title": "RF or a glass tube?",
             "group": "Materials and projects",
             "text": "XRF next to a typical 55W glass-tube desktop, spec by spec.",
             "lead": "Two kinds of CO₂ laser, side by side: speed, detail, cooling and how long the source lasts.",
             "facts": "1,200 vs. 600 mm/s|Air-cooled vs. water-cooled|Up to 30,000 vs. 8,000 hours",
-            "sections": "product_comparison_table_qmTHYU,one_tab_feature_Yr7Mkq"
+            "sections": "product_comparison_table_qmTHYU,one_tab_feature_Yr7Mkq",
+            "image_asset": "os26-xrf-cover-versus.webp"
           }
         },
         "card_8": {
@@ -543,27 +544,27 @@
         "card_9": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SmartWorkflowControlMachine_EN_v2.webp",
             "title": "Run jobs from the touchscreen",
             "group": "Ease of use",
             "text": "Move the head, change settings and check the job on the machine itself.",
             "lead": "The controls sit where you work, so you don't walk back to the computer for every change.",
             "facts": "Full touchscreen|Live status and alerts|Wi-Fi, USB or Ethernet",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_SmartWorkflowControlMachine_EN_v2.webp | The whole job at your fingertips | Move the laser head, adjust settings and see the machine's status on one screen. Alarms and faults show up in plain view. | wide\nicon:wifi | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.\nicon:power | Power outage? Pick up where you stopped | When the power comes back, the machine goes on with the job it was on."
+            "items": "OneLaser_XRFGen2_Product_Image_SmartWorkflowControlMachine_EN_v2.webp | The whole job at your fingertips | Move the laser head, adjust settings and see the machine's status on one screen. Alarms and faults show up in plain view. | wide\nicon:wifi | Three ways to send a job | Wi-Fi when you want no cables, Ethernet for a steady shop connection, USB for a quick transfer.\nicon:power | Power outage? Pick up where you stopped | When the power comes back, the machine goes on with the job it was on.",
+            "image_asset": "os26-xrf-cover-touch.webp"
           }
         },
         "card_10": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp",
             "title": "Keep the software you know",
             "group": "Ease of use",
             "text": "LightBurn, MakerBoost AI or RDWorks, on Windows and macOS.",
             "lead": "Keep the software you know, or let MakerBoost AI suggest the settings.",
             "facts": "LightBurn and RDWorks|MakerBoost AI|Windows and macOS",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. It takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your XRF."
+            "items": "OneLaser_XRFGen2_Product_Image_SoftwareCompatibility_EN_v3.webp | Open the files you have | Design in CorelDRAW, Photoshop, AutoCAD or Inkscape. It takes AI, PDF, DXF, SVG, JPG, PNG and more.\nOneLaser_XRFGen2_Product_Image_SoftwareMakerboost_EN_v3.webp | MakerBoost AI gets you started | It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your XRF.",
+            "image_asset": "os26-xrf-cover-software.webp"
           }
         },
         "card_11": {
@@ -574,7 +575,7 @@
             "text": "The lens holder snaps out by magnet, so cleaning takes a moment.",
             "lead": "A clean lens cuts better. Getting to it should take seconds, not tools.",
             "facts": "MagSwitch™ magnetic holder|2.5 in lens fitted|Optional 2 in lens",
-            "image_asset": "os26-xrf-magswitch.webp",
+            "image_asset": "os26-xrf-cover-lens.webp",
             "sections": "",
             "items": "os26-xrf-magswitch.webp | Out by magnet, back in place | The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back.\nicon:lens | Two lenses for two jobs | The 2.5 in lens it comes with covers most work. The optional 2 in lens is for finer detail."
           }
@@ -582,27 +583,27 @@
         "card_12": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp",
             "title": "Open the lid and the laser stops",
             "group": "Safety and reliability",
             "text": "A Class 1 enclosure with a lid interlock and a heat alarm.",
             "lead": "The beam stays inside: the laser won't fire while the lid is open.",
             "facts": "Class 1 enclosure|Lid interlock|Stops when it runs too hot",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_SafetyClass1_EN_v2.webp | Closed while it works | The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut.\nicon:heat | Too hot? It stops | A heat alarm watches the machine and stops the laser."
+            "items": "os26-xrf-cover-lid.webp | Closed while it works | The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut.\nicon:heat | Too hot? It stops | A heat alarm watches the machine and stops the laser.",
+            "image_asset": "os26-xrf-cover-lid.webp"
           }
         },
         "card_13": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/xseries_65db.jpg",
             "title": "Easy to share a room with",
             "group": "Safety and reliability",
             "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
             "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
             "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "image_asset": "os26-xrf-quiet.webp",
             "sections": "",
-            "items": "xseries_65db.jpg | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
           }
         },
         "card_14": {
@@ -613,22 +614,22 @@
             "text": "No beam to align at home, and electronics kept away from the smoke.",
             "lead": "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
             "facts": "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning",
-            "image_asset": "os26-xrf-counter.webp",
+            "image_asset": "os26-xrf-steady.webp",
             "sections": "",
-            "items": "os26-xrf-counter.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
+            "items": "os26-xrf-steady.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
           }
         },
         "card_15": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp",
             "title": "Full sheets fit without trimming",
             "group": "Size and setup",
             "text": "A true 24 × 12 in work area, the size most sheet stock is sold in.",
             "lead": "Load a standard 24 × 12 in sheet and run it whole.",
             "facts": "24 × 12 in work area|25.6 × 13.7 in table|No trimming first",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it."
+            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it.",
+            "image_asset": "os26-xrf-cover-sheet.webp"
           }
         },
         "card_16": {
@@ -723,10 +724,10 @@
         "video_1": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-r5m8As2oOJ4.jpg",
-            "subtitle": "XRF GEN1 · SPEED TEST",
-            "content": "<p>Hobby laser vs. XRF: does speed matter?</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=RxgWwJg5kAk",
+            "video_imgs": "shopify://shop_images/RxgWwJg5kAk-HD.jpg",
+            "subtitle": "XRF GEN1 · OWNER STORY",
+            "content": "<p>Behind the Maker: nurse and maker Holly Whiteside</p>",
             "head_title": "",
             "description": "",
             "author": "OneLaser",
@@ -736,19 +737,6 @@
         "video_2": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-hwtVOBUCGxw.jpg",
-            "subtitle": "XRF GEN1 · FULL REVIEW",
-            "content": "<p>He tried to find flaws in the XRF</p>",
-            "head_title": "",
-            "description": "",
-            "author": "The Louisiana Hobby Guy",
-            "video_tags": "02 / 06"
-          }
-        },
-        "video_3": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=jNaj50MkKiE",
             "video_imgs": "shopify://shop_images/OneLaser-machine-video-jNaj50MkKiE.jpg",
             "subtitle": "X SERIES · LONG-TERM REVIEW",
@@ -756,23 +744,10 @@
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "03 / 06"
+            "video_tags": "02 / 06"
           }
         },
-        "video_4": {
-          "type": "Slide-introduction-imgs",
-          "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=87PrP4Vigzo",
-            "video_imgs": "shopify://shop_images/OneLaser-machine-video-87PrP4Vigzo.jpg",
-            "subtitle": "XRF GEN1 · BUYER'S GUIDE",
-            "content": "<p>What to know before you buy an XRF</p>",
-            "head_title": "",
-            "description": "",
-            "author": "Velf Creations",
-            "video_tags": "04 / 06"
-          }
-        },
-        "video_5": {
+        "video_3": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=zHtW_nGm19U",
@@ -782,10 +757,23 @@
             "head_title": "",
             "description": "",
             "author": "Make or Break Shop",
-            "video_tags": "05 / 06"
+            "video_tags": "03 / 06"
           }
         },
-        "video_6": {
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=r5m8As2oOJ4",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-r5m8As2oOJ4.jpg",
+            "subtitle": "XRF GEN1 · SPEED TEST",
+            "content": "<p>Hobby laser vs. XRF: does speed matter?</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
           "type": "Slide-introduction-imgs",
           "settings": {
             "youtube_url": "https://www.youtube.com/watch?v=j0WL-yfH3wE",
@@ -795,6 +783,19 @@
             "head_title": "",
             "description": "",
             "author": "ESENTL LASERHYDE",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=hwtVOBUCGxw",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-hwtVOBUCGxw.jpg",
+            "subtitle": "XRF GEN1 · FULL REVIEW",
+            "content": "<p>He tried to find flaws in the XRF</p>",
+            "head_title": "",
+            "description": "",
+            "author": "The Louisiana Hobby Guy",
             "video_tags": "06 / 06"
           }
         }
@@ -818,7 +819,7 @@
         "title_phone_size": 20,
         "text_row": "left",
         "text_row_phone": "left",
-        "description": "<p>Hands-on reviews and speed tests. Each card names the machine in the video.</p>",
+        "description": "<p>An owner's story, hands-on reviews and a speed test. Each card names the machine in the video.</p>",
         "descr_size": 16,
         "descr_phone_size": 14,
         "text_links": "",

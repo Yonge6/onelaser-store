@@ -834,6 +834,8 @@
  "A fume extractor cleans the air in the room when you can't vent outdoors.": "屋外に排気できない場合は、集煙機が室内の空気をきれいにします。",
  "See XRF put to the test.": "XRFの実機テストを見る",
  "Hands-on reviews and speed tests. Each card names the machine in the video.": "実機レビューと速度テスト。各カードに動画で使用した機種を記載しています。",
+ "An owner's story, hands-on reviews and a speed test. Each card names the machine in the video.": "オーナーのストーリー、実機レビュー、速度テスト。各カードに動画で使用した機種を記載しています。",
+ "Behind the Maker: nurse and maker Holly Whiteside": "Behind the Maker：看護師でメーカーのHolly Whitesideさん",
  "Tests & reviews": "テスト＆レビュー",
  "Owner stories": "オーナーストーリー",
  "XRF GEN1 · SPEED TEST": "XRF GEN1 · 速度テスト",
@@ -1100,5 +1102,8 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "追加できたか確認できませんでした。もう一度試す前にカートをご確認ください。",
  "We couldn't load your cart. Please try again.": "カートを読み込めませんでした。もう一度お試しください。",
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
+ "Ships within {0} business days.": "{0}営業日以内に発送します。",
+ "Pre-order. Ships within {0} business days.": "予約商品です。{0}営業日以内に発送します。",
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
 }

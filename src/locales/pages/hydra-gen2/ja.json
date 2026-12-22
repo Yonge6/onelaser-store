@@ -1007,7 +1007,7 @@
  "Warranty Policy": "保証ポリシー",
  "Refund Policy": "返金ポリシー",
  "Does Hydra {0} Gen2 come as a Hybrid?": "Hydra {0} Gen2にHybridはありますか？",
- "No. Hydra {0} Gen2 has one air-cooled {1}W RF tube that engraves and cuts. Hydra {2} {3} and {4} Gen2 also come as a Hybrid, with a glass tube for cutting.": "いいえ。Hydra {0} Gen2は、彫刻とカットの両方をこなす空冷{1}W RF管1本の構成です。Hydra {2} {3}、{4} Gen2には、カット用ガラス管を備えたHybridもあります。",
+ "No. Hydra {0} Gen2 has one air-cooled {1}W RF tube that engraves and cuts. Hydra {2}, {3} and {4} Gen2 also come as a Hybrid, with a glass tube for cutting.": "いいえ。Hydra {0} Gen2は、彫刻とカットの両方をこなす空冷{1}W RF管1本の構成です。Hydra {2}、{3}、{4} Gen2には、カット用ガラス管を備えたHybridもあります。",
  "No. The {0}W RF metal tube is air-cooled.": "いいえ。{0}W RF金属管は空冷です。",
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "貨物便で発送します。ほとんどの配送で、テールゲートリフター付きの混載便を利用しています。",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "送料と発送時期は購入ボタンの横に表示されます。詳しくはこちら：",
@@ -1017,5 +1017,7 @@
  "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "はい。ONELASER Hydraレーザー彫刻・カット機は、{2} AMP以上のブレーカーにつながった一般的な{0}〜{1}Vのコンセントで使用できます。",
  "Can it cut thick wood or acrylic?": "厚い木材やアクリルもカットできますか？",
  "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "はい。{0}W RF管なら、最大{1} mmのアクリルと{2} mmの木材を1回できれいにカットできます。材料の密度やエアアシストの設定によって変わります。",
- "Hydra Gen2 also supports {0}V.": "Hydra Gen2は{0}Vにも対応しています。"
+ "Hydra Gen2 also supports {0}V.": "Hydra Gen2は{0}Vにも対応しています。",
+ "Ships within {0} business days.": "{0}営業日以内に発送します。",
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
 }

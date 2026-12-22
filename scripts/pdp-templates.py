@@ -365,19 +365,25 @@ FEE = [
 ]
 # Our own earlier wordings, brought up to date in a template the draft still has from before (gpt-review 12-21, blocked:
 # the generator stopped on a draft from the day before). Leased or financed machines are not refunded (Refund Policy).
+# New pairs go at the end: a version noted in known.json was marked with the pairs of its day.
 EARLIER = [
     ("Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded.",
      "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds."),
     ("Non-defect returns: 25% restocking fee; shipping both ways is not refunded.",
      "Non-defect returns: 25% restocking fee; shipping both ways is not refunded. No refunds on leased or financed machines."),
+    # VertiGo's animated pictures, re-encoded lighter (12-22); the switched-off sections name them too
+    ("vertigo-vertical-motion-animated-20261020.webp", "vertigo-vertical-motion-light-20261222.webp"),
+    ("vertigo-vertical-rotary-animated-20261020.webp", "vertigo-vertical-rotary-light-20261222.webp"),
+    ("vertigo-workflow-positioning-animated-20261021.webp", "vertigo-workflow-positioning-light-20261222.webp"),
+    ("vertigo-workflow-ready-animated-20261021.webp", "vertigo-workflow-ready-light-20261222.webp"),
 ]
 
 
-def bring_up(data):
-    """The template with EARLIER's wordings brought up to date, and whether it had any (made before 12-21)."""
+def bring_up(data, rules=None):
+    """The template with EARLIER's wordings (or the first `rules` of them) brought up to date, and whether it had any."""
     raw = json.dumps(data, ensure_ascii=False)
     had = False
-    for old, new in EARLIER:
+    for old, new in EARLIER[:rules]:
         # a new wording that starts with the old one is put back first, so nothing is added twice
         bare = raw.replace(new, "\0")
         had = had or old in bare
@@ -626,6 +632,8 @@ def follow(data, plan, sample):
         spec["block_order"] = list(spec["blocks"])
         spec["settings"].update(btn_text=plan["button"][0], btn_link="", btn_file=plan["button"][1])
         sections[plan["specs"]] = spec
+    if plan.get("brochure"):  # the team's list has the button "Download Brochure" without an address (XRF Gen2)
+        sections[plan["specs"]]["settings"]["btn_file"] = plan["brochure"]
     trust, kind = plan["trust"]
     if trust not in sections or trust.endswith("_os26"):
         sections[trust] = like("one-combination-blocks")
@@ -755,7 +763,8 @@ elif __name__ == "__main__":
     for name, plan in PAGES.items():
         if plan:
             plan["name"] = name
-        data, older = bring_up(load("%s/%s" % (src, name)))
+        raw = load("%s/%s" % (src, name))
+        data, older = bring_up(raw)
         if plan is None:  # a page that stays as it is
             ready[name] = data
             continue
@@ -767,7 +776,8 @@ elif __name__ == "__main__":
                 raise SystemExit("%s: the question list %s was taken out in the theme editor. Put it back, or take it out of scripts/pdp-faq.py first." % (name, FAQS.KEY))
             theirs.pop(FAQS.KEY)
         seen = known.get(name, {})
-        edited = [k for k, v in theirs.items() if (k in seen if v is None else mark(v) not in seen.get(k, []))]
+        states = [parts(bring_up(raw, n)[0], plan) for n in range(len(EARLIER) + 1)]
+        edited = [k for k, v in theirs.items() if (k in seen if v is None else not any(mark(x[k]) in seen.get(k, []) for x in states))]
         if any(theirs.values()) and edited:
             raise SystemExit("%s: %s edited in the theme editor (or an unknown version of ours). Bring the edits into the plan here and into theme-patches/%s first." % (name, ", ".join(edited), name))
         data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)

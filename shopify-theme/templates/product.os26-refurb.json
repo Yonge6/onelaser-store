@@ -8,13 +8,13 @@
           "type": "sample",
           "settings": {
             "name": "Refurbished OneLaser Hydra 7 (80W Glass + 38W RF)",
-            "serial": "10656",
             "condition": "To be confirmed",
             "work_done": "Repaired by our engineer\nFully tested after the repair",
             "included": "To be confirmed",
             "about": "First-generation Hydra 7 with two lasers in one cabinet: an 80W glass tube and a 38W RF metal tube.",
             "picture": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_d0085122-d2b3-4e5a-a510-6b0e8409eb5c.png?v=1742910341&width=1400",
-            "new_handle": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"
+            "new_handle": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine",
+            "rma": "RE-OCL-HRA07-8038-US01-10656"
           }
         }
       },

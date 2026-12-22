@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.": "彫刻速度は最高{0} mm/s、加速度は{1}G。業界最速クラスのプロ仕様レーザーに匹敵する性能で、スピードと精度を両立した彫刻ができます。",
  "How fast can Hydra cut?": "Hydraのカット速度は？",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.": "機種、ガラス管の出力、素材の厚さによって異なります。",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "例えば、厚さ⅛ inのアクリルをカットする場合、Hydra {0}のガラス管では約{1} mm/s、Hydra {2}では{3} mm/s以上でカットできます。",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.": "例えば、厚さ⅛ inのアクリルをカットする場合、Hydra {0}のガラス管では約{1} mm/s、Hydra {2}では{3} mm/s以上でカットできます。",
  "Can I engrave on metal with Hydra?": "Hydraで金属に彫刻できますか？",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "現在、Hydraでは表面処理のない金属に直接彫刻できません。塗装、アルマイト処理、コーティングを施した金属には彫刻できます。コーティングや表面処理により、その下の金属にレーザーで効果的にマーキングできるので、細かな",
  "laser engraving projects": "レーザー彫刻に適しています",
@@ -673,5 +673,14 @@
  "We couldn't load your cart. Please try again.": "カートを読み込めませんでした。もう一度お試しください。",
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days.": "{0}営業日以内に発送します。",
+ "Pre-order. Ships within {0} business days.": "予約商品です。{0}営業日以内に発送します。",
+ "Ships within {0} business days": "{0}営業日以内に発送",
+ "Or pay faster with": "または簡単決済",
+ "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送",
+ "Pairs well with your machine": "このマシンと相性のいいアイテム",
+ "Add": "追加",
+ "See your payment options": "支払い方法を見る",
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
 }

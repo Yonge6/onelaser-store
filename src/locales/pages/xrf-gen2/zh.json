@@ -834,6 +834,8 @@
  "A fume extractor cleans the air in the room when you can't vent outdoors.": "没法向室外排烟时，可用烟气净化器净化室内空气。",
  "See XRF put to the test.": "看 XRF 接受实测。",
  "Hands-on reviews and speed tests. Each card names the machine in the video.": "上手评测和速度实测。每张卡片都标明了视频中的机型。",
+ "An owner's story, hands-on reviews and a speed test. Each card names the machine in the video.": "用户故事、上手评测和速度实测。每张卡片都标明了视频中的机型。",
+ "Behind the Maker: nurse and maker Holly Whiteside": "创客背后：护士兼手作人 Holly Whiteside",
  "Tests & reviews": "测试与评测",
  "Owner stories": "用户故事",
  "XRF GEN1 · SPEED TEST": "XRF GEN1 · 速度测试",
@@ -1100,5 +1102,8 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "没能确认是否加入成功，请先查看购物车再试。",
  "We couldn't load your cart. Please try again.": "购物车没有加载出来，请再试一次。",
  "Your cart changed, so we updated this list. Please check it and try again.": "购物车有变动，清单已更新，请核对后再试。",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。"
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
+ "Ships within {0} business days.": "{0} 个工作日内发货。",
+ "Pre-order. Ships within {0} business days.": "预订商品，{0} 个工作日内发货。",
+ "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″"
 }

@@ -271,7 +271,7 @@
  "Measure the spot first": "Mide primero el espacio",
  "The base is {0} × {1} in ({2} × {3} mm) and the machine {4} in ({5} mm) tall. Leave room for the hose and the door.": "La base mide {0} × {1} in ({2} × {3} mm) y la máquina mide {4} in ({5} mm) de alto. Deja espacio para la manguera y la puerta.",
  "See VertiGo put to the test.": "Mira la VertiGo a prueba.",
- "Reviews, a batch test, full wraps and glass.": "Reseñas, prueba por lotes, grabados envolventes completos y vidrio.",
+ "A trade show visit, a review, a batch test, full wraps and glass.": "Visita a una feria, reseña, prueba por lotes, grabados envolventes completos y vidrio.",
  "Tests & reviews": "Pruebas y reseñas",
  "Setup & how-to": "Instalación y uso",
  "VERTIGO · REVIEW": "VERTIGO · RESEÑA",
@@ -628,5 +628,12 @@
  "We couldn't load your cart. Please try again.": "No pudimos cargar tu carrito. Inténtalo de nuevo.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Tu carrito cambió y actualizamos la lista. Revísala e inténtalo de nuevo.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}.",
- ".": "."
+ ".": ".",
+ "Ships within {0} business days": "Se envía en {0} días hábiles",
+ "Or pay faster with": "O paga más rápido con",
+ "{0} of {1}, ships within {2} business days": "{0} de {1}, se envía en {2} días hábiles",
+ "Pairs well with your machine": "Combina bien con tu máquina",
+ "Add": "Añadir",
+ "See your payment options": "Ver tus opciones de pago",
+ "{0} sheets, {1}″ × {2}″": "{0} láminas, {1}″ × {2}″"
 }

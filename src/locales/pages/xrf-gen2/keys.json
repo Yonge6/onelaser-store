@@ -834,6 +834,8 @@
  "A fume extractor cleans the air in the room when you can't vent outdoors.",
  "See XRF put to the test.",
  "Hands-on reviews and speed tests. Each card names the machine in the video.",
+ "An owner's story, hands-on reviews and a speed test. Each card names the machine in the video.",
+ "Behind the Maker: nurse and maker Holly Whiteside",
  "Tests & reviews",
  "Owner stories",
  "XRF GEN1 · SPEED TEST",
@@ -1100,5 +1102,8 @@
  "We couldn't confirm what was added. Please check your cart before trying again.",
  "We couldn't load your cart. Please try again.",
  "Your cart changed, so we updated this list. Please check it and try again.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
+ "Ships within {0} business days.",
+ "Pre-order. Ships within {0} business days.",
+ "{0} sheets, {1}″ × {2}″"
 ]

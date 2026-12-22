@@ -4,6 +4,7 @@
 .sup-hero { background: var(--page); padding: 48px 0; }
 .sup-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; }
 .sup-crumb a:hover { color: var(--title); text-decoration: underline; }
+@media (max-width: 860px) { .sup-crumb { flex-wrap: nowrap; white-space: nowrap; } .sup-crumb-here { min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
 .sup > .container, .sup-hero > .container, .ab-band > .container { max-width: 1440px; padding-left: 64px; padding-right: 64px; }
 .sup-hero h1 { font-size: 40px; line-height: 48px; font-weight: 600; color: #262629; }
 .sup-lead { margin-top: 16px; font-size: 18px; line-height: 26px; color: var(--muted); max-width: 34em; }
@@ -39,6 +40,7 @@
 .sup-fields .sup-wide { grid-column: 1 / -1; }
 .sup-fields span { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--title); }
 .sup-fields input, .sup-fields select, .sup-fields textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #d2d5d9; border-radius: 12px; background: #fff; font: inherit; font-size: 16px; line-height: 24px; color: var(--title); }
+.sup-fields select { appearance: none; -webkit-appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231d1d1f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") right 14px center / 16px no-repeat; }
 .sup-fields textarea { resize: vertical; min-height: 132px; }
 .sup-fields input:focus-visible, .sup-fields select:focus-visible, .sup-fields textarea:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; border-color: var(--accent-ink); }
 .sup-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -283,3 +285,6 @@
   .sup-why li .sup-go { grid-column: 2; }
   .pt-videos > * { flex: 0 0 56%; scroll-snap-align: start; }
 }
+
+/* phones: a finger-sized touch area around the short text links */
+@media (max-width: 860px) { .sup-go { position: relative; } .sup-go::after { content: ""; position: absolute; inset: -10px -6px; } }

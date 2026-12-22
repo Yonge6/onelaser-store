@@ -35,9 +35,9 @@
     assign money_price_max = price_max | money_with_currency
   endif
 
-  # Machines: whole dollars, without the cents and the currency code US shops leave out
+  # A product's own page: whole dollars, without the cents and the currency code US shops leave out
   assign os26_whole = false
-  if product.type == 'Laser' and template.name == 'product' and cart.currency.iso_code == 'USD'
+  if template.name == 'product' and cart.currency.iso_code == 'USD'
     assign os26_whole = true
     assign money_price = price | money_without_trailing_zeros
   endif
@@ -57,6 +57,7 @@
       {%- if compare_at_price > price and product.quantity_price_breaks_configured? %} volume-pricing--sale-badge{% endif -%}
       {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
       {%- if show_badges %} price--show-badge{% endif -%}
+      {%- if os26_whole and target.price == 0 %} os26-zero{% endif -%}
     "
   >
     <div class="price__container">

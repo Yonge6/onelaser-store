@@ -271,7 +271,7 @@
  "Measure the spot first",
  "The base is {0} × {1} in ({2} × {3} mm) and the machine {4} in ({5} mm) tall. Leave room for the hose and the door.",
  "See VertiGo put to the test.",
- "Reviews, a batch test, full wraps and glass.",
+ "A trade show visit, a review, a batch test, full wraps and glass.",
  "Tests & reviews",
  "Setup & how-to",
  "VERTIGO · REVIEW",
@@ -628,5 +628,12 @@
  "We couldn't load your cart. Please try again.",
  "Your cart changed, so we updated this list. Please check it and try again.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
- "."
+ ".",
+ "Ships within {0} business days",
+ "Or pay faster with",
+ "{0} of {1}, ships within {2} business days",
+ "Pairs well with your machine",
+ "Add",
+ "See your payment options",
+ "{0} sheets, {1}″ × {2}″"
 ]

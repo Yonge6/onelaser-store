@@ -3,7 +3,7 @@
    words, forms and links stay as the team built them in the theme editor; this file only draws them. Loaded by
    snippets/os26-chrome.liquid on page templates of the old theme, after the theme's own styles. Every rule starts with
    "#MainContent", so the menu and footer cannot change (scripts/check-old-pages.mjs). */
-#MainContent { --w: max(64px, calc((100% - 1312px) / 2)); --ink: #262629; --title: #1d1d1f; --muted: #6e6e73; --line: #e3e5e7; --soft: #f5f5f7; --red: #e7310e; --blue: #0b7fc0; --tint: #e6f6fe; color: var(--title); font-family: "Poppins", Roboto, system-ui, sans-serif; letter-spacing: 0; background: #fff; }
+#MainContent { --w: max(64px, calc((100% - 1312px) / 2)); --ink: #262629; --title: #1d1d1f; --muted: #6e6e73; --line: #e3e5e7; --soft: #f5f5f7; --red: #e7310e; --blue: #0a70aa; --tint: #e6f6fe; color: var(--title); font-family: "Poppins", Roboto, system-ui, sans-serif; letter-spacing: 0; background: #fff; }
 #MainContent * { letter-spacing: 0; }
 /* the theme fades every block in on scroll and leaves it blank until then: shown at once */
 #MainContent .scroll-trigger, #MainContent .scroll-trigger.animate--slide-in, #MainContent .scroll-trigger.animate--fade-in, #MainContent .scroll-trigger:not(.scroll-trigger--offscreen) { opacity: 1 !important; transform: none !important; animation: none !important; }
@@ -97,7 +97,7 @@
 #MainContent .onelaser-followup-notice { margin: 0; font-size: 12px; line-height: 16px; color: var(--muted); }
 
 /* ---------- other forms (the form app) ---------- */
-#MainContent .globo-formbuilder { max-width: 860px; margin: 0 auto; }
+#MainContent .globo-formbuilder { max-width: 860px; margin: 0 auto; position: relative; z-index: 0; isolation: isolate; } /* the fields have their own layers: they slid over the menu while scrolling */
 #MainContent .globo-form-app { max-width: none !important; padding: 32px !important; border-radius: 24px !important; background: var(--soft) !important; }
 #MainContent .globo-form-app :is(.header h1, .header h2, .header h3) { margin: 0; font-size: 24px !important; line-height: 32px !important; font-weight: 600 !important; color: var(--title); text-align: left; }
 #MainContent .globo-form-app .description { font-size: 16px !important; line-height: 24px !important; color: var(--muted); text-align: left; }
@@ -126,7 +126,9 @@
 #MainContent .multicolumn .title-wrapper-with-link { display: block; margin: 0 0 24px; padding: 0; }
 #MainContent .multicolumn .slider-buttons, #MainContent .multicolumn .center:empty { display: none; }
 #MainContent .multicolumn .multicolumn-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; }
-#MainContent .multicolumn .multicolumn-list:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 1181px) { /* only there: this rule is stronger than the two columns below */
+  #MainContent .multicolumn .multicolumn-list:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 #MainContent .multicolumn .multicolumn-card__image-wrapper img { border-radius: 0; }
 #MainContent .multicolumn .multicolumn-list__item { width: auto; max-width: none; margin: 0; padding: 0; text-align: left; }
 #MainContent .multicolumn .multicolumn-list__item--empty { display: none; }
@@ -393,13 +395,6 @@
 #MainContent .rich-text :is(h1, h2) * { font: inherit !important; }
 #MainContent .rich-text { padding: 48px 0 0; }
 
-/* ---------- the few products without a page of the new design (gift cards, the free call) ---------- */
-#MainContent .product .product__title :is(h1, h2) { margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; color: var(--ink); }
-#MainContent .product .product__description, #MainContent .product .product__description p { font-size: 16px; line-height: 24px; color: var(--muted); }
-#MainContent .product :is(.product-form__submit, .shopify-payment-button__button, .appointo-btn) { min-height: 48px; border: 0; border-radius: 6px; background: var(--red); font-size: 16px; line-height: 24px; font-weight: 600; color: #fff; box-shadow: none; }
-#MainContent .product :is(.product-form__submit, .shopify-payment-button__button)::before, #MainContent .product :is(.product-form__submit, .shopify-payment-button__button)::after { display: none; }
-#MainContent .product :is(.product-form__submit, .shopify-payment-button__button):hover { background: #c9290b; }
-
 @media (max-width: 1180px) {
   #MainContent { --w: 40px; }
   #MainContent .multicolumn .multicolumn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -437,7 +432,10 @@
   #MainContent .one-toggle-text-bg .tab-title svg { display: none; }
   #MainContent .one-toggle-text-bg :is(.tab-title, .tab-title span) { background: none !important; }
   #MainContent .one-toggle-text-bg .tab-item .tab-content, #MainContent .one-toggle-text-bg .tab-item_active .tab-content { display: block !important; width: 100%; max-width: none; height: auto; opacity: 1; visibility: visible; padding: 4px 0 0; background: none; font-size: 16px; line-height: 24px; font-weight: 400; color: rgba(255, 255, 255, 0.82); text-align: left; }
-  #MainContent .one-compare-table :is(td, th) { padding: 36px 12px 12px; font-size: 14px; line-height: 20px; text-align: left; }
+  #MainContent .one-compare-table :is(td, th) { padding: 12px; font-size: 14px; line-height: 20px; text-align: left; }
+  /* the row's name stands above the value in the flow: a long name ran into the value under it */
+  #MainContent .one-compare-table tbody .main-product-cell::before { position: static; display: block; margin-bottom: 4px; font-weight: 600; line-height: 20px; color: var(--title); }
+  #MainContent .one-compare-table tr:last-of-type .main-product-cell::before { display: none; }
   #MainContent .one-compare-table td.feature-name { padding: 12px 12px 0; }
   #MainContent .one-video-slide .main-content { margin-top: 80px; }
   #MainContent [class*="ai-banner-media-wrapper-"] { height: 340px !important; }
@@ -469,6 +467,9 @@
   #MainContent .zsFormClass td.zsFontClass { font-size: 14px; line-height: 20px; }
   #MainContent .globo-formbuilder { padding: 0 16px; }
   #MainContent .globo-form-app { padding: 24px 16px !important; border-radius: 16px !important; }
+  /* four or more answers next to each other do not fit a phone: two in a row */
+  #MainContent .globo-form-app .globo-form-input ul:has(> li:nth-child(3)) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  #MainContent .globo-form-app .globo-form-input ul:has(> li:nth-child(3)) > li { width: auto !important; max-width: none !important; }
   #MainContent .multicolumn .page-width { padding-top: 48px; }
   #MainContent .multicolumn .multicolumn-list { gap: 12px; }
   #MainContent .multicolumn .multicolumn-card__info { padding: 12px 16px 16px; }
@@ -485,3 +486,4 @@
   #MainContent .accordion__title { font-size: 16px; line-height: 24px; }
   #MainContent .accordion__content { padding-right: 0; }
 }
+#MainContent .one-promotion-product .origin-price { color: #6e6e73; } /* #d4d3d3 on white cannot be read */

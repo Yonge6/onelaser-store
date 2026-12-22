@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.": "La vitesse de gravure maximale atteint le chiffre impressionnant de {0} mm/s, avec une accélération de {1}G. Ces performances rivalisent avec celles des lasers professionnels les plus rapides du secteur et garantissent rapidité et précision pour vos gravures.",
  "How fast can Hydra cut?": "À quelle vitesse l’Hydra découpe-t-elle ?",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.": "Cela dépend du modèle, de la puissance du tube en verre et de l’épaisseur du matériau.",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "Par exemple, pour de l’acrylique de ⅛” d’épaisseur, le tube en verre de l’Hydra {0} permet de découper à environ {1} mm/s. Avec l’Hydra {2}, vous pouvez atteindre {3} mm/s ou plus.",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.": "Par exemple, pour de l’acrylique de ⅛” d’épaisseur, le tube en verre de l’Hydra {0} permet de découper à environ {1} mm/s. Avec l’Hydra {2}, vous pouvez atteindre {3} mm/s ou plus.",
  "Can I engrave on metal with Hydra?": "Puis-je graver du métal avec l’Hydra ?",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "Pour l’instant, l’Hydra ne peut pas graver directement le métal brut non traité. Vous pouvez toutefois graver les métaux peints, anodisés ou revêtus. Le revêtement ou le traitement de surface permet au laser de marquer efficacement le métal sous-jacent, ce qui est idéal pour reproduire les détails fins de vos",
  "laser engraving projects": "projets de gravure laser",
@@ -673,5 +673,14 @@
  "We couldn't load your cart. Please try again.": "Nous n'avons pas pu charger votre panier. Veuillez réessayer.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Votre panier a changé, la liste a été mise à jour. Vérifiez-la et réessayez.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Rien n'a été ajouté. Réessayez avec moins d'accessoires. Hors des {0} États contigus ? Appelez le ({1}) {2}-{3}.",
- ".": "."
+ ".": ".",
+ "Ships within {0} business days.": "Expédition sous {0} jours ouvrés.",
+ "Pre-order. Ships within {0} business days.": "Précommande. Expédition sous {0} jours ouvrés.",
+ "Ships within {0} business days": "Expédition sous {0} jours ouvrés",
+ "Or pay faster with": "Ou payez plus vite avec",
+ "{0} of {1}, ships within {2} business days": "{0} sur {1}, expédition sous {2} jours ouvrés",
+ "Pairs well with your machine": "Va bien avec votre machine",
+ "Add": "Ajouter",
+ "See your payment options": "Voir vos options de paiement",
+ "{0} sheets, {1}″ × {2}″": "{0} feuilles, {1}″ × {2}″"
 }

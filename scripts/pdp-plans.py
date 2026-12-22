@@ -26,6 +26,7 @@ WARRANTY = {
               "Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty."),
 }
 BROCHURE = {
+    "x2": "https://webforms.pipedrive.com/f/6jZHBZYZj5RYvb19lgBUBK4GTtUUbWz0cUfOwDIomdTJNcNAny0xnvTwBB0DNxGY4H",
     "x": "https://webforms.pipedrive.com/f/6b3sr0VikjgNp46sfPtXwJnkbsDaS87ioNpFZUVHpchjEVa2A5OgkjuryXaLFIWpz5",
     "cobra": "https://webforms.pipedrive.com/f/ckzBDiOdWxvKiAs4kk7LLCTIRbPsdg46WE8RFicSySaVdIPVjKrCYkIjSZEgd9bdM7",
 }
@@ -33,8 +34,9 @@ HYDRA_MANUAL = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_
 
 # (YouTube id, tag naming the machine, title, channel). The cover is OneLaser-machine-video-<id>.jpg in the shop's files.
 # Checked 12-21: each may be embedded, and what it shows. The Cobra tour keeps the team's own cover: YouTube's says "$99+/month".
-COVER = {"F1ZJvoeANgk": "Meet_CO2_Laser_Cobra_Series.webp"}
+COVER = {"F1ZJvoeANgk": "Meet_CO2_Laser_Cobra_Series.webp", "RxgWwJg5kAk": "RxgWwJg5kAk-HD.jpg"}  # Holly's is in the shop's files already (reviews page)
 V = {i: (i, tag, title, who, "jpg") for i, tag, title, who in [
+    ("RxgWwJg5kAk", "XRF GEN1 · OWNER STORY", "Behind the Maker: nurse and maker Holly Whiteside", "OneLaser"),
     ("r5m8As2oOJ4", "XRF GEN1 · SPEED TEST", "Hobby laser vs. XRF: does speed matter?", "OneLaser"),
     ("hwtVOBUCGxw", "XRF GEN1 · FULL REVIEW", "He tried to find flaws in the XRF", "The Louisiana Hobby Guy"),
     ("jNaj50MkKiE", "X SERIES · LONG-TERM REVIEW", "“I was wrong about OneLaser”", "Make or Break Shop"),
@@ -100,6 +102,32 @@ def software(name, **more):
         (XG + "SoftwareMakerboost_EN_v3.webp", "MakerBoost AI gets you started", "It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your %s." % name)], **more)
 
 
+# The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay. "Say yes to longer, taller jobs" shows its popup's first picture (user, 12-21)
+XRF_COVERS = {"Set it on a bench and start.": "allinone", "Years of work from the RF tube.": "tube", "Detail your customers can see.": "detail",
+              "Place it on screen, then start.": "camera", "See what you could sell": "sell", "RF or a glass tube?": "versus",
+              "Run jobs from the touchscreen": "touch", "Keep the software you know": "software", "Swap lenses without tools": "lens", "Open the lid and the laser stops": "lid",
+              "Full sheets fit without trimming": "sheet"}
+
+
+def speed_cover(plan, asset):
+    """The speed card: the team's own speed picture (3G for the XRF, 3.5G for the Gen2), whole, taking turns with the film (the user, 12-21)."""
+    i = next(i for i, c in enumerate(plan["cards"]) if c["title"] == "Finish orders in less time.")
+    assert plan["cards"][i].get("video"), "the speed card has lost its film"
+    plan["cards"][i] = dict({k: v for k, v in plan["cards"][i].items() if k != "image"}, image_asset=asset, worded=True)
+    return plan
+
+
+def new_covers(plan):
+    """A card with a drawn cover shows it: no older picture and no film on top of it."""
+    left = set(XRF_COVERS)
+    for i, card in enumerate(plan["cards"]):
+        if card["title"] in XRF_COVERS:
+            left.discard(card["title"])
+            plan["cards"][i] = dict({k: v for k, v in card.items() if k not in ("image", "video")}, image_asset="os26-xrf-cover-%s.webp" % XRF_COVERS[card["title"]])
+    assert not left, "no such card on the XRF page: %s" % sorted(left)
+    return plan
+
+
 def xrf(two):
     """The two XRF pages: the same body with one RF tube (first generation), or 38W or 70W and a print-and-cut camera (Gen2)."""
     g = "3.5G" if two else "3G"
@@ -140,13 +168,13 @@ def xrf(two):
                  facts="38W: photos, text, daily orders|70W: deeper relief|Both air-cooled", image=SHOP + XG + "Power70WResult_EN_v2.webp", sections=k["power"]) if two else
             dict(size="top", claim="All in one box", title="Set it on a bench and start.", text="Cooling, airflow and exhaust are built in. No chiller to buy and no water to manage.",
                  lead="Everything the laser needs to run is inside one desktop body, so setup is short and the bench stays clear.",
-                 facts="Air-cooled, no chiller|Airflow and exhaust built in|42.7 × 28.5 in on the bench", image_asset="os26-home-product-xrf-scene.webp", sections="", items=[
-                     ("os26-home-product-xrf-scene.webp", "One body, nothing beside it", "Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer."),
+                 facts="Air-cooled, no chiller|Airflow and exhaust built in|42.7 × 28.5 in on the bench", image_asset="os26-xrf-all-in-one.webp", sections="", items=[
+                     ("os26-xrf-all-in-one.webp", "One body, nothing beside it", "Cooling, airflow and extraction are part of the machine. Plug it in, run the exhaust duct outside, and connect your computer."),
                      ("icon:plug", "Runs on a regular outlet", "It takes 110–240V and draws about 673W at 115V.")],
                  proof="“Smooth, solid, relatively quiet, accurate. I love it!”", proof_by="James Kirk, XRF owner"),
             dict(size="top", claim="Up to 30,000 hrs", title="Years of work from the RF tube.", text="Rated for up to 30,000 hours and cooled by air. Less downtime for you.",
                  lead="A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
-                 facts="Rated up to 30,000 hours|No water chiller|Sealed, low maintenance", image_asset="os26-hydra-tile-tube.webp", sections="", items=[
+                 facts="Rated up to 30,000 hours|No water chiller|Sealed, low maintenance", image_asset="os26-xrf-cover-tube.webp", sections="", items=[
                      (XG + "RFLongerLifespan_EN_v3.webp", "Fewer tubes to buy", "The RF source is rated for up to 30,000 hours and keeps its power steady. That means fewer replacements to buy and fewer days waiting on one."),
                      ("icon:no-water", "No water to maintain", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop.")],
                  **said("“I like having the RF tube … not having any water cooling.”", "David F, OneLaser XRF owner, on Trustpilot")),
@@ -187,19 +215,19 @@ def xrf(two):
             dict(title="Open the lid and the laser stops", group=SR, text="A Class 1 enclosure with a lid interlock and a heat alarm.",
                  lead="The beam stays inside: the laser won't fire while the lid is open.",
                  facts="Class 1 enclosure|Lid interlock|Stops when it runs too hot", image=SHOP + XG + "SafetyClass1_EN_v2.webp", sections="", items=[
-                     (XG + "SafetyClass1_EN_v2.webp", "Closed while it works", "The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut."),
+                     (XG + "SafetyClass1_EN_v2.webp" if two else "os26-xrf-cover-lid.webp", "Closed while it works", "The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut."),
                      ("icon:heat", "Too hot? It stops", "A heat alarm watches the machine and stops the laser.")]
                      + ([(XG + "SafetyFireProtection_EN_v2.webp", "Fire protection in the electronics", "Heat-sensing nozzles in the electronics bay respond to flame or to heat of 338°F (170°C).")] if two else [])),
             dict(title="Easy to share a room with", group=SR, text="Runs under 65 dB, with extraction built in and a drawer for the scraps.",
                  lead="Less noise, less smoke and less sweeping up at the end of the day.",
-                 facts="Under 65 dB|Extraction built in|Pull-out debris drawer", image=SHOP + "xseries_65db.jpg", sections="", items=[
-                     ("xseries_65db.jpg", "Quieter while you work", "The fans follow the load, so the machine stays under 65 dB."),
+                 facts="Under 65 dB|Extraction built in|Pull-out debris drawer", image_asset="os26-xrf-quiet.webp", sections="", items=[
+                     ("os26-xrf-quiet.webp", "Quieter while you work", "The fans follow the load, so the machine stays under 65 dB."),
                      ("icon:air", "Smoke goes out, not up", "Built-in extraction pulls smoke off the bed and out through the duct." + (" Gen2 pulls three times as much as the first XRF." if two else "")),
                      ("icon:box", "Scraps in a drawer", "Small cut-outs fall into a drawer. Slide it out, empty it, and go on.")]),
             dict(title="Accurate week after week", group=SR, text="No beam to align at home, and electronics kept away from the smoke.",
                  lead="The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
-                 facts="No beam alignment|Separate electronics bay|≤ 0.01 mm positioning", image_asset="os26-xrf-counter.webp", sections="", items=[
-                     ("os26-xrf-counter.webp", "No beam to align", "The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there."),
+                 facts="No beam alignment|Separate electronics bay|≤ 0.01 mm positioning", image_asset="os26-xrf-steady.webp", sections="", items=[
+                     ("os26-xrf-steady.webp", "No beam to align", "The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there."),
                      ("icon:chip", "Electronics kept separate", "The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life.")]),
             dict(title="Full sheets fit without trimming", group=SS, text="A true 24 × 12 in work area, the size most sheet stock is sold in.",
                  lead="Load a standard 24 × 12 in sheet and run it whole.",
@@ -214,11 +242,14 @@ def xrf(two):
         off=off,
         flow=["main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
              + ["os26_highlights", "os26_more", k["fox"], k["tests"], k["stories"], k["specs"], k["trust"], k["faq"]],
-        trust=(k["trust"], "3/2/1"), specs=k["specs"], nav=NAV,
+        trust=(k["trust"], "3/2/1"), specs=k["specs"], brochure=BROCHURE["x2"] if two else None, nav=NAV,
         spec_rows=dict({"Positioning": ("Positioning", "Top-cover camera / head camera / RedDot™" if two else "Top-cover camera / RedDot™"),
                         "Protection": ("Protection", "Lid interlock / heat alarm")}, **({} if two else {})),
-        videos={k["tests"]: (([("film", "XRF GEN2 · OFFICIAL FILM", "Tour the XRF Gen2 desktop laser", "OneLaser", "")] if two else []) + films("r5m8As2oOJ4", "hwtVOBUCGxw", "jNaj50MkKiE", "87PrP4Vigzo", "zHtW_nGm19U", *([] if two else ["j0WL-yfH3wE"])),
-                             "Hands-on reviews and speed tests. Each card names the machine in the video."),
+        videos={k["tests"]: (([("film", "XRF GEN2 · OFFICIAL FILM", "Tour the XRF Gen2 desktop laser", "OneLaser", "")] if two else []) + films(*(["r5m8As2oOJ4", "hwtVOBUCGxw", "jNaj50MkKiE", "87PrP4Vigzo", "zHtW_nGm19U"] if two else
+                                 # the user's top videos in the user's order (12-21); the first of them, FOX, plays large in the section right above
+                                 ["RxgWwJg5kAk", "jNaj50MkKiE", "zHtW_nGm19U", "r5m8As2oOJ4", "j0WL-yfH3wE", "hwtVOBUCGxw"])),
+                             "Hands-on reviews and speed tests. Each card names the machine in the video." if two else
+                             "An owner's story, hands-on reviews and a speed test. Each card names the machine in the video."),
                 k["stories"]: (films("WD5has9K3IY", "HOh6qitWLqI", "5q2-Iy9Nhdc", "RMR_8i4D5n8", "f2cJ7G0t_cw", "arBKtqSz21o"),
                                "How owners set up, test and earn with their desktop laser.")},
         titles={k["tests"]: "See XRF put to the test.", k["stories"]: "Real businesses. Real results."},
@@ -240,8 +271,8 @@ VERTIGO = dict(
              facts="Built-in Grip2 rotary|Self-centering jaws|Stands upright", image_asset="os26-hero-still-vertigo-work.webp", video=CLIP + "c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4",
              sections="product_comparison_table_pLLd6f", items=[
                  (VG + "vertical-comparison-user-20261020.webp", "Skip the rotary setup", "Our side-by-side: the same style of tumbler on VertiGo and on a flatbed with a rotary."),
-                 (VG + "vertical-rotary-animated-20261020.webp", "Round, tapered, wide", "The jaws grip and center the piece. Short and extended jaws come with the machine."),
-                 (VG + "vertical-motion-animated-20261020.webp", "Gravity works for you", "Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.")],
+                 (VG + "vertical-rotary-light-20261222.webp", "Round, tapered, wide", "The jaws grip and center the piece. Short and extended jaws come with the machine."),
+                 (VG + "vertical-motion-light-20261222.webp", "Gravity works for you", "Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.")],
              proof="If you sell tumblers, watch this first", proof_by="Make or Break Shop", proof_video="G9fXsZAbUXs"),
         dict(size="top", claim="Sell where customers are", title="Engrave while your customer waits.", text="On a counter, at a market or at an event: names go on while people watch.",
              lead="A small footprint and no chiller make it easier to work in front of customers.",
@@ -282,23 +313,23 @@ VERTIGO = dict(
                  ("icon:light", "See what it's doing", "Lights inside the chamber let you and your customer watch the engraving.")]),
         dict(title="Focus and aim, no guessing", group=EU, text="Autofocus finds the distance. A red light shows where the design goes.",
              lead="Fewer test cups and fewer crooked logos.",
-             facts="Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in", image=SHOP + VG + "workflow-positioning-animated-20261021.webp", sections="", items=[
-                 (VG + "workflow-positioning-animated-20261021.webp", "See it before you burn it", "Autofocus sets the distance and the red light marks the spot. Check it, then press start.")]),
+             facts="Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in", image=SHOP + VG + "workflow-positioning-light-20261222.webp", sections="", items=[
+                 (VG + "workflow-positioning-light-20261222.webp", "See it before you burn it", "Autofocus sets the distance and the red light marks the spot. Check it, then press start.")]),
         software("VertiGo", text="LightBurn, MakerBoost or RDWorks: keep the one you know.", facts="LightBurn|RDWorks|MakerBoost"),
         dict(title="Open the door and it stops", group=SR, text="A Class 1 enclosure with a door sensor and an emergency stop.",
              lead="The door has to be shut before the laser fires.",
-             facts="Class 1 enclosure|Door sensor|Emergency stop", image=SHOP + VG + "enclosure-abstract-20261021.webp", sections="", items=[
-                 (VG + "enclosure-abstract-20261021.webp", "It won't fire with the door open", "A sensor holds the laser off until the door is shut. An emergency stop is within reach."),
+             facts="Class 1 enclosure|Door sensor|Emergency stop", image_asset="os26-vertigo-door.webp", sections="", items=[
+                 ("os26-vertigo-door.webp", "It won't fire with the door open", "A sensor holds the laser off until the door is shut. An emergency stop is within reach."),
                  ("icon:air", "Smoke pulled out", "Extraction is built in and a 4 in hose is included. Vent it outdoors or connect a filter.")]),
         dict(title="Easy to keep clean", group=SR, text="The lens slides out for cleaning, and dust stays off the electronics.",
              lead="A clean lens keeps the engraving sharp. Here it takes a moment.",
-             facts="Slide-out lens|Separate electronics bay|Quick to clean", image=SHOP + VG + "lens-abstract-20261021.webp", sections="", items=[
-                 (VG + "lens-abstract-20261021.webp", "The lens slides out", "Turn the machine off, slide the holder out, clean or change the lens, and slide it back."),
-                 (VG + "isolation-abstract-20261021.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
+             facts="Slide-out lens|Separate electronics bay|Quick to clean", image_asset="os26-vertigo-lens.webp", sections="", items=[
+                 ("os26-vertigo-lens.webp", "The lens slides out", "Turn the machine off, slide the holder out, clean or change the lens, and slide it back."),
+                 ("os26-vertigo-chamber.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
         dict(title="Ready in about 15 minutes", group=SS, text="It arrives 99% assembled. Unpack, connect, load a cup.",
              lead="Most of the work is done before it reaches you.",
-             facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-animated-20261021.webp", sections="", items=[
-                 (VG + "workflow-ready-animated-20261021.webp", "Out of the box and working", "Check your power, venting, clamping and focus, then run a first cup."),
+             facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-light-20261222.webp", sections="", items=[
+                 (VG + "workflow-ready-light-20261222.webp", "Out of the box and working", "Check your power, venting, clamping and focus, then run a first cup."),
                  ("icon:box", "What comes in the box", "Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive.")]),
         dict(title="Takes up little counter space", group=SS, text="24.8 × 21.65 in on the counter and 27.95 in tall.",
              lead="About as wide as a microwave, and sized for a shop counter.",
@@ -312,7 +343,7 @@ VERTIGO = dict(
     trust=("one_combination_blocks_JLgdhA", "vertigo"), specs="product_specs_accordion_qmjcgg", nav=NAV,
     spec_rows={"Limited warranty": ("Limited warranty", None)},
     new_reel=("slide_introduction_imgs_os26s", "slide_introduction_imgs_mig8DG"),
-    videos={"slide_introduction_imgs_mig8DG": (films("G9fXsZAbUXs", "wlpuuP4DtHU", "tyvjqkY0ZF8", "j4eXCvOsSkg", "CwMCGw1aPTA", "RwzgXkNNXC8"), "Reviews, a batch test, full wraps and glass."),
+    videos={"slide_introduction_imgs_mig8DG": (films("CwMCGw1aPTA", "G9fXsZAbUXs", "wlpuuP4DtHU", "tyvjqkY0ZF8", "j4eXCvOsSkg", "RwzgXkNNXC8"), "A trade show visit, a review, a batch test, full wraps and glass."),
             "slide_introduction_imgs_os26s": (films("Yhfbj7ujNXQ", "1WOh36-VBWs", "qAn4HhGjRDs", "PUctcoaOtiA", "4HJYrNMQaj4", "GvKcqmfL5Ls"), "Set it up, prepare the artwork and get more out of an upright laser.")},
     titles={"slide_introduction_imgs_mig8DG": "See VertiGo put to the test.", "slide_introduction_imgs_os26s": "Get to know VertiGo."},
     anchors={"slide_introduction_imgs_mig8DG": "Reviews", "slide_introduction_imgs_os26s": "How-to"},
@@ -531,7 +562,7 @@ def cobra(n):
         flow=["product_list_nav_QWVpUW", "main", "sticky_tab_nav_os26", "one_grid_video_images_VzAijb", "one_custom_text_img_9rfBXF", "os26_highlights", "os26_more", spot, "one_grid_video_images_T8k4Vd",
               "product_specs_accordion_os26", "one_combination_blocks_os26", judge],
         popup_only=judge, zoom="",
-        videos={spot: (films("UxN-bVOpAKg", "F1ZJvoeANgk", "fdmr7l_crhI"), "A long-time laser user's review, the product tour and a patch test. All three show the Cobra 10.")},
+        videos={spot: (films("fdmr7l_crhI", "F1ZJvoeANgk", "UxN-bVOpAKg"), "A patch test, the product tour and a long-time laser user's review. All three show the Cobra 10.")},
         titles={spot: "See Cobra put to the test."}, anchors={spot: "Reviews"},
         trust=("one_combination_blocks_os26", "cobra"), specs="product_specs_accordion_os26", nav=NAV, plain=[], button=("Download Brochure", BROCHURE["cobra"]),
         spec_table=[
@@ -549,8 +580,8 @@ def cobra(n):
 
 
 PAGES = {
-    "product.xrf-model.json": xrf(False),
-    "product.demo-host-detail.json": xrf(True),
+    "product.xrf-model.json": speed_cover(new_covers(xrf(False)), "os26-xrf-cover-speed.webp"),
+    "product.demo-host-detail.json": speed_cover(xrf(True), "os26-xrf-cover-speed-gen2.webp"),
     "product.vertigo-new-202610126.json": VERTIGO,
     "product.hydra-9-new.json": hydra1(9),
     "product.hydra-16-new.json": hydra1(16),

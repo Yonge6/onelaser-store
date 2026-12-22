@@ -271,7 +271,7 @@
  "Measure the spot first": "まずは設置場所の採寸を",
  "The base is {0} × {1} in ({2} × {3} mm) and the machine {4} in ({5} mm) tall. Leave room for the hose and the door.": "設置面は{0} × {1} in（{2} × {3} mm）、本体の高さは{4} in（{5} mm）です。ホースの取り回しと扉の開閉に必要な空間を確保してください。",
  "See VertiGo put to the test.": "VertiGoの実機テストを見る",
- "Reviews, a batch test, full wraps and glass.": "レビュー、連続加工テスト、全周彫刻、ガラス加工。",
+ "A trade show visit, a review, a batch test, full wraps and glass.": "展示会での体験、レビュー、連続加工テスト、全周彫刻、ガラス加工。",
  "Tests & reviews": "テスト＆レビュー",
  "Setup & how-to": "設置と使い方",
  "VERTIGO · REVIEW": "VERTIGO · レビュー",
@@ -628,5 +628,12 @@
  "We couldn't load your cart. Please try again.": "カートを読み込めませんでした。もう一度お試しください。",
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days": "{0}営業日以内に発送",
+ "Or pay faster with": "または簡単決済",
+ "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送",
+ "Pairs well with your machine": "このマシンと相性のいいアイテム",
+ "Add": "追加",
+ "See your payment options": "支払い方法を見る",
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
 }

@@ -36,6 +36,7 @@ export const collections = {
   "cobra-series": { title: "Cobra Series", intro: "Workshop-essential glass CO₂ engravers and cutters.", filter: (p) => p.series === "cobra" },
   "hydra-gen2": { title: "Hydra Gen2", intro: "Industrial RF and hybrid dual-laser systems.", filter: (p) => p.series === "hydra" },
   vertigo: { title: "VertiGo", intro: "Vertical rotary laser built for drinkware.", filter: (p) => p.series === "vertigo" },
+  clearance: { title: "Clearance", intro: "", filter: (p) => p.series === "legacy" }, // in the store: the products tagged "clear" (src/pages/Clearance.jsx)
   "previous-generation": { title: "Previous Generation", intro: "Proven performance. Exceptional value. Very limited inventory.", filter: (p) => p.series === "legacy" },
   accessories: { title: "Laser Accessories", intro: "Rotaries, fume extraction, optics, cooling and expansion for your OneLaser.", filter: (p) => p.kind === "accessory" },
   rotary: { title: "Rotary Attachments", intro: "Engrave tumblers, mugs, bottles and more.", filter: (p) => p.category === "rotary" },
@@ -67,7 +68,9 @@ export const nav = [
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],
-    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
+    // No Accessories here, and no knowledge base under Accessories and Materials (the user, 12-22; scripts/check-header-fit.mjs): both have their own place in the bar.
+    // Refurbished stands right under "All laser machines", then Clearance; each is hidden while none is on sale (snippets/os26-data.liquid)
+    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Clearance", "/collections/clearance"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
   /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
      "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own
@@ -82,7 +85,7 @@ export const nav = [
       { title: "Expansion", to: "/collections/expansion", desc: "Riser base, conveyor and air assist", product: "onelaser-automatic-conveyor-feeder", from: "expansion" },
       { title: "Software & Training", to: "/collections/software", desc: "LightBurn and 1-on-1 training", product: "lightburn-software-pro-license-key", from: "software" },
     ],
-    more: [["All accessories", "/collections/accessories"], ["Materials", "/collections/materials"], ["Product Knowledge Base", "/wiki"]],
+    more: [["All accessories", "/collections/accessories"], ["Materials", "/collections/materials"]],
     action: ["Not sure what fits? Ask an engineer", "book"],
   },
   {
@@ -92,7 +95,7 @@ export const nav = [
       { title: "Leatherette", to: "/collections/leatherette", desc: "Heat-activated sheets for patches and gifts", image: "material-leather.webp", from: "leatherette" },
       { title: "Material settings", to: "/wiki/materials", desc: "Speed and power guides for each material", image: "home-project-walnut-mountain-wall.webp" },
     ],
-    more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
+    more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"]],
     action: ["Shop all materials", "/collections/materials"],
   },
   ...(saleOn ? [{ label: promo.nav || "Black Friday", to: "/collections/deals", hot: true, mark: promo.navMark }] : []),
@@ -111,7 +114,7 @@ export const nav = [
         { title: "Knowledge Center", to: "/wiki", desc: "Guides, fixes and manuals", photo: `${FILES}megamenu-support-knowledge.webp?v=1796867688` },
         { title: "Policy", to: `${SITE}/pages/policies`, desc: "Shipping, returns and warranty terms", photo: `${FILES}megamenu-support-policy-3.webp?v=1796868789` },
         { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "Live training with a OneLaser engineer", photo: `${FILES}1-on-1_training.png?v=1764920272` },
-        { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our US support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
+        { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our U.S. support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
       ] },
       { title: "Community", kind: "cards", tiles: [
         { title: "Join Community", to: `${SITE}/pages/laser-engraving-community`, photo: `${FILES}megamenu-support-community-3.webp?v=1796868788` },
@@ -125,17 +128,17 @@ export const nav = [
     action: ["Book a free call", "book"],
   },
 ];
-export const contact = { phone: "626 800 4130", tel: "+16268004130", call: "/pages/sales-consultation" };
+export const contact = { phone: "(626) 800-4130", tel: "+16268004130", call: "/pages/sales-consultation" };
 
 // Footer: columns, links, contact lines and social accounts as on www.1laser.com (read 2026-11-18).
 export const footer = {
   groups: [
     ["Community", [["Purchase Rewards", `${SITE}/pages/onelaser-rewards`], ["Become Affiliate", "https://af.uppromote.com/OneLaser/register"], ["Join Community", `${SITE}/pages/laser-engraving-community`], ["Testimonials", `${SITE}/pages/testimonials`]]],
     ["Machines", [["OneLaser Machines", "/collections/machines"], ["X Series", "/collections/xrf-series"], ["Cobra Series", "/collections/cobra-series"], ["Hydra Gen2 Series", "/collections/hydra-gen2"], ["Hydra Series", "/collections/previous-generation"], ["VertiGo", "/products/vertigo-vertical-laser-engraver"], ["Laser Accessories", "/collections/accessories"]]],
-    ["Support", [["About Us", `${SITE}/pages/about-us`], ["Contact Us", `${SITE}/pages/contact-us`], ["Financing", "/pages/financing"], ["Blog Center", `${SITE}/blogs/topic`], ["Payment Methods", `${SITE}/pages/payment-methods`], ["Common FAQ", `${SITE}/pages/faq`], ["Product Knowledge Base", "/wiki"], ["Laser Engraving & Cutting Chart", `${SITE}/pages/laser-cutter-engraving-settings-for-different-materials`]]],
-    ["Policy", [["Shipping Policy", `${SITE}/pages/shipping-policy`], ["Privacy Policy", `${SITE}/pages/privacy-policy`], ["Refund Policy", `${SITE}/pages/refund-policy`], ["Terms of Service", `${SITE}/pages/terms-of-service`], ["Warranty Policy", `${SITE}/pages/warranty-policy`], ["Pre & Backorder Policy", `${SITE}/pages/pre-order-backorder-policy`], ["Giveaway General Terms & Conditions", `${SITE}/pages/onelaser-giveaway-general-terms-conditions`]]],
+    ["Support", [["About Us", `${SITE}/pages/about-us`], ["Contact Us", `${SITE}/pages/contact-us`], ["Financing", "/pages/financing"], ["Blog Center", `${SITE}/blogs/topic`], ["Payment Methods", `${SITE}/pages/payment-methods`], ["Common FAQ", `${SITE}/pages/knowledge`], ["Product Knowledge Base", "/wiki"], ["Laser Engraving & Cutting Chart", `${SITE}/pages/laser-cutter-engraving-settings-for-different-materials`]]],
+    ["Policy", [["Shipping Policy", `${SITE}/policies/shipping-policy`], ["Privacy Policy", `${SITE}/policies/privacy-policy`], ["Refund Policy", `${SITE}/policies/refund-policy`], ["Terms of Service", `${SITE}/policies/terms-of-service`], ["Warranty Policy", `${SITE}/pages/warranty-policy`], ["Pre & Backorder Policy", `${SITE}/pages/pre-order-backorder-policy`], ["Giveaway General Terms & Conditions", `${SITE}/pages/onelaser-giveaway-general-terms-conditions`]]],
   ],
-  contact: [["Phone", "626-800-4130", "tel:+16268004130"], ["Tech Support", "ts@1laser.com", "mailto:ts@1laser.com"], ["Customer Support", "cs@1laser.com", "mailto:cs@1laser.com"], ["Sales Consultation", "sales@1laser.com", "mailto:sales@1laser.com"]],
+  contact: [["Phone", "(626) 800-4130", "tel:+16268004130"], ["Tech Support", "ts@1laser.com", "mailto:ts@1laser.com"], ["Customer Support", "cs@1laser.com", "mailto:cs@1laser.com"], ["Sales Consultation", "sales@1laser.com", "mailto:sales@1laser.com"]],
   address: "20472 Crescent Bay Dr, STE 104, Lake Forest, CA 92630",
   social: [["Facebook", "https://www.facebook.com/onelaser.official"], ["Instagram", "https://www.instagram.com/onelaser.official/"], ["YouTube", "https://www.youtube.com/@OneLaser.Official"], ["TikTok", "https://www.tiktok.com/@onelaser.official"], ["X (Twitter)", "https://x.com/OneLaserHQ"]],
   legal: [["Privacy Policy", `${SITE}/policies/privacy-policy`], ["Terms of Service", `${SITE}/policies/terms-of-service`]],
@@ -336,6 +339,12 @@ export const addOns = {
    calls) count as services too. */
 export const DRAWER_FINAL_SALE = ["lightburn-software-pro-license-key", "onelaser-online-machine-guidance", "laser-training-courses"];
 export const DRAWER_FIRST = ["multi-function-rotary-axis-57-motor", "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];
+/* After the add-ons, the same list offers sheets to work with, next to every machine (the user, 12-22: "所有机器 都可以搭配材料来卖"):
+   up to three that are in stock and not in the cart yet. VertiGo turns round pieces, so it gets the leatherettes (they wrap
+   around a cup); the others get leatherette and acrylic. Names and pack sizes: MATERIALS in src/data/supplies.js. */
+const HERITAGE = "makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting", NO_FOAM = "makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting";
+const SHEETS = [HERITAGE, "1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", "1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", NO_FOAM, "1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting"];
+export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting"] };
 /* "Compare models" on machine pages (src/components/CompareMachines.jsx): the machines a picker offers, by product line,
    in the menu's order. Only machines the store sells right now are offered (prices and stock come from the store). */
 export const COMPARE_LINES = [

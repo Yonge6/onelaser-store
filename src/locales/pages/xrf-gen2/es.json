@@ -834,6 +834,8 @@
  "A fume extractor cleans the air in the room when you can't vent outdoors.": "Un extractor de humos limpia el aire del lugar cuando no puedes ventilar al exterior.",
  "See XRF put to the test.": "Mira la XRF a prueba.",
  "Hands-on reviews and speed tests. Each card names the machine in the video.": "Reseñas prácticas y pruebas de velocidad. Cada tarjeta indica qué máquina aparece en el video.",
+ "An owner's story, hands-on reviews and a speed test. Each card names the machine in the video.": "La historia de una clienta, reseñas prácticas y una prueba de velocidad. Cada tarjeta indica qué máquina aparece en el video.",
+ "Behind the Maker: nurse and maker Holly Whiteside": "Behind the Maker: Holly Whiteside, enfermera y creadora",
  "Tests & reviews": "Pruebas y reseñas",
  "Owner stories": "Historias de propietarios",
  "XRF GEN1 · SPEED TEST": "XRF GEN1 · PRUEBA DE VELOCIDAD",
@@ -1100,5 +1102,8 @@
  "We couldn't confirm what was added. Please check your cart before trying again.": "No pudimos confirmar qué se añadió. Revisa tu carrito antes de volver a intentarlo.",
  "We couldn't load your cart. Please try again.": "No pudimos cargar tu carrito. Inténtalo de nuevo.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Tu carrito cambió y actualizamos la lista. Revísala e inténtalo de nuevo.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}.",
+ "Ships within {0} business days.": "Se envía en un plazo de {0} días hábiles.",
+ "Pre-order. Ships within {0} business days.": "Reserva. Se envía en un plazo de {0} días hábiles.",
+ "{0} sheets, {1}″ × {2}″": "{0} láminas, {1}″ × {2}″"
 }

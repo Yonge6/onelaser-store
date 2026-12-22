@@ -2,6 +2,7 @@
    other than 400/500/600/700, or a font other than the store's (Poppins via var(--font) / inherit) fails the build.
    Fix: pick the nearest step of the scale (node scripts/type-scale.mjs --apply <file> does it for a whole file). */
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { own, rules, target } from "./css-read.mjs";
 import { SIZES, WEIGHTS, EXEMPT, nearest } from "./type-scale.mjs";
 
 const fails = [];
@@ -39,5 +40,27 @@ for (const f of walk("src").filter((f) => /\.jsx?$/.test(f))) readFileSync(f, "u
   for (const [, n] of l.matchAll(/fontSize:\s*["'`]?(\d+)/g)) if (!SIZES[Number(n)]) fails.push(`${f}:${i + 1}: fontSize ${n} is not on the scale: use ${nearest(Number(n))}`);
   for (const [, n] of l.matchAll(/font-size:\s*(\d+)px/g)) if (!SIZES[Number(n)]) fails.push(`${f}:${i + 1}: font-size ${n}px is not on the scale: use ${nearest(Number(n))}px`);
 });
+/* A page's heading (h1, h2, .xx-h2 of 24 px and more) is 600, as on the home page (12-21: half the pages had 700).
+   HEAVY: still 700 (old previews, the blog, the Help Center drafts, the machine pages' own style). Only ever fewer. */
+const HEAVY = new Set(JSON.parse(readFileSync("scripts/heading-debt.json", "utf8")));
+/* The one heading that is 700: the product's name where it is bought, 32/36, the same on every buy page (scripts/check-buy-pages.mjs). */
+const PRODUCT_NAME = ["src/shopify/pdp.css .os26-pdp .product__title h1", "src/styles.css .su .ip-col h1", "src/shopify/refurb.css .rf-buy h1"];
+const isHeading = (sel) => {
+  const part = target(sel);
+  if (part.includes("::")) return false;
+  return /^h[12](?![\w-])/.test(part) || /\.(?:[\w-]*-)?h[12](?![\w-])/.test(own(part)) || /:(?:is|where)\([^)]*(?:^|[\s(,>])h[12](?![\w-])/.test(part);
+};
+const heavy = (text, file) => [...new Set(rules(text, file).filter((r) => isHeading(r.sel) && /^(700|bold)/.test(r.get("font-weight") || "") && Math.max(0, ...(r.get("font-size") || "").match(/\d+(?:\.\d+)?(?=px)/g)?.map(Number) || []) >= 24).map((r) => `${file} ${r.sel}`))];
+// the ways past the earlier versions of this check (gpt-review 12-21), and what it must leave alone
+for (const [text, n] of [
+  ["h2 { font: 700 32px/40px Poppins; }", 1], [".a h1, .b { font-size: 24px; font-weight: 700; }", 1],
+  [".a h1, .a h2 { font-weight: 700; } .a h2 { font-size: 24px; }", 1], ["h2 { font-weight: 700; } @media (min-width: 900px) { h2 { font-size: 32px; } }", 1],
+  ["h2.title { font-size: 24px; font-weight: 700; }", 1], [".a > h1:first-child, h2[data-x] { font-size: 24px; font-weight: 700; }", 2], [":is(h1, h2) { font-size: 24px; font-weight: 700; }", 1],
+  ["h2 { font-size: 32px; font-weight: 600; /* was font-weight: 700 */ }", 0], ["h2 { font-size: 32px; font-weight: 700; } h2 { font-weight: 600; }", 0],
+  ["h2 b, h2::before, .x:not(h2) { font-size: 32px; font-weight: 700; }", 0], ["h2 { font-size: 20px; font-weight: 700; }", 0],
+]) if (heavy(text, "x").length !== n) fails.push(`scripts/check-type-scale.mjs: the heading check reads "${text}" wrong`);
+const now = new Set(Object.entries(css).flatMap(([f, text]) => heavy(text, f)));
+for (const h of now) if (!HEAVY.has(h) && !PRODUCT_NAME.includes(h)) fails.push(`${h}: a page's heading is weight 600, not 700`);
+for (const h of HEAVY) if (!now.has(h)) fails.push(`"${h}" is not 700 any more: take it off scripts/heading-debt.json`);
 if (fails.length) { console.error(`Type scale (docs/ui-spec.md):\n  ${fails.slice(0, 40).join("\n  ")}${fails.length > 40 ? `\n  … ${fails.length - 40} more` : ""}`); process.exit(1); }
 console.log(`type scale: every text size is one of ${Object.keys(SIZES).length} steps`);

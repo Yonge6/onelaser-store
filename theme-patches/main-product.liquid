@@ -1,6 +1,6 @@
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}{% if product.type == 'Laser' %} os26-pdp{% endif %}"
+  class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }} os26-pdp{% if product.type != 'Laser' %} os26-plain{% endif %}{% if product.price_max == 0 %} os26-free{% endif %}"
   data-section="{{ section.id }}"
   data-product-id="{{ product.id }}"
   data-update-url="true"
