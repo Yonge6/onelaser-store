@@ -1774,7 +1774,6 @@ export default {
   "Why it fits you": "Por qué te conviene",
   "Wood": "Madera",
   "Wood, acrylic, leather, fabric, paper, glass, stone, and coated or anodized metal. CO₂ lasers can't mark bare metal; Cobra takes an optional IR module for that.": "Madera, acrílico, cuero, tela, papel, vidrio, piedra y metal recubierto o anodizado. Los láseres CO₂ no pueden marcar metal sin recubrir; Cobra admite un módulo IR opcional para eso.",
-  "Work area (largest piece)": "Área de trabajo (pieza más grande)",
   "Yes, with a rotary attachment (sold separately). For a lot of drinkware, VertiGo holds tumblers upright with its rotary built in.": "Sí, con un accesorio rotativo (se vende por separado). Para muchos vasos y botellas, VertiGo sostiene los vasos térmicos de pie con su rotativo integrado.",
   "Yes. Laser smoke has to go outside through a window or wall vent. If you can't vent outside, use a fume extractor such as FiltraBox.": "Sí. El humo del láser tiene que salir al exterior por una ventana o una salida en la pared. Si no puedes ventilar al exterior, usa un extractor de humo como FiltraBox.",
   "Yes. The glass tube is water-cooled, so plan for a chiller.": "Sí. El tubo de vidrio se enfría por agua, así que necesitarás un enfriador.",

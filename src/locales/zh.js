@@ -1774,7 +1774,6 @@ export default {
   "Why it fits you": "为什么适合你",
   "Wood": "木材",
   "Wood, acrylic, leather, fabric, paper, glass, stone, and coated or anodized metal. CO₂ lasers can't mark bare metal; Cobra takes an optional IR module for that.": "木材、亚克力、皮革、布料、纸、玻璃、石材，以及涂层或阳极氧化金属。CO₂ 激光不能在裸金属上打标；Cobra 可以加装选配的红外模块来做。",
-  "Work area (largest piece)": "加工幅面（最大工件）",
   "Yes, with a rotary attachment (sold separately). For a lot of drinkware, VertiGo holds tumblers upright with its rotary built in.": "可以，需要旋转轴配件（单独购买）。如果要做大量杯具，VertiGo 内置旋转轴，能把保温杯竖着夹住。",
   "Yes. Laser smoke has to go outside through a window or wall vent. If you can't vent outside, use a fume extractor such as FiltraBox.": "需要。激光产生的烟要通过窗户或墙上的排风口排到室外。如果没法往外排，就用排烟净化器，比如 FiltraBox。",
   "Yes. The glass tube is water-cooled, so plan for a chiller.": "需要。玻璃管是水冷的，要准备冷水机。",

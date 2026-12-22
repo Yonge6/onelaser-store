@@ -16,7 +16,7 @@ export function glanceRows(p, { full = true } = {}) {
   const source = (s["Laser source"] || "").split(";");
   const rows = [
     ["bolt", source[0].trim(), source[1] ? source[1].trim() : "Laser power and type"],
-    p.series === "vertigo" ? ["area", "Ø 16–230 mm", "Round items it can hold"] : ["area", shortArea(s["Work area"]), "Work area (largest piece)"],
+    p.series === "vertigo" ? ["area", "Ø 16–230 mm", "Round items it can hold"] : ["area", shortArea(s["Work area"]), "Work area"] /* not "(largest piece)": Hydra and Cobra take longer stock through their front and back doors */,
     ["gauge", s["Max engraving speed"], "Top engraving speed"],
     ["target", s["Max resolution"], "Finest detail"],
   ];
