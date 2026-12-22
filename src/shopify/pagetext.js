@@ -1,4 +1,4 @@
-import { figure, getLang, onLang, PRICE } from "../i18n.js";
+import { figure, getLang, onLang, UNIT } from "../i18n.js";
 import { loadPageDict } from "./lang.js";
 
 /* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
@@ -75,15 +75,21 @@ export function translate(text, words) {
 
 /* A value the list does not have ("1,200 mm/s", "2,000 DPI"; or "1,200" with its "mm/s" in the next element) still gets the
    language's figures. A lone number without a unit is left alone: it may be a price whose $ stands in another element. */
-const UNIT = /\d\s*(?:[mck]?m|in|ft|DPI|PPI|[km]?W|watts?|kg|lbs?|h|hrs?|hours|min|[km]?Hz|CFM|RPM|dB|psi|VA)\b/i;
-const MONEY = new RegExp(PRICE);
-export const spec = (text, around = "") => (UNIT.test(text) || (/^[\s\d,–-]+$/.test(text) && UNIT.test(around) && !MONEY.test(around)) ? figure(text) : text);
+const WITH_UNIT = new RegExp(`\\d\\s*${UNIT}`), UNIT_NEXT = new RegExp(`^\\s*${UNIT}`), PRICED = /(?:\p{Sc}|\b[A-Z]{3})\s*$/u;
+export const spec = (text, before = "", after = "") => (WITH_UNIT.test(text) || (/^[\s\d.,–-]+$/.test(text) && UNIT_NEXT.test(after) && !PRICED.test(before)) ? figure(text) : text);
+/** What stands right before and right after a piece of text, inside the element around its own. */
+const beside = (node) => {
+  const box = node.parentElement.parentElement || node.parentElement, r = document.createRange();
+  r.selectNodeContents(box); r.setEndBefore(node); const before = r.toString();
+  r.selectNodeContents(box); r.setStartAfter(node);
+  return [before, r.toString()];
+};
 
 function swapText(node) {
   if (!node.parentElement || node.parentElement.closest(SKIP)) return;
   const was = texts.get(node);
   const orig = was && node.nodeValue === was.shown ? was.orig : node.nodeValue; // the page may have written new text since
-  const next = (dict && translate(orig, dict)) || (/\d,\d{3}/.test(orig) ? spec(orig, node.parentElement.parentElement?.textContent) : orig);
+  const next = (dict && translate(orig, dict)) || (/\d,\d{3}/.test(orig) ? spec(orig, ...beside(node)) : orig);
   texts.set(node, { orig, shown: next });
   // a heading keeps its English words, so a card that opens at "Supercharged GT5" still finds it (src/shopify/pdp.js)
   const el = node.parentElement;

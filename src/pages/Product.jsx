@@ -157,7 +157,7 @@ export default function Product({ handle }) {
 
           <div className="ip-info">
             <div><Icon name="truck" size={20} /><ul><li>{t(isMachine ? "Ships by freight; rate and date confirmed after address review" : "Delivery estimate and rate shown at checkout")}</li><li>{t(SHOP ? SHOP_COPY.returnsPromise : "30-day easy returns")}</li><li>{t("U.S.-based support from laser engineers")}</li></ul></div>
-            {!isMachine && <div><Icon name="check" size={20} /><ul>{bullets.slice(0, 4).map((b) => <li key={b}>{b}</li>)}{product.fit && <li>{t("Fits:")} {product.fit}</li>}</ul></div>}
+            {!isMachine && <div><Icon name="check" size={20} /><ul>{bullets.slice(0, 4).map((b) => <li key={b}>{figure(b)}</li>)}{product.fit && <li>{t("Fits:")} {product.fit}</li>}</ul></div>}
             <div><Icon name="card" size={20} /><ul><li>{t("Financing available at checkout")} — <Link to="/pages/financing">{t("learn more")}</Link></li></ul></div>
           </div>
 
