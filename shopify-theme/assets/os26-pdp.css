@@ -709,7 +709,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-card { flex-direction: column; }
   .os26-hl-top + .os26-hl-list:not(.os26-hl-line) .os26-hl-pic { width: 100%; aspect-ratio: 16 / 10; }
   /* core tiles: two columns, the first and last tile across both */
-  .os26-hl-core { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; gap: 10px; padding-bottom: 0; overflow: visible; }
+  .os26-hl-core { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(220px, auto); gap: 10px; padding-bottom: 0; overflow: visible; }
   .os26-hl-core > li:nth-child(1n) { grid-column: span 1; grid-row: auto; }
   .os26-hl-core > li:nth-child(-n+2) { grid-column: span 2; grid-row: span 2; }
   .os26-hl-core > li:nth-child(2), .os26-hl-core > li:last-child:nth-child(odd) { grid-column: span 2; }
@@ -726,6 +726,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-core > li:nth-child(1) h3 { font-size: 24px; line-height: 32px; }
   .os26-hl-core > li:nth-child(n+2) p { display: none; }
   .os26-hl-core > li:last-child:nth-child(odd):not(:first-child) p { display: block; }
+  .os26-hl-core > li:last-child:nth-child(odd):not(:first-child) { min-height: 292px; } /* it keeps its sentence, so it needs the room: the words lay on the picture's subject */
   .os26-hl-core > li:not(:nth-child(-n+2)):not(:last-child:nth-child(odd)) h3 { display: none; }
   .os26-hl-core > li:not(:nth-child(-n+2)):not(:last-child:nth-child(odd)) .os26-hl-claim { font-size: 18px; line-height: 24px; }
   .os26-hl-line { flex-wrap: nowrap; gap: 8px; }
