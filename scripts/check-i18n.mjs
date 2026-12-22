@@ -22,6 +22,9 @@ sup.REWARDS_FAQ.flat().forEach((k) => keys.add(k));
 // the community page's project titles, shown through t(what)
 sup.OWNERS_MADE.forEach(([, , what]) => keys.add(what));
 sup.WORKSHOP.forEach(([, what]) => keys.add(what));
+// the big quote in "What owners say" is shown translated, on the home page and on the machine pages (reviewSets, HOME_QUOTES)
+const site = await import(pathToFileURL(path.join(root, "src/data/site.js")).href);
+["", ...Object.keys(site.reviewSets)].forEach((k) => site.reviewSet(k).quotes.forEach((x) => keys.add(x.q)));
 // shipping rules shown through t(variable) in the cart and checkout
 const ship = await import(pathToFileURL(path.join(root, "src/data/shipping.js")).href);
 Object.values(ship.SHIP_TEXT).flat().forEach((k) => keys.add(k));
