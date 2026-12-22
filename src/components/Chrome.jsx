@@ -163,7 +163,7 @@ export function Header({ path }) {
                           <span className="mega-series-img"><img src={img(frontImg(list.find((x) => g.to.endsWith(x.handle)) || list[0]), 800)} alt="" style={fitCrop(g.crop)} /></span>
                           <b>{t(g.title)}</b>
                           <em>{t(g.desc)}</em>
-                          <strong>{tf("From {price}", { price: usd(from) })}</strong>
+                          <strong>{tf("From {price}", { price: usd(from).replace(".00", "") })}</strong>
                         </Go>
                         {list.length > 1 && (
                           <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={`/products/${p.handle}`} title={p.name}>{(p.name.match(/\d+/) || [p.name])[0]}</Link>)}</p>
