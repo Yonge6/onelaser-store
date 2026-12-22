@@ -2511,7 +2511,10 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .fx-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .fx-kicker { display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent-ink); }
 .fx-time { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; }
-.fx-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(min-content, 1fr)); gap: 6px; } /* min-content: "Round items" lost its end in an equal sixth */
+.fx-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(min-content, 1fr)); gap: 6px; container: fx-steps / inline-size; } /* min-content: "Round items" lost its end in an equal sixth */
+/* where six names have no room, the bars alone, as on phones (Spanish needs 414px, English 305px) */
+@container fx-steps (max-width: 429px) { .fx-steps:is(:lang(es), :lang(fr), :lang(de)) span { display: none; } }
+@container fx-steps (max-width: 319px) { .fx-steps span { display: none; } }
 .fx-steps button { all: unset; box-sizing: border-box; width: 100%; display: grid; gap: 6px; cursor: pointer; }
 .fx-steps button:disabled { cursor: default; }
 .fx-steps button::before { content: ""; height: 4px; border-radius: 4px; background: rgba(38, 38, 41, 0.1); transition: background .3s; }
