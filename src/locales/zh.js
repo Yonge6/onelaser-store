@@ -3277,4 +3277,5 @@ export default {
   "Place it on screen, then start.": "在屏幕上摆好图案，再启动。",
   "See the bed on your computer, drop the design where you want it, and focus sets itself.": "在电脑上看清工作台，把图案拖到想要的位置，机器自动对焦。",
   "Compare to new:": "新机售价：",
+  "This refurbished one is {n}": "这台翻新机是 {n}",
 };
