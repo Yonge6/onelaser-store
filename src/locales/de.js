@@ -437,7 +437,7 @@ export default {
   "Check the machine when it arrives. If it was damaged in shipping, send photos right away to": "Prüfen Sie die Maschine bei Ankunft. Bei Transportschäden senden Sie bitte sofort Fotos an",
   "Stock photo of this model, not this exact machine": "Beispielfoto des Modells, nicht dieser Maschine",
   "Compare to new:": "Neu:",
-  "Sorry, this machine was just sold.": "Diese Maschine wurde leider gerade verkauft.",
+  "Sorry, this machine is no longer available.": "Diese Maschine ist leider nicht mehr verfügbar.",
   "That didn't go through. Please try again, or call (626) 800-4130.": "Das hat nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie (626) 800-4130 an.",
   "Refurbished machines are final sale: they can't be returned or exchanged.": "Generalüberholte Maschinen sind von Rückgabe und Umtausch ausgeschlossen.",
   "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "Ihre eingeschränkte Garantie ist kürzer als bei einer neuen Maschine. Die genaue Dauer steht auf der Seite der jeweiligen Maschine.",

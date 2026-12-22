@@ -27,7 +27,8 @@ const isGone = async (id, url) => {
 /** Adds the one machine and answers "checkout", "sold" or "retry". There is a single one of each, so a second add is
     refused by the store: when the machine is in this cart already (a double tap, the back button, an answer that got
     lost on the way) the buyer simply goes on to checkout. A refusal can have other reasons too (an address in the cart
-    that is not served), so "sold" is said only when the store itself says the machine is gone. */
+    that is not served), so "sold" (worded so that it is true of a machine taken down, too) is
+    answered only when the store itself says the machine is gone. */
 export async function buy(id, url) {
   let refused = false;
   try {
@@ -41,7 +42,7 @@ export async function buy(id, url) {
   } catch { return "retry"; }
 }
 
-const SAY = { sold: "Sorry, this machine was just sold.", retry: "That didn't go through. Please try again, or call (626) 800-4130." };
+const SAY = { sold: "Sorry, this machine is no longer available.", retry: "That didn't go through. Please try again, or call (626) 800-4130." };
 
 export function refurbPages(leave = (url) => window.location.assign(url)) {
   const page = document.querySelector(".rf");

@@ -21,7 +21,8 @@
     assign rf_rma_ok = true
   endif
   for x in rf_parts
-    if x == ''
+    assign x_bare = x | strip
+    if x_bare == ''
       assign rf_rma_ok = false
     endif
   endfor

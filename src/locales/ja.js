@@ -437,7 +437,7 @@ export default {
   "Check the machine when it arrives. If it was damaged in shipping, send photos right away to": "到着時に機械をご確認ください。輸送中の破損があれば、すぐに写真をお送りください：",
   "Stock photo of this model, not this exact machine": "同型モデルの参考写真（この実機ではありません）",
   "Compare to new:": "新品価格：",
-  "Sorry, this machine was just sold.": "申し訳ありません。この機械はたった今売れました。",
+  "Sorry, this machine is no longer available.": "申し訳ありません。この機械は現在ご購入いただけません。",
   "That didn't go through. Please try again, or call (626) 800-4130.": "処理できませんでした。もう一度お試しいただくか、(626) 800-4130 までお電話ください。",
   "Refurbished machines are final sale: they can't be returned or exchanged.": "整備済み製品は返品・交換できません。",
   "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "限定保証の期間は新品より短くなります。正確な期間は各製品のページをご覧ください。",

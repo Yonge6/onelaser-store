@@ -75,8 +75,6 @@
     {%- if os26_todo == blank -%}{%- assign os26_refurb = 'open' -%}{%- break -%}{%- endif -%}
   {%- endif -%}
 {%- endfor -%}
-{%- comment -%} Only the first 50 were looked at; with more than that the list page (it reads 250) decides {%- endcomment -%}
-{%- if os26_refurb == 'none' and collections['refurbished'].all_products_count > 50 -%}{%- assign os26_refurb = 'open' -%}{%- endif -%}
 {%- if os26_refurb == 'none' and theme.role != 'main' -%}{%- assign os26_refurb = 'sample' -%}{%- endif -%}
 {%- if os26_refurb == 'none' -%}<style>#os26-header a[href*="/collections/refurbished"],.mobile-nav a[href*="/collections/refurbished"]{display:none!important}</style>{%- endif -%}
 <script>

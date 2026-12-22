@@ -435,7 +435,7 @@ export default {
   "Check the machine when it arrives. If it was damaged in shipping, send photos right away to": "收到后请检查机器。如有运输损坏，请立即把照片发到",
   "Stock photo of this model, not this exact machine": "同型号示意图，不是这台实拍",
   "Compare to new:": "新机售价：",
-  "Sorry, this machine was just sold.": "抱歉，这台机器刚刚售出。",
+  "Sorry, this machine is no longer available.": "抱歉，这台机器已不可购买。",
   "That didn't go through. Please try again, or call (626) 800-4130.": "没有成功。请再试一次，或致电 (626) 800-4130。",
   "Refurbished machines are final sale: they can't be returned or exchanged.": "翻新机售出后不退不换。",
   "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "翻新机的有限质保比新机短，具体天数写在每台机器的页面上。",

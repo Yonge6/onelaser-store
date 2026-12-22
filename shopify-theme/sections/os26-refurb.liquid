@@ -12,8 +12,8 @@
 {%- assign rf_n = 0 -%}
 {%- capture rf_rows -%}
   {%- if collection.handle == 'refurbished' -%}
-    {%- paginate collection.products by 250 -%}
-    {%- for p in collection.products -%}
+    {%- comment -%} the same 50 the menu link looks at (snippets/os26-data.liquid) {%- endcomment -%}
+    {%- for p in collection.products limit: 50 -%}
       {%- unless p.available -%}{%- continue -%}{%- endunless -%}
       {%- capture rf_todo -%}{%- render 'os26-refurb-check', p: p -%}{%- endcapture -%}
       {%- if rf_todo != blank -%}{%- continue -%}{%- endif -%}
@@ -39,7 +39,6 @@
         </div>
       </li>
     {%- endfor -%}
-    {%- endpaginate -%}
   {%- endif -%}
   {%- if rf_n == 0 and rf_draft -%}
     {%- for block in section.blocks -%}
