@@ -58,6 +58,12 @@ export function setLang(code) {
 /** Calls fn after every change of language (the old theme's pages translate their own text: shopify/pagetext.js). */
 export const onLang = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 export const useLang = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), getLang);
+/** "1,200 mm/s" reads as 1.2 in German, Spanish and French, and "1.200" beside "0.07 mm" is no clearer: figures are written
+    2000 and 30 000 there (a space that does not break). Prices keep the store's own way of writing ($8,399; 3.500 $). */
+export const figure = (s, code = lang) => (!/^(de|es|fr)$/.test(code) || typeof s !== "string" ? s
+  : s.replace(/(?<![\d.,]|[$€£¥]\s?|\b[A-Z]{3}\s)\d{1,3}(?:,\d{3})+(?!\d|[.,]\d|\s?(?:[$€£¥]|(?!DPI|RPM)[A-Z]{3}\b))/g, (n) => plain(n.replace(/,/g, ""))));
+const plain = (digits) => (digits.length < 5 ? digits : digits.replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
+
 /** Translate an interface string. Non-strings and unknown strings pass through unchanged. */
 export const missing = new Set(); // strings asked for but not in the current dictionary (dev aid: window.__i18nMissing)
 if (typeof window !== "undefined") window.__i18nMissing = missing;
@@ -65,16 +71,16 @@ export const t = (s) => {
   if (lang === "en" || typeof s !== "string") return s;
   const hit = DICT[lang]?.[s];
   if (hit == null) missing.add(s);
-  return hit ?? s;
+  return figure(hit ?? s);
 };
 
 /** Translate a sentence with {name} slots, so word order can differ per language: tf("Total over {n} months", { n: 24 }). */
-export const tf = (s, vars = {}) => Object.entries(vars).reduce((out, [k, v]) => out.split(`{${k}}`).join(v), t(s));
+export const tf = (s, vars = {}) => figure(Object.entries(vars).reduce((out, [k, v]) => out.split(`{${k}}`).join(v), t(s))); // the whole sentence: in "${min}" the $ stands outside the slot
 
 /** Like tf, but slots may be elements (links, bold prices): tx("See the {policy} for conditions.", { policy: <a …/> }).
     Returns an array of children, so each language places the slot where its grammar needs it. */
 export const tx = (s, vars = {}) => t(s).split(/(\{\w+\})/).filter((part) => part !== "").map((part) => { const m = /^\{(\w+)\}$/.exec(part); return m && m[1] in vars ? vars[m[1]] : part; });
 
-/** BCP 47 tag of the page language, for dates and numbers: 30,000 in English, 30.000 in German, 30 000 in French. */
+/** BCP 47 tag of the page language, for dates. Figures are written by figure() above. */
 const TAGS = { en: "en-US", zh: "zh-CN", ja: "ja-JP", es: "es-ES", fr: "fr-FR", de: "de-DE" };
 export const localeTag = () => TAGS[lang] || "en-US";

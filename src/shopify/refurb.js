@@ -1,9 +1,7 @@
 /* Refurbished machines (sections/os26-refurb.liquid, os26-refurb-item.liquid): the pages are the theme's; this file
    takes "Buy now" straight to checkout and puts the fixed words (data-t) into the visitor's language. */
-import { getLang, onLang, t, tf } from "../i18n.js";
+import { figure, onLang, t, tf } from "../i18n.js";
 
-/* "1,200 mm/s" reads as 1.2 in German, Spanish and French: their figures go without the comma. Prices keep it ($8,399). */
-export const figure = (s, code = getLang()) => (/^(de|es|fr)$/.test(code) ? s.replace(/(^|[^$\d.,])(\d{1,3}),(\d{3})(?![\d,])/g, "$1$2$3") : s);
 const FIGURES = ".rf-specs dd:not([data-t]), .rf-specs summary span:not([data-t]), .rf-points span:not([data-t])"; // not in the word list
 
 const JSON_HEAD = { Accept: "application/json" }, WAIT = 15000;

@@ -1,4 +1,4 @@
-import { getLang, onLang } from "../i18n.js";
+import { figure, getLang, onLang } from "../i18n.js";
 import { loadPageDict } from "./lang.js";
 
 /* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
@@ -70,7 +70,7 @@ export function translate(text, words) {
   if (!hit) return null;
   const lead = text.match(/^\s*/)[0];
   const trail = text.match(/\s*$/)[0];
-  return lead + hit.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? "") + trail;
+  return lead + figure(hit.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? "")) + trail;
 }
 
 function swapText(node) {
