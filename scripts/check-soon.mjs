@@ -10,34 +10,59 @@ import { Liquid } from "liquidjs";
 const out = join(tmpdir(), `os26-soon-${process.pid}.mjs`), fails = [], read = (f) => readFileSync(f, "utf8");
 await build({ stdin: { contents: `
   import { createElement } from "react"; import { renderToStaticMarkup } from "react-dom/server"; import { AddButton } from "./src/components/ui.jsx";
-  export { COMING_SOON } from "./src/data/site.js"; import { CartProvider } from "./src/cart.jsx"; export { normalize, reply } from "./src/components/Assistant.jsx"; export { SPECS } from "./src/data/compare.js"; export { COMPARE_EXTRA } from "./src/data/site.js"; export { quickAnswers } from "./src/components/answers.js";
+  export { COMING_SOON } from "./src/data/site.js"; import { CartProvider } from "./src/cart.jsx";
   export const button = (product, option) => renderToStaticMarkup(createElement(CartProvider, null, createElement(AddButton, { product, option })));`, resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", jsx: "automatic", outfile: out, logLevel: "error", define: { "import.meta.env": "{}" }, banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
 try {
-  const { COMING_SOON, COMPARE_EXTRA, SPECS, button, normalize, quickAnswers, reply } = await import(pathToFileURL(out));
+  const { COMING_SOON, button } = await import(pathToFileURL(out));
   const v = (id) => ({ id, title: `${id}W`, price: 5999, compareAt: null, available: true });
-  const product = (handle, n) => ({ handle, name: "XRF™ Gen2", kind: "machine", series: "xrf", images: [], specs: SPECS[handle] || {}, price: 5999, priceVaries: n > 1, available: true, variants: [v("38"), v("70")].slice(0, n) });
+  const product = (handle, n) => ({ handle, name: "XRF™ Gen2", kind: "machine", series: "xrf", images: [], specs: {}, price: 5999, priceVaries: n > 1, available: true, variants: [v("38"), v("70")].slice(0, n) });
   const engine = new Liquid(), snippet = engine.parse(read("shopify-theme/snippets/os26-soon.liquid").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, ""));
   const soon = async (handle) => (await engine.render(snippet, { p: { handle } })).trim();
   for (const h of COMING_SOON) {
     for (const [p, o] of [[product(h, 2)], [product(h, 1)], [product(h, 2), v("70")]]) { const b = button(p, o); if (!/^<span[^>]*><button[^>]* disabled=""[^>]*>Coming soon<\/button><\/span>$/.test(b)) fails.push(`${h}: a card's button must read "Coming soon" and be off: ${b}`); }
     if (await soon(h) !== "soon") fails.push(`${h}: snippets/os26-soon.liquid does not know it; run npm run theme`);
-    // as the page asks it (normalize), and as gpt-review did (12-22: a lease was offered, "return my order" got the price)
-    const ask = (q) => { const a = reply(normalize(q), product(h, 2)) || {}; return [JSON.stringify(a), a]; };
-    for (const q of ["how much is it", "How much is the XRF Gen2?", "How much is the 70W?", "can I buy it now", "Can I order it?", "when does it ship", "When will it be available?", "monthly payments", "Can I pay monthly?", "Can I lease it?", "Do you offer financing?", "Can I get a loan for this?", "is it on sale?", "add to cart", "多少钱", "可以分期吗", "现在能下单吗", "什么时候开售", "いつ発売", "¿Puedo comprar?", "Kann ich kaufen?"]) {
-      const [a] = ask(q);
-      if (!a.includes("can't be ordered yet") || /installment|loans?\b|lease|on sale today|by freight/i.test(a)) fails.push(`${h}: the assistant answers "${q}" as if it were for sale: ${a.slice(0, 200)}`);
-    }
-    for (const [q, want] of [["Can I return my order?", /30-day/], ["What is the warranty?", /warrant/i], ["Where is my order?", /order/i], ["Can I cancel my order?", /cancel/i], ["How much is the rotary?", /rotary/i], ["How much is shipping?", /freight/i], ["How much is the Cobra 10?", /Cobra/]]) {
-      const [a] = ask(q);
-      if (a.includes("can't be ordered yet") || !want.test(a)) fails.push(`${h}: the assistant answers "${q}" with the machine's price or not at all: ${a.slice(0, 200)}`);
-    }
-    for (const chip of ask("how much is it")[1].next || []) if (chip === "Key specs" && !/"specs":\[\[/.test(ask(chip)[0])) fails.push(`${h}: the assistant offers "Key specs" and has none`);
-    if (!COMPARE_EXTRA[h] || !SPECS[h]) fails.push(`${h}: needs its short name (COMPARE_EXTRA) and its spec table (SPECS)`);
-    if (quickAnswers(product(h, 2)).some(([x]) => /monthly/i.test(x))) fails.push(`${h}: answers.js offers monthly payments`);
   }
   for (const h of ["onelaser-xrf-desktop-laser-machine", "gen2", ""]) { if (await soon(h) !== "") fails.push(`snippets/os26-soon.liquid takes "${h}" for a machine not for sale yet`); }
   if (/disabled=""|Coming soon/.test(button(product("onelaser-xrf-desktop-laser-machine", 2)))) fails.push("a machine that is for sale lost its Add button");
 } finally { rmSync(out, { force: true }); }
+
+/* The assistant, in the store: the machine comes from the store's own data (mergeLive), two powers at two prices, with a crossed-out
+   price, so nothing here is kinder than the real page (gpt-review 12-22: a lease was offered, "70W" got the 38W price, 1-year warranty). */
+const bundled = await build({ stdin: { contents: 'export { normalize, reply } from "./src/components/Assistant.jsx"; export { quickAnswers } from "./src/components/answers.js"; export { byHandle } from "./src/lib.js"; export { COMING_SOON } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "error", define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" }, banner: { js: `import { createRequire } from "node:module"; const require = createRequire(${JSON.stringify(join(process.cwd(), "package.json"))});` } });
+{
+  const GEN2 = "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", live = {};
+  for (const p of JSON.parse(read("src/data/catalog.json")).products) live[p.handle] = { t: p.title, k: p.kind, a: true, v: p.variants.map((x) => [x.id, x.title || "Default Title", x.price * 100, (x.compareAt || 0) * 100, true]) };
+  live[GEN2] = { t: "OneLaser XRF Gen2 – 38W/70W RF Desktop Laser Engraver/Cutter", k: "machine", a: true, v: [["1", "38W", 599900, 699900, true], ["2", "70W", 799900, 899900, true]] };
+  const store = { getItem: () => null, setItem() {}, removeItem() {} }, el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}, setAttribute() {}, append() {}, addEventListener() {} });
+  globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {}, live }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
+  for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
+  globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
+  const { COMING_SOON, byHandle, normalize, quickAnswers, reply } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`);
+  const gen2 = byHandle[GEN2], cobra = Object.values(byHandle).find((p) => p.kind === "machine" && /Cobra.*10/.test(p.name));
+  if (COMING_SOON.includes(GEN2)) {
+    const ask = (q, on = gen2) => { const a = reply(normalize(q), on) || {}; return [JSON.stringify(a), a]; };
+    const SOLD = /installment|loans?\b|lease|on sale|savings|by freight/i, NOT = "can't be ordered yet";
+    for (const q of ["how much is it", "How much is the XRF Gen2?", "can I buy it now", "Can I order it?", "Can I place an order for the XRF Gen2?", "How do I place an order?", "when does it ship", "When will it be available?", "monthly payments", "Can I pay monthly?", "Can I lease it?", "Is XRF Gen2 eligible for ClickLease?", "Do you take Affirm?", "Can I use Klarna?", "Do you offer financing?", "Can I get a loan for this?", "is it on sale?", "Do you have any discounts?", "any deals?", "Any promotions?", "Is there a coupon?", "Black Friday price?", "add to cart", "多少钱", "可以分期吗", "现在能下单吗", "什么时候开售", "什么时候发货", "いつ発売", "¿Puedo comprar?", "Kann ich kaufen?"]) {
+      const [a] = ask(q);
+      if (!a.includes(NOT) || SOLD.test(a)) fails.push(`the assistant answers "${q}" as if XRF Gen2 were for sale: ${a.slice(0, 220)}`);
+    }
+    for (const [q, want] of [["Can I return my order?", /30 days/], ["What is the warranty?", /3-year mechanical/], ["Where is my order?", /order/i], ["I already ordered one, when does it ship?", /./], ["Can I cancel my order?", /cancel/i], ["How much is the rotary?", /rotary/i], ["How much is shipping?", /freight/i], ["How much is the Cobra 10?", /Cobra/], ["When can I talk to a person?", /call/i], ["什么时候能联系人工客服？", /call/i], ["Can I contact support before I buy?", /support/i]]) {
+      const [a] = ask(q);
+      if (a.includes(NOT) || !want.test(a)) fails.push(`the assistant answers "${q}" with XRF Gen2's price or not at all: ${a.slice(0, 220)}`);
+    }
+    for (const [q, has, not] of [["How much is the 70W?", "7,999", "5,999"], ["How much is the 38W?", "5,999", "7,999"], ["How much is it?", "5,999", "7,999"]]) { const text = JSON.stringify(ask(q)[1].text); if (!text.includes(has) || text.includes(not)) fails.push(`the assistant answers "${q}" with ${text}, expected $${has}`); }
+    if (!/"specs":\[\[/.test(ask("Key specs")[0])) fails.push('the assistant has no "Key specs" for XRF Gen2');
+    for (const on of [cobra, null]) { const [a, r] = ask("How much is the XRF Gen2?", on); if (!a.includes(NOT)) fails.push(`"How much is the XRF Gen2?" asked elsewhere: ${a.slice(0, 200)}`); if ((r.next || []).includes("Key specs")) fails.push('"Key specs" after an answer about XRF Gen2 on another page shows that page\'s machine'); }
+    const quick = JSON.stringify(quickAnswers(gen2));
+    if (/monthly/i.test(quick)) fails.push("answers.js offers monthly payments for XRF Gen2");
+    if (!/3 years on mechanical/.test(quick) || /1 year on mechanical/.test(quick)) fails.push(`answers.js gives XRF Gen2 another warranty than its page (3/2/1 years): ${quick.slice(0, 300)}`);
+  }
+}
+
+/* Whatever template a link asks for (?view=os26-accessory), the forms that sell are off (gpt-review 12-22: that page still had one, scripts off). */
+const supply = read("shopify-theme/sections/os26-supply.liquid"), data = read("shopify-theme/snippets/os26-data.liquid");
+if (!/elsif op_soon != blank -%\}\s*<div class="su-form"><button type="button" class="buy" disabled>Coming soon<\/button><\/div>\s*\{%- else -%\}\s*\{%- form 'product'/.test(supply) || !/capture op_soon -%\}\{%- render 'os26-soon', p: product/.test(supply)) fails.push("sections/os26-supply.liquid: no form for a machine not for sale yet");
+if (!/render 'os26-soon', p: product[\s\S]{0,120}\n<style>form\[action\*="\/cart\/add"\], \.shopify-payment-button \{ display: none !important; \}<\/style>/.test(data)) fails.push("snippets/os26-data.liquid: every page of a machine not for sale yet must hide the forms that sell");
 
 /* The theme's product page: every kind of block that sells, finances or ships is passed over; a new kind must be sorted here. */
 const page = read("theme-patches/main-product.liquid"), loop = page.slice(page.indexOf("for block in section.blocks -%}\n            {%- if os26_soon"));

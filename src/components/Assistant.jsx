@@ -562,25 +562,39 @@ const letters = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
 /* A machine that is not for sale yet (COMING_SOON): whoever asks its price, how to pay, buy or when it comes hears the price and
    that it cannot be ordered yet; no ship date, no payment plan. Asked before every other rule, so none of them offers a lease.
    Not for a question about an order that exists, returns, warranty, freight rates, a part, or another machine. */
-const SELLS = /\b(?:buy|buying|purchase|order|pre-?order|in stock|available|availability|release[sd]?|launch(?:es|ed)?|checkout|cart|sale|deal|discount|coming)\b|\bwhen\b.{0,40}\b(?:ship|deliver|out|get)|买|购|下单|订购|预订|开售|上市|发售|什么时候|comprar|cuándo|acheter|quand|kaufen|wann|買|購入|発売|いつ/;
-const PAYS = /\b(?:leas(?:e|ing)|loans?|afford|credit|pay|paying|down payment)\b/;
-const PLACED = /\b(?:my|our|an?|existing|previous|past) (?:existing |previous |past |recent )?(?:order|package|shipment|purchase)\b(?! (?:button|now))|\border (?:status|number|history)\b|\btrack|订单|注文(?:状況|番号|した)|mi pedido|ma commande|meine bestellung/;
-const soonReply = (p) => ({ text: [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) }), "It's coming soon and can't be ordered yet."],
-  links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"], next: ["Key specs", "Talk to a person"] });
-function soonAsked(s, product) {
-  if (!(PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s) || PAYS.test(s))) return null;
-  if ([TERMS, RETURNS, CANCEL, PLACED, OWED, SAMPLE, VISIT, NOT_OURS, SOFT, OTHER_PART, /warrant|guarant|refurb/].some((re) => re.test(s)) || SHIP_COST(s) || COMPARES(s)) return null;
-  const said = s.replace(NO_SPARE, " ");
-  if (PARTS.some(([re]) => re.test(said))) return null;
+const SELLS = /\b(?:buy|buying|purchase|order|ordering|pre-?order|in stock|available|availability|release[sd]?|launch(?:es|ed)?|checkout|cart|sales?|deals?|discounts?|offers?|promos?|promotions?|coupons?|coming)\b|\bwhen\b.{0,40}\b(?:ship|deliver|out|get)|买|购|下单|订购|预订|开售|上市|发售|(?:什么时候|几时|何时).{0,12}(?:卖|发货|出货|到货|有货)|comprar|cuándo.{0,40}(?:venta|disponible|lanz|env[ií]|lleg)|achet|quand.{0,40}(?:vente|disponib|sort|livr|expéd)|kauf|wann.{0,40}(?:verfügbar|erhältlich|erschein|liefer|kommt)|買|購入|発売|いつ.{0,12}(?:出|届|発送|販売)/;
+const PAYS = /\b(?:leas(?:e|es|ing)|clickleas\w*|affirm|klarna|shop pay|loans?|afford|credit|pay|paying|down payment)\b/;
+/* An order that exists ("where is my order", "I ordered one"), not one about to be placed ("can I place an order"). */
+const PLACED = /\b(?:my|our|existing|previous|past) (?:existing |previous |past |recent )?(?:order|package|shipment|purchase)\b(?! (?:button|now))|\border (?:status|number|history)\b|\bstatus of\b|\btrack|\b(?:i|we)(?:'ve| have)?(?: already| just)? (?:ordered|bought|purchased|placed)\b|订单|注文(?:状況|番号|した)|mi pedido|ma commande|meine bestellung/;
+/* "When can I reach a human?" is for our team, whatever else is in it. */
+const PEOPLE = /\b(?:human|agents?|reps?|representatives?|customer (?:service|support)|support team|sales team|contact|(?:talk|speak|chat) (?:to|with)|call (?:you|us|me)|phone number)\b|人工|客服|真人|联系/;
+/* What an answer that sells sounds like. Whatever way the question was put, it is never given for a machine not for sale yet. */
+const OFFERS = /installment|\bloans?\b|leas(?:e|ing)|affirm|(?<!final )\bsale\b|\bsavings?\b|you save|black friday/i;
+const soonReply = (p, s, product) => {
+  const said = wattsIn(s), v = said.length === 1 ? p.variants.filter((x) => new RegExp(`(?<!\\d)${said[0]} ?W\\b`).test(x.title)) : []; // "How much is the 70W?": that version's price
+  const price = v.length === 1 ? tx("{name} is {price}.", { name: `${short(p)} ${said[0]}W`, price: money(v[0].price) }) : tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) });
+  return { text: [price, "It's coming soon and can't be ordered yet."], options: v.length !== 1 && p.variants.length > 1 ? p.variants.map((x) => [x.title, x.price, x.compareAt]) : null,
+    links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"],
+    next: [...(p.handle === product?.handle ? ["Key specs"] : []), "Talk to a person"] }; // asked on another page, "Key specs" would show that page's machine
+};
+/** The machine not for sale yet a question is about: the one it names, or the one on the page; null when it is about something else. */
+function soonMachine(s, product) {
+  if ([TERMS, RETURNS, CANCEL, PLACED, OWED, SAMPLE, VISIT, NOT_OURS, SOFT, OTHER_PART, PEOPLE, /warrant|guarant|refurb/].some((re) => re.test(s)) || SHIP_COST(s) || COMPARES(s)) return null;
+  if (PARTS.some(([re]) => re.test(s.replace(NO_SPARE, " ")))) return null;
   const named = machinesIn(s, product).map((x) => x.h || x.page), p = named.length ? named.every((h) => h === named[0]) && (named[0] === product?.handle ? product : byHandle[named[0]]) : product;
   return p && soon(p.handle) ? p : null;
 }
 function usualReply(s, product) {
+  const waits = soonMachine(s, product);
+  if (!waits || PVC.test(s)) return anyReply(s, product);
+  if (PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s) || PAYS.test(s)) return soonReply(waits, s, product);
+  const a = anyReply(s, product);
+  return OFFERS.test(plain(a.text)) ? soonReply(waits, s, product) : a;
+}
+function anyReply(s, product) {
   const line = [tx("Call {phone}", { phone }), `tel:${contact.tel}`];
   if (PVC.test(s)) return { text: PVC_NOTE, src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
   const own1 = product?.series === "vertigo" ? quickAnswers(product)[0][1] : null; // "engraves only": said whenever cutting comes up
-  const waits = soonAsked(s, product);
-  if (waits) return soonReply(waits);
   const asked = GENERAL.find(([q]) => letters(s) === letters(tidy(normalize(q)))); // one of our own suggested questions: its own answer, never a guess
   if (asked && !(finalSale(product) && CARE.test(s))) return { text: own1 && /cut/.test(asked[0]) ? [own1, asked[1]] : asked[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
   if (HELLO.test(s)) return { text: HELLO_NOTE, src: [], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };
