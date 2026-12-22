@@ -1,5 +1,6 @@
 import { CODE, ISO, figure, getLang, onLang, UNIT } from "../i18n.js";
 import { loadPageDict } from "./lang.js";
+import { HEADINGS, joinWords } from "./headwords.js";
 
 /* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
    the theme and its apps, so their words are swapped in the browser, like the rest of the redesign: every piece of
@@ -91,12 +92,15 @@ const beside = (node) => {
   return [before, r.toString()];
 };
 
+/** Is this text looked after here? */
+export const isSwapped = (node) => texts.has(node);
 function swapText(node) {
   if (!node.parentElement || node.parentElement.closest(SKIP)) return;
   const was = texts.get(node);
   const orig = was && node.nodeValue === was.shown ? was.orig : node.nodeValue; // the page may have written new text since
   const near = /\d,\d{3}/.test(orig) ? beside(node) : undefined;
-  const next = (dict && translate(orig, dict, near)) || (near ? spec(orig, ...near) : orig);
+  let next = (dict && translate(orig, dict, near)) || (near ? spec(orig, ...near) : orig);
+  if (dict && getLang() === "zh" && node.parentElement.closest(HEADINGS)) next = joinWords(next); // headings keep their words whole
   texts.set(node, { orig, shown: next });
   // a heading keeps its English words, so a card that opens at "Supercharged GT5" still finds it (src/shopify/pdp.js)
   const el = node.parentElement;

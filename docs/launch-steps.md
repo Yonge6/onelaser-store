@@ -37,7 +37,7 @@
 
 上线前预览：`/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube?preview_theme_id=194680389666`。Gen2 商品 2026-12-11 起是"不公开列出"（Unlisted）：搜索、分类、站点地图里没有，网页带 noindex，但知道地址的人能打开。
 
-**2026-12-22 起草稿里不能买，按钮写 Coming soon（用户要求）。** 决定开售时先做：从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，重新生成并上传草稿。开售之前，下面两步都不做。正式主题和以前放进购物车的仍能结账，除非在后台把商品设成不能购买（待用户决定）。
+**2026-12-22 起草稿里不能买，按钮写 Coming soon（用户要求）。** 决定开售时先做：从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，重新生成并上传草稿。开售之前，下面两步都不做。2026-12-22 用户同意后，后台也设成了不能购买（正式网站显示 Sold out）。**开售时先在后台恢复：** 38W 和 70W 都改回"缺货时继续销售"；ONELASER HQ USA 仓把 38W 的 1 台从"安全库存"移回"可售"。不恢复的话，去掉 `COMING_SOON` 后页面会显示售罄。
 
 1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）状态从"不公开列出"改成"上架"（Active），并加进 X 系列和激光机分类；模板保持 `product.demo-host-detail`。
 2. 打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格；点购买区的 "See real power" 要跳到计算器，38W 显示 33.4–34.2 W 和 47.3–56.4 W。

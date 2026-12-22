@@ -53,6 +53,8 @@ for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/d
 // a machine's bed on its card, "23.6 × 11.8 in": in Chinese some read 英寸 and some "in" side by side (12-21), so every size is asked for
 const beds = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog.json"), "utf8"));
 for (const p of Array.isArray(beds) ? beds : beds.products) { const a = p.specs?.["Work area"]; if (a && / in\b/.test(a)) keys.add(a.replace(/\s*\(.*?\)/g, "").replace(/\d+\.\d{2,}/g, (n) => String(Math.round(parseFloat(n) * 10) / 10))); }
+// a machine card's first line, "90W Glass CO₂" and "3W / 5W IR optional": English in the middle of Chinese cards (12-22)
+for (const p of Array.isArray(beds) ? beds : beds.products) for (const x of (p.specs?.["Laser source"] || "").split(";")) if (/[a-z]{4}/.test(x)) keys.add(x.trim());
 { // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
   const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
   // a lowercase word, or one that opens the value ("Included", "Under 150W": 12-21 they stayed English); "Up to …" goes through tf

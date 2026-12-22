@@ -485,6 +485,8 @@
                 <div class="os26-soon" {{ block.shopify_attributes }}><button type="button" class="os26-soon-button" disabled>Coming soon</button></div>
                 {%- comment -%} the pre-order app and the add-ons app put their own buttons on the page, form or not {%- endcomment -%}
                 <style>[id^="spb__"], [class*="ewck-s-atc"], .sticky-cart-bar { display: none !important; }</style>
+                {%- comment -%} the store holds it as out of stock until it goes on sale (12-22): "Coming soon" is the only word for that {%- endcomment -%}
+                <style>.product__info-container :is(.price__badge-sold-out, .label-unavailable, .price-item--sold-out) { display: none !important; } .product__info-container input.disabled + label { color: inherit !important; } .product__info-container input.disabled + label .customs-normal-name::after { content: none !important; }</style>
                 {% render 'product-mobile-actions' %}
               {%- endif -%}
               {%- assign os26_sells = '@app,buy_buttons,sticky-add-cart,delivery_estimate,shipping_cost,quantity_selector,quantity_selector_err_qty,Installment-prompt,financing_price,inventory,countdown,checkout_list,group_buying,complementary' | split: ',' -%}

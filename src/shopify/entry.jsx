@@ -47,7 +47,8 @@ import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
 import { alignOldType } from "./oldtype.js";
 import { teamPages } from "./teampages.js";
-import { translateOldPage } from "./pagetext.js";
+import { isSwapped, translateOldPage } from "./pagetext.js";
+import { keepHeadWords } from "./headwords.js";
 import { langReady, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine), "financing" (payment estimate), "book" (the store's own booking
@@ -191,6 +192,7 @@ function start() {
   teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
   if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
+  keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }
 start(); // the page works at once, in English
 refurbPages();

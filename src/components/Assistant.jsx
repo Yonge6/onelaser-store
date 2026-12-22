@@ -950,7 +950,7 @@ export default function Assistant({ product, guides }) {
                     <span><b>{product.name}</b><small>{product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money(product.price)}{product.compareAt > product.price && <s>{money(product.compareAt)}</s>}</small></span>
                     {product.compareAt > product.price && <em>{t("Save")} {money(product.compareAt - product.price)}</em>}
                   </div>
-                  <p>{t("Ask about today's price, monthly payments, specs or what fits it.")}</p>
+                  <p>{t(soon(product.handle) ? "It's coming soon and can't be ordered yet." : "Ask about today's price, monthly payments, specs or what fits it.")}</p>
                 </>
               ) : (
                 <>

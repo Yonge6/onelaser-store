@@ -172,7 +172,7 @@ export function CollectionCard({ product }) {
     <article className={`ccard${quick ? " quick" : ""}`}>
       <Link to={`/products/${product.handle}`} className="ccard-link">
         {product.compareAt && <span className="ccard-tag">{t("Sale")}</span>}
-        {!product.available && <span className="ccard-tag muted">{t("Sold out")}</span>}
+        {!product.available && <span className="ccard-tag muted">{t(soon(product.handle) ? "Coming soon" : "Sold out")}</span>}
         <span className="ccard-media"><img src={img(product.images[0], 700)} alt="" loading="lazy" /></span>
         <span className="ccard-content">
           <span className="ccard-details">
@@ -185,7 +185,7 @@ export function CollectionCard({ product }) {
       {quick && (
         <div className="ccard-buy">
           {!product.available ? (
-            <button type="button" disabled>{t("Sold Out")}</button>
+            <button type="button" disabled>{t(soon(product.handle) ? "Coming soon" : "Sold Out")}</button>
           ) : single ? (
             <button type="button" className={added ? "added" : ""} disabled={busy} onClick={addNow} aria-live="polite">
               <Icon name={added ? "check" : "cart"} size={18} />{busy ? t("Adding…") : t(added ? "Added to cart" : "Add to cart")}

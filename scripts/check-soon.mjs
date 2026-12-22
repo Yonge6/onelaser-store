@@ -24,6 +24,8 @@ try {
   }
   for (const h of ["onelaser-xrf-desktop-laser-machine", "gen2", ""]) { if (await soon(h) !== "") fails.push(`snippets/os26-soon.liquid takes "${h}" for a machine not for sale yet`); }
   if (/disabled=""|Coming soon/.test(button(product("onelaser-xrf-desktop-laser-machine", 2)))) fails.push("a machine that is for sale lost its Add button");
+  /* The store itself marks it as not to be bought since 12-22: the cards still say "Coming soon", never "Sold out". */
+  for (const f of ["src/components/ui.jsx", "src/pages/Collection.jsx"]) for (const l of read(f).split("\n")) if (/!(product|sale)\.available/.test(l) && /"(Sold [Oo]ut|Out of stock)"/.test(l) && !/soon\(product\.handle\) \? (t\()?"Coming soon"/.test(l)) fails.push(`${f}: a machine not for sale yet would be called sold out: ${l.trim().slice(0, 120)}`);
 } finally { rmSync(out, { force: true }); }
 
 /* The assistant, in the store: the machine comes from the store's own data (mergeLive), two powers at two prices, with a crossed-out
@@ -32,7 +34,7 @@ const bundled = await build({ stdin: { contents: 'export { normalize, reply } fr
 {
   const GEN2 = "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", live = {};
   for (const p of JSON.parse(read("src/data/catalog.json")).products) live[p.handle] = { t: p.title, k: p.kind, a: true, v: p.variants.map((x) => [x.id, x.title || "Default Title", x.price * 100, (x.compareAt || 0) * 100, true]) };
-  live[GEN2] = { t: "OneLaser XRF Gen2 – 38W/70W RF Desktop Laser Engraver/Cutter", k: "machine", a: true, v: [["1", "38W", 599900, 699900, true], ["2", "70W", 799900, 899900, true]] };
+  live[GEN2] = { t: "OneLaser XRF Gen2 – 38W/70W RF Desktop Laser Engraver/Cutter", k: "machine", a: false, v: [["1", "38W", 599900, 699900, false], ["2", "70W", 799900, 899900, false]] };
   const store = { getItem: () => null, setItem() {}, removeItem() {} }, el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}, setAttribute() {}, append() {}, addEventListener() {} });
   globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {}, live }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
   for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
@@ -78,5 +80,7 @@ if (!/\{%- if os26_soon == blank -%\}[\s\S]*class="os26-bar"[\s\S]*\{%- endif -%
 if (!/mergeLive\(catalog\.products\)\.map\(known\)/.test(read("src/lib.js"))) fails.push("src/lib.js: a machine only the store knows must get its short name and spec table (known)");
 if (!/custom_liquid contains 'affirm' or block\.settings\.custom_liquid contains 'Financing For As Low As' -%\}\{%- continue/.test(loop)) fails.push("main-product.liquid: a payment plan block must be passed over for a machine not for sale yet");
 if (!/async function add\([^)]*\) \{\n  if \(isBooked[^\n]*\n  if \(soon\(handle\)\) return false;/.test(read("src/shopify/cart.js"))) fails.push("src/shopify/cart.js: add() must refuse a machine of COMING_SOON before anything is sent");
+if (!/\.price__badge-sold-out, \.label-unavailable, \.price-item--sold-out\) \{ display: none !important; \}/.test(loop)) fails.push('main-product.liquid: "Sold out" shows beside "Coming soon"');
+if (!/t\(soon\(product\.handle\) \? "It's coming soon and can't be ordered yet\."/.test(read("src/components/Assistant.jsx"))) fails.push("Assistant.jsx: its greeting offers monthly payments for a machine not for sale yet");
 if (fails.length) { console.error(`soon: ${fails.length} problem(s)\n- ${fails.join("\n- ")}`); process.exit(1); }
 console.log("soon: machines not for sale yet cannot be bought anywhere, and say so");
