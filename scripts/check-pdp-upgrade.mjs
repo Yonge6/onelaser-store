@@ -53,6 +53,15 @@ try {
   draft("the picture switched on again", H7, (d) => { older(d); delete d.sections[SPARE].disabled; }, /switched on again/, true);
   draft("the picture changed", H7, (d) => { older(d); d.sections[SPARE].settings = { ...d.sections[SPARE].settings, title: "New" }; }, /the team changed one_grid_video_images_prA8hE/, true);
   draft("a new section of the team's in its place", H7, (d) => { older(d); without(d, SPARE); d.sections.new_1 = { type: "custom-html", settings: {} }; d.order.push("new_1"); }, /none of SPARE is left/, true);
+  // the XRF Gen2 page from before its bar of machines and its delivery card, and what the team may have set there (gpt-review 12-22, blocked)
+  const G2 = "product.demo-host-detail.json", BAR = "product_list_nav_os26", POSTER = "one_grid_video_images_rypbe6";
+  const unbar = (d) => { without(d, BAR); d.sections[POSTER] = JSON.parse(readFileSync("theme-patches/before/xrf-gen2-poster.section.json", "utf8")); d.order.push(POSTER); };
+  draft("XRF Gen2 before the bar and the delivery card", G2, (d) => { unbar(d); const m = d.sections.main; for (const k of ["delivery_estimate", "shipping_cost"]) { delete m.blocks[k]; m.block_order = m.block_order.filter((x) => x !== k); } }, null, false, true);
+  draft("the bar of machines taken out", G2, (d) => without(d, BAR), /product_list_nav_os26 edited/);
+  draft("the poster switched on again", G2, (d) => { unbar(d); delete d.sections[POSTER].disabled; }, /one_grid_video_images_rypbe6 or switched it on again/);
+  draft("another freight set by the team", G2, (d) => { d.sections.main.blocks.shipping_cost.settings.rate_usd = 499; }, /the freight on the page is 499/);
+  draft("the delivery card under another name", G2, (d) => { const m = d.sections.main; m.blocks.delivery_x1 = m.blocks.delivery_estimate; delete m.blocks.delivery_estimate; m.block_order = m.block_order.map((k) => (k === "delivery_estimate" ? "delivery_x1" : k)); }, null, false, true);
+  if (!fails.length) { const m = parse(readFileSync(join(tmp, `out${n}`, G2), "utf8")).sections.main; if (Object.values(m.blocks).filter((b) => b.type === "delivery_estimate").length !== 1) fails.push("the delivery card under another name: the page came out with two of them"); }
 } finally { rmSync(tmp, { recursive: true, force: true }); }
 if (!existsSync("theme-patches/known.json")) fails.push("theme-patches/known.json is missing");
 if (fails.length) { console.error(`machine page generator:\n  - ${fails.join("\n  - ")}`); process.exit(1); }

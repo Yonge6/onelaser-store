@@ -616,6 +616,11 @@ def follow(data, plan, sample):
         sections.pop(plan["faq_from"])
     if plan.get("faq"):
         sections[FAQS.KEY] = FAQS.section(plan["faq"], faq_look())
+    # a switched-off section that makes room for ours goes only as we know it: still off, not a word changed (gpt-review 12-22, blocked)
+    for key, kept in plan.get("room", {}).items():
+        if key in sections and sections[key] != load(HERE + "/../theme-patches/before/" + kept):
+            raise SystemExit("%s: the team changed %s or switched it on again; it makes room for our sections: look before dropping it" % (plan["name"], key))
+        sections.pop(key, None)
     for key in plan.get("drop", []) + ["os26_highlights", "os26_more"] + [k for k in sections if sections[k]["type"] == "sticky-anchor-features"]:
         sections.pop(key, None)
     # what the older pages did not have: the page menu, the spec list, the three promises, a second block of videos
@@ -711,12 +716,16 @@ def follow(data, plan, sample):
             if b["type"] == "activities_top":  # the long list said the same, further down; it stays in the template
                 b["disabled"] = True
     if plan.get("delivery") is not None:  # when it ships and what freight costs; the cost box (src/shopify/pdp.js) needs both
+        # told by its type, whatever its name: the page may hold each only once. One that is there is the team's to set (gpt-review 12-22, blocked)
         for kind in ("shipping_cost", "delivery_estimate"):
-            block = main["blocks"].setdefault(kind, copy(sample["sections"]["main"]["blocks"][kind]))
-            if kind == "shipping_cost":
-                block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
-            if kind not in main["block_order"]:
-                if kind == "delivery_estimate":
+            there = [b for b in main["blocks"].values() if b["type"] == kind]
+            if kind == "shipping_cost" and there and (there[0]["settings"].get("rate_mode"), there[0]["settings"].get("rate_usd")) != ("fixed", plan["delivery"]):
+                raise SystemExit("%s: the freight on the page is %s, the plan says %s. Check the store's rate, then correct delivery= in scripts/pdp-plans.py" % (plan["name"], there[0]["settings"].get("rate_usd"), plan["delivery"]))
+            if not there:
+                block = main["blocks"][kind] = copy(sample["sections"]["main"]["blocks"][kind])
+                if kind == "shipping_cost":
+                    block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
+                else:
                     block["settings"]["preorder_date"] = ""  # the sample's date is another machine's: blank reads "to be confirmed"
                 main["block_order"].insert(main["block_order"].index("price") + 1, kind)
     ship_words(main)
@@ -784,6 +793,8 @@ elif __name__ == "__main__":
             continue
         # the cards and the videos are rebuilt from the plans above: whatever the team typed into them in the theme editor would be lost
         theirs = parts(data, plan)
+        if any(k in data["sections"] for k in plan.get("room", {})) and "product_list_nav_os26" not in data["sections"]:
+            theirs.pop("product_list_nav_os26", None)  # a draft from before the bar of machines: what it replaces is still there
         if plan.get("faq") and FAQS.KEY not in data["sections"]:
             # only a template from before the question list (it still has an EARLIER wording) may come without one
             if not older and "os26_highlights" in data["sections"]:

@@ -137,7 +137,7 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-22 `product.demo-host-detail.json` (XRF Gen2), after the Hydra Gen2 page (the user: "以 Hydra 为蓝本来做"): the
   delivery card and the freight ($399, the store's own rate for both powers), and with them the cost box; the bar of the
   series' machines at the top; XRF owners' reviews only. The section `one_grid_video_images_rypbe6` (the poster the user had
-  taken off on 12-11) left the template to make room for the bar; it is in the git history and in `theme-patches/before`.
+  taken off on 12-11) left the template to make room for the bar; its copy is `theme-patches/before/xrf-gen2-poster.section.json`.
   Kept although the Hydra page has them otherwise, because the user chose them: the FOX film large above the videos, the
   team's speed picture on the first tile. The film of the machine taken apart stands under the core tiles
   (`os26_highlights`, settings `film*`).

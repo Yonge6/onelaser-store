@@ -242,7 +242,7 @@ def xrf(two):
         off=off,
         **(dict(delivery=399,  # the store's own rate for both powers, read at checkout 12-22 (delivery profile "XRF $399")
                 series=[("xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "XRF Gen2"), ("onelaser-xrf-desktop-laser-machine", "XRF Gen1"), ("onelaser-xt-desktop-laser-machine", "XT")],
-                drop=["one_grid_video_images_rypbe6"],  # taken off by the user 12-11; makes room for the bar of machines
+                room={"one_grid_video_images_rypbe6": "xrf-gen2-poster.section.json"},  # taken off by the user 12-11; makes room for the bar of machines; its copy is in theme-patches/before
                 film=dict(film=CLIP + "c/o/v/d18b3b48ca7e488eb37330087bc2b48a.mp4", film_still="os26-xrf-gen2-apart.webp", film_title="See what's inside.", film_text="XRF Gen2, taken apart piece by piece.",
                           film_parts="Safety lid | The laser stops when you open it\nLaser head | Autofocus sets the height\nAll-steel axes | Up to 1,200 mm/s\nHoneycomb table | A true 24 × 12 in work area")) if two else {}),
         flow=(["product_list_nav_os26"] if two else []) + ["main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
