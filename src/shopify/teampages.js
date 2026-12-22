@@ -1,16 +1,18 @@
 import { OLD_PAGE } from "./shop.js";
 
 /* Two gaps of the team's own pages (/pages/education, /pages/sample-testing…) closed in the browser, since their
-   sections stay the team's: a button without an address ("Request a Quotation") goes to the form on the same page, as
-   the Trade-Up page's own buttons do, and a page whose title is no heading gets one for screen readers and search. */
+   sections stay the team's: the buttons named here, which have no address ("Request a Quotation"), go to the form on the
+   same page, as the Trade-Up page's own buttons do (any other link without an address keeps doing what it does), and a page whose title is no heading gets one for screen readers and search. */
 const FORM = ".globo-formbuilder, .globo-app-extension, .pipedriveWebForms";
+const TO_FORM = { "/pages/education": ["a.footnone-btns-text", "a.buttons_links"] };
 export function teamPages() {
   if (!OLD_PAGE() || !/^\/pages\//.test(window.location.pathname)) return;
   const main = document.querySelector("#MainContent");
   if (!main) return;
-  main.addEventListener("click", (e) => {
-    const a = e.target?.closest?.("a[href]");
-    if (e.defaultPrevented || !a || !["", "#"].includes(a.getAttribute("href")) || a.closest(FORM) || a.matches("[role=button], [data-toggle], .slick-arrow")) return;
+  const buttons = TO_FORM[window.location.pathname.replace(/\/$/, "")];
+  if (buttons) main.addEventListener("click", (e) => {
+    const a = e.target?.closest?.(buttons.join());
+    if (e.defaultPrevented || !a || !["", "#"].includes(a.getAttribute("href") || "")) return; // the team gave it an address since: that one counts
     const form = [...main.querySelectorAll(FORM)].find((f) => f.getBoundingClientRect().height > 100);
     if (!form) return;
     e.preventDefault();

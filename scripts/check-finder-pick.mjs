@@ -28,6 +28,7 @@ const mats = [["wood"], ["wood", "photo"], ["drinkware"], ["wood", "coated", "st
 for (const size of opts("size")) for (const work of opts("work")) for (const shop of opts("shop")) for (const vent of opts("vent")) for (const material of mats) for (const round of opts("round")) {
   const a = { size, work, shop, vent, material, round };
   for (const key of Object.keys(M)) {
+    if (work !== "engrave" && key !== "vertigo") for (const n of pickFor(a, key, null).notes) if (/VertiGo/.test(n)) bad.add(`${key} / work ${work}, round ${round}: a note offers the VertiGo to someone who also cuts, it cannot cut ("${n.slice(0, 60)}")`);
     if (!M[key].vertical && !fits(M[key], SIZES[size])) continue; // the finder never picks a flatbed the piece does not fit
     const p = pickFor(a, key, null);
     const fam = key.replace(/\d+$/, "");

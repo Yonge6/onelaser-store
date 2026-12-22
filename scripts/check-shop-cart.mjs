@@ -260,6 +260,39 @@ timers.length = 0; older({ persisted: true }); await new Promise((r) => { setImm
 await buy("back on the earlier page: not sent a second time", m, 1, { add: answer(true, {}), cart: cartOf(0, 7) }, { ok: null, toast: UNSURE, sent: 0 });
 toasts.length = 0; plan = { cart: cartOf(1, 7) }; for (const f of timers.splice(0)) await f(); await new Promise((r) => { setImmediate(r); }); // it lands while the visitor is back on that page
 await buy("back on the earlier page, it has landed since: a new add goes out", m, 1, { add: answer(true, {}), cart: cartOf(2, 7) }, { ok: true, toast: ADDED, sent: 1 });
+/* gpt-review 12-21, second round (blocked): two colours picked, the red one's answer got lost and it lands later. It must
+   leave the list by itself: pressing the button again may send the blue one only. Run with the page's own list (src/addPicked.js). */
+const { addPicked, less } = await import(pathToFileURL(resolve("src/addPicked.js")).href);
+const twoColours = async (name, n, change, settled) => { // change: what the visitor does before pressing the button again
+  kept.clear(); timers.length = 0; toasts.length = 0; cases += 1;
+  const m = await page("/products/y", [], n), cart = { 71: 0, 72: 0 }; let late = true; const sent = [];
+  let picks = { 71: 1, 72: 1 };
+  m.onArrival((id, q) => { if (picks[id]) picks = less(picks, id, q); return Object.keys(picks).length > 0; });
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { if (String(u).includes("/cart/add")) { const [i] = JSON.parse(o.body).items; sent.push(i.id); if (i.id === 71 && late) return timeout; cart[i.id] += i.quantity; return answer(true, {}); } return answer(true, { item_count: 0, items: Object.entries(cart).filter(([, q]) => q).map(([id, q]) => ({ variant_id: Number(id), quantity: q })) }); };
+  const press = () => addPicked({ now: () => picks, took: (id) => { picks = less(picks, id); }, add: (id, q, more) => m.addToShopCart("y", id, q, more), gone: m.gone });
+  expect(`${name}: first press`, await press(), false); expect(`${name}: both still to be added`, picks, { 71: 1, 72: 1 });
+  cart[71] = 1; late = false; const was = events; toasts.length = 0; // now the red one lands
+  picks = change(picks);
+  if (settled) { for (const f of timers.splice(0)) await f(); expect(`${name}: said, and the cart is not opened over a half-added list`, [toasts[0], events - was], [EARLIER, 0]); }
+  await press(); await press();
+  globalThis.fetch = real; return { cart, sent, picks };
+};
+expect("red lands later, then pressed again", await twoColours("red lands later", 71, (p) => p, true), { cart: { 71: 1, 72: 1 }, sent: [71, 72], picks: {} });
+expect("red has landed unnoticed, then pressed again", await twoColours("red unnoticed", 72, (p) => p, false), { cart: { 71: 1, 72: 1 }, sent: [71, 72], picks: {} });
+expect("red raised to 2 meanwhile", (await twoColours("red raised", 73, (p) => ({ ...p, 71: 2 }), true)).cart, { 71: 2, 72: 1 });
+{ // found by a later page, then the Back button brings the list back
+  kept.clear(); timers.length = 0; back = null; cases += 1;
+  const m = await page("/products/y", [], 74), told = []; m.onArrival((id, q) => told.push([id, q])); const older2 = back;
+  await buy("lost, then on to the next page", m, 1, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
+  await page("/collections/all", [[7, 1]], 75); older2({ persisted: true }); expect("Back button: the list hears of it", told, [["7", 1]]);
+}
+if (!/addPicked\(\{/.test((await import("node:fs")).readFileSync("src/pages/Supply.jsx", "utf8"))) fails.push("src/pages/Supply.jsx: several colours are added with addPicked (src/addPicked.js), not a loop of its own");
+// too many requests (429) says nothing about the stock; sold out (422) does
+kept.clear(); timers.length = 0;
+m = await page("/products/y", [], 76);
+await buy("429: refused for now", m, 1, { add: answer(false, {}, 429), cart: cartOf(0, 7) }, { ok: false, toast: FAILED }); expect("429 → still in stock", m.gone(7), false);
+await buy("422: sold out", m, 1, { add: answer(false, { description: "Sold out." }), cart: cartOf(0, 7) }, { ok: false, toast: "Sold out." }); expect("422 → no more of it", m.gone(7), true);
 delete window.addEventListener; delete document.addEventListener;
 // the store's cart page: a second copy that lands later is not in its list, so the page is drawn anew, then the question comes once
 kept.clear(); timers.length = 0; reloads = 0; toasts.length = 0;

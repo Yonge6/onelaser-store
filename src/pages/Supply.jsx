@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { byHandle, go, img, monthlyText } from "../lib.js";
 import { useCart } from "../cart.jsx";
+import { addPicked, less } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
 import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, family, part, swatch } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
@@ -87,7 +88,7 @@ const pictureOf = (v) => v.image || own().pics?.[v.id] || null;
 
 function Material({ product }) {
   const m = MATERIALS[product.handle];
-  const { add, held, gone = () => false } = useCart();
+  const { add, held, gone = () => false, onArrival } = useCart();
   /* Colours in the order of their family, light to dark inside it. */
   const list = useMemo(() => {
     const light = (v) => { const h = colors[v.id]; return h ? [1, 3, 5].reduce((s, i) => s + parseInt(h.slice(i, i + 2), 16), 0) : 0; };
@@ -99,7 +100,14 @@ function Material({ product }) {
   const [id, setId] = useState(() => (product.variants.find((v) => v.id === asked) || product.variants.find((v) => v.available) || product.variants[0]).id);
   const [qty, setQty] = useState(1);
   const [many, setMany] = useState(false);
-  const [picks, setPicks] = useState({}); // option id → packs, while several colours are being picked
+  const [picks, showPicks] = useState({}); // option id → packs, while several colours are being picked
+  /* The same list as it is this very moment: a colour whose add got no answer can turn up in the cart while the others are being added. */
+  const now = useRef({});
+  const setPicks = (f) => { now.current = typeof f === "function" ? f(now.current) : f; showPicks(now.current); };
+  useEffect(() => onArrival?.((k, n) => {
+    if (now.current[k]) setPicks((p) => less(p, k, n));
+    return Object.keys(now.current).length > 0; // colours still to be added: the cart is not opened yet
+  }), [onArrival]);
   const [group, setGroup] = useState("");
   const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -120,17 +128,9 @@ function Material({ product }) {
 
   const commit = async (thenCheckout) => {
     setBusy(true);
-    let all = true;
-    for (const [i, [v, n]] of chosen.entries()) { // one after the other: a colour that went in leaves the list, one that did not stays
-      const ok = await add(product.handle, v.id, n, i < chosen.length - 1); // the cart opens after the last one, so Check out is never offered with half of them in
-      if (ok === false || ok === null) {
-        all = false;
-        if (gone(v.id)) { if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; }); else setQty(1); } // what there was is in the cart: no more of it to wait for
-        break;
-      }
-      if (many) setPicks((p) => { const left = { ...p }; delete left[v.id]; return left; });
-    }
-    if (!many && all) setQty(1); // not added: the number the visitor chose stays
+    let all;
+    if (many) all = await addPicked({ now: () => now.current, took: (k) => setPicks((p) => less(p, k)), add: (k, n, more) => add(product.handle, k, n, more), gone });
+    else { all = !!(await add(product.handle, variant.id, qty)); if (all || gone(variant.id)) setQty(1); } // not added: the number the visitor chose stays
     setBusy(false);
     if (all && thenCheckout === true) go("/checkout");
   };

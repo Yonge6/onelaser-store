@@ -24,7 +24,7 @@ const SOME = "We could only add {n} of {m}. That's all we have in stock right no
 const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };
 let lines = Array.isArray(shopData().cart?.lines) ? tally(shopData().cart.lines) : null;
 let adding = 0;
-/* Options the store refused more of on this page (all there is, is in the cart): they no longer count towards free shipping. */
+/* Options the store has no more of (it answered 422, sold out or fewer left): they no longer count towards free shipping. */
 const short = new Set();
 /* Refurbished machines in the cart ("only", "mixed" or ""), as snippets/os26-data.liquid wrote it when the page loaded:
    the assistant answers return and warranty questions by it (components/Assistant.jsx). */
@@ -57,6 +57,14 @@ if (typeof window !== "undefined" && window.addEventListener) {
    has passed: only when the cart shows the item (then the click is answered by it), or after the visitor has opened the
    cart ("seen") and adds it again knowing what is in there. */
 const unsure = new Map();
+/* Pages that add several options one after the other (Supply.jsx, "Mix colors") keep a list of what is still to be added.
+   They are told of every unsure add that turns out to be in the cart, whichever way that is found out, so it leaves their
+   list and is not sent once more with the rest. Each answers whether it still has something to add: the cart is then not
+   opened over a half-added list. found() is the only place that settles an unsure add as arrived. */
+const lists = new Set();
+const onArrival = (f) => { lists.add(f); return () => lists.delete(f); };
+const tell = (id, qty) => [...lists].map((f) => f(id, qty)).some(Boolean);
+const found = (id, entry) => { unsure.delete(id); afterLanding(id, entry.extra, entry.want); return tell(id, entry.qty); };
 /* An add sent again after the visitor had opened the cart and did not find the item, while the first one of it had no
    known result: option id → { keep, extra, until }. "keep" is what the cart holds with the add that was confirmed. If
    the first request still reaches the cart (a late 5xx/time-out), the cart holds "keep + extra" or more: the visitor is
@@ -79,6 +87,7 @@ function recall() {
   try {
     const kept = JSON.parse(box?.getItem(KEY) || "null");
     if (!kept) return;
+    const was = [...unsure];
     unsure.clear(); doubles.clear();
     for (const [id, e] of kept.u || []) unsure.set(id, e);
     for (const [id, d] of kept.d || []) doubles.set(id, d);
@@ -89,6 +98,7 @@ function recall() {
       else unsure.set(s.id, { want: s.want, seen: false, qty: s.qty, extra: s.extra || 0 });
       doubles.delete(s.id); // a second copy could no longer be told from this add
     }
+    for (const [id, e] of was) if (!unsure.has(id)) tell(id, e.qty); // brought back by the Back button: a later page has found it
   } catch { /* nothing kept */ }
 }
 recall();
@@ -147,7 +157,7 @@ const lookLater = (handle, variantId, qty, entry) => {
   for (const ms of LOOKS) setTimeout(async () => {
     if (unsure.get(id) !== entry || adding) return;
     const cart = await within(refresh(), LIMIT);
-    if (cart && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); landed(handle, variantId, qty, cart); }
+    if (cart && unsure.get(id) === entry && arrived(id, entry)) { if (found(id, entry)) notKnown(EARLIER); else landed(handle, variantId, qty, cart); } // others still to be added: a message, not the cart with its Checkout
   }, ms);
 };
 /* The visitor opens the cart (the link in the message, the cart in the header): from then on an unconfirmed option may be added again. */
@@ -157,7 +167,7 @@ if (typeof document !== "undefined" && document.addEventListener) {
 }
 /* A new page: the cart it was drawn with may already show a pending add (then it is no longer unsure), a second copy to
    take out, and on the cart page itself the visitor sees what is in the cart. */
-for (const [id, entry] of [...unsure]) if (arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); }
+for (const [id, entry] of [...unsure]) if (arrived(id, entry)) found(id, entry);
 if (onCartPage()) looked();
 save();
 /* A first request that may still land as a second copy is watched on every page of the tab until its time is up, not
@@ -168,7 +178,7 @@ for (const [id, d] of doubles) if (Date.now() <= d.until) for (const ms of WATCH
    one lands, and the option can be added straight away again). */
 for (const [id, entry] of unsure) for (const ms of LOOKS) setTimeout(async () => {
   if (unsure.get(id) !== entry || adding || busy) return;
-  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { unsure.delete(id); afterLanding(id, entry.extra, entry.want); if (staleCartPage()) location.reload(); }
+  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { found(id, entry); if (staleCartPage()) location.reload(); }
 }, ms);
 }
 watchAll(); // and again when the Back button brings the page back (its own timers were for the entries it had then)
@@ -192,7 +202,7 @@ async function put(handle, variantId, qty, more) {
   if (before) { // an earlier add of this option has no known result yet: look at the cart before anything is sent
     const now = await within(refresh(), LIMIT);
     if (unsure.get(id) !== before) return before.qty == null || before.qty === qty ? true : notKnown(EARLIER); // found in the cart and announced meanwhile (lookLater)
-    if (now && arrived(id, before)) { unsure.delete(id); afterLanding(id, before.extra, before.want); return answered(before, handle, variantId, qty, now, more); } // that add did arrive: this click is answered by it
+    if (now && arrived(id, before)) { found(id, before); return answered(before, handle, variantId, qty, now, more); } // that add did arrive: this click is answered by it
     if (!now || !before.seen) return notKnown();
     unsure.delete(id); save(); // the visitor has opened the cart since, it can be read and does not hold the item: this is a new add
   }
@@ -220,7 +230,7 @@ async function put(handle, variantId, qty, more) {
     count = Math.max(0, count - qty); emit();
     /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
     const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
-    done(); save(); short.add(id);
+    done(); save(); if (answer.status === 422) short.add(id); // 429 (too many requests) and the like say nothing about the stock
     if (got > 0 && got < qty) { toast(tf(SOME, { n: got, m: qty }), [t("View cart"), "/cart"]); return null; }
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;
@@ -243,7 +253,7 @@ async function put(handle, variantId, qty, more) {
   return landed(handle, variantId, qty, cart, more);
 }
 const gone = (id) => short.has(String(id)); // no more of this option to add
-export { add as addToShopCart, looked as cartLookedAt, gone }; // for scripts/check-shop-cart.mjs
+export { add as addToShopCart, looked as cartLookedAt, gone, onArrival }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why
 if (OLD_PAGE()) cartUx(add); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
@@ -263,4 +273,4 @@ const sub = (f) => { subs.add(f); return () => subs.delete(f); };
 const read = () => count;
 /** How many of these options the cart holds (0 when the cart could not be read). */
 const held = (ids) => ids.reduce((n, id) => n + (lines?.get(String(id)) || 0), 0);
-export const useShopCart = () => ({ ...api, held, gone, count: useSyncExternalStore(sub, read, read) });
+export const useShopCart = () => ({ ...api, held, gone, onArrival, count: useSyncExternalStore(sub, read, read) });

@@ -38,14 +38,17 @@ export function cartSnippets(drawer, machines) {
   const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'`).join("\n");
 
   /* An accessory sold in versions for different machines: the version for the machine in the cart, by its name, never
-     simply the first one in stock. With machines of two kinds in the cart it is left out (the visitor picks on its page).
+     simply the first one in stock. With machines of two kinds in the cart it is left out (the visitor picks on its page):
+     every machine in the cart counts, also one next to which this accessory is not offered (PiBurn OMNI next to an XRF).
      The kinds are the families; a version list by machine (VERSION_FOR) must give one version per family. */
   const KEYS = { xrf: ["x"], cobra: ["cobra"], hydra: ["hg2rf", "hg2hy", "hg1"], hydra7: ["hg2rf"], vertigo: [] };
   const versionOf = (h, fam) => [...new Set((KEYS[fam] || Object.keys(VERSION_FOR[h])).map((k) => VERSION_FOR[h][k]?.[0]).filter(Boolean))];
   const versions = Object.keys(VERSION_FOR).filter((h) => Object.values(lists).flat().includes(h)).flatMap((h) => {
-    const by = Object.keys(byFamily).filter((fam) => lists[fam].includes(h)).map((fam) => {
+    const offered = (fam) => lists[fam].includes(h);
+    if (!Object.keys(byFamily).some((fam) => offered(fam) && versionOf(h, fam).length)) return []; // every version fits the machines it is offered next to
+    const by = Object.keys(byFamily).map((fam) => {
       const v = versionOf(h, fam);
-      if (v.length > 1) throw new Error(`theme build: "${h}" is offered next to a machine of the family "${fam}", but VERSION_FOR (src/data/supplies.js) names more than one version for it.`);
+      if (offered(fam) && v.length > 1) throw new Error(`theme build: "${h}" is offered next to a machine of the family "${fam}", but VERSION_FOR (src/data/supplies.js) names more than one version for it.`);
       return [fam, v[0]]; // none: every version fits that machine
     }).filter(([, v]) => v);
     return !by.length ? [] : `        when '${h}'\n${by.map(([fam, v]) => `          if os26_fams contains ',${fam},'\n            assign os26_names = os26_names | append: '|${v.replace(/'/g, "’")}'\n          endif`).join("\n")}`;

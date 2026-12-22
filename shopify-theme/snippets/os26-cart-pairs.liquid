@@ -47,6 +47,9 @@
         assign os26_version = ''
         case h
         when 'piburn-omni-for-onelaser'
+          if os26_fams contains ',xrf,'
+            assign os26_names = os26_names | append: '|X Series (XRF)'
+          endif
           if os26_fams contains ',cobra,'
             assign os26_names = os26_names | append: '|Hydra/Cobra Series'
           endif

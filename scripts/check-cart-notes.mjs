@@ -19,5 +19,17 @@ if (!/os26_final[^]*final sale/i.test(s)) bad.push('when a final-sale item is in
 const w = readFileSync("shopify-theme/snippets/os26-cart-warranty.liquid", "utf8"), drawer = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
 if (!/if os26_three and os26_one == false and os26_other == false -%\}<p>3\/2\/1-Year Warranty/.test(w) || !/contains 'cobra'\s*assign os26_one = true/.test(w) || !/else -%\}<p>Limited Warranty/.test(w)) bad.push("os26-cart-warranty: 3/2/1 years is for X Series and Hydra carts only, 1 year for Cobra, else \"Limited Warranty\"");
 if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer)) bad.push("theme-patches/cart-drawer.liquid: the warranty badge must come from os26-cart-warranty");
+/* "Pairs well with your machine", drawn for real: an accessory sold in versions is offered in the version for every machine
+   in the cart, or not at all. An XRF next to a Hydra once got the Hydra's PiBurn OMNI (gpt-review 12-21). */
+{
+  const { Liquid } = await import("liquidjs"), { VERSION_FOR } = await import("../src/data/supplies.js");
+  const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8")), OMNI = "piburn-omni-for-onelaser";
+  const engine = new Liquid({ strictFilters: false }); for (const x of ["money", "image_url", "image_tag"]) engine.registerFilter(x, () => "");
+  const src = readFileSync("shopify-theme/snippets/os26-cart-pairs.liquid", "utf8").replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
+  const only = products.find((p) => p.handle === OMNI), pick = (h) => products.find((p) => p.handle.startsWith(h)).handle;
+  const drawn = (...hs) => engine.parseAndRender(src, { all_products: { [OMNI]: { id: 1, available: true, handle: OMNI, title: "OMNI", url: "/o", variants: only.variants.map((v) => ({ id: v.id, title: v.title, available: true })) } }, cart: { items: hs.map((h) => ({ product: { handle: h, type: "Laser" } })) } });
+  const X = pick("onelaser-xrf"), H = pick("hydra-9-gen-2"), C = pick("cobra-10"), hyd = VERSION_FOR[OMNI].hg2rf[0];
+  for (const [hs, want] of [[[H], true], [[C, H], true], [[X, H], false], [[H, X], false], [[X, C], false]]) if ((await drawn(...hs)).includes(`(${hyd})`) !== want) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: the PiBurn OMNI for Hydra/Cobra must ${want ? "" : "not "}be offered (versionOf in scripts/cart-drawer-snippets.mjs counts every machine in the cart)`);
+}
 if (bad.length) { console.error(`${f}:\n  ${bad.join("\n  ")}\nFix the "notes" snippet in scripts/cart-drawer-snippets.mjs.`); process.exit(1); }
 console.log("cart notes: the returns promise is shown only with returnable items");

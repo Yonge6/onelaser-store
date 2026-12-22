@@ -36,7 +36,7 @@ export default function CartDrawer() {
       if (SHOP) {
         const c = e.detail?.cart?.items ? e.detail.cart : await fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (!c) return;
-        turn.current += 1; setStale(false); // newer than any reading still on its way
+        turn.current += 1; setStale(false); setReading(false); // newer than any reading still on its way
         setCart({ ...fromStore(c), raw: c });
         setShip({ of: c });
         settleNotes(c).then((n) => n.changed && setCart((now) => (now?.raw === c ? { ...fromStore(n.cart), raw: c } : now))); // more than in stock: the line says how many wait
@@ -56,7 +56,7 @@ export default function CartDrawer() {
       const mine = (turn.current += 1);
       setReading(true);
       const c = await Promise.race([fetch("/cart.js", { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null), new Promise((r) => { setTimeout(r, 8000); })]);
-      if (mine !== turn.current) { setReading(false); return; }
+      if (mine !== turn.current) return; // a newer reading is under way and unlocks Checkout itself
       setStale(!c);
       if (c && !c.item_count) setOpen(false); // emptied there
       else if (c) { setCart({ ...fromStore(c), raw: c }); setShip({ of: c }); shippingOf(c).then((cents) => setShip((s) => (s?.of === c ? { of: c, cents } : s))); }

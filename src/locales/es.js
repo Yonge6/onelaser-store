@@ -3126,4 +3126,5 @@ export default {
   "Your earlier add is now in your cart. Please check the quantity before checkout.": "Lo que añadiste antes ya está en tu carrito. Revisa la cantidad antes de pagar.",
   "We could only add {n} of {m}. That's all we have in stock right now.": "Solo pudimos añadir {n} de {m}. Es todo lo que tenemos en stock ahora mismo.",
   "Software and services are final sale.": "El software y los servicios son venta final.",
+  "Software and services aren't shipped. Our team can tell you how you'll get yours.": "El software y los servicios no se envían. Nuestro equipo puede explicarte cómo los recibirás.",
 };

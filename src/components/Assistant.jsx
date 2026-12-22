@@ -163,13 +163,21 @@ const ORDER = /\b(track(ing)?|order status|status of my order|my order|my packag
 const CANCEL = /\bcancel|取消|キャンセル|cancelar|annuler|stornier/i;
 const SAMPLE = /\b(free )?samples?\b|\btest (my|our|a) (material|file|design)|样品|打样|サンプル|\bmuestras?\b|échantillon|\bmuster\b/i;
 const VISIT = /\b(showroom|demo|visit|see (it|one|a machine|the machine)( working| running| at work)? in person|in person)\b|展厅|ショールーム|démonstration|vorführ/i;
+/* What a CO₂ laser works on, by the name of the material. Next to bare metal only one of these (or a coated metal) gets
+   a machine: what is made of it ("signs", "tags", "photos") says nothing, the sign may be the bare steel itself. */
+const SURFACE = /wood|plywood|\bmdf\b|acrylic|leather|fabric|\bpaper|cardboard|\bglass|stone|slate|\btiles?\b|ceramic/;
+const SHAPES = /\b(sign(age|s)?|(name ?)?plates?|tags?|patch(es)?|photos?|portraits?|parts?|panels?|sheets?)\b/g;
+const CUPS = /\b(tumbler|cup|mug|bottle)s?\b|drinkware|yeti/g;
+/* Glass and stone are engraved, never cut: said when the question is about cutting them. */
+const HARD = /\bglass(?![- ]tube)\b|\bstone\b|\bslate\b|\btiles?\b|\bceramics?\b/g;
+const HARD_NOTE = "Glass, stone, slate and tile take a light, frosted engraving. A CO₂ laser marks them but does not cut them.";
 const BARE_NOTE = "Our CO₂ lasers can't mark bare metal. Cobra takes an optional IR module for that; ask an engineer which one you need.";
 
 /** Turn a message into finder answers (only what the words say). */
 function parse(s) {
   const a = {};
   const mats = [];
-  if (has(s, ["wood", "acrylic", "mdf", "plywood", "sign"])) mats.push("wood");
+  if (has(s, ["wood", "acrylic", "mdf", "plywood"]) || (/\bsign/.test(s) && !/metal|steel|alumin|brass|copper|titanium/.test(s))) mats.push("wood"); // a steel sign is steel
   if (has(s, ["leather", "fabric", "paper", "patch"])) mats.push("leather");
   if (has(s, ["tumbler", "cup", "mug", "bottle", "drinkware", "yeti"])) mats.push("drinkware");
   if (has(s, ["glass", "stone", "slate", "tile"])) mats.push("stone");
@@ -271,13 +279,21 @@ const TERMS = /return|refund|exchange|warrant|guarant|money back|\b(send|sending
 const NEW_TERMS = /30[- ]days?\b|\breturns?\b|refund|warrant|\d[- ]years?\b/i;
 const FINAL_NOTE = "Final sale: this can't be returned.";
 const finalSale = (p) => !!p && (!!ACCESSORIES[p.handle]?.final || DRAWER_FINAL_SALE.includes(p.handle));
-/* What the visitor wants to send back: the thing the question names comes before the page they are on. "If I don't like
-   the software" and "for my XRF" say why or what for, not what. "final", "both", "usual", or "" when it names nothing. */
-const SOFT = /lightburn|licen[cs]e|software|training|lesson|1-on-1/;
-const GOODS = /machine|engraver|cutter|xrf|\bxt\b|hydra|cobra|vertigo|rotary|piburn|chiller|filtrabox|\blens|mirror|acrylic|leatherette|material/;
-const goingBack = (s) => {
-  const what = s.split(/\b(?:if|because|when|after|since|once)\b/)[0].replace(/(lightburn|licen[cs]e|software|training|lesson|1-on-1)(.*?)\bfor (my|the|a|an|our)\b.*/, "$1$2");
-  return SOFT.test(what) ? (GOODS.test(what) ? "both" : "final") : GOODS.test(what) ? "usual" : "";
+/* What a question about returns, shipping or warranty is about: the thing it names comes before the page it is asked on.
+   Read in the part of the question that does the asking: "if I don't like the software" and "for my XRF" say why or what
+   for, not what. "When can I return LightBurn?" asks, it is no condition: every part with the asked word counts.
+   "final" (software, training: never sent back), "both", "usual" (a machine, a part…), or "" when it names nothing.
+   A thing of the first kind named anywhere else in the question gives "both", so its terms are always said. */
+const SOFT = /lightburn|licen[cs]e|licencia|lizenz|software|logiciel|training|lesson|1-on-1|软件|许可|授权|培训|课程|ソフト|ライセンス|トレーニング|schulung|\bformation\b|capacitación/;
+const GOODS = /machine|engraver|cutter|\blasers?\b|xrf|\bxt\b|hydra|cobra|vertigo|rotary|piburn|chiller|filtrabox|\blens|mirror|acrylic|leatherette|material|机器|激光机|雕刻机|máquina|maschine|マシン|本体/;
+const RETURNS = /\b(return|refund|exchange|money back)|\b(send|take|bring)(ing)?\b.{0,40}\bback\b/;
+const CARE = /\bship(?!s? with\b|ped with\b|ping with\b)|deliver|warrant|guarant/; // "what does it ship with?" is about the box
+const subject = (s, topic) => {
+  const lead = /^\W*(if|because|after|since|once|when (i|we|my|the|it|this))\b/.test(s); // "If I don't like it, can I return LightBurn?"
+  const parts = s.split(lead ? /\b(?:if|because|when|after|since|once)\b|[,;，；]/ : /\b(?:if|because|when|after|since|once)\b/);
+  const what = (parts.filter((p) => topic.test(p)).join(" ") || s).replace(new RegExp(`(${SOFT.source})(.*?)\\bfor (my|the|a|an|our)\\b.*`), "$1$2");
+  if (SOFT.test(what) && !GOODS.test(what)) return "final";
+  return SOFT.test(s) ? "both" : GOODS.test(what) ? "usual" : "";
 };
 const plain = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(plain).join(" ") : typeof x === "object" ? `${x.tpl || ""} ${plain(x.list)}` : String(x));
 
@@ -291,7 +307,8 @@ const plain = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(p
 export function reply(raw, product) {
   const s = raw.toLowerCase(), d = shopData(), cart = d.cart?.refurb || "";
   if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
-  const a = usualReply(s, product);
+  let a = usualReply(s, product);
+  if (finalSale(product) && !GOODS.test(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
   const named = s.includes("refurb"), terms = TERMS.test(s), delivery = !terms && has(s, ["ship", "deliver"]);
   const promise = NEW_TERMS.test(plain(a.text));
   if (!named && !terms && !promise) return a;
@@ -303,6 +320,17 @@ export function reply(raw, product) {
 /* One machine of each series: its answers stand for the series when a question names it. */
 const ONE_OF = { xrf: "onelaser-xrf-desktop-laser-machine", cobra: "cobra-10-100w-co2-laser-engraver-cutter", hydra: "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", vertigo: "vertigo-vertical-laser-engraver" };
 const account = ["Sign in to your account", "/account"], write = ["Contact us", "/pages/contact-us"];
+/* Returns, shipping and warranty of the machines and parts, the one that was asked about first. */
+function termsReply(s) {
+  return { text: ((x) => (has(s, ["ship", "deliver"]) ? [x[2], x[1], x[0]] : has(s, ["return", "refund"]) ? [x[1], x[0], x[2]] : x))([faq("What warranty"), faq("Can I return"), SHIPPING]), links: [["Read the warranty policy", "https://www.1laser.com/pages/warranty-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+}
+/* The same questions about something that is final sale. */
+const SOFT_FINAL = "Software and services are final sale.";
+const NOT_SHIPPED = "Software and services aren't shipped. Our team can tell you how you'll get yours.";
+const finalReply = (s) => ({
+  text: RETURNS.test(s) ? FINAL_NOTE : has(s, ["ship", "deliver"]) ? [NOT_SHIPPED, SOFT_FINAL] : SOFT_FINAL,
+  links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"], write], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"],
+});
 function usualReply(s, product) {
   const line = [tx("Call {phone}", { phone }), `tel:${contact.tel}`];
   if (PVC.test(s)) return { text: PVC_NOTE, src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
@@ -314,19 +342,28 @@ function usualReply(s, product) {
   if (VISIT.test(s)) return { text: VISIT_NOTE, links: [["Find a demo host", "/pages/find-demo-host"], ["Book a free call", "/pages/sales-consultation"]], src: ["OneLaser demo hosts"], next: ["Which laser fits me?", "Talk to a person"] };
   const bare = bareMetal(s);
   if (bare) {
-    const left = s.replace(bare, " "), coated = COATED.test(s);
-    // "bare steel tumblers": the tumbler is the bare steel, not one more material
-    const rest = coated ? left : left.replace(/\b(tumbler|cup|mug|bottle)s?\b|drinkware|yeti/g, " ");
-    const other = (parse(rest).material || []).filter((m) => m !== "coated");
-    if (other.length) { const a = usualReply(rest, product); return { ...a, text: [BARE_NOTE, ...[].concat(a.text)] }; } // "wood and bare steel": the note, then the answer for the wood
+    const left = s.replace(BARE, " ").replace(NAKED, " "), coated = COATED.test(left);
+    if (coated || SURFACE.test(left)) { // "wood and bare steel": the note, then the answer for the wood
+      // "bare steel tumblers", "bare steel signs": the tumbler and the sign are the bare steel, not one more material
+      const a = usualReply((coated ? left : left.replace(CUPS, " ")).replace(SHAPES, " "), product);
+      return { ...a, text: [BARE_NOTE, ...[].concat(a.text)] };
+    }
     return { text: BARE_NOTE, links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
   }
-  /* Software, training and other services are final sale (Refund Policy): never the 30-day answer for them. */
-  if (/\b(return|refund|exchange|money back)/.test(s)) {
-    const what = goingBack(s);
-    if (what === "both") return { text: ["Software and services are final sale.", FOR_NEW, faq("Can I return")], links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
-    if (what === "usual" && finalSale(product)) return usualReply(s, null); // another item than the one on this page
-    if (what === "final" || (!what && finalSale(product))) return { text: FINAL_NOTE, links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+  if (/\bcut(s|ting)?\b(?! board)/.test(s) && s.search(HARD) >= 0) {
+    const left = s.replace(HARD, " ");
+    if (!SURFACE.test(left)) return { text: HARD_NOTE, src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Which laser fits me?", "Talk to a person"] };
+    const a = usualReply(left, product); // "glass and wood": the note, then the answer for the wood
+    return { ...a, text: [HARD_NOTE, ...[].concat(a.text)] };
+  }
+  /* Software, training and other services are final sale (Refund Policy) and nothing is shipped: never the machines'
+     returns, freight or warranty for them, whichever of the three is asked about. */
+  const topic = RETURNS.test(s) ? RETURNS : CARE.test(s) ? CARE : null;
+  if (topic) {
+    const what = subject(s, topic), here = finalSale(product);
+    if (what === "final" || (here && (!what || !GOODS.test(s)))) return finalReply(s); // nothing else named: the item on this page
+    if (what === "both") { const a = termsReply(s); return { ...a, text: [SOFT_FINAL, FOR_NEW, ...a.text] }; }
+    if (what === "usual" && here) return usualReply(s, null); // another item than the one on this page
   }
   if (!product && has(s, ["need a chiller", "chiller"]) && has(s, ["need", "do i"])) return { text: "Only for Cobra and Hydra Hybrid: their glass tubes are water-cooled. XRF, VertiGo, Hydra 7 Gen2 and Hydra Pro use air-cooled RF lasers, so they need no chiller.", cards: products.filter((p) => p.category === "cooling"), src: ["Product specs"], next: ["Which accessories fit?", "Talk to a person"] };
   /* "Can it engrave glass?": the list of materials, not the difference between an RF laser and a glass tube. A machine
@@ -355,8 +392,7 @@ function usualReply(s, product) {
   }
   if (has(s, ["financ", "monthly", "per month", "pay over", "installment", "loan", "lease", "afford"]))
     return { text: ["Yes. You can pay over time with Shop Pay Installments, Affirm or ClickLease, subject to approval.", "Buying for a business? Loans can start at $0 down, with terms up to 60 months."], links: [["Estimate my monthly payment", "/pages/financing"]], src: ["OneLaser financing page"], next: ["Which laser fits me?", SALE.ask] };
-  if (has(s, ["ship", "deliver", "return", "refund", "warranty", "guarantee"]))
-    return { text: ((x) => (has(s, ["ship", "deliver"]) ? [x[2], x[1], x[0]] : has(s, ["return", "refund"]) ? [x[1], x[0], x[2]] : x))([faq("What warranty"), faq("Can I return"), SHIPPING]), links: [["Read the warranty policy", "https://www.1laser.com/pages/warranty-policy"]], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"] };
+  if (topic) return termsReply(s);
   if (has(s, ["review", "owners say", "customers say", "rating", "reliable", "worth it"])) return { ...reviewsReply(null), next: ["Which laser fits me?", SALE.ask] };
   if (has(s, ["software", "lightburn"]) || /\b(mac|macos|macbook|imac|windows|pc)\b/.test(s)) // whole words: "machine" is not a Mac
     return { text: faq("Which software"), cards: list(["lightburn-software-pro-license-key"]) };
