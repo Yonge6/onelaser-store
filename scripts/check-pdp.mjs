@@ -137,6 +137,11 @@ for (const name of names) {
   // the Hydra Gen2 pages (re-planned 12-17, approved by the user): 5 core tiles and 10 feature cards in one format, no
   // plain buttons; every card's popup answers first: a sentence (lead) and up to three facts (facts, separated by |)
   const family = FAMILY(name);
+  // the three desktop machines lead to each other from every one of their pages (the user, 12-22)
+  if (/^(xrf2?|xt)$/.test(family)) {
+    const bar = sections[order[0]], to = bar?.type === "product-list-nav" && !bar.disabled ? bar.block_order.map((k) => bar.blocks[k].settings.label).join(", ") : "none";
+    if (to !== "XRF Gen2, XRF Gen1, XT") say(`the bar on top must be XRF Gen2, XRF Gen1, XT, it is: ${to}`);
+  }
   if (family === "xt") { // left as it was (the user, 12-21: "XT 可以不要改了"): 8 equal cards, each opening sections of the page
     if (blocks.length !== 8) say(`${blocks.length} cards; the XT page keeps its 8`);
     for (const c of blocks) for (const k of keysOf(c)) if (!sections[k] || sections[k].disabled) say(`card "${c.title}" opens "${k}", which is not on the page`);

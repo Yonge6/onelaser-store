@@ -592,7 +592,7 @@ PAGES = {
     "product.vertigo-new-202610126.json": VERTIGO,
     "product.hydra-9-new.json": hydra1(9),
     "product.hydra-16-new.json": hydra1(16),
-    "product.xt-model.json": None,  # left as it was (the user, 12-21: "XT 可以不要改了")
+    "product.xt-model.json": None,  # left as it was (the user, 12-21: "XT 可以不要改了"); its bar of machines alone was changed by hand, 12-22: XRF Gen2 added
     "product.cobra8.json": cobra(8),
     "product.cobra-2.json": cobra(10),
     "product.cobra14.json": cobra(14),

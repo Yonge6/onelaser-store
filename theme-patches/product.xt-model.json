@@ -12,20 +12,30 @@
     "product_list_nav_aKYf9z": {
       "type": "product-list-nav",
       "blocks": {
+        "product_os26_gen2": {
+          "type": "product",
+          "settings": {
+            "product_item": "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube",
+            "label": "XRF Gen2"
+          }
+        },
         "product_BCgQJV": {
           "type": "product",
           "settings": {
-            "product_item": "onelaser-xrf-desktop-laser-machine"
+            "product_item": "onelaser-xrf-desktop-laser-machine",
+            "label": "XRF Gen1"
           }
         },
         "product_jKcH4A": {
           "type": "product",
           "settings": {
-            "product_item": "onelaser-xt-desktop-laser-machine"
+            "product_item": "onelaser-xt-desktop-laser-machine",
+            "label": "XT"
           }
         }
       },
       "block_order": [
+        "product_os26_gen2",
         "product_BCgQJV",
         "product_jKcH4A"
       ],
@@ -43,7 +53,7 @@
           "settings": {
             "shipping_message": "",
             "rate_mode": "fixed",
-            "rate_usd": 399
+            "rate_usd": 0
           }
         },
         "title": {
