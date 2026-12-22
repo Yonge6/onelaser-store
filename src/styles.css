@@ -1535,6 +1535,7 @@ ul { list-style: none; }
 .addbtn-sheet .addbtn-menu { position: relative; inset: auto; width: 100%; max-width: none; max-height: 70dvh; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; box-shadow: none; }
 .addbtn-sheet .addbtn-menu > b { padding: 8px 48px 12px 10px; font-size: 16px; line-height: 24px; letter-spacing: 0; text-transform: none; color: #262629; }
 .addbtn-sheet-box { position: relative; }
+@media (min-width: 861px) { .addbtn-sheet { align-items: center; justify-content: center; } .addbtn-sheet-box { width: 400px; } .addbtn-sheet .addbtn-menu { border-radius: 20px; } }
 .addbtn-close { position: absolute; z-index: 31; right: 12px; top: 8px; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; line-height: 40px; color: #262629; }
 .il-card-foot .addbtn { flex: none; }
 .il-pill:has(svg), .addbtn .il-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }

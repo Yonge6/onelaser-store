@@ -9,14 +9,14 @@
    Fix: a value differs in the drawing → Settings.jsx or laserSettings.js changed a value: show the JSON's value.
         a tab or material is missing in laserSettings.js → add it to POWERS / GROUP_OF / materialName.
         the live page changed → run node scripts/fetch-live-settings.mjs, look at the diff, rebuild. */
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { LIVE_URL, parseSettingsPage } from "./fetch-live-settings.mjs";
 
-const saved = JSON.parse(readFileSync("src/data/laser-settings.json", "utf8"));
+const saved = JSON.parse(readFileSync("src/data/laser-settings.json", "utf8")), whole = saved.tabs; // whole: with the tabs the page leaves out
 const fails = [];
 
 /* 1. Every tab and material of the JSON is known to the page's own data. */
@@ -27,10 +27,21 @@ const powers = keys(block("POWERS")), groups = keys(block("GROUP_OF")), names = 
 /* The page's own data, run as the page runs it: every table belongs to a machine people can pick, a machine shows only tables
    made for it, and a material typed in full is the one Enter takes. */
 const out = mkdtempSync(join(tmpdir(), "laser-"));
-await build({ stdin: { contents: 'export * from "./src/data/laserSettings.js";', resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: join(out, "page.mjs"), logLevel: "error", define: { "import.meta.env": "{}" } });
+await build({ stdin: { contents: 'export * from "./src/data/laserSettings.js"; export * from "./src/data/settingsShop.js"; export { fits } from "./src/data/site.js";', resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: join(out, "page.mjs"), logLevel: "error", define: { "import.meta.env": "{}" } });
 const page = await import(pathToFileURL(join(out, "page.mjs")).href);
+rmSync(out, { recursive: true });
+/* Changing the machine never puts another material's numbers on the page, and a search finds what the change of machine finds. */
+const same = (a, b) => a.replace(/-/g, "").toLowerCase() === b.replace(/-/g, "").toLowerCase() || [a, b].sort().join() === "Birch Ply,Plywood";
+for (const a of page.TABS) for (const { name } of a.materials) for (const b of page.TABS) {
+  const got = page.nameAt(b, name), there = [...new Set(b.materials.map((m) => m.name))];
+  if (got && !same(got, name)) fails.push(`${name} (${a.tab}) becomes ${got} on ${b.tab}: another material's numbers`);
+  if (!got && there.some((n) => same(n, name))) fails.push(`${name} (${a.tab}) is lost on ${b.tab}`);
+  if (got && page.findMaterials(there, name).best !== got) fails.push(`${b.tab}: typing "${name}" and Enter opens "${page.findMaterials(there, name).best}", the change of machine ${got}`);
+}
 for (const { tab, id } of page.TABS) if (!page.MACHINES.some((m) => m.lasers.some((l) => l[0] === id))) fails.push(`laser power "${tab}" is on no machine of MACHINES (src/data/laserSettings.js): nobody can reach its table`);
-if (page.MACHINES.some((m) => /vertigo/i.test(m.id))) fails.push("VertiGo is in MACHINES, but the live page has no table for it (its top speed is 800 mm/s, the 38W table says 1000): give it a table of its own first");
+if (page.MACHINES.some((m) => m.id === "vertigo" && m.lasers.some((l) => page.TABS.some((x) => x.id === l[0])))) fails.push("VertiGo shows another machine's table (its top speed is 800 mm/s, the 38W table says 1000): give it a table of its own first");
+for (const name of page.LEFT_OUT) if (!saved.tabs.some((x) => x.tab === name)) fails.push(`LEFT_OUT names "${name}", which the live page does not have`);
+saved.tabs = saved.tabs.filter((x) => !page.LEFT_OUT.includes(x.tab));
 for (const { tab, materials } of page.TABS) {
   const all = [...new Set(materials.map((m) => m.name))];
   for (const n of all) {
@@ -60,6 +71,28 @@ const expected = ([thick, job, speed, min, max, air, dpi]) => [
   air === "x" ? X : AIR[air] || air,
   dpi === "x" ? X : /"$/.test(dpi) ? `${dpi} lens` : /^\d+$/.test(dpi) ? `${dpi} DPI` : dpi,
 ];
+/* What the page sells (src/data/settingsShop.js): for every machine, laser and material something to buy, four at most, only
+   accessories listed for that machine in `fits` (site.js), its own sheets for acrylic and leatherette, and a lens whose
+   version names the machine's series and the size in the table. The numbers of a store product always come from the store. */
+const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
+let offers = 0;
+for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
+  const fam = page.familiesOf(m.id, laserId), series = m.id.startsWith("x") ? "X Series" : "Hydra Series";
+  const wrong = (p) => p.kind === "accessory" && !fam.every((f) => page.fits[p.handle]?.includes(f));
+  const where = `${m.name} ${laserId}`, gear = page.gearFor(products, m.id, laserId);
+  if (gear.length < 4) fails.push(`${where}: only ${gear.length} accessories on the shelf`);
+  gear.filter(wrong).forEach((p) => fails.push(`${where}: the shelf shows ${p.handle}, which fits in site.js does not list for ${fam}`));
+  for (const mat of page.TABS.find((t) => t.id === laserId)?.materials || []) {
+    const list = page.jobShop(products, { machineId: m.id, laserId, material: mat.name, rows: mat.rows }); offers += list.length;
+    if (list.length < 3 || list.length > 4) fails.push(`${where} / ${mat.name}: ${list.length} things to buy, should be 3 or 4`);
+    if (page.SOLD[mat.name] && list[0].product.category !== page.SOLD[mat.name]) fails.push(`${where} / ${mat.name}: the store sells it, but ${list[0].product.handle} comes first`);
+    for (const { product, option } of list) {
+      if (wrong(product)) fails.push(`${where} / ${mat.name}: offers ${product.handle}, not listed for ${fam}`);
+      if (option && (!option.title.includes(series) || !mat.rows.some((r) => option.title.startsWith(`${r[6]} for`)))) fails.push(`${where} / ${mat.name}: offers the lens ${option.title}`);
+    }
+  }
+}
+if (/\$\d/.test(readFileSync("src/data/settingsShop.js", "utf8"))) fails.push("src/data/settingsShop.js holds a price: prices come from the store's data");
 let drawn = "";
 // the page is drawn in two halves (snippets/os26-pre-settings-1 and -2, rendered in that order by os26-pre-settings)
 try {
@@ -89,23 +122,23 @@ if (drawn) {
       });
     });
   });
-  if (!fails.length) console.log(`laser settings: ${saved.tabs.length} laser powers, ${saved.tabs.reduce((n, t) => n + t.materials.length, 0)} material tables, ${cells} cells drawn as on the live page`);
+  if (!fails.length) console.log(`laser settings: ${saved.tabs.length} laser powers, ${saved.tabs.reduce((n, t) => n + t.materials.length, 0)} material tables, ${cells} cells drawn as on the live page; ${offers} offers under them, all for their machine`);
 }
 
 /* 3. --live: the saved JSON is still what www.1laser.com shows. */
 if (process.argv.includes("--live")) {
   const html = await (await fetch(LIVE_URL, { headers: { "user-agent": "Mozilla/5.0" } })).text();
   const live = parseSettingsPage(html);
-  const a = JSON.stringify(live), b = JSON.stringify(saved.tabs);
+  const a = JSON.stringify(live), b = JSON.stringify(whole);
   if (a !== b) {
     const diff = [];
     live.forEach((t, i) => {
-      const s = saved.tabs[i];
+      const s = whole[i];
       if (!s || s.tab !== t.tab) { diff.push(`tab ${i + 1}: live "${t.tab}", saved "${s?.tab}"`); return; }
       t.materials.forEach((m, n) => { const sm = s.materials[n]; if (JSON.stringify(m) !== JSON.stringify(sm)) diff.push(`${t.tab} / ${m.name}: live ${JSON.stringify(m.rows)} saved ${JSON.stringify(sm)}`); });
       if (s.materials.length !== t.materials.length) diff.push(`${t.tab}: live ${t.materials.length} materials, saved ${s.materials.length}`);
     });
-    if (live.length !== saved.tabs.length) diff.push(`live ${live.length} tabs, saved ${saved.tabs.length}`);
+    if (live.length !== whole.length) diff.push(`live ${live.length} tabs, saved ${whole.length}`);
     fails.push(`the live page changed since ${saved.read} (run node scripts/fetch-live-settings.mjs):\n    ${diff.slice(0, 20).join("\n    ")}`);
   } else console.log(`laser settings: the saved values equal ${LIVE_URL} today`);
 }

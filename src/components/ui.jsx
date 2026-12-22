@@ -240,7 +240,8 @@ export function Rail({ children, label, className = "" }) {
     screen, so a card in a swipe row or at the screen edge can't cut it off. Confirms with "Added" for a moment. */
 const PHONE = "(max-width: 860px)";
 /* option: add this one option straight away (the version a recommendation is for), without the list of options. */
-export function AddButton({ product, option = null, className = "", drop = "up", iconSize = 16 }) {
+/* pop: the list of options opens as a dialog on every screen, for a card in a row that scrolls sideways (it would cut a list over the button off). */
+export function AddButton({ product, option = null, className = "", drop = "up", iconSize = 16, pop = false }) {
   const { add } = useCart();
   const [open, setOpen] = useState(false);
   const [added, setAdded] = useState(false);
@@ -249,7 +250,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   const menu = useRef(null);
   const sheetRef = useRef(null);
   const many = !option && product.variants.length > 1;
-  const sheet = open && typeof window !== "undefined" && window.matchMedia(PHONE).matches;
+  const sheet = open && typeof window !== "undefined" && (pop || window.matchMedia(PHONE).matches);
   useEffect(() => {
     if (!open) return undefined;
     const r = box.current?.getBoundingClientRect();

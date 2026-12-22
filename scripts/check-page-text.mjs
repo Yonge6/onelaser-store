@@ -35,7 +35,10 @@ for (const page of dirs) {
 /* Our own words on the machine pages (cards, their popups, videos, the four points, the spec list) are in the page's list, so
    later copy cannot stay English for readers of another language (gpt-review 12-21). The template's file → its list. */
 const LIST = [[/hydra-\d+-gen2/, "hydra-gen2"], [/xrf-model|demo-host/, "xrf-gen2"], [/vertigo/, "vertigo"], [/hydra-(9|16)-new/, "hydra-gen1"], [/cobra/, "cobra"]];
-const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
+const { NUM, translate } = await import("../src/shopify/pagetext.js");
+/* Run for real: a comma after a number is the sentence's, so the text is found (gpt-review 12-22: the cart's line stayed English). */
+for (const [page, text] of [["cobra", "1 of 2, ships within 30 business days"], ["hydra-gen1", "1 of 2, ships within 30 business days"], ["vertigo", "1 of 2, ships within 30 business days"], ["cobra", "Cobra 8, 10 or 14: which size should I get?"]])
+  for (const code of LANGS) if (!translate(text, JSON.parse(fs.readFileSync(new URL(`${page}/${code}.json`, root), "utf8")))) bad.push(`${page}/${code}.json: "${text}" is not translated on the page (NUM in src/shopify/pagetext.js must leave the comma to the sentence)`);
 const patches = new URL("../theme-patches/", import.meta.url);
 let words = 0;
 // written by the pre-order app and the delivery box, not by a template: on every machine's page (12-21: English on three)

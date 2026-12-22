@@ -121,7 +121,7 @@ function FitMeter({ handle }) {
    cart" adds that one. `to` is then the store's address of it. */
 /* brief: without the machine's facts and meters (search results mix machines with accessories: beside a machine's card a
    rotary's stood half empty). */
-export function Card({ product, option = null, to = `/products/${product.handle}`, brief = false }) {
+export function Card({ product, option = null, to = `/products/${product.handle}`, brief = false, pop = false }) {
   const machine = product.kind === "machine";
   const sale = option || product;
   const pics = useMemo(() => [...new Set([option?.image || (machine ? frontImg(product) : product.images[0]), ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
@@ -150,7 +150,7 @@ export function Card({ product, option = null, to = `/products/${product.handle}
           {(!sale.available || sale.compareAt > sale.price) && <i className="ih-card-break" aria-hidden="true" />}
           {!sale.available ? <em className="out">{t("Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>
         <div className="ih-card-btns">
-          <AddButton product={product} option={option} className="ih-btn line sm" drop="up" />
+          <AddButton product={product} option={option} className="ih-btn line sm" drop="up" pop={pop} />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
         </div>
       </div>

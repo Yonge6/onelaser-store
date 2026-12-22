@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.",
  "How fast can Hydra cut?",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.",
  "Can I engrave on metal with Hydra?",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed",
  "laser engraving projects",

@@ -114,6 +114,8 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
     }
     const again = link("/products/demo-host-dale"); click(again); again.at.href = "/products/demo-host-bobby";
     if (click(again)) fails.push("src/shopify/teampages.js: a link the app uses again for a host in the store still opens the call");
+    const phone = link("/products/demo-host-dale"); click(phone); phone.at.href = "tel:+15550100";
+    if (click(phone)) fails.push("src/shopify/teampages.js: a link the app uses again for a phone number still opens the call");
     [globalThis.window, globalThis.document, globalThis.CustomEvent] = kept;
   }
   // small words must stand out from their ground (4.5 : 1)

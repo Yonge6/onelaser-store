@@ -20,25 +20,28 @@ export const POWERS = {
 /* The machines people pick from, with the lasers each one has had (store titles and versions, read 2026-12-22): a Hydra
    Hybrid has a 38W RF and a glass tube, a Hydra Pro (and every Hydra 7 Gen2) one 70W RF; the 80W glass tube is Hydra 7 Gen1.
    The 70W RF has no table on the live page (its id is not in POWERS): the choice stays, so that nobody with a 70W tube works
-   with the 38W numbers, and the page offers support. Cobra 8 (90W) has no table at all and is left out (the user, 12-22).
-   VertiGo is left out too: it runs up to 800 mm/s and turns cups, the 38W table says 1000 mm/s and cuts flat sheets. */
+   with the 38W numbers, and the page offers support. Cobra 8 (90W) has no table at all and is left out, and so is XT with its
+   55W table (the user, 12-22). VertiGo is in, with a laser id of its own: it runs up to 800 mm/s and turns cups, the 38W table
+   says 1000 mm/s and cuts flat sheets, so until it has a table of its own the page offers support and what fits it. */
 const RF38 = ["38w", "38W", "RF"], RF70 = ["70w", "70W", "RF"];
 const glass = (watts) => [`${watts}w`, `${watts}W`, "glass"];
 export const MACHINES = [
   { id: "xrf", name: "XRF", lasers: [RF38, RF70] },
-  { id: "xt", name: "XT", lasers: [glass(55)] },
   { id: "cobra-10", name: "Cobra 10", lasers: [glass(100)] },
   { id: "cobra-14", name: "Cobra 14", lasers: [glass(130)] },
   { id: "hydra-7", name: "Hydra 7", lasers: [RF38, glass(80), RF70] },
   { id: "hydra-9", name: "Hydra 9", lasers: [RF38, glass(100), RF70] },
   { id: "hydra-13", name: "Hydra 13", lasers: [RF38, glass(130), RF70] },
   { id: "hydra-16", name: "Hydra 16", lasers: [RF38, glass(150), RF70] },
+  { id: "vertigo", name: "VertiGo", lasers: [["vertigo-38w", "38W", "RF"]] },
 ];
 /** "38W RF", "100W glass" in the visitor's language. */
 export const laserName = ([, watts, kind]) => (kind === "RF" ? `${watts} RF` : tf("{watts} glass", { watts }));
 
-/** The tabs of the live page, in its order, each with its laser. */
-export const TABS = data.tabs.map((tab) => ({ ...tab, ...POWERS[tab.tab] }));
+/** Live tabs the page leaves out: 55W is XT's. */
+export const LEFT_OUT = ["55W (CO2)"];
+/** The other tabs of the live page, in its order, each with its laser. */
+export const TABS = data.tabs.filter((tab) => !LEFT_OUT.includes(tab.tab)).map((tab) => ({ ...tab, ...POWERS[tab.tab] }));
 
 /* Groups for "find a material fast". Keys are the material names exactly as the live page writes them
    (it writes "Powder-Coated Tumblers" on 38W and "Powdercoated Tumblers" elsewhere). */
@@ -58,14 +61,15 @@ export const GROUP_OF = {
 };
 
 /* The live page names one material differently from tab to tab: changing the machine keeps the material that was picked. */
-const SAME = [["Plywood", "Birch Ply"], ["Powder-Coated Tumblers", "Powdercoated Tumblers", "Coated Metals"]];
-/** The name this laser's table uses for a picked material; its first material when it has none. */
+const SAME = [["Plywood", "Birch Ply"], ["Powder-Coated Tumblers", "Powdercoated Tumblers"]];
+const alsoCalled = (name) => SAME.find((set) => set.includes(name)) || [name];
+/** The name this laser's table uses for a picked material; null when it has none (never another material's numbers). */
 export const nameAt = (tab, name) => {
   const has = (n) => tab.materials.some((m) => m.name === n);
-  return has(name) ? name : SAME.find((set) => set.includes(name))?.find(has) || tab.materials[0].name;
+  return has(name) ? name : alsoCalled(name).find(has) || null;
 };
 
-/** The picture of a finished piece in this material: public/assets/settings/mat-….webp, 400 x 400, and -s, 96 x 96, for the
+/** The picture of a finished piece in this material: public/assets/settings/mat-….webp, 480 x 480, and -s, 96 x 96, for the
    buttons (made with ChatGPT, 12-22). */
 const PIC = { "Birch Ply": "plywood", "Powdercoated Tumblers": "powder-coated-tumblers" };
 export const materialPic = (name, small) => `settings/mat-${PIC[name] || name.toLowerCase().replace(/ /g, "-")}${small ? "-s" : ""}.webp`;
@@ -79,15 +83,12 @@ export const materialName = (name) => ({
   Ceramic: t("Ceramic"), Glass: t("Glass"), Marble: t("Marble"), Slate: t("Slate"), Tile: t("Tile"), "Mother of Pearl": t("Mother of Pearl"),
 })[name] || name;
 
-/** The materials a search finds, and the one that Enter takes: "glass" is Glass, not Fiberglass. */
+/** The materials a search finds, and the one that Enter takes: "glass" is Glass, not Fiberglass; "plywood" finds Birch Ply. */
 export const findMaterials = (names, query) => {
-  const words = query.trim().toLowerCase(), said = (n) => [n.toLowerCase(), materialName(n).toLowerCase()];
+  const words = query.trim().toLowerCase(), said = (n) => alsoCalled(n).flatMap((x) => [x.toLowerCase(), materialName(x).toLowerCase()]);
   const found = names.filter((n) => said(n).some((x) => x.includes(words)));
   return { found, best: found.find((n) => said(n).includes(words)) || found[0] };
 };
-
-/** Where to buy a material in the store, for the ones it sells. */
-export const SHOP_FOR = { Acrylic: ["/collections/acrylic", () => t("Shop acrylic sheets")], Leatherette: ["/collections/leatherette", () => t("Shop leatherette")] };
 
 /* How the cells are written. The live values stay as they are; only units and words are added around them.
    "x" is the live page's mark for "no setting at this power"; "/" means no thickness (an engraving row). */

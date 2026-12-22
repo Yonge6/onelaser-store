@@ -1007,7 +1007,7 @@
  "Warranty Policy": "保修政策",
  "Refund Policy": "退款政策",
  "Does Hydra {0} Gen2 come as a Hybrid?": "Hydra {0} Gen2 有 Hybrid 版吗？",
- "No. Hydra {0} Gen2 has one air-cooled {1}W RF tube that engraves and cuts. Hydra {2} {3} and {4} Gen2 also come as a Hybrid, with a glass tube for cutting.": "没有。Hydra {0} Gen2 只有一根风冷 {1}W RF 射频管，雕刻和切割都用它。Hydra {2} {3} 和 {4} Gen2 还有 Hybrid 版，带一根切割用的玻璃管。",
+ "No. Hydra {0} Gen2 has one air-cooled {1}W RF tube that engraves and cuts. Hydra {2}, {3} and {4} Gen2 also come as a Hybrid, with a glass tube for cutting.": "没有。Hydra {0} Gen2 只有一根风冷 {1}W RF 射频管，雕刻和切割都用它。Hydra {2}、{3} 和 {4} Gen2 还有 Hybrid 版，带一根切割用的玻璃管。",
  "No. The {0}W RF metal tube is air-cooled.": "不需要。{0}W RF 金属射频管是风冷的。",
  "It ships by freight. We use LTL freight carriers with liftgate service for most deliveries.": "机器走货运。大多数订单由带升降尾板的零担货车配送。",
  "Freight cost and when it ships are shown next to the buy button. Details are in the": "运费和发货时间显示在购买按钮旁边。详见",

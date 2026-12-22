@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { asset } from "../lib.js";
-import { Icon, Link } from "../components/ui.jsx";
-import { GROUP_OF, GROUPS, MACHINES, NONE, SHOP_FOR, TABS, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
+import { asset, img, money, products } from "../lib.js";
+import { AddButton, Icon, Link } from "../components/ui.jsx";
+import { Card } from "./Collection.jsx";
+import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
+import { ROUND, SOLD, gearFor, jobShop, lensFor, sheetsFor } from "../data/settingsShop.js";
+import { MATERIALS, ROTARIES } from "../data/supplies.js";
+import { PRERENDER } from "../shopify/shop.js";
 import "../settings.css";
 
 /* Laser settings for different materials: #/laser-settings here, /pages/laser-cutter-engraving-settings-for-different-materials
@@ -19,19 +23,70 @@ const cell = (v) => (v === NONE ? <span title={t("No setting listed")}>×</span>
 /** 350 DPI, 1.5" lens: a phone leaves the word out, the column's title says it (settings.css). */
 const withUnit = (v) => { const text = dpiOrLens(v), at = text.indexOf(" "); return v === NONE || at < 0 ? cell(text) : <>{text.slice(0, at)}<span className="lset-unit">{text.slice(at)}</span></>; };
 
-function MaterialCard({ material, id, laser }) {
-  const shop = SHOP_FOR[material.name];
+/** A lens size in the table leads to that lens in the store, when it has one for this machine. */
+function Lens({ size, on }) {
+  const lens = on && /"$/.test(size) && lensFor(products, on.machineId, on.laserId, size);
+  return lens ? <Link to={`/products/${lens.product.handle}?variant=${lens.option.id}`} className="lset-lens">{withUnit(size)}</Link> : withUnit(size);
+}
+
+/** One thing to buy under the table. A lens is already the size the table names. Drawn ahead of time without its price: that always comes from the store. */
+function Buy({ item: { product, option } }) {
+  const to = `/products/${product.handle}${option ? `?variant=${option.id}` : ""}`;
+  const name = option ? `Focal Lens, ${option.title.split(" ")[0]}` : MATERIALS[product.handle]?.name || ROTARIES[product.handle]?.name || product.name.split(" – ")[0];
+  return (
+    <li>
+      <Link to={to} className="lset-buy">
+        <img src={img(product.images[0], 400)} alt="" loading="lazy" />
+        <b>{name}</b>
+        {!PRERENDER && <span>{!option && product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money((option || product).price)}</span>}
+      </Link>
+      {!PRERENDER && <AddButton product={product} option={option} className="ih-btn line sm" />}
+    </li>
+  );
+}
+
+/** One row of the store's own product cards that slides sideways, with the way to all of them over it and at its end
+    (the user, 12-22: "一行展示可以左右滚动，点击可以跳到全部配件和全部材料"). */
+function Shelf({ title, list, to, all }) {
+  const row = useRef(null);
+  const [at, setAt] = useState({ start: true, end: false });
+  const handles = list.map((p) => p.handle).join();
+  useEffect(() => {
+    const el = row.current; if (!el) return undefined;
+    const read = () => setAt({ start: el.scrollLeft <= 2, end: el.scrollLeft >= el.scrollWidth - el.clientWidth - 2 });
+    el.scrollLeft = 0; read(); // another machine: its row from the start
+    el.addEventListener("scroll", read, { passive: true }); window.addEventListener("resize", read);
+    return () => { el.removeEventListener("scroll", read); window.removeEventListener("resize", read); };
+  }, [handles]);
+  if (!list.length) return null;
+  const turn = (dir) => row.current.scrollBy({ left: dir * row.current.clientWidth * 0.8, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  return (
+    <section className="lset-shelf">
+      <header>
+        <h2>{title}</h2>
+        <Link to={to}>{all}<Icon name="chevron" size={14} /></Link>
+        {!(at.start && at.end) && <span className="ih-arrows">
+          <button type="button" aria-label={t("Previous")} disabled={at.start} onClick={() => turn(-1)}><Icon name="chevron" size={18} /></button>
+          <button type="button" aria-label={t("Next")} disabled={at.end} onClick={() => turn(1)}><Icon name="chevron" size={18} /></button>
+        </span>}
+      </header>
+      <div className="lset-row" ref={row}>
+        {list.map((p) => <Card key={p.handle} product={p} pop />)}
+        <Link to={to} className="lset-all"><span><Icon name="arrow" size={22} /></span><b>{all}</b></Link>
+      </div>
+    </section>
+  );
+}
+
+function MaterialCard({ material, id, laser, on }) {
   const rows = material.rows.filter(([, , speed]) => speed !== NONE);
   const without = material.rows.filter(([, , speed]) => speed === NONE).map(([thick]) => thick);
   return (
     <article className="lset-card" aria-labelledby={id}>
+      <img className="lset-pic" src={asset(materialPic(material.name))} alt="" width="480" height="480" loading="lazy" />
       <header>
-        <img src={asset(materialPic(material.name))} alt="" width="400" height="400" loading="lazy" />
-        <div>
-          <h2 id={id}>{materialName(material.name)}</h2>
-          <p>{laser}</p>
-          {shop && <Link to={shop[0]} className="lset-shop">{shop[1]()}<Icon name="chevron" size={14} /></Link>}
-        </div>
+        <h2 id={id}>{materialName(material.name)}</h2>
+        <p>{laser}</p>
       </header>
       <table>
         <thead>
@@ -51,7 +106,7 @@ function MaterialCard({ material, id, laser }) {
             <td>{cell(min)}</td>
             <td>{cell(max)}</td>
             <td>{air === NONE ? cell(air) : airName(air)}</td>
-            <td>{withUnit(dpi)}</td>
+            <td><Lens size={dpi} on={on} /></td>
           </tr>
         ))}</tbody>
       </table>
@@ -75,6 +130,7 @@ export default function Settings() {
   const tab = TABS.find((x) => x.id === laser[0]);
   const material = tab && nameAt(tab, at.material);
   const names = tab ? [...new Set(tab.materials.map((m) => m.name))] : [];
+  const buys = material ? jobShop(products, { machineId: machine.id, laserId: laser[0], material, rows: tab.materials.find((m) => m.name === material).rows }) : [];
   const { found, best } = findMaterials(names, query);
   /* On a phone the table stands under the list of materials: bring it into view, below the bar at the top. */
   const choose = (name) => {
@@ -98,7 +154,7 @@ export default function Settings() {
           </div>
           <div className="lset-machines">
             {MACHINES.map((m) => (
-              <button key={m.id} type="button" aria-pressed={m.id === machine.id} onClick={() => m.id !== machine.id && pick({ machine: m.id, laser: 0 })}>
+              <button key={m.id} type="button" aria-pressed={m.id === machine.id} onClick={() => { if (m.id === machine.id) return; setQuery(""); pick({ machine: m.id, laser: 0 }); }}>
                 <img src={asset(`settings/${m.id}.webp`)} alt="" width="224" height="128" />
                 <b>{m.name}</b>
               </button>
@@ -106,7 +162,7 @@ export default function Settings() {
           </div>
           {machine.lasers.length > 1 && <div className="lset-lasers" role="group" aria-labelledby="lset-laser">
             <p id="lset-laser">{tf("Which laser on your {machine}?", { machine: machine.name })}</p>
-            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" aria-pressed={i === at.laser} onClick={() => pick({ laser: i })}>{laserName(l)}</button>)}</div>
+            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" aria-pressed={i === at.laser} onClick={() => { setQuery(""); pick({ laser: i }); }}>{laserName(l)}</button>)}</div>
           </div>}
         </section>
 
@@ -138,12 +194,24 @@ export default function Settings() {
           <div className="lset-answer" ref={answer} aria-live="polite">
             {TABS.map((x) => (
               <div key={x.id} className="lset-list" hidden={x !== tab}>
-                {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} /></div>)}
+                {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} on={x === tab ? { machineId: machine.id, laserId: laser[0] } : null} /></div>)}
               </div>
             ))}
-            <p className="lset-tip"><Icon name="target" size={20} tone /><span><b>{t("Test on scrap first")}</b>{t("Every machine, lens and batch of material is a little different. Run a small test, then adjust speed and power.")}</span></p>
+            {tab && !material && <div className="lset-empty">
+              <h2>{tf("No settings for {material} with this laser", { material: materialName(at.material) })}</h2>
+              <p>{t("Pick another material, or ask our support team.")}</p>
+              <Link href={TICKET} className="btn-soft">{t("Ask support")}</Link>
+            </div>}
+            {buys.length > 0 && <section className="lset-job" aria-labelledby="lset-job">
+              <h2 id="lset-job">{SOLD[material] || ROUND.has(material) ? t("Shop for this job") : tf("For your {machine}", { machine: machine.name })}</h2>
+              <ul>{buys.map((x) => <Buy key={x.product.handle} item={x} />)}</ul>
+            </section>}
+            <p className="lset-tip" hidden={!material}><Icon name="target" size={20} tone /><span><b>{t("Test on scrap first")}</b>{t("Every machine, lens and batch of material is a little different. Run a small test, then adjust speed and power.")}</span></p>
           </div>
         </div>
+
+        <Shelf title={tf("Accessories for your {machine}", { machine: machine.name })} list={PRERENDER ? [] : gearFor(products, machine.id, laser[0])} to="/collections/accessories" all={t("All accessories")} />
+        <Shelf title={t("Laser-ready materials")} list={PRERENDER ? [] : sheetsFor(products, machine.id)} to="/collections/materials" all={t("All materials")} />
 
         <section className="lset-help">
           <Icon name="headset" size={24} tone />

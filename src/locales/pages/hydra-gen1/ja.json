@@ -478,7 +478,7 @@
  "The maximum engraving speed is an impressive {0} mm/s, paired with {1}G acceleration. This performance rivals the fastest professional-grade lasers in the industry, ensuring both speed and precision for your engraving projects.": "彫刻速度は最高{0} mm/s、加速度は{1}G。業界最速クラスのプロ仕様レーザーに匹敵する性能で、スピードと精度を両立した彫刻ができます。",
  "How fast can Hydra cut?": "Hydraのカット速度は？",
  "This will depend on the model, the glass tube's wattage, and how thick the material is.": "機種、ガラス管の出力、素材の厚さによって異なります。",
- "For example, if you are cutting ⅛” acrylic on the Hydra {0} you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2} you will be able to cut it going {3} mm/s or faster.": "例えば、厚さ⅛ inのアクリルをカットする場合、Hydra {0}のガラス管では約{1} mm/s、Hydra {2}では{3} mm/s以上でカットできます。",
+ "For example, if you are cutting ⅛” acrylic on the Hydra {0}, you can cut this with the glass tube going about {1} mm/s, but with the Hydra {2}, you will be able to cut it going {3} mm/s or faster.": "例えば、厚さ⅛ inのアクリルをカットする場合、Hydra {0}のガラス管では約{1} mm/s、Hydra {2}では{3} mm/s以上でカットできます。",
  "Can I engrave on metal with Hydra?": "Hydraで金属に彫刻できますか？",
  "You cannot engrave directly on plain, untreated metal with Hydra now. However, you can engrave on painted, anodized, or coated metals. The coating or surface treatment allows the laser to effectively mark the metal underneath, making it suitable for detailed": "現在、Hydraでは表面処理のない金属に直接彫刻できません。塗装、アルマイト処理、コーティングを施した金属には彫刻できます。コーティングや表面処理により、その下の金属にレーザーで効果的にマーキングできるので、細かな",
  "laser engraving projects": "レーザー彫刻に適しています",

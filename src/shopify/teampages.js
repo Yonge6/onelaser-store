@@ -22,7 +22,9 @@ export function hostLinks() {
   };
   for (const kind of ["pointerover", "focusin", "click"]) document.addEventListener(kind, toCall, true); // the app draws the list late and anew
   document.addEventListener("click", (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !e.target?.closest?.("a[data-host]")) return;
+    const a = e.target?.closest?.("a[data-host]");
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !a) return;
+    if (a.getAttribute("href") !== CONSULT_URL) { a.removeAttribute("data-host"); return; } // the app wrote another address since (a phone number): it works as written
     e.preventDefault();
     window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "book" } }));
   });
