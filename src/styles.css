@@ -5519,6 +5519,11 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .mega-tiles.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* prices on one line: they stand at the foot of the card, however many lines the words above take */
 .mega-tiles .mega-series-main strong { margin-top: auto; padding-top: 8px; }
+/* Lasers: some cards have a row of models under the price, so the four cards share their rows instead */
+.mega-series:not(.mega-tiles) { grid-template-rows: repeat(4, auto) 1fr; row-gap: 0; }
+.mega-series:not(.mega-tiles) article { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+.mega-series:not(.mega-tiles) .mega-series-main { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.mega-series:not(.mega-tiles) .mega-models { align-self: start; }
 .mega-tiles .mega-series-img { display: grid; place-items: center; }
 .mega-tile-product { position: static !important; width: 74%; height: 74%; object-fit: contain; }
 .mega-series-img .mega-tile-cover { position: absolute !important; inset: 0; width: 100%; height: 100% !important; object-fit: cover; filter: none !important; }

@@ -48,6 +48,7 @@ for (const cls of ["finder-pill", "store-btn"]) if (!new RegExp(`className="${cl
 
 /* "From $" stands on one line across the cards of a menu (the user, 12-22). */
 if (!css.includes(".mega-tiles .mega-series-main strong { margin-top: auto;") || !/\.mega-series-main \{[^}]*flex-direction: column; flex: 1;/.test(css)) fails.push("src/styles.css: the price in a menu card must stand at the card's foot (.mega-tiles .mega-series-main strong { margin-top: auto }), or prices sit at different heights");
+if (!css.includes(".mega-series:not(.mega-tiles) .mega-series-main { display: grid; grid-row: span 4; grid-template-rows: subgrid; }")) fails.push("src/styles.css: the cards of the Lasers menu must share their rows (subgrid), or a longer line in one card (German, French) pushes its price down");
 
 /* 4. The drawn header (before the script arrives) is tightened by the same code. */
 if (process.argv.includes("--theme")) {

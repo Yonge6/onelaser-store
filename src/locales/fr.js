@@ -1513,7 +1513,7 @@ export default {
   "Visa, Mastercard, Amex, Discover": "Visa, Mastercard, Amex, Discover",
   "You apply and get approved by ClickLease. OneLaser creates an invoice with the order total and items; ClickLease uses it to generate your contract. Once you sign, ClickLease pays OneLaser directly and we ship your order.": "Vous faites la demande et ClickLease vous accorde le financement. OneLaser établit une facture avec le total et les articles ; ClickLease s'en sert pour créer votre contrat. Une fois signé, ClickLease paie directement OneLaser et nous expédions votre commande.",
   "You'll finish on PayPal": "Vous finaliserez le paiement sur PayPal",
-  "From {price}": "À partir de {price}",
+  "From {price}": "Dès {price}",
   "See the {policy} for conditions.": "Consultez la {policy} pour connaître les conditions.",
   "Ask about current financing options on the call.": "Renseignez-vous sur les offres de financement actuelles pendant l'appel.",
   "Buying for a business and need steady output.": "Vous achetez pour une entreprise et avez besoin d'une production régulière.",
