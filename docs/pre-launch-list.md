@@ -245,7 +245,10 @@
 - `/pages/trade-up`、`/pages/education`：机器卡还是一代 XRF / Hydra 9 的旧标语，没有 Cobra 和 Hydra Gen2。
 - `/pages/user-manual`：没有 Cobra 的说明书。帮助中心有网页版（`/blogs/knowledge/onelaser-cobra-user-manual`），先链过去，或等 PDF。
 - Hydra Gen2 分类页的搜索标题里 "Hydrid System" 应为 "Hybrid System"（后台 SEO 字段）。
-- XRF Gen2 页没有运费说明和发货时间两块。
+- ~~XRF Gen2 页没有运费说明和发货时间两块。~~ 12-22 已补：运费 $399（结账实测），发货时间跟库存走。
+- XRF Gen2 上线前核对：后台 38W 库存是 1 台，页面因此写"24 小时内发货"；仓库若没有现货，先把库存改对。70W 库存 0，显示预订、30 个工作日内发货。
+- XRF Gen2 选 70W 时，主图是带增高底座的机器，但卖的是单机：后台给 70W 换一张单机图。
+- XRF Gen2 公开后，在初代 XRF 页顶部也加上 XRF Gen2 / XRF Gen1 / XT 切换条（现在不加：Gen2 还没公开）。
 - 博客封面是同一套红黑模板，图里的小字在手机上看不清；由 Trung 决定要不要重做。
 - GPT 审查 12-21 的建议，未做：
   - 商品多起来以后核对：搜索每页 100 条、分类起价只看前 100 件商品。
