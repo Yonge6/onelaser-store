@@ -42,6 +42,9 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   if (new Set(has.values()).size !== has.size) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
   if (/file_img_url|file_url/.test(film)) bad.push("os26-gallery-video.liquid: Shopify's file filters do not know a video's cover (they print the grey no-image picture); write the cdn address");
   if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");
+  for (const m of gallery.matchAll(/<div [^>]*?onclick="show(?:Image|Video)Wrapper\(\)"/g)) if (!/role="button" tabindex="0" onkeydown=/.test(m[0])) bad.push("theme-patches/product-media-gallery.liquid: Image, Video and the video's capsule are plain boxes; without role, tabindex and onkeydown the keyboard cannot use them");
+  if (!/function close\(back\)[\s\S]*?video"\)\?\.play\(\)/.test(js)) bad.push("spin.js close(): the capsule's small video must go on after 360° is closed (open() stops it)");
+  if (!/max-width: 1199px\) \{\n[^}]*os26-spin-row \{ flex-wrap: wrap; \}/.test(css)) bad.push("spin.css: on tablets the small pictures need a line of their own, or only one shows beside the two capsules");
 }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with the lid opening, 5 languages`);

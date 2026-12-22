@@ -60,6 +60,13 @@ for (const [handle, c] of Object.entries(cardVideo)) {
     if (!data.includes(`os26_page == 'home' -%}{%- assign os26_p = all_products['${h}']`)) bad.push(`card ${h}: not in the catalog; hand its price over on the home page (shopify-theme/snippets/os26-data.liquid), or the card never shows`);
   }
 }
+// The cards turn by themselves while they are on screen and stop where they are under the pointer (the user, 12-22).
+{
+  const home = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8"), hook = home.slice(home.indexOf("function useCardClip"), home.indexOf("function HomeCard"));
+  if (!/if \(seen && !held\) \{[^}]*v\.play\(\)/.test(hook) || !/else v\.pause\(\);/.test(hook)) bad.push("Home.jsx useCardClip: a card on screen plays by itself, and only pauses (no jump to the start) under the pointer");
+  if (!/e\.pointerType === "mouse"/.test(hook)) bad.push("Home.jsx useCardClip: only a mouse may stop a card; a finger that touched it would leave it stopped");
+  if (!/!NO_MOTION &&[^;]*saveData/.test(home)) bad.push("Home.jsx mayTurn: visitors who asked for less motion or less data keep the still picture");
+}
 const seen = new Map();
 for (const [handle, c] of Object.entries(cardVideo)) {
   if (seen.has(c.src)) bad.push(`cards ${seen.get(c.src)} and ${handle} play the same clip: each card shows its own model, cut one from that model's photos`);

@@ -151,43 +151,54 @@ function Hero() {
 // Monthly figure = price ÷ 24, the same "24-month payment" 1laser.com shows on its product pages ($4,399 → $183.29/mo.).
 // It is an illustration, not an offer: the real rate and term depend on the lender's approval.
 
-/* A card plays its machine's clip while the pointer rests on it (cardVideo in site.js): the whole machine from one angle
-   after another, on white that the card blends into its own colour, so the words and buttons stay as they are. A clip is a passage of a
-   longer video: it starts at "start", starts over at "end", and may run slower ("rate"). Only with a mouse: a phone has
-   no pointer to rest. The clip is not loaded before the first visit of the pointer, and not at all for visitors who
-   asked for less motion or less data. When the pointer leaves, the card is as it was. */
-const canHoverPlay = () => typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
-  && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
-function useHoverClip(clip) {
+/* A machine's card turns the machine by itself while the card is on screen (cardVideo in site.js), on white that the card
+   blends into its own colour, so the words and buttons stay as they are; the pointer on the card (or the keyboard in it)
+   stops it where it is, and it goes on when the pointer leaves (the user, 12-22: "自动播放，鼠标放上去暂停"). A clip may be
+   a passage of a longer video: it starts at "start", starts over at "end", and may run slower ("rate"). It is fetched once
+   the page itself has loaded and the card is seen, and not at all for visitors who asked for less motion or less data:
+   they, and phones that refuse to play, keep the still picture. */
+const mayTurn = () => !NO_MOTION && "IntersectionObserver" in window && !navigator.connection?.saveData && !/(^|-)2g$/.test(navigator.connection?.effectiveType || "");
+function useCardClip(clip) {
+  const card = useRef(null);
   const ref = useRef(null);
-  const timer = useRef(0);
-  const [armed, setArmed] = useState(false); // the pointer has been here: the clip is in the page
-  const [over, setOver] = useState(false);
-  const [playing, setPlaying] = useState(false); // frames are coming: the clip may cover the card
+  const [seen, setSeen] = useState(false); // at least half of the card is on screen
+  const [armed, setArmed] = useState(false); // it has been: the clip is in the page
+  const [held, setHeld] = useState(false); // the pointer or the keyboard is on the card
+  const [shown, setShown] = useState(false); // the first frames came: the clip covers the still picture from here on
   const start = clip?.start || 0;
+  useEffect(() => {
+    if (!clip || !mayTurn()) return undefined;
+    const io = new IntersectionObserver((es) => setSeen(es[es.length - 1].isIntersecting), { threshold: 0.5 });
+    const watch = () => { if (card.current) io.observe(card.current); };
+    if (document.readyState === "complete") watch(); else window.addEventListener("load", watch, { once: true });
+    return () => { window.removeEventListener("load", watch); io.disconnect(); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (seen) setArmed(true); }, [seen]);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (over) { v.playbackRate = clip?.rate || 1; v.play().catch(() => {}); } // refused or interrupted: the card stays as it is
-    else { v.pause(); v.currentTime = start; setPlaying(false); }
-  }, [over, armed]);
-  useEffect(() => () => clearTimeout(timer.current), []);
+    if (seen && !held) { v.playbackRate = clip?.rate || 1; v.play().catch(() => {}); } // refused or interrupted: the card stays as it is
+    else v.pause(); // where it is, not back at the front
+  }, [seen, held, armed]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!clip) return { cls: "", card: {}, clip: null };
-  const enter = () => { if (!canHoverPlay()) return; clearTimeout(timer.current); timer.current = setTimeout(() => { setArmed(true); setOver(true); }, 140); }; // not for a pointer just passing by
-  const leave = () => { clearTimeout(timer.current); setOver(false); };
   const again = (e) => { const v = e.currentTarget; if ((clip.end && v.currentTime >= clip.end) || v.currentTime < start - 0.5) v.currentTime = start; }; // the passage only, also after the video's own end
+  const mouse = (on) => (e) => { if (e.pointerType === "mouse") setHeld(on); }; // a finger only passes over a card
   return {
-    cls: playing && over ? " clip-on" : "",
-    card: { onMouseEnter: enter, onMouseLeave: leave },
-    clip: !armed ? null : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setPlaying(true)} onTimeUpdate={again} />,
+    cls: shown ? " clip-on" : "",
+    card: {
+      ref: card, onPointerEnter: mouse(true), onPointerLeave: mouse(false),
+      onFocus: (e) => { if (e.target.matches(":focus-visible")) setHeld(true); },
+      onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover")) setHeld(false); },
+    },
+    clip: !armed ? null : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setShown(true)} onTimeUpdate={again} />,
   };
 }
 
 function HomeCard({ p }) {
-  const hover = useHoverClip(p.kind === "machine" ? cardVideo[p.handle] : null);
+  const turn = useCardClip(p.kind === "machine" ? cardVideo[p.handle] : null);
   return (
-    <article className={`ih-card${hover.cls}`} {...hover.card}>
-      {hover.clip}
+    <article className={`ih-card${turn.cls}`} {...turn.card}>
+      {turn.clip}
       <div className="ih-card-info">
         <h3><Link to={`/products/${p.handle}`}>{p.name}</Link></h3>
         <p>{t(shortSlogans[p.handle] || p.tagline)}</p>

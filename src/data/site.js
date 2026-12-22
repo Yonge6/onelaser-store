@@ -381,7 +381,7 @@ export const homeTabs = [
   { label: "Cobra · Value CO₂", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
   { label: "Hydra · Industrial", note: "Hydra Gen2: The Endgame of Industrial CO₂ Lasers. 70W RF floor machines; Hydra 9 and up also come as an RF + glass-tube Hybrid that cuts.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
 ];
-/* Home product cards: the clip a card plays while the pointer rests on it (Home.jsx, useHoverClip). Each clip is one full
+/* Home product cards: the clip a card plays by itself while it is on screen (Home.jsx, useCardClip). Each clip is one full
    turn of the machine's own 3D model on white (3d-models/<machine>, os26-card-<model>-turn.mp4); the visitor does not
    steer it. Only the first-generation XRF has no model: its clip runs through its white-background photos
    (os26-card-xrf-v6.mp4), never an XRF Gen2 picture. One clip per card, of the exact model the card sells;

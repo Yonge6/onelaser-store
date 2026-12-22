@@ -439,8 +439,8 @@
     {% if custom_video_tab %}
       <div class="custom-hidden-desktop custom-hidden-desktop--bottom product-thumbnail-tabs-wrapper">
         <div class="custom-hidden-desktop product-thumbnail-tabs-content">
-          <div class="product-thumbnail-images-wrapper" onclick="showImageWrapper()">Image</div>
-          <div class="product-thumbnail-video-wrapper" onclick="showVideoWrapper()">
+          <div class="product-thumbnail-images-wrapper" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick="showImageWrapper()">Image</div>
+          <div class="product-thumbnail-video-wrapper" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" onclick="showVideoWrapper()">
             <svg xmlns="http://www.w3.org/2000/svg" width="8" height="9" viewBox="0 0 8 9" fill="none">
               <path d="M7.5 3.59958C8.16667 3.98448 8.16667 4.94673 7.5 5.33163L1.5 8.79573C0.833334 9.18063 -4.47338e-07 8.69951 -4.13689e-07 7.92971L-1.10848e-07 1.00151C-7.71986e-08 0.231705 0.833333 -0.249421 1.5 0.13548L7.5 3.59958Z" fill="black"/>
             </svg>
@@ -448,7 +448,7 @@
           </div>
         </div>
       </div>
-      <div class="custom-hidden-mobile product-thumbnail-video-wrapper" onclick="showVideoWrapper()">
+      <div class="custom-hidden-mobile product-thumbnail-video-wrapper" role="button" tabindex="0" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }" aria-label="Video" onclick="showVideoWrapper()">
         {%- if os26_clip != '' -%}{%- render 'os26-gallery-video', product: product, place: 'chip' -%}{%- else -%}
         {{
           product_video
