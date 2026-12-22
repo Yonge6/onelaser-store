@@ -5944,8 +5944,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* Phones: short text links and thin controls get a finger-sized touch area around them; nothing drawn moves. A new small
    link joins the list. */
 @media (max-width: 860px) {
-  .footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a, .lset-missing, .lset-shop, .lset-help a { position: relative; }
-  :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a, .lset-missing, .lset-shop, .lset-help a)::after { content: ""; position: absolute; inset: -11px -6px; }
+  .footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a { position: relative; }
+  :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a)::after { content: ""; position: absolute; inset: -11px -6px; }
   /* the menu bar's icons are drawn at 28 to 32 px and stand 4 px apart */
   .site-header-bar .store-btn { position: relative; }
   :is(.site-header-bar .icon-btn, .site-header-bar .store-btn)::after { content: ""; position: absolute; inset: -8px -2px; }

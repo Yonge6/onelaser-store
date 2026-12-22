@@ -45,6 +45,7 @@
     "vite": "6.4.2"
   },
   "devDependencies": {
-    "liquidjs": "^10.31.1"
+    "liquidjs": "^10.31.1",
+    "postcss": "^8.5.33"
   }
 }

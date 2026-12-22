@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 
 const fails = [];
@@ -326,7 +327,22 @@ if (/data-os26-anchor="FAQS"/.test(rows)) fails.push("os26-pdp.liquid: a line op
 // the user wants the add-ons list open on the page, never folded behind a line
 if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("src/shopify/pdp.css"))) fails.push("the add-ons list is folded again; it stays open on the page");
 // on phones too, and no row of it hidden: 12-21 the last two went behind a "See 2 more" button
-if (/lb-upsell-ppa-card-(?:product|cont)[^{}]*\{[^}]*(?:display:\s*none|max-height|visibility:\s*hidden)/.test(read("src/shopify/pdp.css").replace(/\/\*[\s\S]*?\*\//g, "")) || /See \$\{[^}]*\} more/.test(read("src/shopify/pdp.js"))) fails.push("a row of the add-ons list (Frequently bought together) is hidden: all of them show, on phones too (the user's decision)");
+{
+  const hides = (text) => rules(text, "x").filter((r) => {
+    const part = target(r.sel), list = /\.lb-upsell-ppa-card-cont(?![\w-])/.test(own(part)), row = /\.(?:lb-upsell-ppa-card-product|lb-spc-cont|lb-spc-body)(?![\w-])/.test(own(part));
+    if (part.includes("::") || !(list || row)) return false;
+    const cut = (v) => v && !/^(none|auto|100%|unset|initial|(max|min|fit)-content)$/.test(v);
+    return r.get("display") === "none" || /^(hidden|collapse)$/.test(r.get("visibility") || "") || r.get("content-visibility") === "hidden" || cut(r.get("max-height")) || cut(r.get("height"));
+  }).map((r) => r.sel);
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? walk(`${d}/${f.name}`) : f.name.endsWith(".css") ? [`${d}/${f.name}`] : []));
+  for (const f of walk("src")) for (const sel of hides(read(f))) fails.push(`${f}: "${sel}" hides a row of the add-ons list (Frequently bought together) or cuts the list: all of them show, on phones too (the user's decision)`);
+  if (/See \$\{[^}]*\} more/.test(read("src/shopify/pdp.js"))) fails.push("pdp.js folds the add-ons list again: all of its rows show, on phones too (the user's decision)");
+  // what the first version of this check read wrong (gpt-review 12-21)
+  for (const [text, n] of [
+    [".lb-upsell-ppa-card-product { display : none }", 1], ["@media (max-width: 749px) { .a > .lb-upsell-ppa-card-product:nth-child(n + 5):not(:has(input:checked)) { display: none !important; } }", 1], [".lb-upsell-ppa-card-cont { max-height: 300px; overflow: hidden; }", 1],
+    [".lb-upsell-ppa-card-product .lb-spc-image { max-height: 64px; }", 0], [".lb-upsell-ppa-card-product .lb-spc-details-price-old, .lb-upsell-ppa-card-product::after { display: none; }", 0],
+  ]) if (hides(text).length !== n) fails.push(`scripts/check-pdp.mjs: the add-ons check reads "${text}" wrong`);
+}
 
 const css = read("src/shopify/pdp.css");
 if (!/\.lb-upsell-ppa-card-product:has\(\.lb-spc-details-checkbox:checked\)/.test(css) || !/closest\?\.\("\.os26-pdp \.lb-upsell-ppa-card-product"\)/.test(read("src/shopify/pdp.js"))) fails.push("the add-ons (Selleasy) keep their one-card look, a ticked row in blue, and a click anywhere on a row ticks it (pdp.css, pdp.js)");

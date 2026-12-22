@@ -53,7 +53,9 @@ for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/d
 { // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
   const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
   // a lowercase word, or one that opens the value ("Included", "Under 150W": 12-21 they stayed English); "Up to …" goes through tf
-  const worded = (v) => !sup.UP_TO.test(v) && (/\b[a-z]{3,}\b/.test(v) || /^[A-Z][a-z]{3,}(?![A-Za-z])/.test(v));
+  const worded = (v) => !sup.UP_TO.test(v) && (/^Up to /.test(v) || /\b[a-z]{3,}\b/.test(v) || /^[A-Z][a-z]{3,}(?![A-Za-z])/.test(v));
+  // a figure with a unit is shown through "Up to {x}"; with other words it must have a translation (gpt-review 12-21: "Up to 5 kg" was neither)
+  for (const [v, own] of [["Up to 5 kg", false], ["Up to 8 in", false], ["Up to 4.5×", false], ["Up to 300 mm/s", false], ["Up to 3 of us", true], ["Up to 5 kg, dry", true], ["Under 150W", true], ["150 × 90 mm", false]]) if (worded(v) !== own || (/^Up to /.test(v) && sup.UP_TO.test(v) === own)) { console.error(`check-i18n.mjs reads the accessory fact "${v}" wrong (UP_TO in src/data/supplies.js)`); process.exit(1); }
   for (const a of Object.values(sup.ACCESSORIES)) {
     for (const k of ["lead", "works", "note", "box"]) if (a[k]) keys.add(a[k]);
     if (a.needs?.[1]) keys.add(a.needs[1]);

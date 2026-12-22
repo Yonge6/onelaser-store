@@ -20,6 +20,7 @@
  "src/styles.css .ik-done h1",
  "src/styles.css .fr-copy h2",
  "src/styles.css .lead-body h2",
+ "src/wiki.css .wk-body h2",
  "src/wiki.css .wk-hero h1",
  "src/wiki.css .wk-h1",
  "src/wiki.css .wk-h2"

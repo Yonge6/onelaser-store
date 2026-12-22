@@ -2,7 +2,7 @@
    other than 400/500/600/700, or a font other than the store's (Poppins via var(--font) / inherit) fails the build.
    Fix: pick the nearest step of the scale (node scripts/type-scale.mjs --apply <file> does it for a whole file). */
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import postcss from "postcss";
+import { own, rules, target } from "./css-read.mjs";
 import { SIZES, WEIGHTS, EXEMPT, nearest } from "./type-scale.mjs";
 
 const fails = [];
@@ -43,26 +43,20 @@ for (const f of walk("src").filter((f) => /\.jsx?$/.test(f))) readFileSync(f, "u
 /* A page's heading (h1, h2, .xx-h2 of 24 px and more) is 600, as on the home page (12-21: half the pages had 700).
    HEAVY: still 700 (old previews, the blog, the Help Center drafts, the machine pages' own style). Only ever fewer. */
 const HEAVY = new Set(JSON.parse(readFileSync("scripts/heading-debt.json", "utf8")));
-const heavy = (text, file) => {
-  const out = [];
-  postcss.parse(text, { from: file }).walkRules((r) => {
-    let size, weight;
-    r.each((d) => {
-      if (d.type !== "decl") return;
-      const f = d.prop === "font" && d.value.match(/^(?:.*?\s)?(\d+(?:\.\d+)?)px/);
-      if (f) { size = Number(f[1]); weight = d.value.match(/^(?:italic\s+)?(\d{3}|bold)\b/)?.[1] || "400"; }
-      if (d.prop === "font-size") size = parseFloat(d.value);
-      if (d.prop === "font-weight") weight = d.value;
-    });
-    if (!(size >= 24) || !/^(700|bold)/.test(weight || "")) return;
-    for (const sel of r.selectors) if (/(^|[\s>+~.-])h[12]$/.test(sel.trim())) out.push(`${file} ${sel.trim()}`);
-  });
-  return out;
+const isHeading = (sel) => {
+  const part = target(sel);
+  if (part.includes("::")) return false;
+  return /^h[12](?![\w-])/.test(part) || /\.(?:[\w-]*-)?h[12](?![\w-])/.test(own(part)) || /:(?:is|where)\([^)]*(?:^|[\s(,>])h[12](?![\w-])/.test(part);
 };
-{ // the two ways past the first version of this check (gpt-review 12-21)
-  const n = heavy('h2 { font: 700 32px/40px Poppins; } .a h1, .b { font-size: 24px; font-weight: 700; }', "x").length, no = heavy('h2 { font-size: 32px; font-weight: 600; /* was font-weight: 700 */ }', "x").length;
-  if (n !== 2 || no) fails.push("scripts/check-type-scale.mjs: the heading check no longer sees both ways of writing a weight");
-}
+const heavy = (text, file) => [...new Set(rules(text, file).filter((r) => isHeading(r.sel) && /^(700|bold)/.test(r.get("font-weight") || "") && Math.max(0, ...(r.get("font-size") || "").match(/\d+(?:\.\d+)?(?=px)/g)?.map(Number) || []) >= 24).map((r) => `${file} ${r.sel}`))];
+// the ways past the earlier versions of this check (gpt-review 12-21), and what it must leave alone
+for (const [text, n] of [
+  ["h2 { font: 700 32px/40px Poppins; }", 1], [".a h1, .b { font-size: 24px; font-weight: 700; }", 1],
+  [".a h1, .a h2 { font-weight: 700; } .a h2 { font-size: 24px; }", 1], ["h2 { font-weight: 700; } @media (min-width: 900px) { h2 { font-size: 32px; } }", 1],
+  ["h2.title { font-size: 24px; font-weight: 700; }", 1], [".a > h1:first-child, h2[data-x] { font-size: 24px; font-weight: 700; }", 2], [":is(h1, h2) { font-size: 24px; font-weight: 700; }", 1],
+  ["h2 { font-size: 32px; font-weight: 600; /* was font-weight: 700 */ }", 0], ["h2 { font-size: 32px; font-weight: 700; } h2 { font-weight: 600; }", 0],
+  ["h2 b, h2::before, .x:not(h2) { font-size: 32px; font-weight: 700; }", 0], ["h2 { font-size: 20px; font-weight: 700; }", 0],
+]) if (heavy(text, "x").length !== n) fails.push(`scripts/check-type-scale.mjs: the heading check reads "${text}" wrong`);
 const now = new Set(Object.entries(css).flatMap(([f, text]) => heavy(text, f)));
 for (const h of now) if (!HEAVY.has(h)) fails.push(`${h}: a page's heading is weight 600, not 700`);
 for (const h of HEAVY) if (!now.has(h)) fails.push(`"${h}" is not 700 any more: take it off scripts/heading-debt.json`);
