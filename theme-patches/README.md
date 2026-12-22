@@ -151,3 +151,7 @@ them again without re-reading the draft theme first, since someone may have chan
   "XRF gen2 不能加购不能下单 按钮上写敬请期待吧") gets one "Coming soon" button; the blocks that sell, ship or finance it are passed
   over (`os26_sells`). `snippets/os26-soon.liquid` is written by the build. Kept by scripts/check-soon.mjs. On sale: take the
   handle out of `COMING_SOON`, build, upload.
+- 2026-12-22 `product-media-gallery.liquid` (snippets/): a machine without a video in its product gets one from
+  `snippets/os26-gallery-video.liquid`, shown the theme's own way, so every machine page has the small pictures, "360°" and
+  the video in one row like the XRF Gen2 (the user: "360 度 和 视频 应该都要"). The products themselves are untouched: a video
+  added there would show on the live store. The file as it was is in `before/`.

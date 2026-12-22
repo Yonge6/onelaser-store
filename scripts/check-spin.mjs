@@ -31,5 +31,14 @@ if (!js.includes(".map(load))")) bad.push("spin.js swing(): load the lid-open, l
 if (!js.includes("const deg = k.slice(1) * 10")) bad.push("spin.js draw(): the angle read out must be that of the picture on show (k), not the one asked for (i)");
 if (!js.includes("vel = 0; drag = null;\n    box.hidden = true")) bad.push("spin.js close(): drop the drag before hiding, or the angle becomes NaN when the pointer moves on");
 if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call handOver() before the lid button is hidden or disabled, or the keyboard is lost");
+/* Every machine page has "360°" and the video side by side, as the XRF Gen2 page does (the user, 12-22: "360 度 和 视频 应该都要"). */
+{
+  const film = readFileSync("shopify-theme/snippets/os26-gallery-video.liquid", "utf8"), gallery = readFileSync("theme-patches/product-media-gallery.liquid", "utf8");
+  const has = new Map([...film.matchAll(/when '([\w-]+)'\n +assign clip = '([0-9a-f]{32}\/\d+)'/g)].map((m) => [m[1], m[2]]));
+  const OWN = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]; // its product holds a video in the store
+  for (const [, h] of liquid.matchAll(/when '([\w-]+)'/g)) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} has the 360° view but no video: add its clip to os26-gallery-video.liquid`);
+  if (new Set(has.values()).size !== has.size) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
+  if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");
+}
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with the lid opening, 5 languages`);

@@ -1,0 +1,51 @@
+{% doc %}
+  The video of a machine page's picture area, for machines whose product holds no video in the store (a video there would
+  show on the live store too). Asked for by snippets/product-media-gallery.liquid (theme-patches/); looks and works like
+  the XRF Gen2's own. Each clip shows its own machine first, then real work and finished pieces; no clip names another
+  model. The files: Content > Files, os26-gallery-<machine>.mp4. Kept by scripts/check-spin.mjs.
+
+  @param {product} product - The machine
+  @param {string} place - "big" (plays when it is opened) or "chip" (the small one beside the pictures, computers only)
+{% enddoc %}
+{%- liquid
+  assign clip = ''
+  case product.handle
+    when 'onelaser-xrf-desktop-laser-machine'
+      assign clip = '9c66f2237f13496ca89e9a4c222cd68c/106261299'
+      assign clip_name = 'OneLaser XRF at work'
+    when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine'
+      assign clip = '83d93f1298be4cd682d19c7605db7fa0/106261291'
+      assign clip_name = 'OneLaser Hydra 7 Gen2'
+    when 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine'
+      assign clip = '76bda1cd1bbd41858b03c493d1976d27/106261292'
+      assign clip_name = 'OneLaser Hydra 9 Gen2'
+    when 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine'
+      assign clip = '4c3bda8dc2644b18899e6ed9380d5c5d/106261293'
+      assign clip_name = 'OneLaser Hydra 13 Gen2'
+    when 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine'
+      assign clip = '9324521d14f54db9924e5a1837cf244e/106261294'
+      assign clip_name = 'OneLaser Hydra 16 Gen2'
+    when 'cobra-8-90w-co2-laser-engraver-cutter'
+      assign clip = '371550d818c6498394bcf0eea1e1562c/106261295'
+      assign clip_name = 'OneLaser Cobra 8'
+    when 'cobra-10-100w-co2-laser-engraver-cutter'
+      assign clip = 'e3c130ded78245db8e759dcd7bd5c562/106261296'
+      assign clip_name = 'OneLaser Cobra 10'
+    when 'cobra-14-130w-co2-laser-engraver-cutter'
+      assign clip = 'c96a3375d7fd4ed1aced54f3afa67e6e/106261297'
+      assign clip_name = 'OneLaser Cobra 14'
+    when 'vertigo-vertical-laser-engraver'
+      assign clip = '3201eae263b3430492e4f81a2c4bef8a/106261298'
+      assign clip_name = 'OneLaser VertiGo'
+  endcase
+-%}
+{%- if clip != '' -%}
+  {%- assign clip_id = clip | split: '/' | first -%}
+  {%- assign clip_no = clip | split: '/' | last -%}
+  {%- capture clip_poster -%}preview_images/{{ clip_id }}.thumbnail.0000000000.jpg{%- endcapture -%}
+  {%- if place == 'chip' -%}
+    <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="852" height="480" aria-label="{{ clip_name }}" poster="{{ clip_poster | file_img_url: '240x' }}"><source media="(min-width: 750px)" src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.SD-480p-0.9Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+  {%- else -%}
+    <video class="slide_video_auto" muted loop playsinline preload="none" width="1280" height="720" aria-label="{{ clip_name }}" poster="{{ clip_poster | file_img_url: '1280x' }}"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+  {%- endif -%}
+{%- endif -%}
