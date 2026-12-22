@@ -52,6 +52,17 @@ if (!css.includes(".mega-series:not(.mega-tiles) .mega-series-main { display: gr
 
 if (!/\.mega-tiles \.mega-series-main strong \{[^}]*white-space: nowrap;/.test(css) || !css.includes("@media (max-width: 1400px) { .mega-tiles.n6 + .mega-more { width: 220px;")) fails.push("src/styles.css: a price in a menu card must not break in two (Spanish, a 1300px window): keep white-space: nowrap on it and the narrower .mega-more beside six cards up to 1400px");
 
+/* The menu under the hand (12-22): it once changed to "Accessories" on the way from "Lasers" to its own right side, Escape
+   closed nothing, a finger could not open a menu without leaving the page, and a screen reader was not told of the menus. */
+for (const [ok, say] of [
+  [!/onMouse(Enter|Leave)=\{\(\) => \{? ?setOpen\(|onMouse(Enter|Leave): \(\) => setOpen\(/.test(chrome) && /onMouseEnter: \(\) => aim\(n\.label, open \? \d{3} : \d+\)/.test(chrome), "a menu must open or change through aim() (after a short rest), never at once on mouse enter or leave"],
+  [/className="mega" onMouseEnter=\{stay\}/.test(chrome), "reaching the open menu must call a pending change off (onMouseEnter={stay} on .mega)"],
+  [/e\.key !== "Escape" \|\| dialogOpen\(\)/.test(chrome) && ["setOpen(null)", "setSearch(false)", "setMobile(false)", "setLangOpen(false)"].every((x) => (chrome.match(/const esc = [\s\S]*?\n    \};/) || [""])[0].includes(x)), "Escape must close the menu, the search, the phone menu and the language list"],
+  [/e\.pointerType === "touch" && open !== n\.label/.test(chrome), "the first tap of a finger on a word with a menu must open the menu"],
+  [/"aria-haspopup": "true", "aria-expanded": open === n\.label,\n  \}\);/.test(chrome), "every word with a menu must carry aria-haspopup and aria-expanded"],
+  [/onBlur=\{\(e\) => \{ if \(open && e\.relatedTarget && !e\.currentTarget\.contains\(e\.relatedTarget\)\)/.test(chrome), "the menu must close when the keyboard leaves the header"],
+]) if (!ok) fails.push(`src/components/Chrome.jsx: ${say}`);
+
 /* 4. The drawn header (before the script arrives) is tightened by the same code. */
 if (process.argv.includes("--theme")) {
   const file = "shopify-theme/snippets/os26-pre-header.liquid";

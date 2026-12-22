@@ -3228,4 +3228,5 @@ export default {
   "Automatic material feeding for continuous laser processing.": "Alimentation automatique de la matière pour un travail en continu.",
   "More vertical space for tall projects, with pass-through access.": "Plus de hauteur pour les pièces hautes, avec accès traversant.",
   "1400W cooling capacity with intelligent temperature control.": "1400 W de puissance de refroidissement, température régulée automatiquement.",
+  "See all results for “{q}”": "Voir tous les résultats pour « {q} »",
 };

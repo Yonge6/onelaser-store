@@ -3228,4 +3228,5 @@ export default {
   "Automatic material feeding for continuous laser processing.": "材料を自動で送り、連続加工が可能。",
   "More vertical space for tall projects, with pass-through access.": "背の高い作品のための高さを確保。材料の通し加工にも対応。",
   "1400W cooling capacity with intelligent temperature control.": "1400Wの冷却能力と自動温度制御。",
+  "See all results for “{q}”": "「{q}」の検索結果をすべて見る",
 };

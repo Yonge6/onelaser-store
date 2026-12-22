@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
-import { asset, byHandle, go, img, openPopup, products, frontImg } from "../lib.js";
+import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
 import { fitHeader } from "./fitHeader.js";
+import { findProducts } from "./findProducts.js";
 import { SHOP, cur } from "../shopify/shop.js";
 import { openOldCart } from "../shopify/oldtheme.js";
 import ShopNews from "../shopify/ShopNews.jsx";
@@ -14,6 +15,7 @@ const hasMenu = (n) => !!(n.series || n.tiles || n.groups);
 /* In the store the word "Support" only opens its menu: the page behind it (book a call) still has the old design and
    is one click further, on the menu's "Book a free call" button. Remove this once that page is redesigned. */
 const menuOnly = (n) => SHOP && !!n.groups;
+const menuWords = (p) => { const c = collections[p.category]; return c ? `${c.title} ${t(c.title)}` : ""; }; // for the search: what kind of thing it is, also in the visitor's language
 /* Lowest price in a collection, for a tile's "From $". */
 const fromPrice = (key) => { const c = collections[key]; const list = c ? products.filter((p) => c.filter(p) && p.available !== false) : []; return list.length ? Math.min(...list.map((p) => p.price)) : null; };
 /** The one action of a menu (bottom of "More"): the booking popup ("book"), a call, or a page. */
@@ -86,7 +88,37 @@ export function Header({ path }) {
   }, []);
   // Insta360: the bar floats transparent over the home hero and turns white once the page scrolls or a menu opens.
   const overlay = path === "/" && top && !open && !search && !hover;
-  const hits = q.trim().length > 1 ? products.filter((p) => `${p.name} ${p.title}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 6) : [];
+  const hits = search ? findProducts(products, q, menuWords) : [];
+  /* A menu changes a moment after the pointer rests on another word: on the way from "Lasers" down to the right side of its
+     menu the pointer crosses "Accessories" and "Materials", and the menu must not change under it (12-22). Reaching the open
+     menu, or coming back to the bar, calls the change off. */
+  const later = useRef(0);
+  const stay = () => clearTimeout(later.current);
+  const aim = (label, wait) => { stay(); if (search && label) return; if (label !== open) later.current = setTimeout(() => setOpen(label), wait); };
+  useEffect(() => () => clearTimeout(later.current), []);
+  const tapped = useRef(false); // this focus must not open the menu: a tap decides for itself, or Escape has just closed it
+  // Escape closes what is open in the header; a popup on top of it has its own Escape
+  const shown = !!open || search || mobile || langOpen;
+  useEffect(() => {
+    if (!shown) return undefined;
+    const esc = (e) => { if (e.key !== "Escape" || dialogOpen()) return;
+      // the keyboard stays where it was: on the menu's word, or on the search button
+      const bar = barRef.current, at = document.activeElement, back = at?.closest?.(".search-panel") ? bar?.querySelector("[data-search]") : at?.closest?.(".mega") ? bar?.querySelector(".site-nav > a.open") : null;
+      stay(); setOpen(null); setSearch(false); setMobile(false); setLangOpen(false);
+      if (back) { tapped.current = true; back.focus(); tapped.current = false; }
+    };
+    document.addEventListener("keydown", esc);
+    return () => document.removeEventListener("keydown", esc);
+  }, [shown]);
+  // a finger has no "rest on it": the first tap on a word with a menu opens the menu, the next one follows the link
+  const menuProps = (n) => (!hasMenu(n) ? { onMouseEnter: () => aim(null, 180), onFocus: () => { stay(); setOpen(null); } } : {
+    onMouseEnter: () => aim(n.label, open ? 180 : 60),
+    onFocus: () => { if (!tapped.current) { stay(); setSearch(false); setOpen(n.label); } },
+    onPointerDown: (e) => { tapped.current = e.pointerType === "touch" && open !== n.label; },
+    onClick: (e) => { const first = tapped.current; tapped.current = false; if (first || menuOnly(n)) { e.preventDefault(); stay(); setSearch(false); setOpen(n.label); } },
+    onKeyDown: (e) => { if (e.key === "ArrowDown" && open === n.label) { e.preventDefault(); e.currentTarget.closest(".site-header").querySelector(".mega a, .mega button")?.focus(); } }, // Tab goes on to the next word, the arrow into the menu
+    "aria-haspopup": "true", "aria-expanded": open === n.label,
+  });
   const submit = (e) => {
     e.preventDefault();
     if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
@@ -112,7 +144,7 @@ export function Header({ path }) {
   }, []);
   return (
     <>
-      <header className={`site-header${overlay ? " overlay" : ""}`} onMouseLeave={() => { setOpen(null); setHover(false); }}>
+      <header className={`site-header${overlay ? " overlay" : ""}`} onMouseEnter={stay} onMouseLeave={() => { aim(null, 160); setHover(false); }} onBlur={(e) => { if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) { stay(); setOpen(null); } }}>
         {promoOn && (
           <div className={`promo-bar${top ? "" : " away"}`}>
             <Link to={promo.link} className="promo-bar-link" tabIndex={top ? 0 : -1}>
@@ -128,14 +160,14 @@ export function Header({ path }) {
           <Link to="/" className="brand" aria-label={t("OneLaser Store home")}><img src={asset(overlay ? "onelaser-logo-red-white.svg" : "onelaser-logo-transparent.svg")} alt="OneLaser" /></Link>
           <nav className="site-nav" aria-label={t("Primary")}>
             {nav.map((n) => (
-              <Link key={n.label} to={n.to} href={n.href} className={`${n.hot ? "hot" : ""}${hasMenu(n) ? " has-menu" : ""}${open === n.label ? " open" : ""}`} onMouseEnter={() => setOpen(hasMenu(n) ? n.label : null)} onFocus={() => setOpen(hasMenu(n) ? n.label : null)} {...(menuOnly(n) ? { onClick: (e) => { e.preventDefault(); setOpen(n.label); }, "aria-haspopup": "true", "aria-expanded": open === n.label } : {})}>{n.mark && <span className="nav-mark" aria-hidden="true">{n.mark}</span>}{t(n.label)}{hasMenu(n) && <Icon name="chevron" size={12} />}</Link>
+              <Link key={n.label} to={n.to} href={n.href} className={`${n.hot ? "hot" : ""}${hasMenu(n) ? " has-menu" : ""}${open === n.label ? " open" : ""}`} {...menuProps(n)}>{n.mark && <span className="nav-mark" aria-hidden="true">{n.mark}</span>}{t(n.label)}{hasMenu(n) && <Icon name="chevron" size={12} />}</Link>
             ))}
           </nav>
           <div className="site-actions">
             <button type="button" className="finder-pill" onClick={openFinder} aria-label={t("Find my machine")}><Icon name="sparkle" size={16} /><span>{t("Find my machine")}</span></button>
             <Link href={`tel:${contact.tel}`} className="header-phone" aria-label={tf("Call {phone}", { phone: contact.phone })}><Icon name="phone" size={18} /><span>{contact.phone}</span></Link>
             <Link to="/pages/sales-consultation" className="store-btn" aria-label={t("Book a free call")} onClick={toBooking}><Icon name="calendar" size={16} /><span>{t("Book a free call")}</span></Link>
-            <button type="button" className="icon-btn" aria-label={t("Search")} onClick={() => setSearch((s) => !s)}><Icon name="search" size={22} /></button>
+            <button type="button" className="icon-btn" data-search="" aria-label={t("Search")} aria-expanded={search} onClick={() => { stay(); setOpen(null); setSearch((s) => !s); }}><Icon name="search" size={22} /></button>
             <Link href="https://www.1laser.com/account/login" className="icon-btn hide-mobile" aria-label={t("Account")}><Icon name="user" size={22} /></Link>
             <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`} onClick={SHOP ? openOldCart : undefined}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>
             {<div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
@@ -149,7 +181,7 @@ export function Header({ path }) {
           </div>
         </div>
         {nav.filter((n) => n.label === open).map((n) => (
-          <div key={n.label} className="mega">
+          <div key={n.label} className="mega" onMouseEnter={stay}>
             {n.series ? (
               <div className="mega-machines">
                 <div className="mega-series">
@@ -239,9 +271,10 @@ export function Header({ path }) {
               </div>
               {hits.length > 0 && (
                 <ul className="search-hits">
-                  {hits.map((p) => <li key={p.handle}><Link to={`/products/${p.handle}`}><img src={img(p.images[0], 120)} alt="" /><span>{p.name}</span><b>{cur()} {usd(p.price)}</b></Link></li>)}
+                  {hits.map((p) => <li key={p.handle}><Link to={`/products/${p.handle}`}><img src={img(p.images[0], 120)} alt="" /><span>{p.name}</span><b>{p.priceVaries ? tf("From {price}", { price: usd(p.price).replace(".00", "") }) : usd(p.price).replace(".00", "")}</b></Link></li>)}
                 </ul>
               )}
+              {q.trim() && <Link to={`/search?q=${encodeURIComponent(q.trim())}`} className="search-all">{tf("See all results for “{q}”", { q: q.trim() })}<Icon name="chevron" size={14} /></Link>}
             </form>
           </div>
         )}

@@ -3228,4 +3228,5 @@ export default {
   "Automatic material feeding for continuous laser processing.": "自动送料，激光可连续加工。",
   "More vertical space for tall projects, with pass-through access.": "给高的作品留出更多高度，还能前后穿料。",
   "1400W cooling capacity with intelligent temperature control.": "1400W 制冷量，智能控温。",
+  "See all results for “{q}”": "查看“{q}”的全部结果",
 };
