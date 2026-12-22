@@ -28,6 +28,13 @@ try {
   for (const f of ["src/components/ui.jsx", "src/pages/Collection.jsx"]) for (const l of read(f).split("\n")) if (/!(product|sale)\.available/.test(l) && /"(Sold [Oo]ut|Out of stock)"/.test(l) && !/soon\(product\.handle\) \? (t\()?"Coming soon"/.test(l)) fails.push(`${f}: a machine not for sale yet would be called sold out: ${l.trim().slice(0, 120)}`);
 } finally { rmSync(out, { force: true }); }
 
+/* The home page's card, in the browser and as the theme draws it ahead of time: its price, no payment plan (gpt-review 12-22). */
+{
+  const home = read("src/pages/Home.jsx");
+  if (!/\{p\.kind === "machine" && !soon\(p\.handle\) && \([^\n]*\n\s*<p className="ih-card-monthly">/.test(home) || home.split("ih-card-monthly").length !== 2) fails.push('src/pages/Home.jsx: a card shows monthly payments only behind !soon(p.handle)');
+  if (!home.includes('data-os26-kind={soon(p.handle) ? "soon" : p.kind}')) fails.push('src/pages/Home.jsx: the card drawn ahead of time must not ask for the monthly line of a machine not for sale yet (data-os26-kind)');
+}
+
 /* The assistant, in the store: the machine comes from the store's own data (mergeLive), two powers at two prices, with a crossed-out
    price, so nothing here is kinder than the real page (gpt-review 12-22: a lease was offered, "70W" got the 38W price, 1-year warranty). */
 const bundled = await build({ stdin: { contents: 'export { normalize, reply } from "./src/components/Assistant.jsx"; export { quickAnswers } from "./src/components/answers.js"; export { byHandle } from "./src/lib.js"; import { createElement } from "react"; import { renderToStaticMarkup } from "react-dom/server"; import { CartProvider } from "./src/cart.jsx"; import * as S from "./src/pages/Supply.jsx"; export const supplyPage = (handle) => renderToStaticMarkup(createElement(CartProvider, null, createElement(S.default || S.Supply, { handle }))); export { COMING_SOON } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "error", define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" }, banner: { js: `import { createRequire } from "node:module"; const require = createRequire(${JSON.stringify(join(process.cwd(), "package.json"))});` } });

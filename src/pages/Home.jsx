@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
-import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, reviewSet, trustpilot, shortSlogans, wallMoreFilms } from "../data/site.js";
+import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, reviewSet, trustpilot, shortSlogans, soon, wallMoreFilms } from "../data/site.js";
 import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
@@ -194,13 +194,13 @@ function HomeCard({ p }) {
       </div>
       <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} /></Link>
       {/* drawn ahead of time by the theme build: the theme prints today's price here (snippets/os26-card-price.liquid) */}
-      {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={p.kind} /> : <><p className="ih-card-price">
+      {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={soon(p.handle) ? "soon" : p.kind} /> : <><p className="ih-card-price">
         {p.priceVaries && <span>{t("From")}</span>}
         <b>{money(p.price)}</b>
         {p.compareAt > p.price && <s>{money(p.compareAt)}</s>}
         {p.compareAt > p.price && <><span className="ih-card-break" aria-hidden="true" /><em>{t("Save")} {money(p.compareAt - p.price)}</em></>}
       </p>
-      {p.kind === "machine" && (
+      {p.kind === "machine" && !soon(p.handle) && ( /* not for sale yet: no payment plan */
         <p className="ih-card-monthly">{t("or")} <b>{monthlyText(p.price)}</b>{t("/mo for 24 months (est. 15% APR)")}</p>
       )}</>}
       <div className="ih-card-btns">
