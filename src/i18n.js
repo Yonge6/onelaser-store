@@ -60,11 +60,17 @@ export const onLang = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 export const useLang = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), getLang);
 /** "1,200 mm/s" reads as 1.2 in German, Spanish and French, and "1.200" beside "0.07 mm" is no clearer: figures are written
     2000 and 30 000 there (a space that does not break). Prices keep the store's own way of writing ($8,399; 3.500 $). */
-const SIGN = "(?:US)?[$€£¥]", CODE = "(?:(?:US|CA|AU|NZ|SG|HK)D|EUR|GBP|JPY|CNY|CHF|MXN|SEK|NOK|DKK|PLN)", N = "\\d+(?:[.,\\u00a0]\\d+)*k?", TO = "\\s?[–-]\\s?";
-/** A price or a range of prices, whole: "$8,399", "$3,000–$5,000", "3,500–5,000 $", "CAD 8,399", "8,399 CAD". */
-export const PRICE = `(?:${SIGN}\\s?|\\b${CODE}\\s)${N}(?:${TO}(?:${SIGN}\\s?)?${N})?|(?<![\\d.,])${N}(?:${TO}${N})?\\s?(?:${SIGN}|${CODE}\\b)`;
-const FIGURE = new RegExp(`(${PRICE})|(?<![\\d.,])[1-9]\\d{0,2}(?:,\\d{3})+(?!\\d|[.,]\\d)`, "g");
-export const figure = (s, code = lang) => (!/^(de|es|fr)$/.test(code) || typeof s !== "string" ? s : s.replace(FIGURE, (n, price) => price || plain(n.replace(/,/g, ""))));
+const SIGN = "(?:[A-Z]{1,3})?\\p{Sc}", CODE = "(?:(?:US|CA|AU|NZ|SG|HK)D|EUR|GBP|JPY|CNY|CHF|MXN|INR|BRL|SEK|NOK|DKK|PLN)", N = "\\d+(?:[.,\\u00a0]\\d+)*k?";
+/** The units a figure can have on our pages. */
+export const UNIT = "(?:[mck]?m|in|ft|DPI|PPI|dpi|ppi|[km]?W|watts?|kg|lbs?|h|hrs?|hours?|min|[kM]?Hz|CFM|RPM|rpm|dB|psi|VA)(?![A-Za-z])";
+const TO = "(?:\\s?[–—-]\\s?|\\s(?:to|or|and|bis|oder|und|à|ou|et|a|o|y|hasta)\\s)";
+/** A price or a range of prices, whole: "$8,399", "₹12,345", "$3,000–$5,000", "$3,000 to 5,000", "3,500–5,000 $", "CAD 8,399",
+    "8,399 CAD". A code with a space that does not break is how money() writes a currency without a sign ("SEK 12,345"). */
+export const PRICE = `(?:${SIGN}\\s?|(?<![A-Za-z])(?:${CODE}\\s|[A-Z]{3}\\u00a0))${N}(?:${TO}(?:${SIGN}\\s?)?${N}(?![.,]?\\d|\\s?${UNIT}))?|(?<![\\d.,])${N}(?:${TO}${N})?\\s?(?:${SIGN}|${CODE}(?![A-Za-z]))`;
+const FIGURE = new RegExp(`(${PRICE})|(?<![\\d.,])([1-9]\\d{0,2}(?:,\\d{3})+)(\\.\\d+)?(?![.,]?\\d)`, "gu");
+export const figure = (s, code = lang) => (!/^(de|es|fr)$/.test(code) || typeof s !== "string" ? s : s.replace(FIGURE, (_, price, whole, part = "") => price || plain(whole.replace(/,/g, "")) + part));
+/** The same for everything a block of page text holds (src/components/Story.jsx); addresses of pictures and videos stay. */
+export const figures = (x, code = lang) => (typeof x === "string" ? (/^(https?:)?\/\//.test(x) ? x : figure(x, code)) : Array.isArray(x) ? x.map((y) => figures(y, code)) : x && typeof x === "object" && !x.$$typeof ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, figures(y, code)])) : x);
 const plain = (digits) => (digits.length < 5 ? digits : digits.replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
 
 /** Translate an interface string. Non-strings and unknown strings pass through unchanged. */

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { t } from "../i18n.js";
+import { figures, t } from "../i18n.js";
 import { img, useFocusTrap, isTopDialog } from "../lib.js";
 import { Icon } from "./ui.jsx";
 
@@ -46,7 +46,8 @@ const hasMedia = (x) => !!(x.img || x.video);
 const Notes = ({ text }) => (text ? <p className="is-notes">{text}</p> : null);
 
 /** Insta360 "closer look" grid: also used for text-only feature cards. */
-export function Look({ title, items, cols = 4 }) {
+export function Look({ title, items: list, cols = 4 }) {
+  const items = figures(list);
   return (
     <Reveal className="is-look">
       {title && <h2>{title}</h2>}
@@ -151,7 +152,8 @@ function Play({ id, thumb, onPlay }) {
   );
 }
 
-export default function Story({ blocks }) {
+export default function Story({ blocks: list }) {
+  const blocks = figures(list); // the pages' own words are not in the word list: only their figures follow the language
   const [video, setVideo] = useState(null);
   const videoBox = useRef(null);
   useFocusTrap(videoBox, !!video);
