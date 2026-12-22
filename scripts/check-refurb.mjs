@@ -12,7 +12,7 @@ const need = (ok, why) => { if (!ok) bad.push(why); };
 const form = item.indexOf("elsif rf_todo == blank"), buyAt = item.indexOf("render 'os26-refurb-buy', p: product -%}"), final = item.indexOf("Final sale:");
 need(form > 0 && buyAt > form && !/els|endif/.test(item.slice(form + 5, buyAt)), "os26-refurb-item: Buy now must sit inside {% elsif rf_todo == blank %}");
 need(list.indexOf("Final sale:") > 0 && list.indexOf("Final sale:") < list.indexOf("{{ rf_rows }}"), "os26-refurb: the final-sale line must stand above the machines, whose buttons lead straight to checkout");
-need(/RMA \{\{ p\.variants\.first\.sku/.test(list) && /RMA \{\{ rf_rma/.test(item) && /rf_start != 'RE-'/.test(todo), "the RMA number shown must be the SKU (it is what the order and the warehouse see), and a machine without one must not be sold");
+need(/RMA \{\{ p\.variants\.first\.sku/.test(list) && /RMA \{\{ rf_rma/.test(item) && /rf_site == 'US' and rf_no > 999 and rf_no_text == rf_parts\.last/.test(todo), "the RMA number shown must be the SKU (it is what the order and the warehouse see), and a machine without one must not be sold");
 need(final > 0 && final < buyAt, "os26-refurb-item: the final-sale line must stand above the buy button");
 need(/if rf_todo != blank -%}\s*\{%- continue/.test(list) && /unless p\.available -%}\s*\{%- continue/.test(list), "os26-refurb: sold and unfinished machines must be left out of the list");
 need(/if rf_n == 0 and rf_draft/.test(list) && /if theme\.role != 'main' -%}\{%- assign rf_draft = true/.test(list), "os26-refurb: sample machines may be printed only when theme.role is not 'main'");
@@ -20,6 +20,7 @@ need(/if theme\.role != 'main' and product\.type != 'Refurbished machine'[^%]*-%
 need(/os26-refurb-check/.test(data) && /os26_refurb == 'none'[^]*display:none/.test(data), "os26-data: the menu link must stay hidden while no refurbished machine can be bought");
 need(/product\.type == 'Refurbished machine' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: a refurbished machine opened with another template must be sent to its own, or it can be bought while unfinished");
 need(/label: "Refurbished", to: REFURB_URL/.test(readFileSync("src/data/site.js", "utf8")) && /\.mobile-nav a\[href\*="\/collections\/refurbished"\]/.test(data), "site.js: Refurbished is a first-level menu entry (the boss: easy to find), and os26-data must hide it on phones too while nothing is on sale");
+need(!/warranty_days/.test(list + item + todo), "refurbished pages: the warranty is one length for all (snippets/os26-refurb-days.liquid); a length per machine would contradict the line above the list");
 /* Fixed words of the pages in every language (data-t, src/shopify/refurb.js). */
 {
   const js = readFileSync("src/shopify/refurb.js", "utf8"), all = list + item + read("snippets/os26-refurb-buy.liquid");
@@ -36,7 +37,7 @@ need(/label: "Refurbished", to: REFURB_URL/.test(readFileSync("src/data/site.js"
   const { buy } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text.replace(/import \{[^}]*\} from "react";/, "const useSyncExternalStore = () => {};")).toString("base64"));
   const store = (add, cart) => { globalThis.fetch = async (u) => { const a = /add/.test(u) ? add : cart; if (a === "down") throw new Error("offline"); return typeof a === "number" ? { ok: a < 400, status: a } : { ok: true, status: 200, json: async () => ({ items: a.map((id) => ({ variant_id: id })) }) }; }; };
   for (const [name, add, cart, want] of [["added", 200, [], "checkout"], ["already in this cart", 422, [7], "checkout"], ["someone else bought it", 422, [], "sold"], ["the answer got lost but it is in the cart", "down", [7], "checkout"],
-    ["no connection", "down", "down", "retry"], ["the store is busy", 429, [], "retry"], ["refused, and the cart cannot be read", 422, "down", "retry"]]) {
+    ["no connection", "down", "down", "retry"], ["the store is busy", 429, [], "retry"], ["refused, and the cart cannot be read", 422, "down", "retry"], ["refused, and the cart answers an error", 422, 500, "retry"], ["refused, and the cart is busy", 422, 429, "retry"]]) {
     store(add, cart);
     const got = await buy("7");
     need(got === want, `Buy now, ${name}: got "${got}", expected "${want}"`);
@@ -79,7 +80,7 @@ need(/unless p\.type == 'Refurbished machine'/.test(read("snippets/os26-product-
 need(/if p\.type == 'Refurbished machine' -%}\{%- continue/.test(read("sections/os26-collection.liquid")), "os26-collection: refurbished machines must be left out of the general listing");
 need(/collection\.handle == 'refurbished' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: /collections/refurbished opened with another template must be sent to its own");
 need(/refurb: \{\{ os26_cart_refurb/.test(data) && /count = cart\.item_count; noteRefurb\(/.test(readFileSync("src/shopify/cart.js", "utf8")), "os26-data and cart.js refresh(): the page must know, and keep knowing, that a refurbished machine is in the cart");
-for (const w of ["price{%", "RMA number as the SKU", "what is included", "condition", "warranty length", "below the new machine", "stock of exactly 1"]) need(todo.includes(w), `os26-refurb-check: no longer checks "${w.replace("{%", "")}"`);
+for (const w of ["price{%", "RMA number as the SKU", "what is included", "condition", "below the new machine", "stock of exactly 1"]) need(todo.includes(w), `os26-refurb-check: no longer checks "${w.replace("{%", "")}"`);
 for (const [f, s] of [["os26-refurb", list], ["os26-refurb-item", item]]) {
   const w = /\bas[- ]is\b|sold out|like new|certified|30-day returns/i.exec(s);
   need(!w, `${f}: says "${w?.[0]}". "As is" clashes with the written warranty, "sold out" must never show, and nothing promises more than "refurbished"`);

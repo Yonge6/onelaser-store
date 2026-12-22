@@ -2,10 +2,11 @@
    takes "Buy now" straight to checkout and puts the fixed words (data-t) into the visitor's language. */
 import { onLang, t, tf } from "../i18n.js";
 
-const JSON_HEAD = { Accept: "application/json" };
+const JSON_HEAD = { Accept: "application/json" }, WAIT = 15000;
 const inCart = async (id) => {
-  const r = await fetch("/cart.js", { headers: JSON_HEAD, cache: "no-store" });
-  return r.ok && ((await r.json()).items || []).some((i) => String(i.variant_id) === String(id));
+  const r = await fetch("/cart.js", { headers: JSON_HEAD, cache: "no-store", signal: AbortSignal.timeout(WAIT) });
+  if (!r.ok) throw new Error(`cart ${r.status}`); // unknown is not "not in the cart"
+  return ((await r.json()).items || []).some((i) => String(i.variant_id) === String(id));
 };
 /** Adds the one machine and answers "checkout", "sold" or "retry". There is a single one of each, so a second add is
     refused by the store: when the machine is in this cart already (a double tap, the back button, an answer that got
@@ -13,7 +14,7 @@ const inCart = async (id) => {
 export async function buy(id) {
   let refused = false;
   try {
-    const r = await fetch("/cart/add.js", { method: "POST", headers: { ...JSON_HEAD, "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: Number(id), quantity: 1 }] }) });
+    const r = await fetch("/cart/add.js", { method: "POST", signal: AbortSignal.timeout(WAIT), headers: { ...JSON_HEAD, "Content-Type": "application/json" }, body: JSON.stringify({ items: [{ id: Number(id), quantity: 1 }] }) });
     if (r.ok) return "checkout";
     refused = r.status === 422;
   } catch { /* no answer: the cart says whether it arrived */ }
@@ -37,12 +38,14 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
     e.preventDefault();
     const button = form.querySelector("button"), msg = form.querySelector(".rf-msg");
     if (button.disabled) return;
-    button.disabled = true;
+    const others = [...page.querySelectorAll("[data-rf-buy] .rf-now:enabled")].filter((b) => b !== button); // one machine at a time
+    for (const b of [button, ...others]) b.disabled = true;
     button.classList.add("busy");
     msg.hidden = true;
     const result = await buy(form.dataset.rfBuy);
     if (result === "checkout") { leave("/checkout"); return; } // stays busy until the page changes
     button.classList.remove("busy");
+    for (const b of others) b.disabled = false;
     button.disabled = result === "sold";
     msg.dataset.t = SAY[result];
     msg.textContent = t(SAY[result]);
@@ -50,6 +53,6 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
   });
   // back from checkout: the browser may bring the page back as it was left, with the button still busy
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) for (const b of page.querySelectorAll(".rf-now.busy")) { b.classList.remove("busy"); b.disabled = false; }
+    if (e.persisted && page.querySelector(".rf-now.busy")) window.location.reload(); // also drops a machine bought in the meantime
   });
 }

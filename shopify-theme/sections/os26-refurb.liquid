@@ -27,11 +27,11 @@
           <h2><a href="{{ p.url }}">{{ p.title | remove: 'Refurbished ' | remove: 'OneLaser ' | escape }}</a></h2>
           <p><b>{{ rf.condition.value | escape }}</b></p>
           <p><span data-t="What’s included">What’s included</span>: {{ rf.included.value | join: ', ' | escape }}</p>
-          <p class="rf-rma">RMA {{ p.variants.first.sku | escape }}</p>
+          <p class="rf-rma" id="rf-rma-{{ p.variants.first.id }}">RMA {{ p.variants.first.sku | escape }}</p>
         </div>
         <div class="rf-pay">
           <strong class="rf-price">{{ p.price | money_without_trailing_zeros }}</strong>
-          {%- if rf_new and rf_new.price > p.price -%}<small><span data-t="Compare to new:">Compare to new:</span> {{ rf_new.price | money_without_trailing_zeros }}</small>{%- endif -%}
+          {%- if rf_new and rf_new.price > p.price -%}<small><span data-t="Compare to new:">Compare to new:</span> {{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</small>{%- endif -%}
         </div>
         <div class="rf-go">
           {%- render 'os26-refurb-buy', p: p -%}

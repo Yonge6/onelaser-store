@@ -10,7 +10,7 @@
 {% endcomment %}
 {%- assign rf = product.metafields.refurb -%}
 {%- assign rf_v = product.variants.first -%}
-{%- capture rf_days -%}{%- render 'os26-refurb-days', p: product -%}{%- endcapture -%}{%- assign rf_days = rf_days | strip -%}
+{%- capture rf_days -%}{%- render 'os26-refurb-days' -%}{%- endcapture -%}{%- assign rf_days = rf_days | strip -%}
 {%- capture rf_todo -%}{%- render 'os26-refurb-check', p: product -%}{%- endcapture -%}
 {%- assign rf_todo = rf_todo | strip -%}
 {%- assign rf_title = product.title -%}{%- assign rf_rma = rf_v.sku -%}{%- assign rf_condition = rf.condition.value -%}
@@ -41,11 +41,11 @@
     </div>
     <div class="rf-buy">
       <h1>{{ rf_title | escape }}</h1>
-      {%- if rf_rma != blank -%}<p class="rf-rma">RMA {{ rf_rma | escape }}</p>{%- endif -%}
+      {%- unless rf_rma == blank or rf_todo contains 'RMA number' and rf_sample == false -%}<p class="rf-rma" id="rf-rma-{{ rf_v.id }}">RMA {{ rf_rma | escape }}</p>{%- endunless -%}
       {%- if product.available or rf_todo != blank -%}
         <p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p>
         {%- if rf_new and rf_new.price > 0 -%}
-          <p class="rf-new"><span data-t="Compare to new:">Compare to new:</span> <a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a><span>, </span>{{ rf_new.price | money_without_trailing_zeros }}</p>
+          <p class="rf-new"><span data-t="Compare to new:">Compare to new:</span> <a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a><span>, </span>{{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</p>
         {%- endif -%}
         <ul class="rf-terms">
           <li data-t="Final sale: no returns or exchanges">Final sale: no returns or exchanges</li>
