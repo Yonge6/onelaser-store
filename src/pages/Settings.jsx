@@ -4,7 +4,7 @@ import { asset, img, money, products } from "../lib.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { Card } from "./Collection.jsx";
 import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
-import { ROUND, SOLD, gearFor, jobShop, lensFor, sheetsFor } from "../data/settingsShop.js";
+import { SOLD, gearFor, jobShop, lensFor, sheetsFor } from "../data/settingsShop.js";
 import { MATERIALS, ROTARIES } from "../data/supplies.js";
 import { PRERENDER } from "../shopify/shop.js";
 import "../settings.css";
@@ -26,17 +26,16 @@ const withUnit = (v) => { const text = dpiOrLens(v), at = text.indexOf(" "); ret
 /** A lens size in the table leads to that lens in the store, when it has one for this machine. */
 function Lens({ size, on }) {
   const lens = on && /"$/.test(size) && lensFor(products, on.machineId, on.laserId, size);
-  return lens ? <Link to={`/products/${lens.product.handle}?variant=${lens.option.id}`} className="lset-lens">{withUnit(size)}</Link> : withUnit(size);
+  return lens ? <Link to={lens.product.to} className="lset-lens">{withUnit(size)}</Link> : withUnit(size);
 }
 
 /** One thing to buy under the table. A lens is already the size the table names. Drawn ahead of time without its price: that always comes from the store. */
 function Buy({ item: { product, option } }) {
-  const to = `/products/${product.handle}${option ? `?variant=${option.id}` : ""}`;
-  const name = option ? `Focal Lens, ${option.title.split(" ")[0]}` : MATERIALS[product.handle]?.name || ROTARIES[product.handle]?.name || product.name.split(" – ")[0];
+  const name = /^\d.*" for /.test(option?.title || "") ? `Focal Lens, ${option.title.split(" ")[0]}` : MATERIALS[product.handle]?.name || ROTARIES[product.handle]?.name || product.name.split(" – ")[0];
   return (
     <li>
-      <Link to={to} className="lset-buy">
-        <img src={img(product.images[0], 400)} alt="" loading="lazy" />
+      <Link to={product.to} className="lset-buy">
+        <img src={img(option?.image || product.images[0], 400)} alt="" loading="lazy" />
         <b>{name}</b>
         {!PRERENDER && <span>{!option && product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money((option || product).price)}</span>}
       </Link>
@@ -71,7 +70,7 @@ function Shelf({ title, list, to, all }) {
         </span>}
       </header>
       <div className="lset-row" ref={row}>
-        {list.map((p) => <Card key={p.handle} product={p} pop />)}
+        {list.map((p) => <Card key={p.handle} product={p} option={p.option} to={p.to} pop />)}
         <Link to={to} className="lset-all"><span><Icon name="arrow" size={22} /></span><b>{all}</b></Link>
       </div>
     </section>
@@ -205,7 +204,7 @@ export default function Settings() {
               <Link href={TICKET} className="btn-soft">{t("Ask support")}</Link>
             </div>}
             {buys.length > 0 && <section className="lset-job" aria-labelledby="lset-job">
-              <h2 id="lset-job">{SOLD[material] || ROUND.has(material) ? t("Shop for this job") : tf("For your {machine}", { machine: machine.name })}</h2>
+              <h2 id="lset-job">{SOLD[material] ? t("Shop for this job") : tf("For your {machine}", { machine: machine.name })}</h2>
               <ul>{buys.map((x) => <Buy key={x.product.handle} item={x} />)}</ul>
             </section>}
             <p className="lset-tip" hidden={!material}><Icon name="target" size={20} tone /><span><b>{t("Test on scrap first")}</b>{t("Every machine, lens and batch of material is a little different. Run a small test, then adjust speed and power.")}</span></p>

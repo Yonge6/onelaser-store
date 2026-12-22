@@ -27,14 +27,14 @@ const powers = keys(block("POWERS")), groups = keys(block("GROUP_OF")), names = 
 /* The page's own data, run as the page runs it: every table belongs to a machine people can pick, a machine shows only tables
    made for it, and a material typed in full is the one Enter takes. */
 const out = mkdtempSync(join(tmpdir(), "laser-"));
-await build({ stdin: { contents: 'export * from "./src/data/laserSettings.js"; export * from "./src/data/settingsShop.js"; export { fits } from "./src/data/site.js";', resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: join(out, "page.mjs"), logLevel: "error", define: { "import.meta.env": "{}" } });
+await build({ stdin: { contents: 'export * from "./src/data/laserSettings.js"; export * from "./src/data/settingsShop.js"; export { fits } from "./src/data/site.js"; export { FILTRA_FOR } from "./src/data/supplies.js";', resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: join(out, "page.mjs"), logLevel: "error", define: { "import.meta.env": "{}" } });
 const page = await import(pathToFileURL(join(out, "page.mjs")).href);
 rmSync(out, { recursive: true });
 /* Changing the machine never puts another material's numbers on the page, and a search finds what the change of machine finds. */
 const same = (a, b) => a.replace(/-/g, "").toLowerCase() === b.replace(/-/g, "").toLowerCase() || [a, b].sort().join() === "Birch Ply,Plywood";
 /* Live numbers that contradict each other carry the line that sends people to support, and only those; a material without any number shows no table. */
 const doubts = page.TABS.flatMap((x) => [...new Set(x.materials.map((m) => m.name))].filter((n) => page.doubtful(x, n)).map((n) => `${x.id} ${n}`)).join();
-if (doubts !== "130w Marble,150w Melamine") fails.push(`doubtful numbers: ${doubts || "none"}. A new one: ask the team (docs/pre-launch-list.md), then name it here; one that is settled: take it out here`);
+if (doubts !== "38w Marble,38w Slate,130w Marble,150w Melamine") fails.push(`doubtful numbers: ${doubts || "none"}. A new one: ask the team (docs/pre-launch-list.md), then name it here; one that is settled: take it out here`);
 if (page.TABS.flatMap((x) => x.materials.filter((m) => page.blank(x, m.name)).map((m) => `${x.id} ${m.name}`)).join() !== "150w Fiberglass") fails.push("the materials without any number changed: look at the page");
 for (const a of page.TABS) for (const { name } of a.materials) for (const b of page.TABS) {
   const got = page.nameAt(b, name), there = [...new Set(b.materials.map((m) => m.name))];
@@ -87,6 +87,17 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
   if (gear.length < 4) fails.push(`${where}: only ${gear.length} accessories on the shelf`);
   /* Only versions made for this machine, and nothing over the laser's rating (gpt-review 12-22). */
   const bad = (p) => p.variants.some((v) => !v.available || (series === "X Series" && /hydra/i.test(v.title) && !/X Series/.test(v.title)) || (series !== "X Series" && /X Series/.test(v.title) && !/hydra/i.test(v.title))) || (laserId === "150w" && p.handle === "2-inch-focal-lens-laser-engraver");
+  /* From the card to the cart: its address opens on a version for this machine, and when one version is left the card is that one (name, picture, price). */
+  const shown = (p, option) => {
+    const all = products.find((x) => x.handle === p.handle).variants, asked = p.to?.split("?variant=")[1];
+    if (all.length > p.variants.length && !p.variants.some((v) => v.id === asked)) fails.push(`${where}: the link of ${p.handle} (${p.to}) does not open on a version for this machine`);
+    if (all.length > p.variants.length && p.variants.length === 1 && option !== p.variants[0]) fails.push(`${where}: the card of ${p.handle} must be about "${p.variants[0].title}", the version it adds`);
+    if (/^Reflective Mirror \(/.test(p.variants[0].title) && (/bracket/i.test(p.name) || !/hand-held/.test(option?.image || ""))) fails.push(`${where}: the mirror without its bracket is shown as the kit`);
+  };
+  gear.forEach((p) => shown(p, p.option));
+  const size = Number(/hydra-(\d+)/.exec(m.id)?.[1] || 0), filters = gear.filter((p) => /^filtrabox-/.test(p.handle));
+  const right = !size ? (/^(xrf|vertigo)/.test(m.id) ? "filtrabox-micro" : "filtrabox-compact-x") : new RegExp(`Hydra[^;]*\\b${size}\\b[^;]*normal use`).test(page.FILTRA_FOR["filtrabox-compact-x"][1]) ? "filtrabox-compact-x" : "filtrabox-expand-x-2";
+  if (filters[0]?.handle !== right) fails.push(`${where}: offers ${filters[0]?.handle}, FILTRA_FOR in supplies.js says ${right}`);
   gear.filter(bad).forEach((p) => fails.push(`${where}: ${p.handle} is offered in a version or for a laser it is not made for: ${p.variants.map((v) => v.title)}`));
   const noX = products.map((p) => ({ ...p, variants: p.variants.map((v) => (series === "X Series" && v.title === "X Series (XRF)" ? { ...v, available: false } : v)) }));
   if (series === "X Series" && page.gearFor(noX, m.id, laserId).some((p) => p.handle === "piburn-omni-for-onelaser")) fails.push(`${where}: PiBurn OMNI is offered though its X Series version is sold out`);
@@ -96,9 +107,11 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
     if (list.length < 3 || list.length > 4) fails.push(`${where} / ${mat.name}: ${list.length} things to buy, should be 3 or 4`);
     if (page.SOLD[mat.name] && list[0].product.category !== page.SOLD[mat.name]) fails.push(`${where} / ${mat.name}: the store sells it, but ${list[0].product.handle} comes first`);
     for (const { product, option } of list) {
+      if (option && product.to?.split("?variant=")[1] !== option.id) fails.push(`${where} / ${mat.name}: the link of ${product.handle} does not open on ${option.title}`);
+      if (product.handle !== "2-inch-focal-lens-laser-engraver") shown(product, option);
       if (bad(product)) fails.push(`${where} / ${mat.name}: offers ${product.handle} in a version or for a laser it is not made for`);
       if (wrong(product)) fails.push(`${where} / ${mat.name}: offers ${product.handle}, not listed for ${fam}`);
-      if (option && (!option.title.includes(series) || !mat.rows.some((r) => option.title.startsWith(`${r[6]} for`)))) fails.push(`${where} / ${mat.name}: offers the lens ${option.title}`);
+      if (option && product.handle === "2-inch-focal-lens-laser-engraver" && (!option.title.includes(series) || !mat.rows.some((r) => option.title.startsWith(`${r[6]} for`)))) fails.push(`${where} / ${mat.name}: offers the lens ${option.title}`);
     }
   }
 }

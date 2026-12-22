@@ -12,7 +12,7 @@ const SHEETS = ["makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-l
 /** The materials the store sells: the material's name in the tables → the products' category. */
 export const SOLD = { Acrylic: "acrylic", Leatherette: "leatherette" };
 /* Cups, mugs and glasses turn on a rotary. */
-export const ROUND = new Set(["Powder-Coated Tumblers", "Powdercoated Tumblers", "Ceramic", "Glass"]);
+const ROUND = new Set(["Powder-Coated Tumblers", "Powdercoated Tumblers", "Ceramic", "Glass"]);
 
 /** The families of MACHINE_FITS (site.js) a picked machine and laser can be: a Hydra with a 70W RF is a Gen2 Pro, any other Hydra a Gen2 Hybrid or a Gen1. */
 export const familiesOf = (machineId, laserId) => (/^x/.test(machineId) ? ["x"] : machineId === "vertigo" ? ["vertigo"] : /^cobra/.test(machineId) ? ["cobra"] : laserId === "70w" ? ["hg2rf"] : ["hg2hy", "hg1"]);
@@ -20,8 +20,15 @@ const goesOn = (handle, families) => families.every((f) => fits[handle]?.include
 /* Lasers a product is not rated for: the lens's page says "Recommended Power Rating: <150W". */
 const NOT_RATED = { [LENS]: ["150w"] };
 
+/* A version that is less than the product's name and first picture say: how its card calls and shows it. */
+const PART_OF = { "Reflective Mirror (For Hydra & X Series)": { name: "Reflective Mirror", picture: /hand-held/ } }; // without the mounting bracket
+
+/** The FiltraBox for this machine, as FILTRA_FOR in supplies.js and the machine pages (src/shopify/pdp.js) say: desktop machines the Micro, Hydra 13 and 16 the Expand X-2, the rest the Compact X. */
+export const filterFor = (machineId) => (/^(x|vertigo)/.test(machineId) ? "filtrabox-micro" : Number(/^hydra-(\d+)/.exec(machineId)?.[1] || 0) > 9 ? "filtrabox-expand-x-2" : "filtrabox-compact-x");
+
 /** The one gate for everything this page offers: the store's product with only the versions that go with this machine and
-    are in stock (VERSION_FOR in supplies.js), its price that of those versions; null when it does not fit the machine, is not
+    are in stock (VERSION_FOR in supplies.js), its price that of those versions. option: the only version left, so the card shows,
+    names and adds just that one. to: its address, which opens on a version for this machine. null when it does not fit the machine, is not
     rated for the laser, or no such version is left. */
 export function goods(products, handle, machineId, laserId) {
   const product = products.find((p) => p.handle === handle && p.available), families = familiesOf(machineId, laserId);
@@ -29,19 +36,22 @@ export function goods(products, handle, machineId, laserId) {
   if (product.kind !== "material" && !goesOn(handle, families)) return null;
   const variants = product.variants.filter((v) => v.available && families.every((f) => !VERSION_FOR[handle]?.[f] || VERSION_FOR[handle][f].includes(v.title)));
   if (!variants.length) return null;
-  const cheapest = lowestOption(variants);
-  return { ...product, variants, price: cheapest.price, compareAt: cheapest.compareAt, priceVaries: new Set(variants.map((v) => v.price)).size > 1 };
+  const cheapest = lowestOption(variants), cut = variants.length < product.variants.length;
+  const less = cut && variants.length === 1 ? PART_OF[variants[0].title] : null;
+  const option = !cut || variants.length > 1 ? null : less ? { ...variants[0], image: product.images.find((u) => less.picture.test(u)) || null } : variants[0];
+  const to = `/products/${handle}${cut ? `?variant=${(option || variants[0]).id}` : ""}`;
+  return { ...product, name: less?.name || product.name, option, to, variants: option ? [option] : variants, price: cheapest.price, compareAt: cheapest.compareAt, priceVaries: new Set(variants.map((v) => v.price)).size > 1 };
 }
 
 /** The store's focal lens in this size (`2"`) for this machine and laser, as { product, option }; null when there is none. */
 export function lensFor(products, machineId, laserId, size) {
   const product = goods(products, LENS, machineId, laserId), option = product?.variants.find((v) => v.title.startsWith(`${size} for`));
-  return option ? { product, option } : null;
+  return option ? { product: { ...product, to: `/products/${LENS}?variant=${option.id}` }, option } : null;
 }
 
 export function jobShop(products, { machineId, laserId, material, rows = [] }) {
   const list = [];
-  const put = (handle) => { const product = goods(products, handle, machineId, laserId); if (product && !list.some((x) => x.product.handle === handle)) list.push({ product }); };
+  const put = (handle) => { const product = goods(products, handle, machineId, laserId); if (product && !list.some((x) => x.product.handle === handle)) list.push({ product, option: product.option }); };
   const sizes = [...new Set(rows.filter((r) => r[1] === "Cutting" && r[2] !== "x").map((r) => r[6]))];
   const lens = sizes.map((s) => lensFor(products, machineId, laserId, s)).find(Boolean);
   if (SOLD[material]) products.filter((p) => p.kind === "material" && p.category === SOLD[material] && p.available).slice(0, lens ? 3 : 4).forEach((p) => put(p.handle)); // one place stays for the lens
@@ -52,8 +62,7 @@ export function jobShop(products, { machineId, laserId, material, rows = [] }) {
 }
 
 export function gearFor(products, machineId, laserId) {
-  const x = /^x/.test(machineId);
-  const list = machineId === "vertigo" ? ["filtrabox-micro", "lightburn-software-pro-license-key", "filtrabox-compact-x", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, x ? "filtrabox-micro" : "filtrabox-compact-x", LENS,
+  const list = machineId === "vertigo" ? [filterFor(machineId), "lightburn-software-pro-license-key", "filtrabox-compact-x", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, filterFor(machineId), LENS,
     ...(laserId !== "38w" && laserId !== "70w" ? ["onelaser-industrial-chiller-for-hydra-laser-engraver"] : []),
     ...(machineId === "xrf" ? ["onelaser-x-series-riser-base", "onelaser-automatic-conveyor-feeder"] : []),
     "lightburn-software-pro-license-key", "air-assist-for-laser-engraver-cutter", "mirror-mounting-bracket-replacement-kit",

@@ -72,11 +72,11 @@ export const nameAt = (tab, name) => {
 /** No row of this material has a speed: there is nothing to show. */
 export const blank = (tab, name) => tab.materials.filter((m) => m.name === name).every((m) => m.rows.every((r) => r[2] === NONE));
 /** The live numbers of this material cannot all be right: it is listed twice with different numbers, the lowest power is above
-    the highest, or the power is over 100 %. They stay as they are, with a line that sends people to support, until the team
+    the highest, the power is over 100 %, or the job is a material's name (38W Marble and Slate say "Marble"). They stay as they are, with a line that sends people to support, until the team
     has settled them (docs/pre-launch-list.md). */
 export const doubtful = (tab, name) => {
   const same = tab.materials.filter((m) => m.name === name);
-  return new Set(same.map((m) => JSON.stringify(m.rows))).size > 1 || same.some((m) => m.rows.some((r) => +r[3] > +r[4] || +r[4] > 100));
+  return new Set(same.map((m) => JSON.stringify(m.rows))).size > 1 || same.some((m) => m.rows.some((r) => +r[3] > +r[4] || +r[4] > 100 || !["Engraving", "Cutting", "Stamp Engraving"].includes(r[1])));
 };
 
 /** The picture of a finished piece in this material: public/assets/settings/mat-….webp, 480 x 480, and -s, 96 x 96, for the
