@@ -110,8 +110,8 @@ export const SpecIcon = ({ name, className = "" }) => (
   </svg>
 );
 
-/** DJI writes prices as "$439.00 USD" on product pages and "USD $439" on cards and in the cart. */
-export const usd = (n) => `$${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** DJI writes prices as "$439.00 USD" on product pages and "USD $439" on cards and in the cart. The sign is the store's own currency (cur()), never a fixed "$". */
+export const usd = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: cur(), minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n));
 
 export function Price({ product, variant, from = false }) {
   const v = variant || product;
