@@ -3,7 +3,7 @@ import { t, tf } from "../i18n.js";
 import { byHandle, go, img, money, monthlyText, popupLink } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { pickList } from "../addPicked.js";
-import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
+import { FITS_ASK, MACHINE_FITS, fits, soon } from "../data/site.js";
 import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, sisters, family, part, swatch, UP_TO } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
@@ -390,9 +390,10 @@ function Accessory({ product }) {
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
   const commit = async (thenCheckout) => { setBusy(true); const ok = await add(product.handle, variant.id, qty), all = ok !== false && ok !== null; if (all || gone(variant.id)) setQty(1); setBusy(false); if (all && thenCheckout === true) go("/checkout"); };
-  const ready = variant.available && !busy;
+  const wait = soon(product.handle); // not for sale yet, opened with this page's template: it says so, with no way to pay
+  const ready = !wait && variant.available && !busy;
   const button = a.booked ? <button type="button" className="buy-now" onClick={() => openBooking()}>{t("Schedule Your Time")}</button>
-    : <button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{!variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>;
+    : <button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{wait ? t("Coming soon") : !variant.available ? t("Sold Out") : busy ? t("Adding…") : t("Add to Cart")}</button>;
   const specs = [...(a.specs || []), ...(Object.entries(a.version || {}).find(([k]) => variant.title?.startsWith(k))?.[1] || [])];
   const need = a.needs && byHandle[a.needs[0]];
   const filtra = FILTRA_FOR[product.handle] ? Object.keys(FILTRA_FOR).filter((h) => byHandle[h]) : [];
@@ -413,7 +414,7 @@ function Accessory({ product }) {
           <p className="su-line">{t(r?.line || product.tagline)}</p>
           <Points list={byUse(multi ? ROTARY_SPECS : specs).map(([k, v]) => [k, fact(v)])} />
           <Cost variant={variant} />
-          <Monthly amount={variant.price * qty} />
+          {!wait && <Monthly amount={variant.price * qty} />}
 
           {a.works ? <p className="su-fit info"><Icon name="check" size={20} /><span>{t(a.works)}{need && !a.needs[1] && <> <Link to={pageOf(need.handle)}>{tf("See the {name}", { name: need.name })}</Link></>}</span></p> : <>
           <div className="ip-label"><span>{t("Which machine do you have?")}</span></div>
@@ -429,7 +430,7 @@ function Accessory({ product }) {
             <div className="su-types cards">{product.variants.map((v) => <button key={v.id} type="button" aria-pressed={v.id === variant.id} className={v.id === variant.id ? "on" : ""} onClick={() => setPicked(v.id)}>{v.title}</button>)}</div>
           </>}
 
-          <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />
+          {!wait && <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />}
           {need && a.needs[1] && <>
             <div className="ip-label"><span>{t("Goes with it")}</span></div>
             <Link to={pageOf(need.handle)} className="su-need"><img src={img(need.images[0], 240)} alt="" loading="lazy" /><span><b>{need.name}</b><small>{t(a.needs[1])}</small></span><em>{money(need.price)}</em></Link>
@@ -438,11 +439,11 @@ function Accessory({ product }) {
           {a.booked ? <div ref={btn}><BookButton handle={product.handle} /></div> : <>
           {qty > 1 && <p className="su-total"><span>{tf("Quantity {n}", { n: qty })}</span><b>{money(variant.price * qty)}</b></p>}
           <div className="su-add" ref={btn}>
-            <QtyStepper value={qty} min={1} disabled={busy} onChange={setQty} />
+            {!wait && <QtyStepper value={qty} min={1} disabled={busy} onChange={setQty} />}
             {button}
             {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy it now")}</button>}
           </div></>}
-          {variant.price > 0 && <Pay />}
+          {variant.price > 0 && !wait && <Pay />}
           {a.trust && <ul className="su-trust">{a.trust.map(([icon, text, to]) => {
             const inner = <><img src={`https://www.1laser.com/cdn/shop/files/${icon}?width=80`} alt="" width="32" height="32" loading="lazy" /><span>{t(text)}</span></>;
             return <li key={icon}>{to ? <Link to={to}>{inner}</Link> : inner}</li>;

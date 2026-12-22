@@ -35,7 +35,7 @@ export default function Search() {
     <div className="sup sr">
       <section className="sup-hero">
         <div className="container">
-          <h1>{s.q ? tf("Results for “{q}”", { q: s.q }) : t("Search the store")}</h1>
+          <h1 data-os26-typed="">{s.q ? tf("Results for “{q}”", { q: s.q }) : t("Search the store")}</h1>
           <SearchField q={s.q} />
           {tabs.length > 0 && <div className="rv-tabs" role="group" aria-label={t("Show")}>{tabs.map(([k, label, n]) => <button key={k} type="button" aria-pressed={k === on} className={k === on ? "on" : undefined} onClick={() => setTab(k)}>{label}<small>{n}</small></button>)}</div>}
         </div>

@@ -21,6 +21,8 @@ export function joinWords(text) {
     if (index && LEANS.test(segment) && segment.length === 1 && HAN.test(plain[index - 1])) held.add(index);
   }
   for (const m of plain.matchAll(NAMES)) hold(m.index, m.index + m[0].length);
+  const end = /\p{Script=Han}{2}[^\p{L}\p{N}]*$/u.exec(plain); // no single character alone on the last line ("都能|做")
+  if (end) held.add(end.index + 1);
   let out = "", run = 0;
   for (let i = 0; i < plain.length; i++) {
     const keep = held.has(i) && run < LONGEST;
