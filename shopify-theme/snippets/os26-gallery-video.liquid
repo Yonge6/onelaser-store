@@ -9,6 +9,7 @@
 {% enddoc %}
 {%- liquid
   assign clip = ''
+  assign clip_upright = false
   case product.handle
     when 'onelaser-xrf-desktop-laser-machine'
       assign clip = '9c66f2237f13496ca89e9a4c222cd68c/106261299'
@@ -25,6 +26,14 @@
     when 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine'
       assign clip = '9324521d14f54db9924e5a1837cf244e/106261294'
       assign clip_name = 'OneLaser Hydra 16 Gen2'
+    when 'onelaser-hydra-9-laser-engraving-machine'
+      assign clip = '4bd591817a454f7bb451626f32983218/106261973'
+      assign clip_name = 'OneLaser Hydra 9 Gen1'
+      assign clip_upright = true
+    when 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
+      assign clip = '90d348b88d67469f9bc0165312a36264/106261974'
+      assign clip_name = 'OneLaser Hydra 16 Gen1'
+      assign clip_upright = true
     when 'cobra-8-90w-co2-laser-engraver-cutter'
       assign clip = '371550d818c6498394bcf0eea1e1562c/106261295'
       assign clip_name = 'OneLaser Cobra 8'
@@ -44,8 +53,8 @@
   {%- assign clip_no = clip | split: '/' | last -%}
   {%- capture clip_poster -%}https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/{{ clip_id }}.thumbnail.0000000000.jpg{%- endcapture -%}
   {%- if place == 'chip' -%}
-    <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="852" height="480" aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=240"><source media="(min-width: 750px)" src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.SD-480p-0.9Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+    <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="852" height="480" style="aspect-ratio: 16/9; object-fit: cover;" aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=240"><source media="(min-width: 750px)" src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.SD-480p-0.9Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
   {%- else -%}
-    <video class="slide_video_auto" muted loop playsinline preload="none" width="1280" height="720" aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=1280"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+    <video class="slide_video_auto" muted loop playsinline preload="none" {% if clip_upright %}width="720" height="810"{% else %}width="1280" height="720"{% endif %} aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=1280"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
   {%- endif -%}
 {%- endif -%}

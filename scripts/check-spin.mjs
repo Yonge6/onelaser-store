@@ -36,7 +36,9 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   const film = readFileSync("shopify-theme/snippets/os26-gallery-video.liquid", "utf8"), gallery = readFileSync("theme-patches/product-media-gallery.liquid", "utf8");
   const has = new Map([...film.matchAll(/when '([\w-]+)'\n +assign clip = '([0-9a-f]{32}\/\d+)'/g)].map((m) => [m[1], m[2]]));
   const OWN = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]; // its product holds a video in the store
-  for (const [, h] of liquid.matchAll(/when '([\w-]+)'/g)) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} has the 360° view but no video: add its clip to os26-gallery-video.liquid`);
+  const sold = [...readFileSync("src/shopify/pagetext.js", "utf8").matchAll(/"([\w-]+)": "(?:xrf-gen2|hydra-gen[12]|cobra|vertigo)"/g)].map((m) => m[1]);
+  if (sold.length < 11) bad.push("check-spin: could not read the machine pages from src/shopify/pagetext.js");
+  for (const h of new Set([...sold, ...[...liquid.matchAll(/when '([\w-]+)'/g)].map((m) => m[1])])) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} is a machine page without a video: add its clip to os26-gallery-video.liquid`);
   if (new Set(has.values()).size !== has.size) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
   if (/file_img_url|file_url/.test(film)) bad.push("os26-gallery-video.liquid: Shopify's file filters do not know a video's cover (they print the grey no-image picture); write the cdn address");
   if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");
