@@ -1,0 +1,273 @@
+<style>
+    .product-list-nav-box{
+      position: sticky;
+      top: 58px;
+      {% comment %} top: 108px; {% endcomment %}
+      background: #fff;
+      z-index: 5;
+    }
+    .product-list-nav {
+      width: 100%;
+      box-shadow: 0px -2px 10px 0px rgba(132.6, 132.6, 132.6, 0.29);
+    }
+    .product-list-nav .main-container{
+      width:100%;
+      max-width:1200px;
+      padding: 14px 40px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .product-list-nav .product-detail{
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .product-list-nav .img-box{
+      width: 64px;
+    }
+    .product-list-nav .img-box img{
+      width: 100%;
+    }
+    .product-list-nav .pro-name{
+      font-size: 22px;
+      font-weight: 900;
+    }
+    .product-list-nav .pro-price{
+      display: flex;
+      align-items: center;
+      color: #666666;
+      font-weight: 900;
+    }
+    .product-list-nav .price-content{
+      color: #fa4616;
+      font-weight: 900;
+      margin-left: 6px;
+    }
+    .product-list-nav .product-list{
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      flex-wrap: initial;
+      gap: 10px;
+      overflow: auto;
+    }
+    .product-list-nav .product-list .product-list-grid_between{
+      display: flex;
+      align-items: center;
+      gap:20px;
+      background: #E9EAF0;
+      border-radius: 30px;
+      height: 40px;
+    } 
+    .product-list-nav .product-list::-webkit-scrollbar{
+      display: none;
+    }
+    .product-list-nav .product-item{
+      padding: 6px 15px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 800;
+      color: #333;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      line-height:48px;
+      flex-shrink: 0;
+      height:40px;
+      overflow:hidden;
+      font-family: 'Certia-ExtraBold' !important;
+    }
+    .product-list-nav .product-item-active{
+      {% comment %} background: rgb(235, 241, 245); {% endcomment %}
+      background: #fa4616;
+      color: #fff;
+      height:40px;
+      text-align: center;
+      font-family: 'Certia-ExtraBold' !important;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 800;
+      line-height: 48px;
+    }
+    .product-list-nav .product-item-btns-active{
+      max-width:100%;
+      display: flex;
+      align-items: center;
+      padding: 5px 15px;
+    }
+
+    @media screen and (max-width: 1249px) {
+      {% comment %} .product-list-nav {
+        top: 110px;
+      } {% endcomment %}
+      .product-list-nav-box{
+        {% comment %} top: 107px; {% endcomment %}
+      }
+      .product-list-nav .pro-name{
+        font-size: 18px;
+      }
+    }
+
+    @media screen and (max-width: 1024px) {
+      {% comment %} .product-list-nav {
+        top: 154px;
+      } {% endcomment %}
+      {% comment %} .product-list-nav-box{
+        top: 154px;
+      } {% endcomment %}
+      .product-list-nav .main-container{
+        width: 100%;
+        padding: 10px 30px;
+      }
+      .product-list-nav .product-detail{
+        gap: 14px;
+      }
+      .product-list-nav .img-box{
+        width: 64px;
+      }
+      .product-list-nav .product-item{
+        padding: 10px 15px;
+      }
+    }
+
+    @media screen and (max-width: 990px) {
+      {% comment %} .product-list-nav {
+        top: 51px;
+      } {% endcomment %}
+      .product-list-nav-box{
+        {% comment %} top: 51px; {% endcomment %}
+         top:62px;
+      }
+      .product-list-nav .main-container{
+        padding: 14px 20px;
+        justify-content: center;
+      }
+      .product-list-nav .product-detail{
+        display: none;
+      }
+    .product-list-nav .product-list .product-list-grid_between{
+        display: flex;
+        align-items: center;
+        gap:14px;
+        background: #E9EAF0;
+        border-radius: 30px;
+        height: 32px;
+      } 
+      .product-list-nav .product-item{
+        padding: 9px 6px;
+        font-size: 12px;
+        line-height:48px;
+        height:32px;
+        text-align:center;
+      }
+    .product-list-nav .product-item-btns-active{
+        background: transparent;
+        color: #2A82E4;
+    }
+    }
+</style>
+{% assign currentProduct = product %}
+<div class="product-list-nav">
+  <div class="main-container">
+    {% comment %}
+      {% for block in section.blocks %}
+        {% assign productItem = block.settings.product_item %}
+        {% if productItem.id == currentProduct.id %}
+        <div class="product-detail" data-id="{{ productItem.id }}">
+          <div class="img-box">
+            {% assign pro_img = productItem.metafields.collection_summarypro_img %}
+            {%if pro_img != blank %}
+              <img src="{{ pro_img | image_url }}" alt="{{ pro_img.alt }}">
+            {% else %}
+              <img src="{{ productItem.featured_image | image_url }}" alt="{{ productItem.featured_image.alt }}">
+            {% endif %}
+          </div>
+          {% assign pro_title = product.metafields.custom.product_title_simple %}
+          <div class="pro-name">{% if pro_title != blank %}{{ pro_title }}{% else %}{{ productItem.title }}{% endif %}</div>
+          <div class="pro-price">
+            {%- liquid
+              assign target = productItem.selected_or_first_available_variant
+              assign price = target.price | default: 1999
+              assign money_price = price | money
+            -%}
+            <div>Starting at:</div>
+            <div class="price-content">{{ money_price }}</div>
+          </div>
+        </div>
+      {% endif %}
+      {% endfor %}
+    {% endcomment %}
+    {%- assign g1_list = 'onelaser-hydra-9-laser-engraving-machine,onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube' | split: ',' -%}{%- assign g2_list = 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine,hydra-9-gen-2-70w-rf-co2-dual-laser-machine,hydra-13-gen-2-70w-rf-co2-dual-laser-machine,hydra-16-gen-2-70w-rf-co2-dual-laser-machine' | split: ',' -%}{%- assign is_g1 = false -%}{%- assign is_hy = false -%}{%- if g1_list contains currentProduct.handle -%}{%- assign is_g1 = true -%}{%- endif -%}{%- if is_g1 or currentProduct.title contains 'Hydra' and currentProduct.title contains 'Gen2' -%}{%- assign is_hy = true -%}<script>(function(){function f(){var a=document.querySelector(".product-list-nav .product-item-active"),l=a&&a.closest(".product-list");if(l&&l.scrollWidth>l.clientWidth)l.scrollLeft+=a.getBoundingClientRect().left-l.getBoundingClientRect().left-(l.clientWidth-a.offsetWidth)/2}addEventListener("DOMContentLoaded",f);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f);setTimeout(f,1500)})()</script><style>.product-list-nav .main-container{justify-content:flex-start}.product-list-nav .product-list{width:auto;max-width:100%;min-width:0}.product-list-nav .product-list .product-list-grid_between{flex:0 0 auto}.hy-sep{flex:0 0 auto;width:1px;height:20px;background:#c3c6d1}@media (max-width:990px){.product-list-nav .main-container{justify-content:flex-start}.hy-sep{height:16px}}</style>{%- endif -%}<script>(function(){var s=document.currentScript,box=s.closest(".product-list-nav-box");function fit(){var h=document.querySelector("sticky-header.header-wrapper")||document.querySelector(".header-wrapper");if(box&&h){var t=Math.round(h.getBoundingClientRect().height);if(t>20){box.style.top=t+"px";var tb=document.querySelector(".sticky-tab-nav");if(tb)tb.style.top=t+"px"}}}fit();addEventListener("load",fit);addEventListener("resize",fit);function watch(){var tn=document.querySelector(".sticky-tab-nav");if(!tn||!box)return;var sync=function(){box.style.position=tn.classList.contains("is-visible")?"relative":""};sync();new MutationObserver(sync).observe(tn,{attributes:true,attributeFilter:["class"]});var tg=document.getElementById(tn.getAttribute("data-trigger-target")||"");if(tg){var raf=0,chk=function(){raf=0;var on=tg.getBoundingClientRect().bottom<=innerHeight;if(on!==tn.classList.contains("is-visible"))tn.classList.toggle("is-visible",on)};addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);setTimeout(chk,400)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch()})();</script><div class="product-list">
+      <div class="product-list-grid_between">{%- if is_hy -%}{%- assign hy_all = g2_list | concat: g1_list -%}{%- for h in hy_all -%}{%- assign hp = all_products[h] -%}{%- if hp == blank or hp.available == false -%}{%- continue -%}{%- endif -%}{%- if forloop.index == 5 -%}<span class="hy-sep" aria-hidden="true"></span>{%- endif -%}<a href="{{ hp.url }}" class="product-item{% if currentProduct.id == hp.id %} product-item-active{% endif %}" data-id="{{ hp.id }}">{%- if forloop.index == 5 -%}Hydra 9 Gen1{%- elsif forloop.index == 6 -%}Hydra 16 Gen1{%- else -%}{{ hp.metafields.custom.product_title_simple | default: hp.title }}{%- endif -%}</a>{%- endfor -%}{%- endif -%}
+        {% for block in section.blocks %}
+          {% if is_hy or block.settings.product_item == blank %}{% continue %}{% endif %}{% assign pro_title_r = block.settings.product_item.metafields.custom.product_title_simple %}{% if block.settings.label != blank %}{% assign pro_title_r = block.settings.label %}{% endif %}{% if is_g1 %}{% if block.settings.product_item.handle == g1_list[0] %}{% assign pro_title_r = 'Hydra 9 Gen1' %}{% elsif block.settings.product_item.handle == g1_list[1] %}{% assign pro_title_r = 'Hydra 16 Gen1' %}{% endif %}{% endif %}
+          <a
+            href="{{ block.settings.product_item.url }}"
+            class="product-item {% if currentProduct.id == block.settings.product_item.id %}product-item-active{% endif %}"
+            data-id="{{ block.settings.product_item.id }}"
+          >
+            {% if pro_title_r != blank %}{{ pro_title_r }}{% else %}{{ block.settings.product_item.title }}{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+      {% if section.settings.show_btn and is_hy == false %}
+        <a href="{{ section.settings.btn_url }}" class="product-item product-item-active product-item-btns-active">
+          {{ section.settings.btn_text }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product List Nav",
+  "class": "product-list-nav-box",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_btn",
+      "label": "Show Btn",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Btn Text",
+      "default": "Request Quote"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Btn Url"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product_item",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Short name in the bar",
+          "info": "Empty: the product's own short name."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product List Nav"
+    }
+  ]
+}
+{% endschema %}

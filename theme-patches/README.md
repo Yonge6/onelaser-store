@@ -134,3 +134,12 @@ them again without re-reading the draft theme first, since someone may have chan
   shown by `snippets/os26-typed.liquid`; only the store's own upload address becomes a link. `price.liquid`: `os26-zero` on a
   choice that costs nothing, which hides the ways to pay.
 - `one-promotion-product.liquid` (12-22): the machine cards of `/pages/wood-laser-engraving-cutting-ideas`. One added condition: a machine that is off sale has no card (it showed no name, $19.99 and an error). Its script: what the list of versions shows is always what the cart gets, and the old price and the saving appear only for a version that has them. The banner picture is drawn for `banner_item` only.
+- 2026-12-22 `product.demo-host-detail.json` (XRF Gen2), after the Hydra Gen2 page (the user: "以 Hydra 为蓝本来做"): the
+  delivery card and the freight ($399, the store's own rate for both powers), and with them the cost box; the bar of the
+  series' machines at the top; XRF owners' reviews only. The section `one_grid_video_images_rypbe6` (the poster the user had
+  taken off on 12-11) left the template to make room for the bar; it is in the git history and in `theme-patches/before`.
+  Kept although the Hydra page has them otherwise, because the user chose them: the FOX film large above the videos, the
+  team's speed picture on the first tile. The film of the machine taken apart stands under the core tiles
+  (`os26_highlights`, settings `film*`).
+- 2026-12-22 `product-list-nav.liquid` (sections/, the bar of machines): an optional short name per machine (`label`);
+  without it the bar reads as before.
