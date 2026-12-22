@@ -12,9 +12,11 @@ const ShopLink = ({ to, href, children, ...rest }) => {
   if (href && own == null) return <a href={href} {...(/^(tel:|mailto:)/.test(href) ? {} : { target: "_blank", rel: "noreferrer" })} {...rest}>{children}</a>;
   return <a href={own ?? shopUrl(to)} {...rest}>{children}</a>;
 };
+/* Outside the store a store address ("/policies/…") opens on the official site: as it is, it would lead out of the preview's
+   folder (gpt-review 12-21). */
 const PreviewLink = ({ to, href, children, ...rest }) =>
   href ? (
-    <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
+    <a href={href.startsWith("/") ? `https://www.1laser.com${href}` : href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
   ) : (
     <a href={`#${to}`} {...rest}>{children}</a>
   );

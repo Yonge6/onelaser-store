@@ -1010,14 +1010,16 @@
   /* ---------- a sideways swipe on a trackpad moves a slider (the user, 12-17: "I use a trackpad") ----------
      The team's sliders (Swiper) only follow a drag; a two-finger sideways swipe now turns them one step, once per swipe. */
   const sideways = (el, go) => {
-    let sum = 0, quiet = 0;
+    let sum = 0, seen = -Infinity, turned = false; // the rule of src/swipe.js: a pause ends a swipe, one step each
     el.addEventListener("wheel", (e) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
       e.preventDefault(); // not the browser's back / forward
       const now = performance.now();
-      if (now - quiet < 450) { quiet = now; return; } // the rest of the same swipe
+      if (now - seen > 200) { sum = 0; turned = false; }
+      seen = now;
+      if (turned) return; // the rest of the same swipe
       sum += e.deltaX;
-      if (Math.abs(sum) > 40) { go(sum > 0 ? 1 : -1); sum = 0; quiet = now; }
+      if (Math.abs(sum) > 40) { turned = true; go(sum > 0 ? 1 : -1); }
     }, { passive: false });
   };
   const hookSwipers = (root = document) => {

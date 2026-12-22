@@ -1957,7 +1957,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .ip-summary .buy-group { margin: 20px 0 0; }
 .ip .buy, .ip-bar .buy, .ip .buy-now, .ip-bar .buy-now { height: 56px; border-radius: 90px; font-size: 16px; line-height: 24px; font-weight: 700; }
 .ip .buy, .ip-bar .buy { background: #fff; color: #000; border: 1px solid #d4d4d8; }
-.ip .buy:hover, .ip-bar .buy:hover { background: #f4f4f5; }
+.ip .buy:hover:not(.su *), .ip-bar .buy:hover:not(.su *) { background: #f4f4f5; }
 .ip .buy-now, .ip-bar .buy-now { background: linear-gradient(90deg, #ff5a36, var(--brand)); color: #fff; }
 .ip-ship { margin-top: 32px; }
 .ip-ship h2 { font-size: 16px; line-height: 24px; font-weight: 700; color: #27272a; margin-bottom: 16px; }
@@ -5763,6 +5763,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-price small { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--su-soft); }
 .su-price b { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; color: var(--brand); }
 .su-price s, .su-price div > span:not(.su-save) { font-size: 24px; line-height: 40px; font-weight: 700; color: var(--su-soft); } .su-price s { text-decoration-thickness: 1px; }
+.su-price em { font-size: 14px; line-height: 20px; font-style: normal; color: var(--su-soft); }
 .su-price .su-save { padding: 4px 8px; border-radius: 6px; background: var(--brand); font-size: 12px; line-height: 16px; font-weight: 700; color: #fff; }
 .su-month { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-top: 16px; font-size: 14px; line-height: 20px; color: var(--su-soft); }
 .su-month b { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--su-ink); }

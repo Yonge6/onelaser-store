@@ -1,15 +1,15 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, go, img, monthlyText, popupLink } from "../lib.js";
+import { byHandle, go, img, money, monthlyText, popupLink } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits } from "../data/site.js";
 import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, sisters, family, part, swatch, UP_TO } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
 import colors from "../data/swatches.json";
-import { Icon, Link, QtyStepper, usd } from "../components/ui.jsx";
+import { Icon, Link, QtyStepper } from "../components/ui.jsx";
 import Lightbox, { two } from "../components/Lightbox.jsx";
-import { SHOP, SHOP_COPY, cur, keepPart, shopData, takePart } from "../shopify/shop.js";
+import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
    machine?). The buy area is the Hydra page's (the user, 12-21: "头部样式应该要和Hydra购买页差不多…整体要看上去是一个网站的";
@@ -24,9 +24,6 @@ import { SHOP, SHOP_COPY, cur, keepPart, shopData, takePart } from "../shopify/s
 const trying = () => SHOP && (new URLSearchParams(window.location.search).get("view") || "").startsWith("os26-");
 const pageOf = (handle) => `/products/${handle}${trying() ? `?view=os26-${MATERIALS[handle] ? "material" : "accessory"}` : ""}`;
 const own = () => shopData().product || {};
-
-/** A price as the machine pages write it: no ".00", the currency named only when it is not the dollar. */
-const money = (n) => `${Number.isInteger(n) ? `$${n.toLocaleString("en-US")}` : usd(n)}${cur().startsWith("US") ? "" : ` ${cur()}`}`;
 
 /** The products of the same kind (the four acrylics, the rotaries, the FiltraBoxes), in a row under the menu like the machine pages' sizes. */
 function Sisters({ handle }) {
@@ -81,7 +78,7 @@ function Cost({ variant, sheet }) {
   return (
     <div className="su-price">
       <div><small>{save ? t("Final price") : t("Price")}</small><b>{money(variant.price)}</b>{save > 0 && <span className="su-save">{t("Save")} {money(save)}</span>}</div>
-      {save > 0 ? <div><small>{t("Regular price")}</small><s>{money(variant.compareAt)}</s></div> : sheet ? <div><small>{t("Per sheet")}</small><span>{money(sheet)}</span></div> : null}
+      {save > 0 ? <div><small>{t("Regular price")}</small><s>{money(variant.compareAt)}</s>{sheet && <em>{t("Per sheet")} {money(sheet)}</em>}</div> : sheet ? <div><small>{t("Per sheet")}</small><span>{money(sheet)}</span></div> : null}
     </div>
   );
 }
@@ -138,8 +135,8 @@ function Promises({ second, final }) {
       <ul>{[
         final ? ["/policies/refund-policy", "refresh", "Final sale", "See the refund policy"] : ["/policies/refund-policy", "refresh", "30-Day Returns", "See terms and fees"],
         !final && ["/pages/shipping-policy", "truck", "Shipping", "See times and areas"],
-        ["/pages/contact-us", "headset", "U.S.-based support", "(626) 800-4130"],
-      ].filter(Boolean).map(([href, name, title, sub]) => <li key={title}><Link href={href}><i><Icon name={name} size={20} /></i><b>{t(title)}</b><small>{t(sub)}</small></Link></li>)}</ul>
+        ["contact", "headset", "U.S.-based support", "(626) 800-4130"],
+      ].filter(Boolean).map(([href, name, title, sub]) => <li key={title}><Link {...(href === "contact" ? { to: "/pages/contact-us" } : { href })}><i><Icon name={name} size={20} /></i><b>{t(title)}</b><small>{t(sub)}</small></Link></li>)}</ul>
     </div>
   );
 }

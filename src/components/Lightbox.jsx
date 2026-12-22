@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { sideSwipe } from "../swipe.js";
 import { t } from "../i18n.js";
 import { img } from "../lib.js";
 import { Icon } from "./ui.jsx";
@@ -10,7 +11,7 @@ export const two = (n) => String(n).padStart(2, "0");
 /** The pictures full screen, the same as on the machine pages (src/shopify/pdp.js, "os26-lightbox"): arrows, a swipe with a
     finger or on a trackpad, a click to look closer and another to step back, Escape or a click beside the picture to close. */
 export default function Lightbox({ photos, from = 0, name, onClose }) {
-  const box = useRef(null), swipe = useRef({ x: null, moved: false, sum: 0, last: 0 });
+  const box = useRef(null), swipe = useRef({ x: null, moved: false });
   const [at, setAt] = useState(from);
   const [near, setNear] = useState(""); // the spot looked at closer, "40% 60%"
   const many = photos.length > 1;
@@ -21,13 +22,12 @@ export default function Lightbox({ photos, from = 0, name, onClose }) {
     el.showModal();
     const lock = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
+    const turn = sideSwipe();
     const wheel = (e) => { // one picture for one sideways swipe on a trackpad
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
       e.preventDefault();
-      const s = swipe.current, now = performance.now();
-      if (now - s.last < 450) { s.last = now; return; }
-      s.sum += e.deltaX;
-      if (Math.abs(s.sum) > 40) { if (!live.current.near) live.current.step(s.sum > 0 ? 1 : -1); s.sum = 0; s.last = now; }
+      const d = turn(e.deltaX, performance.now());
+      if (d && !live.current.near) live.current.step(d);
     };
     el.addEventListener("wheel", wheel, { passive: false });
     return () => { el.removeEventListener("wheel", wheel); document.documentElement.style.overflow = lock; back?.focus?.({ preventScroll: true }); };

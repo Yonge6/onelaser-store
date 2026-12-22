@@ -4,6 +4,7 @@
    Fix: change the value in all of them together. Run by npm run theme. */
 import { readFileSync } from "node:fs";
 import { rules } from "./css-read.mjs";
+import { sideSwipe } from "../src/swipe.js";
 const fails = [];
 const sheets = Object.fromEntries(["src/shopify/pdp.css", "src/styles.css", "src/shopify/refurb.css"].map((f) => [f, rules(readFileSync(f, "utf8"), f).filter((r) => !r.media)]));
 const NAMES = { "var(--pdp-brand)": "#e7310e", "var(--brand)": "#e7310e", "var(--pdp-ink)": "#111", "var(--su-ink)": "#111", "var(--pdp-soft)": "#5c5c62", "var(--su-soft)": "#5c5c62", "var(--pdp-line)": "#e5e6ea", "var(--su-line)": "#e5e6ea", "var(--su-link)": "#0b7fc0" };
@@ -32,5 +33,18 @@ for (const [kind, from, to] of [["material", "function Material(", "function Acc
 // everything left on the theme's own product page (gift cards, vouchers, the free call) takes the machine pages' buy box
 if (!readFileSync("theme-patches/main-product.liquid", "utf8").includes("color-{{ section.settings.color_scheme }} os26-pdp{% if")) fails.push("theme-patches/main-product.liquid: every product page needs the class os26-pdp, not only the machines'");
 if (!/unless os26_suffix contains 'os26' or product\.type == 'Laser' or request\.page_type != 'product' -%\}\{\{ 'os26-pdp\.css'/.test(readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8"))) fails.push("snippets/os26-chrome.liquid: a gift card's or voucher's page needs os26-pdp.css");
+// gpt-review 12-21 (blocked): hovering turned the orange button white, its white words with it
+for (const r of rules(css, S)) if (/\.buy\S*:hover/.test(r.sel) && /\.ip/.test(r.sel) && !/\.su/.test(r.sel) && (r.get("background") || r.get("background-color"))) fails.push(`${S} ${r.sel}: an older page's hover colour reaches the material and accessory pages' buttons; add :not(.su *)`);
+if (!/<s>\{money\(variant\.compareAt\)\}<\/s>\{sheet &&/.test(page)) fails.push("src/pages/Supply.jsx (Cost): with a price before the saving, what one sheet costs must still show");
+if (!readFileSync("src/components/ui.jsx", "utf8").includes('href.startsWith("/") ? `https://www.1laser.com${href}`')) fails.push("src/components/ui.jsx (PreviewLink): a store address must open on the official site in the preview");
+{ // one step per swipe, and nothing left over from the swipe before
+  const run = (list) => { const turn = sideSwipe(); return list.map(([dx, at]) => turn(dx, at)).filter(Boolean).join(); };
+  for (const [what, list, want] of [["30 right, a pause, 60 left", [[30, 0], [-30, 2000], [-30, 2016]], "-1"], ["one long swipe", [[30, 0], [30, 16], [90, 32], [60, 48], [20, 200]], "1"], ["two swipes", [[50, 0], [50, 500]], "1,1"], ["a small nudge", [[20, 0], [15, 16]], ""]]) if (run(list) !== want) fails.push(`src/swipe.js: ${what} must give "${want}", gives "${run(list)}"`);
+  if (!/if \(now - seen > 200\) \{ sum = 0; turned = false; \}/.test(readFileSync("src/shopify/pdp.js", "utf8"))) fails.push("src/shopify/pdp.js (sideways): a pause must end a swipe, as in src/swipe.js");
+}
+{ // the store's own names of the gift cards (the $100 one lacks "OneLaser")
+  const has = JSON.parse(readFileSync("src/locales/pages/gift/keys.json", "utf8"));
+  for (const k of ["{0} Gift Card", "OneLaser {0} Gift Card"]) if (!has.includes(k)) fails.push(`src/locales/pages/gift/keys.json: "${k}" is missing, a gift card's name in the store`);
+}
 if (fails.length) { console.error("buy pages (one buy area on all of them):\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("buy pages: materials, accessories, refurbished and gift cards have the machine pages' buy area");
