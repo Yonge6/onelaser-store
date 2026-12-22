@@ -92,6 +92,7 @@
   };
   // stops whatever turns the machine; a turn that others wait for counts as finished, so nothing stays locked behind it
   let done = null;
+  let drag = null;
   const halt = () => { cancelAnimationFrame(raf); const d = done; done = null; d?.(); };
   const glide = () => { halt(); const step = () => { pos += vel; vel *= 0.94; draw(); if (Math.abs(vel) > 0.01) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
   const tween = (to, ms) => new Promise((ok) => {
@@ -120,10 +121,9 @@
     viewer.append(box);
     cv = box.querySelector("canvas"); cx = cv.getContext("2d");
     hint = box.querySelector(".os26-spin-hint"); lidB = box.querySelector(".os26-spin-lid"); xB = box.querySelector(".os26-spin-x");
-    let drag = null;
     cv.addEventListener("pointerdown", (e) => { if (busy || !started) return; halt(); vel = 0; drag = { x: e.clientX, t: e.timeStamp }; try { cv.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ } });
     cv.addEventListener("pointermove", (e) => {
-      if (!drag) return;
+      if (!drag || !box.clientWidth) return;
       const d = ((e.clientX - drag.x) / box.clientWidth) * N * 0.9;
       pos -= d; vel = -d * Math.min(1, 16 / Math.max(1, e.timeStamp - drag.t)); drag = { x: e.clientX, t: e.timeStamp }; draw();
     });
@@ -136,7 +136,10 @@
     new ResizeObserver(size).observe(list);
   }
 
+  // a button about to be switched off hands the keyboard to the machine, so the arrows and Escape keep working
+  const handOver = () => { if (document.activeElement === lidB) cv.focus({ preventScroll: true }); };
   async function start() {
+    handOver();
     lidB.hidden = true; say("Loading…");
     get("c03").then(size);
     try { await load(round("c").slice(0, N / 3)); } catch { lidB.hidden = false; say(""); return; }
@@ -147,15 +150,15 @@
 
   async function swing() {
     if (busy) return;
-    busy = true; lidB.disabled = true; say("Loading…");
-    const mid = [1, 2, 3, 4, 5, 6, 7].map((k) => `m${k}`);
+    handOver(); busy = true; lidB.disabled = true; say("Loading…");
+    const mid = (calm ? [] : [1, 2, 3, 4, 5, 6, 7]).map((k) => `m${k}`);
     // the lid moves only when the machine can be shown both ways: each set has to arrive, one cannot make up for the other
     try { await Promise.all([mid, round("c").slice(0, N / 3), round("o").slice(0, N / 3)].map(load)); } catch { lidB.disabled = false; busy = false; say("Try again"); return; }
     load(round("o").slice(N / 3)).then(draw, () => {});
     pos = mod(pos);
     let to = HERO; if (to - pos > N / 2) to -= N; if (pos - to > N / 2) to += N;
     await tween(to, Math.abs(to - pos) * 45); pos = HERO;
-    if (!calm) for (const k of lid ? mid.reverse() : mid) { if (box.hidden) break; paint(ready(k)); await new Promise((r) => setTimeout(r, 75)); }
+    for (const k of lid ? mid.reverse() : mid) { if (box.hidden) break; paint(ready(k)); await new Promise((r) => setTimeout(r, 75)); }
     lid = !lid; shown = ""; draw();
     lidB.disabled = false; busy = false; say("Drag to turn");
   }
@@ -173,7 +176,7 @@
   }
   function close(back) {
     if (!box || box.hidden) return;
-    halt(); vel = 0;
+    halt(); vel = 0; drag = null;
     box.hidden = true; gallery.classList.remove("os26-spinning"); press(false);
     if (back) from.focus({ preventScroll: true });
   }

@@ -23,5 +23,7 @@ if (!/^\.os26-spin-tab \{ box-sizing: border-box;[^}]* height: 32px;/m.test(css)
 if (js.split("cancelAnimationFrame(").length !== 2) bad.push("spin.js: stop a turn with halt() only; cancelAnimationFrame anywhere else leaves the lid button locked when the view is closed mid-turn");
 if (!js.includes(".map(load))")) bad.push("spin.js swing(): load the lid-open, lid-closed and in-between pictures as sets of their own; in one count, lost open pictures go unnoticed");
 if (!js.includes("const deg = k.slice(1) * 10")) bad.push("spin.js draw(): the angle read out must be that of the picture on show (k), not the one asked for (i)");
+if (!js.includes("vel = 0; drag = null;\n    box.hidden = true")) bad.push("spin.js close(): drop the drag before hiding, or the angle becomes NaN when the pointer moves on");
+if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call handOver() before the lid button is hidden or disabled, or the keyboard is lost");
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${want.length} pictures each, 5 languages`);
