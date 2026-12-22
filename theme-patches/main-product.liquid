@@ -488,7 +488,7 @@
                 {% render 'product-mobile-actions' %}
               {%- endif -%}
               {%- assign os26_sells = '@app,buy_buttons,sticky-add-cart,delivery_estimate,shipping_cost,quantity_selector,quantity_selector_err_qty,Installment-prompt,financing_price,inventory,countdown,checkout_list,group_buying,complementary' | split: ',' -%}
-              {%- if os26_sells contains block.type or block.settings.custom_liquid contains 'pro_footer__payment' or block.settings.custom_liquid contains 'Financing For As Low As' -%}{%- continue -%}{%- endif -%}
+              {%- if os26_sells contains block.type or block.settings.custom_liquid contains 'pro_footer__payment' or block.settings.custom_liquid contains 'affirm' or block.settings.custom_liquid contains 'Financing For As Low As' -%}{%- continue -%}{%- endif -%}
             {%- endif -%}
             {%- case block.type -%}
               {%- when '@app' -%}

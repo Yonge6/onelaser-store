@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
 import catalog from "./data/catalog.json";
 
-import { saleOn } from "./data/site.js";
+import { COMPARE_EXTRA, saleOn } from "./data/site.js";
+import { SPECS } from "./data/compare.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
 import { SHOP, cur, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
 const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, compareAt: null } : v);
 /* Inside the Shopify theme (SHOP) prices and stock come from the store itself, sale or not. */
-export const products = SHOP ? mergeLive(catalog.products) : saleOn ? catalog.products : catalog.products.map((p) => {
+/* A machine the bundled catalog does not hold yet (COMPARE_EXTRA) comes with the store's long title and nothing else: it gets its short
+   name, who it is for, and its spec table (the assistant's "Key specs"). */
+const known = (p) => (COMPARE_EXTRA[p.handle] ? { ...p, ...COMPARE_EXTRA[p.handle], specs: SPECS[p.handle] || {} } : p);
+export const products = SHOP ? mergeLive(catalog.products).map(known) : saleOn ? catalog.products : catalog.products.map((p) => {
   const variants = p.variants.map(regular);
   const prices = variants.map((v) => v.price);
   return { ...p, variants, price: Math.min(...prices), compareAt: null, priceVaries: new Set(prices).size > 1 };
