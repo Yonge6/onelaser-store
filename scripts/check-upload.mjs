@@ -47,6 +47,14 @@ done; exit 0
   run("a change taken back after it was sent", 0); holds("a change taken back after it was sent", "assets/a.js", "a");
   writeFileSync(there("assets/a.js"), "later");
   run("somebody works on that file since", 0); holds("somebody works on that file since", "assets/a.js", "later");
+  run("that file named, somebody else's now", 2, { only: ["assets/a.js"] }); holds("that file named, somebody else's now", "assets/a.js", "later");
+  renameSync(there("assets/a.js"), join(T, "gone-a"));
+  run("that file named, taken out of the draft", 2, { only: ["assets/a.js"] }); holds("that file named, taken out of the draft", "assets/a.js", null);
+  renameSync(join(T, "gone-a"), there("assets/a.js"));
+  renameSync(here("snippets/n.liquid"), join(T, "gone-n")); writeFileSync(here("assets/a.js"), "a2"); writeFileSync(there("assets/a.js"), "a");
+  run("a new file taken back beside another change", 2); holds("a new file taken back beside another change", "assets/a.js", "a2");
+  renameSync(join(T, "gone-n"), here("snippets/n.liquid")); writeFileSync(here("assets/a.js"), "a");
+  run("that change taken back too", 0);
   writeFileSync(here("snippets/s.liquid"), "s2"); renameSync(there("snippets/s.liquid"), join(T, "gone"));
   run("a file somebody took out of the draft", 2); holds("a file somebody took out of the draft", "snippets/s.liquid", null);
   run("a BASE that is no commit", 1, { env: { BASE: "nowhere" } });

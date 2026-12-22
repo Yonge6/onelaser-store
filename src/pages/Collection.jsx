@@ -257,7 +257,7 @@ function Listing({ handle, search, shop }) {
   const strip = [["All", group[1]], ...group[2]].filter(real);
   return (
     <section className="il">
-      {search != null ? <h1 className="il-sr">{t(col.title)}</h1> : <Hero title={col.title} handle={handle} kind={group[1]} />}
+      {search != null ? <h1 className="il-sr" data-os26-typed="">{tf("Results for “{q}”", { q: search })}</h1> : <Hero title={col.title} handle={handle} kind={group[1]} />}
       {handle === "deals" && !saleOn && <p className="il-ended" role="status">{t(col.intro)}</p>}
       <nav className="il-strip" aria-label={t("Categories")} ref={stripRef}>
         <div>

@@ -69,9 +69,10 @@ const N = "\\d+(?:[.,\\u00a0]\\d+)*k?";
 /** The units a figure can have on our pages. */
 export const UNIT = "(?:[mck]?m|in|ft|DPI|PPI|dpi|ppi|[km]?W|watts?|kg|lbs?|h|hrs?|hours?|min|[kM]?Hz|CFM|RPM|rpm|dB|psi|VA)(?![A-Za-z])";
 const TO = "(?:\\s?[–—-]\\s?|\\s(?:to|or|and|bis|oder|und|à|ou|et|a|o|y|hasta)\\s)";
+/* "$3,000–5,000 in the US": "in" before a word is no inch. */
 /** A price or a range of prices, whole: "$8,399", "₹12,345", "$3,000–$5,000", "$3,000 to 5,000", "3,500–5,000 $", "CAD 8,399",
     "8,399 CAD". A code with a space that does not break is how money() writes a currency without a sign ("SEK 12,345"). */
-export const PRICE = `(?:${SIGN}\\s?|(?<![A-Za-z])(?:${CODE}\\s|${ISO}\\u00a0))${N}(?:${TO}(?:${SIGN}\\s?)?${N}(?![.,]?\\d|\\s?${UNIT}))?|(?<![\\d.,])${N}(?:${TO}${N})?\\s?(?:${SIGN}|${CODE}(?![A-Za-z]))`;
+export const PRICE = `(?:${SIGN}\\s?|(?<![A-Za-z])(?:${CODE}\\s|${ISO}\\u00a0))${N}(?:${TO}(?:${SIGN}\\s?)?${N}(?![.,]?\\d|\\s?(?!in\\s+\\p{L})${UNIT}))?|(?<![\\d.,])${N}(?:${TO}${N})?\\s?(?:${SIGN}|${CODE}(?![A-Za-z]))`;
 const FIGURE = new RegExp(`(${PRICE})|(?<![\\d.,])([1-9]\\d{0,2}(?:,\\d{3})+)(\\.\\d+)?(?![.,]?\\d)`, "gu");
 export const figure = (s, code = lang) => (!/^(de|es|fr)$/.test(code) || typeof s !== "string" ? s : s.replace(FIGURE, (_, price, whole, part = "") => price || plain(whole.replace(/,/g, "")) + part));
 /** The same for everything a block of page text holds (src/components/Story.jsx); addresses of pictures and videos stay. */
