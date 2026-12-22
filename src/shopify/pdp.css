@@ -726,6 +726,9 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   #More-features:has(.os26-hl-list[data-q="one"]) .os26-hl-list > li { flex-basis: 72%; }
   .os26-hl-core .os26-hl-card::after { background: linear-gradient(0deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .1) 80%); }
   .os26-hl-core .os26-hl-text { padding: 0 14px 14px; }
+  /* the tube is long: on a phone's narrow tile it shows from end to end */
+  .os26-hl-core > li:nth-child(1n) .os26-hl-pic:has(img[src*="xrf-cover-tube"]) { background: #080809; }
+  .os26-hl-core > li:nth-child(1n) .os26-hl-pic img[src*="xrf-cover-tube"] { object-fit: contain; }
   .os26-hl-worded:not(:has(video.os26-on)) .os26-hl-text > :not(.os26-hl-more) { opacity: 1; } /* on a phone the words stand under the picture, not on it */
   .os26-hl-claim { font-size: 20px; line-height: 28px; }
   .os26-hl-core .os26-hl-text h3 { font-size: 16px; line-height: 24px; }
