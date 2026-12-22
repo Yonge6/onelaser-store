@@ -789,10 +789,11 @@ export default function Assistant({ product, guides }) {
     let y = window.scrollY, idle = product ? setTimeout(() => setMini(true), 5000) : 0;
     const on = () => {
       const ny = window.scrollY;
-      if (Math.abs(ny - y) > 6) setMini(product ? true : ny > y && ny > 160);
+      if (product) { setMini(true); return; } // however short the scroll: the timer above may still be waiting (gpt-review 12-21)
+      if (Math.abs(ny - y) > 6) setMini(ny > y && ny > 160);
       y = ny;
       clearTimeout(idle);
-      if (!product) idle = setTimeout(() => setMini(false), 1400);
+      idle = setTimeout(() => setMini(false), 1400);
     };
     window.addEventListener("scroll", on, { passive: true });
     return () => { window.removeEventListener("scroll", on); clearTimeout(idle); };

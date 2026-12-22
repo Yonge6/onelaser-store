@@ -54,6 +54,8 @@ export function shopUrl(to = "/") {
   return query ? `${out}?${query}` : out;
 }
 /** A full 1laser.com address becomes a same-site path (same tab); anything else is left alone. */
+/** Outside the store, a store address ("/policies/…") on the official site; any other address, "//cdn…" too, as it is. */
+export const officialUrl = (href) => (/^\/(?!\/)/.test(href) ? `https://www.1laser.com${href}` : href);
 export const ownPath = (href) => (href && href.startsWith(OWN) ? href.slice(OWN.length) || "/" : null);
 
 /* Theme assets live in one flat folder, so "front/cobra-8-front.webp" is stored as "os26-front-cobra-8-front.webp".

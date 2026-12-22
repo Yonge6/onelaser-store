@@ -49,7 +49,8 @@ export const PAGES = {
 export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/(cart|pages\/[^/]+)\/?$/.exec(window.location.pathname) || [""])[0].replace(/\/$/, ""));
 
 /* Our own blocks translate themselves: read once more here, a review word by word became "cuts 和 engraves" (12-21). */
-const SKIP = "#os26-revs, #os26-compare, .os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, option:not([value]), .develic-map, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
+/* [data-os26-typed]: what a customer wrote (the message on a gift card), shown in the cart as they wrote it. */
+const SKIP = "#os26-revs, #os26-compare, [data-os26-typed], .os26-costs, .os26-cost-items, #os26-header, #os26-footer, #os26-layer, #os26-assistant, script, style, noscript, template, textarea, option:not([value]), .develic-map, .jdgm-popup-widget-wrapper, .jdgm-review-widget";
 const NUM = /(?<![A-Za-z])\$?\d[\d,]*(?:\.\d+)?/g;
 const HEADS = ".tab-item, h2, h3, h4, .tech-showcase__badge";
 const ATTRS = ["placeholder"];

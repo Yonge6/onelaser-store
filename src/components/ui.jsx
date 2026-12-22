@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { SHOP, cur, layer, lowestOption, ownPath, shopUrl } from "../shopify/shop.js";
+import { SHOP, cur, layer, lowestOption, officialUrl, ownPath, shopUrl } from "../shopify/shop.js";
 import { isBooked } from "../data/supplies.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
@@ -16,7 +16,7 @@ const ShopLink = ({ to, href, children, ...rest }) => {
    folder (gpt-review 12-21). */
 const PreviewLink = ({ to, href, children, ...rest }) =>
   href ? (
-    <a href={href.startsWith("/") ? `https://www.1laser.com${href}` : href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
+    <a href={officialUrl(href)} target="_blank" rel="noreferrer" {...rest}>{children}</a>
   ) : (
     <a href={`#${to}`} {...rest}>{children}</a>
   );

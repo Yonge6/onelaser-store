@@ -78,7 +78,7 @@ function Cost({ variant, sheet }) {
   return (
     <div className="su-price">
       <div><small>{save ? t("Final price") : t("Price")}</small><b>{money(variant.price)}</b>{save > 0 && <span className="su-save">{t("Save")} {money(save)}</span>}</div>
-      {save > 0 ? <div><small>{t("Regular price")}</small><s>{money(variant.compareAt)}</s>{sheet && <em>{t("Per sheet")} {money(sheet)}</em>}</div> : sheet ? <div><small>{t("Per sheet")}</small><span>{money(sheet)}</span></div> : null}
+      {save > 0 ? <div><small>{t("Regular price")}</small><s>{money(variant.compareAt)}</s>{sheet != null && <em>{t("Per sheet")} {money(sheet)}</em>}</div> : sheet != null ? <div><small>{t("Per sheet")}</small><span>{money(sheet)}</span></div> : null}
     </div>
   );
 }
@@ -251,7 +251,7 @@ function Material({ product }) {
           {many && packs > 0 && <ul className="su-picks">{chosen.map(([v, n]) => <li key={v.id}><img src={swatch(pictureOf(v), m.group, 96)} alt="" /><span>{v.title}</span><QtyStepper value={n} min={0} disabled={busy} onChange={(q) => picked.edit((p) => { const x = { ...p }; if (q) x[v.id] = q; else delete x[v.id]; return x; })} /></li>)}</ul>}
 
           <Shipping free={m.group === "acrylic" ? tf("Acrylic orders over {price} ship free in the lower 48 states.", { price: `$${FREE_SHIP_OVER}` }) : t("Shipping is calculated at checkout.")}>
-            {m.group === "acrylic" && <div className="su-free">
+            {m.group === "acrylic" && variant.price > 0 && <div className="su-free">
               <p>{more > 0 ? (more === 1 ? t("Add 1 more pack and it all ships free.") : tf("Add {n} more packs and it all ships free.", { n: more })) : t("Your acrylic ships free.")}</p>
               <i><b style={{ width: `${Math.min(100, Math.round((sum / FREE_SHIP_OVER) * 100))}%` }} /></i>
             </div>}
@@ -263,7 +263,7 @@ function Material({ product }) {
             {button}
             {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy it now")}</button>}
           </div>
-          <Pay />
+          {variant.price > 0 && <Pay />}
         </div>
       </section>
 
@@ -290,7 +290,7 @@ function Material({ product }) {
           </section>
         </More>
       </div>
-      <Bar watch={btn} price={money(packs ? total : variant.price)} line={many ? packsText : variant.title} button={button} />
+      <Bar watch={btn} price={money(many || packs ? total : variant.price)} line={many ? packsText : variant.title} button={button} />
     </div>
   );
 }
@@ -439,7 +439,7 @@ function Accessory({ product }) {
             {button}
             {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy it now")}</button>}
           </div></>}
-          <Pay />
+          {variant.price > 0 && <Pay />}
           {a.trust && <ul className="su-trust">{a.trust.map(([icon, text, to]) => {
             const inner = <><img src={`https://www.1laser.com/cdn/shop/files/${icon}?width=80`} alt="" width="32" height="32" loading="lazy" /><span>{t(text)}</span></>;
             return <li key={icon}>{to ? <Link to={to}>{inner}</Link> : inner}</li>;

@@ -126,3 +126,7 @@ them again without re-reading the draft theme first, since someone may have chan
     `OneLaser-support-hub-engineer.jpg`, `OneLaser-trade-up-*.jpg`.
   - Guarded by `scripts/check-team-pages.mjs` (part of `npm run theme`).
 
+- 2026-12-22 `cart-drawer.liquid` (snippets/) and `main-cart-items.liquid` (sections/): what a customer typed (a gift card's
+  message) is marked `data-os26-typed`, so the page's word list never translates it (scripts/check-buy-pages.mjs).
+- 2026-12-21 `main-product.liquid`: every product still on the theme's own page has the machine pages' buy box
+  (`os26-pdp`), those that are no machine also `os26-plain`, a $0 one `os26-free`. `price.liquid`: whole dollars on all of them.

@@ -70,6 +70,6 @@
   .rf-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .rf-photos figure { flex: 0 0 100%; scroll-snap-align: start; } .rf-photos figure:not(:only-child) { flex-basis: 88%; }
   .rf-photos img { height: 100%; }
-  .rf-buy { position: static; } .rf-buy h1 { font-size: 24px; line-height: 30px; }
+  .rf-buy { position: static; } .rf-buy h1 { font-size: 20px; line-height: 28px; } .rf-buy .rf-price { padding: 14px 0; font-size: 24px; line-height: 32px; }
   .rf-facts { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; padding-top: 32px; }
 }

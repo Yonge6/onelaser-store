@@ -5935,7 +5935,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .su .ip-stage-view { height: calc(100vw - 32px); aspect-ratio: auto; margin-top: 12px; border-radius: 0; }
   .su-strip { padding: 0 16px; scroll-padding-left: 16px; } .su-strip li { flex-basis: calc(100% - 12px); } .su-strip li:only-child { flex-basis: 100%; } .su-strip img { border-radius: 20px; }
   .su-count, .su .ip-arrow, .su .ip-thumbs { display: none; } .su-lens { right: 36px; bottom: 12px; }
-  .su .ip-col h1 { font-size: 24px; line-height: 30px; }
+  .su .ip-col h1 { font-size: 20px; line-height: 28px; }
+  .su-price { padding: 14px 0; } .su-price b { font-size: 24px; line-height: 32px; } .su-price s, .su-price div > span:not(.su-save) { font-size: 18px; line-height: 32px; } .su-price > div + div { padding-left: 16px; }
   .su-types.cards { grid-template-columns: minmax(0, 1fr); }
   .su-assure ul { grid-auto-flow: row; gap: 8px; } .su-assure li a { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: center; padding: 12px 14px; } .su-assure i { grid-row: 1 / 3; margin: 0; }
   .su-assure-acts a { min-height: 44px; padding: 4px 8px; font-size: 14px; line-height: 20px; } .su-assure-acts svg { display: none; }
