@@ -4490,7 +4490,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* Phone promo bar: one clear line, the headline plus a compact timer (11d 00h 17m 38s) instead of four labelled boxes. */
 @media (max-width: 767px) {
   .promo-bar-copy small { display: none; }
-  .promo-bar-copy b { font-size: 16px; line-height: 24px; white-space: nowrap; }
+  .promo-bar-copy { min-width: 0; } .promo-bar .countdown { flex: none; } /* a long line (French, German) takes two lines instead of running under the clock */
+  .promo-bar-copy b { font-size: 16px; line-height: 20px; text-wrap: balance; }
   .promo-bar .countdown { gap: 4px; }
   .promo-bar .countdown > span { width: auto; }
   .promo-bar .countdown > span + span::before { display: none; }
@@ -4501,6 +4502,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .promo-bar .cd-hours strong::after { content: "h"; }
   .promo-bar .cd-minutes strong::after { content: "m"; }
   .promo-bar .cd-seconds strong::after { content: "s"; }
+  @media (max-width: 400px) { .promo-bar .cd-seconds { display: none; } }
 }
 
 /* Product cards: the "Save $x" tag always sits on its own line under the price, so every card's price block lines up. */

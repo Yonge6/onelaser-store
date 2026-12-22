@@ -628,5 +628,12 @@
  "We couldn't load your cart. Please try again.": "カートを読み込めませんでした。もう一度お試しください。",
  "Your cart changed, so we updated this list. Please check it and try again.": "カートの内容が変わったため、リストを更新しました。ご確認のうえ、もう一度お試しください。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days": "{0}営業日以内に発送",
+ "Or pay faster with": "または簡単決済",
+ "{0} of {1}, ships within {2} business days": "{1}点中{0}点は{2}営業日以内に発送",
+ "Pairs well with your machine": "このマシンと相性のいいアイテム",
+ "Add": "追加",
+ "See your payment options": "支払い方法を見る",
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
 }

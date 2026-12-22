@@ -64,4 +64,5 @@ export default {
   "No setting listed": "没有参数",
   "No material matches “{q}”.": "没有找到“{q}”。",
   "Speed (mm/s)": "速度 (mm/s)",
+  "Don’t see your machine?": "没有你的机型？",
 };

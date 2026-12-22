@@ -675,5 +675,12 @@
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
  ".",
  "Ships within {0} business days.",
- "Pre-order. Ships within {0} business days."
+ "Pre-order. Ships within {0} business days.",
+ "Ships within {0} business days",
+ "Or pay faster with",
+ "{0} of {1}, ships within {2} business days",
+ "Pairs well with your machine",
+ "Add",
+ "See your payment options",
+ "{0} sheets, {1}″ × {2}″"
 ]

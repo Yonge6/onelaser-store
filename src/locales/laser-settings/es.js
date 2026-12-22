@@ -64,4 +64,5 @@ export default {
   "No setting listed": "Sin ajuste",
   "No material matches “{q}”.": "Ningún material coincide con «{q}».",
   "Speed (mm/s)": "Veloc. (mm/s)",
+  "Don’t see your machine?": "¿No ves tu máquina?",
 };

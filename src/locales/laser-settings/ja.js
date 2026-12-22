@@ -64,4 +64,5 @@ export default {
   "No setting listed": "設定なし",
   "No material matches “{q}”.": "「{q}」に一致する素材はありません。",
   "Speed (mm/s)": "速度 (mm/s)",
+  "Don’t see your machine?": "お使いの機械がない場合",
 };

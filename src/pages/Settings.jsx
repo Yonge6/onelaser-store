@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
-import { GROUP_OF, GROUPS, MACHINES, NONE, SHOP_FOR, TABS, airName, dpiOrLens, inches, jobName, laserName, materialName, nameAt } from "../data/laserSettings.js";
+import { GROUP_OF, GROUPS, MACHINES, NONE, SHOP_FOR, TABS, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
 import "../settings.css";
 
 /* Laser settings for different materials: #/laser-settings here, /pages/laser-cutter-engraving-settings-for-different-materials
@@ -16,6 +16,9 @@ const KEY = "onelaser-settings-pick";
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const cell = (v) => (v === NONE ? <span title={t("No setting listed")}>×</span> : v);
 
+/** 350 DPI, 1.5" lens: a phone leaves the word out, the column's title says it (settings.css). */
+const withUnit = (v) => { const text = dpiOrLens(v), at = text.indexOf(" "); return v === NONE || at < 0 ? cell(text) : <>{text.slice(0, at)}<span className="lset-unit">{text.slice(at)}</span></>; };
+
 function MaterialCard({ material, id, laser }) {
   const shop = SHOP_FOR[material.name];
   const rows = material.rows.filter(([, , speed]) => speed !== NONE);
@@ -23,11 +26,12 @@ function MaterialCard({ material, id, laser }) {
   return (
     <article className="lset-card" aria-labelledby={id}>
       <header>
+        <img src={asset(materialPic(material.name))} alt="" width="400" height="400" loading="lazy" />
         <div>
           <h2 id={id}>{materialName(material.name)}</h2>
           <p>{laser}</p>
+          {shop && <Link to={shop[0]} className="lset-shop">{shop[1]()}<Icon name="chevron" size={14} /></Link>}
         </div>
-        {shop && <Link to={shop[0]} className="lset-shop">{shop[1]()}<Icon name="chevron" size={14} /></Link>}
       </header>
       <table>
         <thead>
@@ -42,12 +46,12 @@ function MaterialCard({ material, id, laser }) {
         </thead>
         <tbody>{rows.map(([thick, job, speed, min, max, air, dpi], r) => (
           <tr key={r}>
-            <th scope="row">{jobName(job)}{thick !== "/" && <> <span>{thick}</span><small>{inches(thick)}</small></>}</th>
+            <th scope="row">{jobName(job)}{thick !== "/" && <> <span>{thick} <small>{inches(thick)}</small></span></>}</th>
             <td>{speed}</td>
             <td>{cell(min)}</td>
             <td>{cell(max)}</td>
             <td>{air === NONE ? cell(air) : airName(air)}</td>
-            <td>{cell(dpiOrLens(dpi))}</td>
+            <td>{withUnit(dpi)}</td>
           </tr>
         ))}</tbody>
       </table>
@@ -71,8 +75,7 @@ export default function Settings() {
   const tab = TABS.find((x) => x.id === laser[0]);
   const material = tab && nameAt(tab, at.material);
   const names = tab ? [...new Set(tab.materials.map((m) => m.name))] : [];
-  const words = query.trim().toLowerCase();
-  const found = names.filter((n) => !words || n.toLowerCase().includes(words) || materialName(n).toLowerCase().includes(words));
+  const { found, best } = findMaterials(names, query);
   /* On a phone the table stands under the list of materials: bring it into view, below the bar at the top. */
   const choose = (name) => {
     pick({ material: name });
@@ -89,7 +92,10 @@ export default function Settings() {
         </header>
 
         <section aria-labelledby="lset-1">
-          <h2 className="lset-step" id="lset-1">{t("1. Pick your machine")}</h2>
+          <div className="lset-head">
+            <h2 className="lset-step" id="lset-1">{t("1. Pick your machine")}</h2>
+            <p>{t("Don’t see your machine?")} <Link href={TICKET}>{t("Ask support")}</Link></p>
+          </div>
           <div className="lset-machines">
             {MACHINES.map((m) => (
               <button key={m.id} type="button" aria-pressed={m.id === machine.id} onClick={() => m.id !== machine.id && pick({ machine: m.id, laser: 0 })}>
@@ -115,12 +121,12 @@ export default function Settings() {
             <h2 className="lset-step" id="lset-2">{t("2. Pick your material")}</h2>
             <label className="lset-search">
               <Icon name="search" size={18} />
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && found.length) choose(found[0]); }} placeholder={t("Search, e.g. acrylic")} aria-label={t("Search materials")} />
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && query.trim() && best) choose(best); }} placeholder={t("Search, e.g. acrylic")} aria-label={t("Search materials")} />
             </label>
             {GROUPS.map(([g, title]) => [g, title, found.filter((n) => GROUP_OF[n] === g)]).filter(([, , list]) => list.length).map(([g, title, list]) => (
               <div key={g} className="lset-group" role="group" aria-label={title()}>
                 <h3>{title()}</h3>
-                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === material} onClick={() => choose(n)}>{materialName(n)}</button>)}</div>
+                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === material} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" />{materialName(n)}</button>)}</div>
               </div>
             ))}
             {found.length === 0 && <div className="lset-nohit">

@@ -19,14 +19,14 @@ export const POWERS = {
 };
 /* The machines people pick from, with the lasers each one has had (store titles and versions, read 2026-12-22): a Hydra
    Hybrid has a 38W RF and a glass tube, a Hydra Pro (and every Hydra 7 Gen2) one 70W RF; the 80W glass tube is Hydra 7 Gen1.
-   A laser whose id is not in POWERS has no table on the live page: the page says so and offers support. */
+   The 70W RF has no table on the live page (its id is not in POWERS): the choice stays, so that nobody with a 70W tube works
+   with the 38W numbers, and the page offers support. Cobra 8 (90W) has no table at all and is left out (the user, 12-22).
+   VertiGo is left out too: it runs up to 800 mm/s and turns cups, the 38W table says 1000 mm/s and cuts flat sheets. */
 const RF38 = ["38w", "38W", "RF"], RF70 = ["70w", "70W", "RF"];
 const glass = (watts) => [`${watts}w`, `${watts}W`, "glass"];
 export const MACHINES = [
-  { id: "xrf", name: "XRF", lasers: [RF38] },
-  { id: "vertigo", name: "VertiGo", lasers: [RF38] },
+  { id: "xrf", name: "XRF", lasers: [RF38, RF70] },
   { id: "xt", name: "XT", lasers: [glass(55)] },
-  { id: "cobra-8", name: "Cobra 8", lasers: [glass(90)] },
   { id: "cobra-10", name: "Cobra 10", lasers: [glass(100)] },
   { id: "cobra-14", name: "Cobra 14", lasers: [glass(130)] },
   { id: "hydra-7", name: "Hydra 7", lasers: [RF38, glass(80), RF70] },
@@ -65,6 +65,11 @@ export const nameAt = (tab, name) => {
   return has(name) ? name : SAME.find((set) => set.includes(name))?.find(has) || tab.materials[0].name;
 };
 
+/** The picture of a finished piece in this material: public/assets/settings/mat-….webp, 400 x 400, and -s, 96 x 96, for the
+   buttons (made with ChatGPT, 12-22). */
+const PIC = { "Birch Ply": "plywood", "Powdercoated Tumblers": "powder-coated-tumblers" };
+export const materialPic = (name, small) => `settings/mat-${PIC[name] || name.toLowerCase().replace(/ /g, "-")}${small ? "-s" : ""}.webp`;
+
 /** A material's name in the visitor's language (the live name stays the key). */
 export const materialName = (name) => ({
   Plywood: t("Plywood"), "Birch Ply": t("Birch Ply"), "Cherry Wood": t("Cherry Wood"), MDF: t("MDF"), Bamboo: t("Bamboo"), Cork: t("Cork"),
@@ -73,6 +78,13 @@ export const materialName = (name) => ({
   "Anodized Aluminum": t("Anodized Aluminum"), "Powder-Coated Tumblers": t("Powder-Coated Tumblers"), "Powdercoated Tumblers": t("Powdercoated Tumblers"), "Coated Metals": t("Coated Metals"),
   Ceramic: t("Ceramic"), Glass: t("Glass"), Marble: t("Marble"), Slate: t("Slate"), Tile: t("Tile"), "Mother of Pearl": t("Mother of Pearl"),
 })[name] || name;
+
+/** The materials a search finds, and the one that Enter takes: "glass" is Glass, not Fiberglass. */
+export const findMaterials = (names, query) => {
+  const words = query.trim().toLowerCase(), said = (n) => [n.toLowerCase(), materialName(n).toLowerCase()];
+  const found = names.filter((n) => said(n).some((x) => x.includes(words)));
+  return { found, best: found.find((n) => said(n).includes(words)) || found[0] };
+};
 
 /** Where to buy a material in the store, for the ones it sells. */
 export const SHOP_FOR = { Acrylic: ["/collections/acrylic", () => t("Shop acrylic sheets")], Leatherette: ["/collections/leatherette", () => t("Shop leatherette")] };

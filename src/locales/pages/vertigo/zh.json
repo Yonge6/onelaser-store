@@ -628,5 +628,12 @@
  "We couldn't load your cart. Please try again.": "购物车没有加载出来，请再试一次。",
  "Your cart changed, so we updated this list. Please check it and try again.": "购物车有变动，清单已更新，请核对后再试。",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
- ".": "。"
+ ".": "。",
+ "Ships within {0} business days": "{0} 个工作日内发货",
+ "Or pay faster with": "或用快捷支付",
+ "{0} of {1}, ships within {2} business days": "{1} 台中有 {0} 台，{2} 个工作日内发货",
+ "Pairs well with your machine": "适合搭配你的机器",
+ "Add": "添加",
+ "See your payment options": "查看分期方式",
+ "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″"
 }

@@ -549,5 +549,12 @@
  "Warranty Policy",
  "Refund Policy",
  "You can return it within {0} days of delivery. For returns not related to damage or defects, a {1}% restocking fee applies, and shipping isn't refunded. Leased or financed equipment can't be returned for a refund. See the",
- "."
+ ".",
+ "Ships within {0} business days",
+ "Or pay faster with",
+ "{0} of {1}, ships within {2} business days",
+ "Pairs well with your machine",
+ "Add",
+ "See your payment options",
+ "{0} sheets, {1}″ × {2}″"
 ]

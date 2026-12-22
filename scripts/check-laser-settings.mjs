@@ -9,7 +9,11 @@
    Fix: a value differs in the drawing → Settings.jsx or laserSettings.js changed a value: show the JSON's value.
         a tab or material is missing in laserSettings.js → add it to POWERS / GROUP_OF / materialName.
         the live page changed → run node scripts/fetch-live-settings.mjs, look at the diff, rebuild. */
-import { readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { build } from "esbuild";
 import { LIVE_URL, parseSettingsPage } from "./fetch-live-settings.mjs";
 
 const saved = JSON.parse(readFileSync("src/data/laser-settings.json", "utf8"));
@@ -20,11 +24,21 @@ const own = readFileSync("src/data/laserSettings.js", "utf8");
 const block = (name) => { const m = own.match(new RegExp(`export const ${name}[^=]*= (?:\\(name\\) => \\()?\\{([\\s\\S]*?)\\n\\}`)); if (!m) throw new Error(`check-laser-settings: no ${name} in src/data/laserSettings.js`); return m[1]; };
 const keys = (text) => new Set([...text.matchAll(/(?:^|[\s,{])(?:"([^"]+)"|([A-Za-z]\w*)):/g)].map((m) => m[1] || m[2]));
 const powers = keys(block("POWERS")), groups = keys(block("GROUP_OF")), names = keys(block("materialName"));
-const picks = own.slice(own.indexOf("const RF38"), own.indexOf("export const laserName"));
-const laserIds = new Set([...picks.matchAll(/\["(\d+w)"/g)].map((m) => m[1]).concat([...picks.matchAll(/glass\((\d+)\)/g)].map((m) => `${m[1]}w`)));
+/* The page's own data, run as the page runs it: every table belongs to a machine people can pick, a machine shows only tables
+   made for it, and a material typed in full is the one Enter takes. */
+const out = mkdtempSync(join(tmpdir(), "laser-"));
+await build({ stdin: { contents: 'export * from "./src/data/laserSettings.js";', resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", outfile: join(out, "page.mjs"), logLevel: "error", define: { "import.meta.env": "{}" } });
+const page = await import(pathToFileURL(join(out, "page.mjs")).href);
+for (const { tab, id } of page.TABS) if (!page.MACHINES.some((m) => m.lasers.some((l) => l[0] === id))) fails.push(`laser power "${tab}" is on no machine of MACHINES (src/data/laserSettings.js): nobody can reach its table`);
+if (page.MACHINES.some((m) => /vertigo/i.test(m.id))) fails.push("VertiGo is in MACHINES, but the live page has no table for it (its top speed is 800 mm/s, the 38W table says 1000): give it a table of its own first");
+for (const { tab, materials } of page.TABS) {
+  const all = [...new Set(materials.map((m) => m.name))];
+  for (const n of all) {
+    if (page.findMaterials(all, n).best !== n) fails.push(`${tab}: typing "${n}" and Enter opens "${page.findMaterials(all, n).best}"`);
+    for (const pic of [page.materialPic(n), page.materialPic(n, true)]) if (!existsSync(`public/assets/${pic}`)) fails.push(`${tab}: no picture public/assets/${pic} for "${n}"`);
+  }
+}
 for (const tab of saved.tabs) {
-  const id = (block("POWERS").match(new RegExp(`"${tab.tab.replace(/[()]/g, "\\$&")}": \\{ id: "(\\w+)"`)) || [])[1];
-  if (!laserIds.has(id)) fails.push(`laser power "${tab.tab}" is on no machine of MACHINES (src/data/laserSettings.js): nobody can reach its table`);
   if (!powers.has(tab.tab)) fails.push(`laser power "${tab.tab}" has no entry in POWERS (src/data/laserSettings.js)`);
   for (const m of tab.materials) {
     if (!groups.has(m.name)) fails.push(`${tab.tab}: material "${m.name}" has no group in GROUP_OF`);

@@ -675,5 +675,12 @@
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
  ".": ".",
  "Ships within {0} business days.": "Versand innerhalb von {0} Werktagen.",
- "Pre-order. Ships within {0} business days.": "Vorbestellung. Versand innerhalb von {0} Werktagen."
+ "Pre-order. Ships within {0} business days.": "Vorbestellung. Versand innerhalb von {0} Werktagen.",
+ "Ships within {0} business days": "Versand innerhalb von {0} Werktagen",
+ "Or pay faster with": "Oder schneller zahlen mit",
+ "{0} of {1}, ships within {2} business days": "{0} von {1}, Versand innerhalb von {2} Werktagen",
+ "Pairs well with your machine": "Passt gut zu Ihrer Maschine",
+ "Add": "Hinzufügen",
+ "See your payment options": "Zahlungsoptionen ansehen",
+ "{0} sheets, {1}″ × {2}″": "{0} Platten, {1}″ × {2}″"
 }
