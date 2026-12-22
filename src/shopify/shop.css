@@ -173,8 +173,12 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
 html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 /* Booking steps (Consult.jsx, StoreBooking): a bar that follows the visitor, and a hint on the step they are on. */
 /* contain: inline-size, so the labels can never make the card wider than the screen (they shorten instead) */
+/* the calendar comes a second after the page: its room is kept, so the text under it does not jump (its month view: 508px
+   stacked, 760px beside the times; "Loading…" stands in for the 40px of the steps) */
+.cs-appt-wait { padding: 8px 0; }
+.cs-appt-wait ~ .cs-appt { min-height: 508px; }
 .cs-bsteps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; min-width: 0; contain: inline-size; }
-.cs-bsteps li { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: #8e8e93; transition: color .3s; }
+.cs-bsteps li { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted, #6e6e73); transition: color .3s; }
 .cs-bsteps li + li::before { content: ""; flex: 0 0 16px; height: 2px; border-radius: 2px; background: #e1e1e6; margin-right: 0; transition: background .4s; }
 .cs-bsteps li.done + li::before, .cs-bsteps li.done + li.on::before { background: var(--brand); }
 .cs-bsteps i { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: 12px; font-weight: 700; background: #f0f0f3; color: #6e6e73; transition: background .3s, color .3s, transform .3s; }
