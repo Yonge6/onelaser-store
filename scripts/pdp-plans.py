@@ -101,6 +101,24 @@ def software(name, **more):
         (XG + "SoftwareMakerboost_EN_v3.webp", "MakerBoost AI gets you started", "It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your %s." % name)], **more)
 
 
+# The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay
+XRF_COVERS = {"Finish orders in less time.": "speed", "Set it on a bench and start.": "allinone", "Years of work from the RF tube.": "tube", "Detail your customers can see.": "detail",
+              "Place it on screen, then start.": "camera", "See what you could sell": "sell", "RF or a glass tube?": "versus", "Say yes to longer, taller jobs": "long",
+              "Run jobs from the touchscreen": "touch", "Keep the software you know": "software", "Swap lenses without tools": "lens", "Open the lid and the laser stops": "lid",
+              "Full sheets fit without trimming": "sheet"}
+
+
+def new_covers(plan):
+    """A card with a drawn cover shows it: no older picture and no film on top of it."""
+    left = set(XRF_COVERS)
+    for i, card in enumerate(plan["cards"]):
+        if card["title"] in XRF_COVERS:
+            left.discard(card["title"])
+            plan["cards"][i] = dict({k: v for k, v in card.items() if k not in ("image", "video")}, image_asset="os26-xrf-cover-%s.webp" % XRF_COVERS[card["title"]])
+    assert not left, "no such card on the XRF page: %s" % sorted(left)
+    return plan
+
+
 def xrf(two):
     """The two XRF pages: the same body with one RF tube (first generation), or 38W or 70W and a print-and-cut camera (Gen2)."""
     g = "3.5G" if two else "3G"
@@ -188,7 +206,7 @@ def xrf(two):
             dict(title="Open the lid and the laser stops", group=SR, text="A Class 1 enclosure with a lid interlock and a heat alarm.",
                  lead="The beam stays inside: the laser won't fire while the lid is open.",
                  facts="Class 1 enclosure|Lid interlock|Stops when it runs too hot", image=SHOP + XG + "SafetyClass1_EN_v2.webp", sections="", items=[
-                     (XG + "SafetyClass1_EN_v2.webp", "Closed while it works", "The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut."),
+                     (XG + "SafetyClass1_EN_v2.webp" if two else "os26-xrf-cover-lid.webp", "Closed while it works", "The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut."),
                      ("icon:heat", "Too hot? It stops", "A heat alarm watches the machine and stops the laser.")]
                      + ([(XG + "SafetyFireProtection_EN_v2.webp", "Fire protection in the electronics", "Heat-sensing nozzles in the electronics bay respond to flame or to heat of 338°F (170°C).")] if two else [])),
             dict(title="Easy to share a room with", group=SR, text="Runs under 65 dB, with extraction built in and a drawer for the scraps.",
@@ -291,14 +309,14 @@ VERTIGO = dict(
         software("VertiGo", text="LightBurn, MakerBoost or RDWorks: keep the one you know.", facts="LightBurn|RDWorks|MakerBoost"),
         dict(title="Open the door and it stops", group=SR, text="A Class 1 enclosure with a door sensor and an emergency stop.",
              lead="The door has to be shut before the laser fires.",
-             facts="Class 1 enclosure|Door sensor|Emergency stop", image=SHOP + VG + "enclosure-abstract-20261021.webp", sections="", items=[
-                 (VG + "enclosure-abstract-20261021.webp", "It won't fire with the door open", "A sensor holds the laser off until the door is shut. An emergency stop is within reach."),
+             facts="Class 1 enclosure|Door sensor|Emergency stop", image_asset="os26-vertigo-door.webp", sections="", items=[
+                 ("os26-vertigo-door.webp", "It won't fire with the door open", "A sensor holds the laser off until the door is shut. An emergency stop is within reach."),
                  ("icon:air", "Smoke pulled out", "Extraction is built in and a 4 in hose is included. Vent it outdoors or connect a filter.")]),
         dict(title="Easy to keep clean", group=SR, text="The lens slides out for cleaning, and dust stays off the electronics.",
              lead="A clean lens keeps the engraving sharp. Here it takes a moment.",
-             facts="Slide-out lens|Separate electronics bay|Quick to clean", image=SHOP + VG + "lens-abstract-20261021.webp", sections="", items=[
-                 (VG + "lens-abstract-20261021.webp", "The lens slides out", "Turn the machine off, slide the holder out, clean or change the lens, and slide it back."),
-                 (VG + "isolation-abstract-20261021.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
+             facts="Slide-out lens|Separate electronics bay|Quick to clean", image_asset="os26-vertigo-lens.webp", sections="", items=[
+                 ("os26-vertigo-lens.webp", "The lens slides out", "Turn the machine off, slide the holder out, clean or change the lens, and slide it back."),
+                 ("os26-vertigo-chamber.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
         dict(title="Ready in about 15 minutes", group=SS, text="It arrives 99% assembled. Unpack, connect, load a cup.",
              lead="Most of the work is done before it reaches you.",
              facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-animated-20261021.webp", sections="", items=[
@@ -553,7 +571,7 @@ def cobra(n):
 
 
 PAGES = {
-    "product.xrf-model.json": xrf(False),
+    "product.xrf-model.json": new_covers(xrf(False)),
     "product.demo-host-detail.json": xrf(True),
     "product.vertigo-new-202610126.json": VERTIGO,
     "product.hydra-9-new.json": hydra1(9),

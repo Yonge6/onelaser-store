@@ -9,6 +9,9 @@ const CLOSES = ["tdlg-x", "tp-close", "cm-sheet-x", "ff-x", "ic-terms-x", "qx-x"
 const BARS = ["promo-bar-close", "icon-btn", "icon-btn only-mobile", "ai-icon"]; // the promo bar, the header's menus, the chat: no popups
 const fails = [];
 const css = readFileSync("src/styles.css", "utf8"), pdp = readFileSync("src/shopify/pdp.css", "utf8");
+/* The added-to-cart message sits in the middle: without its own width it was squeezed to half the screen, one word a line (12-21) */
+const toast = /\.os26-toast \{([^}]*)\}/.exec(readFileSync("src/shopify/shop.css", "utf8"))?.[1] || "";
+if (!/[; ]width: max-content;/.test(toast) || !/max-width: min\(/.test(toast)) fails.push("src/shopify/shop.css .os26-toast: give it width: max-content and a max-width of min(…vw, …px), or the message breaks into a narrow column");
 const shared = css.slice(css.indexOf("/* Every popup alike"));
 for (const dir of ["src/components", "src/pages"]) for (const f of readdirSync(dir).filter((n) => n.endsWith(".jsx"))) {
   const code = readFileSync(`${dir}/${f}`, "utf8");

@@ -563,27 +563,27 @@
         "card_11": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-enclosure-abstract-20261021.webp",
             "title": "Open the door and it stops",
             "group": "Safety and reliability",
             "text": "A Class 1 enclosure with a door sensor and an emergency stop.",
             "lead": "The door has to be shut before the laser fires.",
             "facts": "Class 1 enclosure|Door sensor|Emergency stop",
+            "image_asset": "os26-vertigo-door.webp",
             "sections": "",
-            "items": "vertigo-enclosure-abstract-20261021.webp | It won't fire with the door open | A sensor holds the laser off until the door is shut. An emergency stop is within reach.\nicon:air | Smoke pulled out | Extraction is built in and a 4 in hose is included. Vent it outdoors or connect a filter."
+            "items": "os26-vertigo-door.webp | It won't fire with the door open | A sensor holds the laser off until the door is shut. An emergency stop is within reach.\nicon:air | Smoke pulled out | Extraction is built in and a 4 in hose is included. Vent it outdoors or connect a filter."
           }
         },
         "card_12": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-lens-abstract-20261021.webp",
             "title": "Easy to keep clean",
             "group": "Safety and reliability",
             "text": "The lens slides out for cleaning, and dust stays off the electronics.",
             "lead": "A clean lens keeps the engraving sharp. Here it takes a moment.",
             "facts": "Slide-out lens|Separate electronics bay|Quick to clean",
+            "image_asset": "os26-vertigo-lens.webp",
             "sections": "",
-            "items": "vertigo-lens-abstract-20261021.webp | The lens slides out | Turn the machine off, slide the holder out, clean or change the lens, and slide it back.\nvertigo-isolation-abstract-20261021.webp | Electronics kept separate | The electronics sit in their own compartment, away from the work area."
+            "items": "os26-vertigo-lens.webp | The lens slides out | Turn the machine off, slide the holder out, clean or change the lens, and slide it back.\nos26-vertigo-chamber.webp | Electronics kept separate | The electronics sit in their own compartment, away from the work area."
           }
         },
         "card_13": {
