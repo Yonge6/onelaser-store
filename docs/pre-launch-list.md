@@ -116,6 +116,9 @@
   位置：`src/data/supportPages.js`（REWARDS_FAQ）；`node scripts/check-support-pages.mjs --live` 会核对新页面和应用是否一致。
 - [ ] **积分页登录后的样子没测过。** 登录的顾客看到的是积分应用自己的会员页（余额、兑换），新页面只给没登录的人看。没有测试账号，登录要你本人来；上线前请登录看一眼。
 
+- [ ] **XRF Gen2 的 360° 图和拆解短片，要团队对一遍实机。** 模型是工厂 2026-12-14 的文件，有三处和 6 月的官方图对不上或没有参考：顶部散热孔（模型是两个圆风扇口加长条孔，商品首图是密排小长孔）；上盖里摄像头支架的样子；机身侧面黄色警示标的位置，以及背面接口旁的小字（模型上没有）。确认后要么改 360° 图，要么换商品图。
+  位置：`src/shopify/spin/xrf-gen2/`（图）、`3d-models/xrf-gen2/source/`（出图脚本，不在仓库里）。
+
 ## 三、建议改（不挡上线，顺手能改就改）
 
 - [ ] **页脚有 6 个链接要多跳一次**（12-14 核对）：/pages/faq → /pages/knowledge，/pages/privacy-policy、terms-of-service、refund-policy、shipping-policy、pre-order-backorder-policy → /policies/…。能打开，但直接写最终地址更快，也对搜索更友好。
