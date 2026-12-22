@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, go, img, money, monthlyText, oncePerFile, popupLink } from "../lib.js";
+import { byHandle, go, img, money, monthlyText, popupLink } from "../lib.js";
+import { oncePerFile } from "../picurl.js";
 import { useCart } from "../cart.jsx";
 import { pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits, soon } from "../data/site.js";

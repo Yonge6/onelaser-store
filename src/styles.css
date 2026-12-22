@@ -2519,7 +2519,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .fx-steps li.skip button::before { background: rgba(38, 38, 41, 0.22); }
 .fx-steps li.on button::before { background: #262629; }
 .fx-steps button > i { display: none; }
-.fx-steps span { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s; }
+.fx-steps span { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .2s; }
 .fx-steps li.done span { color: var(--accent-ink); } .fx-steps li.on span { color: #262629; font-weight: 600; }
 .fx-steps button:not(:disabled):hover span { color: #262629; }
 .fx-steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -4491,8 +4491,9 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   body:has(.ip-bar) .ai-pill { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 
-/* Phone promo bar: one clear line, the headline plus a compact timer (11d 00h 17m 38s) instead of four labelled boxes. */
-@media (max-width: 767px) {
+/* Phone promo bar: one clear line, the headline plus a compact timer (11d 00h 17m 38s) instead of four labelled boxes.
+   Small tablets too: at 820px "Minutes" and "Seconds" ran into each other and under the cross. */
+@media (max-width: 860px) {
   .promo-bar-copy small { display: none; }
   .promo-bar-copy { min-width: 0; } .promo-bar .countdown { flex: none; } /* a long line (French, German) takes two lines instead of running under the clock */
   .promo-bar-copy b { font-size: 16px; line-height: 20px; text-wrap: balance; }
@@ -5637,7 +5638,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .fr-up b { color: #fff; font-weight: 700; }
 .fr-up svg { flex: none; color: #8f97a3; }
 .fr-up:hover { background: rgba(255, 255, 255, .1); }
-.fr-fine { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.fr-fine { margin-top: 16px; font-size: 14px; line-height: 20px; color: #8f97a3; } /* on the dark card */
 @media (max-width: 960px) { .fr-know ul { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .fr-pick { padding: 24px 20px 20px; border-radius: 18px; }
