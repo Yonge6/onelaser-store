@@ -23,7 +23,7 @@
 
 质保天数全店统一，写在 `snippets/os26-refurb-days.liquid`，现在是 30 天，等老板确认。
 
-8. 放进"Refurbished"分类，**不要**放进其他机器分类。
+8. "Refurbished"分类会自动收进去，**不要**放进其他机器分类。
 
 少填一项，商品就不会出现在列表里，页面也没有购买按钮；草稿主题里会写明还差什么。检查在 `snippets/os26-refurb-check.liquid`。
 
@@ -32,7 +32,7 @@
 - [ ] 老板定：定价办法、质保天数和范围、运输损坏怎么处理。
 - [ ] 退货政策和质保页补上翻新机的例外，请懂美国法律的人看过。
 - [ ] 折扣码：现有的多数全店可用，要排除翻新机。
-- [ ] 新建"Refurbished"分类（网址 `refurbished`），模板选 `collection.os26-refurb`。
+- [ ] 新建"Refurbished"分类（网址 `refurbished`），模板选 `collection.os26-refurb`。用自动分类，条件是"类型等于 `Refurbished machine`"并且"库存大于 0"：新机器自动进来，卖掉的自动离开。
 - [ ] 谷歌商品数据里把状态标成 refurbished。
 - [ ] 卖出后把商品归档，公司系统里标成售出。
 

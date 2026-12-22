@@ -20,6 +20,11 @@
   if rf_parts.first == 'RE' and rf_parts.size > 3 and rf_site == 'US' and rf_no > 999 and rf_no_text == rf_parts.last
     assign rf_rma_ok = true
   endif
+  for x in rf_parts
+    if x == ''
+      assign rf_rma_ok = false
+    endif
+  endfor
   assign rf_real = true
   if p.featured_image == blank or p.featured_image.alt contains 'Model photo'
     assign rf_real = false

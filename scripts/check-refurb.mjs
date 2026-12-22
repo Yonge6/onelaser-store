@@ -12,10 +12,11 @@ const need = (ok, why) => { if (!ok) bad.push(why); };
 const form = item.indexOf("elsif rf_todo == blank"), buyAt = item.indexOf("render 'os26-refurb-buy', p: product -%}"), final = item.indexOf("Final sale:");
 need(form > 0 && buyAt > form && !/els|endif/.test(item.slice(form + 5, buyAt)), "os26-refurb-item: Buy now must sit inside {% elsif rf_todo == blank %}");
 need(list.indexOf("Final sale:") > 0 && list.indexOf("Final sale:") < list.indexOf("{{ rf_rows }}"), "os26-refurb: the final-sale line must stand above the machines, whose buttons lead straight to checkout");
-need(/RMA \{\{ p\.variants\.first\.sku/.test(list) && /RMA \{\{ rf_rma/.test(item) && /rf_site == 'US' and rf_no > 999 and rf_no_text == rf_parts\.last/.test(todo), "the RMA number shown must be the SKU (it is what the order and the warehouse see), and a machine without one must not be sold");
+need(/RMA \{\{ p\.variants\.first\.sku/.test(list) && /RMA \{\{ rf_rma/.test(item) && /rf_site == 'US' and rf_no > 999 and rf_no_text == rf_parts\.last/.test(todo) && /if x == ''\s*assign rf_rma_ok = false/.test(todo), "the RMA number shown must be the SKU (it is what the order and the warehouse see), and a machine without one must not be sold");
 need(final > 0 && final < buyAt, "os26-refurb-item: the final-sale line must stand above the buy button");
 need(/if rf_todo != blank -%}\s*\{%- continue/.test(list) && /unless p\.available -%}\s*\{%- continue/.test(list), "os26-refurb: sold and unfinished machines must be left out of the list");
 need(/if rf_n == 0 and rf_draft/.test(list) && /if theme\.role != 'main' -%}\{%- assign rf_draft = true/.test(list), "os26-refurb: sample machines may be printed only when theme.role is not 'main'");
+need(/all_products_count > 50 -%\}\{%- assign os26_refurb = 'open'/.test(data), "os26-data: with more than 50 refurbished machines the menu link must not depend on the first 50");
 need(/if theme\.role != 'main' and product\.type != 'Refurbished machine'[^%]*-%}\s*\{%- assign rf_sample = section/.test(item), "os26-refurb-item: the sample may be shown only when theme.role is not 'main'");
 need(/os26-refurb-check/.test(data) && /os26_refurb == 'none'[^]*display:none/.test(data), "os26-data: the menu link must stay hidden while no refurbished machine can be bought");
 need(/product\.type == 'Refurbished machine' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: a refurbished machine opened with another template must be sent to its own, or it can be bought while unfinished");
@@ -35,11 +36,14 @@ need(!/warranty_days/.test(list + item + todo), "refurbished pages: the warranty
   const { build } = await import("esbuild");
   const r = await build({ entryPoints: ["src/shopify/refurb.js"], bundle: true, write: false, format: "esm", platform: "neutral", define: { __OS26_SHOP__: "true" }, mainFields: ["module", "main"], external: ["react"], logLevel: "error" });
   const { buy } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text.replace(/import \{[^}]*\} from "react";/, "const useSyncExternalStore = () => {};")).toString("base64"));
-  const store = (add, cart) => { globalThis.fetch = async (u) => { const a = /add/.test(u) ? add : cart; if (a === "down") throw new Error("offline"); return typeof a === "number" ? { ok: a < 400, status: a } : { ok: true, status: 200, json: async () => ({ items: a.map((id) => ({ variant_id: id })) }) }; }; };
-  for (const [name, add, cart, want] of [["added", 200, [], "checkout"], ["already in this cart", 422, [7], "checkout"], ["someone else bought it", 422, [], "sold"], ["the answer got lost but it is in the cart", "down", [7], "checkout"],
-    ["no connection", "down", "down", "retry"], ["the store is busy", 429, [], "retry"], ["refused, and the cart cannot be read", 422, "down", "retry"], ["refused, and the cart answers an error", 422, 500, "retry"], ["refused, and the cart is busy", 422, 429, "retry"]]) {
-    store(add, cart);
-    const got = await buy("7");
+  delete AbortSignal.timeout; // browsers without it must be able to buy
+  const store = (add, cart, page) => { globalThis.fetch = async (u) => { const a = /add/.test(u) ? add : /cart/.test(u) ? cart : page; if (a === "down") throw new Error("offline"); return typeof a === "number" ? { ok: a < 400, status: a, json: async () => ({}) } : { ok: true, status: 200, json: async () => (Array.isArray(a) ? { items: a.map((id) => ({ variant_id: id })) } : { variants: [{ id: 7, available: a.available }] }) }; }; };
+  const HERE = { available: true }, GONE = { available: false };
+  for (const [name, add, cart, page, want] of [["added", 200, [], HERE, "checkout"], ["already in this cart", 422, [7], GONE, "checkout"], ["someone else bought it", 422, [], GONE, "sold"], ["bought and taken down", 422, [], 404, "sold"],
+    ["refused for another reason, still in stock", 422, [], HERE, "retry"], ["refused, stock unknown", 422, [], 500, "retry"], ["the answer got lost but it is in the cart", "down", [7], HERE, "checkout"], ["no connection", "down", "down", "down", "retry"],
+    ["the store is busy", 429, [], HERE, "retry"], ["refused, and the cart cannot be read", 422, "down", GONE, "retry"], ["refused, and the cart answers an error", 422, 500, GONE, "retry"], ["refused, and the cart is busy", 422, 429, GONE, "retry"]]) {
+    store(add, cart, page);
+    const got = await buy("7", "/products/x");
     need(got === want, `Buy now, ${name}: got "${got}", expected "${want}"`);
   }
 }

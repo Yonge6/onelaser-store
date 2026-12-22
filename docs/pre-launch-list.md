@@ -67,6 +67,15 @@
   位置：`shopify-theme/snippets/os26-product-data.liquid`、`shopify-theme/sections/os26-collection.liquid`。
 - 翻新机第一次上架前的其他事项见 [refurbished.md](refurbished.md)。
 
+- [x] **翻新机：加购被拒时，不管什么原因都说"已售出"。**（2026-12-21 第二轮审查） 例如购物车里留着不送货的地址，机器还在也会这样说，按钮随之点不了。改法：确认没有库存才说售出，其余情况提示重试。
+  位置：`src/shopify/refurb.js`（`buy`）。
+- [x] **翻新机：较旧的浏览器点"立即购买"没有反应。**（2026-12-21 第二轮审查） 用了旧浏览器不支持的超时功能。改法：换成老写法。
+  位置：`src/shopify/refurb.js`。
+- [x] **翻新机：编号漏写型号也能通过。**（2026-12-21 第二轮审查） `RE--US01-10656` 会放行。`US02` 是真实在用的编号（XRF Gen2 等），不用拦。
+  位置：`shopify-theme/snippets/os26-refurb-check.liquid`。
+- [x] **翻新机：分类里前 50 台都不能卖时，菜单入口会消失。**（2026-12-21 第二轮审查） 目前共 23 台，卖掉的及时归档就不会遇到。
+  位置：`shopify-theme/snippets/os26-data.liquid`。
+
 ## 二、需要你或同事决定
 
 - [ ] **XRF 两款机器页的 RF 小字，只留一份（12-14 核对时发现）。** 团队 12-11 在正式店给 XRF 以外的 RF 机器（Hydra 7/9/13/16、VertiGo）加了一段功率小字（`snippets/rf-power-note.liquid`，在功率标签页下面），草稿已同步。XRF Gen1、Gen2 两页草稿里放的是我们的版本（`os26-rf-note`，在购买区，带"看真实功率"链接，用的是团队 12-10 的说法），所以没再打开团队那段，否则一页出现两次。请定一个：两页都用团队那段，还是保留我们这段。
