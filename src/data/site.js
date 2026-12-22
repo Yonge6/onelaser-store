@@ -372,7 +372,7 @@ export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube":
    word for word (machine-slogans) + one fact. Not "Best for cutting": the Hydra Hybrid cuts too. */
 export const homeTabs = [
   { label: "Most popular", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter", "vertigo-vertical-laser-engraver", "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "cobra-8-90w-co2-laser-engraver-cutter"] },
-  { label: "XRF & VertiGo · Desktop", note: "X Series: The King of RF Desktop Lasers. VertiGo: World’s First Rotary Laser for Drinkware. Both 38W RF.", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"] },
+  { label: "XRF & VertiGo · Desktop", note: "X Series: The King of RF Desktop Lasers. VertiGo: World’s First Rotary Laser for Drinkware. 38W RF; XRF Gen2 also comes in 70W.", all: "/collections/machines", picks: ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"] },
   { label: "Cobra · Value CO₂", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
   { label: "Hydra · Industrial", note: "Hydra Gen2: The Endgame of Industrial CO₂ Lasers. 70W RF floor machines; Hydra 9 and up also come as an RF + glass-tube Hybrid that cuts.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
 ];
@@ -384,8 +384,10 @@ export const homeTabs = [
    (XRF 38W: first-generation XRF, never an XRF Gen2 render; Hydra 7/9/13/16 Gen2 and Cobra 8/10/14 each their own);
    scripts/check-home-media.mjs fails the build if two cards share a clip. Upright 660x880 (the card's 3:4), no sound,
    in the store's Files (os26-card-<model>-v6.mp4); the card blends the white into its own colour. The previous models
-   have no clip. */
+   have no clip. XRF Gen2's clip is one full turn of its 3D model (3d-models/xrf-gen2, os26-card-xrf-gen2-turn-v2.mp4); it
+   plays on the XRF Gen2 card only. */
 export const cardVideo = {
+  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": { src: "https://cdn.shopify.com/videos/c/o/v/2663475159e3483684d409d642336dc0.mp4" },
   "onelaser-xrf-desktop-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/fd4cc71a9fa644c3aa32171087309859.mp4" },
   "vertigo-vertical-laser-engraver": { src: "https://cdn.shopify.com/videos/c/o/v/184574fe16434d4c8d278c8a369e48fe.mp4" },
   "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/9c207b05bff24e7fa326ca1b405b82e2.mp4" },
@@ -417,6 +419,7 @@ export const homeStories = [
 
 // One-line card slogans (Insta360 cards carry a single short line). Facts come from the product names and specs.
 export const shortSlogans = {
+  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "Second-generation XRF, 38W or 70W.",
   "onelaser-xrf-desktop-laser-machine": SERIES_COPY.xrf.slogan,
   "vertigo-vertical-laser-engraver": SERIES_COPY.vertigo.slogan,
   "cobra-8-90w-co2-laser-engraver-cutter": "90W CO₂, the entry Cobra.",

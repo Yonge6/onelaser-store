@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import catalog from "./data/catalog.json";
 
-import { saleOn } from "./data/site.js";
+import { COMPARE_EXTRA, saleOn } from "./data/site.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
 import { SHOP, cur, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
 const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, compareAt: null } : v);
 /* Inside the Shopify theme (SHOP) prices and stock come from the store itself, sale or not. */
-export const products = SHOP ? mergeLive(catalog.products) : saleOn ? catalog.products : catalog.products.map((p) => {
+/* A machine the bundled catalog does not hold yet (COMPARE_EXTRA) comes with the store's long title: it goes by its short name. */
+export const products = SHOP ? mergeLive(catalog.products).map((p) => (COMPARE_EXTRA[p.handle] ? { ...p, name: COMPARE_EXTRA[p.handle].name } : p)) : saleOn ? catalog.products : catalog.products.map((p) => {
   const variants = p.variants.map(regular);
   const prices = variants.map((v) => v.price);
   return { ...p, variants, price: Math.min(...prices), compareAt: null, priceVaries: new Set(prices).size > 1 };
@@ -39,6 +40,7 @@ const MODEL_FRONT = {
   "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "hydra-9-gen2-front",
   "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": "hydra-13-gen2-front",
   "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": "hydra-16-gen2-front",
+  "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf-gen2-front", // our own render of the 3D model, straight from the front, without the riser base
   /* XT's catalog photo has "XT Standalone" printed above the machine, which ran into the card subtitle; this is that photo cut to the machine. */
   "onelaser-xt-desktop-laser-machine": "xt-front.png",
 };

@@ -20,11 +20,11 @@ import { fileURLToPath, pathToFileURL } from "url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "node_modules", ".os26-check", "home-media.mjs"); // inside the project, so "react" resolves
 await build({
-  stdin: { contents: 'export { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js"; export { SHOP_PROMO } from "./src/shopify/shop.js";', resolveDir: root, loader: "js" },
+  stdin: { contents: 'export { COMPARE_EXTRA, homeTabs, heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js"; export { SHOP_PROMO } from "./src/shopify/shop.js";', resolveDir: root, loader: "js" },
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms, SHOP_PROMO } = await import(pathToFileURL(out).href);
+const { COMPARE_EXTRA, homeTabs, heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms, SHOP_PROMO } = await import(pathToFileURL(out).href);
 
 const OWN = /^https:\/\/cdn\.shopify\.com\/videos\/c\/o\/v\/([0-9a-f]{32})\.mp4$/;
 const bad = [];
@@ -47,6 +47,18 @@ for (const [handle, c] of Object.entries(cardVideo)) {
   if (!OWN.test(c.src || "")) bad.push(`card ${handle}: clip is not one of our uploads in Files (${c.src})`);
   // the team asked for the clip to fill the whole card: an upright clip, no band or other layout switch
   for (const k of Object.keys(c)) if (!["src", "start", "end", "rate", "pos"].includes(k)) bad.push(`card ${handle}: "${k}" is not allowed, a card clip fills the whole card (cut it upright, 3:4)`);
+}
+// A card's clip shows the very model the card sells; a machine only the store knows (COMPARE_EXTRA) needs its card's front picture and store data too.
+{
+  const lib = fs.readFileSync(path.join(root, "src/lib.js"), "utf8"), data = fs.readFileSync(path.join(root, "shopify-theme/snippets/os26-data.liquid"), "utf8");
+  const known = new Set(JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog.json"), "utf8")).products.map((p) => p.handle));
+  for (const h of new Set(homeTabs.flatMap((x) => x.picks || []))) {
+    if (!cardVideo[h]) bad.push(`card ${h}: no clip in cardVideo (src/data/site.js)`);
+    if (known.has(h)) continue;
+    if (!COMPARE_EXTRA[h]) bad.push(`card ${h}: not in the catalog; give it a short name in COMPARE_EXTRA (src/data/site.js)`);
+    if (!lib.includes(`"${h}": "`)) bad.push(`card ${h}: not in the catalog; give it a front picture in MODEL_FRONT (src/lib.js)`);
+    if (!data.includes(`os26_page == 'home' -%}{%- assign os26_p = all_products['${h}']`)) bad.push(`card ${h}: not in the catalog; hand its price over on the home page (shopify-theme/snippets/os26-data.liquid), or the card never shows`);
+  }
 }
 const seen = new Map();
 for (const [handle, c] of Object.entries(cardVideo)) {
