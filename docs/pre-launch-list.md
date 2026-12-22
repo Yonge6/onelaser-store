@@ -134,6 +134,19 @@
   位置：`src/shopify/spin/xrf-gen2/`（图）、`3d-models/xrf-gen2/source/`（出图脚本，不在仓库里）。
 - [x] **Hydra 7 Gen2 的 360° 图带不带右后方的白色侧箱。**（2026-12-22 定了） 保留，和工厂模型一致；商品首图不带，不改。
 
+## 用户已放行、上线后再修（2026-12-22）
+
+GPT 审查两轮后还剩这 7 条，用户决定先放行。未逐条复现。全文：`~/.ai-team/logs/gpt-review-20261222-134656-53547.md`。
+建议的做法：问题里提到没开售的机器，助手固定回答价格和"敬请期待"，不谈分期；要找人的一律转人工。
+
+- [ ] 助手：XRF Gen2 页问"这台加旋转轴能不能分期"，回答可以并给融资链接（`Assistant.jsx:327`）。
+- [ ] 助手：同时问 XRF Gen2 和 Cobra 10 分期，先说不能订，又说可以分期（`Assistant.jsx:611`）。
+- [ ] 助手：同时问 XRF Gen2 和 70W Hydra 9，把 70W 算到 XRF Gen2 上（`Assistant.jsx:517`）。
+- [ ] 助手：问 70W 的 XRF Gen2 加软件，只给 $5,999 起（`Assistant.jsx:534`）。
+- [ ] 助手：问光斑大小、激光管寿命，答案不在显示的七行里（`Assistant.jsx:281`）。
+- [ ] 助手："找客服代表谈折扣"给了促销商品，没转人工（`Assistant.jsx:312`）。
+- [ ] 法语：金额和英寸、年份同句时，千位写法会错（`src/i18n.js:75`）。
+
 ## 三、建议改（不挡上线，顺手能改就改）
 
 - [x] **页脚有 6 个链接要多跳一次**（12-14 核对）：/pages/faq → /pages/knowledge，/pages/privacy-policy、terms-of-service、refund-policy、shipping-policy、pre-order-backorder-policy → /policies/…。能打开，但直接写最终地址更快，也对搜索更友好。 **已处理（2026-12-21）**：页脚全部直接写最终地址；预订政策没有 /policies/ 地址（核对过是 404），/pages/pre-order-backorder-policy 就是最终地址。
