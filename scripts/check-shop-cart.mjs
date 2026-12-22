@@ -303,6 +303,14 @@ kept.clear(); timers.length = 0;
 m = await page("/products/y", [], 76);
 await buy("429: refused for now", m, 1, { add: answer(false, {}, 429), cart: cartOf(0, 7) }, { ok: false, toast: FAILED }); expect("429 → still in stock", m.gone(7), false);
 await buy("422: sold out", m, 1, { add: answer(false, { description: "Sold out." }), cart: cartOf(0, 7) }, { ok: false, toast: "Sold out." }); expect("422 → no more of it", m.gone(7), true);
+/* fourth round (blocked): a purchase limit is a 422 too. The refused colour stays on the list; it is not sold out. */
+for (const [n, description, out] of [["a purchase limit", "You can only add 3 of this item to the cart.", false], ["a limit, other words", "Quantity must be 2 or less per order.", false], ["a minimum", "You must add at least 2 of this item.", false], ["no reason given", "", false],
+  ["sold out, the store's words", "The product 'Red' is already sold out.", true], ["all of it is in the cart", "All 2 Red - 12 x 20 are in your cart.", true]]) {
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 78);
+  plan = { add: answer(false, { description }), cart: cartOf(0, 7) }; toasts.length = 0;
+  const list = pickList(); list.edit({ 7: 5, 8: 1 }); const all = await list.send({ add: (id, q, more) => m.addToShopCart("x", id, q, more), gone: m.gone });
+  cases += 1; expect(`422, ${n}`, [all, m.gone(7), "7" in list.now(), list.now()[8]], [false, out, !out, 1]);
+}
 /* third round (blocked): coming back to the tab forgot what was sold out, and "ships free" counted it again. Forgotten only when the cart holds less of it than then. */
 const tab = async (cart) => { plan = { cart }; document.visibilityState = "visible"; for (const f of shows) f(); await new Promise((r) => { setImmediate(r); }); await new Promise((r) => { setImmediate(r); }); };
 const shows = []; const listen = document.addEventListener; document.addEventListener = (k, f) => { if (k === "visibilitychange") shows.push(f); };

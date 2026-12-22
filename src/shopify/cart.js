@@ -24,10 +24,14 @@ const SOME = "We could only add {n} of {m}. That's all we have in stock right no
 const tally = (pairs) => { const m = new Map(); for (const [id, q] of pairs) m.set(String(id), (m.get(String(id)) || 0) + q); return m; };
 let lines = Array.isArray(shopData().cart?.lines) ? tally(shopData().cart.lines) : null;
 let adding = 0;
-/* Options the store has no more of (it answered 422, sold out or fewer left): option id → how many the cart held then.
+/* Options the store has no more of (it said so: sold out or fewer left): option id → how many the cart held then.
    They no longer count towards free shipping. Known for as long as nothing says otherwise: coming back to the tab is no
    reason to forget it; one added after all, or taken out of the cart (so there is stock again), is. */
 const short = new Map();
+/* The store answers 422 to every add it refuses: sold out, but also a purchase limit or a wrong quantity. Only its own words
+   (or a part of the packs having gone in) say the stock is used up; anything else leaves the option on the visitor's list,
+   with the store's reason shown. Taking a refused colour off the list sent Buy Now to checkout without it (12-21). */
+const NO_STOCK = /sold out|out of stock|only \d+ (left|in stock|available)|all \d+\b.{0,200}\bin your cart/i;
 /* Refurbished machines in the cart ("only", "mixed" or ""), as snippets/os26-data.liquid wrote it when the page loaded:
    the assistant answers return and warranty questions by it (components/Assistant.jsx). */
 const noteRefurb = (items) => {
@@ -235,7 +239,7 @@ async function put(handle, variantId, qty, more) {
     count = Math.max(0, count - qty); emit();
     /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
     const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
-    done(); save(); if (answer.status === 422) short.set(id, lines?.get(id) || 0); // 429 (too many requests) and the like say nothing about the stock
+    done(); save(); if ((got > 0 && got < qty) || (answer.status === 422 && NO_STOCK.test(`${e.description || ""} ${e.message || ""}`))) short.set(id, lines?.get(id) || 0);
     if (got > 0 && got < qty) { toast(tf(SOME, { n: got, m: qty }), [t("View cart"), "/cart"]); return null; }
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;
