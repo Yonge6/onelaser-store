@@ -67,7 +67,7 @@ export const nav = [
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],
-    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
+    more: [["All laser machines", "/collections/machines"], ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
   /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
      "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own
@@ -95,6 +95,8 @@ export const nav = [
     more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
     action: ["Shop all materials", "/collections/materials"],
   },
+  /* First level, as the boss asked ("flat, easy to find"); hidden while none is on sale (snippets/os26-data.liquid). */
+  ...(SHOP ? [{ label: "Refurbished", to: REFURB_URL }] : []),
   ...(saleOn ? [{ label: promo.nav || "Black Friday", to: "/collections/deals", hot: true, mark: promo.navMark }] : []),
   {
     label: "Support", to: "/pages/sales-consultation",

@@ -19,11 +19,10 @@
 {%- capture rf_out -%}
 {%- if p.type != 'Refurbished machine' -%},product type "Refurbished machine"{%- endif -%}
 {%- if p.price == 0 -%},price{%- endif -%}
-{%- if rf.serial.value == blank -%},serial number{%- endif -%}
+{%- assign rf_start = rf_v.sku | slice: 0, 3 -%}{%- if rf_start != 'RE-' or rf_v.sku contains ' ' -%},RMA number as the SKU{%- endif -%}
 {%- if rf.condition.value == blank -%},condition{%- endif -%}
-{%- if rf.work_done.value == blank -%},what was repaired{%- endif -%}
 {%- if rf.included.value == blank -%},what is included{%- endif -%}
-{%- assign rf_days = rf.warranty_days.value | default: 0 | plus: 0 -%}{%- if rf_days < 1 -%},warranty length{%- endif -%}
+{%- capture rf_days -%}{%- render 'os26-refurb-days', p: p -%}{%- endcapture -%}{%- assign rf_days = rf_days | plus: 0 -%}{%- if rf_days < 1 -%},warranty length{%- endif -%}
 {%- unless rf_real -%},a photo of this very machine as the first picture{%- endunless -%}
 {%- if p.variants.size > 1 -%},one option only{%- endif -%}
 {%- if rf_v.inventory_management == blank or rf_v.inventory_policy == 'continue' or rf_v.inventory_quantity > 1 -%},stock of exactly 1 without overselling{%- endif -%}

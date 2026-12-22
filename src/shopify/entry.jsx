@@ -41,6 +41,7 @@ import { homeReviews, reviewSeries } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
 import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
+import { refurbPages } from "./refurb.js";
 import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
@@ -193,4 +194,5 @@ function start() {
   if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
 }
 start(); // the page works at once, in English
+refurbPages();
 langReady(); // a visitor who chose another language gets it as soon as its dictionary has arrived

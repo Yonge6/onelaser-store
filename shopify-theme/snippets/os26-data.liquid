@@ -76,7 +76,7 @@
   {%- endif -%}
 {%- endfor -%}
 {%- if os26_refurb == 'none' and theme.role != 'main' -%}{%- assign os26_refurb = 'sample' -%}{%- endif -%}
-{%- if os26_refurb == 'none' -%}<style>#os26-header li:has(> a[href*="/collections/refurbished"]),#os26-header a[href*="/collections/refurbished"],.mnav-links a[href*="/collections/refurbished"]{display:none!important}</style>{%- endif -%}
+{%- if os26_refurb == 'none' -%}<style>#os26-header a[href*="/collections/refurbished"],.mobile-nav a[href*="/collections/refurbished"]{display:none!important}</style>{%- endif -%}
 <script>
 window.__OS26__ = {
   refurb: {{ os26_refurb | json }},

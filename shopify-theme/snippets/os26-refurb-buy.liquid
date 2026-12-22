@@ -1,0 +1,19 @@
+{% doc %}
+  "Buy now" of a refurbished machine: puts it in the cart and goes straight to checkout. Render it only for a machine
+  that sections found available and complete (snippets/os26-refurb-check.liquid).
+  The script (src/shopify/refurb.js) handles the two cases a plain form answers with an error page: the machine is
+  already in this cart (go on to checkout) and someone else just bought it (say so). Without it the form still works.
+  @param {product} p
+  @param {boolean} [sample] - a dead button for the sample pages of a draft theme
+{% enddoc %}
+{%- if sample -%}
+  <button type="button" class="rf-now" disabled data-t="Buy now">Buy now</button>
+{%- else -%}
+  <form action="{{ routes.cart_add_url }}" method="post" class="rf-form" data-rf-buy="{{ p.variants.first.id }}">
+    <input type="hidden" name="id" value="{{ p.variants.first.id }}">
+    <input type="hidden" name="quantity" value="1">
+    <input type="hidden" name="return_to" value="/checkout">
+    <button type="submit" class="rf-now" data-t="Buy now" aria-label="Buy now: {{ p.title | escape }}">Buy now</button>
+    <p class="rf-msg" role="status" hidden></p>
+  </form>
+{%- endif -%}

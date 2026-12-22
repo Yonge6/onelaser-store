@@ -1,0 +1,6 @@
+{% doc %}
+  Warranty of a refurbished machine in days: its own "refurb.warranty_days", or the usual length written here (one place
+  for the whole store; the boss's first figure of 2026-12-19, to be confirmed before launch).
+  @param {product} [p]
+{% enddoc %}
+{%- assign rf_d = p.metafields.refurb.warranty_days.value | default: 30 | plus: 0 -%}{{- rf_d -}}
