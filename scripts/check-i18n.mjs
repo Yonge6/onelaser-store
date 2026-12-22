@@ -11,7 +11,7 @@ const langs = ["zh", "ja", "es", "fr", "de"];
 const keys = new Set(JSON.parse(fs.readFileSync(path.join(root, "src/locales/_keys.json"), "utf8")));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === "locales" ? [] : walk(path.join(d, e.name))) : /\.(jsx?|mjs)$/.test(e.name) ? [path.join(d, e.name)] : []));
 for (const f of walk(path.join(root, "src"))) {
-  if (path.relative(root, f) === "src/shopify/spin.js") continue; // its own five languages: check-spin.mjs
+  if (f === path.join(root, "src", "shopify", "spin.js")) continue; // its own five languages: check-spin.mjs
   const s = fs.readFileSync(f, "utf8");
   const code = s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1"); // skip comments
   for (const m of code.matchAll(/\bt[fx]?\("((?:[^"\\]|\\.)+)"/g)) keys.add(JSON.parse(`"${m[1]}"`));
