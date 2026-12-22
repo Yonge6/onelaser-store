@@ -262,7 +262,7 @@
       };
       v.addEventListener("ended", cover);
       new IntersectionObserver(([e]) => {
-        near = e.isIntersecting;
+        near = e.isIntersecting && e.intersectionRatio >= 0.5; // isIntersecting alone is true for a sliver of it
         if (near && !v.src) { v.preload = "auto"; v.src = v.dataset.os26Src; }
         if (!near) { v.pause(); v.currentTime = 0; }
         cover();

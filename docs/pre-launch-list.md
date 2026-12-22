@@ -264,3 +264,4 @@
 - [ ] **购物车：重新读取失败时要有提示和重试。**（2026-12-21 审查建议） 现在只是藏起结账按钮，还显示旧明细（`src/components/CartDrawer.jsx`）。
 - [ ] **翻新机超过 50 台时，菜单入口和列表要用同一个可售判断；超过 250 台要能翻页。**（2026-12-21 审查建议） `shopify-theme/snippets/os26-data.liquid`、`shopify-theme/sections/os26-refurb.liquid`。
 - [ ] **混色加购：补一条"只剩 2 件、但一件都没加进去"的检查。**（2026-12-21 审查建议） `scripts/check-shop-cart.mjs`。
+- [ ] **清仓页：多规格的机器要滤掉已卖完的规格，不能出现 Sold out。**（2026-12-21 审查建议） 现在三台都是单规格或都有货，`src/pages/Clearance.jsx`。

@@ -132,6 +132,28 @@ says(/tracking number/, [["Where is my order?"], ["my order is late"]]); not(/wo
   every(["Compare Hydra 9 Gen1 vs Hydra 9 Gen2", "Hydra 9 Gen1 vs Gen2", "compare gen1 and gen2 of the Hydra 9", "difference between Hydra 9 Gen2 and Gen1"], (a) => handles(a.raw).sort().join() === [H1, H9].sort().join(), "exactly these two");
   for (const q of ["Compare this with the Hydra 9 Gen1", "Is the Hydra 9 Gen1 better than this?"]) { const got = handles(ask(q, H9).raw).sort().join(); if (got !== [H1, H9].sort().join()) bad.push(`"${q}" (${H9}): must show this machine and the Gen1, got ${got}`); }
   for (const list of [[H1, H9], [XRF, C10, H9], [H7, H9, H13]]) { const names = headings(list.map((h) => byHandle[h])); if (new Set(names).size !== names.length) bad.push(`comparison table: two columns are headed the same (${names.join(", ")})`); }
+  // gpt-review of 5c6ad99 (blocked): size, generation and power are read together (model()), in every kind of question
+  const C8 = "cobra-8-90w-co2-laser-engraver-cutter", none = (a) => !handles(a.raw).some((x) => byHandle[x]?.kind === "machine") && !/\$\d/.test(words(a));
+  every(["Can I call to get a price for a 120W Cobra?", "Can I talk to a person about Cobra 8 vs Cobra 12?"], (a) => /Call|pick a time/.test(a.text) && none(a), "a person was asked for");
+  every(["How much is the 250W Cobra 14?", "How much is a 1000W Hydra?", "price of the Cobra 120 watts", "Compare the XRF 38W and the XRF 100W"], (a) => /won't guess/.test(a.text) && none(a), "no machine has that power");
+  every(["How much is a 130W Cobra with LightBurn?"], (a) => handles(a.raw).sort().join() === [C14, LB].sort().join(), "the Cobra 14 and LightBurn");
+  every(["Compare the 90W Cobra and the 130W Cobra", "90W vs 130W Cobra", "Cobra 90W or 130W?"], (a) => handles(a.raw).sort().join() === [C8, C14].sort().join(), "the Cobra 8 and the Cobra 14");
+  every(["Compare the XRF 38W and the 130W Cobra"], (a) => handles(a.raw).sort().join() === [XRF, C14].sort().join(), "the XRF and the Cobra 14");
+  every(["How much is a laser tube for my XRF?"], (a) => !handles(a.raw).includes("co2-glass-laser-tube") && !/Glass Laser Tube/.test(words(a)), "the glass tube does not fit the XRF");
+  for (const [q, h] of [["How much is a rotary for my VertiGo?"], ["price of a rotary", "vertigo-vertical-laser-engraver"], ["How much is a chiller for the XRF?"]]) { const a = ask(q, h); if (!/can't confirm/.test(a.text) || handles(a.raw).length) bad.push(`"${q}" (${h || "no product page"}): nothing on file fits it, so nothing is offered ("${a.text.slice(0, 90)}")`); }
+  every(["Can you cut a sample of glass?"], (a) => /does not cut them/.test(a.text), "glass is not cut, sample or not");
+  every(["Can you cut ABS samples?", "Can I get a sample cut in polycarbonate?", "Can an XRF cut 3.5 mm PEEK sheets?", "Which laser cuts .5 in. PEEK sheets?", "Can it cut 1.5 mm unobtainium?"], (a) => /checked answer for that material/.test(a.text), "a material without a checked answer goes to the team");
+  every(["Can it engrave pet photos on wood?", "engrave pet portraits on slate"], (a) => !/checked answer for that material/.test(a.text), "a pet is no plastic");
+  for (const h of [LB, "piburn-v-for-onelaser", "onelaser-x-series-riser-base"]) { const a = ask("Which machines work with it?", h); if (a.pick || !/ompatib/.test(a.text)) bad.push(`"Which machines work with it?" (${h}): is about this item, no request for a pick ("${a.text.slice(0, 90)}")`); }
+  for (const h of [XRF, H9, C10]) { const a = ask("How much would it cost per month?", h); if (!/pay monthly/.test(a.text) || /\$[1-9]/.test(words(a))) bad.push(`"How much would it cost per month?" (${h}): is a question about paying monthly, not the full price ("${a.text.slice(0, 90)}")`); }
+  every(["Which machines work with the PiBurn V?", "Which lasers fit the riser base?"], (a) => /ompatib/.test(a.text) && !a.pick, "is about that accessory");
+  for (const gone of [C10, H9]) { // the one that stands for its series is sold out
+    const kept = byHandle[gone]; delete byHandle[gone];
+    for (const q of ["Compare XRF and Cobra", "Cobra or Hydra?", "How much is a Cobra?", "Can the Hydra cut wood?", "Compare XRF and Hydra", "How much is a chiller for my Cobra?"]) for (const h of [undefined, XRF, C14]) { try { const a = ask(q, h); if (handles(a.raw).includes(gone)) bad.push(`"${q}": shows ${gone}, which is not sold`); } catch (e) { bad.push(`"${q}" (${h || "no product page"}) stops with "${e.message}" when ${gone} is sold out`); } }
+    byHandle[gone] = kept;
+  }
+  // nothing a visitor can type may stop the chat: every wording above in every mix of machine and power
+  for (const m of ["XRF", "XT", "Cobra", "Cobra 8", "Cobra 12", "Hydra 7", "Hydra 9 Gen1", "Hydra", "VertiGo"]) for (const w of ["", " 38W", " 70W", " 130W", " 250W"]) for (const f of ["How much is the {}?", "Can I call about the price of the {}?", "{} vs Hydra 9", "Is the {} better than this?", "price of a rotary for my {}", "Can the {} cut 3.5 mm wood?", "Talk to a person about {} vs Cobra 10"]) for (const h of PAGES) { const q = f.replace("{}", m + w); try { ask(q, h); } catch (e) { bad.push(`"${q}" (${h || "no product page"}) stops the chat: ${e.message}`); } }
   // software is not shipped
   every(["When will you ship my order for LightBurn?", "Track my LightBurn order", "Where is my order of the LightBurn license?"], (a) => /aren't shipped/.test(a.text) && !/tracking number/.test(a.text), "software has no tracking number");
   // recommendations: never a machine from the words of a message
