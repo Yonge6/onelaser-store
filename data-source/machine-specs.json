@@ -52,7 +52,7 @@
   "powers": [
    90
   ],
-  "laser": "90W Glass CO₂; 2W / 3W / 5W IR optional",
+  "laser": "90W Glass CO₂; 3W / 5W IR optional",
   "workArea": "31.50 × 19.69 in (800 × 500 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Smart Dual Air-Assist · optional IR upgrade",
@@ -89,7 +89,7 @@
   "powers": [
    100
   ],
-  "laser": "100W Glass CO₂; 2W / 3W / 5W IR optional",
+  "laser": "100W Glass CO₂; 3W / 5W IR optional",
   "workArea": "39.37 × 23.62 in (1,000 × 600 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Smart Dual Air-Assist · optional IR upgrade",
@@ -127,7 +127,7 @@
   "powers": [
    130
   ],
-  "laser": "130W Glass CO₂; 2W / 3W / 5W IR optional",
+  "laser": "130W Glass CO₂; 3W / 5W IR optional",
   "workArea": "55.12 × 35.43 in (1,400 × 900 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Smart Dual Air-Assist · optional IR upgrade",

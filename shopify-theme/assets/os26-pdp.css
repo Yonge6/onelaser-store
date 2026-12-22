@@ -94,6 +94,8 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp .product-form__buttons .quantity__button:not(.disabled):hover { background: #f0f0f3; }
 .os26-pdp .product-form__buttons .quantity__button:not(.disabled):active { background: #e4e4e8; transform: scale(.9); }
 .os26-pdp .product-form__buttons .quantity__button.disabled { opacity: .35; cursor: default; }
+/* the theme fades the pictures and the buying column in, and again on the way back up: a $9,999 machine nearly white for a moment (12-22) */
+.os26-pdp .scroll-trigger, .os26-pdp .scroll-trigger.animate--slide-in, .os26-pdp .scroll-trigger.animate--fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
 /* not for sale yet (COMING_SOON): one quiet button that says so, where Add to Cart would be */
 .os26-pdp .os26-soon-button { display: block; width: 100%; min-height: 54px; padding: 0 20px; border: 0; border-radius: 999px; background: #e8e8ed; color: #515154; font: 600 16px/24px Poppins, sans-serif; cursor: default; }
 .os26-pdp .product-form__submit.button--primary { width: 100% !important; max-width: none; min-height: 54px; margin: 0; border-radius: 999px !important; font-size: 16px !important; line-height: 24px !important; font-weight: 600; }

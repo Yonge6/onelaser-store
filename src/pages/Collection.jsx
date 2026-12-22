@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { asset, frontImg, img, money, products } from "../lib.js";
-import { MACHINE_FITS, collections, fits, saleOn } from "../data/site.js";
+import { MACHINE_FITS, collections, fits, saleOn, soon } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/Finder.jsx";
@@ -128,7 +128,7 @@ export function Card({ product, option = null, to = `/products/${product.handle}
   const pics = useMemo(() => [...new Set([option?.image || (machine ? frontImg(product) : product.images[0]), ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
   const { at, armed, on } = usePicTurns(pics.length);
   return (
-    <article className="il-card" {...on}>
+    <article className={`il-card${machine ? "" : " part"}`} {...on}>
       <Link to={to} className={`il-card-media${machine ? " front" : ""}`} tabIndex={-1} aria-hidden="true">
         {pics.map((u, n) => (n === 0 || armed) && <img key={u} src={img(u, 500)} alt="" loading={n ? undefined : "lazy"} className={n === at ? "on" : undefined} />)}
         {armed && <span className="il-card-dots">{pics.map((u, n) => <i key={u} className={n === at ? "on" : undefined} />)}</span>}
@@ -149,7 +149,7 @@ export function Card({ product, option = null, to = `/products/${product.handle}
         <span className="il-price">{!option && product.priceVaries && <span>{t("From")}</span>}<b>{money(sale.price)}</b>{sale.compareAt > sale.price && <s>{money(sale.compareAt)}</s>}
           {/* the saving stands with the price (the user, 12-20: "和价钱放一起"), as on the home page's cards */}
           {(!sale.available || sale.compareAt > sale.price) && <i className="ih-card-break" aria-hidden="true" />}
-          {!sale.available ? <em className="out">{t("Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>
+          {!sale.available ? <em className="out">{t(soon(product.handle) ? "Coming soon" : "Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>
         <div className="ih-card-btns">
           <AddButton product={product} option={option} className="ih-btn line sm" drop="up" pop={pop} />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>

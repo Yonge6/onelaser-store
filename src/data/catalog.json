@@ -114,7 +114,7 @@
     "1,200 mm/s"
    ],
    "specs": {
-    "Laser source": "90W Glass CO₂; 2W / 3W / 5W IR optional",
+    "Laser source": "90W Glass CO₂; 3W / 5W IR optional",
     "Work area": "31.50 × 19.69 in (800 × 500 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "2G",
@@ -171,7 +171,7 @@
     "1,200 mm/s"
    ],
    "specs": {
-    "Laser source": "100W Glass CO₂; 2W / 3W / 5W IR optional",
+    "Laser source": "100W Glass CO₂; 3W / 5W IR optional",
     "Work area": "39.37 × 23.62 in (1,000 × 600 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "2G",
@@ -228,7 +228,7 @@
     "1,200 mm/s"
    ],
    "specs": {
-    "Laser source": "130W Glass CO₂; 2W / 3W / 5W IR optional",
+    "Laser source": "130W Glass CO₂; 3W / 5W IR optional",
     "Work area": "55.12 × 35.43 in (1,400 × 900 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "2G",

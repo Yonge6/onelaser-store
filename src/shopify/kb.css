@@ -2,7 +2,7 @@
    page (docs/ui-spec.md). The sections are the team's (kb-hub, kb-blog, kb-article, kb-subnav with kb-help-center.js:
    live search, article counts, contents list); the build writes this file as assets/kb-help-center.css, the stylesheet
    those sections already load. Class names must all stay (scripts/check-old-pages.mjs). */
-.kb { --a: #e7310e; --ink: #262629; --mut: #6e6e73; --line: #e3e5e7; --g: #f5f5f7; font-family: "Poppins", Roboto, system-ui, sans-serif; font-size: 16px; line-height: 24px; letter-spacing: 0; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.kb { --a: #e7310e; --link: #0a70aa; --ink: #262629; --mut: #6e6e73; --line: #e3e5e7; --g: #f5f5f7; font-family: "Poppins", Roboto, system-ui, sans-serif; font-size: 16px; line-height: 24px; letter-spacing: 0; color: var(--ink); -webkit-font-smoothing: antialiased; }
 .kb * { box-sizing: border-box; letter-spacing: 0; }
 .kb a { color: inherit; text-decoration: none; }
 .kb-wrap { max-width: 1440px; margin: 0 auto; padding: 0 64px; }
@@ -19,7 +19,7 @@
 .kb-pill { padding: 6px 12px; border-radius: 50px; background: #edeff2; color: var(--ink) !important; }
 .kb-sn-links { margin-left: auto; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); white-space: nowrap; }
 .kb-sn-links a { display: inline-block; padding: 12px 0; }
-.kb-sn-links a:hover { color: var(--a); }
+.kb-sn-links a:hover { color: var(--link); }
 .kb-sn-links i { margin: 0 12px; font-style: normal; color: #c4c7cc; }
 .kb-search { position: relative; }
 .kb-search--mini { flex: 1; max-width: 340px; }
@@ -67,7 +67,7 @@
 .kb-mbody { flex: 1; display: flex; flex-direction: column; padding: 24px; }
 .kb-mbody h3 { margin-bottom: 8px; font-size: 24px; line-height: 32px; }
 .kb-mbody p { flex: 1; margin: 0 0 16px; font-size: 16px; line-height: 24px; color: var(--mut); }
-.kb-mlink { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--a); }
+.kb-mlink { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--link); }
 .kb-mcount { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--mut); }
 .kb-also { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px; font-size: 14px; line-height: 20px; color: var(--mut); }
 .kb-tgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -80,7 +80,7 @@
 .kb-row { border-color: transparent; }
 .kb-row div { flex: 1; min-width: 0; }
 .kb-row > .kb-ico { width: 18px; color: #a1a1aa; }
-.kb-still { margin: 32px 0 0; } .kb-still a { font-weight: 600; color: var(--a); } .kb-still a:hover { text-decoration: underline; }
+.kb-still { margin: 32px 0 0; } .kb-still a { font-weight: 600; color: var(--link); } .kb-still a:hover { text-decoration: underline; }
 
 /* article lists */
 .kb-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 24px; font-size: 14px; line-height: 20px; color: var(--mut); }
@@ -126,7 +126,7 @@
 .kb-tagpill { margin-bottom: 16px; }
 .kb-ameta { display: flex; align-items: center; gap: 8px; margin: 16px 0; font-size: 14px; line-height: 20px; color: var(--mut); } .kb-ameta .kb-ico { width: 16px; height: 16px; }
 .kb-applies { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-bottom: 40px; padding: 16px 20px; border-radius: 12px; background: var(--g); font-size: 14px; line-height: 20px; }
-.kb-applies b { margin-right: 8px; font-weight: 400; color: var(--mut); } .kb-applies a { font-weight: 500; } .kb-applies a:hover { color: var(--a); }
+.kb-applies b { margin-right: 8px; font-weight: 400; color: var(--mut); } .kb-applies a { font-weight: 500; } .kb-applies a:hover { color: var(--link); }
 .kb-body { font-size: 16px; line-height: 26px; color: #3a3a3f; overflow-wrap: break-word; }
 .kb-body > :first-child { margin-top: 0; }
 .kb-body h2 { margin: 48px 0 16px; font-size: 24px; line-height: 32px; scroll-margin-top: 100px; }
@@ -139,7 +139,7 @@
 .kb-body table { display: block; width: 100%; margin: 24px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 20px; }
 .kb-body :is(th, td) { padding: 12px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .kb-body th { background: var(--g); font-weight: 600; } .kb-body tr:last-child td { border-bottom: 0; } .kb-body :is(td, th):last-child { border-right: 0; }
-.kb-body a { color: var(--a); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.kb-body a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .kb-body blockquote { margin: 24px 0; padding: 20px; border: 0; border-radius: 16px; background: #eff6ff; } .kb-body blockquote.is-warning { background: #fff8e8; } .kb-body blockquote.is-danger { background: #fff1ed; } .kb-body blockquote.is-success { background: #e7f6ec; } .kb-body blockquote p:last-child { margin: 0; }
 .kb-body mark { padding: 0; background: transparent; color: inherit; } .kb-body mark.pen-red { font-weight: 600; color: var(--a); } .kb-body mark.pen-green { font-weight: 600; color: #0a6b3a; } .kb-body mark.pen-blue { font-weight: 600; color: #1d4ed8; }
 .kb-body code { padding: 2px 6px; border-radius: 6px; background: var(--g); font-size: 14px; } .kb-body pre { padding: 20px; overflow: auto; border-radius: 12px; background: #1d1d1f; color: #eee; } .kb-body pre code { padding: 0; background: none; }
@@ -157,7 +157,7 @@
 }
 @media (max-width: 860px) {
   .kb-wrap { padding: 0 24px; }
-  .kb-sn-crumbs { display: none; } .kb-search--mini { max-width: none; } .kb-search--mini input { font-size: 16px; }
+  .kb-sn-crumbs { display: none; } .kb:has(.kb-hero-search) .kb-subnav { display: none; } /* the large search stands right below */ .kb-search--mini { max-width: none; } .kb-search--mini input { font-size: 16px; }
   .kb-hero { padding: 40px 0; } .kb-hero h1 { font-size: 32px; line-height: 40px; } .kb-hero p:not(.kb-eye) { margin: 12px auto 24px; font-size: 16px; line-height: 24px; }
   .kb-hero-search .kb-btn { display: none; } .kb-hero-search .kb-results { right: -8px; } .kb-hero-search input { text-overflow: ellipsis; }
   .kb-pop a { padding: 11px 16px; }
