@@ -722,12 +722,18 @@ def follow(data, plan, sample):
             if kind == "shipping_cost" and there and (there[0]["settings"].get("rate_mode"), there[0]["settings"].get("rate_usd")) != ("fixed", plan["delivery"]):
                 raise SystemExit("%s: the freight on the page is %s, the plan says %s. Check the store's rate, then correct delivery= in scripts/pdp-plans.py" % (plan["name"], there[0]["settings"].get("rate_usd"), plan["delivery"]))
             if not there:
-                block = main["blocks"][kind] = copy(sample["sections"]["main"]["blocks"][kind])
+                like_it = [b for b in sample["sections"]["main"]["blocks"].values() if b["type"] == kind]
+                if len(like_it) != 1:
+                    raise SystemExit("%s: the sample page has %d blocks %s, one is needed to copy from" % (SAMPLE, len(like_it), kind))
+                name = kind  # a block of another kind may carry this name: it stays, ours takes the next free one
+                while name in main["blocks"] or name in main["block_order"]:
+                    name += "_os26"
+                block = main["blocks"][name] = copy(like_it[0])
                 if kind == "shipping_cost":
                     block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
                 else:
                     block["settings"]["preorder_date"] = ""  # the sample's date is another machine's: blank reads "to be confirmed"
-                main["block_order"].insert(main["block_order"].index("price") + 1, kind)
+                main["block_order"].insert(main["block_order"].index("price") + 1, name)
     ship_words(main)
     us_units(sections)
     copy_errors(sections)

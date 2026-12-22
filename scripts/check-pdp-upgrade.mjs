@@ -8,6 +8,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSyn
 import { tmpdir } from "node:os";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 const V = "product.vertigo-new-202610126.json", FAQ = "product_feature_faq_os26", SPARE = "one_grid_video_images_prA8hE", H7 = "product.hydra-7-gen2-new20261012.json", C8 = "product.cobra8.json";
 const parse = (t) => JSON.parse(t.replace(/^\s*\/\*[\s\S]*?\*\//, ""));
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
@@ -20,7 +21,7 @@ const without = (d, k) => { delete d.sections[k]; d.order = d.order.filter((x) =
 const older = (d) => { without(d, FAQ); if (!d.sections[SPARE]) { d.sections[SPARE] = { ...before, disabled: true }; d.order.push(SPARE); } };
 const OLD_LINE = ["30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."];
 let n = 0;
-function draft(what, file, change, stop, line, old) {
+function draft(what, file, change, stop, line, old, skip = []) {
   const src = join(tmp, `in${++n}`), out = join(tmp, `out${n}`);
   mkdirSync(src); mkdirSync(out);
   for (const f of names) {
@@ -34,7 +35,7 @@ function draft(what, file, change, stop, line, old) {
     if (!stop.test(err)) fails.push(`${what}: must stop with ${stop}, ${err ? `stopped with "${err.slice(0, 160)}"` : "went through"}`);
     if (readdirSync(out).length) fails.push(`${what}: stopped, but pages were written`);
   } else if (err) fails.push(`${what}: must go through, stopped with "${err.slice(0, 200)}"`);
-  else for (const f of names) if (readFileSync(join(out, f), "utf8") !== today[f] && !(old && f === file)) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
+  else for (const f of names) if (readFileSync(join(out, f), "utf8") !== today[f] && !(old && f === file) && !skip.includes(f)) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
 }
 try {
   draft("today's draft", H7, () => {});
@@ -56,12 +57,29 @@ try {
   // the XRF Gen2 page from before its bar of machines and its delivery card, and what the team may have set there (gpt-review 12-22, blocked)
   const G2 = "product.demo-host-detail.json", BAR = "product_list_nav_os26", POSTER = "one_grid_video_images_rypbe6";
   const unbar = (d) => { without(d, BAR); d.sections[POSTER] = JSON.parse(readFileSync("theme-patches/before/xrf-gen2-poster.section.json", "utf8")); d.order.push(POSTER); };
-  draft("XRF Gen2 before the bar and the delivery card", G2, (d) => { unbar(d); const m = d.sections.main; for (const k of ["delivery_estimate", "shipping_cost"]) { delete m.blocks[k]; m.block_order = m.block_order.filter((x) => x !== k); } }, null, false, true);
+  const KINDS = ["shipping_cost", "delivery_estimate"], main = () => parse(readFileSync(join(tmp, `out${n}`, G2), "utf8")).sections.main;
+  const nocard = (d) => { const m = d.sections.main; for (const k of KINDS) { delete m.blocks[k]; m.block_order = m.block_order.filter((x) => x !== k); } };
+  const rename = (d, k, to) => { const m = d.sections.main; m.blocks[to] = m.blocks[k]; delete m.blocks[k]; m.block_order = m.block_order.map((x) => (x === k ? to : x)); };
+  const oldG2 = (d) => { unbar(d); nocard(d); };
+  // comes out as today's page, whole: bar, freight, card and their places; the poster gone
+  const asToday = (what) => { if (fails.length) return; const a = parse(readFileSync(join(tmp, `out${n}`, G2), "utf8")), b = parse(today[G2]); if (JSON.stringify([a.order, a.sections.main.block_order]) !== JSON.stringify([b.order, b.sections.main.block_order]) || !isDeepStrictEqual(a, b)) fails.push(`${what}: comes out different from today's page`); };
+  draft("XRF Gen2 before the bar and the delivery card", G2, oldG2, null, false, true); asToday("XRF Gen2 before the bar and the delivery card");
+  // a block of the team's own under our block's name stays as it is
+  draft("a text of the team's named shipping_cost", G2, (d) => { oldG2(d); const m = d.sections.main; m.blocks.shipping_cost = { type: "text", settings: { text: "Ask us." } }; m.block_order.push("shipping_cost"); }, null, false, true);
+  if (!fails.length) { const m = main(); if (m.blocks.shipping_cost?.settings.text !== "Ask us." || new Set(m.block_order).size !== m.block_order.length || Object.values(m.blocks).filter((b) => b.type === "shipping_cost").length !== 1) fails.push("a text of the team's named shipping_cost: lost, or the freight is not there once"); }
+  // the sample page's card under another name (the sample is another file, so the draft is made by hand here)
+  {
+    const s = "product.hydra-9-gen2-new202610.json", was = today[s], d = parse(was); rename(d, "delivery_estimate", "delivery_estimate_abc"); today[s] = JSON.stringify(d);
+    draft("the sample page's delivery card under another name", G2, oldG2, null, false, true, [s]); asToday("the sample page's delivery card under another name"); today[s] = was;
+  }
   draft("the bar of machines taken out", G2, (d) => without(d, BAR), /product_list_nav_os26 edited/);
   draft("the poster switched on again", G2, (d) => { unbar(d); delete d.sections[POSTER].disabled; }, /one_grid_video_images_rypbe6 or switched it on again/);
   draft("another freight set by the team", G2, (d) => { d.sections.main.blocks.shipping_cost.settings.rate_usd = 499; }, /the freight on the page is 499/);
-  draft("the delivery card under another name", G2, (d) => { const m = d.sections.main; m.blocks.delivery_x1 = m.blocks.delivery_estimate; delete m.blocks.delivery_estimate; m.block_order = m.block_order.map((k) => (k === "delivery_estimate" ? "delivery_x1" : k)); }, null, false, true);
-  if (!fails.length) { const m = parse(readFileSync(join(tmp, `out${n}`, G2), "utf8")).sections.main; if (Object.values(m.blocks).filter((b) => b.type === "delivery_estimate").length !== 1) fails.push("the delivery card under another name: the page came out with two of them"); }
+  for (const k of KINDS) {
+    const what = `${k} under another name`;
+    draft(what, G2, (d) => rename(d, k, `${k}_x1`), null, false, true);
+    if (!fails.length) { const a = main(), b = parse(today[G2]).sections.main; if (!isDeepStrictEqual(a.blocks[`${k}_x1`], b.blocks[k]) || JSON.stringify(a.block_order) !== JSON.stringify(b.block_order.map((x) => (x === k ? `${k}_x1` : x)))) fails.push(`${what}: its settings or its place changed, or there are two`); }
+  }
 } finally { rmSync(tmp, { recursive: true, force: true }); }
 if (!existsSync("theme-patches/known.json")) fails.push("theme-patches/known.json is missing");
 if (fails.length) { console.error(`machine page generator:\n  - ${fails.join("\n  - ")}`); process.exit(1); }
