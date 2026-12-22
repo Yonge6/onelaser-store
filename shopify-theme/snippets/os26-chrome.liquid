@@ -43,8 +43,9 @@
       {{ 'os26-doc.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
     {%- if request.page_type == 'page' and os26_team_pages contains page.handle -%}{{ 'os26-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
-    {%- if request.page_type == 'product' and product.type != 'Laser' and template.suffix == blank -%}{{ 'os26-pdp.css' | asset_url | stylesheet_tag }}{%- comment -%} gift cards, vouchers, the free call: the machine pages' buy box, without their popups (theme-patches/main-product.liquid) {%- endcomment -%}
-    {%- elsif request.page_type == 'product' and product.type != 'Laser' -%}{{ 'os26-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
+    {%- assign os26_suffix = template.suffix | default: '' -%}
+    {%- unless os26_suffix contains 'os26' or product.type == 'Laser' or request.page_type != 'product' -%}{{ 'os26-pdp.css' | asset_url | stylesheet_tag }}{%- comment -%} gift cards, vouchers, the free call: the machine pages' buy box, without their popups (theme-patches/main-product.liquid) {%- endcomment -%}
+    {%- endunless -%}
     {%- if request.page_type == 'cart' -%}{{ 'os26-cart.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}
       {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}

@@ -963,5 +963,6 @@ body:has(.os26-pdp) #MainContent .faq-container { max-width: 1280px !important; 
 .os26-plain .product__info-container > .product__description { order: 16; margin-top: 24px; } .os26-plain .product__description p { margin: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
 body:has(.os26-plain) .shopify-section:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }
 .os26-free :is(.ol-options, .pro_footer__payment) { display: none; } /* nothing to pay: no monthly payments, no cards */
-.os26-plain .product__info-container .appointo-btn { width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #f0431c, #d92405) !important; color: #fff; font: 600 16px/24px Poppins, sans-serif; }
-.os26-free .product-form__buttons:has(.appointo-btn) .product-form__quantity { display: none; } /* one call at a time */
+.os26-plain .product__info-container #appointo-btn.product-form__submit { --from: #f0431c; --to: #d92405; width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--from), var(--to)) !important; color: #fff; font: 600 16px/24px Poppins, sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.os26-free .product-form__buttons:has(#appointo-btn) .product-form__quantity { display: none !important; } /* one call at a time */
+.os26-free .product__info-container > div:has(> product-form, .product-form__buttons) { border-top: 0; padding-top: 0; }

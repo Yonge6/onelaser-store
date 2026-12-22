@@ -31,6 +31,6 @@ for (const [kind, from, to] of [["material", "function Material(", "function Acc
 }
 // everything left on the theme's own product page (gift cards, vouchers, the free call) takes the machine pages' buy box
 if (!readFileSync("theme-patches/main-product.liquid", "utf8").includes("color-{{ section.settings.color_scheme }} os26-pdp{% if")) fails.push("theme-patches/main-product.liquid: every product page needs the class os26-pdp, not only the machines'");
-if (!/product\.type != 'Laser' and template\.suffix == blank -%\}\{\{ 'os26-pdp\.css'/.test(readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8"))) fails.push("snippets/os26-chrome.liquid: a gift card's or voucher's page needs os26-pdp.css");
+if (!/unless os26_suffix contains 'os26' or product\.type == 'Laser' or request\.page_type != 'product' -%\}\{\{ 'os26-pdp\.css'/.test(readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8"))) fails.push("snippets/os26-chrome.liquid: a gift card's or voucher's page needs os26-pdp.css");
 if (fails.length) { console.error("buy pages (one buy area on all of them):\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("buy pages: materials, accessories, refurbished and gift cards have the machine pages' buy area");
