@@ -173,7 +173,7 @@ def xrf(two):
                  proof="“Smooth, solid, relatively quiet, accurate. I love it!”", proof_by="James Kirk, XRF owner"),
             dict(size="top", claim="Up to 30,000 hrs", title="Years of work from the RF tube.", text="Rated for up to 30,000 hours and cooled by air. Less downtime for you.",
                  lead="A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
-                 facts="Rated up to 30,000 hours|No water chiller|Sealed, low maintenance", image_asset="os26-hydra-tile-tube.webp", sections="", items=[
+                 facts="Rated up to 30,000 hours|No water chiller|Sealed, low maintenance", image_asset="os26-xrf-cover-tube.webp", sections="", items=[
                      (XG + "RFLongerLifespan_EN_v3.webp", "Fewer tubes to buy", "The RF source is rated for up to 30,000 hours and keeps its power steady. That means fewer replacements to buy and fewer days waiting on one."),
                      ("icon:no-water", "No water to maintain", "Air cooling means no leaks, no condensation, and nothing to freeze in a cold shop.")],
                  **said("“I like having the RF tube … not having any water cooling.”", "David F, OneLaser XRF owner, on Trustpilot")),

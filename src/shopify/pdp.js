@@ -253,9 +253,11 @@
     const COVER_MS = 3500;
     for (const v of turns) {
       let timer = 0, near = false;
+      const pic = v.parentElement.querySelector("img");
       const cover = () => {
         clearTimeout(timer);
         v.classList.remove("os26-on");
+        if (near && pic && !pic.complete) return pic.addEventListener("load", cover, { once: true }); // the time counts from when it can be read
         if (near) timer = setTimeout(() => { v.play().then(() => v.classList.add("os26-on"), () => {}); }, COVER_MS);
       };
       v.addEventListener("ended", cover);
