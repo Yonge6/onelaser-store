@@ -44,6 +44,24 @@ export async function buy(id, url) {
 
 const SAY = { sold: "Sorry, this machine is no longer available.", retry: "That didn't go through. Please try again, or call (626) 800-4130." };
 
+/* The small pictures bring up the large one, and follow it when it is swiped. Without the script they are plain links. */
+function photos(page) {
+  const track = page.querySelector(".rf-photos"), thumbs = [...page.querySelectorAll(".rf-thumbs a")];
+  if (!track || !thumbs.length) return;
+  const slides = [...track.children], left = (el) => el.offsetLeft - slides[0].offsetLeft;
+  const mark = (i) => thumbs.forEach((a, n) => {
+    if (n !== i) { a.removeAttribute("aria-current"); return; }
+    if (a.hasAttribute("aria-current")) return;
+    a.setAttribute("aria-current", "true");
+    const row = a.parentElement;
+    row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+  });
+  thumbs.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); track.scrollTo({ left: left(slides[i]), behavior: "smooth" }); }));
+  const follow = () => mark(slides.reduce((best, el, i) => (Math.abs(left(el) - track.scrollLeft) < Math.abs(left(slides[best]) - track.scrollLeft) ? i : best), 0));
+  track.addEventListener("scroll", follow, { passive: true });
+  follow(); // the browser may have kept the place, or the address names a picture
+}
+
 export function refurbPages(leave = (url) => window.location.assign(url)) {
   const page = document.querySelector(".rf");
   if (!page) return;
@@ -52,6 +70,7 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
   };
   onLang(words);
   words();
+  photos(page);
   page.addEventListener("submit", async (e) => {
     const form = e.target.closest("[data-rf-buy]");
     if (!form) return;
@@ -67,6 +86,7 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
     button.classList.remove("busy");
     for (const b of others) b.disabled = false;
     button.disabled = result === "sold";
+    if (result === "sold") page.querySelector(".rf-tag")?.remove(); // "One available" is no longer true
     msg.dataset.t = SAY[result];
     msg.textContent = t(SAY[result]);
     msg.hidden = false;
