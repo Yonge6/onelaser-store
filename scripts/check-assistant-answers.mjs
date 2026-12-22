@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const out = join(mkdtempSync(join(tmpdir(), "os26-answers-")), "assistant.mjs");
-await build({ stdin: { contents: 'export { reply, normalize } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
+await build({ stdin: { contents: 'export { reply, normalize, headings } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
   define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" },
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -18,7 +18,7 @@ const el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}
 globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {} }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
 globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
-const { reply, normalize, byHandle } = await import(pathToFileURL(out).href);
+const { reply, normalize, headings, byHandle } = await import(pathToFileURL(out).href);
 rmSync(dirname(out), { recursive: true, force: true });
 
 const flat = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? flat(x.tpl) : String(x));
@@ -131,6 +131,7 @@ says(/tracking number/, [["Where is my order?"], ["my order is late"]]); not(/wo
   every(["Hydra 9 Gen1 vs Hydra 7", "Compare the Hydra 7 and the first-gen Hydra 9", "Hydra 9一代和Hydra 7对比"], (a) => handles(a.raw).includes(H1) && handles(a.raw).includes(H7), "Hydra 9 Gen1 and Hydra 7 (Gen2), each with its own generation");
   every(["Compare Hydra 9 Gen1 vs Hydra 9 Gen2", "Hydra 9 Gen1 vs Gen2", "compare gen1 and gen2 of the Hydra 9", "difference between Hydra 9 Gen2 and Gen1"], (a) => handles(a.raw).sort().join() === [H1, H9].sort().join(), "exactly these two");
   for (const q of ["Compare this with the Hydra 9 Gen1", "Is the Hydra 9 Gen1 better than this?"]) { const got = handles(ask(q, H9).raw).sort().join(); if (got !== [H1, H9].sort().join()) bad.push(`"${q}" (${H9}): must show this machine and the Gen1, got ${got}`); }
+  for (const list of [[H1, H9], [XRF, C10, H9], [H7, H9, H13]]) { const names = headings(list.map((h) => byHandle[h])); if (new Set(names).size !== names.length) bad.push(`comparison table: two columns are headed the same (${names.join(", ")})`); }
   // software is not shipped
   every(["When will you ship my order for LightBurn?", "Track my LightBurn order", "Where is my order of the LightBurn license?"], (a) => /aren't shipped/.test(a.text) && !/tracking number/.test(a.text), "software has no tracking number");
   // recommendations: never a machine from the words of a message

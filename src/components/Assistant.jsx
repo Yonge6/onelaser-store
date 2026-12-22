@@ -235,7 +235,10 @@ function parse(s) {
   return a;
 }
 
-const short = (p) => p.name.replace(/™/g, "");
+/* The first Hydras are sold as plain "Hydra 9" and "Hydra 16": next to the Gen2 of the same size the chat says which one it is. */
+const short = (p) => p.name.replace(/™/g, "") + (p.series === "legacy" && /^Hydra/.test(p.name) ? " Gen1" : "");
+/** The table's headings: without "Gen2" as long as everything in it is of one generation. */
+export const headings = (list) => list.map(short).map((n, i, all) => (all.some((x) => / Gen1$/.test(x)) ? n : n.replace(" Gen2", "")));
 const siblings = (p) => (SERIES[p.series] || []).map((h) => byHandle[h]).filter(Boolean);
 /** Accessories that fit a machine, from the catalog (chiller only where a glass tube is used; Hydra 7 Gen2 is RF only). */
 const fitsWith = (p) => [
@@ -671,12 +674,12 @@ function Typed({ text, live, onDone }) {
 function Table({ data }) {
   // a saved chat may name a machine that is no longer sold: drop its column from the header and every row alike
   const keep = data.cols.map((h, i) => [byHandle[h], i]).filter(([p]) => p);
-  const list = keep.map(([p]) => p);
+  const list = keep.map(([p]) => p), heads = headings(list);
   const rows = data.rows.map(([k, ...v]) => [k, ...keep.map(([p, i]) => (k === "Price" ? (p.priceVaries ? tx("From {price}", { price: money(p.price) }) : money(p.price)) : v[i]))]);
   return (
     <div className="ai-table-wrap">
       <table className="ai-table">
-        <thead><tr><th />{list.map((p, i) => <th key={p.handle} className={i === 0 ? "me" : ""}><Link to={`/products/${p.handle}`}><img src={img(frontImg(p), 160)} alt="" />{short(p).replace(" Gen2", "")}</Link></th>)}</tr></thead>
+        <thead><tr><th />{list.map((p, i) => <th key={p.handle} className={i === 0 ? "me" : ""}><Link to={`/products/${p.handle}`}><img src={img(frontImg(p), 160)} alt="" />{heads[i]}</Link></th>)}</tr></thead>
         <tbody>{rows.map(([k, ...v]) => <tr key={k}><th>{t(k)}</th>{v.map((x, i) => <td key={i} className={i === 0 ? "me" : ""}>{typeof x === "string" && /^\$/.test(x) ? x : say(x)}</td>)}</tr>)}</tbody>
       </table>
     </div>
