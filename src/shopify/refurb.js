@@ -69,33 +69,36 @@ function photos(page) {
   if (slides.length > 1) for (const el of [count, ...arrows]) el.hidden = false;
   arrows.forEach((b, i) => b.addEventListener("click", () => go(at + (i ? 1 : -1))));
   /* The photo as large as the screen: this is where a buyer looks for scratches, and there are no returns. */
-  if (typeof HTMLDialogElement === "function") {
-    const box = document.createElement("dialog");
+  const box = document.createElement("dialog");
+  page.append(box);
+  if (typeof box.showModal === "function") { // the browser's own, or the plain one of shop code for older browsers
     box.className = "rf-zoom";
     box.innerHTML = '<img alt=""><p hidden></p><button type="button" class="rf-shut" data-a="Close">×</button>';
     const big = box.querySelector("img"), note = box.querySelector("p");
+    let now = 0; // the dialog's own place: the row behind it may still be gliding
     const show = (i) => {
-      at = (i + slides.length) % slides.length;
-      const small = slides[at].querySelector("img"), said = slides[at].querySelector("figcaption");
-      big.src = small.src.replace("width=1400", "width=2400");
+      now = (i + slides.length) % slides.length;
+      const small = slides[now].querySelector("img"), said = slides[now].querySelector("figcaption"), large = small.src.replace("width=1400", "width=2400");
+      big.removeAttribute("src"); // never the last picture under this one's label
+      big.onerror = () => { big.onerror = null; big.src = small.src; };
+      big.src = large;
       big.alt = small.alt;
       note.hidden = !said; // a stock photo stays labelled at full size
       note.textContent = said ? said.textContent : "";
     };
     if (slides.length > 1) for (const [b, step] of [[arrows[0], -1], [arrows[1], 1]]) {
       const copy = b.cloneNode(true);
-      copy.addEventListener("click", () => show(at + step));
+      copy.addEventListener("click", () => show(now + step));
       box.append(copy);
     }
-    box.addEventListener("keydown", (e) => { if (slides.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) show(at + (e.key === "ArrowLeft" ? -1 : 1)); });
+    box.addEventListener("keydown", (e) => { if (slides.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) show(now + (e.key === "ArrowLeft" ? -1 : 1)); });
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".rf-shut")) box.close(); });
-    box.addEventListener("close", () => { track.scrollTo({ left: left(slides[at]), behavior: "instant" }); });
-    page.append(box);
+    box.addEventListener("close", () => { track.scrollTo({ left: left(slides[now]), behavior: "instant" }); });
     const open = () => { show(at); box.showModal(); };
     lens.hidden = false;
     lens.addEventListener("click", open);
     track.addEventListener("click", open);
-  }
+  } else box.remove();
   track.addEventListener("scroll", follow, { passive: true });
   follow(); // the browser may have kept the place, or the address names a picture
 }
@@ -121,6 +124,8 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
   };
   photos(page);
   bar(page);
+  // the promise cards lead to an answer, so it opens
+  page.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#rf-"]'), d = a && page.querySelector(`details${a.getAttribute("href")}`); if (d) d.open = true; });
   onLang(words);
   words();
   page.addEventListener("submit", async (e) => {

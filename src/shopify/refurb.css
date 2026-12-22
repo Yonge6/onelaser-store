@@ -128,7 +128,7 @@
 .rf-specs dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding: 10px 0; }
 .rf-specs dt, .rf-specs dd { min-width: 0; hyphens: auto; overflow-wrap: anywhere; } /* one German word is wider than its column */
 .rf-specs dt { color: var(--muted); } .rf-specs dd { margin: 0; font-weight: 500; }
-.rf-lead { margin-top: 32px; }
+.rf-lead { margin-top: 32px; } .rf .rf-lead .fx-quote:hover { color: #fff; }
 .rf-bar { justify-content: center; height: auto; padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); }
 .rf-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1300px; } .rf-bar p { flex: 1; min-width: 0; }
 .rf-bar b { display: block; font-size: 20px; line-height: 28px; font-weight: 700; } .rf-bar span { display: block; font-size: 14px; line-height: 20px; color: var(--su-soft); }
