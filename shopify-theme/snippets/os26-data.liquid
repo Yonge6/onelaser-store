@@ -54,6 +54,13 @@
 {%- if request.page_type == 'product' and product.type == 'Refurbished machine' and template.suffix != 'os26-refurb' -%}
 <style>#MainContent{visibility:hidden}</style><script>location.replace({{ product.url | append: '?view=os26-refurb' | json }})</script>
 {%- endif -%}
+{%- comment -%} A machine that is not for sale yet (COMING_SOON in src/data/site.js) opened with a template that is not a machine page's
+  (?view=…) goes to its own page; whatever the template or an app draws, no form that puts it in the cart shows. {%- endcomment -%}
+{%- if request.page_type == 'product' -%}{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}{%- if os26_soon contains 'soon' -%}
+<style>form[action*="/cart/add"], .shopify-payment-button { display: none !important; }</style>
+{%- assign os26_other = ',os26,os26-accessory,os26-material,os26-refurb,' -%}{%- assign os26_suffix = template.suffix | default: 'none' | prepend: ',' | append: ',' -%}
+{%- if os26_other contains os26_suffix -%}<script>if (/[?&]view=/.test(location.search)) location.replace({{ product.url | json }})</script>{%- endif -%}
+{%- endif -%}{%- endif -%}
 {%- comment -%} The same for their list: the general listing page has one-tap Add buttons and says nothing about final sale {%- endcomment -%}
 {%- if request.page_type == 'collection' and collection.handle == 'refurbished' and template.suffix != 'os26-refurb' -%}
 <style>#MainContent{visibility:hidden}</style><script>location.replace({{ collection.url | append: '?view=os26-refurb' | json }})</script>

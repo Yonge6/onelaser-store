@@ -11,7 +11,7 @@ const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, comp
 /* Inside the Shopify theme (SHOP) prices and stock come from the store itself, sale or not. */
 /* A machine the bundled catalog does not hold yet (COMPARE_EXTRA) comes with the store's long title and nothing else: it gets its short
    name, who it is for, and its spec table (the assistant's "Key specs"). */
-const known = (p) => (COMPARE_EXTRA[p.handle] ? { ...p, ...COMPARE_EXTRA[p.handle], specs: SPECS[p.handle] || {} } : p);
+export const known = (p) => (COMPARE_EXTRA[p.handle] ? { ...p, ...COMPARE_EXTRA[p.handle], specs: SPECS[p.handle] || {} } : p);
 export const products = SHOP ? mergeLive(catalog.products).map(known) : saleOn ? catalog.products : catalog.products.map((p) => {
   const variants = p.variants.map(regular);
   const prices = variants.map((v) => v.price);

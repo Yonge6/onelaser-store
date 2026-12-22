@@ -1,4 +1,4 @@
-import { CODE, figure, getLang, onLang, UNIT } from "../i18n.js";
+import { CODE, ISO, figure, getLang, onLang, UNIT } from "../i18n.js";
 import { loadPageDict } from "./lang.js";
 
 /* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
@@ -61,7 +61,7 @@ const attrs = new WeakMap(); // element → { [attr]: { orig, shown } }
 let dict = null;
 
 /** The translation of one piece of text, or null when the list does not have it. Spaces around it are kept. */
-export function translate(text, words) {
+export function translate(text, words, beside = ["", ""]) {
   const core = text.replace(/\s+/g, " ").trim();
   if (!core || !words) return null;
   const nums = [];
@@ -70,13 +70,19 @@ export function translate(text, words) {
   if (!hit) return null;
   const lead = text.match(/^\s*/)[0];
   const trail = text.match(/\s*$/)[0];
-  return lead + figure(hit.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? "")) + trail;
+  return own(lead + hit.replace(/\{(\d+)\}/g, (_, i) => nums[i] ?? "") + trail, ...beside);
 }
 
 /* A value the list does not have ("1,200 mm/s", "2,000 DPI"; or "1,200" with its "mm/s" in the next element) still gets the
    language's figures. A lone number without a unit is left alone: it may be a price whose $ stands in another element. */
-const WITH_UNIT = new RegExp(`\\d\\s*${UNIT}`), UNIT_NEXT = new RegExp(`^\\s*${UNIT}`), PRICED = new RegExp(`(?:\\p{Sc}|\\b${CODE}|\\b[A-Z]{3}(?=\\u00a0))\\s*$`, "u");
-export const spec = (text, before = "", after = "") => (WITH_UNIT.test(text) || (/^[\s\d.,–-]+$/.test(text) && UNIT_NEXT.test(after) && !PRICED.test(before)) ? figure(text) : text);
+const WITH_UNIT = new RegExp(`\\d\\s*${UNIT}`), UNIT_NEXT = new RegExp(`^\\s*${UNIT}`), PRICED = new RegExp(`(?:\\p{Sc}|\\b${CODE}|\\b${ISO}(?=\\u00a0))\\s*$`, "u"), PRICE_NEXT = new RegExp(`^\\s?(?:\\p{Sc}|${CODE}(?![A-Za-z]))`, "u");
+/* The $ of a price may stand in the element before or after ("$" + "1,200 for 600 mm/s"): it is put beside the figure while the
+   figures are written, so that one is left as the store wrote it and the others are not. */
+const own = (text, before, after) => {
+  const a = PRICED.test(before) && /^\s*\d/.test(text) ? "$" : "", b = PRICE_NEXT.test(after) && /\d\s?$/.test(text) ? "$" : "";
+  return figure(a + text + b).slice(a.length, b ? -1 : undefined);
+};
+export const spec = (text, before = "", after = "") => (WITH_UNIT.test(text) || (/^[\s\d.,–-]+$/.test(text) && UNIT_NEXT.test(after) && !PRICED.test(before)) ? own(text, before, after) : text);
 /** What stands right before and right after a piece of text, inside the element around its own. */
 const beside = (node) => {
   const box = node.parentElement.parentElement || node.parentElement, r = document.createRange();
@@ -89,7 +95,8 @@ function swapText(node) {
   if (!node.parentElement || node.parentElement.closest(SKIP)) return;
   const was = texts.get(node);
   const orig = was && node.nodeValue === was.shown ? was.orig : node.nodeValue; // the page may have written new text since
-  const next = (dict && translate(orig, dict)) || (/\d,\d{3}/.test(orig) ? spec(orig, ...beside(node)) : orig);
+  const near = /\d,\d{3}/.test(orig) ? beside(node) : undefined;
+  const next = (dict && translate(orig, dict, near)) || (near ? spec(orig, ...near) : orig);
   texts.set(node, { orig, shown: next });
   // a heading keeps its English words, so a card that opens at "Supercharged GT5" still finds it (src/shopify/pdp.js)
   const el = node.parentElement;

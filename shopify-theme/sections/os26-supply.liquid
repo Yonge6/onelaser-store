@@ -11,6 +11,7 @@
 {%- assign op_faq = product.metafields.store_seo.product_faqs.value -%}
 {%- comment -%} Products booked through the booking app (Appointo): one "Schedule Your Time" button, as on the live page.
   Same list as ACCESSORIES[handle].booked in src/data/supplies.js (scripts/check-booking-popup.mjs). {%- endcomment -%}
+{%- capture op_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}{%- assign op_soon = op_soon | strip -%}
 {%- assign op_booked = false -%}
 {%- if product.handle == 'engineer-1-on-1-training-support' -%}{%- assign op_booked = true -%}{%- endif -%}
 <script>
@@ -40,6 +41,8 @@
       {%- comment -%} The booking app turns this into its own button; data-os26-keep: the page script moves it into the new
         page as it is (src/pages/Supply.jsx, BookButton). {%- endcomment -%}
       <div class="su-add su-book" data-os26-keep="booking-btn"><div class="appointo-custom-btn buy-now" data-appointo-product-handle="{{ product.handle }}">Schedule Your Time</div></div>
+    {%- elsif op_soon != blank -%}
+      <div class="su-form"><button type="button" class="buy" disabled>Coming soon</button></div>
     {%- else -%}
     {%- form 'product', product, class: 'su-form' -%}
       {%- comment -%} Without scripts the price above cannot follow the choice, so it steps aside: every choice names its own. {%- endcomment -%}
