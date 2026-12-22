@@ -1,4 +1,4 @@
-// The 360° view (src/shopify/spin.js): every machine that has it has all 79 pictures of its own, every word on it exists
+// The 360° view (src/shopify/spin.js): every machine that has it has all its own pictures (36, or 79 when its lid opens too), every word on it exists
 // in all five languages, and its phone tab is as high as the theme's Image and Video tabs (32px; a higher one pushed the
 // other two out of line, 12-22). Fix: render the missing picture into src/shopify/spin/<set>/, add the word to WORDS, or
 // give .os26-spin-tab its height back.
@@ -9,11 +9,17 @@ const js = readFileSync("src/shopify/spin.js", "utf8");
 const css = readFileSync("src/shopify/spin.css", "utf8");
 const liquid = readFileSync("shopify-theme/snippets/os26-spin.liquid", "utf8");
 const two = (n) => String(n).padStart(2, "0");
-const want = [...Array(36).keys()].flatMap((i) => [`c${two(i)}`, `o${two(i)}`]).concat([1, 2, 3, 4, 5, 6, 7].map((k) => `m${k}`));
-const sets = [...liquid.matchAll(/'os26-spin-([\w-]+)-c00\.webp'/g)].map((m) => m[1]);
+const all = [...Array(36).keys()].map(two), shut = all.map((i) => `c${i}`);
+const open = all.map((i) => `o${i}`).concat([1, 2, 3, 4, 5, 6, 7].map((k) => `m${k}`));
+const machines = [...liquid.matchAll(/'os26-spin-([\w-]+)-c00\.webp'\n +assign spin_name = '[^']+'(\n +assign spin_opens = true)?/g)].map((m) => [m[1], !!m[2]]);
+const sets = machines.map(([s]) => s);
 if (!sets.length) bad.push("os26-spin.liquid names no machine");
 if (new Set(sets).size !== sets.length) bad.push("os26-spin.liquid: two machines share one set of pictures; each shows its own model");
-for (const s of sets) for (const k of want) if (!existsSync(`src/shopify/spin/${s}/${k}.webp`)) bad.push(`src/shopify/spin/${s}/${k}.webp is missing`);
+for (const [s, opens] of machines) {
+  for (const k of opens ? [...shut, ...open] : shut) if (!existsSync(`src/shopify/spin/${s}/${k}.webp`)) bad.push(`src/shopify/spin/${s}/${k}.webp is missing`);
+  if (!opens && existsSync(`src/shopify/spin/${s}/o00.webp`)) bad.push(`${s} has pictures of its open lid: give it spin_opens in os26-spin.liquid`);
+}
+if (!js.includes("lidB.hidden = !opens")) bad.push("spin.js start(): a machine without lid pictures must not show the lid button");
 for (const s of readdirSync("src/shopify/spin")) if (!sets.includes(s)) bad.push(`src/shopify/spin/${s} belongs to no machine in os26-spin.liquid`);
 const words = new Function(`return ${js.match(/const WORDS = (\{[\s\S]*?\n {2}\});/)[1]}`)();
 const said = new Set([...js.matchAll(/\b(?:t|say)\("([^"]+)"\)/g)].map((m) => m[1]).concat("Drag to turn", "Open the lid", "Close the lid", "Try again"));
@@ -26,4 +32,4 @@ if (!js.includes("const deg = k.slice(1) * 10")) bad.push("spin.js draw(): the a
 if (!js.includes("vel = 0; drag = null;\n    box.hidden = true")) bad.push("spin.js close(): drop the drag before hiding, or the angle becomes NaN when the pointer moves on");
 if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call handOver() before the lid button is hidden or disabled, or the keyboard is lost");
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
-console.log(`360° view: ${sets.length} machine(s), ${want.length} pictures each, 5 languages`);
+console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with the lid opening, 5 languages`);

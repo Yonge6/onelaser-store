@@ -1,21 +1,47 @@
 {% doc %}
   The 360° view in a machine page's picture area. Only machines whose own turning pictures are in the theme
   (assets/os26-spin-<set>-c00.webp …) have it; a machine never shows another model's. New machine: add its pictures to
-  src/shopify/spin/<set>/ and its line here. The pictures share c00's version in
+  src/shopify/spin/<set>/ (c00-c35; with the lid opening also m1-m7, o00-o35 and spin_opens) and its line here. The pictures share c00's version in
   their addresses: when one is replaced, upload the whole set, c00 too. Script and look: src/shopify/spin.js, spin.css.
 
   @param {product} product - The machine
 {% enddoc %}
 {%- liquid
   assign spin_first = ''
+  assign spin_opens = false
   case product.handle
     when 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
       assign spin_first = 'os26-spin-xrf-gen2-c00.webp'
       assign spin_name = 'XRF Gen2'
+      assign spin_opens = true
+    when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine'
+      assign spin_first = 'os26-spin-hydra-7-gen2-c00.webp'
+      assign spin_name = 'Hydra 7 Gen2'
+    when 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine'
+      assign spin_first = 'os26-spin-hydra-9-gen2-c00.webp'
+      assign spin_name = 'Hydra 9 Gen2'
+    when 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine'
+      assign spin_first = 'os26-spin-hydra-13-gen2-c00.webp'
+      assign spin_name = 'Hydra 13 Gen2'
+    when 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine'
+      assign spin_first = 'os26-spin-hydra-16-gen2-c00.webp'
+      assign spin_name = 'Hydra 16 Gen2'
+    when 'vertigo-vertical-laser-engraver'
+      assign spin_first = 'os26-spin-vertigo-c00.webp'
+      assign spin_name = 'VertiGo'
+    when 'cobra-8-90w-co2-laser-engraver-cutter'
+      assign spin_first = 'os26-spin-cobra-8-c00.webp'
+      assign spin_name = 'Cobra 8'
+    when 'cobra-10-100w-co2-laser-engraver-cutter'
+      assign spin_first = 'os26-spin-cobra-10-c00.webp'
+      assign spin_name = 'Cobra 10'
+    when 'cobra-14-130w-co2-laser-engraver-cutter'
+      assign spin_first = 'os26-spin-cobra-14-c00.webp'
+      assign spin_name = 'Cobra 14'
   endcase
 -%}
 {%- if spin_first != '' -%}
   {{ 'os26-spin.css' | asset_url | stylesheet_tag }}
-  <script type="application/json" id="os26-spin-data">{"first":{{ spin_first | asset_url | json }},"name":{{ spin_name | json }}}</script>
+  <script type="application/json" id="os26-spin-data">{"first":{{ spin_first | asset_url | json }},"name":{{ spin_name | json }},"opens":{{ spin_opens }}}</script>
   <script src="{{ 'os26-spin.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}

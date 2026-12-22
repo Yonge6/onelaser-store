@@ -3,14 +3,15 @@
    beside "Image / Video" on phones. A machine without a video has no such row: there a button lies on the big picture.
    Nothing but the capsule's small picture is fetched before that tap. Drag, swipe or the arrow keys turn the machine; "Open the lid" plays the lid and
    turns the open machine. A small picture, the Image or Video tab, or ×, closes it.
-   The pictures: c00-c35 lid closed, m1-m7 the lid going up at 30°, o00-o35 lid open; one every 10°. */
+   The pictures: c00-c35 lid closed, one every 10°; a machine that opens (XRF Gen2) also has m1-m7, the lid going up
+   at 30°, and o00-o35 lid open. The others have no lid button. */
 (() => {
   const data = document.getElementById("os26-spin-data");
   const gallery = document.querySelector("media-gallery");
   const viewer = gallery?.querySelector("slider-component[id^='GalleryViewer']");
   const list = viewer?.querySelector(".product__media-list");
   if (!data || !list) return;
-  const { first, name } = JSON.parse(data.textContent);
+  const { first, name, opens } = JSON.parse(data.textContent); // opens: this machine also has the pictures of its lid opening
   const url = (k) => first.replace("-c00.webp", `-${k}.webp`);
 
   // the page's language is on <html lang>; it changes when the visitor picks another one
@@ -143,7 +144,7 @@
     lidB.hidden = true; say("Loading…");
     get("c03").then(size);
     try { await load(round("c").slice(0, N / 3)); } catch { lidB.hidden = false; say(""); return; }
-    started = true; lidB.hidden = false; say("Drag to turn"); size();
+    started = true; lidB.hidden = !opens; say("Drag to turn"); size();
     load(round("c").slice(N / 3)).then(draw, () => {});
     if (!box.hidden) tween(HERO + (calm ? 0 : N), 2600); // the first turn is a hint: a finger or a key takes over at once
   }
