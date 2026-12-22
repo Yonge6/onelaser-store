@@ -5518,7 +5518,9 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .mega-tiles.n6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .mega-tiles.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* prices on one line: they stand at the foot of the card, however many lines the words above take */
-.mega-tiles .mega-series-main strong { margin-top: auto; padding-top: 8px; }
+.mega-tiles .mega-series-main strong { margin-top: auto; padding-top: 8px; white-space: nowrap; }
+/* six cards beside a narrower "More" column on laptops: "Desde $34.99" needs 109px in a card */
+@media (max-width: 1400px) { .mega-tiles.n6 + .mega-more { width: 220px; margin-left: 20px; padding-left: 20px; } }
 /* Lasers: some cards have a row of models under the price, so the four cards share their rows instead */
 .mega-series:not(.mega-tiles) { grid-template-rows: repeat(4, auto) 1fr; row-gap: 0; }
 .mega-series:not(.mega-tiles) article { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
