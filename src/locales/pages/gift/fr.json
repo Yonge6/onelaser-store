@@ -106,5 +106,12 @@
  "Total of payments": "Montant total des paiements",
  "{0} months": "{0} mois",
  "Interest": "Intérêts",
- ".": "."
+ ".": ".",
+ "Save {0}": "Économisez {0}",
+ "Buy it now": "Acheter maintenant",
+ "More payment options": "Plus d'options de paiement",
+ "RF Recharge Voucher ({0} value)": "Bon de recharge RF (valeur {0})",
+ "Complimentary RF tube recharge service, a {0} value, included free with every Hydra {1} Dual and Hydra {2} Dual purchased during the OneLaser {3} Christmas & Year-End sale. It keeps your {4}W RF tube at full power for long-term production. Our support team will contact you to schedule the recharge.": "Service de recharge du tube RF, d'une valeur de {0}, offert avec chaque Hydra {1} Dual et Hydra {2} Dual achetée pendant l'offre de Noël et de fin d'année {3} de OneLaser. Il garde votre tube RF de {4}W à pleine puissance pour produire longtemps. Notre équipe vous contactera pour planifier la recharge.",
+ "Book a Free OneLaser Sales Consultation Call": "Réservez un appel conseil gratuit avec OneLaser",
+ "Schedule Your Time": "Choisissez votre créneau"
 }

@@ -106,5 +106,12 @@
  "Total of payments": "付款总额",
  "{0} months": "{0} 个月",
  "Interest": "利息",
- ".": "。"
+ ".": "。",
+ "Save {0}": "立省 {0}",
+ "Buy it now": "立即购买",
+ "More payment options": "更多付款方式",
+ "RF Recharge Voucher ({0} value)": "射频管充气券（价值 {0}）",
+ "Complimentary RF tube recharge service, a {0} value, included free with every Hydra {1} Dual and Hydra {2} Dual purchased during the OneLaser {3} Christmas & Year-End sale. It keeps your {4}W RF tube at full power for long-term production. Our support team will contact you to schedule the recharge.": "在 OneLaser {3} 圣诞年终特惠期间购买 Hydra {1} Dual 或 Hydra {2} Dual，免费赠送一次射频管充气服务（价值 {0}）。让您的 {4}W 射频管长期生产仍保持满功率。我们的支持团队会联系您安排时间。",
+ "Book a Free OneLaser Sales Consultation Call": "预约 OneLaser 免费咨询通话",
+ "Schedule Your Time": "预约时间"
 }

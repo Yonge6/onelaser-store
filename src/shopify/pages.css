@@ -393,13 +393,6 @@
 #MainContent .rich-text :is(h1, h2) * { font: inherit !important; }
 #MainContent .rich-text { padding: 48px 0 0; }
 
-/* ---------- the few products without a page of the new design (the free call, vouchers); gift cards have the machine pages' buy area (pdp.css) ---------- */
-#MainContent .product .product__title :is(h1, h2) { margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; color: var(--ink); }
-#MainContent .product .product__description, #MainContent .product .product__description p { font-size: 16px; line-height: 24px; color: var(--muted); }
-#MainContent .product :is(.product-form__submit, .shopify-payment-button__button, .appointo-btn) { min-height: 54px; border: 0; border-radius: 999px; background: var(--red); font-size: 16px; line-height: 24px; font-weight: 600; color: #fff; box-shadow: none; }
-#MainContent .product :is(.product-form__submit, .shopify-payment-button__button)::before, #MainContent .product :is(.product-form__submit, .shopify-payment-button__button)::after { display: none; }
-#MainContent .product :is(.product-form__submit, .shopify-payment-button__button):hover { background: #c9290b; }
-
 @media (max-width: 1180px) {
   #MainContent { --w: 40px; }
   #MainContent .multicolumn .multicolumn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
