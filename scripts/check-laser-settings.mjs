@@ -84,7 +84,7 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
   const fam = page.familiesOf(m.id, laserId), series = m.id.startsWith("x") ? "X Series" : "Hydra Series";
   const wrong = (p) => p.kind === "accessory" && !fam.every((f) => page.fits[p.handle]?.includes(f));
   const where = `${m.name} ${laserId}`, gear = page.gearFor(products, m.id, laserId);
-  if (gear.length < 4) fails.push(`${where}: only ${gear.length} accessories on the shelf`);
+  if (gear.length < (m.id === "vertigo" ? 3 : 4)) fails.push(`${where}: only ${gear.length} accessories on the shelf`);
   /* Only versions made for this machine, and nothing over the laser's rating (gpt-review 12-22). */
   const bad = (p) => p.variants.some((v) => !v.available || (series === "X Series" && /hydra/i.test(v.title) && !/X Series/.test(v.title)) || (series !== "X Series" && /X Series/.test(v.title) && !/hydra/i.test(v.title))) || (laserId === "150w" && p.handle === "2-inch-focal-lens-laser-engraver");
   /* From the card to the cart: its address opens on a version for this machine, and when one version is left the card is that one (name, picture, price). */
@@ -124,6 +124,12 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
   }
 }
 if (/\$\d/.test(readFileSync("src/data/settingsShop.js", "utf8"))) fails.push("src/data/settingsShop.js holds a price: prices come from the store's data");
+/* The gate itself, also for things no list asks for yet (gpt-review 12-22). */
+const TUBE = "co2-glass-laser-tube", tubes = (m, l) => (page.goods(products, TUBE, m, l)?.variants || []).map((v) => v.title.split(" ")[0]).join();
+for (const [m, l, want] of [["hydra-9", "100w", "C100"], ["hydra-13", "130w", "C130"], ["hydra-16", "150w", "C150"], ["hydra-9", "38w", ""], ["hydra-7", "80w", ""], ["hydra-9", "70w", ""], ["cobra-10", "100w", ""]]) if (tubes(m, l) !== want) fails.push(`goods: spare tube for ${m} ${l} is "${tubes(m, l)}", should be "${want}"`);
+if (!page.goods(products, "hydra-focal-lens-tube", "hydra-7", "80w")) fails.push("goods: Hydra 7 with the 80W tube is a Gen1, its focal lens tube must be offered");
+if (page.goods(products, "hydra-focal-lens-tube", "hydra-7", "70w")) fails.push("goods: Hydra 7 Gen2 must not get the Gen1 focal lens tube");
+for (const mat of ["Glass", "Acrylic", "Plywood"]) for (const { product } of page.jobShop(products, { machineId: "vertigo", laserId: "vertigo-38w", material: mat })) if (product.kind === "material" && product.category !== "leatherette") fails.push(`VertiGo / ${mat}: offers ${product.handle}, a flat sheet`);
 let drawn = "";
 // the page is drawn in two halves (snippets/os26-pre-settings-1 and -2, rendered in that order by os26-pre-settings)
 try {

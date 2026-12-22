@@ -14,11 +14,16 @@ export const SOLD = { Acrylic: "acrylic", Leatherette: "leatherette" };
 /* Cups, mugs and glasses turn on a rotary. */
 const ROUND = new Set(["Powder-Coated Tumblers", "Powdercoated Tumblers", "Ceramic", "Glass"]);
 
-/** The families of MACHINE_FITS (site.js) a picked machine and laser can be: a Hydra with a 70W RF is a Gen2 Pro, any other Hydra a Gen2 Hybrid or a Gen1. */
-export const familiesOf = (machineId, laserId) => (/^x/.test(machineId) ? ["x"] : machineId === "vertigo" ? ["vertigo"] : /^cobra/.test(machineId) ? ["cobra"] : laserId === "70w" ? ["hg2rf"] : ["hg2hy", "hg1"]);
+/** The families of MACHINE_FITS (site.js) a picked machine and laser can be: a Hydra with a 70W RF is a Gen2 Pro, Hydra 7 with 38W or 80W a Gen1 (its Gen2 is 70W only), any other a Gen2 Hybrid or a Gen1. */
+export const familiesOf = (machineId, laserId) => (/^x/.test(machineId) ? ["x"] : machineId === "vertigo" ? ["vertigo"] : /^cobra/.test(machineId) ? ["cobra"] : laserId === "70w" ? ["hg2rf"] : machineId === "hydra-7" ? ["hg1"] : ["hg2hy", "hg1"]);
 const goesOn = (handle, families) => families.every((f) => fits[handle]?.includes(f));
 /* Lasers a product is not rated for: the lens's page says "Recommended Power Rating: <150W". */
 const NOT_RATED = { [LENS]: ["150w"] };
+
+/* Spare glass tubes are made for one size of Hydra each: "C100 (For Hydra 9 Gen1/2 …)". Any other machine or laser gets none. */
+const TUBE = "co2-glass-laser-tube", TUBE_FOR = { "hydra-9 100w": "C100", "hydra-13 130w": "C130", "hydra-16 150w": "C150" };
+/* VertiGo turns round pieces: only the leatherettes, which wrap around a cup (as DRAWER_MATERIALS in site.js). */
+const sheetFits = (product, machineId) => machineId !== "vertigo" || product.category === "leatherette";
 
 /* A version that is less than the product's name and first picture say: how its card calls and shows it. */
 const PART_OF = { "Reflective Mirror (For Hydra & X Series)": { name: "Reflective Mirror", picture: /hand-held/ } }; // without the mounting bracket
@@ -33,8 +38,9 @@ export const filterFor = (machineId) => (/^(x|vertigo)/.test(machineId) ? "filtr
 export function goods(products, handle, machineId, laserId) {
   const product = products.find((p) => p.handle === handle && p.available), families = familiesOf(machineId, laserId);
   if (!product || NOT_RATED[handle]?.includes(laserId)) return null;
-  if (product.kind !== "material" && !goesOn(handle, families)) return null;
-  const variants = product.variants.filter((v) => v.available && families.every((f) => !VERSION_FOR[handle]?.[f] || VERSION_FOR[handle][f].includes(v.title)));
+  if (product.kind === "material" ? !sheetFits(product, machineId) : !goesOn(handle, families)) return null;
+  const tube = handle === TUBE ? `${TUBE_FOR[`${machineId} ${laserId}`]} ` : "";
+  const variants = product.variants.filter((v) => v.available && v.title.startsWith(tube) && families.every((f) => !VERSION_FOR[handle]?.[f] || VERSION_FOR[handle][f].includes(v.title)));
   if (!variants.length) return null;
   const cheapest = lowestOption(variants), cut = variants.length < product.variants.length;
   const less = cut && variants.length === 1 ? PART_OF[variants[0].title] : null;
@@ -70,7 +76,7 @@ export function jobShop(products, { machineId, laserId, material, rows = [] }) {
 
 /* The conveyor feeder is not here: it works only on the riser base, as the cart drawer minds too. */
 export function gearFor(products, machineId, laserId) {
-  const list = machineId === "vertigo" ? [filterFor(machineId), "lightburn-software-pro-license-key", "filtrabox-compact-x", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, filterFor(machineId), LENS,
+  const list = machineId === "vertigo" ? [filterFor(machineId), "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, filterFor(machineId), LENS,
     ...(laserId !== "38w" && laserId !== "70w" ? ["onelaser-industrial-chiller-for-hydra-laser-engraver"] : []),
     ...(machineId === "xrf" ? ["onelaser-x-series-riser-base"] : []),
     "lightburn-software-pro-license-key", "air-assist-for-laser-engraver-cutter", "mirror-mounting-bracket-replacement-kit",
@@ -78,5 +84,5 @@ export function gearFor(products, machineId, laserId) {
   return list.map((h) => goods(products, h, machineId, laserId)).filter(Boolean).slice(0, 8);
 }
 
-/** The sheets the store sells; for VertiGo, which turns round pieces, only the leatherettes that wrap around a cup (as DRAWER_MATERIALS in site.js). */
-export const sheetsFor = (products, machineId) => products.filter((p) => p.kind === "material" && p.available && (machineId !== "vertigo" || p.category === "leatherette"));
+/** The sheets the store sells for this machine. */
+export const sheetsFor = (products, machineId) => products.filter((p) => p.kind === "material" && p.available && sheetFits(p, machineId));

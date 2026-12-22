@@ -46,7 +46,7 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
   engine.registerFilter("money", (x) => `$${x / 100}`); for (const x of ["image_url", "image_tag"]) engine.registerFilter(x, () => "");
   const src = readFileSync("shopify-theme/snippets/os26-cart-pairs.liquid", "utf8").replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
   const sheets = Object.keys(MATERIALS), all = (out = []) => Object.fromEntries(products.filter((p) => p.kind !== "machine" && !out.includes(p.handle)).map((p) => { const vs = p.variants.map((v, i) => ({ id: `${p.handle}#${i}`, title: v.title, available: i > 0 || p.variants.length < 2, price: 100 })); return [p.handle, { id: p.handle, handle: p.handle, title: p.title, url: `/products/${p.handle}`, available: true, has_only_default_variant: vs.length < 2, variants: vs, selected_or_first_available_variant: vs.find((v) => v.available) }]; }));
-  const drawn = async (items, out) => { const html = await engine.parseAndRender(src, { all_products: all(out), cart: { items: items.map(([handle, type]) => ({ product: { handle, type } })) } });
+  const drawn = async (items, out) => { const html = await engine.parseAndRender(src, { all_products: all(out), cart: { items: items.map(([handle, type, now]) => ({ product: { handle, type, metafields: { refurb: { new_handle: { value: now } } } } })) } });
     return [...html.matchAll(/<li class="([^"]*)">([^]*?)<\/li>/g)].map(([, cls, body]) => ({ sheet: /os26-cd-sheet/.test(cls), more: /os26-cd-more/.test(cls), handle: /products\/([\w-]+)/.exec(body)[1], id: /data-os26-pair="([^"]*)"/.exec(body)?.[1], color: /os26-cd-pair-opt"><span>([^<]*)/.exec(body)?.[1] })); };
   const machines = [...products.filter((p) => p.kind === "machine").map((p) => p.handle), ...Object.keys(DRAWER_MACHINES), "a-new-machine", "a-refurbished-one"];
   for (const h of machines) {
@@ -54,6 +54,11 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
     if (got.length !== 3 || got.filter((x) => !x.more).length !== 2) bad.push(`os26-cart-pairs with ${h}: ${got.length} materials, ${got.filter((x) => !x.more).length} of them in the drawer; 3 and 2 expected (DRAWER_MATERIALS in src/data/site.js)`);
     if (/vertigo/.test(h) && got.some((x) => !/leatherette/.test(x.handle))) bad.push(`os26-cart-pairs with ${h}: a flat acrylic sheet is no use on a machine for round pieces`);
     for (const x of got) { const v = all()[x.handle].variants.find((y) => y.id === x.id); if (!v?.available || v.title.replace(/"/g, "&#34;") !== x.color) bad.push(`os26-cart-pairs with ${h}: ${x.handle} names "${x.color}" but adds "${v?.title}"`); }
+  }
+  /* refurbished: sheets for the machine it is; one that does not say gets only what every machine can work with */
+  for (const [handle, now, flat] of [["refurbished-a1", "vertigo-vertical-laser-engraver", false], ["refurbished-vertigo-a2", "", false], ["refurbished-a3", "", false], ["refurbished-a4", "onelaser-xrf-desktop-laser-machine", true]]) {
+    const got = (await drawn([[handle, "Refurbished machine", now]])).filter((x) => x.sheet);
+    if (got.length !== 3 || got.some((x) => !/leatherette/.test(x.handle)) !== flat) bad.push(`os26-cart-pairs with ${handle} (new_handle "${now}"): ${got.map((x) => x.handle.slice(0, 40))}; acrylic ${flat ? "must" : "must not"} be among them`);
   }
   const M = machines[0], first = (await drawn([[M, "Laser"]])).find((x) => x.sheet).handle;
   if ((await drawn([[M, "Laser"], [first, ""]])).some((x) => x.handle === first)) bad.push("os26-cart-pairs: a material already in the cart is offered again");

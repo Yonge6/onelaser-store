@@ -59,6 +59,8 @@ export function cartSnippets(drawer, machines) {
     return !by.length ? [] : `        when '${h}'\n${by.map(([fam, v]) => `          if os26_fams contains ',${fam},'\n            assign os26_names = os26_names | append: '|${v.replace(/'/g, "’")}'\n          endif`).join("\n")}`;
   }).join("\n");
 
+  /* A machine not named in `when`: VertiGo turns round pieces, a flat sheet of acrylic is no use on it. A refurbished one says
+     which new machine it is (metafield refurb.new_handle); while it does not, it gets what every machine can work with. */
   const pairs = `{%- liquid
   assign os26_fams = ','
   assign os26_want = ''
@@ -71,7 +73,15 @@ ${when}
     else
       if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',${common.join(",")}'
-        assign os26_mats = os26_mats | append: ',${materials.all.join(",")}'
+        assign os26_kind = item.product.handle
+        if item.product.type == 'Refurbished machine'
+          assign os26_kind = item.product.metafields.refurb.new_handle.value | default: 'vertigo' | append: ' ' | append: item.product.handle
+        endif
+        if os26_kind contains 'vertigo'
+          assign os26_mats = os26_mats | append: ',${materials.vertigo.join(",")}'
+        else
+          assign os26_mats = os26_mats | append: ',${materials.all.join(",")}'
+        endif
       endif
     endcase
   endfor
