@@ -37,7 +37,7 @@
 
 上线前预览：`/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube?preview_theme_id=194680389666`。Gen2 商品 2026-12-11 起是"不公开列出"（Unlisted）：搜索、分类、站点地图里没有，网页带 noindex，但知道地址的人能打开。
 
-**2026-12-22 起草稿里不能买，按钮写 Coming soon（用户要求）。** 决定开售时先做：从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，重新生成并上传草稿。开售之前，下面两步都不做。2026-12-22 用户同意后，后台也设成了不能购买（正式网站显示 Sold out）。**开售时先在后台恢复：** 38W 和 70W 都改回"缺货时继续销售"；ONELASER HQ USA 仓把 38W 的 1 台从"安全库存"移回"可售"。不恢复的话，去掉 `COMING_SOON` 后页面会显示售罄。
+**2026-12-22 起草稿里不能买，按钮写 Coming soon（用户要求）。** 决定开售时先做：从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，重新生成并上传草稿。开售之前，下面两步都不做。2026-12-22 用户同意后，后台也设成了不能购买（正式网站显示 Sold out）。**开售时先在后台恢复：** 38W 和 70W 都改回"缺货时继续销售"；ONELASER HQ USA 仓把 38W 的 1 台从"安全库存"移回"可售"。不恢复的话，去掉 `COMING_SOON` 后页面会显示售罄。 **新版已经是正式主题之后再开售：** 只更新草稿不够，重新生成的文件要上传到当时的正式主题（动正式主题要用户同意），再在正式网站上把 38W 和 70W 各加一次购物车，都能加进去才算开售。
 
 1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）状态从"不公开列出"改成"上架"（Active），并加进 X 系列和激光机分类；模板保持 `product.demo-host-detail`。
 2. 打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格；点购买区的 "See real power" 要跳到计算器，38W 显示 33.4–34.2 W 和 47.3–56.4 W。
@@ -53,6 +53,7 @@
 
 ## 回退
 
+- XRF Gen2 要重新停售：把它放回 `COMING_SOON` 并上传，商品改回"不公开列出"、移出 X 系列和激光机分类，38W 和 70W 改成"缺货时停止销售"，38W 可售的库存移到"安全库存"。
 - 首页：把 `index.legacy.json` 的内容写回 `index.json`。
 - 分类页：把模板改回第 6 步记下的原值。
 - 单独的页面：**换回旧主题不会自动换回页面模板**，要按"页面模板对照表"逐个改回原模板。改完打开 /pages/onelaser-loan-form，确认贷款申请表单显示出来、能填；再打开 /pages/financing 和 /pages/contact-us 各看一眼。

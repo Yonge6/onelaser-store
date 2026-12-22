@@ -30,16 +30,17 @@ try {
 
 /* The assistant, in the store: the machine comes from the store's own data (mergeLive), two powers at two prices, with a crossed-out
    price, so nothing here is kinder than the real page (gpt-review 12-22: a lease was offered, "70W" got the 38W price, 1-year warranty). */
-const bundled = await build({ stdin: { contents: 'export { normalize, reply } from "./src/components/Assistant.jsx"; export { quickAnswers } from "./src/components/answers.js"; export { byHandle } from "./src/lib.js"; export { COMING_SOON } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "error", define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" }, banner: { js: `import { createRequire } from "node:module"; const require = createRequire(${JSON.stringify(join(process.cwd(), "package.json"))});` } });
-{
+const bundled = await build({ stdin: { contents: 'export { normalize, reply } from "./src/components/Assistant.jsx"; export { quickAnswers } from "./src/components/answers.js"; export { byHandle } from "./src/lib.js"; import { createElement } from "react"; import { renderToStaticMarkup } from "react-dom/server"; import { CartProvider } from "./src/cart.jsx"; import * as S from "./src/pages/Supply.jsx"; export const supplyPage = (handle) => renderToStaticMarkup(createElement(CartProvider, null, createElement(S.default || S.Supply, { handle }))); export { COMING_SOON } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, write: false, format: "esm", platform: "node", jsx: "automatic", logLevel: "error", define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" }, banner: { js: `import { createRequire } from "node:module"; const require = createRequire(${JSON.stringify(join(process.cwd(), "package.json"))});` } });
+/* Twice: with the store refusing the order (as now) and with its stock opened again before COMING_SOON is emptied. */
+for (const open of [false, true]) {
   const GEN2 = "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", live = {};
   for (const p of JSON.parse(read("src/data/catalog.json")).products) live[p.handle] = { t: p.title, k: p.kind, a: true, v: p.variants.map((x) => [x.id, x.title || "Default Title", x.price * 100, (x.compareAt || 0) * 100, true]) };
-  live[GEN2] = { t: "OneLaser XRF Gen2 – 38W/70W RF Desktop Laser Engraver/Cutter", k: "machine", a: false, v: [["1", "38W", 599900, 699900, false], ["2", "70W", 799900, 899900, false]] };
+  live[GEN2] = { t: "OneLaser XRF Gen2 – 38W/70W RF Desktop Laser Engraver/Cutter", k: "machine", a: open, v: [["1", "38W", 599900, 699900, open], ["2", "70W", 799900, 899900, open]] };
   const store = { getItem: () => null, setItem() {}, removeItem() {} }, el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}, setAttribute() {}, append() {}, addEventListener() {} });
   globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {}, live }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
   for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
   globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
-  const { COMING_SOON, byHandle, normalize, quickAnswers, reply } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`);
+  const { COMING_SOON, byHandle, normalize, quickAnswers, reply, supplyPage } = await import(`data:text/javascript;base64,${Buffer.from(`${bundled.outputFiles[0].text}\n// ${open}`).toString("base64")}`);
   const gen2 = byHandle[GEN2], cobra = Object.values(byHandle).find((p) => p.kind === "machine" && /Cobra.*10/.test(p.name));
   if (COMING_SOON.includes(GEN2)) {
     const ask = (q, on = gen2) => { const a = reply(normalize(q), on) || {}; return [JSON.stringify(a), a]; };
@@ -55,6 +56,8 @@ const bundled = await build({ stdin: { contents: 'export { normalize, reply } fr
     for (const [q, has, not] of [["How much is the 70W?", "7,999", "5,999"], ["How much is the 38W?", "5,999", "7,999"], ["How much is it?", "5,999", "7,999"]]) { const text = JSON.stringify(ask(q)[1].text); if (!text.includes(has) || text.includes(not)) fails.push(`the assistant answers "${q}" with ${text}, expected $${has}`); }
     if (!/"specs":\[\[/.test(ask("Key specs")[0])) fails.push('the assistant has no "Key specs" for XRF Gen2');
     for (const on of [cobra, null]) { const [a, r] = ask("How much is the XRF Gen2?", on); if (!a.includes(NOT)) fails.push(`"How much is the XRF Gen2?" asked elsewhere: ${a.slice(0, 200)}`); if ((r.next || []).includes("Key specs")) fails.push('"Key specs" after an answer about XRF Gen2 on another page shows that page\'s machine'); }
+    const page = supplyPage(GEN2), words = page.replace(/<[^>]+>/g, " ");
+    if (!/<button[^>]*disabled=""[^>]*>Coming soon</.test(page) || /Sold Out|Add to Cart|Buy it now|\/mo for|Pay over time|financing/i.test(words)) fails.push(`Supply.jsx (?view=os26-accessory, stock ${open ? "open" : "closed"}): XRF Gen2 is for sale, sold out or on a payment plan there: ${words.replace(/\s+/g, " ").slice(0, 400)}`);
     const quick = JSON.stringify(quickAnswers(gen2));
     if (/monthly/i.test(quick)) fails.push("answers.js offers monthly payments for XRF Gen2");
     if (!/3 years on mechanical/.test(quick) || /1 year on mechanical/.test(quick)) fails.push(`answers.js gives XRF Gen2 another warranty than its page (3/2/1 years): ${quick.slice(0, 300)}`);

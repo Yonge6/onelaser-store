@@ -28,15 +28,14 @@
 <cart-items class="gradient color-{{ section.settings.color_scheme }} isolate{% if cart == empty %} is-empty{% else %} section-{{ section.id }}-padding{% endif %}">
   <div class="page-width">
     <div class="title-wrapper-with-link">
-      {%- comment -%} one h1 a page: with nothing in the cart it is the line below (12-22) {%- endcomment -%}
-      <{% if cart == empty %}p{% else %}h1{% endif %} class="title title--primary">{{ 'sections.cart.title' | t }}</{% if cart == empty %}p{% else %}h1{% endif %}>
+      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
 
     <div class="cart__warnings">
-      <{% if cart == empty %}h1{% else %}p{% endif %} class="cart__empty-text">{{ 'sections.cart.empty' | t }}</{% if cart == empty %}h1{% else %}p{% endif %}>
+      <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
       <a href="{{ routes.all_products_collection_url }}" class="button">
         {{ 'general.continue_shopping' | t }}
       </a>
