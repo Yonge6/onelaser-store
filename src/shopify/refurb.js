@@ -57,7 +57,9 @@ function photos(page) {
     row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
   });
   thumbs.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); track.scrollTo({ left: left(slides[i]), behavior: "smooth" }); }));
-  track.addEventListener("scroll", () => mark(slides.reduce((best, el, i) => (Math.abs(left(el) - track.scrollLeft) < Math.abs(left(slides[best]) - track.scrollLeft) ? i : best), 0)), { passive: true });
+  const follow = () => mark(slides.reduce((best, el, i) => (Math.abs(left(el) - track.scrollLeft) < Math.abs(left(slides[best]) - track.scrollLeft) ? i : best), 0));
+  track.addEventListener("scroll", follow, { passive: true });
+  follow(); // the browser may have kept the place, or the address names a picture
 }
 
 export function refurbPages(leave = (url) => window.location.assign(url)) {
@@ -84,6 +86,7 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
     button.classList.remove("busy");
     for (const b of others) b.disabled = false;
     button.disabled = result === "sold";
+    if (result === "sold") page.querySelector(".rf-tag")?.remove(); // "One available" is no longer true
     msg.dataset.t = SAY[result];
     msg.textContent = t(SAY[result]);
     msg.hidden = false;

@@ -9,7 +9,7 @@
 {% endcomment %}
 {%- assign rf_draft = false -%}
 {%- if theme.role != 'main' -%}{%- assign rf_draft = true -%}{%- endif -%}
-{%- assign rf_n = 0 -%}
+{%- assign rf_n = 0 -%}{%- assign rf_real = true -%}
 {%- capture rf_rows -%}
   {%- if collection.handle == 'refurbished' -%}
     {%- comment -%} the same 50 the menu link looks at (snippets/os26-data.liquid) {%- endcomment -%}
@@ -41,7 +41,7 @@
       </li>
     {%- endfor -%}
   {%- endif -%}
-  {%- if rf_n == 0 and rf_draft -%}
+  {%- if rf_n == 0 and rf_draft -%}{%- assign rf_real = false -%}
     {%- for block in section.blocks -%}
       {%- assign s = block.settings -%}
       {%- assign rf_n = rf_n | plus: 1 -%}
@@ -82,7 +82,7 @@
   {%- if rf_n > 0 -%}
     <h2 class="rf-h2" data-t="Available now">Available now</h2>
     <ul class="rf-list">{{ rf_rows }}</ul>
-    {%- render 'os26-refurb-more', days: rf_days -%}
+    {%- render 'os26-refurb-more', days: rf_days, real: rf_real -%}
   {%- else -%}
     <div class="rf-none">
       <h2 data-t="No refurbished machines right now">No refurbished machines right now</h2>

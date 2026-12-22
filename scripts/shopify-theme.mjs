@@ -8,8 +8,8 @@ import { pathToFileURL } from "node:url";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
 import { SISTERS } from "../src/data/supplies.js";
-import { ROW_GROUPS } from "../src/data/compare.js";
-import { REFURB_LIST_POINTS, REFURB_MODELS, REFURB_POINTS } from "../src/data/refurb.js";
+import { ROW_GROUPS, SPEC_WORDS } from "../src/data/compare.js";
+import { REFURB_LIST_POINTS, REFURB_MODELS, REFURB_POINTS, REFURB_WORDS } from "../src/data/refurb.js";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -155,9 +155,9 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
 /* The published figures of a refurbished machine's model (src/data/refurb.js). Values made of words carry data-t, which
    src/shopify/refurb.js puts into the visitor's language; figures read the same everywhere. */
 {
-  const zh = (await import("../src/locales/zh.js")).default;
+  const words = new Set([...SPEC_WORDS, ...REFURB_WORDS, ...ROW_GROUPS.flatMap(([, rows]) => rows)]);
   const safe = (x) => x.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-  const word = (tag, x) => (zh[x] ? `<${tag} data-t="${safe(x)}">${safe(x)}</${tag}>` : `<${tag}>${safe(x)}</${tag}>`);
+  const word = (tag, x) => (words.has(x) ? `<${tag} data-t="${safe(x)}">${safe(x)}</${tag}>` : `<${tag}>${safe(x)}</${tag}>`);
   const models = Object.entries(REFURB_MODELS);
   const point = (m, [label, icon]) => (m.specs[label] ? `<li>{% render 'os26-feature-icon', name: '${icon}' %}<p>${word("b", label)} ${word("span", m.specs[label])}</p></li>` : "");
   writeFileSync("shopify-theme/snippets/os26-refurb-model.liquid", `{% doc %}
@@ -169,7 +169,10 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
 {% enddoc %}
 {%- assign rf_m = model | default: '' -%}
 {%- if rf_m == '' -%}
-${models.flatMap(([id, m]) => m.rma.map((r) => `  {%- assign rf_from = sku | slice: 0, ${r.length} -%}{%- if rf_from == '${r}' -%}{%- assign rf_m = '${id}' -%}{%- endif -%}`)).join("\n")}
+  {%- assign rf_from = sku | split: '-US' | first -%}
+  {%- case rf_from -%}
+${models.flatMap(([id, m]) => m.rma.map((r) => `  {%- when 'RE-${r}' -%}{%- assign rf_m = '${id}' -%}`)).join("\n")}
+  {%- endcase -%}
 {%- endif -%}
 {%- case rf_m -%}
 ${models.map(([id, m]) => `{%- when '${id}' -%}

@@ -103,9 +103,31 @@ for (const sku of ["RE-X-US-10656", "RE-X-USXYZ-10656", "RE-X-US1-10656", "RE-X-
   const eng = new Liquid({ templates: icons }), model = eng.parse(readFileSync("shopify-theme/snippets/os26-refurb-model.liquid", "utf8").replace(/\{% doc %\}[^]*?\{% enddoc %\}/, ""));
   const show = (sku, m, part = "specs") => eng.renderSync(model, { sku, model: m, part }).trim();
   for (const [sku, want] of [["RE-OCL-HRA07-8038-US01-10656", "80W CO₂ glass + 38W RF"], ["RE-ODL-XRF-38-US01-11019", "38W RF CO₂"], ["RE-ODL-XT-55-US01-10443", "55W CO₂ glass tube"]]) need(show(sku).includes(want), `os26-refurb-model: ${sku} must show "${want}"`);
-  for (const sku of ["RE-OCL-HRA09-10038-US01-10001", "RE-ODL-XRF2-38-US01-10001", ""]) need(!show(sku) && !show(sku, undefined, "points"), `os26-refurb-model: "${sku}" is no known model, but figures are shown`);
+  for (const sku of ["RE-OCL-HRA09-10038-US01-10001", "RE-ODL-XRF2-38-US01-10001", "RE-ODL-XRF-38-GEN2-US01-11019", ""]) need(!show(sku) && !show(sku, undefined, "points"), `os26-refurb-model: "${sku}" is no known model, but figures are shown`);
   need(show("RE-ODL-XRF-38-US01-11019", "cobra-10").includes("100W"), "os26-refurb-model: the refurb.model metafield must win over the RMA number");
-  for (const [id, m] of Object.entries(REFURB_MODELS)) { need(m.specs?.["Laser source"] && m.specs["Work area"], `src/data/refurb.js: ${id} has no laser source or work area`); need((show("", id, "points").match(/<svg/g) || []).length === (show("", id, "points").match(/<path|<circle/g) ? (show("", id, "points").match(/<li>/g) || []).length : -1), `os26-refurb-model: ${id} has a line without its icon`); }
+  for (const [id, m] of Object.entries(REFURB_MODELS)) { need(m.specs?.["Laser source"] && m.specs["Work area"], `src/data/refurb.js: ${id} has no laser source or work area`); const lines = show("", id, "points").split("<li>").slice(1); need(lines.length && lines.every((x) => /<svg[^>]*>\s*<(path|circle|rect)/.test(x)), `os26-refurb-model: ${id} has a line without its icon`); }
+}
+/* The page of one machine as the store prints it: on sale, sold, unfinished, and the draft theme's sample. */
+{
+  const plain = (f) => readFileSync(`shopify-theme/${f}`, "utf8").replace(/\{% (doc|schema) %\}[^]*?\{% end\1 %\}/g, "");
+  const templates = Object.fromEntries(["buy", "check", "days", "model", "more"].map((n) => [`os26-refurb-${n}`, plain(`snippets/os26-refurb-${n}.liquid`)]).concat([["os26-feature-icon", plain("snippets/os26-feature-icon.liquid")]]));
+  const eng = new Liquid({ templates });
+  for (const f of ["asset_url", "payment_type_svg_tag", "money_without_trailing_zeros"]) eng.registerFilter(f, (x) => String(x));
+  eng.registerFilter("image_url", (x) => x.src);
+  const tpl = eng.parse(plain("sections/os26-refurb-item.liquid"));
+  const draw = (over, role = "main", blocks = []) => {
+    const v = { id: 9, sku: "RE-ODL-XRF-38-US01-11019", inventory_management: "shopify", inventory_policy: "deny", inventory_quantity: 1 }, pic = { src: "p.jpg", alt: "This machine", aspect_ratio: 1 };
+    const product = { title: "Refurbished XRF", handle: "x", type: "Refurbished machine", available: true, price: 100, featured_image: pic, images: [pic, pic], variants: Object.assign([v], { first: v }), metafields: { refurb: { condition: { value: "Good" }, included: { value: ["Machine"] } } }, ...over };
+    return eng.renderSync(tpl, { product, theme: { role }, shop: { enabled_payment_types: [] }, routes: {}, all_products: {}, section: { blocks: Object.assign(blocks, { first: blocks[0] }) } });
+  };
+  const HERE = "One available", BUY = "data-rf-buy", REAL = "The first photo is always";
+  const sample = [{ settings: { on: "x", name: "S", rma: "RE-ODL-XRF-38-US01-11019", pictures: "https://a/b.jpg\nhttps://a/c.jpg?v=1" } }];
+  for (const [what, html, yes, no] of [
+    ["on sale", draw({}), [HERE, BUY, REAL, "38W RF CO₂"], ["has been sold"]],
+    ["sold", draw({ available: false }), ["has been sold"], [HERE, BUY]],
+    ["unfinished", draw({ price: 0 }), ["Not available to buy yet"], [HERE, BUY, REAL]],
+    ["a sample", draw({ type: "Laser" }, "unpublished", sample), ["Sample page", "https://a/b.jpg?width=1400", "https://a/c.jpg?v=1&width=160"], [BUY, REAL]],
+  ]) { for (const w of yes) need(html.includes(w), `os26-refurb-item, ${what}: "${w}" is missing`); for (const w of no) need(!html.includes(w), `os26-refurb-item, ${what}: must not show "${w}"`); }
 }
 if (bad.length) { console.error(`Refurbished machines:\n  ${bad.join("\n  ")}`); process.exit(1); }
 console.log("refurbished machines: only complete, unsold machines can be bought");

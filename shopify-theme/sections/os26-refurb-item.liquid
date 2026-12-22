@@ -35,7 +35,7 @@
         {%- if rf_sample -%}
           {%- assign rf_pics = rf_sample.pictures | newline_to_br | strip_newlines | split: '<br />' -%}
           {%- for x in rf_pics -%}
-            <figure class="rf-cut" id="rf-photo-{{ forloop.index }}"><img src="{{ x | strip | escape }}&width=1400" alt=""{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}><figcaption data-t="Stock photo of this model, not this exact machine">Stock photo of this model, not this exact machine</figcaption></figure>
+            <figure class="rf-cut" id="rf-photo-{{ forloop.index }}"><img src="{{ x | strip | escape }}{% if x contains '?' %}&{% else %}?{% endif %}width=1400" alt=""{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}><figcaption data-t="Stock photo of this model, not this exact machine">Stock photo of this model, not this exact machine</figcaption></figure>
           {%- endfor -%}
         {%- else -%}
           {%- for im in product.images -%}
@@ -47,16 +47,16 @@
         {%- endif -%}
       </div>
       {%- if rf_sample and rf_pics.size > 1 -%}
-        <div class="rf-thumbs rf-cut">{%- for x in rf_pics -%}<a href="#rf-photo-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ forloop.index }} / {{ forloop.length }}"><img src="{{ x | strip | escape }}&width=160" alt="" loading="lazy"></a>{%- endfor -%}</div>
+        <div class="rf-thumbs rf-cut">{%- for x in rf_pics -%}<a href="#rf-photo-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ forloop.index }} / {{ forloop.length }}"><img src="{{ x | strip | escape }}{% if x contains '?' %}&{% else %}?{% endif %}width=160" alt="" loading="lazy"></a>{%- endfor -%}</div>
       {%- elsif rf_sample == false and product.images.size > 1 -%}
         <div class="rf-thumbs">{%- for im in product.images -%}<a href="#rf-photo-{{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %} aria-label="{{ forloop.index }} / {{ forloop.length }}"><img src="{{ im | image_url: width: 160 }}" alt="" loading="lazy"></a>{%- endfor -%}</div>
       {%- endif -%}
     </div>
     <div class="rf-buy">
-      <p class="rf-tag" data-t="Refurbished · One available">Refurbished · One available</p>
+      {%- if rf_sample or product.available and rf_todo == blank -%}<p class="rf-tag" data-t="Refurbished · One available">Refurbished · One available</p>{%- endif -%}
       <h1>{{ rf_title | escape }}</h1>
       {%- unless rf_rma == blank or rf_todo contains 'RMA number' and rf_sample == false -%}<p class="rf-rma" id="rf-rma-{{ rf_v.id }}">RMA {{ rf_rma | escape }}</p>{%- endunless -%}
-      <ul class="rf-points">{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'points' -%}</ul>
+      <ul class="rf-points">{%- if rf_condition != blank -%}<li>{% render 'os26-feature-icon', name: 'tested' %}<p><b data-t="Condition">Condition</b> <span>{{ rf_condition | escape }}</span></p></li>{%- endif -%}{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'points' -%}</ul>
       {%- if product.available or rf_todo != blank -%}
         <p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p>
         {%- if rf_new and rf_new.price > 0 -%}
@@ -102,7 +102,8 @@
     {%- if rf_shots contains '<img' -%}<div class="rf-shots">{{ rf_shots }}</div><p class="rf-note" data-t="Example photos, not this exact machine">Example photos, not this exact machine</p>{%- endif -%}
     {%- if rf_specs != blank -%}<dl class="rf-specs">{{ rf_specs }}</dl>{%- endif -%}
   {%- endif -%}
-  {%- render 'os26-refurb-more', days: rf_days -%}
+  {%- assign rf_real = false -%}{%- if rf_todo == blank and rf_sample == false -%}{%- assign rf_real = true -%}{%- endif -%}
+  {%- render 'os26-refurb-more', days: rf_days, real: rf_real -%}
 </div>
 {% schema %}
 {
