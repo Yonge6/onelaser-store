@@ -1,4 +1,4 @@
-import { figure, getLang, onLang } from "../i18n.js";
+import { figure, getLang, onLang, PRICE } from "../i18n.js";
 import { loadPageDict } from "./lang.js";
 
 /* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
@@ -75,8 +75,9 @@ export function translate(text, words) {
 
 /* A value the list does not have ("1,200 mm/s", "2,000 DPI"; or "1,200" with its "mm/s" in the next element) still gets the
    language's figures. A lone number without a unit is left alone: it may be a price whose $ stands in another element. */
-const UNIT = /\d\s*(?:mm|DPI|W|lbs?|h|hours)\b/;
-export const spec = (text, around = "") => (UNIT.test(text) || (/^\s*[\d,]+\s*$/.test(text) && UNIT.test(around) && !/[$€£¥]|\b(?!DPI)[A-Z]{3}\b/.test(around)) ? figure(text) : text);
+const UNIT = /\d\s*(?:[mck]?m|in|ft|DPI|PPI|[km]?W|watts?|kg|lbs?|h|hrs?|hours|min|[km]?Hz|CFM|RPM|dB|psi|VA)\b/i;
+const MONEY = new RegExp(PRICE);
+export const spec = (text, around = "") => (UNIT.test(text) || (/^[\s\d,–-]+$/.test(text) && UNIT.test(around) && !MONEY.test(around)) ? figure(text) : text);
 
 function swapText(node) {
   if (!node.parentElement || node.parentElement.closest(SKIP)) return;

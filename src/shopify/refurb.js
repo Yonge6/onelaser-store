@@ -122,7 +122,7 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
   const page = document.querySelector(".rf");
   if (!page) return;
   const words = () => {
-    for (const el of page.querySelectorAll("[data-t]")) el.textContent = figure(el.dataset.n ? tf(el.dataset.t, { n: el.dataset.n }) : t(el.dataset.t));
+    for (const el of page.querySelectorAll("[data-t]")) el.textContent = el.dataset.n ? tf(el.dataset.t, { n: el.dataset.n }) : t(el.dataset.t);
     for (const el of page.querySelectorAll(FIGURES)) { el.dataset.f ??= el.textContent; el.textContent = figure(el.dataset.f); }
     for (const el of page.querySelectorAll("[data-a]")) el.setAttribute("aria-label", t(el.dataset.a));
   };
