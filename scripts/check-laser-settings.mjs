@@ -32,6 +32,10 @@ const page = await import(pathToFileURL(join(out, "page.mjs")).href);
 rmSync(out, { recursive: true });
 /* Changing the machine never puts another material's numbers on the page, and a search finds what the change of machine finds. */
 const same = (a, b) => a.replace(/-/g, "").toLowerCase() === b.replace(/-/g, "").toLowerCase() || [a, b].sort().join() === "Birch Ply,Plywood";
+/* Live numbers that contradict each other carry the line that sends people to support, and only those; a material without any number shows no table. */
+const doubts = page.TABS.flatMap((x) => [...new Set(x.materials.map((m) => m.name))].filter((n) => page.doubtful(x, n)).map((n) => `${x.id} ${n}`)).join();
+if (doubts !== "130w Marble,150w Melamine") fails.push(`doubtful numbers: ${doubts || "none"}. A new one: ask the team (docs/pre-launch-list.md), then name it here; one that is settled: take it out here`);
+if (page.TABS.flatMap((x) => x.materials.filter((m) => page.blank(x, m.name)).map((m) => `${x.id} ${m.name}`)).join() !== "150w Fiberglass") fails.push("the materials without any number changed: look at the page");
 for (const a of page.TABS) for (const { name } of a.materials) for (const b of page.TABS) {
   const got = page.nameAt(b, name), there = [...new Set(b.materials.map((m) => m.name))];
   if (got && !same(got, name)) fails.push(`${name} (${a.tab}) becomes ${got} on ${b.tab}: another material's numbers`);
@@ -81,12 +85,18 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
   const wrong = (p) => p.kind === "accessory" && !fam.every((f) => page.fits[p.handle]?.includes(f));
   const where = `${m.name} ${laserId}`, gear = page.gearFor(products, m.id, laserId);
   if (gear.length < 4) fails.push(`${where}: only ${gear.length} accessories on the shelf`);
+  /* Only versions made for this machine, and nothing over the laser's rating (gpt-review 12-22). */
+  const bad = (p) => p.variants.some((v) => !v.available || (series === "X Series" && /hydra/i.test(v.title) && !/X Series/.test(v.title)) || (series !== "X Series" && /X Series/.test(v.title) && !/hydra/i.test(v.title))) || (laserId === "150w" && p.handle === "2-inch-focal-lens-laser-engraver");
+  gear.filter(bad).forEach((p) => fails.push(`${where}: ${p.handle} is offered in a version or for a laser it is not made for: ${p.variants.map((v) => v.title)}`));
+  const noX = products.map((p) => ({ ...p, variants: p.variants.map((v) => (series === "X Series" && v.title === "X Series (XRF)" ? { ...v, available: false } : v)) }));
+  if (series === "X Series" && page.gearFor(noX, m.id, laserId).some((p) => p.handle === "piburn-omni-for-onelaser")) fails.push(`${where}: PiBurn OMNI is offered though its X Series version is sold out`);
   gear.filter(wrong).forEach((p) => fails.push(`${where}: the shelf shows ${p.handle}, which fits in site.js does not list for ${fam}`));
   for (const mat of page.TABS.find((t) => t.id === laserId)?.materials || []) {
     const list = page.jobShop(products, { machineId: m.id, laserId, material: mat.name, rows: mat.rows }); offers += list.length;
     if (list.length < 3 || list.length > 4) fails.push(`${where} / ${mat.name}: ${list.length} things to buy, should be 3 or 4`);
     if (page.SOLD[mat.name] && list[0].product.category !== page.SOLD[mat.name]) fails.push(`${where} / ${mat.name}: the store sells it, but ${list[0].product.handle} comes first`);
     for (const { product, option } of list) {
+      if (bad(product)) fails.push(`${where} / ${mat.name}: offers ${product.handle} in a version or for a laser it is not made for`);
       if (wrong(product)) fails.push(`${where} / ${mat.name}: offers ${product.handle}, not listed for ${fam}`);
       if (option && (!option.title.includes(series) || !mat.rows.some((r) => option.title.startsWith(`${r[6]} for`)))) fails.push(`${where} / ${mat.name}: offers the lens ${option.title}`);
     }
@@ -112,7 +122,7 @@ if (drawn) {
       const name = decode((card.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || "");
       if (name !== m.name) fails.push(`${tab.tab}, material ${n + 1}: drawn as "${name}", live "${m.name}"`);
       const rows = [...((card.split("<tbody>")[1] || "").matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g))].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => decode(c[1])));
-      const usable = m.rows.filter((row) => row[2] !== "x"), without = m.rows.filter((row) => row[2] === "x").map((row) => row[0]);
+      const usable = m.rows.filter((row) => row[2] !== "x"), without = m.rows.filter((row) => row[2] === "x").map((row) => (row[0] === "/" ? "engraving" : row[0]));
       const line = decode((card.match(/<p class="lset-without">([\s\S]*?)<\/p>/) || [])[1] || "");
       if (line !== (without.length ? `No settings for ${without.join(", ")} with this laser.` : "")) fails.push(`${tab.tab} / ${m.name}: the thicknesses without a speed (${without.join(", ") || "none"}) are not named under the table: "${line}"`);
       if (rows.length !== usable.length) fails.push(`${tab.tab} / ${m.name}: ${rows.length} rows drawn, ${usable.length} live with a speed`);

@@ -69,4 +69,7 @@ export default {
   "No settings for {material} with this laser": "这支激光管没有{material}的参数",
   "Pick another material, or ask our support team.": "换一种材料，或问问客服。",
   "For your {machine}": "适合你的 {machine}",
+  "engraving": "雕刻",
+  "We are double-checking these numbers.": "这组数值我们正在核对。",
+  "Ask support before you use them.": "使用前请先问客服。",
 };

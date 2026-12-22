@@ -8,6 +8,7 @@ const TO_FORM = { "/pages/education": ["a.footnone-btns-text", "a.buttons_links"
 /* "Meet Bobby now!" beside the map of demo hosts (/pages/find-demo-host): the map app keeps these addresses, and since the
    hosts' own products are off the store they all ended at the engineer training. A host whose
    product is not in the store (window.__OS26__.hosts, the collection "demo-host") is met by asking for the free call. */
+const SITE = "https://www.1laser.com";
 const HOST = 'a[href*="/products/demo-host-"]';
 const productOf = (a) => /\/products\/([^/?#]+)/.exec(a.getAttribute("href"))?.[1];
 export function hostLinks() {
@@ -24,7 +25,8 @@ export function hostLinks() {
   document.addEventListener("click", (e) => {
     const a = e.target?.closest?.("a[data-host]");
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !a) return;
-    if (a.getAttribute("href") !== CONSULT_URL) { a.removeAttribute("data-host"); return; } // the app wrote another address since (a phone number): it works as written
+    if (new URL(a.getAttribute("href"), SITE).pathname !== CONSULT_URL) { // the page alone: in a draft's preview the link carries "?view=os26" (entry.jsx)
+      a.removeAttribute("data-host"); return; } // the app wrote another address since (a phone number): it works as written
     e.preventDefault();
     window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "book" } }));
   });

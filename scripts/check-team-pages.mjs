@@ -114,6 +114,9 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
     }
     const again = link("/products/demo-host-dale"); click(again); again.at.href = "/products/demo-host-bobby";
     if (click(again)) fails.push("src/shopify/teampages.js: a link the app uses again for a host in the store still opens the call");
+    const inDraft = [...on]; on.unshift(["click", (e) => { const a = e.target; if (a.at.href === "/pages/sales-consultation") a.at.href += "?view=os26"; }, true]); // as src/shopify/entry.jsx does in a draft's preview
+    const seen = link("/products/demo-host-dale"); for (const [k, f] of inDraft) if (k === "pointerover") f({ target: seen });
+    if (!click(seen)) fails.push("src/shopify/teampages.js: in a draft's preview the free call does not open from the map");
     const phone = link("/products/demo-host-dale"); click(phone); phone.at.href = "tel:+15550100";
     if (click(phone)) fails.push("src/shopify/teampages.js: a link the app uses again for a phone number still opens the call");
     [globalThis.window, globalThis.document, globalThis.CustomEvent] = kept;
@@ -151,7 +154,7 @@ if (!(reviewTime("Nov 2, 2026") > reviewTime("Oct 2026") && reviewTime("Nov 2026
   if (matchedOption(p, "/products/x?_pos=7&_ss=r&variant=676") !== red || matchedOption(p, "/products/x?_pos=7") || matchedOption({ variants: [red] }, "/products/x?variant=676")) fails.push("src/data/listPages.js: matchedOption must give the option the address names, and only where there is a choice");
   if (!/\{\{ r\.handle \| json \}\}, \{\{ r\.url \| json \}\}/.test(read("shopify-theme/sections/os26-search.liquid"))) fails.push("sections/os26-search.liquid must hand over each product's own address (r.url), or the matched color is lost");
   if (!/<Card [^>]*to=\{url\} option=\{matchedOption\(p, url\)\}/.test(read("src/pages/Search.jsx"))) fails.push("src/pages/Search.jsx: the card needs to={url} and option={matchedOption(p, url)}");
-  const asks = read("src/pages/Supply.jsx").match(/\.get\("variant"\)/g) || [];
+  const asks = [.../useState\(askedVariant\)|const asked = askedVariant\(\)/g[Symbol.matchAll](read("src/pages/Supply.jsx"))];
 if (!/const made = k !== machine && VERSION_FOR\[product\.handle\]\?\.\[k\]; if \(made && !made\.includes\(variant\.title\)\) setPicked\(null\);/.test(readFileSync("src/pages/Supply.jsx", "utf8"))) fails.push("src/pages/Supply.jsx: picking a machine may drop the chosen version only where VERSION_FOR knows the right one, or another part lands in the cart");
   if (asks.length < 2) fails.push('src/pages/Supply.jsx: the material and the accessory page must both open on the option in the address (?variant=)');
 }

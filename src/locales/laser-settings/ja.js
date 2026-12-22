@@ -69,4 +69,7 @@ export default {
   "No settings for {material} with this laser": "このレーザーには{material}の設定がありません",
   "Pick another material, or ask our support team.": "別の素材を選ぶか、サポートにお問い合わせください。",
   "For your {machine}": "{machine} におすすめ",
+  "engraving": "彫刻",
+  "We are double-checking these numbers.": "この数値は現在確認中です。",
+  "Ask support before you use them.": "使用前にサポートへご確認ください。",
 };

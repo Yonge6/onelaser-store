@@ -73,6 +73,9 @@ const byUse = (facts) => [...facts].sort((a, b) => LATER.includes(a[0]) - LATER.
 const Points = ({ list }) => (list.length ? <ul className="su-points">{list.slice(0, 4).map(([k, v]) => <li key={k}><b>{tf("{x}:", { x: t(k) })}</b> {v}</li>)}</ul> : null);
 
 /** The price between two lines; beside it the price before the saving, or what one sheet of the pack costs. */
+/** The version the address names: in the store after "?", in our own preview after the "?" of its "#/products/…" address. */
+const askedVariant = () => new URLSearchParams(SHOP ? window.location.search : window.location.hash.split("?")[1] || "").get("variant");
+
 function Cost({ variant, sheet }) {
   const save = variant.compareAt > variant.price ? variant.compareAt - variant.price : 0;
   return (
@@ -174,7 +177,7 @@ function Material({ product }) {
     return [...product.variants].sort((a, b) => rank(a) - rank(b) || light(b) - light(a));
   }, [product]);
   const groups = FAMILIES.map(([k, label]) => [k, label, list.filter((v) => family(v.title, colors[v.id]) === k).length]).filter((g) => g[2]);
-  const asked = SHOP ? new URLSearchParams(window.location.search).get("variant") : null;
+  const asked = askedVariant();
   const [id, setId] = useState(() => (product.variants.find((v) => v.id === asked) || product.variants.find((v) => v.available) || product.variants[0]).id);
   const [qty, setQty] = useState(1);
   const [many, setMany] = useState(false);
@@ -370,7 +373,7 @@ function Accessory({ product }) {
   const { add, gone = () => false } = useCart();
   const [machine, setMachine0] = useState(mine);
   const setMachine = (k) => { setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
-  const [picked, setPicked0] = useState(() => (SHOP ? new URLSearchParams(window.location.search).get("variant") : null)); // a version the address names (a search find, a shared link)
+  const [picked, setPicked0] = useState(askedVariant); // a version the address names (a search find, a shared link)
   // the address follows the choice, so a reload or a shared link shows the same version
   const setPicked = (v) => { setPicked0(v); if (SHOP) { const u = new URL(window.location.href); if (v) u.searchParams.set("variant", v); else u.searchParams.delete("variant"); window.history.replaceState(window.history.state, "", u); } };
   const [qty, setQty] = useState(1);

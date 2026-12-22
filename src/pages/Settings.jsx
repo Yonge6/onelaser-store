@@ -3,7 +3,7 @@ import { t, tf } from "../i18n.js";
 import { asset, img, money, products } from "../lib.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { Card } from "./Collection.jsx";
-import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
+import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
 import { ROUND, SOLD, gearFor, jobShop, lensFor, sheetsFor } from "../data/settingsShop.js";
 import { MATERIALS, ROTARIES } from "../data/supplies.js";
 import { PRERENDER } from "../shopify/shop.js";
@@ -78,9 +78,9 @@ function Shelf({ title, list, to, all }) {
   );
 }
 
-function MaterialCard({ material, id, laser, on }) {
+function MaterialCard({ material, id, laser, on, doubt }) {
   const rows = material.rows.filter(([, , speed]) => speed !== NONE);
-  const without = material.rows.filter(([, , speed]) => speed === NONE).map(([thick]) => thick);
+  const without = material.rows.filter(([, , speed]) => speed === NONE).map(([thick]) => (thick === "/" ? t("engraving") : thick));
   return (
     <article className="lset-card" aria-labelledby={id}>
       <img className="lset-pic" src={asset(materialPic(material.name))} alt="" width="480" height="480" loading="lazy" />
@@ -110,6 +110,7 @@ function MaterialCard({ material, id, laser, on }) {
           </tr>
         ))}</tbody>
       </table>
+      {doubt && <p className="lset-doubt"><Icon name="headset" size={18} /><span>{t("We are double-checking these numbers.")} <Link href={TICKET}>{t("Ask support before you use them.")}</Link></span></p>}
       {without.length > 0 && <p className="lset-without">{tf("No settings for {list} with this laser.", { list: without.join(", ") })}</p>}
     </article>
   );
@@ -128,7 +129,8 @@ export default function Settings() {
   const machine = MACHINES.find((x) => x.id === at.machine);
   const laser = machine.lasers[at.laser];
   const tab = TABS.find((x) => x.id === laser[0]);
-  const material = tab && nameAt(tab, at.material);
+  const named = tab && nameAt(tab, at.material); // the button that is pressed
+  const material = named && !blank(tab, named) ? named : null; // the table that shows
   const names = tab ? [...new Set(tab.materials.map((m) => m.name))] : [];
   const buys = material ? jobShop(products, { machineId: machine.id, laserId: laser[0], material, rows: tab.materials.find((m) => m.name === material).rows }) : [];
   const { found, best } = findMaterials(names, query);
@@ -182,7 +184,7 @@ export default function Settings() {
             {GROUPS.map(([g, title]) => [g, title, found.filter((n) => GROUP_OF[n] === g)]).filter(([, , list]) => list.length).map(([g, title, list]) => (
               <div key={g} className="lset-group" role="group" aria-label={title()}>
                 <h3>{title()}</h3>
-                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === material} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" />{materialName(n)}</button>)}</div>
+                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" />{materialName(n)}</button>)}</div>
               </div>
             ))}
             {found.length === 0 && <div className="lset-nohit">
@@ -194,7 +196,7 @@ export default function Settings() {
           <div className="lset-answer" ref={answer} aria-live="polite">
             {TABS.map((x) => (
               <div key={x.id} className="lset-list" hidden={x !== tab}>
-                {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} on={x === tab ? { machineId: machine.id, laserId: laser[0] } : null} /></div>)}
+                {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} on={x === tab ? { machineId: machine.id, laserId: laser[0] } : null} doubt={doubtful(x, m.name)} /></div>)}
               </div>
             ))}
             {tab && !material && <div className="lset-empty">

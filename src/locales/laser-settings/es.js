@@ -69,4 +69,7 @@ export default {
   "No settings for {material} with this laser": "No hay ajustes para {material} con este láser",
   "Pick another material, or ask our support team.": "Elige otro material o consulta a nuestro equipo de soporte.",
   "For your {machine}": "Para tu {machine}",
+  "engraving": "grabado",
+  "We are double-checking these numbers.": "Estamos revisando estos valores.",
+  "Ask support before you use them.": "Consulta con soporte antes de usarlos.",
 };
