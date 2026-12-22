@@ -320,6 +320,17 @@ await tab(cartOf(2, 7)); expect("back to the tab: still sold out", [shows.length
 await tab(cartOf(1, 7)); expect("one taken out of the cart: there is stock again", m.gone(7), false);
 document.addEventListener = listen;
 delete window.addEventListener; delete document.addEventListener;
+/* last round (blocked): two adds one after the other, the first one's cart reading comes back last: the drawer must never get the older cart. */
+{
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 88);
+  const wait = () => { let go; const p = new Promise((r) => { go = r; }); return [p, go]; }, turn = async () => { for (let i = 0; i < 4; i += 1) await new Promise((r) => { setImmediate(r); }); };
+  const told = document.dispatchEvent, carts = []; document.dispatchEvent = (e) => { carts.push(e.detail?.cart?.item_count); };
+  const [first, goFirst] = wait(), [second, goSecond] = wait(); plan = { add: answer(true, {}), cart: [first, second] };
+  const one = m.addToShopCart("y", 7, 1); await turn(); const two = m.addToShopCart("z", 8, 1); await turn();
+  goSecond(answer(true, { item_count: 2, items: [{ variant_id: 7, quantity: 1 }, { variant_id: 8, quantity: 1 }] })); await turn();
+  goFirst(cartOf(1, 7)); await Promise.all([one, two]); document.dispatchEvent = told;
+  cases += 1; expect("the first add's reading comes back last: the cart handed to the drawer", carts, [2, 2]);
+}
 // the store's cart page: a second copy that lands later is not in its list, so the page is drawn anew, then the question comes once
 kept.clear(); timers.length = 0; reloads = 0; toasts.length = 0;
 kept.set("os26-cart-unsure", JSON.stringify({ u: [], d: [["7", { keep: 1, extra: 1, until: clock + 600000 }]], s: [] }));

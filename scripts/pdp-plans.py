@@ -101,9 +101,9 @@ def software(name, **more):
         (XG + "SoftwareMakerboost_EN_v3.webp", "MakerBoost AI gets you started", "It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your %s." % name)], **more)
 
 
-# The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay
+# The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay. "Say yes to longer, taller jobs" shows its popup's first picture (user, 12-21)
 XRF_COVERS = {"Set it on a bench and start.": "allinone", "Years of work from the RF tube.": "tube", "Detail your customers can see.": "detail",
-              "Place it on screen, then start.": "camera", "See what you could sell": "sell", "RF or a glass tube?": "versus", "Say yes to longer, taller jobs": "long",
+              "Place it on screen, then start.": "camera", "See what you could sell": "sell", "RF or a glass tube?": "versus",
               "Run jobs from the touchscreen": "touch", "Keep the software you know": "software", "Swap lenses without tools": "lens", "Open the lid and the laser stops": "lid",
               "Full sheets fit without trimming": "sheet"}
 

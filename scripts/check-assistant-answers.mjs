@@ -22,17 +22,17 @@ const { reply, normalize, byHandle } = await import(pathToFileURL(out).href);
 rmSync(dirname(out), { recursive: true, force: true });
 
 const flat = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? flat(x.tpl) : String(x));
-const ask = (q, handle) => { const a = reply(normalize(q), handle ? byHandle[handle] : null) || {}; return { text: flat(a.text), cards: (a.cards || []).filter((p) => p.kind === "machine").length }; };
+const ask = (q, handle) => { const a = reply(normalize(q), handle ? byHandle[handle] : null) || {}; return { text: flat(a.text), cards: (a.cards || []).filter((p) => p.kind === "machine").length, pick: !!a.quick, raw: a }; }; // pick: the finder's questions, the only way to a recommended machine
 const bad = [];
 const NOTE = /can't mark bare metal/, FINAL = /can't be returned/;
 for (const q of ["Which laser should I buy to engrave bare steel name plates without marking spray?", "best machine for raw aluminum", "recommend a laser for uncoated stainless steel", "Which laser engraves brass?", "which machine marks steel without any spray",
   "推荐一台能雕刻裸钢铭牌的机器", "¿Qué láser recomiendan para metal desnudo?", "Quel laser pour du métal brut ?", "Welche Maschine für blankes Metall?", "素地の金属におすすめの機種はどれ？"]) {
-  const a = ask(q); if (!NOTE.test(a.text)) bad.push(`"${q}": does not say that bare metal can't be marked ("${a.text.slice(0, 90)}")`); if (a.cards) bad.push(`"${q}": offers ${a.cards} machine(s) for bare metal`);
+  const a = ask(q); if (!NOTE.test(a.text)) bad.push(`"${q}": does not say that bare metal can't be marked ("${a.text.slice(0, 90)}")`); if (a.cards || a.pick) bad.push(`"${q}": offers ${a.cards} machine(s) for bare metal`);
 }
 for (const q of ["Which laser should I buy for powder-coated steel tumblers?", "recommend a laser for anodized aluminum", "best laser for coated metal", "best machine for wood signs", "which machine is best for cutting acrylic"]) {
-  const a = ask(q); if (NOTE.test(a.text) || !a.cards) bad.push(`"${q}": must get a pick (coated metal is what the machines do mark; \"machine\" is not a Mac) ("${a.text.slice(0, 90)}")`);
+  const a = ask(q); if (NOTE.test(a.text) || !a.pick) bad.push(`"${q}": must get a pick (coated metal is what the machines do mark; \"machine\" is not a Mac) ("${a.text.slice(0, 90)}")`);
 }
-{ const a = ask("Which laser should I buy to cut wood and engrave bare steel?"); if (!NOTE.test(a.text) || !a.cards) bad.push(`wood and bare steel: must say both, the bare metal note and a pick for the wood ("${a.text.slice(0, 120)}")`); }
+{ const a = ask("Which laser should I buy to cut wood and engrave bare steel?"); if (!NOTE.test(a.text) || !a.pick) bad.push(`wood and bare steel: must say both, the bare metal note and a pick for the wood ("${a.text.slice(0, 120)}")`); }
 for (const [q, h] of [["Can I return this?", "lightburn-software-pro-license-key"], ["Can I get a refund?", "engineer-1-on-1-training-support"], ["Can I return the LightBurn license?"], ["Is training refundable?"], ["这个能退吗", "lightburn-software-pro-license-key"]]) {
   const a = ask(q, h); if (!FINAL.test(a.text) || /30[- ]day/.test(a.text)) bad.push(`"${q}" (${h || "no product page"}): software and training are final sale ("${a.text.slice(0, 90)}")`);
 }
@@ -58,8 +58,8 @@ const not = (re, list) => { for (const [q, h] of list) { const a = ask(q, h); if
 says(/30[- ]day/, [["Can I return my new XRF?", LB], ["Can I return a rotary?", LB], ["Can I return my order?", XRF]]); not(/final sale|can't be returned/i, [["Can I return my new XRF?", LB], ["Can I return a rotary?", LB]]);
 says(/can't be returned/, [["Can I get a refund for LightBurn?", XRF], ["Can I return LightBurn for my XRF?", XRF], ["Is the training refundable?", XRF], ["Can I return this if my machine breaks?", LB]]); not(/30[- ]day/, [["Can I get a refund for LightBurn?", XRF], ["Can I return LightBurn for my XRF?", XRF]]);
 { const a = ask("Can I return the XRF and the LightBurn license?"); if (!/Software and services are final sale/.test(a.text) || !/30[- ]day/.test(a.text)) bad.push(`machine and license together: must say both ("${a.text.slice(0, 120)}")`); }
-for (const q of ["Which laser is best for engraving bare steel tumblers?", "best machine for uncoated stainless steel mugs", "which laser for uncoated brass tags", "recommend a laser for raw aluminum water bottles", "推荐一台雕刻裸钢保温杯的机器"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards) bad.push(`"${q}": bare metal in another shape is still bare metal, no machine for it ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
-{ const a = ask("Which laser for bare steel tags and powder-coated tumblers?"); if (!NOTE.test(a.text) || !a.cards) bad.push(`bare steel and coated tumblers: the note, and a pick for the coated ones ("${a.text.slice(0, 90)}")`); }
+for (const q of ["Which laser is best for engraving bare steel tumblers?", "best machine for uncoated stainless steel mugs", "which laser for uncoated brass tags", "recommend a laser for raw aluminum water bottles", "推荐一台雕刻裸钢保温杯的机器"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards || a.pick) bad.push(`"${q}": bare metal in another shape is still bare metal, no machine for it ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+{ const a = ask("Which laser for bare steel tags and powder-coated tumblers?"); if (!NOTE.test(a.text) || !a.pick) bad.push(`bare steel and coated tumblers: the note, and a pick for the coated ones ("${a.text.slice(0, 90)}")`); }
 says(/does not cut flat sheets/, [["Can the VertiGo cut wood?"], ["Can the VertiGo cut wood?", XRF]]);
 says(/^No\. Never cut or engrave PVC/, [["Can a refurbished XRF cut PVC?"]]);
 /* gpt-review 12-21, second round (blocked): "when" that asks is no condition; delivery and warranty answers follow the same
@@ -70,14 +70,14 @@ for (const h of [LB, TRAIN]) not(MACHINES, ["When will it ship?", "How long is d
 says(/can't be returned/, [["When can I return LightBurn?", XRF], ["When can I return LightBurn?"], ["If I'm not happy, when can I return LightBurn?", XRF]]); says(/aren't shipped/, [["When will it ship?", LB], ["When will LightBurn ship?", XRF]]);
 says(/30[- ]day/, [["When can I return my XRF?", LB], ["When can I return the machine?"], ["How many days after delivery can I return the XRF?", XRF], ["When will my XRF ship?", LB], ["When will it ship?", XRF], ["If the software does not work for me, can I return the machine?", XRF]]);
 says(/by freight/, [["When will it ship?", XRF], ["When will my XRF ship?", LB]]);
-for (const q of ["Which laser for bare steel signs?", "best machine for bare metal nameplates", "which laser for photos on raw aluminum", "recommend a laser for uncoated steel patches", "which machine for brass signs", "best laser for bare steel sheets"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards) bad.push(`"${q}": only another material by its own name (SURFACE) or a coated metal gets a machine next to bare metal ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
-for (const q of ["Which laser for bare steel signs and acrylic?", "which laser for wood signs and bare steel tags", "Which laser for bare steel signs and anodized aluminum?"]) { const a = ask(q); if (!NOTE.test(a.text) || !a.cards) bad.push(`"${q}": the note, and a pick for the other material ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+for (const q of ["Which laser for bare steel signs?", "best machine for bare metal nameplates", "which laser for photos on raw aluminum", "recommend a laser for uncoated steel patches", "which machine for brass signs", "best laser for bare steel sheets"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards || a.pick) bad.push(`"${q}": only another material by its own name (SURFACE) or a coated metal gets a machine next to bare metal ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+for (const q of ["Which laser for bare steel signs and acrylic?", "which laser for wood signs and bare steel tags", "Which laser for bare steel signs and anodized aluminum?"]) { const a = ask(q); if (!NOTE.test(a.text) || !a.pick) bad.push(`"${q}": the note, and a pick for the other material ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
 { const a = ask("Which laser for steel signs?"); if (/wood/.test(a.text)) bad.push("steel signs: a steel sign is not wood"); }
 says(/does not cut them/, [["Can it cut glass?"], ["Can it cut glass?", XRF], ["can I cut slate and tile"], ["Which laser cuts glass?"], ["Can it cut glass and wood?"]]); not(/does not cut them/, [["Can it engrave glass?"], ["Can it cut wood?"], ["Does a glass tube cut faster?"]]);
 /* gpt-review 12-21, third round (blocked): a machine or part named in the question decides, however it is worded, whatever page it is asked on. */
 not(/Hybrid|130 ?W/i, [["Can the Hydra 7 cut wood?"], ["Can the Hydra 7 cut wood?", XRF]]); says(/\S/, [["Can the Hydra 7 cut wood?"]]);
 says(/does not cut flat sheets/, [["Can the VertiGo cut 3 mm wood?", XRF], ["Can the VertiGo cut 1/8 inch acrylic?", XRF], ["Can the VertiGo cut 3 mm wood?"]]);
-for (const q of ["Which laser for steel that is not coated?", "Which machine should I buy to engrave non-coated stainless steel tags?", "best laser for steel without a coating", "recommend a laser for noncoated aluminum", "which machine for steel that isn't coated"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards) bad.push(`"${q}": bare metal, the note and no machine ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+for (const q of ["Which laser for steel that is not coated?", "Which machine should I buy to engrave non-coated stainless steel tags?", "best laser for steel without a coating", "recommend a laser for noncoated aluminum", "which machine for steel that isn't coated"]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards || a.pick) bad.push(`"${q}": bare metal, the note and no machine ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
 says(/^No\. Never cut or engrave PVC/, [["Help me choose a laser for cutting PVC"], ["Help me choose a laser for cutting PVC", XRF], ["Which laser fits me for PVC?"]]);
 says(/don't|book|talk|specialist|person|demo|return/i, [["Can I return my order in person?", LB]]); not(/demo host/i, [["Can I return my order in person?"], ["Can I return my order in person?", LB], ["Can I exchange it in person?", XRF]]);
 says(/^Wood, acrylic, leather/, [["What materials can it engrave or cut?"], ["What materials can it engrave or cut?", XRF], ["What materials can it engrave or cut?", LB]]);
@@ -93,8 +93,8 @@ const both = (list, h = XRF) => list.flatMap((q) => [[q], [q, h]]); // asked on 
 says(/^No\. Never cut or engrave PVC/, both(["Which laser should I buy to cut uPVC?", "best machine for cutting cPVC pipe", "Which laser should I buy to cut polytetrafluoroethylene?", "laser for polyvinyl chloride", "ポリ塩化ビニルを切れる機種は？", "推荐一台切聚四氟乙烯的机器", "¿Qué láser para cortar cloruro de polivinilo?", "Quel laser pour découper du polychlorure de vinyle ?", "Welche Maschine schneidet Polyvinylchlorid?", "How thick can it cut uPVC?", "What materials can it engrave or cut? uPVC?"]));
 says(/checked answer for that material/, both(["Which laser should I buy to cut ABS?", "Can it cut polycarbonate?", "which laser cuts carbon fiber", "Can it cut plastic?", "best laser to cut unobtainium", "Which laser cuts wood and unobtainium?", "How thick can it cut polycarbonate?", "推荐切聚碳酸酯的机器"]));
 for (const q of ["Which laser should I buy to cut ABS?", "best laser to cut unobtainium", "best laser for cutting", "laser for iron that is still bare", "best laser for polished bronze", "laser to engrave gold rings", "推荐雕刻裸铁的机器", "Welche Maschine für blankes Eisen?"]) if (ask(q).cards) bad.push(`"${q}": no machine unless the material is one we know`);
-for (const n of ["steel", "iron", "cast iron", "stainless", "aluminum", "brass", "bronze", "copper", "titanium", "nickel", "pewter"]) for (const q of [`Which laser should I buy to engrave bare ${n}?`, `Which laser for ${n} that is uncoated?`]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards) bad.push(`"${q}": the bare metal note and no machine ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
-for (const q of ["which laser for acrylic plastic", "best laser for iron-on patches", "silver tumbler laser recommendation", "Which laser cuts plywood signs?", "which laser is best for engraving leather wallets and wood"]) if (!ask(q).cards) bad.push(`"${q}": a known material must still get a pick ("${ask(q).text.slice(0, 90)}")`);
+for (const n of ["steel", "iron", "cast iron", "stainless", "aluminum", "brass", "bronze", "copper", "titanium", "nickel", "pewter"]) for (const q of [`Which laser should I buy to engrave bare ${n}?`, `Which laser for ${n} that is uncoated?`]) { const a = ask(q); if (!NOTE.test(a.text) || a.cards || a.pick) bad.push(`"${q}": the bare metal note and no machine ("${a.text.slice(0, 90)}", ${a.cards} machines)`); }
+for (const q of ["which laser for acrylic plastic", "best laser for iron-on patches", "silver tumbler laser recommendation", "Which laser cuts plywood signs?", "which laser is best for engraving leather wallets and wood"]) if (!ask(q).pick) bad.push(`"${q}": a known material must still get a pick ("${ask(q).text.slice(0, 90)}")`);
 { // the price said is the price of the very generation that was asked about
   const said = (q, h) => { const a = reply(normalize(q), h ? byHandle[h] : null) || {}; return JSON.stringify([a.text, a.table?.cols]); };
   const of = (h) => `$${byHandle[h].price.toLocaleString("en-US")}`;
@@ -103,12 +103,42 @@ for (const q of ["which laser for acrylic plastic", "best laser for iron-on patc
   for (const [q, h] of [...(byHandle[XRF2] ? [] : [["How much is the XRF Gen2?"], ["How much is the XRF Gen2?", XRF], ["price of XRF 2"], ["How much is the Gen2?", XRF], ["XRF Gen1 vs XRF Gen2"]]), ["How much is the Hydra 7 Gen1?"], ["How much is the Cobra 12?"]])
     if (/\$\d/.test(said(q, h)) || !/won't guess/.test(said(q, h))) bad.push(`"${q}" (${h || "no product page"}): not in the catalog, so no price of another model ("${said(q, h).slice(0, 120)}")`);
 }
-says(/does not cut flat sheets/, both(["Can the VertiGo cut wood or acrylic?"])); says(/line-up|budget-friendly/, [["Cobra or Hydra?"], ["Is this or the VertiGo better for cups?", XRF]]);
+says(/does not cut flat sheets/, both(["Can the VertiGo cut wood or acrylic?"])); says(/line-up|budget-friendly|how they compare/, [["Cobra or Hydra?"], ["Is this or the VertiGo better for cups?", XRF]]);
 says(/can't be returned/, both(["Can I get a refund for 1 on 1 support?", "Can I get a refund on my one-on-one support?", "refund for a 1:1 session", "refund one on one"]));
 says(/Software and services are final sale/, [["Can I get a refund for premium support?"], ["refund for my extended care plan"]]);
 not(MACHINES, [["How long does delivery take for LightBurn?"], ["How long does delivery take?", LB]]); says(/does not cut them/, both(["How thick can it cut glass?"]));
 says(/30[- ]day/, [["Can I get my money back for my order?"], ["Can I send my order back?"], ["I want to exchange my order"], ["Is it hard to learn? I'm a beginner. Can I return the machine?"]]); says(/Call/, [["Where is my refund?"], ["What is my refund status?"]]);
 says(/tracking number/, [["Where is my order?"], ["my order is late"]]); not(/won't guess/, [["Can the Cobra 10 cut 3 mm wood?"], ["Does the Hydra 70W cut wood?"], ["What warranty does the XRF Gen2 have?"], ["Does the Cobra 2 year warranty cover the tube?"]]);
+/* gpt-review 12-21, last round (blocked), solved by not guessing: a machine is recommended only by the finder's three
+   questions; a price is that of the thing the question names; a comparison shows the machines that were named. */
+{
+  const C10 = "cobra-10-100w-co2-laser-engraver-cutter", C14 = "cobra-14-130w-co2-laser-engraver-cutter", H7 = "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", H13 = "hydra-13-gen-2-70w-rf-co2-dual-laser-machine";
+  const PAGES = [undefined, XRF, H9, H1, C10, "vertigo-vertical-laser-engraver", LB, "piburn-v-for-onelaser"];
+  const handles = (a) => [...(a.table?.cols || []), ...(a.cards || []).map((c) => c.handle || c)];
+  const words = (a) => JSON.stringify(a.raw.text) + (a.raw.options || []).map((o) => ` $${Number(o[1]).toLocaleString("en-US")}`).join("");
+  const money = (h) => `$${byHandle[h].price.toLocaleString("en-US")}`;
+  const every = (list, test, why) => { for (const q of list) for (const h of PAGES) { const a = ask(q, h); if (!test(a, h)) bad.push(`"${q}" (${h || "no product page"}): ${why} (text "${a.text.slice(0, 90)}", shows ${handles(a.raw).join(", ") || "nothing"})`); } };
+  // prices
+  every(["How much is a Hydra?", "What does the Hydra cost?", "price of Hydra"], (a, h) => (handles(a.raw).length ? handles(a.raw).every((x) => /hydra/.test(x)) : /hydra/.test(h || "") && words(a).includes(money(h))), "a question about Hydra must show Hydra prices only");
+  every(["How much is the XRF 70W?", "price of the 70W XRF", "How much is a Cobra 8 130W?"], (a) => /won't guess/.test(a.text) && !/\$\d/.test(words(a)) && !handles(a.raw).length, "no such version in this catalog: no price of another one");
+  every(["How much is the 130W Cobra?", "price of the Cobra 130 watt"], (a) => words(a).includes(money(C14)), "130W is the Cobra 14");
+  every(["How much does LightBurn cost for XRF?", "price of LightBurn for my Hydra 9", "How much is the LightBurn license?", "How much is LightBurn to use with the XRF?"], (a) => words(a).includes(money(LB)) && !handles(a.raw).length, "the price asked for is LightBurn's");
+  every(["How much is a rotary for my Cobra 10?", "price of a chiller for the Hydra 9", "How much is the riser base for XRF?"], (a) => !handles(a.raw).some((x) => byHandle[x]?.kind === "machine") && ![XRF, C10, H9, H1].some((x) => words(a).includes(money(x))), "the price asked for is the accessory's, not the machine's");
+  every(["How much is the XRF with LightBurn?"], (a) => handles(a.raw).includes(XRF) && handles(a.raw).includes(LB), "both prices");
+  every(["How much does it cost to run the XRF?", "What are the running costs?", "How much does it cost to repair?"], (a) => !/\$\d/.test(words(a)) && !handles(a.raw).length, "running and repair costs are not the machine's price");
+  every(["Hydra 7 and 13 price"], (a) => [H7, H13].every((x) => handles(a.raw).includes(x)), "both machines");
+  // comparisons
+  every(["Hydra 9 Gen1 vs Hydra 7", "Compare the Hydra 7 and the first-gen Hydra 9", "Hydra 9一代和Hydra 7对比"], (a) => handles(a.raw).includes(H1) && handles(a.raw).includes(H7), "Hydra 9 Gen1 and Hydra 7 (Gen2), each with its own generation");
+  every(["Compare Hydra 9 Gen1 vs Hydra 9 Gen2", "Hydra 9 Gen1 vs Gen2", "compare gen1 and gen2 of the Hydra 9", "difference between Hydra 9 Gen2 and Gen1"], (a) => handles(a.raw).sort().join() === [H1, H9].sort().join(), "exactly these two");
+  for (const q of ["Compare this with the Hydra 9 Gen1", "Is the Hydra 9 Gen1 better than this?"]) { const got = handles(ask(q, H9).raw).sort().join(); if (got !== [H1, H9].sort().join()) bad.push(`"${q}" (${H9}): must show this machine and the Gen1, got ${got}`); }
+  // software is not shipped
+  every(["When will you ship my order for LightBurn?", "Track my LightBurn order", "Where is my order of the LightBurn license?"], (a) => /aren't shipped/.test(a.text) && !/tracking number/.test(a.text), "software has no tracking number");
+  // recommendations: never a machine from the words of a message
+  every(["Help me choose a laser for cutting ABS and wood with free shipping", "Which laser should I buy to cut wood and PEEK sheets?", "recommend a laser to cut PEI panels and acrylic", "best laser to cut unobtainium rods with a warranty"], (a) => /checked answer for that material/.test(a.text) && !a.pick && !a.cards, "a material without a checked answer goes to the team, whatever else is asked");
+  every(["Which laser should I buy to engrave brass tags and anodized aluminum?", "best machine for painted steel and copper plates", "recommend a laser for titanium rings, coated tumblers"], (a) => NOTE.test(a.text), "one coated metal does not cover the bare one next to it");
+  every(["Which laser should I buy?", "best machine for wood", "recommend a laser for photos and leather", "Which laser for a full-time shop cutting acrylic?", "Help me choose a laser for my garage", "suggest a machine for tumblers"], (a) => a.pick && !a.cards && !handles(a.raw).length && /isn't listed/.test(a.text), "the three questions, no machine yet, and what to do with a material that is not listed");
+  if ((readFileSync("src/components/Assistant.jsx", "utf8").match(/\brank\(/g) || []).length !== 1) bad.push("Assistant.jsx: rank() is for guide() alone, after the three answers were tapped; do not pick a machine from typed words");
+}
 /* the chat's own buttons lead to an answer, and its links to pages there are (in the preview: the redesign's, or the store's full address) */
 const SORRY = /I didn't catch that/;
 const todo = [];

@@ -1033,16 +1033,9 @@
     });
   }, true);
 
-  /* ---------- the review app's own list, in a popup: every review and the form to write one ----------
-     The page shows them once, in the home page's look (src/components/PdpReviews.jsx); pdp.css hides the app's list on the
-     page while that block is there (html.os26-revs-on). The stars under the title lead to the block. */
+  /* ---------- the stars under the title lead to the owners' reviews (src/components/PdpReviews.jsx) ----------
+     The review app's own list is hidden on the page while that block is there (html.os26-revs-on, pdp.css). */
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-os26-judge]")) {
-      const list = document.querySelector("#MainContent :is(.jdgm-review-widget, #judgeme_product_reviews)");
-      const block = list && (list.closest(".shopify-app-block") || list);
-      if (block) open("Customer reviews", [block]);
-      return;
-    }
     if (!document.documentElement.classList.contains("os26-revs-on") || !e.target.closest('.os26-pdp [id*="judge_me_reviews"]')) return;
     e.preventDefault();
     e.stopPropagation();

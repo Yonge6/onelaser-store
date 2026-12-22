@@ -172,8 +172,8 @@ function start() {
   const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
   if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} talk={talks} />);
   /* What owners say, after the videos and before the specs: this machine's owners, or the store's reviews said as they are
-     (src/components/PdpReviews.jsx). Where the page has the review app's own list, that list opens in a popup from here
-     (src/shopify/pdp.js, data-os26-judge), so nothing is told twice and a customer can still write a review. */
+     (src/components/PdpReviews.jsx). The review app's own list is hidden on these pages (html.os26-revs-on, pdp.css), so nothing
+     is told twice. */
   const revSpot = document.getElementById("os26-revs"); // an empty place in sections/os26-pdp-highlights.liquid
   const asItWas = /^onelaser-xt-desktop/.test(handle || ""); // the XT page keeps the review app's own list (the user, 12-21)
   if (handle && !asItWas && revSpot && document.querySelector(".os26-pdp")) {
@@ -181,9 +181,8 @@ function start() {
     if (at) {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
-      const list = !!document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews");
-      if (list) document.documentElement.classList.add("os26-revs-on");
-      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} list={list} />);
+      if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) document.documentElement.classList.add("os26-revs-on");
+      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} />);
     }
   }
   document.documentElement.classList.add("os26-on");

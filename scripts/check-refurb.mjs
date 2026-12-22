@@ -12,7 +12,7 @@ const need = (ok, why) => { if (!ok) bad.push(why); };
 const form = item.indexOf("elsif rf_todo == blank"), buyAt = item.indexOf("render 'os26-refurb-buy', p: product -%}"), final = item.indexOf("Final sale:");
 need(form > 0 && buyAt > form && !/els|endif/.test(item.slice(form + 5, buyAt)), "os26-refurb-item: Buy now must sit inside {% elsif rf_todo == blank %}");
 need(list.indexOf("Final sale:") > 0 && list.indexOf("Final sale:") < list.indexOf("{{ rf_rows }}"), "os26-refurb: the final-sale line must stand above the machines, whose buttons lead straight to checkout");
-need(/RMA \{\{ p\.variants\.first\.sku/.test(list) && /RMA \{\{ rf_rma/.test(item) && /rf_site == 'US' and rf_no > 999 and rf_no_text == rf_parts\.last/.test(todo) && /x \| strip\s*if x_bare == ''\s*assign rf_rma_ok = false/.test(todo), "the RMA number shown must be the SKU (it is what the order and the warehouse see), and a machine without one must not be sold");
+need(/RMA \{\{ p\.variants\.first\.sku/.test(list) && /RMA \{\{ rf_rma/.test(item) && /rf_site_ok and rf_no > 999 and rf_no_text == rf_parts\.last/.test(todo) && /x \| strip\s*if x_bare == ''\s*assign rf_rma_ok = false/.test(todo), "the RMA number shown must be the SKU (it is what the order and the warehouse see), and a machine without one must not be sold");
 need(final > 0 && final < buyAt, "os26-refurb-item: the final-sale line must stand above the buy button");
 need(/if rf_todo != blank -%}\s*\{%- continue/.test(list) && /unless p\.available -%}\s*\{%- continue/.test(list), "os26-refurb: sold and unfinished machines must be left out of the list");
 need(/if rf_n == 0 and rf_draft/.test(list) && /if theme\.role != 'main' -%}\{%- assign rf_draft = true/.test(list), "os26-refurb: sample machines may be printed only when theme.role is not 'main'");
@@ -90,5 +90,11 @@ for (const [f, s] of [["os26-refurb", list], ["os26-refurb-item", item]]) {
   const w = /\bas[- ]is\b|sold out|like new|certified|30-day returns/i.exec(s);
   need(!w, `${f}: says "${w?.[0]}". "As is" clashes with the written warranty, "sold out" must never show, and nothing promises more than "refurbished"`);
 }
+/* The RMA number as the store really reads it: the snippet is rendered with right and wrong numbers (gpt-review 12-21). */
+const { Liquid } = await import("liquidjs");
+const engine = new Liquid(), snippet = engine.parse(readFileSync("shopify-theme/snippets/os26-refurb-check.liquid", "utf8").replace(/\{% doc %\}[^]*?\{% enddoc %\}/, ""));
+const missing = (sku) => engine.renderSync(snippet, { p: { type: "Refurbished machine", price: 100, featured_image: { alt: "This machine" }, metafields: { refurb: { condition: { value: "Good" }, included: { value: "Machine" } } }, variants: Object.assign([{ sku, inventory_management: "shopify", inventory_policy: "deny", inventory_quantity: 1 }], { first: { sku, inventory_management: "shopify", inventory_policy: "deny", inventory_quantity: 1 } }) } }).trim();
+for (const sku of ["RE-OCL-HRA07-8038-US01-10656", "RE-X-US02-1000"]) need(!missing(sku), `os26-refurb-check: ${sku} is a right RMA number, but the page says "${missing(sku)}" is missing`);
+for (const sku of ["RE-X-US-10656", "RE-X-USXYZ-10656", "RE-X-US1-10656", "RE-X-US011-10656", "RE-X-USA1-10656", "RE-X-US0A-10656", "RE-X-CA01-10656", "RE--US01-10656", "RE-US01-10656", "RE-X-US01-10656-2044", "RE-X-US01-10656A", "X-Y-US01-10656", "RE-X-US01", ""]) need(/RMA number/.test(missing(sku)), `os26-refurb-check: "${sku}" is no RMA number (RE-model-US and two digits-serial), but the machine could be sold with it`);
 if (bad.length) { console.error(`Refurbished machines:\n  ${bad.join("\n  ")}`); process.exit(1); }
 console.log("refurbished machines: only complete, unsold machines can be bought");

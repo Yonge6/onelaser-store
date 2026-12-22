@@ -939,11 +939,8 @@ details[open] > .spec-accordion-header .os26-spec-peek { visibility: hidden; }
   body:has(.os26-pdp) #FAQS .feature-card-inner { min-height: 0 !important; }
   body:has(.os26-pdp) #FAQS .feature-card-title { margin: 0 0 6px !important; }
 }
-/* the review app's own list opens in a popup (src/shopify/pdp.js, data-os26-judge): the page shows the reviews once */
+/* the review app's own list: the page shows the reviews once, in #os26-revs */
 .os26-revs-on #MainContent .shopify-app-block:has(.jdgm-review-widget, #judgeme_product_reviews) { display: none; }
-#os26-revs > .os26-revs-all { margin: -32px auto 56px !important; text-align: center; }
-#os26-revs .os26-revs-all button { padding: 8px 4px; border: 0; background: none; font: 600 16px/24px Poppins, sans-serif; color: var(--pdp-link); cursor: pointer; }
-#os26-revs .os26-revs-all button:hover { text-decoration: underline; }
 /* titles start at the left, on a phone too (12-21) */
 body:has(.os26-pdp) #MainContent :is(.main-title, .h2.heading) { text-align: left !important; }
 /* the questions stand on the page's left line, like every other block (12-21) */

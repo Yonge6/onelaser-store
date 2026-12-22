@@ -39,15 +39,15 @@ const noteRefurb = (items) => {
   d.cart = { ...d.cart, refurb: !n ? "" : n === items.length ? "only" : "mixed" };
 };
 /* The count the store has right now (gifts included). Only a refresh of what is shown: if it fails, nothing changes. */
-let asked = 0, shown = 0; // readings are numbered: a slow, older one never replaces what a newer one said
+let asked = 0, shown = 0, newest = null; // readings are numbered: a slow, older one never replaces what a newer one said, and whoever waited for it gets the newer one
 const refresh = async () => {
   const mine = (asked += 1);
   try {
     const r = await fetch("/cart.js", { headers: json, cache: "no-store" });
     if (!r.ok) return null;
     const cart = await r.json();
-    if (mine < shown) return cart;
-    shown = mine; count = cart.item_count; noteRefurb(cart.items || []); lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
+    if (mine < shown) return newest;
+    shown = mine; newest = cart; count = cart.item_count; noteRefurb(cart.items || []); lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
     settle();
     return cart;
   } catch { return null; }

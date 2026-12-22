@@ -15,9 +15,19 @@
   assign rf_no = rf_parts.last | plus: 0
   assign rf_no_text = rf_no | append: ''
   assign rf_from_end = rf_parts | reverse
-  assign rf_site = rf_from_end[1] | slice: 0, 2
+  comment
+    The site is US and two digits (US01, US02), nothing else: with a 1 in front the digits must read the same as a number.
+  endcomment
+  assign rf_site = rf_from_end[1]
+  assign rf_site_two = rf_site | slice: 0, 2
+  assign rf_site_text = rf_site | slice: 2, 9 | prepend: '1'
+  assign rf_site_no = rf_site_text | plus: 0 | append: ''
+  assign rf_site_ok = false
+  if rf_site.size == 4 and rf_site_two == 'US' and rf_site_no == rf_site_text
+    assign rf_site_ok = true
+  endif
   assign rf_rma_ok = false
-  if rf_parts.first == 'RE' and rf_parts.size > 3 and rf_site == 'US' and rf_no > 999 and rf_no_text == rf_parts.last
+  if rf_parts.first == 'RE' and rf_parts.size > 3 and rf_site_ok and rf_no > 999 and rf_no_text == rf_parts.last
     assign rf_rma_ok = true
   endif
   for x in rf_parts

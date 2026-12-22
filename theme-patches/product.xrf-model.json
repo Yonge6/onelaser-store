@@ -531,14 +531,14 @@
         "card_8": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/38B27E42-A9F1-4939-A9C1-29590E0826CB.jpg",
             "title": "Say yes to longer, taller jobs",
             "group": "Materials and projects",
             "text": "Add the Riser Base for work up to 8.5 in tall, and feed long boards straight through.",
             "lead": "Too long or too tall for most desktops? Two add-ons open XRF up.",
             "facts": "Up to 8.5 in tall with the riser|No length limit|Rotary-ready",
             "sections": "",
-            "items": "38B27E42-A9F1-4939-A9C1-29590E0826CB.jpg | Long boards feed themselves | The optional conveyor moves the board in step with the job, so a long sign comes out as one piece. It needs the Riser Base.\nOneLaser_XRFGen2_Product_Image_BusinessExpansionOptionalHeightVariant2_EN_v2.webp | Room for tall pieces | The optional Riser Base makes room for work up to 8.5 in tall, 40 oz tumblers included. Long stock slides straight through.\nos26-hydra-rotary.webp | Cups and bottles | Add a rotary to engrave tumblers, cups and bottles all the way around. Sold separately; use it with the Riser Base.",
-            "image_asset": "os26-xrf-cover-long.webp"
+            "items": "38B27E42-A9F1-4939-A9C1-29590E0826CB.jpg | Long boards feed themselves | The optional conveyor moves the board in step with the job, so a long sign comes out as one piece. It needs the Riser Base.\nOneLaser_XRFGen2_Product_Image_BusinessExpansionOptionalHeightVariant2_EN_v2.webp | Room for tall pieces | The optional Riser Base makes room for work up to 8.5 in tall, 40 oz tumblers included. Long stock slides straight through.\nos26-hydra-rotary.webp | Cups and bottles | Add a rotary to engrave tumblers, cups and bottles all the way around. Sold separately; use it with the Riser Base."
           }
         },
         "card_9": {
