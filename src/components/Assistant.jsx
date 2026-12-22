@@ -300,14 +300,9 @@ function guide(ans, intro = "") {
 
 const compatReply = () => ({ text: "Compatibility is listed in the product description. If you're unsure which machine it fits, an expert can check for you.", links: [["Book a free call", "/pages/sales-consultation"]] });
 const MONTHLY = /month|financ|installment|pay over/; // "How much would it cost per month?" is not answered with the full price
-/* A machine that is not for sale yet (COMING_SOON): its price is told, and that it cannot be ordered; no ship date, no payment plan. */
-const SELLS = /\b(?:buy|purchase|order|pre-?order|in stock|available|availability|release[sd]?|launch(?:es|ed)?|checkout|cart|sale|deal|discount|coming)\b|\bwhen\b.{0,40}\b(?:ship|deliver|out|get)/;
-const soonReply = (p) => ({ text: [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) }), "It's coming soon and can't be ordered yet."],
-  links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"], next: ["Key specs", "Talk to a person"] });
 /** Replies about the product being viewed; null when the question is about something else. */
 function productReply(s, p) {
   if (!p) return null;
-  if (soon(p.handle) && (PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s))) return soonReply(p);
   const save = p.compareAt > p.price ? p.compareAt - p.price : 0;
   if (has(s, ["ship", "deliver", "return", "refund", "warranty"])) return null; // store-wide answers, even on a product page ("how much is shipping")
   // "Compare Cobra and Hydra by work area" on a Cobra page is a cross-series question, answered by the general rules
@@ -564,10 +559,28 @@ const finalReply = (s) => ({
   links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"], write], src: ["OneLaser warranty and return policy"], next: ["What do owners say?", "Talk to a person"],
 });
 const letters = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+/* A machine that is not for sale yet (COMING_SOON): whoever asks its price, how to pay, buy or when it comes hears the price and
+   that it cannot be ordered yet; no ship date, no payment plan. Asked before every other rule, so none of them offers a lease.
+   Not for a question about an order that exists, returns, warranty, freight rates, a part, or another machine. */
+const SELLS = /\b(?:buy|buying|purchase|order|pre-?order|in stock|available|availability|release[sd]?|launch(?:es|ed)?|checkout|cart|sale|deal|discount|coming)\b|\bwhen\b.{0,40}\b(?:ship|deliver|out|get)|买|购|下单|订购|预订|开售|上市|发售|什么时候|comprar|cuándo|acheter|quand|kaufen|wann|買|購入|発売|いつ/;
+const PAYS = /\b(?:leas(?:e|ing)|loans?|afford|credit|pay|paying|down payment)\b/;
+const PLACED = /\b(?:my|our|an?|existing|previous|past) (?:existing |previous |past |recent )?(?:order|package|shipment|purchase)\b(?! (?:button|now))|\border (?:status|number|history)\b|\btrack|订单|注文(?:状況|番号|した)|mi pedido|ma commande|meine bestellung/;
+const soonReply = (p) => ({ text: [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) }), "It's coming soon and can't be ordered yet."],
+  links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"], next: ["Key specs", "Talk to a person"] });
+function soonAsked(s, product) {
+  if (!(PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s) || PAYS.test(s))) return null;
+  if ([TERMS, RETURNS, CANCEL, PLACED, OWED, SAMPLE, VISIT, NOT_OURS, SOFT, OTHER_PART, /warrant|guarant|refurb/].some((re) => re.test(s)) || SHIP_COST(s) || COMPARES(s)) return null;
+  const said = s.replace(NO_SPARE, " ");
+  if (PARTS.some(([re]) => re.test(said))) return null;
+  const named = machinesIn(s, product).map((x) => x.h || x.page), p = named.length ? named.every((h) => h === named[0]) && (named[0] === product?.handle ? product : byHandle[named[0]]) : product;
+  return p && soon(p.handle) ? p : null;
+}
 function usualReply(s, product) {
   const line = [tx("Call {phone}", { phone }), `tel:${contact.tel}`];
   if (PVC.test(s)) return { text: PVC_NOTE, src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
   const own1 = product?.series === "vertigo" ? quickAnswers(product)[0][1] : null; // "engraves only": said whenever cutting comes up
+  const waits = soonAsked(s, product);
+  if (waits) return soonReply(waits);
   const asked = GENERAL.find(([q]) => letters(s) === letters(tidy(normalize(q)))); // one of our own suggested questions: its own answer, never a guess
   if (asked && !(finalSale(product) && CARE.test(s))) return { text: own1 && /cut/.test(asked[0]) ? [own1, asked[1]] : asked[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
   if (HELLO.test(s)) return { text: HELLO_NOTE, src: [], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };

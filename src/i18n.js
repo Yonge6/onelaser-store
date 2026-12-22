@@ -60,7 +60,10 @@ export const onLang = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 export const useLang = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), getLang);
 /** "1,200 mm/s" reads as 1.2 in German, Spanish and French, and "1.200" beside "0.07 mm" is no clearer: figures are written
     2000 and 30 000 there (a space that does not break). Prices keep the store's own way of writing ($8,399; 3.500 $). */
-const SIGN = "(?:[A-Z]{1,3})?\\p{Sc}", CODE = "(?:(?:US|CA|AU|NZ|SG|HK)D|EUR|GBP|JPY|CNY|CHF|MXN|INR|BRL|SEK|NOK|DKK|PLN)", N = "\\d+(?:[.,\\u00a0]\\d+)*k?";
+const SIGN = "(?:[A-Z]{1,3})?\\p{Sc}";
+/** The currency codes our prices can carry; any other three capitals ("XRF") are no currency. */
+export const CODE = "(?:(?:US|CA|AU|NZ|SG|HK)D|EUR|GBP|JPY|CNY|CHF|MXN|INR|BRL|SEK|NOK|DKK|PLN)";
+const N = "\\d+(?:[.,\\u00a0]\\d+)*k?";
 /** The units a figure can have on our pages. */
 export const UNIT = "(?:[mck]?m|in|ft|DPI|PPI|dpi|ppi|[km]?W|watts?|kg|lbs?|h|hrs?|hours?|min|[kM]?Hz|CFM|RPM|rpm|dB|psi|VA)(?![A-Za-z])";
 const TO = "(?:\\s?[–—-]\\s?|\\s(?:to|or|and|bis|oder|und|à|ou|et|a|o|y|hasta)\\s)";

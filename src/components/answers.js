@@ -1,4 +1,4 @@
-import { homeFaq } from "../data/site.js";
+import { homeFaq, soon } from "../data/site.js";
 import { shortArea } from "./Glance.jsx";
 
 /* Plain answers to what buyers ask most, built from the catalog specs and the store FAQ (no claims beyond those). */
@@ -21,6 +21,6 @@ export function quickAnswers(p) {
   if (p.series !== "vertigo") out.push(["Can it engrave tumblers and other round items?", "Yes, with a rotary attachment (sold separately). If drinkware is most of your work, VertiGo holds tumblers upright with its rotary built in."]);
   out.push(["What software does it use?", faqText("Which software")]);
   out.push(["What warranty do I get?", ["xrf", "hydra", "legacy"].includes(p.series) ? "3 years on mechanical parts, 2 years on electrical components, 1 year on optics and the laser source." : p.series === "vertigo" ? "1 year on mechanical and electrical parts, 6 months on the laser source, 1 month on lens and mirror." : "1 year on mechanical and electrical parts. Optical lenses are not covered."]);
-  out.push(["Can I pay monthly?", faqText("Is financing available")]);
+  if (!soon(p.handle)) out.push(["Can I pay monthly?", faqText("Is financing available")]);
   return out.map(([q, a]) => [q, a, name]);
 }

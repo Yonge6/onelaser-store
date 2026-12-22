@@ -1,4 +1,4 @@
-import { figure, getLang, onLang, UNIT } from "../i18n.js";
+import { CODE, figure, getLang, onLang, UNIT } from "../i18n.js";
 import { loadPageDict } from "./lang.js";
 
 /* A product page of the old theme in the visitor's language. The store itself is English and these pages are drawn by
@@ -75,7 +75,7 @@ export function translate(text, words) {
 
 /* A value the list does not have ("1,200 mm/s", "2,000 DPI"; or "1,200" with its "mm/s" in the next element) still gets the
    language's figures. A lone number without a unit is left alone: it may be a price whose $ stands in another element. */
-const WITH_UNIT = new RegExp(`\\d\\s*${UNIT}`), UNIT_NEXT = new RegExp(`^\\s*${UNIT}`), PRICED = /(?:\p{Sc}|\b[A-Z]{3})\s*$/u;
+const WITH_UNIT = new RegExp(`\\d\\s*${UNIT}`), UNIT_NEXT = new RegExp(`^\\s*${UNIT}`), PRICED = new RegExp(`(?:\\p{Sc}|\\b${CODE}|\\b[A-Z]{3}(?=\\u00a0))\\s*$`, "u");
 export const spec = (text, before = "", after = "") => (WITH_UNIT.test(text) || (/^[\s\d.,–-]+$/.test(text) && UNIT_NEXT.test(after) && !PRICED.test(before)) ? figure(text) : text);
 /** What stands right before and right after a piece of text, inside the element around its own. */
 const beside = (node) => {
