@@ -68,8 +68,9 @@ export const nav = [
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],
+    // No Accessories here, and no knowledge base under Accessories and Materials (the user, 12-22; scripts/check-header-fit.mjs): both have their own place in the bar.
     // Refurbished stands right under "All laser machines", then Clearance; each is hidden while none is on sale (snippets/os26-data.liquid)
-    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Clearance", "/collections/clearance"], ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
+    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Clearance", "/collections/clearance"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
   /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
      "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own
@@ -84,7 +85,7 @@ export const nav = [
       { title: "Expansion", to: "/collections/expansion", desc: "Riser base, conveyor and air assist", product: "onelaser-automatic-conveyor-feeder", from: "expansion" },
       { title: "Software & Training", to: "/collections/software", desc: "LightBurn and 1-on-1 training", product: "lightburn-software-pro-license-key", from: "software" },
     ],
-    more: [["All accessories", "/collections/accessories"], ["Materials", "/collections/materials"], ["Product Knowledge Base", "/wiki"]],
+    more: [["All accessories", "/collections/accessories"], ["Materials", "/collections/materials"]],
     action: ["Not sure what fits? Ask an engineer", "book"],
   },
   {
@@ -94,7 +95,7 @@ export const nav = [
       { title: "Leatherette", to: "/collections/leatherette", desc: "Heat-activated sheets for patches and gifts", image: "material-leather.webp", from: "leatherette" },
       { title: "Material settings", to: "/wiki/materials", desc: "Speed and power guides for each material", image: "home-project-walnut-mountain-wall.webp" },
     ],
-    more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"], ["Product Knowledge Base", "/wiki"]],
+    more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"]],
     action: ["Shop all materials", "/collections/materials"],
   },
   ...(saleOn ? [{ label: promo.nav || "Black Friday", to: "/collections/deals", hot: true, mark: promo.navMark }] : []),
