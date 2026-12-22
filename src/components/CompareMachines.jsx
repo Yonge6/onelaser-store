@@ -14,7 +14,7 @@
    footer (snippets/os26-chrome.liquid). */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { t, tf } from "../i18n.js";
+import { figure, t, tf } from "../i18n.js";
 import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap } from "../lib.js";
 import { layer } from "../shopify/shop.js";
 import { COMPARE_EXTRA, COMPARE_LINES, COMPARE_NOT_BESIDE } from "../data/site.js";
@@ -23,7 +23,7 @@ import TalkBand from "./TalkBand.jsx";
 import { Icon, Link } from "./ui.jsx";
 
 const WORDS = new Set(SPEC_WORDS);
-const value = (v) => (v ? (WORDS.has(v) ? t(v) : v) : "—");
+const value = (v) => (v ? (WORDS.has(v) ? t(v) : figure(v)) : "—");
 
 /* Every machine that can be compared, by product line (COMPARE_LINES), with its spec rows. A machine of COMPARE_EXTRA
    (not in the bundled catalog yet) takes its short name from there, its price and picture from the store; the GitHub

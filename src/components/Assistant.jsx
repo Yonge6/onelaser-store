@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getLang, t, tf, tx as txNodes } from "../i18n.js";
+import { figure, getLang, t, tf, tx as txNodes } from "../i18n.js";
 import { lockScroll, byHandle, frontImg, img, money as usdText, openPopup, products, useFocusTrap, isTopDialog, dialogOpen, go } from "../lib.js";
 import { SHOP, SHOP_COPY, cur, shopData } from "../shopify/shop.js";
 import { liveChatOn, openLiveChat } from "../shopify/livechat.js";
@@ -728,7 +728,7 @@ function Table({ data }) {
   // a saved chat may name a machine that is no longer sold: drop its column from the header and every row alike
   const keep = data.cols.map((h, i) => [byHandle[h], i]).filter(([p]) => p);
   const list = keep.map(([p]) => p), heads = headings(list);
-  const rows = data.rows.map(([k, ...v]) => [k, ...keep.map(([p, i]) => (k === "Price" ? (p.priceVaries ? tx("From {price}", { price: money(p.price) }) : money(p.price)) : v[i]))]);
+  const rows = data.rows.map(([k, ...v]) => [k, ...keep.map(([p, i]) => (k === "Price" ? (p.priceVaries ? tx("From {price}", { price: money(p.price) }) : money(p.price)) : figure(v[i])))]);
   return (
     <div className="ai-table-wrap">
       <table className="ai-table">
@@ -961,7 +961,7 @@ export default function Assistant({ product, guides }) {
                           {m.quick.options.map(([v, l]) => <button key={v} type="button" disabled={!last} className={ans[m.quick.id] === v ? "on" : ""} onClick={() => pick(m.quick.id, v, t(l))}>{t(l)}</button>)}
                         </div>
                       )}
-                      {m.specs && <dl className="ai-specs">{m.specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{v}</dd></div>)}</dl>}
+                      {m.specs && <dl className="ai-specs">{m.specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{figure(v)}</dd></div>)}</dl>}
                       {m.table && <Table data={m.table} />}
                       {m.options && <ul className="ai-opts">{m.options.map(([o, pr, was]) => <li key={o}><span>{o}</span><b>{money(pr)}{was > pr && <s>{money(was)}</s>}</b></li>)}</ul>}
                       {m.quotes && <ul className="ai-quotes">{m.quotes.map((r) => <li key={r.name}><span className="ai-stars" aria-label={t("5 out of 5 stars")}>★★★★★</span><p>“{r.text}”</p><small>{r.name} · {r.product}</small></li>)}</ul>}
