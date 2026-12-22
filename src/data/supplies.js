@@ -2,6 +2,7 @@
    page (read 2026-12-12) or, for laser settings, from 1laser.com/pages/laser-cutter-engraving-settings-for-different-materials.
    Prices, options and stock are never written here: they come from the store. Text in NOTES and ROTARIES is shown through
    t(), so scripts/check-i18n.mjs asks for its translations. */
+import { bare } from "../picurl.js";
 
 /* Where the sheet is in every MakerDepot pack photo: left, top and side as a share of the picture. The leatherette sheets
    stand further right than the acrylic ones: the acrylic place would show the dark edge between two sheets. The swatches
@@ -11,7 +12,7 @@ const SIDE = 1254; // all pack photos are 1254 x 1254
 export const swatch = (src, group, size = 112) => (src ? part(src, [...CUT[group], CUT[group][2]].map((n) => Math.round(n * SIDE)), size) : "");
 
 /** One part of a store picture, cut out by Shopify's image server: [left, top, width, height] in the picture's own pixels. */
-export const part = (src, [x, y, w, h], size = 700) => `${src}${src.includes("?") ? "&" : "?"}crop=region&crop_left=${x}&crop_top=${y}&crop_width=${w}&crop_height=${h}&width=${Math.min(size, w)}`;
+export const part = (src, [x, y, w, h], size = 700) => { const s = bare(src); return `${s}${s.includes("?") ? "&" : "?"}crop=region&crop_left=${x}&crop_top=${y}&crop_width=${w}&crop_height=${h}&width=${Math.min(size, w)}`; };
 
 export const FREE_SHIP_OVER = 99; // the store's shipping calculator, checked 2026-12-12 with acrylic to a California address: 1 and 2 packs are charged, 3 packs ($107.97) ship free
 

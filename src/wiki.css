@@ -242,7 +242,7 @@
 .wk-others small { margin-left: 6px; color: var(--muted); font-size: 12px; }
 .wk-top { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .wk-top a { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 4px; border-bottom: 1px solid var(--line); }
-.wk-top em { font-style: normal; font-size: 20px; font-weight: 700; color: #c8c9cc; }
+.wk-top em { font-style: normal; font-size: 20px; font-weight: 700; color: var(--muted); }
 .wk-top b { display: block; font-size: 16px; line-height: 24px; color: var(--title); }
 .wk-top small { font-size: 12px; color: var(--muted); }
 .wk-top i { font-style: normal; font-size: 14px; color: var(--muted); white-space: nowrap; }

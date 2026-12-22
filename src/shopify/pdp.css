@@ -372,6 +372,7 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-assure-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .os26-assure-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--pdp-ink); border-radius: 999px; background: #fff; color: var(--pdp-ink) !important; font: 600 16px/24px Poppins, sans-serif !important; text-decoration: none !important; transition: background-color .15s, color .15s; }
 .os26-assure-btn svg { flex: none; width: 20px; height: 20px; }
+@media (min-width: 750px) and (max-width: 1099px) { .os26-assure-btn { padding: 0 8px; font-size: 14px !important; line-height: 20px !important; white-space: nowrap; } .os26-assure-btn svg { display: none; } } /* two narrow columns: one line each, as on phones */
 .os26-assure-btn:hover { background: #f5f5f7; }
 .os26-assure-btn--main { background: var(--pdp-ink); color: #fff !important; }
 .os26-assure-btn--main:hover { background: #2c2c30; }

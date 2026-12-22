@@ -2,7 +2,8 @@
    swatch, the facts name only products the catalog has, and the theme section prints no search-engine data (the
    StoreSEO app does, and the SEO team wants each kind once per page). */
 import { readFileSync, readdirSync } from "node:fs";
-import { CLOSER, CUT, FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family } from "../src/data/supplies.js";
+import { CLOSER, CUT, FAMILIES, MATERIALS, ROTARIES, SHIPS_FREE, VERSION_FOR, family, swatch } from "../src/data/supplies.js";
+import { oncePerFile, sized } from "../src/picurl.js";
 const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
 const colors = JSON.parse(readFileSync("src/data/swatches.json", "utf8"));
 const by = Object.fromEntries(products.map((p) => [p.handle, p]));
@@ -54,11 +55,10 @@ for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith("
 }
 /* 12-22: PiBurn OMNI said "01 / 10" with 9 pictures: the store's address and the catalog's name the same file. */
 {
-  const lib = readFileSync("src/lib.js", "utf8"), one = lib.match(/export const oncePerFile = (.*);\n/)?.[1], size = lib.match(/export const img = (.*);\n/)?.[1];
-  const f = one && new Function(`return ${one}`)(), g = size && new Function(`return ${size}`)();
-  const a = "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=1400", b = "https://cdn.shopify.com/s/files/1/2/3/files/x.png?v=1", c = "https://cdn.shopify.com/s/files/1/2/3/files/y.png?v=1";
-  if (!f || f([a, c, null, b]).join() !== [a, c].join()) fails.push("src/lib.js: oncePerFile keeps one address per file, in the order given");
-  if (!g || g(a, 160) !== "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=160" || g("https://x/y.png?width=20", 5) !== "https://x/y.png?width=5" || g("https://x/y.png", 5) !== "https://x/y.png?width=5" || g("") !== "") fails.push("src/lib.js: img() asks for one width only");
+  const a = "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=1400", b = "https://cdn.shopify.com/s/files/1/2/3/4/files/x.png?v=1", c = "https://cdn.shopify.com/s/files/1/2/3/4/files/y.png?v=1", d = "https://www.1laser.com/cdn/shop/products/x.png?v=1";
+  if (oncePerFile([a, c, null, b, d]).join() !== [a, c, d].join()) fails.push("src/picurl.js: oncePerFile keeps one address per file, in the order given, and never drops another file of the same name");
+  for (const [src, want] of [[a, "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=96"], ["//h/x.png?width=1400&width=160", "//h/x.png?width=96"], ["//h/x.png?width=5&v=1&crop=center", "//h/x.png?v=1&crop=center&width=96"], ["//h/x.png", "//h/x.png?width=96"]]) if (sized(src, 96) !== want) fails.push(`src/picurl.js: sized("${src}", 96) gives ${sized(src, 96)}, not ${want}`);
+  if ((swatch(a, "acrylic", 96).match(/width=/g) || []).filter((x) => x === "width=").length !== 2 || !/&crop_width=\d+&crop_height=\d+&width=96$/.test(swatch(a, "acrylic", 96))) fails.push("src/data/supplies.js part(): a colour's picture asks for one width only (use bare)");
   if ((page.match(/const photos = oncePerFile\(/g) || []).length !== 2) fails.push("src/pages/Supply.jsx: a product's pictures go through oncePerFile, or the first one shows twice");
   if (!/const pictureOf = \(v\) => own\(\)\.pics\?\.\[v\.id\] \|\|/.test(page)) fails.push("src/pages/Supply.jsx pictureOf: the store's address first (the page was drawn with it), or the first picture is fetched twice and jumps");
 }
