@@ -17,6 +17,7 @@
 | `condition` | 必填。成色，一句话 |
 | `included` | 必填。包含什么，一条一行 |
 | `new_handle` | 可不填。拿来比价的新机商品 |
+| `model` | 可不填。参数表用哪个型号：Hydra 7 一代（80W+38W）、XRF 38W、XT 55W 会按 RMA 编号自动认；其他型号填 `hydra-9-gen1`、`cobra-10` 这类代号，见 `src/data/refurb.js`。不填也认不出就不显示参数 |
 | `work_done` | 可不填。修了什么，一条一行 |
 | `condition_note` | 可不填。划痕等细节 |
 | `rma` | 可不填。带旧订单号的完整 RMA 号，页面不显示 |

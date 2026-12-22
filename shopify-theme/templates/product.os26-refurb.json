@@ -7,19 +7,50 @@
         "a": {
           "type": "sample",
           "settings": {
+            "on": "onelaser-hydra-9-laser-engraving-machine",
             "name": "Refurbished OneLaser Hydra 7 (80W Glass + 38W RF)",
+            "rma": "RE-OCL-HRA07-8038-US01-10656",
             "condition": "To be confirmed",
             "work_done": "Repaired by our engineer\nFully tested after the repair",
             "included": "To be confirmed",
             "about": "First-generation Hydra 7 with two lasers in one cabinet: an 80W glass tube and a 38W RF metal tube.",
-            "picture": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_d0085122-d2b3-4e5a-a510-6b0e8409eb5c.png?v=1742910341&width=1400",
-            "new_handle": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine",
-            "rma": "RE-OCL-HRA07-8038-US01-10656"
+            "pictures": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_d0085122-d2b3-4e5a-a510-6b0e8409eb5c.png?v=1742910341\nhttps://cdn.shopify.com/s/files/1/0747/8748/7778/files/Hydar7.png?v=1766389308\nhttps://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_5639f265-3d07-48d8-b9cd-15c2ddb03e87.png?v=1766389308\nhttps://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_8cf573e7-ef62-4252-a027-86a158edf831.png?v=1766389308\nhttps://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_175237aa-fb19-4747-9152-461a57ac38b5.png?v=1766389308\nhttps://cdn.shopify.com/s/files/1/0747/8748/7778/files/80W_f0e592c0-1dc0-4e79-9eae-ac231faae61b.png?v=1766389308",
+            "new_handle": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"
+          }
+        },
+        "b": {
+          "type": "sample",
+          "settings": {
+            "on": "onelaser-xrf-desktop-laser-machine",
+            "name": "Refurbished OneLaser XRF (38W RF)",
+            "rma": "RE-ODL-XRF-38-US01-11019",
+            "condition": "To be confirmed",
+            "work_done": "Repaired by our engineer\nFully tested after the repair",
+            "included": "To be confirmed",
+            "about": "First-generation XRF desktop laser with an air-cooled 38W RF metal tube.",
+            "pictures": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/XRF_360cdcd1-c129-44be-a750-7da43a587a00.png?v=1782463970\nhttps://cdn.shopify.com/s/files/1/0747/8748/7778/files/onelaser-xrf-listing-21-product-open-lid.webp?v=1788945643",
+            "new_handle": "onelaser-xrf-desktop-laser-machine"
+          }
+        },
+        "c": {
+          "type": "sample",
+          "settings": {
+            "on": "onelaser-xt-desktop-laser-machine",
+            "name": "Refurbished OneLaser XT (55W Glass)",
+            "rma": "RE-ODL-XT-55-US01-10443",
+            "condition": "To be confirmed",
+            "work_done": "Repaired by our engineer\nFully tested after the repair",
+            "included": "To be confirmed",
+            "about": "Desktop laser with a 55W glass tube and built-in water cooling.",
+            "pictures": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/X_-18_png.png?v=1780283869",
+            "new_handle": "onelaser-xt-desktop-laser-machine"
           }
         }
       },
       "block_order": [
-        "a"
+        "a",
+        "b",
+        "c"
       ],
       "settings": {}
     }

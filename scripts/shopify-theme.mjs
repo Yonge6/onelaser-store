@@ -8,6 +8,8 @@ import { pathToFileURL } from "node:url";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
 import { SISTERS } from "../src/data/supplies.js";
+import { ROW_GROUPS } from "../src/data/compare.js";
+import { REFURB_LIST_POINTS, REFURB_MODELS, REFURB_POINTS } from "../src/data/refurb.js";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -150,6 +152,34 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}
 `);
+/* The published figures of a refurbished machine's model (src/data/refurb.js). Values made of words carry data-t, which
+   src/shopify/refurb.js puts into the visitor's language; figures read the same everywhere. */
+{
+  const zh = (await import("../src/locales/zh.js")).default;
+  const safe = (x) => x.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const word = (tag, x) => (zh[x] ? `<${tag} data-t="${safe(x)}">${safe(x)}</${tag}>` : `<${tag}>${safe(x)}</${tag}>`);
+  const models = Object.entries(REFURB_MODELS);
+  const point = (m, [label, icon]) => (m.specs[label] ? `<li>{% render 'os26-feature-icon', name: '${icon}' %}<p>${word("b", label)} ${word("span", m.specs[label])}</p></li>` : "");
+  writeFileSync("shopify-theme/snippets/os26-refurb-model.liquid", `{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from src/data/refurb.js. Do not edit by hand.
+  What is published about the model of a refurbished machine; prints nothing for a model it does not know.
+  @param {string} sku - the RMA number
+  @param {string} [model] - the "refurb.model" metafield; wins over the RMA number
+  @param {string} part - 'list' (short lines), 'points' (lines under the name) 'specs' (every figure) or 'pics' (pictures of the series)
+{% enddoc %}
+{%- assign rf_m = model | default: '' -%}
+{%- if rf_m == '' -%}
+${models.flatMap(([id, m]) => m.rma.map((r) => `  {%- assign rf_from = sku | slice: 0, ${r.length} -%}{%- if rf_from == '${r}' -%}{%- assign rf_m = '${id}' -%}{%- endif -%}`)).join("\n")}
+{%- endif -%}
+{%- case rf_m -%}
+${models.map(([id, m]) => `{%- when '${id}' -%}
+  {%- if part == 'specs' -%}${ROW_GROUPS.flatMap(([, rows]) => rows).filter((r) => m.specs[r]).map((r) => `<div>${word("dt", r)}${word("dd", m.specs[r])}</div>`).join("")}
+  {%- elsif part == 'pics' -%}${(m.pics || []).map((f) => { statSync(join(out, `os26-${f}`)); return `<img src="{{ 'os26-${f}' | asset_url }}" alt="" loading="lazy">`; }).join("")}
+  {%- else -%}${REFURB_POINTS.slice(0, REFURB_LIST_POINTS).map((x) => point(m, x)).join("")}{%- if part == 'points' -%}${REFURB_POINTS.slice(REFURB_LIST_POINTS).map((x) => point(m, x)).join("")}{%- endif -%}
+  {%- endif -%}`).join("\n")}
+{%- endcase -%}
+`);
+}
 /* The row of sister products on the material and accessory pages, before the page script starts (src/pages/Supply.jsx, Sisters). */
 writeFileSync("shopify-theme/snippets/os26-supply-sisters.liquid", `{% doc %}
   Written by scripts/shopify-theme.mjs (npm run theme) from SISTERS in src/data/supplies.js. Do not edit by hand.

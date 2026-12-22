@@ -22,20 +22,21 @@
       {%- assign rf_new = false -%}
       {%- if rf.new_handle.value != blank -%}{%- assign rf_new = all_products[rf.new_handle.value] -%}{%- endif -%}
       <li class="rf-row">
-        <a class="rf-pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.featured_image | image_url: width: 480 }}" alt="" width="480" height="{{ 480 | divided_by: p.featured_image.aspect_ratio | round }}" loading="lazy"></a>
+        <a class="rf-pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.featured_image | image_url: width: 720 }}" alt="" width="720" height="{{ 720 | divided_by: p.featured_image.aspect_ratio | round }}" loading="lazy"></a>
         <div class="rf-what">
-          <h2><a href="{{ p.url }}">{{ p.title | remove: 'Refurbished ' | remove: 'OneLaser ' | escape }}</a></h2>
-          <p><b>{{ rf.condition.value | escape }}</b></p>
-          <p><span data-t="What’s included">What’s included</span>: {{ rf.included.value | join: ', ' | escape }}</p>
+          <h3><a href="{{ p.url }}">{{ p.title | remove: 'Refurbished ' | remove: 'OneLaser ' | escape }}</a></h3>
           <p class="rf-rma" id="rf-rma-{{ p.variants.first.id }}">RMA {{ p.variants.first.sku | escape }}</p>
-        </div>
-        <div class="rf-pay">
-          <strong class="rf-price">{{ p.price | money_without_trailing_zeros }}</strong>
-          {%- if rf_new and rf_new.price > p.price -%}<small><span data-t="Compare to new:">Compare to new:</span> {{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</small>{%- endif -%}
+          <ul class="rf-points">{%- render 'os26-refurb-model', sku: p.variants.first.sku, model: rf.model.value, part: 'list' -%}</ul>
+          <dl class="rf-state">
+            <div><dt data-t="Condition">Condition</dt><dd>{{ rf.condition.value | escape }}</dd></div>
+            <div><dt data-t="What’s included">What’s included</dt><dd>{{ rf.included.value | join: ', ' | escape }}</dd></div>
+          </dl>
         </div>
         <div class="rf-go">
+          <strong class="rf-price">{{ p.price | money_without_trailing_zeros }}</strong>
+          {%- if rf_new and rf_new.price > p.price -%}<small><span data-t="Compare to new:">Compare to new:</span> {{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}, {{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</small>{%- endif -%}
           {%- render 'os26-refurb-buy', p: p -%}
-          <a href="{{ p.url }}" data-t="Photos and details">Photos and details</a>
+          <a class="ob-btn ob-btn-line" href="{{ p.url }}" data-t="Photos and details">Photos and details</a>
         </div>
       </li>
     {%- endfor -%}
@@ -45,35 +46,43 @@
       {%- assign s = block.settings -%}
       {%- assign rf_n = rf_n | plus: 1 -%}
       <li class="rf-row" {{ block.shopify_attributes }}>
-        <a class="rf-pic"{% if s.link != blank %} href="{{ s.link }}"{% endif %} tabindex="-1" aria-hidden="true">{%- if s.picture != blank -%}<img src="{{ s.picture | escape }}" alt="" loading="lazy">{%- endif -%}<em class="rf-sample">Sample</em></a>
+        <a class="rf-pic rf-cut"{% if s.link != blank %} href="{{ s.link }}"{% endif %} tabindex="-1" aria-hidden="true">{%- if s.picture != blank -%}<img src="{{ s.picture | escape }}" alt="" loading="lazy">{%- endif -%}<em class="rf-sample">Sample</em></a>
         <div class="rf-what">
-          <h2>{% if s.link != blank %}<a href="{{ s.link }}">{{ s.name | escape }}</a>{% else %}{{ s.name | escape }}{% endif %}</h2>
-          <p><b>{{ s.condition | escape }}</b></p>
+          <h3>{% if s.link != blank %}<a href="{{ s.link }}">{{ s.name | escape }}</a>{% else %}{{ s.name | escape }}{% endif %}</h3>
           <p class="rf-rma">RMA {{ s.rma | escape }}</p>
+          <ul class="rf-points">{%- render 'os26-refurb-model', sku: s.rma, part: 'list' -%}</ul>
+          <dl class="rf-state">
+            <div><dt data-t="Condition">Condition</dt><dd>{{ s.condition | escape }}</dd></div>
+            <div><dt data-t="What’s included">What’s included</dt><dd>{{ s.included | escape }}</dd></div>
+          </dl>
         </div>
-        <div class="rf-pay"><strong class="rf-price">{{ s.price | escape }}</strong></div>
         <div class="rf-go">
+          <strong class="rf-price">{{ s.price | escape }}</strong>
           {%- render 'os26-refurb-buy', p: product, sample: true -%}
-          {% if s.link != blank %}<a href="{{ s.link }}" data-t="Photos and details">Photos and details</a>{% endif %}
+          {% if s.link != blank %}<a class="ob-btn ob-btn-line" href="{{ s.link }}" data-t="Photos and details">Photos and details</a>{% endif %}
         </div>
       </li>
     {%- endfor -%}
   {%- endif -%}
 {%- endcapture -%}
-<div class="rf container">
-  <header class="rf-head">
-    <h1 data-t="Refurbished machines">Refurbished machines</h1>
-    <p data-t="Repaired and tested by OneLaser. One of each.">Repaired and tested by OneLaser. One of each.</p>
+{%- capture rf_days -%}{%- render 'os26-refurb-days' -%}{%- endcapture -%}{%- assign rf_days = rf_days | strip -%}
+<div class="rf rf-one container">
+  <header class="rf-hero">
+    <div>
+      <h1 data-t="Refurbished machines">Refurbished machines</h1>
+      <p data-t="Repaired and tested by OneLaser. One of each.">Repaired and tested by OneLaser. One of each.</p>
+      <ul class="rf-terms">
+        <li>{% render 'os26-feature-icon', name: 'box' %}<span data-t="Final sale: no returns or exchanges">Final sale: no returns or exchanges</span></li>
+        <li>{% render 'os26-feature-icon', name: 'tested' %}<span data-t="{n}-day limited warranty" data-n="{{ rf_days }}">{{ rf_days }}-day limited warranty</span></li>
+        <li>{% render 'os26-feature-icon', name: 'truck' %}<span data-t="Shipping is added at checkout">Shipping is added at checkout</span></li>
+      </ul>
+    </div>
+    <img src="{{ 'os26-hydra1-inside.webp' | asset_url }}" alt="" width="1200" height="800" fetchpriority="high">
   </header>
   {%- if rf_n > 0 -%}
-    <ul class="rf-terms">
-      <li data-t="Final sale: no returns or exchanges">Final sale: no returns or exchanges</li>
-      {%- capture rf_days -%}{%- render 'os26-refurb-days' -%}{%- endcapture -%}
-      <li data-t="{n}-day limited warranty" data-n="{{ rf_days | strip }}">{{ rf_days | strip }}-day limited warranty</li>
-      <li data-t="Shipping is added at checkout">Shipping is added at checkout</li>
-      <li><span data-t="Questions?">Questions?</span> <a href="tel:+16268004130">(626) 800-4130</a></li>
-    </ul>
+    <h2 class="rf-h2" data-t="Available now">Available now</h2>
     <ul class="rf-list">{{ rf_rows }}</ul>
+    {%- render 'os26-refurb-more', days: rf_days -%}
   {%- else -%}
     <div class="rf-none">
       <h2 data-t="No refurbished machines right now">No refurbished machines right now</h2>
@@ -90,6 +99,7 @@
       { "type": "text", "id": "name", "label": "Name" },
       { "type": "text", "id": "rma", "label": "RMA number" },
       { "type": "text", "id": "condition", "label": "Condition" },
+      { "type": "text", "id": "included", "label": "What is included" },
       { "type": "text", "id": "price", "label": "Price" },
       { "type": "text", "id": "picture", "label": "Picture address" },
       { "type": "text", "id": "link", "label": "Link" }
