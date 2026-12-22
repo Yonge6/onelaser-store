@@ -14,20 +14,21 @@ export function joinWords(text) {
   const plain = text.replace(MARKS, "");
   if (!HAN.test(plain) || typeof Intl === "undefined" || !Intl.Segmenter) return plain;
   words ||= new Intl.Segmenter("zh", { granularity: "word" });
-  const held = new Set(); // places where no break may fall
-  const hold = (from, to) => { for (let i = from + 1; i < to; i++) if (HAN.test(plain[i - 1]) && HAN.test(plain[i])) held.add(i); };
+  const held = new Set(), charAt = (i) => String.fromCodePoint(plain.codePointAt(i)); // held: places where no break may fall; a rare character ("𠮷") takes two places and is never cut
+  const hold = (from, to) => { let before = ""; for (let i = from; i < to; i += before.length) { const c = charAt(i); if (HAN.test(before) && HAN.test(c)) held.add(i); before = c; } };
   for (const { segment, index } of words.segment(plain)) {
     hold(index, index + segment.length);
-    if (index && LEANS.test(segment) && segment.length === 1 && HAN.test(plain[index - 1])) held.add(index);
+    if (index && LEANS.test(segment) && segment.length === 1 && /\p{Script=Han}$/u.test(plain.slice(0, index))) held.add(index);
   }
   for (const m of plain.matchAll(NAMES)) hold(m.index, m.index + m[0].length);
   const end = /\p{Script=Han}{2}[^\p{L}\p{N}]*$/u.exec(plain); // no single character alone on the last line ("都能|做")
-  if (end) held.add(end.index + 1);
+  if (end) held.add(end.index + charAt(end.index).length);
   let out = "", run = 0;
-  for (let i = 0; i < plain.length; i++) {
+  for (let i = 0, c; i < plain.length; i += c.length) {
+    c = charAt(i);
     const keep = held.has(i) && run < LONGEST;
     run = keep ? run + 1 : 1;
-    out += (keep ? MARK : "") + plain[i];
+    out += (keep ? MARK : "") + c;
   }
   return out;
 }

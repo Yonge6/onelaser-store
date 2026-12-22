@@ -277,6 +277,9 @@ function reviewsReply(p) {
   };
 }
 const ROWS = ["Laser source", "Work area", "Max engraving speed", "Max resolution"];
+/* The seven lines shown for "key specs": what was asked about is always one of them, first. */
+const SPEC_ASKED = [[/watt|power|laser source|tube/, /^(?:Laser source|Power)$/], [/work area|\bsize/, /^(?:Work area|Size )/], [/speed|fast/, /speed$/], [/resolution|dpi/, /resolution$/], [/weigh/, /^Weight$/]];
+const specsFor = (s, p) => { const want = SPEC_ASKED.filter(([q]) => q.test(s)).map(([, k]) => k), first = ([k]) => want.some((re) => re.test(k)), all = Object.entries(p.specs).filter(([k]) => k !== "Product line"); return [...all.filter(first), ...all.filter((x) => !first(x))].slice(0, 7); };
 const table = (list) => ({ cols: list.map((x) => x.handle), rows: [...ROWS.filter((k) => list.some((x) => x.specs?.[k])).map((k) => [k, ...list.map((x) => x.specs?.[k] || "—")]), ["Price", ...list.map((x) => (x.priceVaries ? tx("From {price}", { price: money(x.price) }) : money(x.price)))]] });
 
 /* No machine in today's line-up fits every answer (one sold out, say): say so and offer a person, never an empty pick. */
@@ -300,10 +303,13 @@ function guide(ans, intro = "") {
 
 const compatReply = () => ({ text: "Compatibility is listed in the product description. If you're unsure which machine it fits, an expert can check for you.", links: [["Book a free call", "/pages/sales-consultation"]] });
 const MONTHLY = /month|financ|installment|pay over/; // "How much would it cost per month?" is not answered with the full price
+/* Whole words: "ideal" is no deal, "sales team" no sale, "please" no lease (gpt-review 12-22). */
+const ON_SALE = /\b(?:sale|sales|deals?|discount\w*|cheaper)\b/, DEALS = /\b(?:deals?|black friday|christmas|holidays?|sales?|discount\w*|cheap\w*|sav(?:e|es|ings?)|offers?|coupons?)\b/, FINANCE = /\b(?:financ\w*|monthly|per month|pay over|installments?|loans?|leas(?:e|es|ing)|clickleas\w*|afford\w*)\b/;
 /** Replies about the product being viewed; null when the question is about something else. */
 function productReply(s, p) {
   if (!p) return null;
   const save = p.compareAt > p.price ? p.compareAt - p.price : 0;
+  if (PEOPLE.test(s)) return null; // "Talk to sales": our team, not the sale
   if (has(s, ["ship", "deliver", "return", "refund", "warranty"])) return null; // store-wide answers, even on a product page ("how much is shipping")
   // "Compare Cobra and Hydra by work area" on a Cobra page is a cross-series question, answered by the general rules
   if (COMPARES(s) && ["xrf", "cobra", "hydra", "vertigo"].some((k) => k !== p.series && s.includes(k))) return null;
@@ -315,10 +321,12 @@ function productReply(s, p) {
     return sib.length ? { text: tx("Here's how the {series} sizes compare, starting with the one you're looking at:", { series: { tpl: p.seriesName || "This series" } }), table: table([p, ...sib]), links: [["Compare every spec", "/compare"]], src: ["Product specs", "Today's prices"], next: ["Which accessories fit?", "Monthly payments for this machine", "Talk to a person"] } : null;
   }
   if (has(s, ["spec", "work area", "speed", "power", "watt", "resolution", "dpi", "size"]) && !PRICE.test(s) && p.specs && Object.keys(p.specs).length)
-    return { text: tx("{name} key specs:", { name: short(p) }), specs: Object.entries(p.specs).filter(([k]) => k !== "Product line").slice(0, 7), links: [["Compare every spec", "/compare"]], src: ["Product specs"], next: [siblings(p).length > 1 ? "Compare the other sizes" : "What do owners say?", "Is it on sale?", "Which accessories fit?"] };
+    return { text: tx("{name} key specs:", { name: short(p) }), specs: specsFor(s, p), links: [["Compare every spec", "/compare"]], src: ["Product specs"], next: [siblings(p).length > 1 ? "Compare the other sizes" : "What do owners say?", "Is it on sale?", "Which accessories fit?"] };
   const open = inStock(p);
+  // Whatever way the question came here, a machine not for sale yet is never sold; what is asked about other goods is answered in general.
+  if (soon(p.handle) && (MONTHLY.test(s) || PRICE.test(s) || ON_SALE.test(s) || FINANCE.test(s))) return machinesIn(s, p).length || !goodsNamed(s) ? soonReply(p, s, p) : null;
   if (!MONTHLY.test(s) && p.kind !== "machine" && PRICE.test(s) && (p.available === false || !open.length)) return outReply(short(p));
-  if (!MONTHLY.test(s) && (has(s, ["sale", "deal", "discount", "cheaper"]) || PRICE.test(s)))
+  if (!MONTHLY.test(s) && (ON_SALE.test(s) || PRICE.test(s)))
     return { text: save
       ? [tx(p.priceVaries ? "Yes. The {name} is on sale today, from {price}. Each version's price is below." : "Yes. The {name} is {price} today. You save {save} off the regular {was}.", { name: short(p), price: money(p.price), save: money(save), was: money(p.compareAt) }), saleOn && SALE.ends]
       : [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) })], options: open.length && p.variants.length > 1 ? open.map((v) => [v.title, v.price, v.compareAt]) : null, src: save ? ["Today's prices", SALE.offer] : ["Today's prices"], next: p.kind === "machine" ? ["Monthly payments for this machine", "Which accessories fit?", "What do owners say?"] : ["Which machines work with it?", "Show me laser machines", "Talk to a person"] };
@@ -503,6 +511,12 @@ const OUT = "{name} is out of stock right now. Our team can tell you when it's b
 const inStock = (p) => p.variants.filter((v) => v.available !== false);
 const outReply = (name) => ({ text: tx(OUT, { name }), links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`], ["Contact us", "/pages/contact-us"]]), src: ["Product page"], next: ["Which accessories fit?", "Talk to a person"] });
 const NO_FIT = "I can't confirm one that fits the {name}. Our team can check for you.";
+const TUBE_WATTS = /\d{2,4}\s*-?\s*w(?:atts?)?\s+(?:(?:co2|glass|rf|metal|laser|dc)\s+)*tubes?\b/g, NOT_YET = "It's coming soon and can't be ordered yet.";
+/** The price of the version a question names by its power ("the 70W"), said in a sentence; null when it names none, or not one. */
+function versionPrice(p, s) {
+  const said = wattsIn(s), v = p.variants.length > 1 && said.length === 1 ? p.variants.filter((x) => new RegExp(`(?<!\\d)${said[0]} ?W\\b`).test(x.title)) : [];
+  return v.length === 1 ? tx("{name} is {price}.", { name: `${short(p)} ${said[0]}W`, price: money(v[0].price) }) : null;
+}
 function partPrice(s, product) {
   const said = s.replace(NO_SPARE, " "), kinds = PARTS.filter(([re]) => re.test(said)), other = OTHER_PART.test(s), setup = setupOf(s);
   if (!kinds.length && !other) return null;
@@ -516,7 +530,10 @@ function partPrice(s, product) {
   const cards = [...asked.filter((x) => x.h).map((x) => byHandle[x.h]), ...parts.filter((p) => p.available !== false && inStock(p).length)];
   if (!cards.length && parts.length) return outReply(parts.length === 1 ? short(parts[0]) : parts.map(short).join(", "));
   if (!cards.length) return { text: "Each accessory shows its price on its own page. Not sure which one fits? Our team can help.", links: call, src: [], next };
-  if (cards.length > 1) return { text: "Here are today's prices:", cards: cards.slice(0, 8), src: ["Today's prices"], next };
+  if (cards.length > 1) { // "the 70W XRF Gen2 with a riser base": the machine's card says "From …", so the power that was named gets its own price
+    const machine = asked.length === 1 && asked[0].h ? byHandle[asked[0].h] : null, one = machine && versionPrice(machine, said.replace(TUBE_WATTS, " "));
+    return { text: [...(one ? [one] : []), ...(machine && soon(machine.handle) ? [NOT_YET] : []), "Here are today's prices:"], cards: cards.slice(0, 8), src: ["Today's prices"], next };
+  }
   const p = cards[0], titles = own.flatMap((m) => fitKeys(m, setup).flatMap((k) => VERSION_FOR[p.handle]?.[k] || []));
   const sizes = own.map((m) => /^hydra\s*(\d+)/i.exec(short(m))?.[1]).filter(Boolean); // the glass tubes are named after the size: "C100 (For Hydra 9 …)"
   const theirs = p.variants.filter((v) => titles.includes(v.title) || (/laser-tube$/.test(p.handle) && sizes.some((n) => new RegExp(`Hydra ${n}\\b`).test(v.title)))), made = theirs.filter((v) => v.available !== false);
@@ -569,11 +586,10 @@ const PLACED = /\b(?:my|our|existing|previous|past) (?:existing |previous |past 
 /* "When can I reach a human?" is for our team, whatever else is in it. */
 const PEOPLE = /\b(?:human|agents?|reps?|representatives?|customer (?:service|support)|support team|sales team|contact|(?:talk|speak|chat) (?:to|with)|call (?:you|us|me)|phone number)\b|人工|客服|真人|联系/;
 /* What an answer that sells sounds like. Whatever way the question was put, it is never given for a machine not for sale yet. */
-const OFFERS = /installment|\bloans?\b|leas(?:e|ing)|affirm|(?<!final )\bsale\b|\bsavings?\b|you save|black friday/i;
+const OFFERS = /installment|\bloans?\b|\b(?:click)?leas(?:e|es|ing)\b|affirm|(?<!final )\bsale\b|\bsavings?\b|you save|black friday/i;
 const soonReply = (p, s, product) => {
-  const said = wattsIn(s), v = said.length === 1 ? p.variants.filter((x) => new RegExp(`(?<!\\d)${said[0]} ?W\\b`).test(x.title)) : []; // "How much is the 70W?": that version's price
-  const price = v.length === 1 ? tx("{name} is {price}.", { name: `${short(p)} ${said[0]}W`, price: money(v[0].price) }) : tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) });
-  return { text: [price, "It's coming soon and can't be ordered yet."], options: v.length !== 1 && p.variants.length > 1 ? p.variants.map((x) => [x.title, x.price, x.compareAt]) : null,
+  const one = versionPrice(p, s), price = one || tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) });
+  return { text: [price, NOT_YET], options: !one && p.variants.length > 1 ? p.variants.map((x) => [x.title, x.price, x.compareAt]) : null,
     links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"],
     next: [...(p.handle === product?.handle ? ["Key specs"] : []), "Talk to a person"] }; // asked on another page, "Key specs" would show that page's machine
 };
@@ -584,12 +600,18 @@ function soonMachine(s, product) {
   const named = machinesIn(s, product).map((x) => x.h || x.page), p = named.length ? named.every((h) => h === named[0]) && (named[0] === product?.handle ? product : byHandle[named[0]]) : product;
   return p && soon(p.handle) ? p : null;
 }
+const SAFETY = [ASK_FIRST, HARD_NOTE, BARE_NOTE, PVC_NOTE];
+const goodsNamed = (s) => SOFT.test(s) || OTHER_PART.test(s) || PARTS.some(([re]) => re.test(s.replace(NO_SPARE, " ")));
 function usualReply(s, product) {
   const waits = soonMachine(s, product);
-  if (!waits || PVC.test(s)) return anyReply(s, product);
+  const said = anyReply(s, product), lines = [].concat(said?.text);
+  if (lines.some((x) => SAFETY.includes(x))) return said; // what a material does under a laser comes before any price
+  if (!waits) { // "monthly for the XRF Gen2 and the Cobra 10": an answer that sells says first which of them can't be ordered
+    const early = OFFERS.test(plain(said?.text)) && !lines.includes(NOT_YET) && machinesIn(s, product).map((x) => byHandle[x.h || x.page]).find((p) => p && soon(p.handle));
+    return early ? { ...said, text: [...soonReply(early, s, product).text, ...lines] } : said;
+  }
   if (PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s) || PAYS.test(s)) return soonReply(waits, s, product);
-  const a = anyReply(s, product);
-  return OFFERS.test(plain(a.text)) ? soonReply(waits, s, product) : a;
+  return OFFERS.test(plain(said.text)) ? soonReply(waits, s, product) : said;
 }
 function anyReply(s, product) {
   const line = [tx("Call {phone}", { phone }), `tel:${contact.tel}`];
@@ -675,12 +697,12 @@ function anyReply(s, product) {
   const list = (hs) => hs.map((h) => byHandle[h]).filter(Boolean);
   if (has(s, ["person", "human", "call", "phone", "talk", "expert", "sales", "agent"]))
     return { src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) };
-  if (has(s, ["deal", "black friday", "christmas", "holiday", "sale", "discount", "cheap", "save", "offer", "coupon"])) {
+  if (DEALS.test(s)) {
     const deals = products.filter((p) => p.compareAt > p.price).sort((x, y) => (y.compareAt - y.price) - (x.compareAt - x.price)).slice(0, 6);
     if (!saleOn) return { text: SALE.ended, cards: products.filter((p) => p.kind === "machine" && p.series !== "legacy").slice(0, 6), links: [["See all machines", "/collections/machines"]], src: ["Today's prices"], next: ["Which laser fits me?", "Can I pay monthly?", "Talk to a person"] };
     return { text: [SALE.line, "Here are the biggest savings right now:"], cards: deals, links: [["See all deals", promo.link]], src: ["Today's prices", SALE.offer], next: ["Which laser fits me?", "Can I pay monthly?", "What do owners say?"] };
   }
-  if (has(s, ["financ", "monthly", "per month", "pay over", "installment", "loan", "lease", "afford"]))
+  if (FINANCE.test(s))
     return { text: ["Yes. You can pay over time with Shop Pay Installments, Affirm or ClickLease, subject to approval.", "Buying for a business? Loans can start at $0 down, with terms up to 60 months."], links: [["Estimate my monthly payment", "/pages/financing"]], src: ["OneLaser financing page"], next: ["Which laser fits me?", SALE.ask] };
   if (topic) return termsReply(s);
   if (has(s, ["review", "owners say", "customers say", "rating", "reliable", "worth it"])) return { ...reviewsReply(null), next: ["Which laser fits me?", SALE.ask] };

@@ -6,12 +6,19 @@ const read = (f) => readFileSync(f, "utf8"), fails = [], need = (ok, say) => { i
 /* 1. Chinese headings break between words ("为什|么", "激光|机" on a phone). The real function, on the site's own headings. */
 const out = await build({ stdin: { contents: 'export { joinWords } from "./src/shopify/headwords.js";', resolveDir: process.cwd() }, bundle: true, format: "esm", platform: "node", write: false, loader: { ".json": "json" }, define: { "import.meta.env": '{"BASE_URL":"/"}', __SHOP__: "false" } });
 const { joinWords } = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
-const lines = (s) => joinWords(s).split(/(?<=[^\u2060])(?=[^\u2060])/).join("|").replace(/\u2060/g, ""); // "|" where a break may fall
+const lines = (s) => joinWords(s).split(/(?<=[^\u2060])(?=[^\u2060])/u).join("|").replace(/\u2060/g, ""); // "|" where a break may fall
 for (const [s, whole] of [["看看 OneLaser 为什么领跑 CO₂ 激光机。", ["为什么", "领跑", "激光机"]], ["第一年好用，往后每一年也好用。", ["往后", "好用"]], ["该不该买一台工业尺寸的激光机？", ["该不该", "尺寸的", "激光机"]], ["超大、超长、超厚，都能做", ["能做"]]]) {
   for (const w of whole) need(lines(s).includes(w), `heading words: "${w}" may be cut in two in "${lines(s)}"`);
   need(lines(s).includes("|"), `heading words: "${s}" cannot break at all`);
   need(joinWords(joinWords(s)) === joinWords(s) && joinWords(s).replace(/\u2060/g, "") === s, `heading words: "${s}" does not stay the same text`);
 }
+/* A rare character takes two places in a JavaScript string: it is held whole, never cut (gpt-review 12-22: "𠮷野" came out broken). */
+for (const s of ["𠮷野家的激光机", "你好𠮷", "𠮷𠮷", "看看𠮷野，再买", "𠮷的店"]) { const j = joinWords(s); need(j.isWellFormed() && j.replace(/\u2060/g, "") === s && joinWords(j) === j, `heading words: "${s}" comes out broken`); }
+need(lines("你好𠮷").endsWith("好𠮷") && lines("𠮷的店").startsWith("𠮷的"), "heading words: a rare character is held to its neighbour like any other");
+/* What a customer typed is shown as typed, also in the title of the search results (numbers in it are not rewritten). */
+need(/<h1 className="il-sr" data-os26-typed="">\{tf\("Results for “\{q\}”", \{ q: search \}\)\}<\/h1>/.test(read("src/pages/Collection.jsx")), "Collection.jsx: the search title must go through tf(…, { q: search }), so what was typed stays as typed");
+/* Stopping XRF Gen2's sale again: both powers, every warehouse, and an old cart tried. */
+{ const back = read("docs/launch-steps.md").split("\n").find((l) => l.startsWith("- XRF Gen2 要重新停售")) || ""; need(/38W 和 70W 在\*\*每个能发货的仓库\*\*/.test(back) && /旧购物车/.test(back), "launch-steps.md: stopping XRF Gen2's sale must name the stock of both powers in every warehouse, and the old-cart test"); }
 need(joinWords("Find the laser that fits your work.") === "Find the laser that fits your work.", "heading words: an English heading was changed");
 need(/\n  keepHeadWords\(isSwapped\);/.test(read("src/shopify/entry.jsx")) && /closest\(HEADINGS\)\) next = joinWords\(next\)/.test(read("src/shopify/pagetext.js")), "heading words: entry.jsx and pagetext.js must both keep Chinese headings whole");
 

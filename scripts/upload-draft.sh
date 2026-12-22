@@ -3,7 +3,8 @@
 # Uploads the theme files changed since $BASE to the shared draft (with names given: only those of them). Everything is
 # checked first: when the draft holds somebody else's version of even one file, nothing is sent, because a new script beside
 # an old template breaks the page. "Ours" is a version from one of this branch's commits, or one this script uploaded from
-# this branch before it was committed. Ends with 0 only when every changed file is in the draft, read back and compared.
+# this branch before it was committed. A file removed here but still in the draft does not hold the rest back: taking it out first
+# would leave the draft's old pages asking for a file that is gone. It is named, and the script does not end with 0. Ends with 0 only when every changed file is in the draft, read back and compared.
 export PATH="$HOME/.local/opt/node-v22.23.4-darwin-arm64/bin:$HOME/.local/bin:$PATH"
 STORE=8cdd52-e4.myshopify.com THEME=194680389666
 cd "${REPO:-.}" || exit 1
@@ -46,11 +47,15 @@ shopify theme pull --store $STORE --theme $THEME --nodelete $a --path $W/draft >
 b=()
 for g in $files; do
   if (( ${back[(Ie)$g]} )); then
-    [ -e $W/draft/$g ] || continue
+    if [ ! -e $W/draft/$g ]; then # named on the command line: "in the draft" may not be said of a file that is gone there
+      (( $# )) && [ -e shopify-theme/$g ] && { echo "TAKEN OUT of the draft by somebody: $g"; stop=1; }
+      continue
+    fi
     there=$(sum $g < $W/draft/$g)
     if [ ! -e shopify-theme/$g ]; then grep -qxF "$there $g" "$mark" && { echo "sent earlier and gone here, still in the draft (take it out by hand): $g"; left=1; }
     elif [ "$there" != "$(sum $g < shopify-theme/$g)" ] && grep -qxF "$there $g" "$mark"; then
       b+=(--only $g); echo "put back $g"
+    elif (( $# )) && [ "$there" != "$(sum $g < shopify-theme/$g)" ]; then echo "SOMEONE ELSE'S in the draft: $g"; stop=1
     fi
     continue # anything else is somebody's later work on a file this branch no longer changes
   fi
