@@ -213,7 +213,7 @@ for (const name of names) {
   // the film under the core tiles: from the shop's own files, with a still for readers who asked for less motion, and its parts named in text
   if (hl.settings.film) {
     if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(hl.settings.film)) say("the film under the core tiles is not the shop's own file");
-    if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").filter((x) => x.trim()).length === 2)) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts)");
+    if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").length === 2 && l.split("|").every((x) => x.trim()))) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts: one a line, name | what it does, exactly one |)");
   } else if (family === "xrf2") say("the film of the machine taken apart is gone from the feature section (the user, 12-22)");
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);
