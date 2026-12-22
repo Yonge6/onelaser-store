@@ -102,10 +102,18 @@ def software(name, **more):
 
 
 # The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay
-XRF_COVERS = {"Finish orders in less time.": "speed", "Set it on a bench and start.": "allinone", "Years of work from the RF tube.": "tube", "Detail your customers can see.": "detail",
+XRF_COVERS = {"Set it on a bench and start.": "allinone", "Years of work from the RF tube.": "tube", "Detail your customers can see.": "detail",
               "Place it on screen, then start.": "camera", "See what you could sell": "sell", "RF or a glass tube?": "versus", "Say yes to longer, taller jobs": "long",
               "Run jobs from the touchscreen": "touch", "Keep the software you know": "software", "Swap lenses without tools": "lens", "Open the lid and the laser stops": "lid",
               "Full sheets fit without trimming": "sheet"}
+
+
+def speed_cover(plan, asset):
+    """The speed card: the team's own speed picture (3G for the XRF, 3.5G for the Gen2), whole, taking turns with the film (the user, 12-21)."""
+    i = next(i for i, c in enumerate(plan["cards"]) if c["title"] == "Finish orders in less time.")
+    assert plan["cards"][i].get("video"), "the speed card has lost its film"
+    plan["cards"][i] = dict({k: v for k, v in plan["cards"][i].items() if k != "image"}, image_asset=asset, worded=True)
+    return plan
 
 
 def new_covers(plan):
@@ -571,8 +579,8 @@ def cobra(n):
 
 
 PAGES = {
-    "product.xrf-model.json": new_covers(xrf(False)),
-    "product.demo-host-detail.json": xrf(True),
+    "product.xrf-model.json": speed_cover(new_covers(xrf(False)), "os26-xrf-cover-speed.webp"),
+    "product.demo-host-detail.json": speed_cover(xrf(True), "os26-xrf-cover-speed-gen2.webp"),
     "product.vertigo-new-202610126.json": VERTIGO,
     "product.hydra-9-new.json": hydra1(9),
     "product.hydra-16-new.json": hydra1(16),

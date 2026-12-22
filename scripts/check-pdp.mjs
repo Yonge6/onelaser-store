@@ -203,6 +203,8 @@ for (const name of names) {
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);
     else if (c.claim.length > 24) say(`core tile claim "${c.claim}" is too long for a small tile on a phone`);
+    // the team's speed comparison is the cover of the XRF speed card and takes turns with the film (the user, 12-21)
+    if (/^xrf/.test(family) && c.title === "Finish orders in less time." && !(c.worded && c.video && /cover-speed/.test(c.image_asset || ""))) say(`core tile "${c.title}" lost the team's speed picture or its film: scripts/pdp-plans.py, speed_cover()`);
     if (c.video && !/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(c.video)) say(`core tile "${c.title}" plays a video from outside the shop: use the shop's own file`);
   }
   // the user (12-20): "让每个模块讲一组功能，点开弹窗尽量不要重复": on the Hydra Gen2 pages a section, a picture and a feature belong to

@@ -236,8 +236,9 @@
   const openCard = (card) => show(card.dataset.os26Title, contents(card), partOf(card.dataset.os26Part), card);
   // a core tile's video loads only when the tile comes near, plays while it is in view, and not at all for readers who
   // asked their device for less motion (they see the picture under it)
-  const clips = [...document.querySelectorAll("video[data-os26-src]")];
-  if (clips.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const films = [...document.querySelectorAll("video[data-os26-src]")];
+  const turns = films.filter((v) => v.closest(".os26-hl-worded")), clips = films.filter((v) => !turns.includes(v));
+  if (films.length && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const look = new IntersectionObserver((seenNow) => {
       for (const { target: v, isIntersecting } of seenNow) {
         if (isIntersecting) {
@@ -247,6 +248,24 @@
       }
     }, { rootMargin: "200px 0px" });
     clips.forEach((v) => look.observe(v));
+    // a picture with words of its own (the XRF speed comparison) is read first: it stands 3.5 seconds once half of it is in
+    // view, then the film plays through once, and the picture comes back
+    const COVER_MS = 3500;
+    for (const v of turns) {
+      let timer = 0, near = false;
+      const cover = () => {
+        clearTimeout(timer);
+        v.classList.remove("os26-on");
+        if (near) timer = setTimeout(() => { v.play().then(() => v.classList.add("os26-on"), () => {}); }, COVER_MS);
+      };
+      v.addEventListener("ended", cover);
+      new IntersectionObserver(([e]) => {
+        near = e.isIntersecting;
+        if (near && !v.src) { v.preload = "auto"; v.src = v.dataset.os26Src; }
+        if (!near) { v.pause(); v.currentTime = 0; }
+        cover();
+      }, { threshold: 0.5 }).observe(v.closest(".os26-hl-card"));
+    }
   }
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");

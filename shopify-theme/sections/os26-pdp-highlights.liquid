@@ -88,7 +88,7 @@
           {%- if size == 'card' %}{% assign size = '' %}{% endif -%}
           {%- if size != tier %}{% continue %}{% endif -%}
           <li {{ block.shopify_attributes }}{% if block.settings.group != blank %} data-os26-group="{{ block.settings.group | escape }}"{% endif %}>
-            <button type="button" class="os26-hl-card" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}{% if block.settings.lead != blank %} data-os26-lead="{{ block.settings.lead | escape }}"{% endif %}{% if block.settings.facts != blank %} data-os26-facts="{{ block.settings.facts | escape }}"{% endif %}{% if block.settings.proof != blank %} data-os26-proof="{{ block.settings.proof | escape }}" data-os26-proof-by="{{ block.settings.proof_by | escape }}"{% if block.settings.proof_video != blank %} data-os26-proof-video="{{ block.settings.proof_video | escape }}"{% endif %}{% endif %}>
+            <button type="button" class="os26-hl-card{% if block.settings.worded %} os26-hl-worded{% endif %}" aria-haspopup="dialog" data-os26-title="{{ block.settings.title | escape }}" data-os26-sections="{{ block.settings.sections | escape }}"{% if block.settings.part != blank %} data-os26-part="{{ block.settings.part | escape }}"{% endif %}{% if block.settings.lead != blank %} data-os26-lead="{{ block.settings.lead | escape }}"{% endif %}{% if block.settings.facts != blank %} data-os26-facts="{{ block.settings.facts | escape }}"{% endif %}{% if block.settings.proof != blank %} data-os26-proof="{{ block.settings.proof | escape }}" data-os26-proof-by="{{ block.settings.proof_by | escape }}"{% if block.settings.proof_video != blank %} data-os26-proof-video="{{ block.settings.proof_video | escape }}"{% endif %}{% endif %}>
               {%- if tier == 'line' -%}
                 <span>{{ block.settings.title | escape }}</span>{{ go }}
               {%- elsif tier == 'core' -%}
@@ -100,7 +100,7 @@
                     {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '360, 600, 900, 1300, 1600', sizes: w, alt: '' }}
                   {%- endif -%}
                   {%- if block.settings.video != blank -%}
-                    <video data-os26-src="{{ block.settings.video | escape }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+                    <video data-os26-src="{{ block.settings.video | escape }}" muted{% unless block.settings.worded %} loop{% endunless %} playsinline preload="none" aria-hidden="true"></video>
                   {%- endif -%}
                 </span>
                 <span class="os26-hl-text">
@@ -193,6 +193,7 @@
         { "type": "text", "id": "proof_by", "label": "Proof: who says it", "info": "For example: Emily R., Hydra 16 owner. For a video: its channel." },
         { "type": "text", "id": "proof_video", "label": "Proof: YouTube id of a test video on this page", "info": "Empty: the proof is an owner's words." },
         { "type": "text", "id": "group", "label": "Buyer question (tab)", "info": "Cards with the same question share a tab. Empty on every card: no tabs." },
+        { "type": "checkbox", "id": "worded", "label": "The picture has words of its own", "default": false, "info": "Core tiles only: the picture shows whole, without the tile's words over it, and takes turns with the video." },
         { "type": "url", "id": "video", "label": "Video over the picture", "info": "Core tiles only: a link to an .mp4 file of the shop. Plays without sound once the tile is in view." },
         { "type": "text", "id": "sections", "label": "Sections it opens", "info": "Section keys from the template file, separated by commas. These sections open in a popup instead of showing on the page." },
         { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top. The popup then shows only that part, with a button for the rest." },

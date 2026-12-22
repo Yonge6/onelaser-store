@@ -548,6 +548,12 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 /* "Details" on the dark tiles: the claim's blue (the user, 12-20: "这些可以用蓝色") */
 .os26-hl-core .os26-hl-more { margin-top: 4px; padding-top: 0; color: var(--pdp-accent); }
 .os26-hl-core .os26-hl-more::after { content: " ›"; }
+/* a picture with words of its own shows whole, and the tile's words wait for the film: nothing lies over a number */
+.os26-hl-core .os26-hl-worded { background: #000; }
+.os26-hl-core > li:nth-child(1n) .os26-hl-worded .os26-hl-pic { background: #000; }
+.os26-hl-core > li:nth-child(1n) .os26-hl-worded .os26-hl-pic img { object-fit: contain; object-position: 50% 0; transform: none; }
+.os26-hl-worded::after, .os26-hl-worded .os26-hl-text > :not(.os26-hl-more) { transition: opacity .4s; }
+.os26-hl-worded:not(:has(video.os26-on))::after, .os26-hl-worded:not(:has(video.os26-on)) .os26-hl-text > :not(.os26-hl-more) { opacity: 0; }
 /* the small tiles have less room above their words: a deeper shade, so the words read on any picture (12-21) */
 .os26-hl-core > li:nth-child(n+3) .os26-hl-card::after { background: linear-gradient(0deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .66) 42%, rgba(0, 0, 0, 0) 82%); }
 .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 48px; line-height: 56px; }
@@ -720,6 +726,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   #More-features:has(.os26-hl-list[data-q="one"]) .os26-hl-list > li { flex-basis: 72%; }
   .os26-hl-core .os26-hl-card::after { background: linear-gradient(0deg, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .55) 50%, rgba(0, 0, 0, .1) 80%); }
   .os26-hl-core .os26-hl-text { padding: 0 14px 14px; }
+  .os26-hl-worded:not(:has(video.os26-on)) .os26-hl-text > :not(.os26-hl-more) { opacity: 1; } /* on a phone the words stand under the picture, not on it */
   .os26-hl-claim { font-size: 20px; line-height: 28px; }
   .os26-hl-core .os26-hl-text h3 { font-size: 16px; line-height: 24px; }
   .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 40px; line-height: 48px; }

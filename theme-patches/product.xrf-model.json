@@ -416,9 +416,11 @@
             "lead": "Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
             "facts": "1,200 mm/s engraving|True 3G acceleration|Timed on four materials",
             "image_asset": "os26-xrf-cover-speed.webp",
+            "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4",
             "sections": "one_tab_feature_66ePpd",
             "proof": "“I can finish detailed engravings in half the time compared to my old CO2.”",
-            "proof_by": "Ryan Am, XRF owner"
+            "proof_by": "Ryan Am, XRF owner",
+            "worded": true
           }
         },
         "card_2": {
