@@ -60,8 +60,11 @@ export const onLang = (fn) => (listeners.add(fn), () => listeners.delete(fn));
 export const useLang = () => useSyncExternalStore((fn) => (listeners.add(fn), () => listeners.delete(fn)), getLang);
 /** "1,200 mm/s" reads as 1.2 in German, Spanish and French, and "1.200" beside "0.07 mm" is no clearer: figures are written
     2000 and 30 000 there (a space that does not break). Prices keep the store's own way of writing ($8,399; 3.500 $). */
-export const figure = (s, code = lang) => (!/^(de|es|fr)$/.test(code) || typeof s !== "string" ? s
-  : s.replace(/(?<![\d.,]|[$€£¥]\s?|\b[A-Z]{3}\s)\d{1,3}(?:,\d{3})+(?!\d|[.,]\d|\s?(?:[$€£¥]|(?!DPI|RPM)[A-Z]{3}\b))/g, (n) => plain(n.replace(/,/g, ""))));
+const SIGN = "(?:US)?[$€£¥]", CODE = "(?:(?:US|CA|AU|NZ|SG|HK)D|EUR|GBP|JPY|CNY|CHF|MXN|SEK|NOK|DKK|PLN)", N = "\\d+(?:[.,\\u00a0]\\d+)*k?", TO = "\\s?[–-]\\s?";
+/** A price or a range of prices, whole: "$8,399", "$3,000–$5,000", "3,500–5,000 $", "CAD 8,399", "8,399 CAD". */
+export const PRICE = `(?:${SIGN}\\s?|\\b${CODE}\\s)${N}(?:${TO}(?:${SIGN}\\s?)?${N})?|(?<![\\d.,])${N}(?:${TO}${N})?\\s?(?:${SIGN}|${CODE}\\b)`;
+const FIGURE = new RegExp(`(${PRICE})|(?<![\\d.,])[1-9]\\d{0,2}(?:,\\d{3})+(?!\\d|[.,]\\d)`, "g");
+export const figure = (s, code = lang) => (!/^(de|es|fr)$/.test(code) || typeof s !== "string" ? s : s.replace(FIGURE, (n, price) => price || plain(n.replace(/,/g, ""))));
 const plain = (digits) => (digits.length < 5 ? digits : digits.replace(/\B(?=(\d{3})+$)/g, "\u00a0"));
 
 /** Translate an interface string. Non-strings and unknown strings pass through unchanged. */
@@ -75,7 +78,10 @@ export const t = (s) => {
 };
 
 /** Translate a sentence with {name} slots, so word order can differ per language: tf("Total over {n} months", { n: 24 }). */
-export const tf = (s, vars = {}) => figure(Object.entries(vars).reduce((out, [k, v]) => out.split(`{${k}}`).join(v), t(s))); // the whole sentence: in "${min}" the $ stands outside the slot
+export const tf = (s, { q, ...vars } = {}) => {
+  const out = figure(Object.entries(vars).reduce((o, [k, v]) => o.split(`{${k}}`).join(v), t(s))); // the whole sentence: in "${min}" the $ stands outside the slot
+  return q === undefined ? out : out.split("{q}").join(q); // {q} is what the customer typed: shown exactly as typed
+};
 
 /** Like tf, but slots may be elements (links, bold prices): tx("See the {policy} for conditions.", { policy: <a …/> }).
     Returns an array of children, so each language places the slot where its grammar needs it. */
