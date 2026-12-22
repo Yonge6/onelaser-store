@@ -1,6 +1,10 @@
 /* Refurbished machines (sections/os26-refurb.liquid, os26-refurb-item.liquid): the pages are the theme's; this file
    takes "Buy now" straight to checkout and puts the fixed words (data-t) into the visitor's language. */
-import { onLang, t, tf } from "../i18n.js";
+import { getLang, onLang, t, tf } from "../i18n.js";
+
+/* "1,200 mm/s" reads as 1.2 in German, Spanish and French: their figures go without the comma. Prices keep it ($8,399). */
+export const figure = (s, code = getLang()) => (/^(de|es|fr)$/.test(code) ? s.replace(/(^|[^$\d.,])(\d{1,3}),(\d{3})(?![\d,])/g, "$1$2$3") : s);
+const FIGURES = ".rf-specs dd:not([data-t]), .rf-specs summary span:not([data-t]), .rf-points span:not([data-t])"; // not in the word list
 
 const JSON_HEAD = { Accept: "application/json" }, WAIT = 15000;
 /* fetch that gives up after 15 s. A timer of our own: AbortSignal.timeout is missing in browsers still in use. */
@@ -93,8 +97,9 @@ function photos(page) {
     }
     box.addEventListener("keydown", (e) => { if (slides.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) show(now + (e.key === "ArrowLeft" ? -1 : 1)); });
     box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".rf-shut")) box.close(); });
-    box.addEventListener("close", () => { track.scrollTo({ left: left(slides[now]), behavior: "instant" }); });
-    const open = () => { show(at); box.showModal(); };
+    box.addEventListener("close", () => { track.scrollTo({ left: left(slides[now]), behavior: "instant" }); from?.focus({ preventScroll: true }); });
+    let from = null;
+    const open = () => { from = document.activeElement; show(at); box.showModal(); box.querySelector(".rf-shut").focus(); }; // the arrow keys work from inside, in the plain dialog too
     lens.hidden = false;
     lens.addEventListener("click", open);
     track.addEventListener("click", open);
@@ -119,7 +124,8 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
   const page = document.querySelector(".rf");
   if (!page) return;
   const words = () => {
-    for (const el of page.querySelectorAll("[data-t]")) el.textContent = el.dataset.n ? tf(el.dataset.t, { n: el.dataset.n }) : t(el.dataset.t);
+    for (const el of page.querySelectorAll("[data-t]")) el.textContent = figure(el.dataset.n ? tf(el.dataset.t, { n: el.dataset.n }) : t(el.dataset.t));
+    for (const el of page.querySelectorAll(FIGURES)) { el.dataset.f ??= el.textContent; el.textContent = figure(el.dataset.f); }
     for (const el of page.querySelectorAll("[data-a]")) el.setAttribute("aria-label", t(el.dataset.a));
   };
   photos(page);

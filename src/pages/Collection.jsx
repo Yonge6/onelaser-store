@@ -194,9 +194,11 @@ export default function Collection(props) {
 }
 
 function Listing({ handle, search, shop }) {
-  /* Inside the theme (shop = { title, handles }) the store decides which products are in the collection and their order. */
-  const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
-  const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => findProducts([p], search, kindWords(collections, t)).length > 0 } : collections[handle];
+  /* Inside the theme (shop = { title, handles }) the store decides which products are in the collection and their order;
+     on the preview site's result page the search does, in the order of the header's dropdown. */
+  const handles = useMemo(() => (shop ? shop.handles : search != null ? findProducts(products, search, kindWords(collections, t), Infinity).map((p) => p.handle) : null), [shop, search]);
+  const order = handles && new Map(handles.map((h, n) => [h, n]));
+  const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => order.has(p.handle) } : collections[handle];
   const [sort, setSort] = useState("Recommended");
   const [pick, setPick] = useState({ job: [], size: [], budget: [], price: [], thick: [], fit: [] });
   // "Largest piece" and "Fits my machine" are one answer each (tap again to clear); the other groups allow several

@@ -31,14 +31,29 @@ while IFS=$'\t' read -r how f; do
   (( $# )) && [ -z "${(M)@:#$g}" ] && continue
   if [ "$how" = D ]; then echo "removed here, still in the draft (take it out by hand): $g"; left=1; else files+=($g); a+=(--only $g); fi
 done <<< "$list"
+# what was uploaded from this branch to this theme, also when it was never committed
+mark="$(git rev-parse --git-common-dir)/os26-uploaded-$THEME-${branch//\//_}"; touch "$mark" || exit 1
+# a file sent earlier and then put back as it was is no change any more, but the draft may still hold what was sent
+back=()
+for g in ${(u)${(f)"$(cut -d' ' -f2- "$mark")"}}; do
+  (( ${files[(Ie)$g]} )) || { (( $# )) && ! (( ${@[(Ie)$g]} )); } && continue
+  back+=($g); files+=($g); a+=(--only $g)
+done
 for g in "$@"; do (( ${files[(Ie)$g]} )) || { echo "$g is not among the files changed since $BASE; nothing was uploaded"; exit 1; }; done
 (( ${#files} )) || { echo "nothing to upload"; exit $left; }
 shopify theme pull --store $STORE --theme $THEME --nodelete $a --path $W/draft > $W/pull.log 2>&1 || { tail -20 $W/pull.log; exit 1; }
 
-# what was uploaded from this branch to this theme, also when it was never committed
-mark="$(git rev-parse --git-common-dir)/os26-uploaded-$THEME-${branch//\//_}"; touch "$mark" || exit 1
 b=()
 for g in $files; do
+  if (( ${back[(Ie)$g]} )); then
+    [ -e $W/draft/$g ] || continue
+    there=$(sum $g < $W/draft/$g)
+    if [ ! -e shopify-theme/$g ]; then grep -qxF "$there $g" "$mark" && { echo "sent earlier and gone here, still in the draft (take it out by hand): $g"; left=1; }
+    elif [ "$there" != "$(sum $g < shopify-theme/$g)" ] && grep -qxF "$there $g" "$mark"; then
+      b+=(--only $g); echo "put back $g"
+    fi
+    continue # anything else is somebody's later work on a file this branch no longer changes
+  fi
   if [ ! -e $W/draft/$g ]; then
     if git cat-file -e "${BASE}:shopify-theme/$g" 2> /dev/null; then echo "TAKEN OUT of the draft by somebody: $g"; stop=1; else b+=(--only $g); echo "new $g"; fi
     continue
