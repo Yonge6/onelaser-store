@@ -9,9 +9,17 @@ const TO_FORM = { "/pages/education": ["a.footnone-btns-text", "a.buttons_links"
    hosts' own products are off the store they all ended at the engineer training. A host whose
    product is not in the store (window.__OS26__.hosts, the collection "demo-host") is met by asking for the free call. */
 const HOST = 'a[href*="/products/demo-host-"]';
-function hostLinks() {
+const productOf = (a) => /\/products\/([^/?#]+)/.exec(a.getAttribute("href"))?.[1];
+export function hostLinks() {
   if (window.location.pathname.replace(/\/$/, "") !== "/pages/find-demo-host" || !window.__OS26__?.hosts) return;
-  const toCall = (e) => { const a = e.target?.closest?.(HOST); if (a && !window.__OS26__.hosts.includes(new URL(a.href).pathname.split("/").pop())) { a.setAttribute("href", CONSULT_URL); a.removeAttribute("target"); a.setAttribute("data-host", ""); } };
+  const toCall = (e) => {
+    const a = e.target?.closest?.(HOST);
+    if (!a) return;
+    if (window.__OS26__.hosts.includes(productOf(a))) { a.removeAttribute("data-host"); return; } // the app may use a link again for another host
+    a.setAttribute("href", CONSULT_URL);
+    a.removeAttribute("target");
+    a.setAttribute("data-host", "");
+  };
   for (const kind of ["pointerover", "focusin", "click"]) document.addEventListener(kind, toCall, true); // the app draws the list late and anew
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !e.target?.closest?.("a[data-host]")) return;

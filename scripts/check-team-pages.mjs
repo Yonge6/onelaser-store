@@ -63,19 +63,31 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
   {
     const card = read("theme-patches/one-promotion-product.liquid");
     if (/\{% else %\}\s*<picture>/.test(card) || !/\{% elsif block\.type == "banner_item" %\}\s*<picture>/.test(card)) fails.push("theme-patches/one-promotion-product.liquid: the banner picture is for banner_item only, not for whatever is left");
-    const body = /select\.addEventListener\('change', (function\(e\) \{[\s\S]*?\n      \})\)/.exec(card)?.[1];
-    for (const [save, was] of [["$1.00", "$11.00"], ["", ""]]) {
-      const el = () => ({ textContent: "", style: {}, value: "" }), els = { ".current-price": el(), ".origin-price": el(), ".save-price": el(), ".product-variant-id": el() };
-      const option = { value: "42", getAttribute: (k) => ({ "data-price": "$10.00", "data-compare-price": was, "data-save-price": save })[k] };
-      try { new Function("item", "console", `return ${body}`)({ querySelector: (q) => els[q] || null }, { log() {} })({ target: { options: [option], selectedIndex: 0 } }); } catch (e) { fails.push(`theme-patches/one-promotion-product.liquid: choosing a version fails: ${e.message}`); }
-      if (els[".product-variant-id"].value !== "42" || els[".current-price"].textContent !== "$10.00" || els[".origin-price"].textContent !== was || (els[".save-price"].style.display === "none") !== !save) fails.push(`theme-patches/one-promotion-product.liquid: a choice ${save ? "with" : "without"} a saving must set the cart's version, its price and ${save ? "show" : "hide"} the old price`);
-    }
-    if (/<div class="(origin|save)-price"/.test((/\{%- if target\.compare_at_price[\s\S]*?endif/.exec(card) || [""])[0])) fails.push("theme-patches/one-promotion-product.liquid: the old price's place must always be there (hidden), or its script stops");
+    /* The card's own script, run for real on a made-up card: a version picked before the page was ready, one picked later,
+       one brought back by the browser, and a form sent while the hidden field is behind (review 12-22, blocked twice). */
+    const script = card.match(/<script>([\s\S]*?)<\/script>/)?.[1].replace(/\r/g, "") || "";
+    const price = { hybrid: ["$10,999", "", ""], pro: ["$9,999", "$11,999", "$2,000"] };
+    const setUp = (at, id) => {
+      const on = {}, el = () => ({ textContent: "", style: {}, value: "" });
+      const options = Object.entries(price).map(([value, v]) => ({ value, getAttribute: (k) => v[["data-price", "data-compare-price", "data-save-price"].indexOf(k)] }));
+      const els = { ".current-price": el(), ".origin-price": el(), ".save-price": el(), ".product-variant-id": { ...el(), value: id }, ".product-variants-select": { options, selectedIndex: at } };
+      const item = { querySelector: (q) => els[q] || null }, hear = (k, f) => { (on[k] ||= []).push(f); };
+      try { new Function("document", "window", "Swiper", script)({ addEventListener: hear, querySelectorAll: (q) => (/product-item/.test(q) ? [item] : []) }, { addEventListener: hear }, class {}); } catch (e) { fails.push(`theme-patches/one-promotion-product.liquid: its script stops: ${e.message}`); }
+      return { els, fire: (k) => (on[k] || []).forEach((f) => f({ target: { closest: () => item } })) };
+    };
+    const wrong = (what, { els }, id) => { const [now, was, save] = price[id];
+      if (els[".product-variant-id"].value !== id || els[".current-price"].textContent !== now || els[".origin-price"].textContent !== was || (els[".save-price"].style.display === "none") !== !save) fails.push(`theme-patches/one-promotion-product.liquid: ${what}: the cart would get "${els[".product-variant-id"].value}" at ${els[".current-price"].textContent}, the list shows "${id}" at ${now}`); };
+    wrong("a version picked before the page was ready", setUp(1, "hybrid"), "pro");
+    for (const k of ["change", "submit", "pageshow"]) for (const [from, to] of [["hybrid", 1], ["pro", 0]]) { const c = setUp(1 - to, from); c.els[".product-variants-select"].selectedIndex = to; c.fire(k); wrong(`a version picked, then "${k}"`, c, Object.keys(price)[to]); }
+    if (!/<div class="origin-price"\{% if target_save == 0 %\}/.test(card)) fails.push("theme-patches/one-promotion-product.liquid: the old price's place must always be there (hidden), or its script stops");
   }
   // prices and promises written by hand: the XRF's price is the store's, returns are the refund policy's
   {
     const find = (o) => (o && typeof o === "object" ? (o.handle === "onelaser-xrf-desktop-laser-machine" && o.price ? o : Object.values(o).map(find).find(Boolean)) : null);
-    const price = find(JSON.parse(read("src/data/catalog.json")))?.price, said = /'Price Range': '[^']*?\$([\d,]+)/.exec(read(`${dir}/page.why-choose-onelaser.json`))?.[1];
+    const price = find(JSON.parse(read("src/data/catalog.json")))?.price;
+    const row = Object.values(JSON.parse(read(`${dir}/page.why-choose-onelaser.json`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).flatMap((x) => Object.values(x.blocks || {})).find((x) => x.settings?.product === "onelaser-xrf-desktop-laser-machine");
+    const said = /'Price Range': '[^']*?\$([\d,]+)/.exec(row?.settings.product_parame || "")?.[1];
+    for (const f of readdirSync(dir)) for (const [m] of read(join(dir, f)).matchAll(/\$[\d,.]+\s?\/\s?mo\b/g)) fails.push(`${dir}/${f}: "${m}" is typed in by hand and goes out of date (the machine pages show Affirm's own figure): say "Pay over time with Affirm." (EDITS in scripts/page-edits.py)`);
     if (!price || +String(said).replace(/,/g, "") !== price) fails.push(`${dir}/page.why-choose-onelaser.json: the XRF starts at $${price} in the store, the page says $${said} (EDITS in scripts/page-edits.py)`);
     if (/return window for every item/i.test(read(`${dir}/page.faq.json`))) fails.push(`${dir}/page.faq.json: not every item can be returned: name what the refund policy leaves out`);
   }
@@ -85,8 +97,25 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
     for (const s of Object.values(JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections)) if (s.type === "Product-specs-accordion" && !s.disabled && s.settings.btn_text && !s.settings.btn_link && !s.settings.btn_file) fails.push(`theme-patches/${f}: "${s.settings.btn_text}" leads nowhere: give it btn_file`);
     if (/-animated-2026/.test(raw)) fails.push(`theme-patches/${f}: use the "-light-20261222" copies of the animated pictures`);
   }
-  // the demo hosts' buttons ask for a call only for a host the store does not show
-  if (!/hosts: \[\{% for p in collections\['demo-host'\]\.products %\}/.test(read("shopify-theme/snippets/os26-data.liquid")) || !/!window\.__OS26__\.hosts\.includes\(/.test(read("src/shopify/teampages.js"))) fails.push("src/shopify/teampages.js: the demo hosts' buttons must follow the hosts the store has (os26-data.liquid, hosts)");
+  // the demo hosts' buttons ask for a call only for a host the store does not show; run for real, with the addresses the app may write
+  {
+    if (!/hosts: \[\{% for p in collections\['demo-host'\]\.products %\}/.test(read("shopify-theme/snippets/os26-data.liquid"))) fails.push("snippets/os26-data.liquid must hand over the hosts the store has (hosts)");
+    const { hostLinks } = await import("../src/shopify/teampages.js"), kept = [globalThis.window, globalThis.document, globalThis.CustomEvent], on = [];
+    let asked = 0;
+    globalThis.CustomEvent = class {};
+    globalThis.window = { location: { pathname: "/pages/find-demo-host" }, __OS26__: { hosts: ["demo-host-bobby"] }, dispatchEvent: () => { asked += 1; } };
+    globalThis.document = { addEventListener: (k, f, first) => on.push([k, f, first]) };
+    hostLinks();
+    const link = (href) => { const at = { href, target: "_blank" }; const a = { at, getAttribute: (k) => at[k] ?? null, setAttribute: (k, v) => { at[k] = v; }, removeAttribute: (k) => { delete at[k]; }, closest: (q) => (q === "a[data-host]" ? ("data-host" in at ? a : null) : /\/products\/demo-host-/.test(at.href) ? a : null) }; return a; };
+    const click = (a) => { const n = asked, e = { target: a, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }; for (const first of [true, undefined]) for (const [k, f, c] of on) if (k === "click" && c === first) f(e); return asked > n; };
+    for (const base of ["", "https://www.1laser.com", "https://1laser.com/en"]) for (const tail of ["", "/", "?x=1", "/?x=1#a"]) {
+      if (click(link(`${base}/products/demo-host-bobby${tail}`))) fails.push(`src/shopify/teampages.js: ${base}/products/demo-host-bobby${tail} is in the store but opens the call`);
+      if (!click(link(`${base}/products/demo-host-dale${tail}`))) fails.push(`src/shopify/teampages.js: ${base}/products/demo-host-dale${tail} is not in the store and must open the call`);
+    }
+    const again = link("/products/demo-host-dale"); click(again); again.at.href = "/products/demo-host-bobby";
+    if (click(again)) fails.push("src/shopify/teampages.js: a link the app uses again for a host in the store still opens the call");
+    [globalThis.window, globalThis.document, globalThis.CustomEvent] = kept;
+  }
   // small words must stand out from their ground (4.5 : 1)
   const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };

@@ -869,37 +869,33 @@
         }
       });
     });
-    const productItemList = document.querySelectorAll('.one-promotion-product .product-item');
-    productItemList.forEach(item => {
-      let select = item.querySelector(".product-variants-select")
-      console.log(select)
-      select.addEventListener('change', function(e) {
-        const selectedOption = e.target.options[e.target.selectedIndex];
-        // 获取data属性值
-        const currentPrice = selectedOption.getAttribute('data-price');
-        console.log(currentPrice)
-        const originPrice = selectedOption.getAttribute('data-compare-price');
-        const savePrice = selectedOption.getAttribute('data-save-price');
-        const variantId = selectedOption.value;
-        // 更新价格显示
-        const currentPriceEl = item.querySelector('.current-price');
-        console.log(variantId)
-        const originPriceEl = item.querySelector('.origin-price');
-        const savePriceEl = item.querySelector('.save-price');
-        const variantIdInput = item.querySelector('.product-variant-id')
-
-        // what is added to the cart first: it must follow the choice whatever happens to the prices below
-        variantIdInput.value = variantId
-        currentPriceEl.textContent  = currentPrice;
-        originPriceEl.textContent  = originPrice;
-        savePriceEl.textContent  = savePrice ? 'save ' + savePrice : '';
-        originPriceEl.style.display = savePriceEl.style.display = savePrice ? '' : 'none';
-
-
-        console.log('changed')
-      })
-    })
   });
+
+  /* What the list shows is what goes into the cart, from the first moment on: chosen before the page was ready, kept by the
+     browser after a reload or "back", or changed later (each version has its own price; the wrong one is $1,000 dearer). */
+  (() => {
+    const CARD = '.one-promotion-product .product-item';
+    const showChoice = (item) => {
+      const select = item.querySelector('.product-variants-select');
+      const option = select && select.options[select.selectedIndex];
+      if (!option) return;
+      const id = item.querySelector('.product-variant-id');
+      if (id.value === option.value) return;
+      id.value = option.value;
+      const origin = item.querySelector('.origin-price'), save = item.querySelector('.save-price');
+      const saved = option.getAttribute('data-save-price');
+      item.querySelector('.current-price').textContent = option.getAttribute('data-price');
+      origin.textContent = option.getAttribute('data-compare-price');
+      save.textContent = saved ? 'save ' + saved : '';
+      origin.style.display = save.style.display = saved ? '' : 'none';
+    };
+    const all = () => document.querySelectorAll(CARD).forEach(showChoice);
+    const follow = (e) => { const item = e.target.closest && e.target.closest(CARD); if (item) showChoice(item); };
+    document.addEventListener('change', follow);
+    document.addEventListener('submit', follow, true); // before the theme sends the form
+    window.addEventListener('pageshow', all);
+    all();
+  })();
 </script>
 
 {% schema %}

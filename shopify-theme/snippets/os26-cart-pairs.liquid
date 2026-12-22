@@ -5,6 +5,7 @@
 {%- liquid
   assign os26_fams = ','
   assign os26_want = ''
+  assign os26_mats = ''
   assign os26_have = ','
   for item in cart.items
     assign os26_have = os26_have | append: item.product.handle | append: ','
@@ -12,24 +13,31 @@
     when 'onelaser-xrf-desktop-laser-machine', 'onelaser-xt-desktop-laser-machine', 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,filtrabox-micro'
       assign os26_fams = os26_fams | append: 'xrf,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
     when 'cobra-8-90w-co2-laser-engraver-cutter', 'cobra-10-100w-co2-laser-engraver-cutter', 'cobra-14-130w-co2-laser-engraver-cutter'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-industrial-chiller-for-hydra-laser-engraver,piburn-omni-for-onelaser,filtrabox-compact-x'
       assign os26_fams = os26_fams | append: 'cobra,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
     when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine', 'onelaser-hydra-9-laser-engraving-machine', 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,piburn-omni-for-onelaser,filtrabox-compact-x,2-inch-focal-lens-laser-engraver'
       assign os26_fams = os26_fams | append: 'hydra,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
     when 'vertigo-vertical-laser-engraver'
       assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support,filtrabox-micro'
       assign os26_fams = os26_fams | append: 'vertigo,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
     else
       if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support'
+        assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
       endif
     endcase
   endfor
   assign os26_list = os26_want | remove_first: ',' | split: ','
   assign os26_seen = ','
+  assign os26_mats = os26_mats | remove_first: ',' | split: ','
   assign os26_shown = 0
+  assign os26_sheets = 0
   assign os26_booked = ',engineer-1-on-1-training-support,'
 -%}
 {%- if os26_want != blank -%}
@@ -75,7 +83,7 @@
       -%}
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
-      <li class="os26-cd-pair">
+      <li class="os26-cd-pair{% if os26_shown > 2 %} os26-cd-more{% endif %}">
         <a class="os26-cd-pair-img" href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
         <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% unless p.has_only_default_variant %} ({{ v.title | escape }}){% endunless %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
@@ -85,8 +93,50 @@
         {%- endif -%}
       </li>
     {%- endfor -%}
+    {%- comment -%} the sheets, in the first color in stock, which is named: that is the one "Add" puts in the cart {%- endcomment -%}
+    {%- for h in os26_mats -%}
+      {%- if os26_sheets >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign os26_key = h | prepend: ',' | append: ',' -%}
+      {%- if os26_have contains os26_key or os26_seen contains os26_key -%}{%- continue -%}{%- endif -%}
+      {%- assign os26_seen = os26_seen | append: h | append: ',' -%}
+      {%- assign p = all_products[h] -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- if p.id == blank or p.available == false or v == blank or v.available == false -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign os26_name = p.title
+        assign os26_pack = ''
+        case h
+        when 'makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Heritage Leatherette'
+          assign os26_pack = '5 sheets, 12″ × 20″'
+        when '1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Frosted Matte Acrylic'
+          assign os26_pack = '4 sheets, 12″ × 12″'
+        when '1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Glitter Acrylic'
+          assign os26_pack = '4 sheets, 12″ × 12″'
+        when 'makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+          assign os26_name = 'No-Foam Leatherette'
+          assign os26_pack = '5 sheets, 12″ × 20″'
+        when '1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Translucent Acrylic'
+          assign os26_pack = '4 sheets, 12″ × 12″'
+        when 'makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Carbon Fiber Leatherette'
+          assign os26_pack = '5 sheets, 12″ × 20″'
+        endcase
+      -%}
+      {%- assign os26_sheets = os26_sheets | plus: 1 -%}
+      {%- assign os26_img = v.featured_image | default: p.featured_image -%}
+      <li class="os26-cd-pair os26-cd-sheet{% if os26_sheets > 2 %} os26-cd-more{% endif %}">
+        <a class="os26-cd-pair-img" href="{{ p.url }}?variant={{ v.id }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}?variant={{ v.id }}">{{ os26_name | escape }}</a><small class="os26-cd-pair-opt"><span>{{ v.title | escape }}</span>{% if os26_pack != '' %} · <span>{{ os26_pack }}</span>{% endif %}</small><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
+      </li>
+    {%- endfor -%}
   {%- endcapture -%}
-  {%- if os26_shown > 0 -%}
+  {%- assign os26_offers = os26_shown | plus: os26_sheets -%}
+  {%- if os26_offers > 0 -%}
     <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with your machine</p><ul role="list">{{ os26_items }}</ul></div>
   {%- endif -%}
 {%- endif -%}

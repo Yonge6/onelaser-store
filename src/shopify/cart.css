@@ -103,6 +103,8 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .os26-pairs .os26-cd-pair-text { display: grid; flex: 1; align-content: space-between; gap: 6px; min-width: 0; }
 .os26-pairs .os26-cd-pair-text a { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: #262629; font: 600 14px/20px Poppins, sans-serif !important; letter-spacing: 0; text-decoration: none; }
 .os26-pairs .os26-cd-pair-text a:hover { color: #0a70aa; }
+.os26-pairs .os26-cd-pair-text { align-content: start; } .os26-pairs .os26-cd-pair-price { margin-top: auto; }
+.os26-pairs .os26-cd-pair-opt span { display: inline-block; } .os26-pairs .os26-cd-pair-opt { display: block; color: #5f5f64; font: 400 12px/18px Poppins, sans-serif !important; letter-spacing: 0; }
 .os26-pairs .os26-cd-pair-price { color: #262629; font: 600 14px/20px Poppins, sans-serif !important; letter-spacing: 0; } .os26-pairs .os26-cd-pair-price s { margin-left: 4px; color: #8e8e93; font-weight: 400; }
 .os26-pairs .os26-cd-add { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid #262629; border-radius: 999px; background: #fff; color: #262629; font: 600 14px/20px Poppins, sans-serif !important; letter-spacing: 0; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s; }
 .os26-pairs .os26-cd-add:hover { background: #262629; color: #fff; }

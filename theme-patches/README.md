@@ -133,4 +133,4 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-22 `cart-notification-product.liquid`, `main-order.liquid` (sections/), and the two above: what a customer typed is
   shown by `snippets/os26-typed.liquid`; only the store's own upload address becomes a link. `price.liquid`: `os26-zero` on a
   choice that costs nothing, which hides the ways to pay.
-- `one-promotion-product.liquid` (12-22): the machine cards of `/pages/wood-laser-engraving-cutting-ideas`. One added condition: a machine that is off sale has no card (it showed no name, $19.99 and an error).
+- `one-promotion-product.liquid` (12-22): the machine cards of `/pages/wood-laser-engraving-cutting-ideas`. One added condition: a machine that is off sale has no card (it showed no name, $19.99 and an error). Its script: what the list of versions shows is always what the cart gets, and the old price and the saving appear only for a version that has them. The banner picture is drawn for `banner_item` only.

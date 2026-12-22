@@ -51,6 +51,9 @@ EDITS = {
         ("gallery_2@product_item_MJU6FW", PIC + "Hydra7-1100x678-1.png", PIC + "OneLaser-Hydra_Gen2-hydra-7-white-01.webp"),
         ("gallery_3@product_item_MJU6FW", PIC + "Hydra7-1100x678-2.png", PIC + "home-product-hydra-gen2-scene_5d328906-0da9-481a-8784-536420794185.webp"),
         ("gallery_4@product_item_MJU6FW", PIC + "9d623f95-92c3-45da-9ddb-19b64fb543b1.png", PIC + "OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp"),
+        # payments typed in by hand that the machine pages no longer show ($228 here, $207.59 there)
+        ("financing_text_1@product_item_rRJGpC", "<p>Starting at $228/mo or 0% APR with\u00a0Affirm.</p>", "<p>Pay over time with Affirm.</p>"),
+        ("financing_text_1@product_item_LdMeJp", "<p>Starting at $437/mo or 0% APR with Affirm.</p>", "<p>Pay over time with Affirm.</p>"),
         # the wood kinds: "half" made the browser fetch 120 px pictures for cards of 250 px
         ("image_width@multicolumn_eRKY4D", "half", "full"),
     ],

@@ -13,6 +13,8 @@
      Checkout" (a page must not show less than the live one).
    Fix: write a new calendar rule with the shared selector; keep the card rules under "The same calendar in the app's
    own popup" in src/shopify/shop.css. */
+import { DRAWER_MATERIALS } from "../src/data/site.js";
+import { MATERIALS } from "../src/data/supplies.js";
 import { readFileSync } from "node:fs";
 import { ACCESSORIES } from "../src/data/supplies.js";
 
@@ -62,7 +64,9 @@ if (!/async function add\(handle, variantId, qty = 1, more = false\) \{\n  if \(
 if (!/const add = \(handle, variantId, qty = 1, more = false\) => \{\n      if \(isBooked\(handle\)\)/.test(read("src/cart.jsx"))) fails.push("src/cart.jsx: the preview cart's add() must start with an isBooked(handle) check that goes to the product page");
 const drawerSrc = read("scripts/cart-drawer-snippets.mjs");
 if (!/assign os26_booked = ',\$\{BOOKED\.join\(","\)\},'/.test(drawerSrc) || !/\{%- if os26_booked contains os26_key -%\}\s*<a class="os26-cd-add os26-cd-book" href="\{\{ p\.url \}\}#book">/.test(drawerSrc)) fails.push('scripts/cart-drawer-snippets.mjs: a booked product in "Pairs well with" must be a "Book" link to {{ p.url }}#book, not the one-tap add button');
-if ((drawerSrc.match(/data-os26-pair=/g) || []).length !== 1) fails.push("scripts/cart-drawer-snippets.mjs: the one-tap add button (data-os26-pair) must appear once, in the not-booked branch");
+// the materials' rows (os26-cd-sheet) have a button of their own: sheets, never something booked
+if (Object.values(DRAWER_MATERIALS).flat().some((h) => !MATERIALS[h])) fails.push("src/data/site.js: DRAWER_MATERIALS may name materials only (MATERIALS in src/data/supplies.js), or a booked product could go into the cart without a time");
+if ((drawerSrc.replace(/<li class="[^"]*os26-cd-sheet[^]*?<\/li>/, "").match(/data-os26-pair=/g) || []).length !== 1) fails.push("scripts/cart-drawer-snippets.mjs: the one-tap add button (data-os26-pair) must appear once, in the not-booked branch");
 if (!/window\.location\.hash === "#book"/.test(supply)) fails.push('src/pages/Supply.jsx (BookButton) must open the calendar when the page is reached with "#book"');
 if (!/isBooked\(product\.handle\) \? <><Icon name="calendar"/.test(read("src/components/ui.jsx"))) fails.push('src/components/ui.jsx: AddButton must say "Schedule Your Time" for a booked product (it leads to the booking, not into the cart)');
 

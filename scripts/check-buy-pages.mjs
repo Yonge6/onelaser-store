@@ -80,5 +80,7 @@ for (const f of ["cart-drawer", "main-cart-items", "cart-notification-product"])
   const has = JSON.parse(readFileSync("src/locales/pages/gift/keys.json", "utf8"));
   for (const k of ["{0} Gift Card", "OneLaser {0} Gift Card"]) if (!has.includes(k)) fails.push(`src/locales/pages/gift/keys.json: "${k}" is missing, a gift card's name in the store`);
 }
+/* The bar of sizes above the page stands in the middle on every machine page, also with three sizes only (Cobra stood at the left, 12-22) */
+if (!/\.product-list-nav \.product-list:not\(:has\(> :nth-child\(2\)\)\) \{ justify-content: safe center; \}/.test(readFileSync("src/shopify/pdp.css", "utf8"))) fails.push("src/shopify/pdp.css: the bar of sizes (.product-list-nav .product-list) must be centered with justify-content: safe center");
 if (fails.length) { console.error("buy pages (one buy area on all of them):\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("buy pages: materials, accessories, refurbished and gift cards have the machine pages' buy area");

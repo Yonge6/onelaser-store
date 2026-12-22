@@ -1018,5 +1018,6 @@
  "Can it cut thick wood or acrylic?": "Peut-elle découper du bois ou de l'acrylique épais ?",
  "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "Oui. Le tube RF {0} W découpe proprement jusqu'à {1} mm d'acrylique et {2} mm de bois en un seul passage, selon la densité du matériau et les réglages d'assistance d'air.",
  "Hydra Gen2 also supports {0}V.": "L'Hydra Gen2 fonctionne aussi en {0} V.",
- "Ships within {0} business days.": "Expédition sous {0} jours ouvrés."
+ "Ships within {0} business days.": "Expédition sous {0} jours ouvrés.",
+ "{0} sheets, {1}″ × {2}″": "{0} feuilles, {1}″ × {2}″"
 }

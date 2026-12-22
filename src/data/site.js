@@ -338,6 +338,12 @@ export const addOns = {
    calls) count as services too. */
 export const DRAWER_FINAL_SALE = ["lightburn-software-pro-license-key", "onelaser-online-machine-guidance", "laser-training-courses"];
 export const DRAWER_FIRST = ["multi-function-rotary-axis-57-motor", "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];
+/* After the add-ons, the same list offers sheets to work with, next to every machine (the user, 12-22: "所有机器 都可以搭配材料来卖"):
+   up to three that are in stock and not in the cart yet. VertiGo turns round pieces, so it gets the leatherettes (they wrap
+   around a cup); the others get leatherette and acrylic. Names and pack sizes: MATERIALS in src/data/supplies.js. */
+const HERITAGE = "makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting", NO_FOAM = "makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting";
+const SHEETS = [HERITAGE, "1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", "1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", NO_FOAM, "1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting"];
+export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting"] };
 /* "Compare models" on machine pages (src/components/CompareMachines.jsx): the machines a picker offers, by product line,
    in the menu's order. Only machines the store sells right now are offered (prices and stock come from the store). */
 export const COMPARE_LINES = [

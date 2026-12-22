@@ -356,6 +356,9 @@ body:has(.os26-pdp) #MainContent .Slide-introduction-absolute:has(.video-popup-t
 /* the bar of sizes above the page (Hydra 7 Gen2 … Hydra 16 Gen1): in the middle of the page (the user, 12-17) */
 body:has(.os26-pdp) .product-list-nav .main-container { justify-content: center; }
 body:has(.os26-pdp) .product-list-nav .product-list { margin-inline: auto; }
+/* a bar with few sizes (Cobra) does not fill the row and stood at the left (the user, 12-22); "safe": a bar wider than a phone
+   still starts at its first size. The XT's bar has a button beside it and stays as it was. */
+body:has(.os26-pdp) .product-list-nav .product-list:not(:has(> :nth-child(2))) { justify-content: safe center; }
 
 /* the pictures and the four lines under them, as in the design draft (yonge6.github.io/hydra-gen2-listing) */
 /* the call, the brochure and the three promises in one block (src/shopify/pdp.js): the repeated lines are hidden */

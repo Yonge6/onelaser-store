@@ -6,8 +6,9 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
-const FAQ = "product_feature_faq_os26", SPARE = "one_grid_video_images_prA8hE", H7 = "product.hydra-7-gen2-new20261012.json", C8 = "product.cobra8.json";
+const V = "product.vertigo-new-202610126.json", FAQ = "product_feature_faq_os26", SPARE = "one_grid_video_images_prA8hE", H7 = "product.hydra-7-gen2-new20261012.json", C8 = "product.cobra8.json";
 const parse = (t) => JSON.parse(t.replace(/^\s*\/\*[\s\S]*?\*\//, ""));
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
 const today = Object.fromEntries(names.map((n) => [n, readFileSync(`theme-patches/${n}`, "utf8")]));
@@ -19,7 +20,7 @@ const without = (d, k) => { delete d.sections[k]; d.order = d.order.filter((x) =
 const older = (d) => { without(d, FAQ); if (!d.sections[SPARE]) { d.sections[SPARE] = { ...before, disabled: true }; d.order.push(SPARE); } };
 const OLD_LINE = ["30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.", "Return it within 30 days of delivery. Non-defect returns: 25% restocking fee; shipping isn't refunded."];
 let n = 0;
-function draft(what, file, change, stop, line) {
+function draft(what, file, change, stop, line, old) {
   const src = join(tmp, `in${++n}`), out = join(tmp, `out${n}`);
   mkdirSync(src); mkdirSync(out);
   for (const f of names) {
@@ -33,17 +34,19 @@ function draft(what, file, change, stop, line) {
     if (!stop.test(err)) fails.push(`${what}: must stop with ${stop}, ${err ? `stopped with "${err.slice(0, 160)}"` : "went through"}`);
     if (readdirSync(out).length) fails.push(`${what}: stopped, but pages were written`);
   } else if (err) fails.push(`${what}: must go through, stopped with "${err.slice(0, 200)}"`);
-  else for (const f of names) if (readFileSync(join(out, f), "utf8") !== today[f]) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
+  else for (const f of names) if (readFileSync(join(out, f), "utf8") !== today[f] && !(old && f === file)) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
 }
 try {
   draft("today's draft", H7, () => {});
   draft("the draft of 12-20", H7, older, null, true);
   draft("a draft with our first question list", H7, (d) => { d.sections[FAQ] = JSON.parse(readFileSync("scripts/fixtures/hydra-7-faq-first-version.json", "utf8")); }, null, true);
-  draft("VertiGo with its heavy animated pictures", "product.vertigo-new-202610126.json", (d) => {
+  draft("VertiGo with its heavy animated pictures", V, (d) => {
     const t = JSON.stringify(d), was = t.replace(/(vertical-(?:motion|rotary))-light-20261222/g, "$1-animated-20261020").replace(/(workflow-(?:positioning|ready))-light-20261222/g, "$1-animated-20261021");
     if (was === t) fails.push("VertiGo: no light pictures left in the template, update this test");
     Object.assign(d, JSON.parse(was));
   });
+  // the page as it was on 12-21 (commit fd63664): older cards and the heavy pictures together; its team parts differ from today's, so only "goes through"
+  draft("VertiGo as it was on 12-21", V, (d) => { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, parse(gunzipSync(readFileSync("scripts/fixtures/vertigo-12-21.json.gz")).toString())); }, null, false, true);
   draft("a question list taken out", C8, (d) => without(d, FAQ), /question list .* was taken out/);
   draft("a question the team changed", H7, (d) => { Object.values(d.sections[FAQ].blocks)[0].settings.answer = "<p>New.</p>"; }, /product_feature_faq_os26 edited/);
   draft("a card the team changed", C8, (d) => { Object.values(d.sections.os26_highlights.blocks)[0].settings.title = "New."; }, /os26_highlights edited/);

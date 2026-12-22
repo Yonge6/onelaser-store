@@ -4,7 +4,7 @@
    (quantities, savings, gift labels, trust badges, Affirm). These snippets are rendered from it (theme-patches/README.md);
    src/shopify/oldtheme.js switches the heading and runs the Add buttons. Written by scripts/shopify-theme.mjs. */
 
-import { ACCESSORIES, VERSION_FOR } from "../src/data/supplies.js";
+import { ACCESSORIES, MATERIALS, VERSION_FOR } from "../src/data/supplies.js";
 
 /* Booked products (ACCESSORIES[handle].booked) are offered with "Book", a link to their page, where the time is picked
    (the calendar opens on arrival, #book): never a one-tap add, which would put them in the cart with no time.
@@ -19,7 +19,7 @@ const ICON = {
 
 /** { snippet name: Liquid } for the drawer. drawer = draw().drawer (src/shopify/ssr.jsx); machines = the catalog's machines. */
 export function cartSnippets(drawer, machines) {
-  const { addOns, first, returns, process, finalSale } = drawer;
+  const { addOns, first, returns, process, finalSale, materials } = drawer;
   const finalList = finalSale.join(",");
   // each family's list: the rotary, LightBurn and training first (when the family has them), then the rest in order
   // Not offered as a one-tap add next to a lone machine: the conveyor feeder needs the Base Boost riser installed first
@@ -35,7 +35,13 @@ export function cartSnippets(drawer, machines) {
     (byFamily[fam] ||= []).push(h);
   }
   const common = first.filter((h) => !/rotary/.test(h)); // LightBurn and training fit every machine
-  const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'`).join("\n");
+  const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'\n      assign os26_mats = os26_mats | append: ',${(materials[fam] || materials.all).join(",")}'`).join("\n");
+  // a sheet's short name and pack; its own title is a full sentence, and the color would be cut off after it
+  const sheets = [...new Set(Object.values(materials).flat())].map((h) => {
+    const m = MATERIALS[h];
+    if (!m) throw new Error(`theme build: DRAWER_MATERIALS (src/data/site.js) names "${h}", which MATERIALS (src/data/supplies.js) does not have.`);
+    return `        when '${h}'\n          assign os26_name = '${m.name}'\n          assign os26_pack = '${m.sheets} sheets, ${m.size}'`;
+  }).join("\n");
 
   /* An accessory sold in versions for different machines: the version for the machine in the cart, by its name, never
      simply the first one in stock; it is named whenever there are several. With machines of two kinds in the cart it is left out (the visitor picks on its page):
@@ -56,6 +62,7 @@ export function cartSnippets(drawer, machines) {
   const pairs = `{%- liquid
   assign os26_fams = ','
   assign os26_want = ''
+  assign os26_mats = ''
   assign os26_have = ','
   for item in cart.items
     assign os26_have = os26_have | append: item.product.handle | append: ','
@@ -64,12 +71,15 @@ ${when}
     else
       if item.product.type == 'Laser' or item.product.type == 'Refurbished machine'
         assign os26_want = os26_want | append: ',${common.join(",")}'
+        assign os26_mats = os26_mats | append: ',${materials.all.join(",")}'
       endif
     endcase
   endfor
   assign os26_list = os26_want | remove_first: ',' | split: ','
   assign os26_seen = ','
+  assign os26_mats = os26_mats | remove_first: ',' | split: ','
   assign os26_shown = 0
+  assign os26_sheets = 0
   assign os26_booked = ',${BOOKED.join(",")},'
 -%}
 {%- if os26_want != blank -%}
@@ -102,7 +112,7 @@ ${versions}
       -%}
       {%- assign os26_shown = os26_shown | plus: 1 -%}
       {%- assign os26_img = v.featured_image | default: p.featured_image -%}
-      <li class="os26-cd-pair">
+      <li class="os26-cd-pair{% if os26_shown > 2 %} os26-cd-more{% endif %}">
         <a class="os26-cd-pair-img" href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
         <span class="os26-cd-pair-text"><a href="{{ p.url }}{% if os26_version != '' %}?variant={{ v.id }}{% endif %}">{{ p.title | escape }}{% unless p.has_only_default_variant %} ({{ v.title | escape }}){% endunless %}</a><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
         {%- if os26_booked contains os26_key -%}
@@ -112,8 +122,33 @@ ${versions}
         {%- endif -%}
       </li>
     {%- endfor -%}
+    {%- comment -%} the sheets, in the first color in stock, which is named: that is the one "Add" puts in the cart {%- endcomment -%}
+    {%- for h in os26_mats -%}
+      {%- if os26_sheets >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign os26_key = h | prepend: ',' | append: ',' -%}
+      {%- if os26_have contains os26_key or os26_seen contains os26_key -%}{%- continue -%}{%- endif -%}
+      {%- assign os26_seen = os26_seen | append: h | append: ',' -%}
+      {%- assign p = all_products[h] -%}
+      {%- assign v = p.selected_or_first_available_variant -%}
+      {%- if p.id == blank or p.available == false or v == blank or v.available == false -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign os26_name = p.title
+        assign os26_pack = ''
+        case h
+${sheets}
+        endcase
+      -%}
+      {%- assign os26_sheets = os26_sheets | plus: 1 -%}
+      {%- assign os26_img = v.featured_image | default: p.featured_image -%}
+      <li class="os26-cd-pair os26-cd-sheet{% if os26_sheets > 2 %} os26-cd-more{% endif %}">
+        <a class="os26-cd-pair-img" href="{{ p.url }}?variant={{ v.id }}" tabindex="-1" aria-hidden="true">{%- if os26_img -%}{{ os26_img | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}{%- endif -%}</a>
+        <span class="os26-cd-pair-text"><a href="{{ p.url }}?variant={{ v.id }}">{{ os26_name | escape }}</a><small class="os26-cd-pair-opt"><span>{{ v.title | escape }}</span>{% if os26_pack != '' %} · <span>{{ os26_pack }}</span>{% endif %}</small><span class="os26-cd-pair-price">{{ v.price | money }}{% if v.compare_at_price > v.price %} <s>{{ v.compare_at_price | money }}</s>{% endif %}</span></span>
+        <button type="button" class="os26-cd-add" data-os26-pair="{{ v.id }}" data-os26-handle="{{ p.handle }}">Add</button>
+      </li>
+    {%- endfor -%}
   {%- endcapture -%}
-  {%- if os26_shown > 0 -%}
+  {%- assign os26_offers = os26_shown | plus: os26_sheets -%}
+  {%- if os26_offers > 0 -%}
     <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with your machine</p><ul role="list">{{ os26_items }}</ul></div>
   {%- endif -%}
 {%- endif -%}
@@ -172,6 +207,10 @@ ${versions}
   cart-drawer.os26-added .os26-cd-title{display:none}
   cart-drawer .os26-cd-ok{flex:none}
   cart-drawer .os26-cd-pair{display:flex;align-items:center}
+  /* the drawer shows two add-ons and two materials, the cart page all six (cartux.js, pairsOnPage) */
+  cart-drawer .os26-cd-more{display:none}
+  cart-drawer .os26-cd-pair-opt{display:block;color:#5f5f64;font-size:12px;line-height:1.35}
+  cart-drawer .os26-cd-pair-opt span{display:inline-block}
   cart-drawer .os26-cd-pairs ul{list-style:none;margin:0;padding:0;display:grid}
   cart-drawer .os26-cd-pair-img{flex:none;overflow:hidden;display:block}
   cart-drawer .os26-cd-pair-img img{width:100%;height:100%;object-fit:contain;display:block}
