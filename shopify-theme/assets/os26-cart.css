@@ -175,4 +175,5 @@ cart-items.is-empty .cart__login-paragraph { margin: 0; color: #6e6e73; font: 40
   #main-cart-items .cart-item > td.cart-item__media { grid-row: 1; }
   #main-cart-items .cart-item > td.cart-item__quantity { grid-column: 1 / 3; }
 }
-@media (max-width: 749px) { cart-items .title-wrapper-with-link .underlined-link { position: relative; } cart-items .title-wrapper-with-link .underlined-link::after { content: ""; position: absolute; inset: -12px -8px; } }
+@media (max-width: 749px) { #main-cart-items cart-remove-button .button { position: relative; } #main-cart-items cart-remove-button .button::after { content: ""; position: absolute; inset: -6px; box-shadow: none; }
+  cart-items .title-wrapper-with-link .underlined-link { position: relative; } cart-items .title-wrapper-with-link .underlined-link::after { content: ""; position: absolute; inset: -12px -8px; } }

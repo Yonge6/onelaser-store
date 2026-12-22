@@ -26,7 +26,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; }
 h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
 /* no line with a single word (or one Chinese character) left on it */
-h1, h2, h3 { text-wrap: balance; } p, .ih-finder-text em { text-wrap: pretty; }
+h1, h2, h3, .mnav-text em { text-wrap: balance; } p, .ih-finder-text em { text-wrap: pretty; }
 ul { list-style: none; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .only-mobile { display: none !important; }
@@ -5043,7 +5043,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .il-finder { margin-bottom: 16px; }
 .il-finder:hover { background: var(--accent-soft); } /* a box with two buttons, not one big button */
 .il-finder-btns { flex: none; display: flex; align-items: center; gap: 10px; }
-@media (max-width: 760px) { .il-finder-btns { width: 100%; flex-direction: column; gap: 8px; } .il-finder-btns .ih-btn { width: 100%; } }
+@media (max-width: 760px) { .il-finder-btns { width: 100%; flex-wrap: wrap; gap: 8px; } .il-finder-btns .ih-btn { flex: 1 1 auto; width: auto; padding: 0 12px; white-space: nowrap; } .il-finder .ih-finder-text em { font-size: 14px; line-height: 20px; } } /* side by side where both fit: the list starts higher */
 .ff-brand { white-space: nowrap; } @media (max-width: 760px) { .ff-time { display: none; } }
 .sale-ended { position: fixed; left: 50%; bottom: 24px; z-index: 160; transform: translateX(-50%); width: min(640px, calc(100% - 32px)); display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: #111; color: #fff; box-shadow: 0 20px 50px -20px rgba(0,0,0,.5); font-size: 16px; line-height: 24px; }
 .sale-ended button { flex: none; height: 40px; padding: 0 16px; border-radius: var(--radius); background: #fff; color: #111; font-weight: 600; }
