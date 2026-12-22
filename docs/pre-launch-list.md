@@ -265,3 +265,6 @@
 - [ ] **翻新机超过 50 台时，菜单入口和列表要用同一个可售判断；超过 250 台要能翻页。**（2026-12-21 审查建议） `shopify-theme/snippets/os26-data.liquid`、`shopify-theme/sections/os26-refurb.liquid`。
 - [ ] **混色加购：补一条"只剩 2 件、但一件都没加进去"的检查。**（2026-12-21 审查建议） `scripts/check-shop-cart.mjs`。
 - [ ] **清仓页：多规格的机器要滤掉已卖完的规格，不能出现 Sold out。**（2026-12-21 审查建议） 现在三台都是单规格或都有货，`src/pages/Clearance.jsx`。
+- [ ] **抽屉的旧请求检查改成行为测试。**（2026-12-21 审查建议） `scripts/check-team-pages.mjs` 现在只比对源码顺序，改成模拟慢响应：抽屉关掉后旧请求才返回，不能再打开或改内容。
+- [ ] **翻新机 30 天质保是暂定，上线前确认。**（2026-12-21 审查建议） `shopify-theme/snippets/os26-refurb-days.liquid`，确认后和退货政策、质保页一起核对。
+- [ ] **购物助手的规则拆成几个文件。**（2026-12-21 审查建议） 材料、型号、配件、售后各一份，减少互相影响，`src/components/Assistant.jsx`。

@@ -31,7 +31,10 @@ const short = new Map();
 /* The store answers 422 to every add it refuses: sold out, but also a purchase limit or a wrong quantity. Only its own words
    (or a part of the packs having gone in) say the stock is used up; anything else leaves the option on the visitor's list,
    with the store's reason shown. Taking a refused colour off the list sent Buy Now to checkout without it (12-21). */
-const NO_STOCK = /sold out|out of stock|only \d+ (left|in stock|available)|all \d+\b.{0,200}\bin your cart/i;
+const NO_STOCK = /sold out|out of stock|all \d+\b.{0,200}\bin your cart/i;
+/* "Only 2 available" is not sold out: nothing went in and two can still be bought. Used up only once the cart holds them. */
+const FEWER = /only (\d+) (?:left|in stock|available)/i;
+const usedUp = (words, held) => { const few = FEWER.exec(words); return few ? held >= Number(few[1]) : NO_STOCK.test(words); };
 /* Refurbished machines in the cart ("only", "mixed" or ""), as snippets/os26-data.liquid wrote it when the page loaded:
    the assistant answers return and warranty questions by it (components/Assistant.jsx). */
 const noteRefurb = (items) => {
@@ -239,7 +242,7 @@ async function put(handle, variantId, qty, more) {
     count = Math.max(0, count - qty); emit();
     /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
     const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
-    done(); save(); if ((got > 0 && got < qty) || (answer.status === 422 && NO_STOCK.test(`${e.description || ""} ${e.message || ""}`))) short.set(id, lines?.get(id) || 0);
+    done(); save(); if ((got > 0 && got < qty) || (answer.status === 422 && usedUp(`${e.description || ""} ${e.message || ""}`, lines?.get(id) || 0))) short.set(id, lines?.get(id) || 0);
     if (got > 0 && got < qty) { toast(tf(SOME, { n: got, m: qty }), [t("View cart"), "/cart"]); return null; }
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;

@@ -350,6 +350,7 @@ export default {
   "Owners say it better.": "Besitzer sagen es am besten.",
   "reviews of the": "Bewertungen für",
   "Verified buyer": "Verifizierter Käufer",
+  "{name} is out of stock right now. Our team can tell you when it's back.": "{name} ist derzeit nicht vorrätig. Unser Team sagt Ihnen gern, wann es wieder verfügbar ist.",
   "Read owner reviews": "Bewertungen von Besitzern lesen",
   "I can't confirm one that fits the {name}. Our team can check for you.": "Ich kann nicht bestätigen, was zur {name} passt. Unser Team prüft das gern für Sie.",
   "X Series": "X-Serie",

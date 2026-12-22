@@ -287,6 +287,21 @@ expect("red raised to 2 meanwhile", (await twoColours("red raised", 73, (p) => (
   await buy("lost, then on to the next page", m, 1, { add: timeout, cart: cartOf(0, 7) }, { ok: null, toast: UNSURE });
   await page("/collections/all", [[7, 1]], 75); older2({ persisted: true }); expect("Back button: the list hears of it", told, [["7", 1]]);
 }
+/* gpt-review 12-21 (blocked): 5 red and 1 blue, "Only 2 available" and nothing put in: red left the list as if sold out, and Buy
+   Now went to checkout with the blue one. A colour leaves the list when it is in the cart, or when there is no more of it. */
+const fewLeft = async (name, n, words, putIn, want) => {
+  kept.clear(); timers.length = 0; toasts.length = 0; cases += 1;
+  const m = await page("/products/y", [], n), cart = { 71: 0, 72: 0 }, sent = [], list = pickList(), real = globalThis.fetch;
+  list.edit({ 71: 5, 72: 1 });
+  globalThis.fetch = async (u, o) => { if (String(u).includes("/cart/add")) { const [i] = JSON.parse(o.body).items; sent.push(i.id); if (i.id === 71 && i.quantity > 2) { cart[71] += putIn; return answer(false, { description: words }); } cart[i.id] += i.quantity; return answer(true, {}); } return answer(true, { item_count: 0, items: Object.entries(cart).filter(([, q]) => q).map(([id, q]) => ({ variant_id: Number(id), quantity: q })) }); };
+  const press = () => list.send({ add: (id, q, more) => m.addToShopCart("y", id, q, more), gone: m.gone });
+  const first = await press(), left = list.now(); await press(); const again = list.now();
+  if (want.fixed) { list.edit((p) => ({ ...p, 71: 2 })); want.fixed = false; expect(`${name}: two asked for instead, both colours go in`, [await press(), { ...cart }], [true, { 71: 2, 72: 1 }]); }
+  globalThis.fetch = real; expect(name, [first, left, again], [false, want.left, want.again]);
+};
+await fewLeft("only 2 available, none put in: red stays on the list", 81, "Only 2 available", 0, { left: { 71: 5, 72: 1 }, again: { 71: 5, 72: 1 }, fixed: true });
+await fewLeft("only 2 left, both put in: red is done, blue follows", 82, "Only 2 left", 2, { left: { 72: 1 }, again: {} });
+await fewLeft("sold out: red leaves the list, blue follows", 83, "The product is already sold out.", 0, { left: { 72: 1 }, again: {} });
 const supply = (await import("node:fs")).readFileSync("src/pages/Supply.jsx", "utf8");
 if (!/pickList\(/.test(supply) || !/\.send\(\{/.test(supply)) fails.push("src/pages/Supply.jsx: several colours are added with pickList(...).send (src/addPicked.js), not a loop of its own");
 if ((supply.match(/disabled=\{busy/g) || []).length < 3) fails.push("src/pages/Supply.jsx: swatches, amounts and the mode button are disabled={busy} while colours are being added");
