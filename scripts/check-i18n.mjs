@@ -44,13 +44,16 @@ const SHOWN = ["promo", "nav", "footer", "benefits", "heroSlides", "homeTabs", "
 scanExports(path.join(root, "src/data/site.js"), SHOWN).forEach((k) => keys.add(k));
 // the listing pages' sentences (src/pages/Collection.jsx, Catalog.jsx)
 Object.values((await import(pathToFileURL(path.join(root, "src/data/listPages.js")).href)).LIST_LEAD).forEach((k) => keys.add(k));
+// the store's own names of its collections, shown through t(name)
+(await import(pathToFileURL(path.join(root, "src/data/listPages.js")).href)).LIST_TITLES.forEach((k) => keys.add(k));
 // material and accessory pages (src/pages/Supply.jsx): product names, sizes and speeds stay as they are, the rest is shown through t()
 const SIZE = /^[\d.,\/″×() a-z%]+$|^\d+ (mm\/s|DPI)$/;
 scanExports(path.join(root, "src/data/supplies.js"), ["MATERIALS", "FAMILIES", "ROTARIES", "MODES", "ROTARY_SPECS", "CLOSER"]).forEach((k) => { if (!SIZE.test(k)) keys.add(k); });
 for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href)).MATERIALS)) for (const k of ["short", "made", "back", "finish", "line", "uses", "tip"]) if (v[k]) keys.add(v[k]);
 { // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
   const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
-  const worded = (v) => /\b[a-z]{3,}\b/.test(v);
+  // a lowercase word, or one that opens the value ("Included", "Under 150W": 12-21 they stayed English); "Up to …" goes through tf
+  const worded = (v) => !/^Up to [^a-z]*(mm\/s|mm|dB|W)?$/.test(v) && (/\b[a-z]{3,}\b/.test(v) || /^[A-Z][a-z]{3,}(?![A-Za-z])/.test(v));
   for (const a of Object.values(sup.ACCESSORIES)) {
     for (const k of ["lead", "works", "note", "box"]) if (a[k]) keys.add(a[k]);
     if (a.needs?.[1]) keys.add(a.needs[1]);

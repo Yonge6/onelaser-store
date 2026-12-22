@@ -7,7 +7,7 @@ import "../support.css";
 /* Parts the Support pages share (Contact.jsx, Community.jsx, Stories.jsx). */
 
 export const Crumb = ({ here }) => (
-  <p className="sup-crumb"><Link to="/">{t("Home")}</Link><span aria-hidden="true">/</span>{here}</p>
+  <p className="sup-crumb"><Link to="/">{t("Home")}</Link><span aria-hidden="true">/</span><span className="sup-crumb-here">{here}</span></p>
 );
 
 export const External = ({ size = 14 }) => (

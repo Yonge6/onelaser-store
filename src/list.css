@@ -85,6 +85,8 @@
 .sr .rv-tabs button { background: #fff; }
 .sr .rv-tabs button.on { background: #262629; }
 .sr-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* the price right under the name and the buttons at the bottom: a card with a saving has a line more than its neighbour */
+.sr-grid .il-card-foot { flex: 1; margin-top: 0; } .sr-grid .ih-card-btns { margin-top: auto; }
 .sr .il-card { border: 1px solid var(--line); }
 .il-match { margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted); }
 .sr-guides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }

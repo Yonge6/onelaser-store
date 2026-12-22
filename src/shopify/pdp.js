@@ -859,6 +859,34 @@
     if (!row || e.defaultPrevented || e.target.closest("input, select, option, label, a, button, .lb-spc-image-cont, .lb-spc-details-name, .lb-spc-details-btm")) return;
     row.querySelector("input.lb-spc-details-checkbox:not(:disabled)")?.click();
   });
+  // …on a phone the first three of them, the rest behind one button: five rows stood between the price and Add to cart.
+  // Ticked ones always show (pdp.css). The app draws its list late and again after an option change.
+  const FIRST = 3;
+  const shortenAddons = () => {
+    for (const list of document.querySelectorAll(".os26-pdp .lb-upsell-ppa-card-cont")) {
+      const rows = list.querySelectorAll(":scope > .lb-upsell-ppa-card-product").length;
+      let more = list.nextElementSibling?.matches(".os26-addons-more") ? list.nextElementSibling : null;
+      if (rows < FIRST + 2 || list.dataset.os26All) { more?.remove(); delete list.dataset.os26Rest; continue; } // one row more is no reason for a button
+      if (!more) {
+        more = document.createElement("button");
+        more.type = "button";
+        more.className = "os26-addons-more";
+        more.addEventListener("click", () => { list.dataset.os26All = "1"; shortenAddons(); list.querySelectorAll("input.lb-spc-details-checkbox")[FIRST]?.focus({ preventScroll: true }); });
+        list.after(more);
+      }
+      if (list.dataset.os26Rest !== String(rows - FIRST)) { list.dataset.os26Rest = rows - FIRST; more.textContent = `See ${rows - FIRST} more`; }
+    }
+  };
+  { let wait = 0; shortenAddons(); new MutationObserver(() => { clearTimeout(wait); wait = setTimeout(shortenAddons, 60); }).observe(box, { childList: true, subtree: true }); }
+  // the page's section bar marks the part being read: above the first part (the buy area) none, where it kept the last one
+  {
+    const tabs = document.querySelector(".sticky-tab-nav"), first = document.getElementById("Highlights");
+    if (tabs && first) {
+      const clear = () => { if (first.getBoundingClientRect().top > window.innerHeight * 0.4) tabs.querySelector(".sticky-tab-nav__item.is-active")?.classList.remove("is-active"); };
+      window.addEventListener("scroll", clear, { passive: true });
+      clear();
+    }
+  }
   // a video's card plays it wherever it is clicked, its words too, not only the picture
   document.addEventListener("click", (e) => {
     const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest("#MainContent .Slide-introduction-footenote");

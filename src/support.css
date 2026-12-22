@@ -4,6 +4,7 @@
 .sup-hero { background: var(--page); padding: 48px 0; }
 .sup-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; }
 .sup-crumb a:hover { color: var(--title); text-decoration: underline; }
+@media (max-width: 860px) { .sup-crumb { flex-wrap: nowrap; white-space: nowrap; } .sup-crumb-here { min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
 .sup > .container, .sup-hero > .container, .ab-band > .container { max-width: 1440px; padding-left: 64px; padding-right: 64px; }
 .sup-hero h1 { font-size: 40px; line-height: 48px; font-weight: 600; color: #262629; }
 .sup-lead { margin-top: 16px; font-size: 18px; line-height: 26px; color: var(--muted); max-width: 34em; }

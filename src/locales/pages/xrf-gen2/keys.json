@@ -1102,5 +1102,8 @@
  "We couldn't confirm what was added. Please check your cart before trying again.",
  "We couldn't load your cart. Please try again.",
  "Your cart changed, so we updated this list. Please check it and try again.",
- "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}."
+ "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.",
+ "Ships within {0} business days.",
+ "Pre-order. Ships within {0} business days.",
+ "See {0} more"
 ]

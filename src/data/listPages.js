@@ -42,6 +42,9 @@ export const LIST_LEAD = {
   leatherette: "Heat-activated sheets for patches, coasters, tags and gifts. Engrave, cut, then press them on.",
   vertigo: "A space-saving vertical design that turns tumblers and bottles into finished products in minutes — engineered for retail spaces and high-volume, high ROI personalization.",
 };
+/** The collections' names as the store has them (Shopify admin, 12-21). They stay as they are in English; the visitor who
+    reads another language gets the translation. A new or renamed collection joins the list (scripts/check-i18n.mjs). */
+export const LIST_TITLES = ["Acrylic Sheets", "Chiller & Base", "Cobra Series", "Fume Extractors", "Hydra Gen1 & Gen2", "Hydra Gen2", "Hydra Series", "Laser Accessories", "Laser Engraving, Cutting and Marking Machines", "Laser Focus Lens & Mirrors", "Laser Rotary Attachments", "Leatherette for Laser Engraving & Cutting", "Limited Offers", "Materials for Laser Engraving & Cutting", "X Series", "New Arrivals"];
 /** Which series' slogan stands over the lead. */
 export const LIST_SERIES = { "xrf-series": "xrf", "cobra-series": "cobra", "hydra-gen2": "hydra", vertigo: "vertigo" };
 

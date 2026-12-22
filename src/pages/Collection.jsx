@@ -119,7 +119,9 @@ function FitMeter({ handle }) {
 
 /* option: the one color or version this card is about (a search that matched it): its picture, price and stock, and "Add to
    cart" adds that one. `to` is then the store's address of it. */
-export function Card({ product, option = null, to = `/products/${product.handle}` }) {
+/* brief: without the machine's facts and meters (search results mix machines with accessories: beside a machine's card a
+   rotary's stood half empty). */
+export function Card({ product, option = null, to = `/products/${product.handle}`, brief = false }) {
   const machine = product.kind === "machine";
   const sale = option || product;
   const pics = useMemo(() => [...new Set([option?.image || (machine ? frontImg(product) : product.images[0]), ...(product.images || [])])].filter(Boolean).slice(0, CARD_PICS), [product, machine, option]);
@@ -132,13 +134,13 @@ export function Card({ product, option = null, to = `/products/${product.handle}
       </Link>
       <h3><Link to={to}>{product.name}</Link></h3>
       {option?.title && <p className="il-match">{option.title}</p>}
-      {machine && (
+      {machine && !brief && (
         <ul className="il-specs">
           {glanceRows(product, { full: false }).slice(0, 2).map(([icon, value, label]) => <li key={label}><Icon name={icon} size={15} /><span><b>{t(value)}</b> {t(label)}</span></li>)}
           {product.bestFor && <li><Icon name="target" size={15} /><span><b>{t("Best for")}:</b> {t(product.bestFor)}</span></li>}
         </ul>
       )}
-      {machine && <FitMeter handle={product.handle} />}
+      {machine && !brief && <FitMeter handle={product.handle} />}
       {/* every card: the home page's pair of buttons (Home.jsx, product cards), same look and order:
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">

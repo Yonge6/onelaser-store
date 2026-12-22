@@ -170,3 +170,9 @@ cart-items.is-empty .cart__login-paragraph { margin: 0; color: #6e6e73; font: 40
   .cart__footer-wrapper { margin-top: 16px; }
   .cart__footer-wrapper .cart__footer { padding: 20px !important; border-radius: 16px; }
 }
+/* narrow phones (375 px and less): the quantity starts under the picture, so the bin stays on its line */
+@media (max-width: 389px) {
+  #main-cart-items .cart-item > td.cart-item__media { grid-row: 1; }
+  #main-cart-items .cart-item > td.cart-item__quantity { grid-column: 1 / 3; }
+}
+@media (max-width: 749px) { cart-items .title-wrapper-with-link .underlined-link { position: relative; } cart-items .title-wrapper-with-link .underlined-link::after { content: ""; position: absolute; inset: -12px -8px; } }

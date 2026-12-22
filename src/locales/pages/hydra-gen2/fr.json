@@ -1017,5 +1017,7 @@
  "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "Oui ! Les machines de gravure et de découpe laser ONELASER Hydra fonctionnent sur des prises standard de {0}-{1}V protégées par un disjoncteur d’au moins {2} AMP.",
  "Can it cut thick wood or acrylic?": "Peut-elle découper du bois ou de l'acrylique épais ?",
  "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "Oui. Le tube RF {0} W découpe proprement jusqu'à {1} mm d'acrylique et {2} mm de bois en un seul passage, selon la densité du matériau et les réglages d'assistance d'air.",
- "Hydra Gen2 also supports {0}V.": "L'Hydra Gen2 fonctionne aussi en {0} V."
+ "Hydra Gen2 also supports {0}V.": "L'Hydra Gen2 fonctionne aussi en {0} V.",
+ "Ships within {0} business days.": "Expédition sous {0} jours ouvrés.",
+ "See {0} more": "Voir {0} de plus"
 }

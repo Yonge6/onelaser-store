@@ -1017,5 +1017,7 @@
  "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.": "はい。ONELASER Hydraレーザー彫刻・カット機は、{2} AMP以上のブレーカーにつながった一般的な{0}〜{1}Vのコンセントで使用できます。",
  "Can it cut thick wood or acrylic?": "厚い木材やアクリルもカットできますか？",
  "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.": "はい。{0}W RF管なら、最大{1} mmのアクリルと{2} mmの木材を1回できれいにカットできます。材料の密度やエアアシストの設定によって変わります。",
- "Hydra Gen2 also supports {0}V.": "Hydra Gen2は{0}Vにも対応しています。"
+ "Hydra Gen2 also supports {0}V.": "Hydra Gen2は{0}Vにも対応しています。",
+ "Ships within {0} business days.": "{0}営業日以内に発送します。",
+ "See {0} more": "あと{0}点を見る"
 }

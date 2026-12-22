@@ -154,6 +154,7 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp .lb-upsell-ppa-card-product .lb-spc-details-btm { grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; margin: 0 !important; }
 .os26-pdp .lb-upsell-ppa-card-product .lb-spc-details-btm:has(select) { margin-top: 8px !important; }
 @media (hover: hover) { .os26-pdp .lb-upsell-ppa-card-product:not(:has(.lb-spc-details-checkbox:checked)):hover { background: #fafafb; } }
+.os26-addons-more { display: none; } /* phones only (below) */
 /* one red, the brand's: the current size (user, 12-20) and the other places the team's sections had a near miss of it */
 body:has(.os26-pdp) .product-list .product-item.product-item-active { background: var(--pdp-brand) !important; }
 .os26-pdp variant-selects input:checked + label { border-color: var(--pdp-brand) !important; }
@@ -820,6 +821,11 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-pdp .lb-upsell-ppa-card-product .lb-spc-body { gap: 12px; padding: 14px 12px !important; }
   .os26-pdp .lb-upsell-ppa-card-product .lb-spc-details-cont { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
   .os26-pdp .lb-upsell-ppa-card-product .lb-spc-details-price-wrap { display: flex !important; gap: 8px; }
+  /* three rows and "See 2 more" (pdp.js); a ticked row always shows */
+  .os26-pdp .lb-upsell-ppa-card-cont[data-os26-rest] > .lb-upsell-ppa-card-product:nth-child(n + 5):not(:has(.lb-spc-details-checkbox:checked)) { display: none !important; }
+  .os26-pdp .lb-upsell-ppa-card-cont[data-os26-rest] > .lb-upsell-ppa-card-product { border-bottom-right-radius: 0; border-bottom-left-radius: 0; }
+  .os26-pdp .lb-upsell-ppa-card-cont[data-os26-rest] { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  .os26-pdp .os26-addons-more { display: block; width: 100%; height: 48px; margin: 0 0 20px; border: solid var(--pdp-line); border-width: 0 1px 1px; border-radius: 0 0 16px 16px; background: #fff; color: var(--pdp-link); font: 600 14px/20px Poppins, sans-serif; cursor: pointer; }
   .os26-sheet .cmp-table :is(th, td), body:has(.os26-pdp) #MainContent .cmp-table :is(th, td) { padding: 10px 8px !important; font-size: 12px !important; line-height: 16px !important; white-space: normal !important; overflow-wrap: anywhere; }
 
   .os26-bar { padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }

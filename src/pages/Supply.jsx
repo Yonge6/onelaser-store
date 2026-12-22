@@ -73,6 +73,9 @@ const Monthly = ({ amount }) => (amount >= 1000 ? <p className="su-month">{t("or
   : amount >= 50 ? <p className="su-month"><Link to="/pages/financing">{t("Prequalify or view other financing options")}</Link></p> : null);
 
 /** The product's own questions and long description, as written in the store. */
+/** A fact's value in the visitor's language; "Up to 4.5×" is one sentence with any figure in it. */
+const fact = (v) => (v.startsWith("Up to ") && t(v) === v ? tf("Up to {x}", { x: v.slice(6) }) : t(v));
+
 function More({ children }) {
   const { faq = [], desc = "" } = own();
   return (
@@ -371,7 +374,7 @@ function Accessory({ product }) {
           </section>}
           {specs.length > 0 && <section className="su-sec">
             <h2>{t("Details")}</h2>
-            <dl className="su-dl">{specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{t(v)}</dd></div>)}{a.box && <div><dt>{t("In the box")}</dt><dd>{t(a.box)}</dd></div>}</dl>
+            <dl className="su-dl">{specs.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{fact(v)}</dd></div>)}{a.box && <div><dt>{t("In the box")}</dt><dd>{t(a.box)}</dd></div>}</dl>
             {a.note && <p className="su-note">{t(a.note)}</p>}
           </section>}
           {need && a.needs[1] && <section className="su-sec">
@@ -391,7 +394,7 @@ function Accessory({ product }) {
                 <Link to={pageOf(h)} className="su-rot-pic" tabIndex={-1} aria-hidden="true"><img src={img(p.images[0], 400)} alt="" loading="lazy" /></Link>
                 <h3>{here ? p.name.split(" – ")[0] : <Link to={pageOf(h)}>{p.name.split(" – ")[0]}</Link>}</h3>
                 <p className="su-rot-price">{here ? <em>{t("This one")}</em> : null}{usd(p.price)}</p>
-                <dl><div><dt>{t("Duty")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{t(row("Noise"))}</dd></div>}</dl>
+                <dl><div><dt>{t("Duty")}</dt><dd>{t(FILTRA_FOR[h][0])}</dd></div><div><dt>{t("Good for")}</dt><dd>{t(FILTRA_FOR[h][1])}</dd></div>{row("Airflow") && <div><dt>{t("Airflow")}</dt><dd>{row("Airflow")}</dd></div>}{row("Noise") && <div><dt>{t("Noise")}</dt><dd>{fact(row("Noise"))}</dd></div>}</dl>
               </li>;
             })}</ul>
           </section>}

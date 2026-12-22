@@ -27,6 +27,7 @@ export default function Search() {
   const found = s.products.map((x) => [].concat(x)).map(([h, url]) => [byHandle[h], url]).filter(([p]) => p);
   // products whose color or version is what was searched for come first ("fluorescent red" listed six lasers before the red sheet); the rest stay in the store's order
   const items = [...found.filter(([p, url]) => matchedOption(p, url)), ...found.filter(([p, url]) => !matchedOption(p, url))];
+  const mixed = new Set(items.map(([p]) => p.kind === "machine")).size > 1;
   const tabs = [["products", t("Products"), items.length], ["articles", t("Guides"), s.articles.length], ["infos", t("Pages"), s.infos.length]].filter(([, , n]) => n);
   const [tab, setTab] = useState("");
   const on = tab || tabs[0]?.[0];
@@ -40,7 +41,7 @@ export default function Search() {
         </div>
       </section>
       <section className="container sup-sec">
-        {on === "products" && <div className="il-grid sr-grid">{items.map(([p, url]) => <Card key={p.handle} product={p} to={url} option={matchedOption(p, url)} />)}</div>}
+        {on === "products" && <div className="il-grid sr-grid">{items.map(([p, url]) => <Card key={p.handle} product={p} to={url} option={matchedOption(p, url)} brief={mixed} />)}</div>}
         {on === "articles" && <ul className="sr-guides">{s.articles.map((a) => <li key={a.u}><a href={a.u}>{a.i && <img src={img(a.i, 600)} alt="" width="600" height="400" loading="lazy" />}<b>{a.t}</b></a></li>)}</ul>}
         {on === "infos" && <ul className="sr-pages">{s.infos.map((a) => <li key={a.u}><a href={a.u}>{a.t}<Icon name="arrow" size={18} /></a></li>)}</ul>}
         {s.pages > 1 && (

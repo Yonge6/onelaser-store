@@ -673,5 +673,8 @@
  "We couldn't load your cart. Please try again.": "No pudimos cargar tu carrito. Inténtalo de nuevo.",
  "Your cart changed, so we updated this list. Please check it and try again.": "Tu carrito cambió y actualizamos la lista. Revísala e inténtalo de nuevo.",
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "No se añadió nada. Inténtalo con menos accesorios. ¿Fuera de los {0} estados contiguos? Llama al ({1}) {2}-{3}.",
- ".": "."
+ ".": ".",
+ "Ships within {0} business days.": "Se envía en un plazo de {0} días hábiles.",
+ "Pre-order. Ships within {0} business days.": "Reserva. Se envía en un plazo de {0} días hábiles.",
+ "See {0} more": "Ver {0} más"
 }

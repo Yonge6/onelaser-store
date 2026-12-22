@@ -5,7 +5,7 @@
 .lset-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
 .lset-crumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; line-height: 20px; color: var(--muted); margin-bottom: 16px; }
 .lset-crumb a:hover { color: var(--title); text-decoration: underline; }
-.lset-hero h1 { font-size: 40px; line-height: 48px; font-weight: 700; color: var(--title); }
+.lset-hero h1 { font-size: 40px; line-height: 48px; font-weight: 600; color: var(--title); }
 .lset-hero-copy > p:last-child { margin-top: 16px; font-size: 18px; line-height: 26px; color: var(--muted); max-width: 30em; }
 .lset-hero-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 48% 50%; border-radius: 24px; background: #e8e8ed; }
 
@@ -78,7 +78,7 @@
 .lset-empty { display: grid; justify-items: center; gap: 16px; padding: 48px 24px; border-radius: 16px; background: var(--page); text-align: center; color: var(--muted); }
 
 .lset-help { margin-top: 64px; }
-.lset-help h2 { font-size: 32px; line-height: 40px; font-weight: 700; color: var(--title); margin-bottom: 24px; }
+.lset-help h2 { font-size: 32px; line-height: 40px; font-weight: 600; color: var(--title); margin-bottom: 24px; }
 .lset-help ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .lset-help li { padding: 24px; border-radius: 16px; background: var(--page); color: var(--accent-ink); }
 .lset-help h3 { margin: 12px 0 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }

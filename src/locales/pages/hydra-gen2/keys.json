@@ -1017,5 +1017,7 @@
  "Yes! ONELASER Hydra Laser engraving cutting machines run on standard {0}-{1}V outlets with at least a {2} AMP breaker.",
  "Can it cut thick wood or acrylic?",
  "Yes. The {0}W RF tube cuts up to {1} mm acrylic and {2} mm wood cleanly with one pass, depending on material density and air assist settings.",
- "Hydra Gen2 also supports {0}V."
+ "Hydra Gen2 also supports {0}V.",
+ "Ships within {0} business days.",
+ "See {0} more"
 ]
