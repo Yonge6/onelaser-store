@@ -600,7 +600,7 @@ export const reviewSets = {
 };
 /** Whose reviews a page shows: a Hydra page Hydra owners', the XRF page XRF owners', every other place the
     whole store's (a machine's address says "hydra-9"; a lens or chiller for a Hydra is not one). XRF Gen2 has no owners yet. */
-export const reviewSeries = (handle) => (/(^|-)hydra-\d/.test(handle || "") ? "hydra" : /^onelaser-xrf-desktop/.test(handle || "") ? "xrf" : "");
+export const reviewSeries = (handle) => (/(^|-)hydra-\d/.test(handle || "") ? "hydra" : /^(onelaser-xrf-desktop|xrf-gen2)/.test(handle || "") ? "xrf" : "");
 export const reviewSet = (series) => reviewSets[series] || { ...homeReviews, quotes: HOME_QUOTES };
 
 // Trustpilot snapshot for the "Read all reviews" dialog. Read from https://www.trustpilot.com/review/1laser.com on 2026-11-18.

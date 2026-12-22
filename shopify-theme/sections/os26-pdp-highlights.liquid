@@ -21,6 +21,8 @@
   Cards may be sorted into a few kinds (setting "group"): the section then has a tab "All" (every card, the
   first one shown) and one tab per question, in the order the cards come (src/shopify/pdp.js; without the script every
   card shows).
+  A film of the machine may stand under the cards (settings "film", "film_still", "film_title", "film_text", "film_parts"):
+  one dark panel, the parts named beside it as text of the page, so they follow the language; the film itself has no words.
   In the theme editor every section shows in its place and can be edited as before.
 {% enddoc %}
 {%- comment -%} Same condition as the styles and script in snippets/os26-chrome.liquid: without them the sections show as before. {%- endcomment -%}
@@ -162,6 +164,25 @@
         <ul class="os26-hl-list{% if tier != blank %} os26-hl-{{ tier }}{% endif %}" role="list">{{ cards }}</ul>
       {%- endif -%}
     {%- endfor -%}
+    {%- if section.settings.film != blank and section.settings.film_still != blank -%}
+    <div class="os26-hl-film">
+      <div class="os26-hl-film-text">
+        <h3>{{ section.settings.film_title | escape }}</h3>
+        {%- if section.settings.film_text != blank %}<p>{{ section.settings.film_text | escape }}</p>{% endif -%}
+        <ul role="list">
+          {%- assign lines = section.settings.film_parts | newline_to_br | strip_newlines | split: '<br />' -%}
+          {%- for line in lines -%}
+            {%- assign bits = line | split: '|' -%}
+            {%- if bits.size == 2 %}<li><b>{{ bits[0] | strip | escape }}</b><span>{{ bits[1] | strip | escape }}</span></li>{% endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="os26-hl-film-pic">
+        <img src="{{ section.settings.film_still | asset_url }}" alt="{{ section.settings.film_text | escape }}" loading="lazy" width="1440" height="1080">
+        <video data-os26-src="{{ section.settings.film | escape }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+      </div>
+    </div>
+    {%- endif -%}
   </div>
 </div>
 {%- endif -%}
@@ -175,7 +196,13 @@
     { "type": "text", "id": "text", "label": "Line under the heading" },
     { "type": "text", "id": "zoom", "label": "Pictures that open large on a phone", "info": "Section keys, separated by commas." },
     { "type": "text", "id": "anchor", "label": "Link name (id)", "info": "Empty: Highlights. A second section of this type needs another." },
-    { "type": "text", "id": "popup_only", "label": "Sections opened only by a link", "info": "Section keys, separated by commas. Left out of the page, like the cards' sections." }
+    { "type": "text", "id": "popup_only", "label": "Sections opened only by a link", "info": "Section keys, separated by commas. Left out of the page, like the cards' sections." },
+    { "type": "header", "content": "Film under the cards" },
+    { "type": "url", "id": "film", "label": "Film", "info": "A link to an .mp4 file of the shop, without words in it. Plays without sound once it is in view. Empty: no film." },
+    { "type": "text", "id": "film_still", "label": "Still picture from the theme files", "info": "Shown until the film plays, and to readers who asked for less motion." },
+    { "type": "text", "id": "film_title", "label": "Title" },
+    { "type": "text", "id": "film_text", "label": "Line under the title" },
+    { "type": "textarea", "id": "film_parts", "label": "Parts it shows", "info": "One a line: name | what it does" }
   ],
   "blocks": [
     {

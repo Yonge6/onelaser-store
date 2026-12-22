@@ -1105,5 +1105,16 @@
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "没有商品加入购物车。请少选几个配件再试。不在美国本土 {0} 州？请致电 ({1}) {2}-{3}。",
  "Ships within {0} business days.": "{0} 个工作日内发货。",
  "Pre-order. Ships within {0} business days.": "预订商品，{0} 个工作日内发货。",
- "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″"
+ "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″",
+ "Our U.S. team replies within one business day.": "我们的美国团队会在一个工作日内回复。",
+ "Ship date to be confirmed.": "发货日期待确认。",
+ "See what's inside.": "看看里面有什么。",
+ "XRF Gen{0}, taken apart piece by piece.": "把 XRF Gen{0} 一件一件拆开给你看。",
+ "Safety lid": "安全上盖",
+ "The laser stops when you open it": "一打开，激光就停",
+ "Laser head": "激光头",
+ "Autofocus sets the height": "自动对焦，不用手调高度",
+ "All-steel axes": "全钢轴",
+ "Up to {0} mm/s": "最高 {0} mm/s",
+ "A true {0} × {1} in work area": "实打实的 {0} × {1} 英寸加工幅面"
 }

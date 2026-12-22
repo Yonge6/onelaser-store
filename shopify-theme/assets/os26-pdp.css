@@ -532,6 +532,29 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl-line .os26-hl-card:hover { background: #ececef; }
 .os26-hl-line svg { flex: none; width: 14px; height: 14px; color: #9a9aa1; }
 
+/* the film of the machine taken apart, under the core tiles (the user, 12-22: "功能介绍区"); the ground is the film's own */
+.os26-hl-film { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; margin-top: 16px; overflow: hidden; border-radius: 24px; background: #0c0d10; color: #fff; }
+.os26-hl-film-text { padding: 40px 0 40px 40px; }
+.os26-hl-film h3 { margin: 0; font: 600 32px/40px Poppins, sans-serif; letter-spacing: 0; color: #fff; }
+.os26-hl-film p { margin: 8px 0 0; font: 400 16px/24px Poppins, sans-serif; color: #c9c9cf; }
+.os26-hl-film ul { margin: 24px 0 0; padding: 0; list-style: none; }
+.os26-hl-film li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
+.os26-hl-film b { font: 600 16px/24px Poppins, sans-serif; }
+.os26-hl-film li span { font: 400 14px/20px Poppins, sans-serif; color: #c9c9cf; }
+.os26-hl-film-pic { position: relative; aspect-ratio: 5 / 4; }
+.os26-hl-film-pic :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.os26-hl-film-pic video { opacity: 0; transition: opacity .4s; }
+.os26-hl-film-pic video.os26-on { opacity: 1; }
+@media (max-width: 989px) {
+  .os26-hl-film { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  .os26-hl-film-pic { order: -1; aspect-ratio: 4 / 3; }
+  .os26-hl-film-text { padding: 4px 20px 16px; }
+  .os26-hl-film h3 { font-size: 24px; line-height: 32px; }
+}
+
+/* an option with one choice is no choice: not shown (XRF Gen2 "Bundle": the machine alone; the Hydra's page has no such row) */
+.os26-pdp variant-selects fieldset:has(.options__list > div:only-child) { display: none; }
+
 /* core selling points: one grid of photo tiles, words on the picture (the user chose it 12-17) */
 .os26-hl-core { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 300px; }
 .os26-hl-core > li { grid-column: span 2; }
