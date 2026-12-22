@@ -3279,4 +3279,6 @@ export default {
   "See the bed on your computer, drop the design where you want it, and focus sets itself.": "在电脑上看清工作台，把图案拖到想要的位置，机器自动对焦。",
   "Compare to new:": "新机售价：",
   "This refurbished one is {n}": "这台翻新机是 {n}",
+  "Coming soon": "敬请期待",
+  "It's coming soon and can't be ordered yet.": "即将推出，目前还不能下单。",
 };

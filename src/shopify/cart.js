@@ -7,6 +7,7 @@ import { cartCosts } from "./costs.js";
 import { cartUx } from "./cartux.js";
 import { NOTE, guardPreorders, noteOf, preorderWithExtras, settleNotes, stockOf } from "./preorder.js";
 import { bookingUrl, isBooked } from "../data/supplies.js";
+import { soon } from "../data/site.js";
 
 /* The real store cart. Header, home and listing only need the item count and "add"; the cart page itself is the
    store's own page. */
@@ -205,6 +206,7 @@ langReady().then(settle); // a question asked on arrival is asked in the visitor
     back (see "unsure" above). What happens after the add (refreshing the number shown) never changes the result. */
 async function add(handle, variantId, qty = 1, more = false) {
   if (isBooked(handle)) { window.location.assign(bookingUrl(handle)); return null; } // never in the cart without a booked time
+  if (soon(handle)) return false; // not for sale yet: its buttons say so
   busy += 1;
   try { return await put(handle, variantId, qty, more); } finally { busy -= 1; settle(); }
 }

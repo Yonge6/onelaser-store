@@ -147,3 +147,7 @@ them again without re-reading the draft theme first, since someone may have chan
   empty, switched-off `related-products` made room; its copy is `theme-patches/before/xrf-related.section.json`.
 - 2026-12-22 `product.xt-model.json`: XRF Gen2 added to the team's own bar of machines, with the short names of the XRF pages (the
   user: "XT 页也加上 XRF Gen2"). Its "Request Quote" button is switched off (the user, same day: blue on red on phones, and the other two pages have none). Nothing else on the page; the copy here now also has the freight of 0 the team had set in the draft.
+- 2026-12-22 `main-product.liquid`: a machine that is shown but not for sale yet (`COMING_SOON` in `src/data/site.js`; the user:
+  "XRF gen2 不能加购不能下单 按钮上写敬请期待吧") gets one "Coming soon" button; the blocks that sell, ship or finance it are passed
+  over (`os26_sells`). `snippets/os26-soon.liquid` is written by the build. Kept by scripts/check-soon.mjs. On sale: take the
+  handle out of `COMING_SOON`, build, upload.

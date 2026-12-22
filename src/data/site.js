@@ -345,11 +345,16 @@ export const DRAWER_FIRST = ["multi-function-rotary-axis-57-motor", "lightburn-s
 const HERITAGE = "makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting", NO_FOAM = "makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting";
 const SHEETS = [HERITAGE, "1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", "1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", NO_FOAM, "1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting"];
 export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting"] };
+/* Machines shown but not for sale yet (the user, 12-22: "XRF gen2 不能加购不能下单 按钮上写敬请期待吧"): every buy button reads
+   "Coming soon" and does nothing, on their own page (the build writes snippets/os26-soon.liquid from this list, main-product.liquid
+   draws the button) and in the redesign's cards; src/shopify/cart.js refuses them. On sale: take the handle out here. */
+export const COMING_SOON = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"];
+export const soon = (handle) => COMING_SOON.includes(handle);
 /* "Compare models" on machine pages (src/components/CompareMachines.jsx): the machines a picker offers, by product line,
    in the menu's order. Only machines the store sells right now are offered (prices and stock come from the store).
-   COMPARE_NOT_BESIDE: not offered on another machine's page (the user, 12-22: "购买页的机器对比 不要放 XT"); the XT's own page
-   and the machines listing keep it. */
-export const COMPARE_NOT_BESIDE = ["onelaser-xt-desktop-laser-machine"];
+   COMPARE_NOT_BESIDE: not offered on another machine's page (the user, 12-22: "购买页的机器对比 不要放 XT"), nor is a
+   machine that is not for sale yet ("也暂时不出现在产品购买页的机器对比"); its own page and the machines listing keep it. */
+export const COMPARE_NOT_BESIDE = ["onelaser-xt-desktop-laser-machine", ...COMING_SOON];
 export const COMPARE_LINES = [
   ["X Series", ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "onelaser-xrf-desktop-laser-machine", "onelaser-xt-desktop-laser-machine"]],
   ["VertiGo", ["vertigo-vertical-laser-engraver"]],

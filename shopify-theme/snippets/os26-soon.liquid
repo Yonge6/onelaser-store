@@ -1,0 +1,7 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from COMING_SOON in src/data/site.js. Do not edit by hand.
+  Prints "soon" for a machine that is shown but not for sale yet, nothing for every other product.
+  @param {product} p
+{% enddoc %}
+{%- assign os26_key = ',' | append: p.handle | append: ',' -%}
+{%- if p.handle != blank and ',xrf-gen2-desktop-laser-38w-70w-rf-metal-tube,' contains os26_key -%}soon{%- endif -%}

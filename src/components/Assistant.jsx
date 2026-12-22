@@ -10,7 +10,7 @@ const NOT_IN_STORE = /^\/compare\b/;
 import { useCart } from "../cart.jsx";
 import { AddButton, Icon, Link } from "./ui.jsx";
 import { M, STEPS, rank } from "./finderRules.js";
-import { DRAWER_FINAL_SALE, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn } from "../data/site.js";
+import { DRAWER_FINAL_SALE, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn, soon } from "../data/site.js";
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./Finder.jsx";
@@ -300,9 +300,14 @@ function guide(ans, intro = "") {
 
 const compatReply = () => ({ text: "Compatibility is listed in the product description. If you're unsure which machine it fits, an expert can check for you.", links: [["Book a free call", "/pages/sales-consultation"]] });
 const MONTHLY = /month|financ|installment|pay over/; // "How much would it cost per month?" is not answered with the full price
+/* A machine that is not for sale yet (COMING_SOON): its price is told, and that it cannot be ordered; no ship date, no payment plan. */
+const SELLS = /\b(?:buy|purchase|order|pre-?order|in stock|available|availability|release[sd]?|launch(?:es|ed)?|checkout|cart|sale|deal|discount|coming)\b|\bwhen\b.{0,40}\b(?:ship|deliver|out|get)/;
+const soonReply = (p) => ({ text: [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) }), "It's coming soon and can't be ordered yet."],
+  links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"], next: ["Key specs", "Talk to a person"] });
 /** Replies about the product being viewed; null when the question is about something else. */
 function productReply(s, p) {
   if (!p) return null;
+  if (soon(p.handle) && (PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s))) return soonReply(p);
   const save = p.compareAt > p.price ? p.compareAt - p.price : 0;
   if (has(s, ["ship", "deliver", "return", "refund", "warranty"])) return null; // store-wide answers, even on a product page ("how much is shipping")
   // "Compare Cobra and Hydra by work area" on a Cobra page is a cross-series question, answered by the general rules

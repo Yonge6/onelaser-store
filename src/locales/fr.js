@@ -3279,4 +3279,6 @@ export default {
   "See the bed on your computer, drop the design where you want it, and focus sets itself.": "Visualisez le plateau sur votre ordinateur et placez le motif où vous voulez. La mise au point se fait toute seule.",
   "Compare to new:": "Neuve :",
   "This refurbished one is {n}": "Cette machine reconditionnée est une {n}",
+  "Coming soon": "Bientôt disponible",
+  "It's coming soon and can't be ordered yet.": "Bientôt disponible, il ne peut pas encore être commandé.",
 };
