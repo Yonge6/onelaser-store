@@ -50,6 +50,9 @@ Object.values((await import(pathToFileURL(path.join(root, "src/data/listPages.js
 const SIZE = /^[\d.,\/″×() a-z%]+$|^\d+ (mm\/s|DPI)$/;
 scanExports(path.join(root, "src/data/supplies.js"), ["MATERIALS", "FAMILIES", "ROTARIES", "MODES", "ROTARY_SPECS", "CLOSER"]).forEach((k) => { if (!SIZE.test(k)) keys.add(k); });
 for (const v of Object.values((await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href)).MATERIALS)) for (const k of ["short", "made", "back", "finish", "line", "uses", "tip"]) if (v[k]) keys.add(v[k]);
+// a machine's bed on its card, "23.6 × 11.8 in": in Chinese some read 英寸 and some "in" side by side (12-21), so every size is asked for
+const beds = JSON.parse(fs.readFileSync(path.join(root, "src/data/catalog.json"), "utf8"));
+for (const p of Array.isArray(beds) ? beds : beds.products) { const a = p.specs?.["Work area"]; if (a && / in\b/.test(a)) keys.add(a.replace(/\s*\(.*?\)/g, "").replace(/\d+\.\d{2,}/g, (n) => String(Math.round(parseFloat(n) * 10) / 10))); }
 { // accessory facts: labels always, values when they hold an ordinary word (numbers, units and names read the same everywhere)
   const sup = await import(pathToFileURL(path.join(root, "src/data/supplies.js")).href);
   // a lowercase word, or one that opens the value ("Included", "Under 150W": 12-21 they stayed English); "Up to …" goes through tf
