@@ -17,7 +17,7 @@
 {%- if request.page_type == 'list-collections' -%}
   {%- comment -%} the lowest price that can be bought today in each collection, in cents, straight from the store: the "From"
     price on its card (src/pages/Catalog.jsx). null: nothing in stock, no price is shown. {%- endcomment -%}
-  {%- assign os26_cols = 'x-series,hydra-gen-2-rf-laser-engravers-cutters,cobra-series,laser-rotary-attachments,fume-extractors,chiller-base,laser-focus-lens-mirrors,acrylic-sheets-for-laser-engraving-cutting,leatherette-for-laser-engraving-cutting' | split: ',' -%}
+  {%- assign os26_cols = 'x-series,hydra-gen-2-rf-laser-engravers-cutters,cobra-series,laser-rotary-attachments,fume-extractors,limited-offers,chiller-base,laser-focus-lens-mirrors,acrylic-sheets-for-laser-engraving-cutting,leatherette-for-laser-engraving-cutting' | split: ',' -%}
   <script>window.__OS26__.from = {
     {%- for h in os26_cols -%}
       {%- assign os26_low = nil -%}

@@ -8,6 +8,7 @@ export const LIST_PICS = {
   "cobra-series": "list/cobra.webp",
   "hydra-gen2": "list/hydra.webp",
   "previous-generation": "list/hydra1.webp",
+  clearance: "list/hydra1.webp",
   accessories: "list/accessories.webp",
   rotary: "list/rotary.webp",
   fume: "list/fume.webp",
@@ -18,6 +19,11 @@ export const LIST_PICS = {
   leatherette: "list/leatherette.webp",
   vertigo: "list/vertigo.webp",
 };
+/* Tiles of the category strip that stand for a whole group: several real products in one picture (put together from the
+   store's own product photos). */
+export const LIST_TILES = { machines: "list/all-machines.webp", accessories: "list/all-accessories.webp", materials: "list/all-materials.webp" };
+/** Tiles that show one certain product; the others show the first product of their category. */
+export const TILE_OF = { "previous-generation": "onelaser-hydra-9-laser-engraving-machine" };
 /* One or two plain sentences under the title: what is here and who it is for. No figure that can change. */
 export const LIST_LEAD = {
   machines: "Desktop, cabinet and vertical CO₂ lasers. Tell us what you make and we'll match you to one, or compare them side by side.",
@@ -25,6 +31,7 @@ export const LIST_LEAD = {
   "cobra-series": "Glass-tube CO₂ lasers for cutting and engraving wood, acrylic and leather. Three bed sizes to choose from.",
   "hydra-gen2": "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.",
   "previous-generation": "First-generation Hydra dual-laser machines. Lower prices while supplies last.",
+  clearance: "Limited stock. When a machine sells out, it's gone.",
   accessories: "Rotaries, fume extractors, chillers and spare optics. Filter by your machine to see only what fits.",
   rotary: "Hold tumblers, mugs, bottles and glasses steady while they turn, so the design wraps cleanly all the way around.",
   fume: "Clear smoke and odor at the source. FiltraBox units and the filters to keep them running.",

@@ -21,6 +21,7 @@ export const COLLECTION_URL = {
   "hydra-gen2": "/collections/hydra-gen-2-rf-laser-engravers-cutters",
   vertigo: "/products/vertigo-vertical-laser-engraver",
   "previous-generation": "/collections/hydra-series",
+  clearance: "/collections/limited-offers",
   accessories: "/collections/laser-accessories",
   rotary: "/collections/laser-rotary-attachments",
   fume: "/collections/fume-extractors",

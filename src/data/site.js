@@ -36,6 +36,7 @@ export const collections = {
   "cobra-series": { title: "Cobra Series", intro: "Workshop-essential glass CO₂ engravers and cutters.", filter: (p) => p.series === "cobra" },
   "hydra-gen2": { title: "Hydra Gen2", intro: "Industrial RF and hybrid dual-laser systems.", filter: (p) => p.series === "hydra" },
   vertigo: { title: "VertiGo", intro: "Vertical rotary laser built for drinkware.", filter: (p) => p.series === "vertigo" },
+  clearance: { title: "Clearance", intro: "", filter: (p) => p.series === "legacy" }, // in the store: the products tagged "clear" (src/pages/Clearance.jsx)
   "previous-generation": { title: "Previous Generation", intro: "Proven performance. Exceptional value. Very limited inventory.", filter: (p) => p.series === "legacy" },
   accessories: { title: "Laser Accessories", intro: "Rotaries, fume extraction, optics, cooling and expansion for your OneLaser.", filter: (p) => p.kind === "accessory" },
   rotary: { title: "Rotary Attachments", intro: "Engrave tumblers, mugs, bottles and more.", filter: (p) => p.category === "rotary" },
@@ -67,8 +68,8 @@ export const nav = [
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],
-    // Refurbished stands right under "All laser machines"; hidden while none is on sale (snippets/os26-data.liquid)
-    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
+    // Refurbished stands right under "All laser machines", then Clearance; each is hidden while none is on sale (snippets/os26-data.liquid)
+    more: [["All laser machines", "/collections/machines"], ...(SHOP ? [["Refurbished", REFURB_URL]] : []), ["Clearance", "/collections/clearance"], ["Accessories", "/collections/accessories"], ...(SHOP ? [] : [["Compare machines", "/compare"]])], // the comparison page is not in the theme yet
   },
   /* Accessories, Materials and Support use the same menu as Lasers: a row of cards (picture or icon, title, one line,
      "From $" worked out from the collection) and a "More" column with links and one action. A tile shows a product's own

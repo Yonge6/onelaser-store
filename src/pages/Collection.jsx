@@ -8,9 +8,10 @@ import { goToFinder } from "../components/Finder.jsx";
 import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { jobFit } from "../data/compare.js";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";
-import { LIST_LEAD, LIST_PICS, LIST_SERIES } from "../data/listPages.js";
+import { LIST_LEAD, LIST_PICS, LIST_SERIES, LIST_TILES, TILE_OF } from "../data/listPages.js";
 import { SERIES_COPY } from "../data/site.js";
 import { Crumb } from "./supportParts.jsx";
+import Clearance from "./Clearance.jsx";
 import "../list.css";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -80,7 +81,9 @@ const TREE = [
   ["Accessories", "accessories", [["Rotary Attachments", "rotary"], ["Fume Extractors", "fume"], ["Lens, Mirrors & Tubes", "optics"], ["Chillers", "cooling"], ["Expansion", "expansion"], ["Software & Training", "software"]]],
   ["Materials", "materials", [["Acrylic Sheets", "acrylic"], ["Leatherette", "leatherette"]]],
 ];
-const thumb = (h) => products.find(collections[h]?.filter || (() => false))?.images[0];
+/* The picture of a category tile. "All" shows several products together (LIST_TILES), never the first one's own photo, which
+   is also the picture of the category next to it; a machine series shows the front view its cards use. */
+const thumb = (h) => (LIST_TILES[h] ? asset(LIST_TILES[h]) : img(frontImg(products.find((p) => p.handle === TILE_OF[h]) || products.find(collections[h]?.filter || (() => false))), 200));
 
 /* While the pointer is on a card its photos take turns (up to 5, one a second); leaving shows the first again.
    The others are loaded only once someone points at the card. Not on touch screens (no pointer resting on a card),
@@ -182,7 +185,12 @@ function Group({ title, children }) {
   );
 }
 
-export default function Collection({ handle, search, shop }) {
+/* Clearance has a page of its own: a few machines need no filters. */
+export default function Collection(props) {
+  return props.handle === "clearance" ? <Clearance shop={props.shop} /> : <Listing {...props} />;
+}
+
+function Listing({ handle, search, shop }) {
   /* Inside the theme (shop = { title, handles }) the store decides which products are in the collection and their order. */
   const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
   const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
@@ -250,7 +258,7 @@ export default function Collection({ handle, search, shop }) {
         <div>
           {strip.map(([label, h]) => (
             <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>
-              <span><img src={img(thumb(h), 200)} alt="" loading="lazy" /></span>
+              <span><img src={thumb(h)} alt="" loading="lazy" /></span>
               <b>{t(label)}</b>
             </Link>
           ))}
