@@ -47,7 +47,7 @@ XRF、XRF Gen2、VertiGo、一代 Hydra 9 和 16、Cobra 8 / 10 / 14。XT 按用
 
 每台机器的方案在 `scripts/pdp-plans.py`：五个核心卖点、分类卡片、视频、规格、四条要点。改文案和图片改这里，再跑生成脚本，不要直接改 `theme-patches/*.json`。
 
-- 没有本机评价的（Cobra、VertiGo、XRF Gen2）不引用任何人的话，用视频代替。
+- 没有本机评价的（Cobra、VertiGo、XRF Gen2）不引用任何人的话，用视频代替。XRF Gen2 页下方的评价区只放 XRF 车主的评价，每条标明买的是哪台（12-22）。
 - 视频不够 6 个就有几个放几个（Cobra 一共 3 个），每个标明拍的是哪台。
 - Cobra 8 和 14 不能用带"COBRA 10"字样的画面。
 - "开机需要准备什么"清单每台都有（`NEEDS`，`src/shopify/pdp.js`）。玻璃管要水冷的机器（Cobra、一代 Hydra、Gen2 Hybrid）把冷水机算进费用。
