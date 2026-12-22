@@ -14,12 +14,12 @@ const P = "src/shopify/pdp.css", S = "src/styles.css", R = "src/shopify/refurb.c
 const same = (what, props, [a, b], ...others) => { for (const p of props) { const want = val(a, b, p); if (want === "none" || want.startsWith("no rule")) fails.push(`${what}: ${a} has no ${p} for ${b}`); for (const [f, sel] of others) if (val(f, sel, p) !== want) fails.push(`${what}: ${p} is ${val(f, sel, p)} in ${f} (${sel}), ${want} on the machine pages`); } };
 same("product name", ["font-size", "line-height", "font-weight", "letter-spacing", "color"], [P, ".os26-pdp .product__title h1"], [S, ".su .ip-col h1"], [R, ".rf-buy h1"]);
 same("price", ["font-size", "line-height", "font-weight", "color"], [P, `${box} .price .price-item--last`], [S, ".su-price b"], [R, ".rf-buy .rf-price"]);
-same("price lines", ["padding", "border-top", "border-bottom"], [P, `${box} .price`], [S, ".su-price"], [R, ".rf-buy .rf-price"]);
-same("price label", ["font-size", "line-height", "font-weight", "letter-spacing", "text-transform", "color"], [P, `${box} .price-block-label`], [S, ".su-price small"]);
+same("price lines", ["padding", "border-top", "border-bottom"], [P, `${box} .price`], [S, ".su-price"], [R, ".rf-cost"]);
+same("price label", ["font-size", "line-height", "font-weight", "letter-spacing", "text-transform", "color"], [P, `${box} .price-block-label`], [S, ".su-price small"], [R, ".rf-cost small"]);
 same("saving", ["padding", "border-radius", "background", "color", "font-size", "line-height"], [P, `${box} .custom_save_badge__price`], [S, ".su-price .su-save"]);
-same("points", ["padding-left", "font-size", "line-height", "color"], [P, ".os26-pdp .feature-description-wrapper li"], [S, ".su-points li"]);
-same("promise cards", ["padding", "border-radius", "background"], [P, ".os26-assure-item"], [S, ".su-assure li a"]);
-same("small pictures", ["width", "height", "padding", "border-radius"], [P, "body:has(.os26-pdp) media-gallery .thumbnail-list__item .thumbnail"], [S, ".su .ip-thumbs button"]);
+same("points", ["padding-left", "font-size", "line-height", "color"], [P, ".os26-pdp .feature-description-wrapper li"], [S, ".su-points li"], [R, ".rf-buy .rf-points li"]);
+same("promise cards", ["padding", "border-radius", "background"], [P, ".os26-assure-item"], [S, ".su-assure li a"], [R, ".rf-assure li a"]);
+same("small pictures", ["width", "height", "padding", "border-radius"], [P, "body:has(.os26-pdp) media-gallery .thumbnail-list__item .thumbnail"], [S, ".su .ip-thumbs button"], [R, ".rf-thumbs a"]);
 // the same at every width: what applies at 375, 800 and 1440 px
 const every = Object.fromEntries([P, S, R].map((f) => [f, rules(readFileSync(f, "utf8"), f)]));
 const fits = (media, w) => (media.match(/\((?:min|max)-width: [\d.]+px\)/g) || []).every((m) => (m.startsWith("(min") ? w >= parseFloat(m.slice(12)) : w <= parseFloat(m.slice(12)))) && !/hover|print|reduce/.test(media);

@@ -44,12 +44,83 @@ export async function buy(id, url) {
 
 const SAY = { sold: "Sorry, this machine is no longer available.", retry: "That didn't go through. Please try again, or call (626) 800-4130." };
 
+/* The small pictures bring up the large one, and follow it when it is swiped. Without the script they are plain links. */
+function photos(page) {
+  const track = page.querySelector(".rf-photos"), thumbs = [...page.querySelectorAll(".rf-thumbs a")];
+  if (!track || !track.children.length) return;
+  const slides = [...track.children], left = (el) => el.offsetLeft - slides[0].offsetLeft;
+  const mark = (i) => thumbs.forEach((a, n) => {
+    if (n !== i) { a.removeAttribute("aria-current"); return; }
+    if (a.hasAttribute("aria-current")) return;
+    a.setAttribute("aria-current", "true");
+    const row = a.parentElement;
+    row.scrollTo({ left: a.offsetLeft - row.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+  });
+  thumbs.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); track.scrollTo({ left: left(slides[i]), behavior: "smooth" }); }));
+  const count = page.querySelector(".rf-count"), arrows = [...page.querySelectorAll(".rf-stage > .rf-arrow")], lens = page.querySelector(".rf-lens");
+  const two = (n) => String(n).padStart(2, "0");
+  let at = 0;
+  const go = (i) => track.scrollTo({ left: left(slides[(i + slides.length) % slides.length]), behavior: "smooth" });
+  const follow = () => {
+    at = slides.reduce((best, el, i) => (Math.abs(left(el) - track.scrollLeft) < Math.abs(left(slides[best]) - track.scrollLeft) ? i : best), 0);
+    mark(at);
+    count.textContent = `${two(at + 1)} / ${two(slides.length)}`;
+  };
+  if (slides.length > 1) for (const el of [count, ...arrows]) el.hidden = false;
+  arrows.forEach((b, i) => b.addEventListener("click", () => go(at + (i ? 1 : -1))));
+  /* The photo as large as the screen: this is where a buyer looks for scratches, and there are no returns. */
+  if (typeof HTMLDialogElement === "function") {
+    const box = document.createElement("dialog");
+    box.className = "rf-zoom";
+    box.innerHTML = '<img alt=""><p hidden></p><button type="button" class="rf-shut" data-a="Close">×</button>';
+    const big = box.querySelector("img"), note = box.querySelector("p");
+    const show = (i) => {
+      at = (i + slides.length) % slides.length;
+      const small = slides[at].querySelector("img"), said = slides[at].querySelector("figcaption");
+      big.src = small.src.replace("width=1400", "width=2400");
+      big.alt = small.alt;
+      note.hidden = !said; // a stock photo stays labelled at full size
+      note.textContent = said ? said.textContent : "";
+    };
+    if (slides.length > 1) for (const [b, step] of [[arrows[0], -1], [arrows[1], 1]]) {
+      const copy = b.cloneNode(true);
+      copy.addEventListener("click", () => show(at + step));
+      box.append(copy);
+    }
+    box.addEventListener("keydown", (e) => { if (slides.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) show(at + (e.key === "ArrowLeft" ? -1 : 1)); });
+    box.addEventListener("click", (e) => { if (e.target === box || e.target.closest(".rf-shut")) box.close(); });
+    box.addEventListener("close", () => { track.scrollTo({ left: left(slides[at]), behavior: "instant" }); });
+    page.append(box);
+    const open = () => { show(at); box.showModal(); };
+    lens.hidden = false;
+    lens.addEventListener("click", open);
+    track.addEventListener("click", open);
+  }
+  track.addEventListener("scroll", follow, { passive: true });
+  follow(); // the browser may have kept the place, or the address names a picture
+}
+
+/* The bottom bar shows once the buy button has gone out of sight, and presses that button. */
+function bar(page) {
+  const strip = page.querySelector(".rf-bar"), main = page.querySelector(".rf-buy .rf-now");
+  if (!strip || !main || typeof IntersectionObserver !== "function") return;
+  const press = strip.querySelector("button"), same = () => { press.disabled = main.disabled; press.classList.toggle("busy", main.classList.contains("busy")); };
+  new IntersectionObserver(([e]) => { strip.hidden = e.isIntersecting; }).observe(main);
+  new MutationObserver(same).observe(main, { attributes: true, attributeFilter: ["disabled", "class"] });
+  press.addEventListener("click", () => main.click());
+  // what went wrong is written under the main button
+  new MutationObserver(() => { const m = page.querySelector(".rf-buy .rf-msg"); if (m && !m.hidden && !strip.hidden) m.scrollIntoView({ block: "center" }); }).observe(main.parentElement, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+}
+
 export function refurbPages(leave = (url) => window.location.assign(url)) {
   const page = document.querySelector(".rf");
   if (!page) return;
   const words = () => {
     for (const el of page.querySelectorAll("[data-t]")) el.textContent = el.dataset.n ? tf(el.dataset.t, { n: el.dataset.n }) : t(el.dataset.t);
+    for (const el of page.querySelectorAll("[data-a]")) el.setAttribute("aria-label", t(el.dataset.a));
   };
+  photos(page);
+  bar(page);
   onLang(words);
   words();
   page.addEventListener("submit", async (e) => {
@@ -67,6 +138,7 @@ export function refurbPages(leave = (url) => window.location.assign(url)) {
     button.classList.remove("busy");
     for (const b of others) b.disabled = false;
     button.disabled = result === "sold";
+    if (result === "sold") page.querySelector(".rf-tag")?.remove(); // "One available" is no longer true
     msg.dataset.t = SAY[result];
     msg.textContent = t(SAY[result]);
     msg.hidden = false;

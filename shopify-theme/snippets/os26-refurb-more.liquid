@@ -1,0 +1,23 @@
+{% doc %}
+  Below the refurbished machines and below each one: how buying works, and the questions a buyer asks first.
+  Only what the team has said is answered here (docs/refurbished.md); no promise about what the warranty covers yet.
+  @param {string} days - the length of the warranty (snippets/os26-refurb-days.liquid)
+  @param {boolean} real - the machines shown are real and complete, so their first photo is their own (not on samples)
+{% enddoc %}
+<h2 class="rf-h2" data-t="How buying works.">How buying works.</h2>
+<ol class="rf-steps">
+  <li><h3 data-t="Pick your machine">Pick your machine</h3><p data-t="Only one of each. Check the photos, condition and what’s included.">Only one of each. Check the photos, condition and what’s included.</p></li>
+  <li><h3 data-t="Check out">Check out</h3><p data-t="“Buy now” takes you straight to checkout, where shipping is added.">“Buy now” takes you straight to checkout, where shipping is added.</p></li>
+  <li><h3 data-t="We ship that exact machine">We ship that exact machine</h3><p data-t="Its RMA number is on your order, so our warehouse sends the one you picked.">Its RMA number is on your order, so our warehouse sends the one you picked.</p></li>
+</ol>
+<h2 class="rf-h2" data-t="Good answers before you commit.">Good answers before you commit.</h2>
+<div class="rf-fold rf-faq">
+  <details open id="rf-returns"><summary data-t="Can I return it?">Can I return it?</summary><p data-t="Refurbished machines can’t be returned or exchanged, and the longer warranty on new machines does not apply.">Refurbished machines can’t be returned or exchanged, and the longer warranty on new machines does not apply.</p></details>
+  <details id="rf-warranty"><summary data-t="Is there a warranty?">Is there a warranty?</summary><p data-t="Yes, a {n}-day limited warranty. Call us before you buy for coverage details." data-n="{{ days }}">Yes, a {{ days }}-day limited warranty. Call us before you buy for coverage details.</p></details>
+  {%- if real -%}<details><summary data-t="Do the photos show the actual machine?">Do the photos show the actual machine?</summary><p data-t="Yes. The first photo is always the exact machine. Stock photos are labeled.">Yes. The first photo is always the exact machine. Stock photos are labeled.</p></details>{%- endif -%}
+  <details><summary data-t="What if it arrives damaged?">What if it arrives damaged?</summary><p><span data-t="Check the machine when it arrives. If it was damaged in shipping, send photos right away to">Check the machine when it arrives. If it was damaged in shipping, send photos right away to</span> <a href="mailto:cs@1laser.com">cs@1laser.com</a></p></details>
+</div>
+<div class="fr-lead rf-lead">
+  <div><h3 data-t="Not ready to order yet?">Not ready to order yet?</h3><p data-t="Not sure about a machine? Call us.">Not sure about a machine? Call us.</p></div>
+  <div class="fr-lead-btns"><a href="/pages/sales-consultation" class="fx-quote">{% render 'os26-feature-icon', name: 'calendar' %}<span data-t="Book a free call">Book a free call</span></a><a href="tel:+16268004130" class="fx-call">{% render 'os26-feature-icon', name: 'phone' %}<span data-t="Talk to a laser expert">Talk to a laser expert</span></a></div>
+</div>
