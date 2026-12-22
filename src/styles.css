@@ -189,8 +189,8 @@ ul { list-style: none; }
 .lang-menu { position: relative; display: inline-flex; }
 .lang-menu ul { position: absolute; top: 100%; right: -8px; min-width: 168px; padding: 8px; margin: 0; background: #fff; border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.05); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 5; }
 .lang-menu::after { content: ""; position: absolute; left: -8px; right: -8px; top: 100%; height: 14px; display: none; }
-.lang-menu:hover::after, .lang-menu.open::after { display: block; }
-.lang-menu:hover ul, .lang-menu:focus-within ul, .lang-menu.open ul { opacity: 1; visibility: visible; transform: translateY(10px); }
+.lang-menu.open::after { display: block; }
+.lang-menu.open ul { opacity: 1; visibility: visible; transform: translateY(10px); }
 .lang-menu li button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; height: 36px; padding: 0 12px; border-radius: 6px; font-size: 14px; line-height: 20px; color: #515157; text-align: left; white-space: nowrap; transition: background .15s, color .15s; }
 .lang-menu li button:hover { background: #f4f4f5; color: #262629; }
 .lang-menu li button.on { color: var(--brand); font-weight: 500; }

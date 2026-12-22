@@ -12,6 +12,7 @@ import { LIST_LEAD, LIST_PICS, LIST_SERIES, LIST_TILES, TILE_OF } from "../data/
 import { SERIES_COPY } from "../data/site.js";
 import { Crumb } from "./supportParts.jsx";
 import Clearance from "./Clearance.jsx";
+import { findProducts, kindWords } from "../components/findProducts.js";
 import "../list.css";
 
 /* Categories shown as links: inside the theme only those that are a real store collection. */
@@ -195,7 +196,7 @@ export default function Collection(props) {
 function Listing({ handle, search, shop }) {
   /* Inside the theme (shop = { title, handles }) the store decides which products are in the collection and their order. */
   const order = shop ? new Map(shop.handles.map((h, n) => [h, n])) : null;
-  const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => `${p.name} ${p.title} ${p.tagline} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase().includes(search.toLowerCase()) } : collections[handle];
+  const col = shop ? { title: shop.title, intro: "", filter: (p) => order.has(p.handle) } : search != null ? { title: `Results for “${search}”`, intro: "", filter: (p) => findProducts([p], search, kindWords(collections, t)).length > 0 } : collections[handle];
   const [sort, setSort] = useState("Recommended");
   const [pick, setPick] = useState({ job: [], size: [], budget: [], price: [], thick: [], fit: [] });
   // "Largest piece" and "Fits my machine" are one answer each (tap again to clear); the other groups allow several

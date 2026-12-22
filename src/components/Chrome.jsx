@@ -6,7 +6,7 @@ import { collections, nav, promo, saleOn, benefits, contact, footer } from "../d
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
 import { fitHeader } from "./fitHeader.js";
-import { findProducts } from "./findProducts.js";
+import { findProducts, kindWords } from "./findProducts.js";
 import { SHOP, cur } from "../shopify/shop.js";
 import { openOldCart } from "../shopify/oldtheme.js";
 import ShopNews from "../shopify/ShopNews.jsx";
@@ -15,7 +15,6 @@ const hasMenu = (n) => !!(n.series || n.tiles || n.groups);
 /* In the store the word "Support" only opens its menu: the page behind it (book a call) still has the old design and
    is one click further, on the menu's "Book a free call" button. Remove this once that page is redesigned. */
 const menuOnly = (n) => SHOP && !!n.groups;
-const menuWords = (p) => { const c = collections[p.category]; return c ? `${c.title} ${t(c.title)}` : ""; }; // for the search: what kind of thing it is, also in the visitor's language
 /* Lowest price in a collection, for a tile's "From $". */
 const fromPrice = (key) => { const c = collections[key]; const list = c ? products.filter((p) => c.filter(p) && p.available !== false) : []; return list.length ? Math.min(...list.map((p) => p.price)) : null; };
 /** The one action of a menu (bottom of "More"): the booking popup ("book"), a call, or a page. */
@@ -88,7 +87,7 @@ export function Header({ path }) {
   }, []);
   // Insta360: the bar floats transparent over the home hero and turns white once the page scrolls or a menu opens.
   const overlay = path === "/" && top && !open && !search && !hover;
-  const hits = search ? findProducts(products, q, menuWords) : [];
+  const hits = search ? findProducts(products, q, kindWords(collections, t)) : [];
   /* A menu changes a moment after the pointer rests on another word: on the way from "Lasers" down to the right side of its
      menu the pointer crosses "Accessories" and "Materials", and the menu must not change under it (12-22). Reaching the open
      menu, or coming back to the bar, calls the change off. */
@@ -103,7 +102,7 @@ export function Header({ path }) {
     if (!shown) return undefined;
     const esc = (e) => { if (e.key !== "Escape" || dialogOpen()) return;
       // the keyboard stays where it was: on the menu's word, or on the search button
-      const bar = barRef.current, at = document.activeElement, back = at?.closest?.(".search-panel") ? bar?.querySelector("[data-search]") : at?.closest?.(".mega") ? bar?.querySelector(".site-nav > a.open") : null;
+      const bar = barRef.current, at = document.activeElement, back = at?.closest?.(".search-panel") ? bar?.querySelector("[data-search]") : at?.closest?.(".mega") ? bar?.querySelector(".site-nav > a.open") : at?.closest?.(".lang-menu") ? bar?.querySelector(".lang-btn") : null;
       stay(); setOpen(null); setSearch(false); setMobile(false); setLangOpen(false);
       if (back) { tapped.current = true; back.focus(); tapped.current = false; }
     };
@@ -115,10 +114,13 @@ export function Header({ path }) {
     onMouseEnter: () => aim(n.label, open ? 180 : 60),
     onFocus: () => { if (!tapped.current) { stay(); setSearch(false); setOpen(n.label); } },
     onPointerDown: (e) => { tapped.current = e.pointerType === "touch" && open !== n.label; },
+    onPointerCancel: () => { tapped.current = false; },
     onClick: (e) => { const first = tapped.current; tapped.current = false; if (first || menuOnly(n)) { e.preventDefault(); stay(); setSearch(false); setOpen(n.label); } },
     onKeyDown: (e) => { if (e.key === "ArrowDown" && open === n.label) { e.preventDefault(); e.currentTarget.closest(".site-header").querySelector(".mega a, .mega button")?.focus(); } }, // Tab goes on to the next word, the arrow into the menu
     "aria-haspopup": "true", "aria-expanded": open === n.label,
   });
+  // the language list: a mouse opens it by resting on it, a finger or the keyboard with the button; only langOpen shows it, so Escape can close it
+  const overLang = useRef(false);
   const submit = (e) => {
     e.preventDefault();
     if (q.trim()) go(`/search?q=${encodeURIComponent(q.trim())}`);
@@ -170,8 +172,8 @@ export function Header({ path }) {
             <button type="button" className="icon-btn" data-search="" aria-label={t("Search")} aria-expanded={search} onClick={() => { stay(); setOpen(null); setSearch((s) => !s); }}><Icon name="search" size={22} /></button>
             <Link href="https://www.1laser.com/account/login" className="icon-btn hide-mobile" aria-label={t("Account")}><Icon name="user" size={22} /></Link>
             <Link to="/cart" className="icon-btn cart-btn" aria-label={`Cart, ${count} items`} onClick={SHOP ? openOldCart : undefined}><Icon name="cart" size={22} />{count > 0 && <em>{count}</em>}</Link>
-            {<div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onMouseLeave={() => setLangOpen(false)}>
-              <button type="button" className="icon-btn lang-btn" aria-haspopup="menu" aria-expanded={langOpen} aria-label={t("Choose your language")} onClick={() => setLangOpen((v) => !v)}><Icon name="globe" size={22} /></button>
+            {<div className={`lang-menu hide-mobile${langOpen ? " open" : ""}`} onPointerEnter={(e) => { if (e.pointerType === "mouse") { overLang.current = true; setLangOpen(true); } }} onMouseLeave={() => { overLang.current = false; setLangOpen(false); }} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setLangOpen(false); }}>
+              <button type="button" className="icon-btn lang-btn" aria-haspopup="menu" aria-expanded={langOpen} aria-label={t("Choose your language")} onClick={() => setLangOpen((v) => overLang.current || !v)}><Icon name="globe" size={22} /></button>
               <ul role="menu">
                 {LANGS.map((l) => (
                   <li key={l.code} role="none"><button type="button" role="menuitemradio" aria-checked={l.code === current.code} lang={l.code === "zh" ? "zh-CN" : l.code} className={l.code === current.code ? "on" : ""} onClick={() => { setLang(l.code); setLangOpen(false); }}><span>{l.label}</span>{l.code === current.code && <Icon name="check" size={16} />}</button></li>

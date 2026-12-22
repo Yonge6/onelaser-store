@@ -61,6 +61,7 @@ for (const [ok, say] of [
   [/e\.pointerType === "touch" && open !== n\.label/.test(chrome), "the first tap of a finger on a word with a menu must open the menu"],
   [/"aria-haspopup": "true", "aria-expanded": open === n\.label,\n  \}\);/.test(chrome), "every word with a menu must carry aria-haspopup and aria-expanded"],
   [/onBlur=\{\(e\) => \{ if \(open && e\.relatedTarget && !e\.currentTarget\.contains\(e\.relatedTarget\)\)/.test(chrome), "the menu must close when the keyboard leaves the header"],
+  [!/\.lang-menu:(hover|focus-within)[^{]* ul/.test(css) && /closest\?\.\("\.lang-menu"\)/.test(chrome), "only langOpen may show the language list (no :hover or :focus-within in src/styles.css), or Escape cannot close it"],
 ]) if (!ok) fails.push(`src/components/Chrome.jsx: ${say}`);
 
 /* 4. The drawn header (before the script arrives) is tightened by the same code. */
