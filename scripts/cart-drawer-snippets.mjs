@@ -264,7 +264,7 @@ ${versions}
   @property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
   @keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
   @keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
-  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+  cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405) !important; animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
   cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
   @media (prefers-reduced-motion: reduce) { cart-drawer #CartDrawer :is(#CartDrawer-Checkout, .os26-cd-bar .button):not(:disabled) { animation: none; } }
   /* Check out under way, pre-orders with their ship time (src/shopify/cartux.js) */

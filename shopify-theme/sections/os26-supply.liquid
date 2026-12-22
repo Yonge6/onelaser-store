@@ -42,11 +42,13 @@
       <div class="su-add su-book" data-os26-keep="booking-btn"><div class="appointo-custom-btn buy-now" data-appointo-product-handle="{{ product.handle }}">Schedule Your Time</div></div>
     {%- else -%}
     {%- form 'product', product, class: 'su-form' -%}
+      {%- comment -%} Without scripts the price above cannot follow the choice, so it steps aside: every choice names its own. {%- endcomment -%}
+      {%- if product.price_varies -%}<noscript><style>.su-price { display: none; }</style></noscript>{%- endif -%}
       {%- if product.has_only_default_variant -%}
         <input type="hidden" name="id" value="{{ op_v.id }}">
       {%- else -%}
         <label>{{ product.options.first }}
-          <select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == op_v.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</option>{%- endfor -%}</select>
+          <select name="id">{%- for v in product.variants -%}<option value="{{ v.id }}"{% if v.id == op_v.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}{% if product.price_varies %}, {{ v.price | money_without_trailing_zeros }}{% endif %}</option>{%- endfor -%}</select>
         </label>
       {%- endif -%}
       <button type="submit" class="buy"{% unless op_v.available %} disabled{% endunless %}>{% if op_v.available %}Add to Cart{% else %}Sold Out{% endif %}</button>

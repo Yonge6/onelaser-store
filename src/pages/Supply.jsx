@@ -263,7 +263,7 @@ function Material({ product }) {
             {button}
             {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{t("Buy it now")}</button>}
           </div>
-          {variant.price > 0 && <Pay />}
+          {(packs ? total : variant.price) > 0 && <Pay />}
         </div>
       </section>
 

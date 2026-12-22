@@ -1,0 +1,20 @@
+{% doc %}
+  What a customer typed or sent along with a cart line (a gift card's message, an uploaded picture), as they wrote it. Only
+  the store's own upload address becomes a link: a message that merely mentions one stays a message.
+  @param {string} text
+{% enddoc %}
+{%- liquid
+  assign ot_words = text | strip_newlines | split: ' '
+  assign ot_parts = text | split: '/'
+  assign ot_file = false
+  if ot_words.size == 1 and ot_parts[0] == 'https:' and text contains '/uploads/'
+    if ot_parts[2] == 'cdn.shopify.com' or ot_parts[2] == shop.domain or ot_parts[2] == request.host
+      assign ot_file = true
+    endif
+  endif
+-%}
+{%- if ot_file -%}
+  <a href="{{ text | escape_once }}" class="link" target="_blank" rel="noopener">{{ ot_parts | last | escape_once }}</a>
+{%- else -%}
+  {{- text | escape_once -}}
+{%- endif -%}

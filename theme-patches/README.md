@@ -130,3 +130,6 @@ them again without re-reading the draft theme first, since someone may have chan
   message) is marked `data-os26-typed`, so the page's word list never translates it (scripts/check-buy-pages.mjs).
 - 2026-12-21 `main-product.liquid`: every product still on the theme's own page has the machine pages' buy box
   (`os26-pdp`), those that are no machine also `os26-plain`, a $0 one `os26-free`. `price.liquid`: whole dollars on all of them.
+- 2026-12-22 `cart-notification-product.liquid`, `main-order.liquid` (sections/), and the two above: what a customer typed is
+  shown by `snippets/os26-typed.liquid`; only the store's own upload address becomes a link. `price.liquid`: `os26-zero` on a
+  choice that costs nothing, which hides the ways to pay.

@@ -5805,7 +5805,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-add .qty { width: 132px; height: 54px; } .su-add .qty :is(button, span) { height: 52px; line-height: 52px; }
 .su .buy, .su .buy-now { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 54px; padding: 0 24px; border: 0; border-radius: 999px; font-size: 16px; line-height: 24px; font-weight: 600; color: #fff; }
 .su .buy { --from: #f27a1e; --to: #e4550c; } .su .buy-now { --from: #f0431c; --to: #d92405; }
-.su :is(.buy, .buy-now) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, var(--from), var(--to)); transition: filter .2s, transform .25s cubic-bezier(.2, .8, .2, 1); }
+.su :is(.buy, .buy-now) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, var(--from), var(--to)); transition: filter .2s, transform .25s cubic-bezier(.2, .8, .2, 1); }
 .su .buy:not(:disabled) { animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; } .su .buy-now:not(:disabled) { animation: os26-sweep 6s ease-in-out .5s infinite; }
 .su :is(.buy, .buy-now):is(:hover, :focus-visible, :active) { animation-play-state: paused; }
 .su :is(.buy, .buy-now):disabled { background: #b9b9bf; opacity: 1; }
@@ -5928,6 +5928,10 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-bar b { display: block; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--su-ink); } .su-bar p span { display: block; overflow: hidden; font-size: 14px; line-height: 20px; color: var(--su-soft); text-overflow: ellipsis; white-space: nowrap; }
 .su .su-bar :is(.buy, .buy-now) { flex: none; width: auto; min-width: 220px; height: 48px; padding: 0 28px; }
 .su-form { display: grid; gap: 16px; margin-top: 24px; } .su-form select { display: block; width: 100%; height: 48px; margin-top: 8px; padding: 0 12px; border: 1px solid #e4e4e7; border-radius: 12px; font-size: 16px; }
+@media (max-width: 749px) { /* where the machine pages change too */
+  .su .ip-col h1 { font-size: 20px; line-height: 28px; }
+  .su-price { padding: 14px 0; } .su-price b { font-size: 24px; line-height: 32px; } .su-price s, .su-price div > span:not(.su-save) { font-size: 18px; line-height: 32px; } .su-price > div + div { padding-left: 16px; }
+}
 @media (max-width: 860px) {
   .su-sisters > div { justify-content: flex-start; padding: 12px 16px; } .su-sisters a { height: 36px; padding: 6px 14px; font-size: 14px; }
   .su .ip { display: flex; flex-direction: column; align-items: stretch; padding: 0; }
@@ -5935,8 +5939,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .su .ip-stage-view { height: calc(100vw - 32px); aspect-ratio: auto; margin-top: 12px; border-radius: 0; }
   .su-strip { padding: 0 16px; scroll-padding-left: 16px; } .su-strip li { flex-basis: calc(100% - 12px); } .su-strip li:only-child { flex-basis: 100%; } .su-strip img { border-radius: 20px; }
   .su-count, .su .ip-arrow, .su .ip-thumbs { display: none; } .su-lens { right: 36px; bottom: 12px; }
-  .su .ip-col h1 { font-size: 20px; line-height: 28px; }
-  .su-price { padding: 14px 0; } .su-price b { font-size: 24px; line-height: 32px; } .su-price s, .su-price div > span:not(.su-save) { font-size: 18px; line-height: 32px; } .su-price > div + div { padding-left: 16px; }
   .su-types.cards { grid-template-columns: minmax(0, 1fr); }
   .su-assure ul { grid-auto-flow: row; gap: 8px; } .su-assure li a { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; row-gap: 0; align-items: center; padding: 12px 14px; } .su-assure i { grid-row: 1 / 3; margin: 0; }
   .su-assure-acts a { min-height: 44px; padding: 4px 8px; font-size: 14px; line-height: 20px; } .su-assure-acts svg { display: none; }
@@ -5993,7 +5995,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 @property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
 @keyframes os26-sweep { 0%, 62% { --os26-sweep: 140%; } 86%, 100% { --os26-sweep: -40%; } }
 @keyframes os26-hop { 0%, 86%, 100% { translate: 0 0; } 89% { translate: 0 -4px; } 92% { translate: 0 0; } 95% { translate: 0 -2px; } 98% { translate: 0 0; } }
-.cd .buy-now:not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405); animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
+.cd .buy-now:not(:disabled) { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, #f0431c, #d92405); animation: os26-sweep 6s ease-in-out infinite, os26-hop 6s ease-out infinite; }
 .cd .buy-now:is(:hover, :focus-visible, :active, .os26-busy) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .cd .buy-now:not(:disabled) { animation: none; } }
 

@@ -271,3 +271,7 @@
 - [ ] **机器页导航高亮：补滚回购买区、改窗口大小后的检查。**（2026-12-21 审查建议） `src/shopify/pdp.js`，草稿里手动试过来回滚动都对。
 - [ ] **分类名称和后台一致的检查。**（2026-12-21 审查建议） 后台给分类改名后，中文等语言的标题会变回英文，`LIST_TITLES`（`src/data/listPages.js`）要跟着改；检查要能读到店铺里的真实名称。
 - [ ] **清仓页有两个版本，上线时要选一个。**（2026-12-21） 正式网站现在用独立的 `sections/ol-clearance.liquid`（源文件在 `live-clearance/`，由"线上的版本修改-库存"维护），草稿用 `src/pages/Clearance.jsx`。上线前逐项对一遍机器、价格、库存和 XT 免运费的写法，并确认草稿上线后显示的是哪一版。草稿里的 `sections/ol-clearance.liquid`、`templates/collection.ol-clearance-test.json` 是对方的测试文件，上线前请对方清掉。
+- [ ] **上线时把旧主题的几个改动一起带上。**（2026-12-22） 所有购买页统一样式靠 `theme-patches/` 里的 `main-product.liquid`、`price.liquid`、`cart-drawer.liquid`、`main-cart-items.liquid`、`cart-notification-product.liquid`、`main-order.liquid`，上线后逐页看一遍礼品卡、代金券、免费咨询页。
+- [ ] **同类产品切换条：脚本加载前也要去掉没上架的产品。**（2026-12-21 审查建议） `scripts/shopify-theme.mjs`（`os26-supply-sisters`），现在七款都在售，没有问题。
+- [ ] **混选颜色全部取消后，底栏显示的是单包价。**（2026-12-21 审查建议，已改成合计 $0）上线前看一眼是否更清楚，`src/pages/Supply.jsx`。
+- [ ] **RF 充气代金券标价 $0，谁都能直接加购。** 正式店原来就这样，没买 Hydra 的人也能领，请团队确认。

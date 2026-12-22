@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import "../dialog.js";
 import { sideSwipe } from "../swipe.js";
 import { t } from "../i18n.js";
 import { img } from "../lib.js";
@@ -24,9 +25,8 @@ export default function Lightbox({ photos, from = 0, name, onClose }) {
     document.documentElement.style.overflow = "hidden";
     const turn = sideSwipe();
     const wheel = (e) => { // one picture for one sideways swipe on a trackpad
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
-      e.preventDefault();
-      const d = turn(e.deltaX, performance.now());
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault();
+      const d = turn(e.deltaX, e.deltaY, performance.now());
       if (d && !live.current.near) live.current.step(d);
     };
     el.addEventListener("wheel", wheel, { passive: false });

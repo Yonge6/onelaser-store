@@ -187,18 +187,7 @@
                                   <div class="product-option">
                                     <dt>{{ property.first }}:</dt>
                                     <dd{% unless property.first == 'Pre-order' %} data-os26-typed{% endunless %}>
-                                      {%- if property.last contains '/uploads/' -%}
-                                        <a
-                                          href="{{ property.last }}"
-                                          class="link"
-                                          target="_blank"
-                                          aria-describedby="a11y-new-window-message"
-                                        >
-                                          {{ property.last | split: '/' | last }}
-                                        </a>
-                                      {%- else -%}
-                                        {{ property.last }}
-                                      {%- endif -%}
+                                      {%- render 'os26-typed', text: property.last -%}
                                     </dd>
                                   </div>
                                 {%- endif -%}

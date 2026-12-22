@@ -1012,12 +1012,11 @@
   const sideways = (el, go) => {
     let sum = 0, seen = -Infinity, turned = false; // the rule of src/swipe.js: a pause ends a swipe, one step each
     el.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
-      e.preventDefault(); // not the browser's back / forward
-      const now = performance.now();
+      const across = Math.abs(e.deltaX) > Math.abs(e.deltaY), now = performance.now();
+      if (across) e.preventDefault(); // not the browser's back / forward
       if (now - seen > 200) { sum = 0; turned = false; }
       seen = now;
-      if (turned) return; // the rest of the same swipe
+      if (turned || !across) return; // the rest of the same swipe, or up and down
       sum += e.deltaX;
       if (Math.abs(sum) > 40) { turned = true; go(sum > 0 ? 1 : -1); }
     }, { passive: false });

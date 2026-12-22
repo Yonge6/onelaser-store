@@ -108,7 +108,7 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp :is(.product-form__submit.button--primary, #spb__pre-order-button):not(:disabled, [aria-disabled="true"]), .os26-bar-buy:not(:disabled), .os26-needs-add:not(:disabled) { --from: #f27a1e; --to: #e4550c; }
 .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded:not([disabled]) { --from: #f0431c; --to: #d92405; }
 .os26-pdp :is(.product-form__submit.button--primary, #spb__pre-order-button):not(:disabled, [aria-disabled="true"]), .os26-bar-buy:not(:disabled), .os26-needs-add:not(:disabled), .os26-pdp .product-form__buttons .shopify-payment-button__button--unbranded:not([disabled]) {
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep) 0 / 240% 100% no-repeat, linear-gradient(90deg, var(--from), var(--to)) !important;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 56%) var(--os26-sweep, 140%) 0 / 240% 100% no-repeat, linear-gradient(90deg, var(--from), var(--to)) !important;
   box-shadow: none !important;
   animation: os26-sweep 6s ease-in-out infinite !important;
 }
@@ -963,7 +963,7 @@ body:has(.os26-pdp) #MainContent .faq-container { max-width: 1280px !important; 
 .os26-plain .product__info-container > .product__description { order: 16; margin-top: 24px; } .os26-plain .product__description p { margin: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
 body:has(.os26-plain) .shopify-app-block:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; } /* that app only: another app may stand beside it */
 body:has(.os26-plain) .shopify-section:has(.shopify-app-block .jdgm-rev-widg[data-number-of-reviews="0"]):not(:has(.os26-plain), :has(.shopify-app-block ~ .shopify-app-block)) { display: none; } /* alone in its section: no empty band either */
-.os26-free :is(.ol-options, .pro_footer__payment) { display: none; } /* nothing to pay: no monthly payments, no cards */
+:is(.os26-free, .os26-pdp:has(.product__info-container > [id^="price-"] .os26-zero)) :is(.ol-options, .pro_footer__payment) { display: none; } /* nothing to pay: no monthly payments, no cards. os26-zero: the choice shown costs nothing (theme-patches/price.liquid, drawn again with every choice) */
 .os26-plain .product__info-container #appointo-btn.product-form__submit { --from: #f0431c; --to: #d92405; grid-column: 1 / -1; flex: 1 1 100%; width: 100%; max-width: none; min-height: 54px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--from), var(--to)) !important; color: #fff; font: 600 16px/24px Poppins, sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .os26-free .product-form__buttons:has(#appointo-btn) .product-form__quantity { display: none !important; } /* one call at a time */
 .os26-free .product__info-container > div:has(> product-form, .product-form__buttons) { border-top: 0; padding-top: 0; }
