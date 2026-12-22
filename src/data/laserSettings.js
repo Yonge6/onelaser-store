@@ -1,31 +1,44 @@
 /* Laser settings page (src/pages/Settings.jsx, store address /pages/laser-cutter-engraving-settings-for-different-materials).
    Every value comes from laser-settings.json, read word for word from the live page by scripts/fetch-live-settings.mjs;
-   this file only adds what the page needs around them: which machines use each laser power, a group per material, and
+   this file only adds what the page needs around them: which machines have each laser, a group per material, and
    how a cell is written (units, words). scripts/check-laser-settings.mjs fails the build when a tab or a material of the
    JSON is missing here, and when the drawn page does not show every value of the JSON. */
 import data from "./laser-settings.json";
-import { t } from "../i18n.js";
+import { t, tf } from "../i18n.js";
 
 export const SOURCE = data;
 
-/* Laser power of each live tab, and the machines that have it (from the machines' store titles, read 2026-12-12).
-   A Hydra hybrid has two tubes: its 38W RF tube uses the 38W table, its glass tube the table of that glass tube.
-   80W has no machine on sale today. Not on the live page at all: Cobra 8 (90W glass) and the 70W RF Hydras (NO_TABLE). */
+/* Laser of each live tab. */
 export const POWERS = {
-  "38W (RF)": { id: "38w", watts: "38W", kind: "RF", fits: [["XRF"], ["VertiGo"], ["Hydra Hybrid", "RF tube"]] },
-  "55W (CO2)": { id: "55w", watts: "55W", kind: "CO₂", fits: [["XT"]] },
-  "80W (CO2)": { id: "80w", watts: "80W", kind: "CO₂", fits: [] },
-  "100W (CO2)": { id: "100w", watts: "100W", kind: "CO₂", fits: [["Cobra 10"], ["Hydra 9", "glass tube"]] },
-  "130W (CO2)": { id: "130w", watts: "130W", kind: "CO₂", fits: [["Cobra 14"], ["Hydra 13", "glass tube"]] },
-  "150W(CO2)": { id: "150w", watts: "150W", kind: "CO₂", fits: [["Hydra 16", "glass tube"]] },
+  "38W (RF)": { id: "38w", watts: "38W", kind: "RF" },
+  "55W (CO2)": { id: "55w", watts: "55W", kind: "glass" },
+  "80W (CO2)": { id: "80w", watts: "80W", kind: "glass" },
+  "100W (CO2)": { id: "100w", watts: "100W", kind: "glass" },
+  "130W (CO2)": { id: "130w", watts: "130W", kind: "glass" },
+  "150W(CO2)": { id: "150w", watts: "150W", kind: "glass" },
 };
-export const NO_TABLE = ["Cobra 8 (90W)", "Hydra 7 Gen2 (70W RF)", "Hydra Pro (70W RF)"];
+/* The machines people pick from, with the lasers each one has had (store titles and versions, read 2026-12-22): a Hydra
+   Hybrid has a 38W RF and a glass tube, a Hydra Pro (and every Hydra 7 Gen2) one 70W RF; the 80W glass tube is Hydra 7 Gen1.
+   A laser whose id is not in POWERS has no table on the live page: the page says so and offers support. */
+const RF38 = ["38w", "38W", "RF"], RF70 = ["70w", "70W", "RF"];
+const glass = (watts) => [`${watts}w`, `${watts}W`, "glass"];
+export const MACHINES = [
+  { id: "xrf", name: "XRF", lasers: [RF38] },
+  { id: "vertigo", name: "VertiGo", lasers: [RF38] },
+  { id: "xt", name: "XT", lasers: [glass(55)] },
+  { id: "cobra-8", name: "Cobra 8", lasers: [glass(90)] },
+  { id: "cobra-10", name: "Cobra 10", lasers: [glass(100)] },
+  { id: "cobra-14", name: "Cobra 14", lasers: [glass(130)] },
+  { id: "hydra-7", name: "Hydra 7", lasers: [RF38, glass(80), RF70] },
+  { id: "hydra-9", name: "Hydra 9", lasers: [RF38, glass(100), RF70] },
+  { id: "hydra-13", name: "Hydra 13", lasers: [RF38, glass(130), RF70] },
+  { id: "hydra-16", name: "Hydra 16", lasers: [RF38, glass(150), RF70] },
+];
+/** "38W RF", "100W glass" in the visitor's language. */
+export const laserName = ([, watts, kind]) => (kind === "RF" ? `${watts} RF` : tf("{watts} glass", { watts }));
 
-/** The tabs of the live page, in its order, each with its power and machines. */
-export const TABS = data.tabs.map((tab) => ({
-  ...tab, ...POWERS[tab.tab],
-  top: Math.max(...tab.materials.flatMap((m) => m.rows.map((r) => Number(r[2])).filter((n) => n > 0))), // fastest speed at this power: the full speed bar
-}));
+/** The tabs of the live page, in its order, each with its laser. */
+export const TABS = data.tabs.map((tab) => ({ ...tab, ...POWERS[tab.tab] }));
 
 /* Groups for "find a material fast". Keys are the material names exactly as the live page writes them
    (it writes "Powder-Coated Tumblers" on 38W and "Powdercoated Tumblers" elsewhere). */
@@ -42,6 +55,14 @@ export const GROUP_OF = {
   "Cotton Fabric": "soft", Leatherette: "soft", Denim: "soft", Cardboard: "soft", Paper: "soft",
   "Anodized Aluminum": "metal", "Powder-Coated Tumblers": "metal", "Powdercoated Tumblers": "metal", "Coated Metals": "metal",
   Ceramic: "stone", Glass: "stone", Marble: "stone", Slate: "stone", Tile: "stone", "Mother of Pearl": "stone",
+};
+
+/* The live page names one material differently from tab to tab: changing the machine keeps the material that was picked. */
+const SAME = [["Plywood", "Birch Ply"], ["Powder-Coated Tumblers", "Powdercoated Tumblers", "Coated Metals"]];
+/** The name this laser's table uses for a picked material; its first material when it has none. */
+export const nameAt = (tab, name) => {
+  const has = (n) => tab.materials.some((m) => m.name === n);
+  return has(name) ? name : SAME.find((set) => set.includes(name))?.find(has) || tab.materials[0].name;
 };
 
 /** A material's name in the visitor's language (the live name stays the key). */
@@ -61,5 +82,7 @@ export const SHOP_FOR = { Acrylic: ["/collections/acrylic", () => t("Shop acryli
 export const NONE = "x";
 export const jobName = (processing) => ({ Engraving: t("Engrave"), Cutting: t("Cut"), "Stamp Engraving": t("Stamp engrave") })[processing] || processing;
 export const airName = (air) => ({ low: t("Low"), high: t("High") })[air] || air;
+/** "3mm" is about 0.12″. */
+export const inches = (thick) => `${(parseFloat(thick) / 25.4).toFixed(2)}″`;
 /** DPI for an engraving row, the lens for a cutting row (the live column "DPI/LENS" holds either: 350, or 1.5"). */
 export const dpiOrLens = (v) => (v === NONE ? v : /"$/.test(v) ? `${v} ${t("lens")}` : /^\d+$/.test(v) ? `${v} DPI` : v);

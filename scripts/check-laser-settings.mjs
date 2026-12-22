@@ -2,7 +2,8 @@
    word by scripts/fetch-live-settings.mjs). Checked in the page the theme build draws ahead of time
    (shopify-theme/snippets/os26-pre-settings-1 and -2.liquid, so run after scripts/shopify-theme.mjs): every laser power, every
    material in the live order with its name, and every row cell by cell, as the page writes it (units and words added
-   around the live value, nothing else). Also: each live tab has its machines and each material its group in
+   around the live value, nothing else). A thickness without a speed has no usable setting: it must be named in the line under
+   the table instead (.lset-without). Also: each live tab belongs to a machine people can pick (MACHINES) and each material its group in
    src/data/laserSettings.js, or the page would drop it.
    --live: also fetches www.1laser.com and fails when the live page no longer matches the saved JSON.
    Fix: a value differs in the drawing → Settings.jsx or laserSettings.js changed a value: show the JSON's value.
@@ -19,7 +20,11 @@ const own = readFileSync("src/data/laserSettings.js", "utf8");
 const block = (name) => { const m = own.match(new RegExp(`export const ${name}[^=]*= (?:\\(name\\) => \\()?\\{([\\s\\S]*?)\\n\\}`)); if (!m) throw new Error(`check-laser-settings: no ${name} in src/data/laserSettings.js`); return m[1]; };
 const keys = (text) => new Set([...text.matchAll(/(?:^|[\s,{])(?:"([^"]+)"|([A-Za-z]\w*)):/g)].map((m) => m[1] || m[2]));
 const powers = keys(block("POWERS")), groups = keys(block("GROUP_OF")), names = keys(block("materialName"));
+const picks = own.slice(own.indexOf("const RF38"), own.indexOf("export const laserName"));
+const laserIds = new Set([...picks.matchAll(/\["(\d+w)"/g)].map((m) => m[1]).concat([...picks.matchAll(/glass\((\d+)\)/g)].map((m) => `${m[1]}w`)));
 for (const tab of saved.tabs) {
+  const id = (block("POWERS").match(new RegExp(`"${tab.tab.replace(/[()]/g, "\\$&")}": \\{ id: "(\\w+)"`)) || [])[1];
+  if (!laserIds.has(id)) fails.push(`laser power "${tab.tab}" is on no machine of MACHINES (src/data/laserSettings.js): nobody can reach its table`);
   if (!powers.has(tab.tab)) fails.push(`laser power "${tab.tab}" has no entry in POWERS (src/data/laserSettings.js)`);
   for (const m of tab.materials) {
     if (!groups.has(m.name)) fails.push(`${tab.tab}: material "${m.name}" has no group in GROUP_OF`);
@@ -34,9 +39,10 @@ const show = (v) => (v === "x" ? X : v);
 const JOB = { Engraving: "Engrave", Cutting: "Cut", "Stamp Engraving": "Stamp engrave" };
 const AIR = { low: "Low", high: "High" };
 const expected = ([thick, job, speed, min, max, air, dpi]) => [
-  (JOB[job] || job) + (thick === "/" ? "" : thick),
+  (JOB[job] || job) + (thick === "/" ? "" : `${thick}${(parseFloat(thick) / 25.4).toFixed(2)}″`),
   show(speed),
-  min === "x" && max === "x" ? X : `${show(min)} / ${show(max)}`,
+  show(min),
+  show(max),
   air === "x" ? X : AIR[air] || air,
   dpi === "x" ? X : /"$/.test(dpi) ? `${dpi} lens` : /^\d+$/.test(dpi) ? `${dpi} DPI` : dpi,
 ];
@@ -56,11 +62,14 @@ if (drawn) {
     if (cards.length !== tab.materials.length) fails.push(`${tab.tab}: ${cards.length} materials drawn, ${tab.materials.length} on the live page`);
     tab.materials.forEach((m, n) => {
       const card = cards[n] || "";
-      const name = decode((card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "");
+      const name = decode((card.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || "");
       if (name !== m.name) fails.push(`${tab.tab}, material ${n + 1}: drawn as "${name}", live "${m.name}"`);
       const rows = [...((card.split("<tbody>")[1] || "").matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g))].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => decode(c[1])));
-      if (rows.length !== m.rows.length) fails.push(`${tab.tab} / ${m.name}: ${rows.length} rows drawn, ${m.rows.length} live`);
-      m.rows.forEach((row, r) => {
+      const usable = m.rows.filter((row) => row[2] !== "x"), without = m.rows.filter((row) => row[2] === "x").map((row) => row[0]);
+      const line = decode((card.match(/<p class="lset-without">([\s\S]*?)<\/p>/) || [])[1] || "");
+      if (line !== (without.length ? `No settings for ${without.join(", ")} with this laser.` : "")) fails.push(`${tab.tab} / ${m.name}: the thicknesses without a speed (${without.join(", ") || "none"}) are not named under the table: "${line}"`);
+      if (rows.length !== usable.length) fails.push(`${tab.tab} / ${m.name}: ${rows.length} rows drawn, ${usable.length} live with a speed`);
+      usable.forEach((row, r) => {
         const want = expected(row), got = (rows[r] || []).map((c) => c.replace(/\s/g, "")), wanted = want.map((c) => c.replace(/\s/g, ""));
         wanted.forEach((w, c) => { cells++; if (got[c] !== w) fails.push(`${tab.tab} / ${m.name} row ${r + 1} (${row.join(" | ")}), column ${c + 1}: drawn "${(rows[r] || [])[c]}", expected "${want[c]}"`); });
       });
