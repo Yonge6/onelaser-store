@@ -42,10 +42,10 @@
 {%- if clip != '' -%}
   {%- assign clip_id = clip | split: '/' | first -%}
   {%- assign clip_no = clip | split: '/' | last -%}
-  {%- capture clip_poster -%}preview_images/{{ clip_id }}.thumbnail.0000000000.jpg{%- endcapture -%}
+  {%- capture clip_poster -%}https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/{{ clip_id }}.thumbnail.0000000000.jpg{%- endcapture -%}
   {%- if place == 'chip' -%}
-    <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="852" height="480" aria-label="{{ clip_name }}" poster="{{ clip_poster | file_img_url: '240x' }}"><source media="(min-width: 750px)" src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.SD-480p-0.9Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+    <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="852" height="480" aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=240"><source media="(min-width: 750px)" src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.SD-480p-0.9Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
   {%- else -%}
-    <video class="slide_video_auto" muted loop playsinline preload="none" width="1280" height="720" aria-label="{{ clip_name }}" poster="{{ clip_poster | file_img_url: '1280x' }}"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+    <video class="slide_video_auto" muted loop playsinline preload="none" width="1280" height="720" aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=1280"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
   {%- endif -%}
 {%- endif -%}

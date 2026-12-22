@@ -38,6 +38,7 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   const OWN = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]; // its product holds a video in the store
   for (const [, h] of liquid.matchAll(/when '([\w-]+)'/g)) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} has the 360° view but no video: add its clip to os26-gallery-video.liquid`);
   if (new Set(has.values()).size !== has.size) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
+  if (/file_img_url|file_url/.test(film)) bad.push("os26-gallery-video.liquid: Shopify's file filters do not know a video's cover (they print the grey no-image picture); write the cdn address");
   if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");
 }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
