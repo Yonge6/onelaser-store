@@ -170,7 +170,7 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   What is published about the model of a refurbished machine; prints nothing for a model it does not know.
   @param {string} sku - the RMA number
   @param {string} [model] - the "refurb.model" metafield; wins over the RMA number
-  @param {string} part - 'list' (short lines), 'points' (lines under the name) 'specs' (every figure, in groups) or 'cards' (selling points with a picture)
+  @param {string} part - 'list' (short lines), 'points' (lines under the name) 'specs' (every figure, in groups) 'cards' (selling points with a picture) or 'gen' (its generation, where a later one is sold)
 {% enddoc %}
 {%- assign rf_m = model | default: '' -%}
 {%- if rf_m == '' -%}
@@ -188,6 +188,7 @@ ${models.flatMap(([id, m]) => m.rma.map((r) => `  {%- when 'RE-${r}' -%}{%- assi
 ${models.map(([id, m]) => `{%- when '${id}' -%}
   {%- if part == 'specs' -%}${ROW_GROUPS.map(([group, all]) => [group, all.filter((r) => m.specs[r] && !REFURB_NOT.includes(r))]).filter(([, rows]) => rows.length).map(([group, rows]) => `<details><summary>${word("b", group)}${word("span", m.specs[rows[0]])}</summary><dl>${rows.map((r) => `<div>${word("dt", r)}${word("dd", m.specs[r])}</div>`).join("")}</dl></details>`).join("")}
   {%- elsif part == 'cards' -%}${(m.cards || []).map(([claim, title, text, f]) => { statSync(join(out, `os26-${f}`)); return `<li><img src="{{ 'os26-${f}' | asset_url }}" alt="" loading="lazy"><div>${tr("p", claim)}${tr("h3", title)}${tr("p", text)}</div></li>`; }).join("")}
+  {%- elsif part == 'gen' -%}${m.gen || ""}
   {%- else -%}${REFURB_POINTS.slice(0, REFURB_LIST_POINTS).map((x) => point(m, x)).join("")}{%- if part == 'points' -%}${REFURB_POINTS.slice(REFURB_LIST_POINTS).map((x) => point(m, x)).join("")}{%- endif -%}
   {%- endif -%}`).join("\n")}
 {%- endcase -%}

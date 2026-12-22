@@ -36,7 +36,8 @@ need(!/warranty_days/.test(list + item + todo), "refurbished pages: the warranty
 {
   const { build } = await import("esbuild");
   const r = await build({ entryPoints: ["src/shopify/refurb.js"], bundle: true, write: false, format: "esm", platform: "neutral", define: { __OS26_SHOP__: "true" }, mainFields: ["module", "main"], external: ["react"], logLevel: "error" });
-  const { buy } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text.replace(/import \{[^}]*\} from "react";/, "const useSyncExternalStore = () => {};")).toString("base64"));
+  const { buy, figure } = await import("data:text/javascript;base64," + Buffer.from(r.outputFiles[0].text.replace(/import \{[^}]*\} from "react";/, "const useSyncExternalStore = () => {};")).toString("base64"));
+  for (const [s, code, want] of [["1,200 mm/s · 3G", "de", "1200 mm/s · 3G"], ["58 × 41 × 26 in (1,470 × 1,040 × 670 mm)", "fr", "58 × 41 × 26 in (1470 × 1040 × 670 mm)"], ["1,200 mm/s (vector 1,500)", "es", "1200 mm/s (vector 1500)"], ["$8,399", "de", "$8,399"], ["1,200 mm/s", "en", "1,200 mm/s"], ["1,200 mm/s", "zh", "1,200 mm/s"]]) need(figure(s, code) === want, `refurb.js figure("${s}", "${code}") gives "${figure(s, code)}", expected "${want}": a comma reads as a decimal point in German, Spanish and French`);
   delete AbortSignal.timeout; // browsers without it must be able to buy
   const store = (add, cart, page) => { globalThis.fetch = async (u) => { const a = /add/.test(u) ? add : /cart/.test(u) ? cart : page; if (a === "down") throw new Error("offline"); return typeof a === "number" ? { ok: a < 400, status: a, json: async () => ({}) } : { ok: true, status: 200, json: async () => (Array.isArray(a) ? { items: a.map((id) => ({ variant_id: id })) } : { variants: [{ id: 7, available: a.available }] }) }; }; };
   const HERE = { available: true }, GONE = { available: false };
@@ -114,6 +115,7 @@ for (const sku of ["RE-X-US-10656", "RE-X-USXYZ-10656", "RE-X-US1-10656", "RE-X-
 {
   const js = readFileSync("src/shopify/refurb.js", "utf8"), zoom = js.slice(js.indexOf('box.className = "rf-zoom"'), js.indexOf("const open = "));
   need(zoom.length > 200 && /typeof box\.showModal === "function"/.test(js) && !/HTMLDialogElement/.test(js), "refurb.js: ask the dialog itself for showModal; HTMLDialogElement is missing in browsers src/dialog.js serves");
+  need(/showModal\(\); box\.querySelector\("\.rf-shut"\)\.focus\(\)/.test(js), "refurb.js: opening the zoomed photo must move the focus into it, or the arrow keys do nothing in older browsers");
   need(!/show\(at |\bat = |slides\[at\]/.test(zoom), "refurb.js: inside the zoomed photo use its own place (now), not the gallery's (at)");
 }
 /* The page of one machine as the store prints it: on sale, sold, unfinished, and the draft theme's sample. */

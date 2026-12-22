@@ -75,7 +75,9 @@
         <div class="rf-cost">
           <div><small data-t="Refurbished price">Refurbished price</small><p class="rf-price">{% if product.price > 0 and rf_sample == false %}{{ product.price | money_without_trailing_zeros }}{% else %}Price to be set{% endif %}</p></div>
           {%- if rf_new and rf_new.price > 0 -%}
-            <div><small data-t="New machine price">New machine price</small><span>{{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</span><a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a></div>
+            <div><small data-t="New machine price">New machine price</small><span>{{ rf_new.price | money_without_trailing_zeros }}{% if rf_new.price_varies %}+{% endif %}</span><a href="{{ rf_new.url }}">{{ rf_new.title | split: ' - ' | first | split: ' | ' | first | remove: 'OneLaser ' | escape }}</a>
+              {%- capture rf_gen -%}{%- render 'os26-refurb-model', sku: rf_rma, model: rf.model.value, part: 'gen' -%}{%- endcapture -%}{%- assign rf_gen = rf_gen | strip -%}
+              {%- if rf_gen != blank and rf_new.title contains 'Gen2' -%}<em data-t="This refurbished one is {n}" data-n="{{ rf_gen }}">This refurbished one is {{ rf_gen }}</em>{%- endif -%}</div>
           {%- endif -%}
         </div>
         <ul class="rf-terms">
