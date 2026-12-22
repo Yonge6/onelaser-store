@@ -9,6 +9,8 @@ const bad = [];
 const need = (ok, why) => { if (!ok) bad.push(why); };
 const page = read("src/pages/Clearance.jsx"), site = read("src/data/site.js"), data = read("shopify-theme/snippets/os26-data.liquid"), list = read("shopify-theme/sections/os26-collection.liquid"), col = read("src/pages/Collection.jsx");
 
+need(/\.cl-add\.added \{ background: #ed6b1a;/.test(read("src/list.css")), "list.css: Add to Cart on the clearance page is the store's orange #ed6b1a (the user), not red");
+need(!/largest piece/i.test(read("src/components/Glance.jsx").replace(/\/\*[\s\S]*?\*\//g, "")), 'Glance.jsx: the bed is the "Work area", never "the largest piece": Hydra and Cobra take longer stock through their doors');
 need(/products\.filter\(\(p\) => p\.available && /.test(page), "Clearance.jsx: only machines that can be bought may be listed (p.available); a sold-out one leaves the page");
 need(!/t\("Sold [Oo]ut"\)|t\("Out of stock"\)/.test(page), "Clearance.jsx: nothing here reads \"Sold out\"; the machine is left out instead");
 need(!/\$\s?\d/.test(page.replace(/\/\*[^]*?\*\//g, "")), "Clearance.jsx: no price in the code; it comes from the store");
