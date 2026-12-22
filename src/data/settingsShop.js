@@ -40,7 +40,7 @@ export function goods(products, handle, machineId, laserId) {
   const less = cut && variants.length === 1 ? PART_OF[variants[0].title] : null;
   const option = !cut || variants.length > 1 ? null : less ? { ...variants[0], image: product.images.find((u) => less.picture.test(u)) || null } : variants[0];
   const to = `/products/${handle}${cut ? `?variant=${(option || variants[0]).id}` : ""}`;
-  return { ...product, name: less?.name || product.name, option, to, variants: option ? [option] : variants, price: cheapest.price, compareAt: cheapest.compareAt, priceVaries: new Set(variants.map((v) => v.price)).size > 1 };
+  return { ...product, name: less?.name || product.name, images: less ? product.images.filter((u) => less.picture.test(u)) : product.images, option, to, variants: option ? [option] : variants, price: cheapest.price, compareAt: cheapest.compareAt, priceVaries: new Set(variants.map((v) => v.price)).size > 1 };
 }
 
 /** The store's focal lens in this size (`2"`) for this machine and laser, as { product, option }; null when there is none. */
@@ -49,22 +49,30 @@ export function lensFor(products, machineId, laserId, size) {
   return option ? { product: { ...product, to: `/products/${LENS}?variant=${option.id}` }, option } : null;
 }
 
+const lensSizes = (rows) => [...new Set(rows.filter((r) => r[1] === "Cutting" && r[2] !== "x").map((r) => r[6]))];
+/** Lens sizes the table names that are not made for this machine: the live 38W table is shared with Hydra and says 1.5" and 4",
+    X Series takes 2" and 2.5" (VERSION_FOR). The numbers stay; a line under the table says so. */
+export function lensesNotFor(machineId, laserId, rows) {
+  const made = familiesOf(machineId, laserId).map((f) => VERSION_FOR[LENS][f]).filter(Boolean);
+  return lensSizes(rows).filter((s) => /"$/.test(s) && made.some((titles) => !titles.some((x) => x.startsWith(`${s} for`))));
+}
+
 export function jobShop(products, { machineId, laserId, material, rows = [] }) {
   const list = [];
   const put = (handle) => { const product = goods(products, handle, machineId, laserId); if (product && !list.some((x) => x.product.handle === handle)) list.push({ product, option: product.option }); };
-  const sizes = [...new Set(rows.filter((r) => r[1] === "Cutting" && r[2] !== "x").map((r) => r[6]))];
-  const lens = sizes.map((s) => lensFor(products, machineId, laserId, s)).find(Boolean);
+  const lens = lensSizes(rows).map((s) => lensFor(products, machineId, laserId, s)).find(Boolean);
   if (SOLD[material]) products.filter((p) => p.kind === "material" && p.category === SOLD[material] && p.available).slice(0, lens ? 3 : 4).forEach((p) => put(p.handle)); // one place stays for the lens
   if (ROUND.has(material)) { put(ROTARY); put(OMNI); }
   if (lens) list.push(lens);
-  SHEETS.forEach(put);
+  if (!SOLD[material]) SHEETS.forEach(put); // a material the store sells is never filled up with another kind
   return list.slice(0, 4);
 }
 
+/* The conveyor feeder is not here: it works only on the riser base, as the cart drawer minds too. */
 export function gearFor(products, machineId, laserId) {
   const list = machineId === "vertigo" ? [filterFor(machineId), "lightburn-software-pro-license-key", "filtrabox-compact-x", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, filterFor(machineId), LENS,
     ...(laserId !== "38w" && laserId !== "70w" ? ["onelaser-industrial-chiller-for-hydra-laser-engraver"] : []),
-    ...(machineId === "xrf" ? ["onelaser-x-series-riser-base", "onelaser-automatic-conveyor-feeder"] : []),
+    ...(machineId === "xrf" ? ["onelaser-x-series-riser-base"] : []),
     "lightburn-software-pro-license-key", "air-assist-for-laser-engraver-cutter", "mirror-mounting-bracket-replacement-kit",
   ];
   return list.map((h) => goods(products, h, machineId, laserId)).filter(Boolean).slice(0, 8);

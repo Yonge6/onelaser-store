@@ -72,4 +72,6 @@ export default {
   "engraving": "Gravieren",
   "We are double-checking these numbers.": "Wir prüfen diese Werte gerade.",
   "Ask support before you use them.": "Fragen Sie vor der Nutzung unseren Support.",
+  "Our {size} lens is not made for {machine}.": "Unsere {size}-Linse ist nicht für die {machine} gemacht.",
+  "Ask support which lens to use.": "Fragen Sie den Support, welche Linse passt.",
 };

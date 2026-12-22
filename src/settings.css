@@ -60,6 +60,8 @@
 /* speed and power are what people came for */
 .lset-card td:nth-of-type(-n + 3) { font-weight: 600; font-size: 18px; line-height: 24px; }
 .lset-card td:nth-of-type(n + 4) { font-size: 16px; color: var(--text); }
+.lset-nolens a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.lset-nolens + .lset-without { padding-top: 4px; border-top: 0; }
 .lset-doubt { display: flex; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 12px; background: #fff7e6; font-size: 14px; line-height: 20px; color: var(--title); }
 .lset-doubt svg { flex: none; margin-top: 1px; }
 .lset-doubt a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }

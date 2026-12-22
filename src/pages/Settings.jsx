@@ -4,12 +4,12 @@ import { asset, img, money, products } from "../lib.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { Card } from "./Collection.jsx";
 import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
-import { SOLD, gearFor, jobShop, lensFor, sheetsFor } from "../data/settingsShop.js";
+import { SOLD, gearFor, jobShop, lensFor, lensesNotFor, sheetsFor } from "../data/settingsShop.js";
 import { MATERIALS, ROTARIES } from "../data/supplies.js";
 import { PRERENDER } from "../shopify/shop.js";
 import "../settings.css";
 
-/* Laser settings for different materials: #/laser-settings here, /pages/laser-cutter-engraving-settings-for-different-materials
+/* Laser settings for different materials: #/pages/laser-cutter-engraving-settings-for-different-materials here, the same address
    in the store (template page.os26-settings). Tap your machine, tap your material, read the numbers beside it (the user,
    12-22: "这个页面很难用"). The values are the live page's, word for word (src/data/laserSettings.js).
    Every table is drawn, the ones not picked are hidden, so the page drawn ahead of time holds every value.
@@ -32,11 +32,12 @@ function Lens({ size, on }) {
 /** One thing to buy under the table. A lens is already the size the table names. Drawn ahead of time without its price: that always comes from the store. */
 function Buy({ item: { product, option } }) {
   const name = /^\d.*" for /.test(option?.title || "") ? `Focal Lens, ${option.title.split(" ")[0]}` : MATERIALS[product.handle]?.name || ROTARIES[product.handle]?.name || product.name.split(" – ")[0];
+  const only = option && product.kind === "material" ? `, ${option.title}` : ""; // one color left: the card names it
   return (
     <li>
       <Link to={product.to} className="lset-buy">
         <img src={img(option?.image || product.images[0], 400)} alt="" loading="lazy" />
-        <b>{name}</b>
+        <b>{name}{only}</b>
         {!PRERENDER && <span>{!option && product.priceVaries ? tf("From {price}", { price: money(product.price) }) : money((option || product).price)}</span>}
       </Link>
       {!PRERENDER && <AddButton product={product} option={option} className="ih-btn line sm" />}
@@ -80,6 +81,7 @@ function Shelf({ title, list, to, all }) {
 function MaterialCard({ material, id, laser, on, doubt }) {
   const rows = material.rows.filter(([, , speed]) => speed !== NONE);
   const without = material.rows.filter(([, , speed]) => speed === NONE).map(([thick]) => (thick === "/" ? t("engraving") : thick));
+  const noLens = on ? lensesNotFor(on.machineId, on.laserId, rows) : [];
   return (
     <article className="lset-card" aria-labelledby={id}>
       <img className="lset-pic" src={asset(materialPic(material.name))} alt="" width="480" height="480" loading="lazy" />
@@ -110,6 +112,7 @@ function MaterialCard({ material, id, laser, on, doubt }) {
         ))}</tbody>
       </table>
       {doubt && <p className="lset-doubt"><Icon name="headset" size={18} /><span>{t("We are double-checking these numbers.")} <Link href={TICKET}>{t("Ask support before you use them.")}</Link></span></p>}
+      {noLens.length > 0 && <p className="lset-without lset-nolens">{tf("Our {size} lens is not made for {machine}.", { size: noLens.join(", "), machine: on.name })} <Link href={TICKET}>{t("Ask support which lens to use.")}</Link></p>}
       {without.length > 0 && <p className="lset-without">{tf("No settings for {list} with this laser.", { list: without.join(", ") })}</p>}
     </article>
   );
@@ -195,7 +198,7 @@ export default function Settings() {
           <div className="lset-answer" ref={answer} aria-live="polite">
             {TABS.map((x) => (
               <div key={x.id} className="lset-list" hidden={x !== tab}>
-                {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} on={x === tab ? { machineId: machine.id, laserId: laser[0] } : null} doubt={doubtful(x, m.name)} /></div>)}
+                {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} on={x === tab ? { machineId: machine.id, laserId: laser[0], name: machine.name } : null} doubt={doubtful(x, m.name)} /></div>)}
               </div>
             ))}
             {tab && !material && <div className="lset-empty">

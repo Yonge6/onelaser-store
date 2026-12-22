@@ -72,4 +72,6 @@ export default {
   "engraving": "雕刻",
   "We are double-checking these numbers.": "这组数值我们正在核对。",
   "Ask support before you use them.": "使用前请先问客服。",
+  "Our {size} lens is not made for {machine}.": "我们的 {size} 镜头不适用于 {machine}。",
+  "Ask support which lens to use.": "问问客服该用哪种镜头。",
 };

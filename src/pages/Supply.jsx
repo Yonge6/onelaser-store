@@ -509,5 +509,6 @@ function Accessory({ product }) {
 export default function Supply({ handle }) {
   const product = byHandle[handle];
   if (!product) return null;
-  return MATERIALS[handle] ? <Material key={handle} product={product} /> : <Accessory key={handle} product={product} />;
+  const key = SHOP ? handle : `${handle} ${askedVariant() || ""}`; // in our own preview a link to another version of the same product changes only the address
+  return MATERIALS[handle] ? <Material key={key} product={product} /> : <Accessory key={key} product={product} />;
 }

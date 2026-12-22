@@ -92,7 +92,7 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
     const all = products.find((x) => x.handle === p.handle).variants, asked = p.to?.split("?variant=")[1];
     if (all.length > p.variants.length && !p.variants.some((v) => v.id === asked)) fails.push(`${where}: the link of ${p.handle} (${p.to}) does not open on a version for this machine`);
     if (all.length > p.variants.length && p.variants.length === 1 && option !== p.variants[0]) fails.push(`${where}: the card of ${p.handle} must be about "${p.variants[0].title}", the version it adds`);
-    if (/^Reflective Mirror \(/.test(p.variants[0].title) && (/bracket/i.test(p.name) || !/hand-held/.test(option?.image || ""))) fails.push(`${where}: the mirror without its bracket is shown as the kit`);
+    if (/^Reflective Mirror \(/.test(p.variants[0].title) && (/bracket/i.test(p.name) || p.images.some((u) => !/hand-held/.test(u)) || !/hand-held/.test(option?.image || ""))) fails.push(`${where}: the mirror without its bracket is shown as the kit`);
   };
   gear.forEach((p) => shown(p, p.option));
   const size = Number(/hydra-(\d+)/.exec(m.id)?.[1] || 0), filters = gear.filter((p) => /^filtrabox-/.test(p.handle));
@@ -104,6 +104,14 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
   gear.filter(wrong).forEach((p) => fails.push(`${where}: the shelf shows ${p.handle}, which fits in site.js does not list for ${fam}`));
   for (const mat of page.TABS.find((t) => t.id === laserId)?.materials || []) {
     const list = page.jobShop(products, { machineId: m.id, laserId, material: mat.name, rows: mat.rows }); offers += list.length;
+    /* a lens size not made for the machine is said under the table, and only that one */
+    const lenses = [...new Set(mat.rows.filter((r) => r[1] === "Cutting" && r[2] !== "x" && /"$/.test(r[6])).map((r) => r[6]))], said = page.lensesNotFor(m.id, laserId, mat.rows);
+    if (said.join() !== (series === "X Series" ? lenses.filter((s) => s !== '2"' && s !== '2.5"') : []).join()) fails.push(`${where} / ${mat.name}: the lenses said not to fit are "${said}", of ${lenses}`);
+    /* one of its sheets sold out: fewer things, never another kind */
+    if (page.SOLD[mat.name]) for (const gone of products.filter((p) => p.category === page.SOLD[mat.name])) {
+      const rest = page.jobShop(products.map((p) => (p === gone ? { ...p, available: false } : p)), { machineId: m.id, laserId, material: mat.name, rows: mat.rows });
+      if (rest.some((x) => x.product.kind === "material" && x.product.category !== page.SOLD[mat.name])) fails.push(`${where} / ${mat.name}: with ${gone.handle} sold out it offers another material`);
+    }
     if (list.length < 3 || list.length > 4) fails.push(`${where} / ${mat.name}: ${list.length} things to buy, should be 3 or 4`);
     if (page.SOLD[mat.name] && list[0].product.category !== page.SOLD[mat.name]) fails.push(`${where} / ${mat.name}: the store sells it, but ${list[0].product.handle} comes first`);
     for (const { product, option } of list) {

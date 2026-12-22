@@ -72,4 +72,6 @@ export default {
   "engraving": "彫刻",
   "We are double-checking these numbers.": "この数値は現在確認中です。",
   "Ask support before you use them.": "使用前にサポートへご確認ください。",
+  "Our {size} lens is not made for {machine}.": "{size}レンズは{machine}用ではありません。",
+  "Ask support which lens to use.": "使用するレンズはサポートにご確認ください。",
 };
