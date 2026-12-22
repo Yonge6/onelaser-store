@@ -552,7 +552,6 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
   .os26-hl-film-text { padding: 4px 20px 16px; }
   .os26-hl-film h3 { font-size: 24px; line-height: 32px; }
 }
-@media (max-width: 749px) { .os26-hl .os26-hl-film { margin: 10px 16px 0; border-radius: 16px; } } /* as the tiles above it */
 
 /* an option with one choice is no choice: not shown (XRF Gen2 "Bundle": the machine alone; the Hydra's page has no such row) */
 .os26-pdp variant-selects fieldset:has(.options__list > div:only-child) { display: none; }
@@ -751,6 +750,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-hl-core > li:nth-child(-n+2) { grid-column: span 2; grid-row: span 2; }
   .os26-hl-core > li:nth-child(2), .os26-hl-core > li:last-child:nth-child(odd) { grid-column: span 2; }
   .os26-hl-core .os26-hl-card { border-radius: 16px; }
+  .os26-hl-film { margin: 10px 16px 0; border-radius: 16px; } /* as the tiles above it */
   .os26-hl-tabs { flex-wrap: nowrap; gap: 6px; margin: 0 0 14px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
   .os26-hl-tabs::-webkit-scrollbar { display: none; }
   .os26-hl-tabs button { flex: none; padding: 8px 14px; font-size: 14px; line-height: 20px; }
