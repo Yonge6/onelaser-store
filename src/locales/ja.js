@@ -3277,4 +3277,5 @@ export default {
   "Place it on screen, then start.": "画面で位置を決めてスタート",
   "See the bed on your computer, drop the design where you want it, and focus sets itself.": "パソコンで加工台を見ながら、好きな位置にデザインを置くと、自動でピントが合います。",
   "Compare to new:": "新品価格：",
+  "This refurbished one is {n}": "この整備済み機は{n}です",
 };

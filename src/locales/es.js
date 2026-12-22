@@ -3254,8 +3254,8 @@ export default {
   "Zoom in": "Ampliar",
   "1,200 mm/s · 3G": "1,200 mm/s · 3G",
   "0.07 mm · 2,000 DPI": "0.07 mm · 2,000 DPI",
-  "Engrave at up to 1,200 mm/s, job after job.": "Graba hasta a 1,200 mm/s, trabajo tras trabajo.",
-  "Desktop size, 1,200 mm/s, and the detail stays sharp.": "Tamaño de escritorio, 1,200 mm/s y detalles nítidos.",
+  "Engrave at up to 1,200 mm/s, job after job.": "Graba hasta a 1200 mm/s, trabajo tras trabajo.",
+  "Desktop size, 1,200 mm/s, and the detail stays sharp.": "Tamaño de escritorio, 1200 mm/s y detalles nítidos.",
   "1.5 in pass-through": "Paso de 1.5 in",
   "80W glass + 38W RF": "80W vidrio + 38W RF",
   "100W glass + 38W RF": "100W vidrio + 38W RF",
@@ -3277,4 +3277,5 @@ export default {
   "Place it on screen, then start.": "Coloca el diseño en pantalla y empieza.",
   "See the bed on your computer, drop the design where you want it, and focus sets itself.": "Mira la mesa en tu computadora y coloca el diseño donde quieras. El enfoque se ajusta solo.",
   "Compare to new:": "Nueva:",
+  "This refurbished one is {n}": "Esta reacondicionada es {n}",
 };
