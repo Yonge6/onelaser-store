@@ -146,4 +146,4 @@ them again without re-reading the draft theme first, since someone may have chan
 - 2026-12-22 `product.xrf-model.json`: the same bar (XRF Gen2, XRF Gen1, XT) on the first XRF's page, asked for by the user. The
   empty, switched-off `related-products` made room; its copy is `theme-patches/before/xrf-related.section.json`.
 - 2026-12-22 `product.xt-model.json`: XRF Gen2 added to the team's own bar of machines, with the short names of the XRF pages (the
-  user: "XT 页也加上 XRF Gen2"). Nothing else on the page; the copy here now also has the freight of 0 the team had set in the draft.
+  user: "XT 页也加上 XRF Gen2"). Its "Request Quote" button is switched off (the user, same day: blue on red on phones, and the other two pages have none). Nothing else on the page; the copy here now also has the freight of 0 the team had set in the draft.

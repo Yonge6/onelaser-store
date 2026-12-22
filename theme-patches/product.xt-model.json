@@ -40,7 +40,7 @@
         "product_jKcH4A"
       ],
       "settings": {
-        "show_btn": true,
+        "show_btn": false,
         "btn_text": "Request Quote",
         "btn_url": "shopify://pages/sales-consultation"
       }
