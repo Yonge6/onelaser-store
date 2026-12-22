@@ -40,7 +40,8 @@ function ClearanceCard({ product, left }) {
           <AddButton product={product} className="ih-btn line cl-add" drop="up" />
           <Link to={to} className="ih-btn line">{t("Learn more")}</Link>
         </div>
-        {newer?.available && <p className="cl-newer"><Link to={`/products/${newer.handle}`}>{tf("Newer model: {name}, from {price}", { name: newer.name, price: money(newer.price) })}</Link></p>}
+        {/* the line is kept without a newer model too, so the prices of all cards stand level */}
+        <p className="cl-newer">{newer?.available && <Link to={`/products/${newer.handle}`}>{tf("See newer model: {name} (from {price})", { name: newer.name, price: money(newer.price) })}</Link>}</p>
       </div>
     </article>
   );
@@ -55,7 +56,7 @@ export default function Clearance({ shop }) {
         <Crumb here={t("Clearance")} />
         <h1>{t("Clearance")}</h1>
         {list.length > 0
-          ? <><p className="ls-slogan">{t("High performance, better price.")}</p><p className="ls-text">{t("Limited stock. When a machine sells out, it's gone.")}</p></>
+          ? <><p className="ls-slogan">{t("High performance, better price.")}</p><p className="ls-text">{t("Limited stock. Once a machine sells out, it's gone.")}</p></>
           : <p className="ls-text">{t("Nothing on clearance right now. Take a look at our current lasers.")}</p>}
       </header>
       {list.length > 0

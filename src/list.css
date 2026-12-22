@@ -163,7 +163,7 @@
 .cl-btns .ih-btn { width: 100%; padding: 0 12px; font-size: 16px; letter-spacing: 0; }
 .cl-btns .ih-btn.cl-add, .cl-btns .ih-btn.cl-add.added { background: var(--brand); color: #fff; box-shadow: none; }
 .cl-btns .ih-btn.cl-add:not(:disabled):hover { background: var(--brand-dark); box-shadow: 0 8px 18px rgba(231, 49, 14, 0.28); }
-.cl-newer { position: relative; z-index: 1; margin-top: 14px; font-size: 14px; line-height: 20px; text-align: center; }
+.cl-newer { position: relative; z-index: 1; min-height: 20px; margin-top: 14px; font-size: 14px; line-height: 20px; text-align: center; }
 .cl-newer a { color: var(--accent-ink); }
 .cl-newer a:hover { text-decoration: underline; }
 .cl-none { margin-top: 24px; }
@@ -179,4 +179,5 @@
   .cl-pic { padding: 16px; }
   .cl-pic img { aspect-ratio: 16 / 10; }
   .cl-card { padding: 12px 12px 20px; }
+  .cl-newer:empty { display: none; }
 }

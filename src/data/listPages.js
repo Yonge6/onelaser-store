@@ -31,7 +31,7 @@ export const LIST_LEAD = {
   "cobra-series": "Glass-tube CO₂ lasers for cutting and engraving wood, acrylic and leather. Three bed sizes to choose from.",
   "hydra-gen2": "Built for nonstop, repeatable output. For shops where downtime costs money — and businesses that have outgrown everything else.",
   "previous-generation": "First-generation Hydra dual-laser machines. Lower prices while supplies last.",
-  clearance: "Limited stock. When a machine sells out, it's gone.",
+  clearance: "Limited stock. Once a machine sells out, it's gone.",
   accessories: "Rotaries, fume extractors, chillers and spare optics. Filter by your machine to see only what fits.",
   rotary: "Hold tumblers, mugs, bottles and glasses steady while they turn, so the design wraps cleanly all the way around.",
   fume: "Clear smoke and odor at the source. FiltraBox units and the filters to keep them running.",
