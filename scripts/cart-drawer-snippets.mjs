@@ -282,7 +282,7 @@ ${versions}
   cart-drawer #CartDrawer .os26-cost-note{display:none!important}
   cart-drawer #CartDrawer .os26-cd-final{margin:8px 0 0;font-size:12px;line-height:16px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-cd-info{margin:8px 0 0}
-  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0b7fc0;cursor:pointer;list-style:none}
+  cart-drawer #CartDrawer .os26-cd-info summary{display:inline-flex;align-items:center;gap:6px;padding:2px 0;font-size:12px;line-height:16px;color:#0a70aa;cursor:pointer;list-style:none}
   cart-drawer #CartDrawer .os26-cd-info summary::-webkit-details-marker{display:none}
   cart-drawer #CartDrawer .os26-cd-info summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .15s}
   cart-drawer #CartDrawer .os26-cd-info[open] summary::after{margin-top:3px;transform:rotate(225deg)}
@@ -310,7 +310,7 @@ ${versions}
   /* over $20,000 Affirm shows a sentence without its popup, over $30,000 nothing: our ways-to-pay popup opens there */
   cart-drawer #CartDrawer .os26-cd-fin{margin:8px 0 0;font-size:12px;line-height:18px;cursor:pointer}
   cart-drawer #CartDrawer .os26-cd-fin .affirm-as-low-as{display:inline!important;margin:0!important}
-  cart-drawer #CartDrawer .os26-cd-fin a{color:#0b7fc0;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  cart-drawer #CartDrawer .os26-cd-fin a{color:#0a70aa;font-weight:600;text-decoration:underline;text-underline-offset:2px}
   cart-drawer #CartDrawer .os26-cd-fin:has(.affirm-modal-trigger) .os26-cd-fin-go{display:none}
   body:has(cart-drawer.active) :is(#os26-header,#os26-layer) .tdlg-scrim{z-index:1000000001}
   cart-drawer #CartDrawer .cart__ctas{margin-top:10px}

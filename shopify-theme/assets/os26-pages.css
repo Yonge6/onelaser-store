@@ -3,7 +3,7 @@
    words, forms and links stay as the team built them in the theme editor; this file only draws them. Loaded by
    snippets/os26-chrome.liquid on page templates of the old theme, after the theme's own styles. Every rule starts with
    "#MainContent", so the menu and footer cannot change (scripts/check-old-pages.mjs). */
-#MainContent { --w: max(64px, calc((100% - 1312px) / 2)); --ink: #262629; --title: #1d1d1f; --muted: #6e6e73; --line: #e3e5e7; --soft: #f5f5f7; --red: #e7310e; --blue: #0b7fc0; --tint: #e6f6fe; color: var(--title); font-family: "Poppins", Roboto, system-ui, sans-serif; letter-spacing: 0; background: #fff; }
+#MainContent { --w: max(64px, calc((100% - 1312px) / 2)); --ink: #262629; --title: #1d1d1f; --muted: #6e6e73; --line: #e3e5e7; --soft: #f5f5f7; --red: #e7310e; --blue: #0a70aa; --tint: #e6f6fe; color: var(--title); font-family: "Poppins", Roboto, system-ui, sans-serif; letter-spacing: 0; background: #fff; }
 #MainContent * { letter-spacing: 0; }
 /* the theme fades every block in on scroll and leaves it blank until then: shown at once */
 #MainContent .scroll-trigger, #MainContent .scroll-trigger.animate--slide-in, #MainContent .scroll-trigger.animate--fade-in, #MainContent .scroll-trigger:not(.scroll-trigger--offscreen) { opacity: 1 !important; transform: none !important; animation: none !important; }
@@ -126,7 +126,9 @@
 #MainContent .multicolumn .title-wrapper-with-link { display: block; margin: 0 0 24px; padding: 0; }
 #MainContent .multicolumn .slider-buttons, #MainContent .multicolumn .center:empty { display: none; }
 #MainContent .multicolumn .multicolumn-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; }
-#MainContent .multicolumn .multicolumn-list:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 1181px) { /* only there: this rule is stronger than the two columns below */
+  #MainContent .multicolumn .multicolumn-list:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 #MainContent .multicolumn .multicolumn-card__image-wrapper img { border-radius: 0; }
 #MainContent .multicolumn .multicolumn-list__item { width: auto; max-width: none; margin: 0; padding: 0; text-align: left; }
 #MainContent .multicolumn .multicolumn-list__item--empty { display: none; }

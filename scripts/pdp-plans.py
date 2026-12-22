@@ -26,6 +26,7 @@ WARRANTY = {
               "Mechanical parts and electrical components: 1 year. Optical lenses are not covered by the warranty."),
 }
 BROCHURE = {
+    "x2": "https://webforms.pipedrive.com/f/6jZHBZYZj5RYvb19lgBUBK4GTtUUbWz0cUfOwDIomdTJNcNAny0xnvTwBB0DNxGY4H",
     "x": "https://webforms.pipedrive.com/f/6b3sr0VikjgNp46sfPtXwJnkbsDaS87ioNpFZUVHpchjEVa2A5OgkjuryXaLFIWpz5",
     "cobra": "https://webforms.pipedrive.com/f/ckzBDiOdWxvKiAs4kk7LLCTIRbPsdg46WE8RFicSySaVdIPVjKrCYkIjSZEgd9bdM7",
 }
@@ -241,7 +242,7 @@ def xrf(two):
         off=off,
         flow=["main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
              + ["os26_highlights", "os26_more", k["fox"], k["tests"], k["stories"], k["specs"], k["trust"], k["faq"]],
-        trust=(k["trust"], "3/2/1"), specs=k["specs"], nav=NAV,
+        trust=(k["trust"], "3/2/1"), specs=k["specs"], brochure=BROCHURE["x2"] if two else None, nav=NAV,
         spec_rows=dict({"Positioning": ("Positioning", "Top-cover camera / head camera / RedDot™" if two else "Top-cover camera / RedDot™"),
                         "Protection": ("Protection", "Lid interlock / heat alarm")}, **({} if two else {})),
         videos={k["tests"]: (([("film", "XRF GEN2 · OFFICIAL FILM", "Tour the XRF Gen2 desktop laser", "OneLaser", "")] if two else []) + films(*(["r5m8As2oOJ4", "hwtVOBUCGxw", "jNaj50MkKiE", "87PrP4Vigzo", "zHtW_nGm19U"] if two else
@@ -270,8 +271,8 @@ VERTIGO = dict(
              facts="Built-in Grip2 rotary|Self-centering jaws|Stands upright", image_asset="os26-hero-still-vertigo-work.webp", video=CLIP + "c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4",
              sections="product_comparison_table_pLLd6f", items=[
                  (VG + "vertical-comparison-user-20261020.webp", "Skip the rotary setup", "Our side-by-side: the same style of tumbler on VertiGo and on a flatbed with a rotary."),
-                 (VG + "vertical-rotary-animated-20261020.webp", "Round, tapered, wide", "The jaws grip and center the piece. Short and extended jaws come with the machine."),
-                 (VG + "vertical-motion-animated-20261020.webp", "Gravity works for you", "Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.")],
+                 (VG + "vertical-rotary-light-20261222.webp", "Round, tapered, wide", "The jaws grip and center the piece. Short and extended jaws come with the machine."),
+                 (VG + "vertical-motion-light-20261222.webp", "Gravity works for you", "Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.")],
              proof="If you sell tumblers, watch this first", proof_by="Make or Break Shop", proof_video="G9fXsZAbUXs"),
         dict(size="top", claim="Sell where customers are", title="Engrave while your customer waits.", text="On a counter, at a market or at an event: names go on while people watch.",
              lead="A small footprint and no chiller make it easier to work in front of customers.",
@@ -312,8 +313,8 @@ VERTIGO = dict(
                  ("icon:light", "See what it's doing", "Lights inside the chamber let you and your customer watch the engraving.")]),
         dict(title="Focus and aim, no guessing", group=EU, text="Autofocus finds the distance. A red light shows where the design goes.",
              lead="Fewer test cups and fewer crooked logos.",
-             facts="Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in", image=SHOP + VG + "workflow-positioning-animated-20261021.webp", sections="", items=[
-                 (VG + "workflow-positioning-animated-20261021.webp", "See it before you burn it", "Autofocus sets the distance and the red light marks the spot. Check it, then press start.")]),
+             facts="Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in", image=SHOP + VG + "workflow-positioning-light-20261222.webp", sections="", items=[
+                 (VG + "workflow-positioning-light-20261222.webp", "See it before you burn it", "Autofocus sets the distance and the red light marks the spot. Check it, then press start.")]),
         software("VertiGo", text="LightBurn, MakerBoost or RDWorks: keep the one you know.", facts="LightBurn|RDWorks|MakerBoost"),
         dict(title="Open the door and it stops", group=SR, text="A Class 1 enclosure with a door sensor and an emergency stop.",
              lead="The door has to be shut before the laser fires.",
@@ -327,8 +328,8 @@ VERTIGO = dict(
                  ("os26-vertigo-chamber.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
         dict(title="Ready in about 15 minutes", group=SS, text="It arrives 99% assembled. Unpack, connect, load a cup.",
              lead="Most of the work is done before it reaches you.",
-             facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-animated-20261021.webp", sections="", items=[
-                 (VG + "workflow-ready-animated-20261021.webp", "Out of the box and working", "Check your power, venting, clamping and focus, then run a first cup."),
+             facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-light-20261222.webp", sections="", items=[
+                 (VG + "workflow-ready-light-20261222.webp", "Out of the box and working", "Check your power, venting, clamping and focus, then run a first cup."),
                  ("icon:box", "What comes in the box", "Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive.")]),
         dict(title="Takes up little counter space", group=SS, text="24.8 × 21.65 in on the counter and 27.95 in tall.",
              lead="About as wide as a microwave, and sized for a shop counter.",

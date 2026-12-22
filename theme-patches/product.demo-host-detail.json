@@ -1280,7 +1280,7 @@
         "description": "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery.",
         "btn_text": "Download Brochure",
         "btn_link": "",
-        "btn_file": "",
+        "btn_file": "https://webforms.pipedrive.com/f/6jZHBZYZj5RYvb19lgBUBK4GTtUUbWz0cUfOwDIomdTJNcNAny0xnvTwBB0DNxGY4H",
         "open_new_tab": true,
         "bg_color": "#ffffff",
         "accent_color": "#e7310e",

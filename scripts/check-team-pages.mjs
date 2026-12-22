@@ -47,6 +47,39 @@ for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"])
   }
 }
 
+/* What the walk through all pages found on 12-22 (each of these reached a customer once) */
+{
+  // several cards beside each other only where there is room: the rule for five was stronger than the phone's two columns
+  postcss.parse(read(css)).walkRules((r) => { if (/:has\(/.test(r.selector)) r.walkDecls("grid-template-columns", (d) => {
+    let p = r.parent; while (p && !(p.type === "atrule" && /min-width/.test(p.params))) p = p.parent;
+    if (/repeat\([4-9]/.test(d.value) && !p) fails.push(`${css}:${r.source.start.line}: ${d.value} also holds on phones, one letter a line: put it inside @media (min-width: …)`);
+  }); });
+  // addresses that lead nowhere, and a machine no longer sold
+  const GONE = ["youtube.com/@OneLaserHQ", "forms.monday.com/forms/4bb8489409be", "/pages/data-sale-opt-out", "onelaser-hydra-7-cabinet-dual-laser-system"];
+  for (const f of readdirSync(dir)) for (const g of GONE) if (read(join(dir, f)).includes(g)) fails.push(`${dir}/${f}: ${g} no longer exists (EDITS in scripts/page-edits.py)`);
+  if (!/block\.settings\.main_product\.id != blank/.test(read("theme-patches/one-promotion-product.liquid"))) fails.push("theme-patches/one-promotion-product.liquid must leave out the card of a machine that is off sale: it showed no name, $19.99 and an error");
+  // every "Download Brochure" has its form; the animated pictures of VertiGo are the light ones (a visitor loaded 12 MB of them, now 4)
+  for (const f of readdirSync("theme-patches").filter((x) => /^product\..*\.json$/.test(x))) {
+    const raw = read(join("theme-patches", f));
+    for (const s of Object.values(JSON.parse(raw.replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections)) if (s.type === "Product-specs-accordion" && !s.disabled && s.settings.btn_text && !s.settings.btn_link && !s.settings.btn_file) fails.push(`theme-patches/${f}: "${s.settings.btn_text}" leads nowhere: give it btn_file`);
+    if (/-animated-2026/.test(raw)) fails.push(`theme-patches/${f}: use the "-light-20261222" copies of the animated pictures`);
+  }
+  // the demo hosts' buttons ask for a call only while the store has no host to show
+  if (!/hosts: \{\{ collections\['demo-host'\]\.products_count/.test(read("shopify-theme/snippets/os26-data.liquid")) || !/__OS26__\?\.hosts !== 0\) return/.test(read("src/shopify/teampages.js"))) fails.push("src/shopify/teampages.js: the demo hosts' buttons must follow the number of hosts in the store (os26-data.liquid, hosts)");
+  // small words must stand out from their ground (4.5 : 1)
+  const lum = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((n, x, i) => n + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const main = read("src/styles.css"), pdp = read("src/shopify/pdp.css");
+  const words = [
+    ["src/styles.css --accent-ink", /--accent-ink: (#\w{6})/.exec(main)?.[1], ["#ffffff", "#f5f5f7", "#e6f6fe"]],
+    ["src/shopify/pdp.css --pdp-link", /--pdp-link: (#\w{6})/.exec(pdp)?.[1], ["#ffffff", "#f5f5f7", "#e6f6fe"]],
+    ['src/styles.css "Same" (.cm-row h4 em)', /\n\.cm-row h4 em \{[^}]*[; ]color: (#\w{6})/.exec(main)?.[1], ["#f0f0f2"]],
+    ["src/shopify/pdp.css the machine page's own menu", /\.sticky-tab-nav__number\) \{ color: (#\w{6})/.exec(pdp)?.[1], ["#f3f3f3"]],
+  ];
+  for (const [what, color, grounds] of words) for (const g of grounds) if (!color || ratio(color, g) < 4.5) fails.push(`${what}: ${color || "no color"} on ${g} is ${color ? ratio(color, g).toFixed(1) : 0} : 1, at least 4.5 is needed`);
+  for (const f of ["src/styles.css", ...readdirSync("src/shopify").filter((x) => x.endsWith(".css")).map((x) => `src/shopify/${x}`)]) if (/#0b7fc0/i.test(read(f))) fails.push(`${f}: #0b7fc0 is too light for words, use var(--accent-ink)`);
+}
+
 for (const k of Object.keys(COLLECTION_URL).filter(hasOwnCollection)) {
   if (!LIST_LEAD[k]) fails.push(`src/data/listPages.js: LIST_LEAD has no sentence for "${k}"`);
   if (!LIST_PICS[k] || !existsSync(`public/assets/${LIST_PICS[k]}`)) fails.push(`src/data/listPages.js: "${k}" has no picture (public/assets/${LIST_PICS[k] || "list/…"})`);

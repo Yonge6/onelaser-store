@@ -87,6 +87,7 @@ window.__OS26__ = {
   refurb: {{ os26_refurb | json }},
   page: {{ os26_page | json }},
   view: {{ template.suffix | json }},
+  hosts: {{ collections['demo-host'].products_count | default: 0 }},
   assets: {{ 'os26-app.js' | asset_url | split: 'os26-app.js' | first | json }},
   files: {% render 'os26-assets' %},
   currency: {{ cart.currency.iso_code | json }},

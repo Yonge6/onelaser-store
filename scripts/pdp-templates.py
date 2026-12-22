@@ -626,6 +626,8 @@ def follow(data, plan, sample):
         spec["block_order"] = list(spec["blocks"])
         spec["settings"].update(btn_text=plan["button"][0], btn_link="", btn_file=plan["button"][1])
         sections[plan["specs"]] = spec
+    if plan.get("brochure"):  # the team's list has the button "Download Brochure" without an address (XRF Gen2)
+        sections[plan["specs"]]["settings"]["btn_file"] = plan["brochure"]
     trust, kind = plan["trust"]
     if trust not in sections or trust.endswith("_os26"):
         sections[trust] = like("one-combination-blocks")

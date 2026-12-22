@@ -8,7 +8,7 @@ import { sideSwipe } from "../src/swipe.js";
 import { officialUrl } from "../src/shopify/shop.js";
 const fails = [];
 const sheets = Object.fromEntries(["src/shopify/pdp.css", "src/styles.css", "src/shopify/refurb.css"].map((f) => [f, rules(readFileSync(f, "utf8"), f).filter((r) => !r.media)]));
-const NAMES = { "var(--pdp-brand)": "#e7310e", "var(--brand)": "#e7310e", "var(--pdp-ink)": "#111", "var(--su-ink)": "#111", "var(--pdp-soft)": "#5c5c62", "var(--su-soft)": "#5c5c62", "var(--pdp-line)": "#e5e6ea", "var(--su-line)": "#e5e6ea", "var(--su-link)": "#0b7fc0" };
+const NAMES = { "var(--pdp-brand)": "#e7310e", "var(--brand)": "#e7310e", "var(--pdp-ink)": "#111", "var(--su-ink)": "#111", "var(--pdp-soft)": "#5c5c62", "var(--su-soft)": "#5c5c62", "var(--pdp-line)": "#e5e6ea", "var(--su-line)": "#e5e6ea", "var(--su-link)": "#0a70aa" };
 const val = (file, sel, prop) => { const r = sheets[file].find((x) => x.sel === sel); return r ? String(r.get(prop) ?? "none").replace(/ ?!important/, "").replace(/var\(--[\w-]+\)/g, (v) => NAMES[v] || v) : `no rule ${sel}`; };
 const P = "src/shopify/pdp.css", S = "src/styles.css", R = "src/shopify/refurb.css", box = ".os26-pdp .product__info-container";
 const same = (what, props, [a, b], ...others) => { for (const p of props) { const want = val(a, b, p); if (want === "none" || want.startsWith("no rule")) fails.push(`${what}: ${a} has no ${p} for ${b}`); for (const [f, sel] of others) if (val(f, sel, p) !== want) fails.push(`${what}: ${p} is ${val(f, sel, p)} in ${f} (${sel}), ${want} on the machine pages`); } };

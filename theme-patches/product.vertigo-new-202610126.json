@@ -405,7 +405,7 @@
             "image_asset": "os26-hero-still-vertigo-work.webp",
             "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4",
             "sections": "product_comparison_table_pLLd6f",
-            "items": "vertigo-vertical-comparison-user-20261020.webp | Skip the rotary setup | Our side-by-side: the same style of tumbler on VertiGo and on a flatbed with a rotary. | wide\nvertigo-vertical-rotary-animated-20261020.webp | Round, tapered, wide | The jaws grip and center the piece. Short and extended jaws come with the machine.\nvertigo-vertical-motion-animated-20261020.webp | Gravity works for you | Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.",
+            "items": "vertigo-vertical-comparison-user-20261020.webp | Skip the rotary setup | Our side-by-side: the same style of tumbler on VertiGo and on a flatbed with a rotary. | wide\nvertigo-vertical-rotary-light-20261222.webp | Round, tapered, wide | The jaws grip and center the piece. Short and extended jaws come with the machine.\nvertigo-vertical-motion-light-20261222.webp | Gravity works for you | Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.",
             "proof": "If you sell tumblers, watch this first",
             "proof_by": "Make or Break Shop",
             "proof_video": "G9fXsZAbUXs"
@@ -537,14 +537,14 @@
         "card_9": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-workflow-positioning-animated-20261021.webp",
+            "image": "shopify://shop_images/vertigo-workflow-positioning-light-20261222.webp",
             "title": "Focus and aim, no guessing",
             "group": "Ease of use",
             "text": "Autofocus finds the distance. A red light shows where the design goes.",
             "lead": "Fewer test cups and fewer crooked logos.",
             "facts": "Autofocus, 3.5–9.05 in across|Red-light positioning|Manual focus from 0.62 in",
             "sections": "",
-            "items": "vertigo-workflow-positioning-animated-20261021.webp | See it before you burn it | Autofocus sets the distance and the red light marks the spot. Check it, then press start."
+            "items": "vertigo-workflow-positioning-light-20261222.webp | See it before you burn it | Autofocus sets the distance and the red light marks the spot. Check it, then press start."
           }
         },
         "card_10": {
@@ -589,14 +589,14 @@
         "card_13": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-workflow-ready-animated-20261021.webp",
+            "image": "shopify://shop_images/vertigo-workflow-ready-light-20261222.webp",
             "title": "Ready in about 15 minutes",
             "group": "Size and setup",
             "text": "It arrives 99% assembled. Unpack, connect, load a cup.",
             "lead": "Most of the work is done before it reaches you.",
             "facts": "99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included",
             "sections": "",
-            "items": "vertigo-workflow-ready-animated-20261021.webp | Out of the box and working | Check your power, venting, clamping and focus, then run a first cup.\nicon:box | What comes in the box | Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive."
+            "items": "vertigo-workflow-ready-light-20261222.webp | Out of the box and working | Check your power, venting, clamping and focus, then run a first cup.\nicon:box | What comes in the box | Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive."
           }
         },
         "card_14": {
@@ -1812,7 +1812,7 @@
         "feature_card_XWNYQb": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-vertical-motion-animated-20261020.webp",
+            "image": "shopify://shop_images/vertigo-vertical-motion-light-20261222.webp",
             "title": "Precision Beyond Gravity",
             "text": "The vertical motion system ensures flawless acceleration and accuracy, maintaining smooth, consistent engraving during high-volume production."
           }
@@ -1820,7 +1820,7 @@
         "feature_card_nPzMwn": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-vertical-rotary-animated-20261020.webp",
+            "image": "shopify://shop_images/vertigo-vertical-rotary-light-20261222.webp",
             "title": "Zero Hassle, Instant Setup",
             "text": "The integrated rotary axis offers a “plug and play” setup—no adjustments required, allowing operators to start creating immediately."
           }
@@ -1937,7 +1937,7 @@
         "feature_card_cX8AqL": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-workflow-positioning-animated-20261021.webp",
+            "image": "shopify://shop_images/vertigo-workflow-positioning-light-20261222.webp",
             "title": "Autofocus + Red Dot. Zero Guesswork",
             "text": "Automatic focus finds the engraving distance, while red-light positioning helps align your design on the product. Together, they reduce manual adjustment, misalignment and waste with each batch."
           }
@@ -1945,7 +1945,7 @@
         "feature_card_9eg7hX": {
           "type": "feature_card",
           "settings": {
-            "image": "shopify://shop_images/vertigo-workflow-ready-animated-20261021.webp",
+            "image": "shopify://shop_images/vertigo-workflow-ready-light-20261222.webp",
             "title": "Ready in 15 Minutes. One-Touch Simplicity.",
             "text": "99% pre-installed, VertiGo is designed to get you up and running in just 15 minutes. Load, press and start engraving—the simple, intuitive workflow minimizes setup and training time."
           }

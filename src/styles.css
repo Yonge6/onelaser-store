@@ -4,7 +4,7 @@
 :root {
   /* Secondary colour: sky blue (the blue of the NEW tag supplied by the team). It is used as a fill with dark text; --accent-ink is the
      same hue darkened so small text and figures on white stay readable. Red stays for price, sale and primary actions. */
-  --accent: #38bdf8; --accent-ink: #0b7fc0; --accent-dark: #0a6aa1; --accent-soft: #e6f6fe; --accent-tint: rgba(56, 189, 248, 0.45);
+  --accent: #38bdf8; --accent-ink: #0a70aa; --accent-dark: #075985; --accent-soft: #e6f6fe; --accent-tint: rgba(56, 189, 248, 0.45);
   --brand: #e7310e; --brand-dark: #c9290b; --brand-tint: rgba(231, 49, 14, 0.13); --brand-soft: #fff1ed;
   --text: #1a1a1a; --title: #1d1d1f; --muted: #6e6e73; --line: #e3e5e7; --page: #f5f5f7; --surface: #f6f8f9; --tile: #f7f8f9;
   --radius: 8px;
@@ -1787,7 +1787,7 @@ ul { list-style: none; }
 .cm-group > h3 { margin: 56px 0 0; padding-bottom: 14px; border-bottom: 2px solid #1d1d1f; font-size: 24px; line-height: 32px; font-weight: 700; }
 .cm-row:not(.cm-heads) { padding: 22px 0; border-bottom: 1px solid #e8e8ed; }
 .cm-row h4 { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; margin: 0 0 10px; font-size: 14px; line-height: 20px; font-weight: 600; color: #6e6e73; }
-.cm-row h4 em { margin-left: 8px; padding: 1px 8px; border-radius: 100px; background: #f0f0f2; font-size: 12px; line-height: 18px; font-style: normal; font-weight: 600; color: #86868b; }
+.cm-row h4 em { margin-left: 8px; padding: 1px 8px; border-radius: 100px; background: #f0f0f2; font-size: 12px; line-height: 18px; font-style: normal; font-weight: 600; color: #5f5f64; }
 .cm-row p { margin: 0; text-align: center; overflow-wrap: anywhere; }
 /* machines differ here: one value per column, full strength */
 .cm-row.differs p { font-size: 18px; line-height: 27px; font-weight: 600; color: #1d1d1f; }
@@ -1843,13 +1843,13 @@ ul { list-style: none; }
 .cm-entry-m { display: flex; flex-direction: column; width: 100%; padding: 24px; border: 1px solid transparent; border-radius: 24px; background: #f5f5f7; color: inherit; font: inherit; text-align: left; transition: background .25s, transform .25s; }
 button.cm-entry-m { cursor: pointer; }
 button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
-.cm-entry-m.here { border-color: #0b7fc0; background: #fff; }
+.cm-entry-m.here { border-color: #0a70aa; background: #fff; }
 .cm-entry-pic { position: relative; container-type: size; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 148px; }
 .cm-entry-pic img.framed { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; height: auto; }
 .cm-entry-pic img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .cm-entry-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 20px; }
 .cm-entry-name b { font-size: 20px; line-height: 28px; font-weight: 600; color: #262629; }
-.cm-entry-name em { padding: 2px 8px; border-radius: 100px; background: #e6f6fe; color: #0b7fc0; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 600; }
+.cm-entry-name em { padding: 2px 8px; border-radius: 100px; background: #e6f6fe; color: #0a70aa; font-style: normal; font-size: 12px; line-height: 16px; font-weight: 600; }
 /* the beds of one row are drawn to one scale: the outline is the largest of them */
 .cm-entry-bed { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .cm-entry-bed svg { flex: none; overflow: visible; }
@@ -1861,8 +1861,8 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .cm-entry-for { margin-top: 12px; font-size: 14px; line-height: 20px; color: #6e6e73; }
 .cm-entry-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 16px; font-size: 14px; line-height: 20px; color: #6e6e73; }
 .cm-entry-foot strong { font-size: 16px; line-height: 24px; font-weight: 600; color: #262629; }
-.cm-entry-foot i { font-style: normal; font-weight: 600; color: #0b7fc0; white-space: nowrap; }
-.cm-entry-m:focus-visible, .cm-entry-go:focus-visible { outline: 2px solid #0b7fc0; outline-offset: 2px; }
+.cm-entry-foot i { font-style: normal; font-weight: 600; color: #0a70aa; white-space: nowrap; }
+.cm-entry-m:focus-visible, .cm-entry-go:focus-visible { outline: 2px solid #0a70aa; outline-offset: 2px; }
 .cm-entry.dark, .cm-entry.dark h2, .cm-entry.dark :is(.cm-entry-name b, .cm-entry-bed b, .cm-entry-foot strong) { color: #f5f5f7; }
 .cm-entry.dark :is(p, .cm-entry-bed small, .cm-entry-for, .cm-entry-foot) { color: #a1a1a6; }
 .cm-entry.dark .cm-entry-m { background: #1c1c1e; } .cm-entry.dark .cm-entry-m.here { border-color: #38bdf8; } .cm-entry.dark .cm-entry-foot i { color: #38bdf8; }
@@ -4634,8 +4634,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .spec-idx span:last-child { color: var(--brand); font-weight: 700; }
 .spec-ico { display: block; width: 96px; height: 72px; margin: 10px 0 8px; overflow: visible; }
 .sp-st { stroke: var(--title); stroke-width: 1.5; }
-.sp-dim { stroke: #0b7fc0; stroke-width: 1; fill: none; }
-.sp-dimt { font-family: var(--mono); font-size: 7.5px; font-weight: 700; fill: #0b7fc0; stroke: none; }
+.sp-dim { stroke: #0a70aa; stroke-width: 1; fill: none; }
+.sp-dimt { font-family: var(--mono); font-size: 7.5px; font-weight: 700; fill: #0a70aa; stroke: none; }
 .sp-acc { fill: var(--brand); stroke: none; }
 .plate:hover .sp-acc { animation: sp-blink .9s ease-in-out 2; }
 @keyframes sp-blink { 50% { opacity: .25; } }
@@ -5742,7 +5742,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* The buy area of the material and accessory pages: the Hydra page's (src/shopify/pdp.css), value for value, so every page
    a visitor can buy on reads as one site (the user, 12-21). A value changed there is changed here too: scripts/check-buy-pages.mjs. */
 .su h1 .nb { white-space: nowrap; }
-.su { --su-ink: #111; --su-soft: #5c5c62; --su-line: #e5e6ea; --su-link: #0b7fc0; }
+.su { --su-ink: #111; --su-soft: #5c5c62; --su-line: #e5e6ea; --su-link: #0a70aa; }
 .su-sisters { border-bottom: 1px solid var(--su-line); }
 .su-sisters > div { position: relative; display: flex; justify-content: safe center; max-width: 1348px; margin: 0 auto; padding: 14px 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .su-sisters > div::-webkit-scrollbar { display: none; }
@@ -5870,7 +5870,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-strip { display: flex; gap: 8px; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .su-strip::-webkit-scrollbar { display: none; }
 .su-strip li { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.su-strip button { display: block; width: 100%; height: 100%; cursor: zoom-in; } .su-strip img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 24px; }
+.su-strip button { display: block; width: 100%; height: 100%; cursor: zoom-in; } .su-strip img { display: block; width: 100%; height: 100%; object-fit: scale-down; border-radius: 24px; } /* scale-down: a small file (LightBurn, 422 px) keeps its size instead of blurring */
 .su-count { position: absolute; z-index: 1; top: 20px; right: 22px; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, .86); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; pointer-events: none; }
 .su .ip-arrow, .su-lens { z-index: 1; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(17, 17, 17, .14); border-radius: 999px; background: rgba(255, 255, 255, .94); color: var(--su-ink); transition: opacity .18s; }
 .su .ip-arrow { margin-top: -21px; opacity: .48; } .su .ip-arrow.prev { left: 18px; } .su .ip-arrow.next { right: 18px; }
@@ -6022,8 +6022,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* Phones: short text links and thin controls get a finger-sized touch area around them; nothing drawn moves. A new small
    link joins the list. */
 @media (max-width: 860px) {
-  .footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a { position: relative; }
-  :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a)::after { content: ""; position: absolute; inset: -11px -6px; }
+  .footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a, .su-month a, .breadcrumbs a, .sup-crumb a, .su-crumb a, .lset-crumb a { position: relative; }
+  :is(.footer-bottom a, .footer-bottom button, .cm-more, .ih-acc a, .ih-viewall a, .su-month a, .breadcrumbs a, .sup-crumb a, .su-crumb a, .lset-crumb a)::after { content: ""; position: absolute; inset: -11px -6px; }
   /* the menu bar's icons are drawn at 28 to 32 px and stand 4 px apart */
   .site-header-bar .store-btn { position: relative; }
   :is(.site-header-bar .icon-btn, .site-header-bar .store-btn)::after { content: ""; position: absolute; inset: -8px -2px; }

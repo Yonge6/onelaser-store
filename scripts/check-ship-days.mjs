@@ -36,6 +36,7 @@ for (const f of files) {
   for (const m of text.matchAll(re)) {
     // which of the two it is, from the words just before it: processing (2–4) or delivery (3–12)
     const before = text.slice(Math.max(0, m.index - 90), m.index);
+    if (/refunds? (are|is) typically processed within $/i.test(before)) continue; // paying money back, not sending an order
     const last = (re) => Math.max(-1, ...[...before.matchAll(re)].map((x) => x.index));
     const d = last(/deliver|arriv|送达|livr|lleg|ankommen|お届け|transit/gi), p = last(/process|处理|trait|procesa|bearbeit|処理|ship within|ships in/gi);
     const kind = d < 0 && p < 0 ? null : d > p ? "deliver" : "process"; // the nearer word decides

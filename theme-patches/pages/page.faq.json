@@ -1,0 +1,662 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_Xrawaj": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_yUKNRh": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Common FAQs",
+            "heading_size": "h0"
+          }
+        },
+        "text_WDnH6b": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Common FAQs</h1><p>The Common FAQs section is your go-to resource for all things OneLaser. Whether you need information on order management, shipping options, product care, or warranty policies, our detailed Common FAQs provide clear answers to your most pressing questions.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_yUKNRh",
+        "text_WDnH6b"
+      ],
+      "custom_css": [
+        ".rich-text__wrapper {width: 70%;}"
+      ],
+      "settings": {
+        "class": "",
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52,
+        "h1_title": false
+      }
+    },
+    "collapsible_content_ceDn6T": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_AMzTrX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What makes OneLaser different from other laser engraving brands?",
+            "icon": "none",
+            "row_content": "<p>Unlike many imported brands, One Laser machines are <strong>designed, built, and tested in the USA</strong> by our in-house engineering team. We use <strong>professional-grade RF tubes</strong> calibrated for <strong>blazing speeds, ultra-fine detail (up to 2000 DPI), and 3G acceleration</strong>—delivering over <strong>5× the output</strong> of standard systems. Backed by a <strong>3-year warranty</strong> and <strong>lifetime U.S. support</strong>, One Laser is built for serious creators who demand precision, performance, and long-term reliability.<br/><a href=\"https://www.1laser.com/pages/machine-comparison\" target=\"_blank\" title=\"https://www.1laser.com/pages/machine-comparison\"><strong>Learn more</strong></a></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_8VQPBC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I find the right size?",
+            "icon": "none",
+            "row_content": "<p>We provide a detailed sizing guide on each product page to help you choose the right fit. If you’re unsure, check our measurement guide or contact support for further assistance.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_TPdc6H": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are the products in stock?",
+            "icon": "none",
+            "row_content": "<p>The availability of each product is shown on the product page. If an item is out of stock, you can opt to receive notifications when it’s back in stock.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_p9zGgm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where can I find product reviews?",
+            "icon": "none",
+            "row_content": "<p>Customer reviews are located on each product page. Scroll down to see ratings, comments, and images from other shoppers. Or use any online search engine to find reviews that are not listed on our website.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_EqPcat": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the care instructions for this product?",
+            "icon": "none",
+            "row_content": "<p>Care instructions are available under the “Maintenance” section in the user manual. This includes cleaning, drying, and handling tips to keep your product in great condition.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_DBCRXM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are the products covered by a warranty?",
+            "icon": "none",
+            "row_content": "<p>Yes, products come with a manufacturer’s warranty. The specific <a href=\"https://www.1laser.com/pages/warranty-policy\" target=\"_blank\" title=\"warranty details\">warranty details</a>, if applicable, will be listed on the product page.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_AMzTrX",
+        "collapsible_row_8VQPBC",
+        "collapsible_row_TPdc6H",
+        "collapsible_row_p9zGgm",
+        "collapsible_row_EqPcat",
+        "collapsible_row_DBCRXM"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Product Information",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 40,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_M8bnGP": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_VEhKbW": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I track my order?",
+            "icon": "none",
+            "row_content": "<p>Once your order ships, you’ll receive a confirmation email with a tracking number. Use this number to track your order through the shipping provider’s tracking tool.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_NkYgjX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I modify or cancel my order after it’s placed?",
+            "icon": "none",
+            "row_content": "<p>You can modify or cancel your order within a short window after placing it. Our agent will reach out to you and confirm your order and address with you before the order is shipped. Visit your account page or contact customer service to make changes.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_jDRBGT": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What should I do if my order hasn’t arrived?",
+            "icon": "none",
+            "row_content": "<p>If your order is delayed beyond the estimated delivery date, please contact our customer support team with your order number, and we’ll help investigate the delay.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_UcaPx4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I change my shipping address?",
+            "icon": "none",
+            "row_content": "<p>Before your order ships, our agent will reach out to you and confirm your order and address. You can update your shipping address with them or contact our support team right away. Once shipped, changes may no longer be possible.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_4Wcg8d": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I reorder items from a past purchase?",
+            "icon": "none",
+            "row_content": "<p>Yes, you can easily reorder from your previous orders by visiting the “Order History” section of your account and selecting the item(s) you wish to reorder.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_VEhKbW",
+        "collapsible_row_NkYgjX",
+        "collapsible_row_jDRBGT",
+        "collapsible_row_UcaPx4",
+        "collapsible_row_4Wcg8d"
+      ],
+      "custom_css": [],
+      "settings": {
+        "caption": "",
+        "heading": "Order Management",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_NtPLJe": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_LDQkeC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What payment methods do you accept?",
+            "icon": "none",
+            "row_content": "<p>We accept major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, and Google Pay. We also offer <a href=\"https://www.1laser.com/pages/financing\" target=\"_blank\" title=\"financing options\">financing options</a> through services like ClickLease.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_YpBeBM": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use multiple payment methods for my order?",
+            "icon": "none",
+            "row_content": "<p>Unfortunately, we only accept one form of payment per order.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_6icQa6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why was my payment declined?",
+            "icon": "none",
+            "row_content": "<p>Your payment may have been declined due to insufficient funds, incorrect card details, or fraud protection measures. Please double-check your information or contact your bank/finance institute.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_hQEnzT": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is it safe to enter my credit card details?",
+            "icon": "none",
+            "row_content": "<p>Yes, we use industry-standard encryption and secure payment gateways to protect your personal and financial information.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_fpmFQR": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer financing or installment payment options?",
+            "icon": "none",
+            "row_content": "<p>Yes, we partner up with ClickLease to offer you payment options. You will need to apply and complete application through ClickLease and once is approved we will able to complete the order with you.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_LDQkeC",
+        "collapsible_row_YpBeBM",
+        "collapsible_row_6icQa6",
+        "collapsible_row_hQEnzT",
+        "collapsible_row_fpmFQR"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Payments",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-1",
+        "container_color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_VQhr4g": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_KHThdF": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What shipping options do you offer?",
+            "icon": "none",
+            "row_content": "<p>Depends on the size of your order. Typically larger unit will be delivered by LTL. Delivery times vary based on the method and your location.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_miQpm8": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How much does shipping cost?",
+            "icon": "none",
+            "row_content": "<p>Shipping costs are calculated based on your location, unit size, order weight, and shipping method. To make it easy, we offer flat rate cost to you and you can view the shipping cost at checkout.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Va7w4P": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer international shipping?",
+            "icon": "none",
+            "row_content": "<p>Yes, we now offer international shipping. All orders are thoroughly inspected and securely packaged before shipment. Delivery times may vary depending on the destination.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_e8RkYc": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I expedite my shipping?",
+            "icon": "none",
+            "row_content": "<p>Unfortunately, expedited shipping are not available at the moment.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_xUpcyz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What happens if my package is lost or damaged?",
+            "icon": "none",
+            "row_content": "<p>If your package is lost or arrives damaged, please contact our support team within 7 days of the estimated delivery date, and we’ll investigate and assist you to make this right.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_KHThdF",
+        "collapsible_row_miQpm8",
+        "collapsible_row_Va7w4P",
+        "collapsible_row_e8RkYc",
+        "collapsible_row_xUpcyz"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Shipping and Delivery",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_btXbJe": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_GFqXp3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "icon": "none",
+            "row_content": "<p>We offer a 30-day return window for every items. The products must be in their original condition and packaging. There will be restocking and less shipping fee for all product return unless it is confirmed with manufacture defects. All sales are final, items are not eligible for returns after 30 days. For more information, please visit our <a href=\"https://www.1laser.com/pages/refund-policy\" target=\"_blank\" title=\"Return Policy\">Return Policy</a> or contact our customer service.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Ygp9y8": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I initiate a return or exchange?",
+            "icon": "none",
+            "row_content": "<p>You can start the return or exchange process by contact our customer service for assistance. Please note, unless there are manufacture defects confirmed all return and exchanges will be charged a restocking fee and less shipping. For more information, please visit our <a href=\"https://www.1laser.com/pages/refund-policy\" target=\"_blank\" title=\"Return Policy\">Return Policy</a> or contact our customer service.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_pUpVUm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does it take to process a refund?",
+            "icon": "none",
+            "row_content": "<p>Refunds are typically processed within 5-7 business days after we receive the and processed returned item. You’ll receive a confirmation email once your refund has been issued.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_HPcWPp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What should I do if I receive the wrong or defective product?",
+            "icon": "none",
+            "row_content": "<p>If you received an incorrect or defective item, please contact us immediately. We’ll arrange a free return and send you a replacement as soon as possible.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_GFqXp3",
+        "collapsible_row_Ygp9y8",
+        "collapsible_row_pUpVUm",
+        "collapsible_row_HPcWPp"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Returns and Refunds",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_cB3Vkh": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_AWaqRp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What should I do if I forgot my password?",
+            "icon": "none",
+            "row_content": "<p>Click on “Forgot Password” on the login page, enter your email, and we’ll send you a link to reset your password.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_YmwHWp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I update my personal information?",
+            "icon": "none",
+            "row_content": "<p>Log into your account and go to the “Account Settings” section to update your personal details, such as your address or payment information.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_rjYwXH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How is my personal data used and protected?",
+            "icon": "none",
+            "row_content": "<p>We use your data to process your orders, provide customer service, and enhance your experience. All data is encrypted and securely stored in compliance with <a href=\"https://www.1laser.com/policies/privacy-policy\" target=\"_blank\" title=\"data protection regulations\">data protection regulations</a>.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Uq8EeR": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I delete my account?",
+            "icon": "none",
+            "row_content": "<p>Yes, you can request to delete your account by contacting our customer service team. Note that certain information may be retained for legal or record-keeping purposes.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_AWaqRp",
+        "collapsible_row_YmwHWp",
+        "collapsible_row_rjYwXH",
+        "collapsible_row_Uq8EeR"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Account and Privacy",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_BKxtcq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_kWDMmY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I apply a promo code?",
+            "icon": "none",
+            "row_content": "<p>Enter your promo code in the designated box at checkout, and the discount will automatically apply to your order.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_twG3qc": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why is my discount code not working?",
+            "icon": "none",
+            "row_content": "<p>Ensure that your promo code is still valid, meets the promotion’s requirements (e.g., minimum order value), and hasn’t been used already. If the issue persists, <a href=\"https://www.1laser.com/pages/contact-us\" target=\"_blank\" title=\"contact support\">contact support</a>.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_nKhKTg": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer student or military discounts?",
+            "icon": "none",
+            "row_content": "<p>We proudly offer discounts for students, military personnel, and first responders. To receive your discount, simply verify your status by providing valid identification to one of our sales team members. Once verified, you will receive a discounted sales order and a payment link to complete your purchase.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_NLLDNx": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I find out about upcoming sales?",
+            "icon": "none",
+            "row_content": "<p>Sign up for our newsletter or follow us on social media to stay informed about upcoming sales, promotions, and exclusive offers.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_kWDMmY",
+        "collapsible_row_twG3qc",
+        "collapsible_row_nKhKTg",
+        "collapsible_row_NLLDNx"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Promotions and Discounts",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 32,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    },
+    "collapsible_content_34grTA": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_xcHQ6n": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I contact customer support?",
+            "icon": "none",
+            "row_content": "<p>You can reach us via email at <a href=\"mailto:cs@1laser.com\" title=\"cs@1laser.com\">cs@1laser.com</a>. Please visit our “<a href=\"https://www.1laser.com/pages/contact-us\" target=\"_blank\" title=\"Contact Us\">Contact Us</a>” page for more details.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_aUeMVP": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are your customer service hours?",
+            "icon": "none",
+            "row_content": "<p>Our live support team is available Monday through Friday, from 9 AM to 5 PM PST.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XU8mf3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I give feedback or file a complaint?",
+            "icon": "none",
+            "row_content": "<p>We value your feedback. Please use our feedback form on the “<a href=\"https://www.1laser.com/pages/contact-us\" target=\"_blank\" title=\"Contact Us\">Contact Us</a>” page, or reach out to our customer service team at cs@1laser.com to file a complaint.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_xcHQ6n",
+        "collapsible_row_aUeMVP",
+        "collapsible_row_XU8mf3"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Customer Support",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 20,
+        "padding_bottom": 100,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_Xrawaj",
+    "collapsible_content_ceDn6T",
+    "collapsible_content_M8bnGP",
+    "collapsible_content_NtPLJe",
+    "collapsible_content_VQhr4g",
+    "collapsible_content_btXbJe",
+    "collapsible_content_cB3Vkh",
+    "collapsible_content_BKxtcq",
+    "collapsible_content_34grTA"
+  ]
+}

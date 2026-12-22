@@ -1,12 +1,27 @@
-import { OLD_PAGE } from "./shop.js";
+import { CONSULT_URL, OLD_PAGE } from "./shop.js";
 
 /* Two gaps of the team's own pages (/pages/education, /pages/sample-testing…) closed in the browser, since their
    sections stay the team's: the buttons named here, which have no address ("Request a Quotation"), go to the form on the
    same page, as the Trade-Up page's own buttons do (any other link without an address keeps doing what it does), and a page whose title is no heading gets one for screen readers and search. */
 const FORM = ".globo-formbuilder, .globo-app-extension, .pipedriveWebForms";
 const TO_FORM = { "/pages/education": ["a.footnone-btns-text", "a.buttons_links"] };
+/* "Meet Bobby now!" beside the map of demo hosts (/pages/find-demo-host): the map app keeps these addresses, and since the
+   hosts' own products are off the store they all ended at the engineer training. As long as the store has no host to show
+   (window.__OS26__.hosts, the number of products in its collection "demo-host") they ask for the free call instead. */
+const HOST = 'a[href*="/products/demo-host-"]';
+function hostLinks() {
+  if (window.location.pathname.replace(/\/$/, "") !== "/pages/find-demo-host" || window.__OS26__?.hosts !== 0) return;
+  const toCall = (e) => { const a = e.target?.closest?.(HOST); if (a) { a.setAttribute("href", CONSULT_URL); a.removeAttribute("target"); a.setAttribute("data-host", ""); } };
+  for (const kind of ["pointerover", "focusin", "click"]) document.addEventListener(kind, toCall, true); // the app draws the list late and anew
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || !e.target?.closest?.("a[data-host]")) return;
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "book" } }));
+  });
+}
 export function teamPages() {
   if (!OLD_PAGE() || !/^\/pages\//.test(window.location.pathname)) return;
+  hostLinks();
   const main = document.querySelector("#MainContent");
   if (!main) return;
   const buttons = TO_FORM[window.location.pathname.replace(/\/$/, "")];

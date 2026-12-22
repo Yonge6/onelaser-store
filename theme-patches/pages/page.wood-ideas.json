@@ -1,0 +1,805 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "one_banner_zdQHtg": {
+      "type": "one-banner",
+      "disabled": true,
+      "name": "One Banner",
+      "settings": {
+        "img_pc": "shopify://shop_images/wood_laser_engraving_cutting_ideas_1.png",
+        "img_mb": "shopify://shop_images/wood_laser_engraving_cutting_ideas_2.png",
+        "main_title": "Wood Laser Engraving & Cutting Ideas",
+        "sub_title": "Discover inspiring wood laser engraving and cutting projects for home décor, gifts, small businesses, and personalized creations.",
+        "first_btn_name": "",
+        "first_btn_url": "",
+        "second_btn_name": "",
+        "second_btn_url": "",
+        "btn_color": "#0071e3",
+        "content_position": "left",
+        "text_mt_pc": 30,
+        "text_mt_mb": 100,
+        "mt_pc": 0,
+        "mb_pc": 0,
+        "mt_mb": 80,
+        "mb_mb": 0
+      }
+    },
+    "image_banner_XkVDTB": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_N8jgBj": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Wood Laser Engraving & Cutting Ideas</p>",
+            "heading_special": "<p>Image banner</p>",
+            "heading_size": "h1"
+          }
+        },
+        "text_XgprWR": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Discover inspiring wood laser engraving and cutting projects for home décor, gifts, small businesses, and personalized creations.</p>",
+            "text_special": "",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_N8jgBj",
+        "text_XgprWR"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "class": "",
+        "head": "",
+        "page_name": "",
+        "show_bread_crumbs": false,
+        "image": "shopify://shop_images/wood_laser_engraving_cutting_ideas_1.png",
+        "image_overlay_opacity": 40,
+        "image_height": "adapt",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "desktop_content_alignment": "left",
+        "color_scheme": "scheme-91729dde-a7c4-477d-988e-63a7c28d8d8c",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": false,
+        "use_h1_tag_for_title": true,
+        "show_top_image": false,
+        "top_image": "shopify://shop_images/wood_laser_engraving_cutting_ideas_2.png"
+      }
+    },
+    "one_toggle_text_bg_zDWp6z": {
+      "type": "one-toggle-text-bg",
+      "blocks": {
+        "image_YkELzL": {
+          "type": "image",
+          "settings": {
+            "tab_title": "Beautiful Natural Texture",
+            "tab_content": "Wood offers warm, natural grain patterns that enhance engraved designs and create a premium handmade look.",
+            "main_image": "shopify://shop_images/Precision_Motion_Control_2x_12228fe5-1f82-4190-892e-e5c295ed472a.png",
+            "main_image_mobile": "shopify://shop_images/9_bf327aa9-a3b7-41c9-a37f-117b6a892d1a.png"
+          }
+        },
+        "image_gFjhW8": {
+          "type": "image",
+          "settings": {
+            "tab_title": "Easy to Work With",
+            "tab_content": "Many wood types cut smoothly and engrave with high detail using laser machines.",
+            "main_image": "shopify://shop_images/Easy_to_Work_With_1.png",
+            "main_image_mobile": "shopify://shop_images/Easy_to_Work_With_2.png"
+          }
+        },
+        "image_K8mnmH": {
+          "type": "image",
+          "settings": {
+            "tab_title": "Great for Personalization",
+            "tab_content": "Names, logos, photos, quotes, and custom artwork can easily be engraved onto wooden surfaces.",
+            "main_image": "shopify://shop_images/Great_for_Personalization_1.png",
+            "main_image_mobile": "shopify://shop_images/Great_for_Personalization_2.png"
+          }
+        },
+        "image_ggqNhQ": {
+          "type": "image",
+          "settings": {
+            "tab_title": "Ideal for Small Businesses",
+            "tab_content": "Wood laser products are popular on marketplaces like Etsy because they combine personalization with rustic aesthetics.",
+            "main_image": "shopify://shop_images/Ideal_for_Small_Businesses_1.png",
+            "main_image_mobile": "shopify://shop_images/Ideal_for_Small_Businesses_2.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_YkELzL",
+        "image_gFjhW8",
+        "image_K8mnmH",
+        "image_ggqNhQ"
+      ],
+      "name": "One Toggle Text BG",
+      "settings": {
+        "main_title": "Why Wood Is Perfect for Laser Engraving & Cutting",
+        "mt_pc": 0,
+        "mb_pc": 40,
+        "mt_mb": 0,
+        "mb_mb": 80
+      }
+    },
+    "multicolumn_eRKY4D": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_DEVEG3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Plywood_70846d87-9bb0-436b-bfd8-c2560a1af0e3.png",
+            "coloe_txt": "black",
+            "title": "Plywood",
+            "text": "<p>Plywood is one of the most popular choices for laser cutting thanks to its smooth surface and consistent layers.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_m6C3Nz": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Maple_abca8fe3-c89c-464a-965e-2129c988b7be.png",
+            "coloe_txt": "black",
+            "title": "Maple",
+            "text": "<p>Maple wood features a light, clean appearance that creates strong engraving contrast and crisp details.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_iYmTxf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Walnut_3d5d7ff9-d035-4491-bed7-2aab6ca9ce15.png",
+            "coloe_txt": "black",
+            "title": "Walnut",
+            "text": "<p>Walnut offers a rich dark tone and luxurious natural grain that gives laser projects an elegant finish.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_aKQjeU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bamboo_8a145816-40a6-4d0d-8ef3-c4c2f2ec35c3.png",
+            "coloe_txt": "black",
+            "title": "Bamboo",
+            "text": "<p>Bamboo is an eco-friendly material with a modern and minimalist aesthetic.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_fk8gTg": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/MDF_0fc22b68-bbaf-449a-9876-3761b4c5300b.png",
+            "coloe_txt": "black",
+            "title": "MDF",
+            "text": "<p>MDF is an affordable and highly consistent material that is easy to cut with a laser machine.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_DEVEG3",
+        "column_m6C3Nz",
+        "column_iYmTxf",
+        "column_aKQjeU",
+        "column_fk8gTg"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Popular Wood Types for Laser Projects",
+        "sub_title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 5,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "Best Wood for Laser Engraving & Cutting",
+        "button_link": "https://www.1laser.com/blogs/topic/best-wood-for-laser-engraving",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 72,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_pnexrt": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_HiBr7c": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3d_Laser_Cut_Wood_World_Map.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/3d-laser-cut-wood-world-map\" target=\"_blank\" title=\"3D Laser Cut Wood World Map\">3D World Map </a>➜",
+            "text": "<p>Create layered wooden world maps that become stunning statement wall décor.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_krcYVU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Map.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-map\" target=\"_blank\" title=\"Laser Cut Map\">City Map </a>➜",
+            "text": "<p>Make custom city, country, or travel-inspired wooden maps for personalized décor.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Pccfqy": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Wall_Decor.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-wall-decor\" target=\"_blank\" title=\"Laser Cut Wall Decor\">Wall Decor </a>➜",
+            "text": "<p>Design decorative wall pieces with intricate laser-cut patterns and artistic details.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_JG3mDw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Clock.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-clock\" target=\"_blank\" title=\"Laser Cut Clock\">Clock </a>➜",
+            "text": "<p>Craft stylish laser-cut clocks that combine functionality with modern design.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_hVicAX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Door_Hanger.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-door-hanger\" target=\"_blank\" title=\"Laser Cut Door Hanger\">Door Hanger </a>➜",
+            "text": "<p>Personalize wooden door hangers for homes, nurseries, or seasonal décor.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_kDhBeh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/laser_cut_candle_holder.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-candle-holder\" target=\"_blank\" title=\"Laser Cut Candle Holder\">Candle Holder </a>➜",
+            "text": "<p>Create elegant candle holders with decorative cut patterns and warm lighting effects.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_7igFE6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Snow_Globe.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-snow-globe\" target=\"_blank\" title=\"Laser Cut Snow Globe\">Snow Globe </a>➜",
+            "text": "<p>Design unique wooden snow globe decorations for holiday displays and gifts.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_7PxPi6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/laser_cut_wood_lamp.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-wood-lamp\" target=\"_blank\" title=\"Laser Cut Wood Lamp\">Wooden Lamp </a>➜",
+            "text": "<p>Build artistic wooden lamps that cast beautiful shadows and ambient light.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_HiBr7c",
+        "column_krcYVU",
+        "column_Pccfqy",
+        "column_JG3mDw",
+        "column_hVicAX",
+        "column_kDhBeh",
+        "column_7igFE6",
+        "column_7PxPi6"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Home Décor & Wall Art",
+        "sub_title": "Create beautiful laser-cut and engraved pieces that add warmth and personality to any space.",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "https://www.1laser.com/blogs/topic/best-wood-for-laser-engraving",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 52,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_enj6MX": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_93w9g9": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Laser_Engrave_a_Wooden_Box.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/how-to-laser-engrave-a-wooden-box\" target=\"_blank\" title=\"Wooden Box\">Wooden Box</a> ➜",
+            "text": "<p>Add personalized engravings to wooden keepsake and storage boxes.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_dpqGew": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Laser_Cut_Jewelry_Box.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-jewelry-box\" target=\"_blank\" title=\"Jewelry Box\">Jewelry Box</a> ➜",
+            "text": "<p>Create elegant jewelry boxes with laser-cut joints and decorative engravings.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_J8hhz4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Laser_Cut_Jewelry_Stand.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-jewelry-stand\" target=\"_blank\" title=\"Jewelry Stand\">Jewelry Stand</a> ➜",
+            "text": "<p>Create display stands for necklaces, earrings, and bracelets with decorative designs.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_tDtRAH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_Laser_Cut_Candy_Boxes.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-candy-boxes\" target=\"_blank\" title=\"Candy Boxes\">Candy Boxes</a> ➜",
+            "text": "<p>Make decorative boxes perfect for candy, gifts, and party favors.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Cc39EQ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Laser_Cut_Pen_Holder.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-pen-holder\" target=\"_blank\" title=\"Pen Holder\">Pen Holder</a> ➜",
+            "text": "<p>Design practical desk organizers and custom pen holders for workspaces.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Y8CY8N": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Controller_Stand.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-controller-stand\" target=\"_blank\" title=\"Controller Stand\">Controller Stand</a> ➜",
+            "text": "<p>Build gaming controller stands that keep desks organized and stylish.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_grVEQ6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Laser_Cut_Tray.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/how-to-laser-cut-tray\" target=\"_blank\" title=\"Serving Tray\">Serving Tray</a> ➜",
+            "text": "<p>Produce custom serving trays with engraved artwork and personalized details.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_93w9g9",
+        "column_dpqGew",
+        "column_J8hhz4",
+        "column_tDtRAH",
+        "column_Cc39EQ",
+        "column_Y8CY8N",
+        "column_grVEQ6"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Boxes, Storage & Organization",
+        "sub_title": "Design practical and stylish storage solutions with laser-cut precision.",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "https://www.1laser.com/blogs/topic/best-wood-for-laser-engraving",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 52,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_atXYmL": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_YmwAMM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/laser_engraved_bowls.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-engraved-bowls\" target=\"_blank\" title=\"Laser Engraved Bowls\">Laser Engraved Bowls</a> ➜",
+            "text": "<p>Personalize wooden bowls with custom artwork, logos, or family names.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_jfhX6g": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Laser_Engraved_Cork_Coasters.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-engraved-cork-coasters\" target=\"_blank\" title=\"Cork Coasters\">Cork Coasters</a> ➜",
+            "text": "<p>Create engraved cork coasters that are both functional and decorative.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_pwJ6dT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Coaster_and_Holder.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-coaster-and-holder\" target=\"_blank\" title=\"Coaster and Holder\">Coaster and Holder</a> ➜",
+            "text": "<p>Design matching coaster sets and holders for homes, cafés, or gifts.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_WT7rNc": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Bottle_Opener.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-bottle-opener\" target=\"_blank\" title=\"Bottle Opener\">Bottle Opener</a> ➜",
+            "text": "<p>Make custom bottle openers with engraved branding or personalized designs.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_9McfUt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Laser_Cut_Beer_Holder.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-beer-holder\" target=\"_blank\" title=\"Beer Holder\">Beer Holder</a> ➜",
+            "text": "<p>Build portable beer holders perfect for parties, gifts, and outdoor events.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_YmwAMM",
+        "column_jfhX6g",
+        "column_pwJ6dT",
+        "column_WT7rNc",
+        "column_9McfUt"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Kitchen & Drinkware Projects",
+        "sub_title": "Personalize everyday kitchen and bar accessories with custom engraving and cutting.",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "https://www.1laser.com/blogs/topic/best-wood-for-laser-engraving",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 52,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_4YMNKi": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_pJ8zaB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Snow_Globe_ca640671-f682-4a2a-962e-9ca6d7451f05.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/diy-keychain-holder\" target=\"_blank\" title=\"Keychain Holder\">Keychain Holder</a> ➜",
+            "text": "<p>Craft personalized keychain holders for entryways and home organization.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_naAne8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Keychain.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-keychains\" target=\"_blank\" title=\"Keychains\">Keychains</a> ➜",
+            "text": "<p>Create custom keychains with names, logos, and decorative shapes.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_LqL6X8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/laser_cut_fridge_magnets.png",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-fridge-magnets\" target=\"_blank\" title=\"Fridge Magnets\">Fridge Magnets</a> ➜",
+            "text": "<p>Make creative fridge magnets for souvenirs, gifts, and promotional items.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_n9iUhW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/How_to_Make_a_Laser_Cut_Controller_Stand_ba180a91-05bd-4672-ab85-74180a439125.jpg",
+            "coloe_txt": "black",
+            "title": "<a href=\"https://www.1laser.com/blogs/topic/laser-cut-calendar\" target=\"_blank\" title=\"Calendar\">Calendar</a> ➜",
+            "text": "<p>Build reusable wooden calendars with engraved details and decorative elements.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_pJ8zaB",
+        "column_naAne8",
+        "column_LqL6X8",
+        "column_n9iUhW"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Accessories & Small Gifts",
+        "sub_title": "Create personalized accessories and affordable gift items that are popular for craft fairs and online shops.",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "https://www.1laser.com/blogs/topic/best-wood-for-laser-engraving",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 52,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "one_promotion_product_NyYntK": {
+      "type": "one-promotion-product",
+      "blocks": {
+        "product_item_rRJGpC": {
+          "type": "product_item",
+          "settings": {
+            "main_product": "onelaser-xrf-desktop-laser-machine",
+            "reverse": false,
+            "swiper_1": "shopify://shop_images/XRF-_3.png",
+            "swiper_2": "shopify://shop_images/XRF-_1.png",
+            "gallery_1": "shopify://shop_images/XRF-1100x678-2.png",
+            "gallery_2": "shopify://shop_images/69ea5b9737a5e046f29ec0a4eaa756a2_2192b4e7-9f0c-4bda-9eb8-d475dcba1fd8.webp",
+            "gallery_3": "shopify://shop_images/814804572ee93a9c1c28cd449c64a98c.webp",
+            "gallery_4": "shopify://shop_images/1_Laser_20240909_.bip.11.webp",
+            "gallery_5": "shopify://shop_images/17402033739187.webp",
+            "product_tag": "",
+            "discount_text": "",
+            "financing_text_1": "<p>Starting at $228/mo or 0% APR with Affirm.</p>",
+            "financing_text_2": "<p>Explore More <a href=\"https://www.1laser.com/pages/financing\" target=\"_blank\" title=\"Financing Options\">Financing Options</a>.</p>",
+            "off_text": "The New King of Desktop Lasers",
+            "picker_type": "dropdown",
+            "show_tag_icon": false,
+            "price_font_size_mobile": 18
+          }
+        },
+        "product_item_MJU6FW": {
+          "type": "product_item",
+          "settings": {
+            "main_product": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine",
+            "reverse": true,
+            "swiper_1": "shopify://shop_images/lQLPKHPYHI4bCGXNA9TNAwywbB5SZr8qFBUJXiIc83fRAA_780_980.png",
+            "swiper_2": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp",
+            "gallery_1": "shopify://shop_images/hydra-gen2-7-RF.png",
+            "gallery_2": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-7-white-01.webp",
+            "gallery_3": "shopify://shop_images/home-product-hydra-gen2-scene_5d328906-0da9-481a-8784-536420794185.webp",
+            "gallery_4": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-gen2-70w-deep-engraving.webp",
+            "gallery_5": "shopify://shop_images/IMG_20241226_171755.webp",
+            "product_tag": "",
+            "discount_text": "",
+            "financing_text_1": "<p>Pay over time with Affirm.</p>",
+            "financing_text_2": "<p>Explore More <a href=\"https://www.1laser.com/pages/financing\" target=\"_blank\" title=\"Financing Options\">Financing Options</a>.</p>",
+            "off_text": "High-volume engraving, fine detail",
+            "picker_type": "dropdown",
+            "show_tag_icon": false,
+            "price_font_size_mobile": 18
+          }
+        },
+        "product_item_LdMeJp": {
+          "type": "product_item",
+          "settings": {
+            "main_product": "hydra-9-gen-2-70w-rf-co2-dual-laser-machine",
+            "reverse": false,
+            "swiper_1": "shopify://shop_images/Hydra_Gen2-9-_1.png",
+            "swiper_2": "shopify://shop_images/Hydra_Gen2-9-_3.png",
+            "swiper_3": "shopify://shop_images/Hydra_Gen2-9-_2.png",
+            "gallery_1": "shopify://shop_images/Hydra_Gen2-9-1100x978.png",
+            "gallery_2": "shopify://shop_images/Hydra_Gen2-9-1100x678-2.png",
+            "gallery_3": "shopify://shop_images/Hydra_Gen2-9-1100x678-1.png",
+            "gallery_4": "shopify://shop_images/9d623f95-92c3-45da-9ddb-19b64fb543b1.png",
+            "gallery_5": "shopify://shop_images/IMG_20241226_171755.webp",
+            "product_tag": "",
+            "discount_text": "",
+            "financing_text_1": "<p>Starting at $437/mo or 0% APR with Affirm.</p>",
+            "financing_text_2": "<p>Explore More <a href=\"https://www.1laser.com/pages/financing\" target=\"_blank\" title=\"Financing Options\">Financing Options</a>.</p>",
+            "off_text": "The End Game of Industrial Lasers",
+            "picker_type": "dropdown",
+            "show_tag_icon": false,
+            "price_font_size_mobile": 18
+          }
+        }
+      },
+      "block_order": [
+        "product_item_rRJGpC",
+        "product_item_MJU6FW",
+        "product_item_LdMeJp"
+      ],
+      "custom_css": [
+        ".main-title {padding-bottom: 45px;}"
+      ],
+      "name": "One Promotion Product",
+      "settings": {
+        "main_title": "Laser Machines for Wood Projects",
+        "btn_color": "#e32402",
+        "tag_bg_color_left": "#e32402",
+        "tag_bg_color_right": "#fed283",
+        "section_bg_color": "#ffffff",
+        "tag_font_size": 20,
+        "mt_pc": 60,
+        "mb_pc": 0,
+        "mt_mb": 30,
+        "mb_mb": 0
+      }
+    },
+    "collapsible_content_W9pTwn": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_CdcqUY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What wood works best for laser engraving?",
+            "icon": "check_mark",
+            "row_content": "<p>Baltic birch, maple, walnut, cherry, and bamboo are among the most popular options because they engrave cleanly and produce attractive contrast.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_hYWejC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can a laser cutter cut thick wood?",
+            "icon": "check_mark",
+            "row_content": "<p>Yes. CO2 laser machines can cut various wood thicknesses depending on laser power and wood type.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_8Mthje": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is laser engraving wood profitable?",
+            "icon": "check_mark",
+            "row_content": "<p>Yes. Personalized wood products are highly popular in the gift, wedding, and home décor markets.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_cVDUd7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is the best laser machine for wood?",
+            "icon": "check_mark",
+            "row_content": "<p>CO2 laser engravers are typically the best option for cutting and engraving wood materials.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_CdcqUY",
+        "collapsible_row_hYWejC",
+        "collapsible_row_8Mthje",
+        "collapsible_row_cVDUd7"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "FAQ",
+        "heading_size": "h1",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 80,
+        "is_community": false,
+        "is_financing": false,
+        "show_btn": false,
+        "btn_text": "",
+        "btn_url": "",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40,
+        "variant_special": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "one_banner_zdQHtg",
+    "image_banner_XkVDTB",
+    "one_toggle_text_bg_zDWp6z",
+    "multicolumn_eRKY4D",
+    "multicolumn_pnexrt",
+    "multicolumn_enj6MX",
+    "multicolumn_atXYmL",
+    "multicolumn_4YMNKi",
+    "one_promotion_product_NyYntK",
+    "collapsible_content_W9pTwn"
+  ]
+}
