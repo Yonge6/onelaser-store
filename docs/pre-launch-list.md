@@ -76,6 +76,11 @@
 - [x] **翻新机：分类里前 50 台都不能卖时，菜单入口会消失。**（2026-12-21 第二轮审查） 目前共 23 台，卖掉的及时归档就不会遇到。
   位置：`shopify-theme/snippets/os26-data.liquid`。
 
+- [ ] **翻新机：编号里 US01 手误成 USO1（字母 O）仍能通过。**（2026-12-21 复审） 改法：站点编码只认 US 加两位数字。
+  位置：`shopify-theme/snippets/os26-refurb-check.liquid`。
+- [ ] **翻新机：分类超过 50 台时，后面的不会出现在列表里。**（2026-12-21 复审） 目前共 23 台，卖掉的会自动离开分类。
+  位置：`shopify-theme/sections/os26-refurb.liquid`、`shopify-theme/snippets/os26-data.liquid`。
+
 ## 二、需要你或同事决定
 
 - [ ] **XRF 两款机器页的 RF 小字，只留一份（12-14 核对时发现）。** 团队 12-11 在正式店给 XRF 以外的 RF 机器（Hydra 7/9/13/16、VertiGo）加了一段功率小字（`snippets/rf-power-note.liquid`，在功率标签页下面），草稿已同步。XRF Gen1、Gen2 两页草稿里放的是我们的版本（`os26-rf-note`，在购买区，带"看真实功率"链接，用的是团队 12-10 的说法），所以没再打开团队那段，否则一页出现两次。请定一个：两页都用团队那段，还是保留我们这段。
