@@ -6,7 +6,7 @@ import { tf } from "../i18n.js";
    reviews that says it as it is: this machine has no owner reviews yet, these are owners of other OneLaser machines,
    each naming the machine. A Hydra page shows every Hydra owner's review and
    nothing else, without that line (the user, 12-20; reviewSeries, src/data/site.js); the XRF page does the same with
-   XRF owners' (12-21). The Cobra and VertiGo
+   XRF owners' (12-21), and the XRF Gen2 page too (12-22), each review naming the machine it is about. The Cobra and VertiGo
    series have no reviews of their own yet, so their pages show the store's. Mounted by src/shopify/entry.jsx into #os26-revs, styled like the home page
    (scripts/scope-chrome-css.mjs PLACES). The block ends with the reviews on every machine page, as on Hydra's: no link
    to the review app's list under it (the user, 12-21). */

@@ -677,6 +677,11 @@ def follow(data, plan, sample):
     rest = [n for n in names if n not in tops]
     sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in tops}, "block_order": tops, "settings": head}
     sections["os26_more"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in rest}, "block_order": rest, "settings": {"heading": plan["more_heading"], "text": "", "popup_only": "", "anchor": "More-features"}}
+    head.update(plan.get("film") or {})
+    if plan.get("series"):  # the bar of the machines of this series above the page, as on the Hydra's
+        nav = sections["product_list_nav_os26"] = like("product-list-nav")
+        nav["blocks"] = {"product_%d" % i: {"type": "product", "settings": {"product_item": h, "label": name}} for i, (h, name) in enumerate(plan["series"], 1)}
+        nav["block_order"] = list(nav["blocks"])
     for key in plan["off"]:
         if key in sections:
             sections[key]["disabled"] = True
@@ -705,6 +710,15 @@ def follow(data, plan, sample):
         for b in main["blocks"].values():
             if b["type"] == "activities_top":  # the long list said the same, further down; it stays in the template
                 b["disabled"] = True
+    if plan.get("delivery") is not None:  # when it ships and what freight costs; the cost box (src/shopify/pdp.js) needs both
+        for kind in ("shipping_cost", "delivery_estimate"):
+            block = main["blocks"].setdefault(kind, copy(sample["sections"]["main"]["blocks"][kind]))
+            if kind == "shipping_cost":
+                block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
+            if kind not in main["block_order"]:
+                if kind == "delivery_estimate":
+                    block["settings"]["preorder_date"] = ""  # the sample's date is another machine's: blank reads "to be confirmed"
+                main["block_order"].insert(main["block_order"].index("price") + 1, kind)
     ship_words(main)
     us_units(sections)
     copy_errors(sections)

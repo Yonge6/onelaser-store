@@ -1105,5 +1105,16 @@
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "何も追加されませんでした。オプションを減らして再度お試しください。米国本土{0}州以外の方は ({1}) {2}-{3} までお電話ください。",
  "Ships within {0} business days.": "{0}営業日以内に発送します。",
  "Pre-order. Ships within {0} business days.": "予約商品です。{0}営業日以内に発送します。",
- "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″"
+ "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″",
+ "Our U.S. team replies within one business day.": "米国チームが1営業日以内に返信します。",
+ "Ship date to be confirmed.": "発送日は未定です。",
+ "See what's inside.": "中身をご覧ください。",
+ "XRF Gen{0}, taken apart piece by piece.": "XRF Gen{0}をひとつずつ分解しました。",
+ "Safety lid": "安全カバー",
+ "The laser stops when you open it": "開けるとレーザーが止まります",
+ "Laser head": "レーザーヘッド",
+ "Autofocus sets the height": "高さはオートフォーカスが調整",
+ "All-steel axes": "オールスチール軸",
+ "Up to {0} mm/s": "最大{0} mm/s",
+ "A true {0} × {1} in work area": "実寸{0} × {1}インチの加工エリア"
 }

@@ -50,6 +50,9 @@ const walk = (dir, prefix = "") => {
 walk("public/assets");
 /* The old theme's machine pages (snippets/os26-chrome.liquid loads both there only). */
 for (const f of ["pdp.css", "pdp.js"]) cpSync(join("src/shopify", f), join(out, `os26-${f}`));
+/* The 360° view of a machine's picture area (snippets/os26-spin.liquid) and each machine's turning pictures. */
+for (const f of ["spin.css", "spin.js"]) cpSync(join("src/shopify", f), join(out, `os26-${f}`));
+for (const set of readdirSync("src/shopify/spin")) for (const f of readdirSync(join("src/shopify/spin", set))) cpSync(join("src/shopify/spin", set, f), join(out, `os26-spin-${set}-${f}`));
 /* Policies and terms (snippets/ol-shipping-policy.liquid), and the Help Center under the name the team's kb- sections load. */
 cpSync("src/shopify/doc.css", join(out, "os26-doc.css"));
 cpSync("src/shopify/kb.css", join(out, "kb-help-center.css"));
@@ -71,7 +74,7 @@ for (const page of readdirSync("src/locales/pages")) {
   }
 }
 /* Each picture's and each language file's address with its version, for the page script (shopData().files in src/shopify/shop.js). */
-const pics = readdirSync(out).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-(locale|pagetext)-[\w-]+\.js$/.test(f)).sort();
+const pics = readdirSync(out).filter((f) => !f.startsWith("os26-spin-")).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-(locale|pagetext)-[\w-]+\.js$/.test(f)).sort();
 writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
 

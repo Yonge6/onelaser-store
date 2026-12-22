@@ -1105,5 +1105,16 @@
  "Nothing was added. Try again with fewer add-ons. Outside the lower {0} states? Call ({1}) {2}-{3}.": "Es wurde nichts hinzugefügt. Versuchen Sie es mit weniger Zubehör. Außerhalb der {0} Festlandstaaten? Rufen Sie ({1}) {2}-{3} an.",
  "Ships within {0} business days.": "Versand innerhalb von {0} Werktagen.",
  "Pre-order. Ships within {0} business days.": "Vorbestellung. Versand innerhalb von {0} Werktagen.",
- "{0} sheets, {1}″ × {2}″": "{0} Platten, {1}″ × {2}″"
+ "{0} sheets, {1}″ × {2}″": "{0} Platten, {1}″ × {2}″",
+ "Our U.S. team replies within one business day.": "Unser US-Team antwortet innerhalb eines Werktags.",
+ "Ship date to be confirmed.": "Versanddatum wird noch bekannt gegeben.",
+ "See what's inside.": "So sieht es innen aus.",
+ "XRF Gen{0}, taken apart piece by piece.": "Die XRF Gen{0}, Stück für Stück zerlegt.",
+ "Safety lid": "Sicherheitsdeckel",
+ "The laser stops when you open it": "Beim Öffnen stoppt der Laser",
+ "Laser head": "Laserkopf",
+ "Autofocus sets the height": "Der Autofokus stellt die Höhe ein",
+ "All-steel axes": "Achsen ganz aus Stahl",
+ "Up to {0} mm/s": "Bis zu {0} mm/s",
+ "A true {0} × {1} in work area": "Echte {0} × {1} in Arbeitsfläche"
 }
