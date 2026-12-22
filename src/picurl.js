@@ -10,9 +10,9 @@ export const bare = (src) => {
 /** The picture at a given width, asked for once. */
 export const sized = (src, width) => { const s = bare(src); return `${s}${s.includes("?") ? "&" : "?"}width=${width}`; };
 
-/* The store gives one and the same file under two addresses: cdn.shopify.com/s/files/1/…/files/x and 1laser.com/cdn/shop/files/x. */
+/* Our store gives one and the same file under two addresses: cdn.shopify.com/s/files/1/0747/8748/7778/files/x and 1laser.com/cdn/shop/files/x. */
 const sameFile = (src) => src.split("?")[0]
-  .replace(/^(?:https?:)?\/\/cdn\.shopify\.com\/s\/files\/1\/\d+\/\d+\/\d+\//, "/cdn/shop/")
+  .replace(/^(?:https?:)?\/\/cdn\.shopify\.com\/s\/files\/1\/0747\/8748\/7778\//, "/cdn/shop/")
   .replace(/^(?:https?:)?\/\/(?:www\.)?1laser\.com\//, "/");
 
 /** Each picture once, in the order given; of two addresses of one file the first is kept. */

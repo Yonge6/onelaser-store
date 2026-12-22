@@ -150,7 +150,7 @@ export default function FinderCard({ modal = false }) {
         const state = n === step ? "on" : has(s) ? "done" : n < step ? "skip" : "";
         return (
           <li key={s.id} className={state}>
-            <button type="button" onClick={() => setStep(n)} aria-current={n === step ? "step" : undefined} disabled={n > step && (!has(s) || STEPS.slice(0, n).some((x) => x.required && !has(x)))}>
+            <button type="button" onClick={() => setStep(n)} aria-label={`${n + 1}. ${t(s.short)}`} aria-current={n === step ? "step" : undefined} disabled={n > step && (!has(s) || STEPS.slice(0, n).some((x) => x.required && !has(x)))}>
               <i>{has(s) && n !== step ? <Icon name="check" size={11} /> : n + 1}</i><span>{t(s.short)}</span>
             </button>
           </li>

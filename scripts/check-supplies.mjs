@@ -55,8 +55,8 @@ for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith("
 }
 /* 12-22: PiBurn OMNI said "01 / 10" with 9 pictures: the store's address and the catalog's name the same file. */
 {
-  const a = "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=1400", b = "https://cdn.shopify.com/s/files/1/2/3/4/files/x.png?v=1", c = "https://cdn.shopify.com/s/files/1/2/3/4/files/y.png?v=1", d = "https://www.1laser.com/cdn/shop/products/x.png?v=1";
-  if (oncePerFile([a, c, null, b, d]).join() !== [a, c, d].join()) fails.push("src/picurl.js: oncePerFile keeps one address per file, in the order given, and never drops another file of the same name");
+  const a = "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=1400", b = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/x.png?v=1", c = "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/y.png?v=1", d = "https://www.1laser.com/cdn/shop/products/x.png?v=1", e = "https://cdn.shopify.com/s/files/1/1234/5678/9012/files/x.png?v=1";
+  if (oncePerFile([a, c, null, b, d, e]).join() !== [a, c, d, e].join()) fails.push("src/picurl.js: oncePerFile keeps one address per file, in the order given, and never drops another file of the same name");
   for (const [src, want] of [[a, "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=96"], ["//h/x.png?width=1400&width=160", "//h/x.png?width=96"], ["//h/x.png?width=5&v=1&crop=center", "//h/x.png?v=1&crop=center&width=96"], ["//h/x.png", "//h/x.png?width=96"]]) if (sized(src, 96) !== want) fails.push(`src/picurl.js: sized("${src}", 96) gives ${sized(src, 96)}, not ${want}`);
   if ((swatch(a, "acrylic", 96).match(/width=/g) || []).filter((x) => x === "width=").length !== 2 || !/&crop_width=\d+&crop_height=\d+&width=96$/.test(swatch(a, "acrylic", 96))) fails.push("src/data/supplies.js part(): a colour's picture asks for one width only (use bare)");
   if ((page.match(/const photos = oncePerFile\(/g) || []).length !== 2) fails.push("src/pages/Supply.jsx: a product's pictures go through oncePerFile, or the first one shows twice");
