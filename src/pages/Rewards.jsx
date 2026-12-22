@@ -1,4 +1,4 @@
-import { t, tf } from "../i18n.js";
+import { figure, t, tf } from "../i18n.js";
 import { Icon } from "../components/ui.jsx";
 import { SHOP } from "../shopify/shop.js";
 import { EARN, REDEEM, REWARDS_FAQ } from "../data/supportPages.js";
@@ -57,7 +57,7 @@ export default function Rewards() {
           </div>
           <div className="rw-card" aria-hidden="true">
             <span className="rw-card-tag">{t("OneLaser Rewards")}</span>
-            <p className="rw-card-big">{n(5000)}<small>{t("points")}</small></p>
+            <p className="rw-card-big">{figure(n(5000))}<small>{t("points")}</small></p>
             <p className="rw-card-eq">= {tf("${off} off orders of ${min}+", { off: n(100), min: n(1000) })}</p>
             <p className="rw-card-note">{tf("{n} points for joining", { n: n(1000) })}</p>
           </div>

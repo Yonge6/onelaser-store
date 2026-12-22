@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { t, tf, tx } from "../i18n.js";
+import { figure, t, tf, tx } from "../i18n.js";
 import { byHandle, frontImg, go, img, machines, monthlyText, popupLink, products } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { addOns, faq, promo, saleOn } from "../data/site.js";
@@ -157,7 +157,7 @@ export default function Product({ handle }) {
 
           <div className="ip-info">
             <div><Icon name="truck" size={20} /><ul><li>{t(isMachine ? "Ships by freight; rate and date confirmed after address review" : "Delivery estimate and rate shown at checkout")}</li><li>{t(SHOP ? SHOP_COPY.returnsPromise : "30-day easy returns")}</li><li>{t("U.S.-based support from laser engineers")}</li></ul></div>
-            {!isMachine && <div><Icon name="check" size={20} /><ul>{bullets.slice(0, 4).map((b) => <li key={b}>{b}</li>)}{product.fit && <li>{t("Fits:")} {product.fit}</li>}</ul></div>}
+            {!isMachine && <div><Icon name="check" size={20} /><ul>{bullets.slice(0, 4).map((b) => <li key={b}>{figure(b)}</li>)}{product.fit && <li>{t("Fits:")} {product.fit}</li>}</ul></div>}
             <div><Icon name="card" size={20} /><ul><li>{t("Financing available at checkout")} — <Link to="/pages/financing">{t("learn more")}</Link></li></ul></div>
           </div>
 
@@ -227,7 +227,7 @@ export default function Product({ handle }) {
             {(allSpecs ? specGroups : specGroups.slice(0, 2)).map((g) => (
               <div key={g.group}>
                 <h4>{g.group}</h4>
-                <dl>{g.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                <dl>{g.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{figure(v)}</dd></div>)}</dl>
               </div>
             ))}
             {specGroups.length > 2 && <button type="button" className="is-specs-more" onClick={() => setAllSpecs((v) => !v)}>{t(allSpecs ? "Show fewer specs" : "Show all specs")}<Icon name="chevron" size={16} /></button>}
@@ -249,7 +249,7 @@ export default function Product({ handle }) {
             {stats.length === 3 && (
               <section className="is-stats">
                 <h2>{product.name} {t("at a glance")}</h2>
-                <ul>{stats.map(([k, v]) => <li key={k}><b>{v}</b><span>{t(k)}</span></li>)}</ul>
+                <ul>{stats.map(([k, v]) => <li key={k}><b>{figure(v)}</b><span>{t(k)}</span></li>)}</ul>
               </section>
             )}
             <Story key={`${handle}-b`} blocks={story.blocks.slice(1)} />

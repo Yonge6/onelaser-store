@@ -1,5 +1,5 @@
 import { img, machines, money } from "../lib.js";
-import { t, tf } from "../i18n.js";
+import { figure, t, tf } from "../i18n.js";
 import { Link } from "../components/ui.jsx";
 
 export default function Compare() {
@@ -26,7 +26,7 @@ export default function Compare() {
             </thead>
             <tbody>
               <tr><th>{t("Best for")}</th>{list.map((m) => <td key={m.handle}>{t(m.bestFor)}</td>)}</tr>
-              {rows.map((r) => <tr key={r}><th>{r}</th>{list.map((m) => <td key={m.handle}>{m.specs[r]}</td>)}</tr>)}
+              {rows.map((r) => <tr key={r}><th>{r}</th>{list.map((m) => <td key={m.handle}>{figure(m.specs[r])}</td>)}</tr>)}
             </tbody>
           </table>
         </div>
