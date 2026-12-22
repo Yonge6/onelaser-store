@@ -52,5 +52,15 @@ for (const f of readdirSync("shopify-theme/sections").filter((x) => x.endsWith("
   const name = json ? JSON.parse(json).name : "";
   if (typeof name === "string" && name.length > 25) fails.push(`sections/${f}: the schema name "${name}" has ${name.length} characters; Shopify takes 25 at most, shorten it`);
 }
+/* 12-22: PiBurn OMNI said "01 / 10" with 9 pictures: the store's address and the catalog's name the same file. */
+{
+  const lib = readFileSync("src/lib.js", "utf8"), one = lib.match(/export const oncePerFile = (.*);\n/)?.[1], size = lib.match(/export const img = (.*);\n/)?.[1];
+  const f = one && new Function(`return ${one}`)(), g = size && new Function(`return ${size}`)();
+  const a = "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=1400", b = "https://cdn.shopify.com/s/files/1/2/3/files/x.png?v=1", c = "https://cdn.shopify.com/s/files/1/2/3/files/y.png?v=1";
+  if (!f || f([a, c, null, b]).join() !== [a, c].join()) fails.push("src/lib.js: oncePerFile keeps one address per file, in the order given");
+  if (!g || g(a, 160) !== "https://www.1laser.com/cdn/shop/files/x.png?v=1&width=160" || g("https://x/y.png?width=20", 5) !== "https://x/y.png?width=5" || g("https://x/y.png", 5) !== "https://x/y.png?width=5" || g("") !== "") fails.push("src/lib.js: img() asks for one width only");
+  if ((page.match(/const photos = oncePerFile\(/g) || []).length !== 2) fails.push("src/pages/Supply.jsx: a product's pictures go through oncePerFile, or the first one shows twice");
+  if (!/const pictureOf = \(v\) => own\(\)\.pics\?\.\[v\.id\] \|\|/.test(page)) fails.push("src/pages/Supply.jsx pictureOf: the store's address first (the page was drawn with it), or the first picture is fetched twice and jumps");
+}
 if (fails.length) { console.error("Material and accessory pages:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log(`supplies: ${Object.keys(MATERIALS).length} materials, ${Object.keys(ROTARIES).length} rotaries, every colour has a family and a swatch`);

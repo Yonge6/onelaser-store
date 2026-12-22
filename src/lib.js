@@ -26,7 +26,10 @@ export const materials = products.filter((p) => p.kind === "material");
 
 export const asset = (name) => (SHOP ? shopAsset(name) : `${import.meta.env.BASE_URL}assets/${name}`);
 /** Shopify CDN image at a given width. */
-export const img = (src, width = 800) => (src ? `${src}${src.includes("?") ? "&" : "?"}width=${width}` : "");
+export const img = (src, width = 800) => { const s = src ? src.replace(/([?&])width=\d+(&|$)/, "$1").replace(/[?&]$/, "") : ""; return s && `${s}${s.includes("?") ? "&" : "?"}width=${width}`; };
+/** Each picture once. The store gives the same file under two addresses (cdn.shopify.com/s/files/…/files/x and 1laser.com/cdn/shop/files/x):
+    by address alone it showed twice in a product's row and was fetched twice. The first address given is kept. */
+export const oncePerFile = (list) => { const had = new Set(); return list.filter((s) => { const f = s && s.split("?")[0].split("/").pop(); return f && !had.has(f) && had.add(f); }); };
 /* Straight front views of each series, from the 1laser.com home page product row (transparent PNGs).
    One photo per series: the Cobra shot shows a Cobra 8, the Hydra shot a Hydra 7 Gen2. */
 const FRONT = {

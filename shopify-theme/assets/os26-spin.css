@@ -2,6 +2,11 @@
    size (the theme: 100px wide, 56px high, round ends); its phone tab copies the theme's Image and Video tabs. */
 .product--thumbnail_slider .os26-spin-row { gap: 12px; }
 .product--thumbnail_slider .os26-spin-row .thumbnail-slider { width: calc(100% - 224px); }
+/* tablets and small windows: beside the two capsules only one small picture was left, so they stand on a line of their own */
+@media (min-width: 750px) and (max-width: 1199px) {
+  .product--thumbnail_slider .os26-spin-row { flex-wrap: wrap; }
+  .product--thumbnail_slider .os26-spin-row .thumbnail-slider { width: 100%; }
+}
 .os26-spin-chip { display: flex; flex: none; align-items: center; justify-content: center; gap: 4px; width: 100px; height: 56px; padding: 0 6px; border: 1px solid transparent; border-radius: 100px; background: #f5f5f7; color: #262629; font: 700 12px/16px Poppins, sans-serif; cursor: pointer; }
 .os26-spin-chip:hover { background: #ececef; }
 .os26-spin-chip img { display: block; width: 48px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }

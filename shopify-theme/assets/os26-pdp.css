@@ -269,7 +269,7 @@ dialog.os26-sheet:has(.os26-group) { height: min(92vh, 1000px); }
 .os26-proof-pic svg { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px; padding: 9px; border-radius: 50%; background: rgba(17, 17, 20, .72); color: #fff; transition: transform .25s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
 .os26-proof--video:hover svg { background: var(--pdp-brand); transform: scale(1.08); }
 .os26-proof-film { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 20px 0 0; border: 0; border-radius: 16px; background: #111; }
-:is(.os26-proof--video, .os26-proof-all):focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
+:is(.os26-proof--video, .os26-proof-all, .product-thumbnail-images-wrapper, .product-thumbnail-video-wrapper):focus-visible { outline: 2px solid var(--pdp-brand); outline-offset: 2px; }
 .os26-part-off { display: none !important; }
 .os26-unfold { display: block; margin: 8px auto 40px; padding: 12px 24px; border: 1px solid var(--pdp-line); border-radius: 999px; background: #fff; color: var(--pdp-ink); font: 600 14px/20px Poppins, sans-serif; cursor: pointer; }
 .os26-unfold:hover { border-color: var(--pdp-ink); }

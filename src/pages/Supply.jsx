@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { byHandle, go, img, money, monthlyText, popupLink } from "../lib.js";
+import { byHandle, go, img, money, monthlyText, oncePerFile, popupLink } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits, soon } from "../data/site.js";
@@ -165,7 +165,8 @@ function More({ children }) {
   );
 }
 
-const pictureOf = (v) => v.image || own().pics?.[v.id] || null;
+// the store's address first: it is the one the page was drawn with (sections/os26-supply.liquid), so the picture is not fetched and painted again
+const pictureOf = (v) => own().pics?.[v.id] || v.image || null;
 
 function Material({ product }) {
   const m = MATERIALS[product.handle];
@@ -189,7 +190,7 @@ function Material({ product }) {
   const [busy, setBusy] = useState(false);
   const btn = useRef(null);
   const variant = product.variants.find((v) => v.id === id);
-  const photos = [...new Set([pictureOf(variant), ...(m.photos || []), ...(m.photos ? [] : product.images.slice(0, 4))].filter(Boolean))];
+  const photos = oncePerFile([pictureOf(variant), ...(m.photos || []), ...(m.photos ? [] : product.images.slice(0, 4))]);
 
   const choose = (v) => {
     setId(v.id);
@@ -384,7 +385,7 @@ function Accessory({ product }) {
   const variant = product.variants.find((v) => v.id === picked) || forMine || product.variants.find((v) => v.available) || product.variants[0];
   // every picture the store has for this product (window.__OS26__.product.images), as the live page shows them
   const pics = own().handle === product.handle && own().images?.length ? own().images : product.images;
-  const photos = [...new Set([variant.title ? pictureOf(variant) : null, ...pics].filter(Boolean))];
+  const photos = oncePerFile([variant.title ? pictureOf(variant) : null, ...pics]);
   const other = !!forMine && !suits.includes(variant); // made for this machine, but in another version than the one shown
   const fit = other ? "no" : fitOf(product.handle, machine);
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];

@@ -180,6 +180,7 @@
     halt(); vel = 0; drag = null;
     box.hidden = true; gallery.classList.remove("os26-spinning"); press(false);
     if (back) from.focus({ preventScroll: true });
+    if (!calm) row?.querySelector(":scope > .product-thumbnail-video-wrapper video")?.play().catch(() => {}); // the capsule's small video goes on: open() stopped it
   }
   press(false);
   for (const b of ways) b.addEventListener("click", open);
