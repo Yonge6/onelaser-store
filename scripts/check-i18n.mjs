@@ -65,6 +65,8 @@ for (const p of Array.isArray(beds) ? beds : beds.products) { const a = p.specs?
     for (const [k, v] of [...(a.specs || []), ...Object.values(a.version || {}).flat()]) { keys.add(k); if (worded(v)) keys.add(v); }
   }
   Object.values(sup.FILTRA_FOR).flat().forEach((k) => keys.add(k));
+  sup.SISTERS.flat().forEach(([h, n]) => { if (sup.MATERIALS[h]) keys.add(n); });
+  for (const p of Array.isArray(beds) ? beds : beds.products) if (p.kind !== "machine" && p.optionName) keys.add(p.optionName); // "Laser Machine" over the versions stayed English (12-21)
 }
 // "Compare models" (src/data/compare.js): the row and group names, and every spec value made of words (SPEC_WORDS).
 // A value with an ordinary lowercase word that is not in SPEC_WORDS would show in English on every page: refuse it.

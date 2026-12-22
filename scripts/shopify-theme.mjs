@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
+import { SISTERS } from "../src/data/supplies.js";
 
 const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
@@ -148,6 +149,16 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   <p class="ih-card-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><span class="ih-card-break" aria-hidden="true"></span><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{% endif %}</p>
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}
+`);
+/* The row of sister products on the material and accessory pages, before the page script starts (src/pages/Supply.jsx, Sisters). */
+writeFileSync("shopify-theme/snippets/os26-supply-sisters.liquid", `{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from SISTERS in src/data/supplies.js. Do not edit by hand.
+  @param {string} handle
+{% enddoc %}
+{%- case handle -%}
+${SISTERS.map((row) => `  {%- when ${row.map(([h]) => `'${h}'`).join(" or ")} -%}
+    <nav class="su-sisters"><div><p>${row.map(([h, n]) => `<a href="/products/${h}"{% if handle == '${h}' %} class="on"{% endif %}>${n}</a>`).join("")}</p></div></nav>`).join("\n")}
+{%- endcase -%}
 `);
 /* Wording of the design preview that must not reach the store: demo notices, the written-quote form that the store does not
    have, and return promises the Refund Policy does not make. Checked in what the build produced (drawn pages and page script). */

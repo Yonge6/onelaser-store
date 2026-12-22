@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const BOXES = ["tdlg", "tp-dialog", "ic-ask", "ic-offer", "qx", "lead-box"]; // cards over the page
 const WHOLE = ["cd", "cm-sheet", "addbtn-sheet", "ai-panel", "is-modal", "lead"]; // side panel, whole page, chat, video, a card's veil
-const CLOSES = ["tdlg-x", "tp-close", "cm-sheet-x", "ff-x", "ic-terms-x", "qx-x", "cd-x", "addbtn-close", "lead-x"];
+const CLOSES = ["tdlg-x", "tp-close", "cm-sheet-x", "ff-x", "ic-terms-x", "qx-x", "cd-x", "addbtn-close", "lead-x", "lb-x"];
 const BARS = ["promo-bar-close", "icon-btn", "icon-btn only-mobile", "ai-icon"]; // the promo bar, the header's menus, the chat: no popups
 const fails = [];
 const css = readFileSync("src/styles.css", "utf8"), pdp = readFileSync("src/shopify/pdp.css", "utf8");

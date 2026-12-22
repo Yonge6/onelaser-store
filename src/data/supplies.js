@@ -104,6 +104,16 @@ export const ROTARIES = {
   "piburn-omni-for-onelaser": { name: "PiBurn OMNI 2", line: "A roller and a chuck in one, with two motors.", holds: "Roller and chuck", best: "Switching between small and large pieces" },
   "piburn-galvo-grip-a-chuck-rotary-for-onelaser": { name: "PiBurn Galvo Grip", line: "A tilting chuck for fiber and UV galvo lasers.", holds: "Tilting chuck", best: "Fiber and UV lasers only" },
 };
+/* Products of one kind, in the row under the menu on their pages (src/pages/Supply.jsx) and before the script starts
+   (snippets/os26-supply-sisters.liquid, written by scripts/shopify-theme.mjs): [handle, short name]. */
+const FILTRABOX = [["micro", "Micro"], ["compact-x", "Compact X"], ["expand-x-2", "Expand X-2"], ["expand-x-3", "Expand X-3"]];
+export const SISTERS = [
+  ...["acrylic", "leatherette"].map((g) => Object.keys(MATERIALS).filter((h) => MATERIALS[h].group === g).map((h) => [h, MATERIALS[h].short])),
+  Object.entries(ROTARIES).map(([h, r]) => [h, r.name]),
+  FILTRABOX.map(([h, n]) => [`filtrabox-${h}`, `FiltraBox ${n}`]),
+  FILTRABOX.map(([h, n]) => [`${h}-filtrabox-replacement-filters`, n]),
+];
+export const sisters = (handle) => SISTERS.find((row) => row.some(([h]) => h === handle)) || [];
 /* Accessories the store's shipping calculator sends free (checked one by one, this one 2026-12-12). */
 export const SHIPS_FREE = ["multi-function-rotary-axis-57-motor"];
 /* What the rotary axis page says about its four ways of holding a piece, and its parts. */

@@ -957,3 +957,8 @@ body:has(.os26-pdp) #MainContent .faq-container { max-width: 1280px !important; 
   .os26-total-more, .os26-pdp .ol-options__finance-link { position: relative; }
   :is(.os26-total-more, .os26-pdp .ol-options__finance-link)::after { content: ""; position: absolute; inset: -11px -6px; }
 }
+
+/* ---------- gift cards (theme-patches/main-product.liquid, os26-gift): the same buy box; their review box is empty, so it is not shown ---------- */
+.os26-gift .product__info-container > div:has(> product-form) { padding-top: 4px; }
+.os26-gift .product__info-container > .product__description { order: 16; margin-top: 24px; } .os26-gift .product__description p { margin: 0 0 12px; font-size: 14px; line-height: 20px; color: var(--pdp-soft); }
+body:has(.os26-gift) .shopify-section:has(.jdgm-rev-widg[data-number-of-reviews="0"]) { display: none; }

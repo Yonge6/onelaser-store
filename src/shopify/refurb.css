@@ -28,7 +28,7 @@
 /* what applies to every one of them, said once above the buttons */
 .rf-terms { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 0 0 24px; padding: 14px 20px; border-radius: var(--radius); background: var(--page); }
 .rf-terms li:first-child { font-weight: 600; }
-.rf-buy .rf-terms { display: grid; gap: 4px; margin: 24px 0 16px; padding: 16px; }
+.rf-buy .rf-terms { display: grid; gap: 4px; margin: 16px 0 20px; padding: 15px 16px; border: 1px solid #e3e7ed; border-radius: 10px; background: #f8f9fd; font-size: 14px; line-height: 20px; }
 
 .rf-none { padding: 48px 24px; border-radius: var(--radius); background: var(--tile); text-align: center; }
 .rf-none h2 { font-size: 24px; line-height: 32px; font-weight: 700; }
@@ -40,23 +40,23 @@
 .rf a[href^="tel:"] { white-space: nowrap; }
 
 /* one machine */
-.rf-item { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: start; margin-top: 24px; }
+.rf-item { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 520fr); gap: clamp(32px, 8.3vw, 120px); align-items: start; margin-top: 24px; } /* the buy area as on the machine pages (scripts/check-buy-pages.mjs) */
 .rf-photos { display: grid; gap: 16px; }
-.rf-photos figure { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--tile); }
+.rf-photos figure { position: relative; margin: 0; border-radius: 24px; overflow: hidden; background: var(--tile); }
 .rf-photos img { width: 100%; height: auto; max-height: 640px; object-fit: contain; }
 .rf-photos figcaption { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; border-radius: 4px; background: #1a1a1a; color: #fff; font-size: 12px; line-height: 16px; }
 .rf-buy { position: sticky; top: 88px; }
-.rf-buy h1 { margin: 0 0 8px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em; color: var(--title); }
-.rf-buy .rf-price { margin-top: 24px; font-size: 32px; line-height: 40px; font-weight: 700; color: var(--title); }
-.rf-new { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.rf-buy .rf-now { height: 56px; }
+.rf-buy h1 { margin: 0 0 8px; font-size: 32px; line-height: 36px; font-weight: 700; letter-spacing: -.02em; color: #111; }
+.rf-buy .rf-price { margin-top: 20px; padding: 20px 0; border-top: 1px solid #e5e6ea; border-bottom: 1px solid #e5e6ea; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; color: var(--brand); }
+.rf-new { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.rf-buy .rf-now { height: 54px; font-weight: 600; } .rf-buy .rf-now:not(:disabled) { background: linear-gradient(90deg, #f0431c, #d92405); }
 .rf-wait { margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
 .rf-note { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .rf-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
 .rf-facts section > :not(h2) { margin-top: 12px; }
 .rf-facts ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
 
-@media (max-width: 1100px) { .rf-item { grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; } .rf-row { grid-template-columns: 144px minmax(0, 1fr) auto 176px; gap: 20px; } }
+@media (max-width: 1100px) { .rf-row { grid-template-columns: 144px minmax(0, 1fr) auto 176px; gap: 20px; } }
 @media (max-width: 860px) {
   .rf { padding-top: 20px; padding-bottom: 48px; }
   .rf-head { margin: 0 0 16px; } .rf-head h1 { font-size: 32px; line-height: 40px; } .rf-head p { margin-top: 4px; font-size: 16px; line-height: 24px; }
@@ -69,6 +69,6 @@
   .rf-photos { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .rf-photos figure { flex: 0 0 100%; scroll-snap-align: start; } .rf-photos figure:not(:only-child) { flex-basis: 88%; }
   .rf-photos img { height: 100%; }
-  .rf-buy { position: static; } .rf-buy h1 { font-size: 24px; line-height: 32px; }
+  .rf-buy { position: static; } .rf-buy h1 { font-size: 24px; line-height: 30px; }
   .rf-facts { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 40px; padding-top: 32px; }
 }

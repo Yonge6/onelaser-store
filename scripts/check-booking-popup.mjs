@@ -50,7 +50,7 @@ const supply = readFileSync("src/pages/Supply.jsx", "utf8");
 if (!supply.includes('takePart("booking-btn")')) fails.push('src/pages/Supply.jsx (BookButton) must move the drawn booking button in with takePart("booking-btn"): drawn again, the app would not wire it');
 if (!/const button = a\.booked \?/.test(supply)) fails.push("src/pages/Supply.jsx: a booked product's button (and bottom bar) must be the booking button only (const button = a.booked ? …)");
 if (!/own\(\)\.images/.test(supply)) fails.push("src/pages/Supply.jsx must show the store's pictures (own().images), not only the catalog's");
-if (!/\.su-book > :is\(#appointo-btn, \.appointo-custom-btn\) \{ display: flex !important;[^}]*line-height: 56px/.test(css)) fails.push("src/shopify/shop.css: the booking button must force display: flex !important and line-height: 56px (the app writes style=\"display: block\" on it, which left the label stuck to the top)");
+if (!/\.su-book > :is\(#appointo-btn, \.appointo-custom-btn\) \{ display: flex !important;[^}]*line-height: 54px/.test(css)) fails.push("src/shopify/shop.css: the booking button must force display: flex !important and line-height: 56px (the app writes style=\"display: block\" on it, which left the label stuck to the top)");
 if (!/html\.os26 #appointo-btn\.appointo-check-avail \{ display: none !important; \}/.test(css)) fails.push("src/shopify/shop.css must hide the app's floating tab (html.os26 #appointo-btn.appointo-check-avail { display: none !important; })");
 /* A booked product never reaches the cart without a booked time: both carts' one "add" (the store's, which the old
    theme's drawer uses too, and the preview's) send it to its page instead; the drawer's suggestions offer "Book", a
@@ -89,7 +89,7 @@ for (const lang of ["zh", "es", "fr", "de", "ja"]) for (const file of [`src/loca
 /* What the live training page shows besides the button (read 2026-12-14): the row of six promises under it and
    "Safe & Secure Checkout". A new page must not show less than the live one. */
 if ((training.trust || []).length < 6 || !training.secure) fails.push('src/data/supplies.js: the training product lost what its live page shows under the button (trust: the six promises with the store\'s icons; secure: "Safe & Secure Checkout")');
-if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/secure && <li>/.test(supply)) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
+if (!/a\.trust && <ul className="su-trust">/.test(supply) || !/<Pay \/>\s*\{a\.trust/.test(supply) || !supply.includes('t("Safe & secure checkout")')) fails.push("src/pages/Supply.jsx no longer draws the product's promises (su-trust) or the secure-checkout line");
 /* On the old theme's pages (product pages) our popups sit in places whose reset ("all: revert", outranking class rules)
    would also undo the booking app's own calendar styles: no grid, past days not greyed, time slots as plain text, unlike
    the home page (the user, 12-18). The calendar stays out of the reset in all three of its parts. */

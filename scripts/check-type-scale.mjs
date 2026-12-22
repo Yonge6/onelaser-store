@@ -43,6 +43,8 @@ for (const f of walk("src").filter((f) => /\.jsx?$/.test(f))) readFileSync(f, "u
 /* A page's heading (h1, h2, .xx-h2 of 24 px and more) is 600, as on the home page (12-21: half the pages had 700).
    HEAVY: still 700 (old previews, the blog, the Help Center drafts, the machine pages' own style). Only ever fewer. */
 const HEAVY = new Set(JSON.parse(readFileSync("scripts/heading-debt.json", "utf8")));
+/* The one heading that is 700: the product's name where it is bought, 32/36, the same on every buy page (scripts/check-buy-pages.mjs). */
+const PRODUCT_NAME = ["src/shopify/pdp.css .os26-pdp .product__title h1", "src/styles.css .su .ip-col h1", "src/shopify/refurb.css .rf-buy h1"];
 const isHeading = (sel) => {
   const part = target(sel);
   if (part.includes("::")) return false;
@@ -58,7 +60,7 @@ for (const [text, n] of [
   ["h2 b, h2::before, .x:not(h2) { font-size: 32px; font-weight: 700; }", 0], ["h2 { font-size: 20px; font-weight: 700; }", 0],
 ]) if (heavy(text, "x").length !== n) fails.push(`scripts/check-type-scale.mjs: the heading check reads "${text}" wrong`);
 const now = new Set(Object.entries(css).flatMap(([f, text]) => heavy(text, f)));
-for (const h of now) if (!HEAVY.has(h)) fails.push(`${h}: a page's heading is weight 600, not 700`);
+for (const h of now) if (!HEAVY.has(h) && !PRODUCT_NAME.includes(h)) fails.push(`${h}: a page's heading is weight 600, not 700`);
 for (const h of HEAVY) if (!now.has(h)) fails.push(`"${h}" is not 700 any more: take it off scripts/heading-debt.json`);
 if (fails.length) { console.error(`Type scale (docs/ui-spec.md):\n  ${fails.slice(0, 40).join("\n  ")}${fails.length > 40 ? `\n  … ${fails.length - 40} more` : ""}`); process.exit(1); }
 console.log(`type scale: every text size is one of ${Object.keys(SIZES).length} steps`);
