@@ -483,10 +483,12 @@
             {%- if os26_soon != blank -%}
               {%- if block.type == 'buy_buttons' -%}
                 <div class="os26-soon" {{ block.shopify_attributes }}><button type="button" class="os26-soon-button" disabled>Coming soon</button></div>
+                {%- comment -%} the pre-order app and the add-ons app put their own buttons on the page, form or not {%- endcomment -%}
+                <style>[id^="spb__"], [class*="ewck-s-atc"], .sticky-cart-bar { display: none !important; }</style>
                 {% render 'product-mobile-actions' %}
               {%- endif -%}
-              {%- assign os26_sells = 'buy_buttons,sticky-add-cart,delivery_estimate,shipping_cost,quantity_selector,quantity_selector_err_qty,Installment-prompt,financing_price,inventory,countdown,checkout_list,group_buying,complementary' | split: ',' -%}
-              {%- if os26_sells contains block.type or block.type contains '/selleasy/' or block.type contains '/affirm' or block.settings.custom_liquid contains 'pro_footer__payment' or block.settings.custom_liquid contains 'Financing For As Low As' -%}{%- continue -%}{%- endif -%}
+              {%- assign os26_sells = '@app,buy_buttons,sticky-add-cart,delivery_estimate,shipping_cost,quantity_selector,quantity_selector_err_qty,Installment-prompt,financing_price,inventory,countdown,checkout_list,group_buying,complementary' | split: ',' -%}
+              {%- if os26_sells contains block.type or block.settings.custom_liquid contains 'pro_footer__payment' or block.settings.custom_liquid contains 'Financing For As Low As' -%}{%- continue -%}{%- endif -%}
             {%- endif -%}
             {%- case block.type -%}
               {%- when '@app' -%}
