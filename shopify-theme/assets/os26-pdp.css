@@ -18,7 +18,7 @@
 .os26-pdp .product__info-container > .os26-rf-note { order: 8; margin-top: 10px; }
 .os26-pdp .product__info-container > .ol-delivery,
 .os26-pdp .product__info-container > .ol-shipping-cost { order: 9; margin-top: 16px; }
-.os26-pdp .product__info-container > div:has(> product-form) { order: 11; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--pdp-line); }
+.os26-pdp .product__info-container > :is(div:has(> product-form), .os26-soon) { order: 11; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--pdp-line); }
 .os26-pdp .product__info-container > .ol-mobile-product-actions { order: 12; margin-top: 10px; }
 .os26-pdp .product__info-container > .os26-pdp-rows { order: 13; margin-top: 18px; }
 .os26-pdp .product__info-container > [id*="selleasy_lb_upsell"] { order: 10; margin-top: 16px; }
@@ -94,6 +94,8 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp .product-form__buttons .quantity__button:not(.disabled):hover { background: #f0f0f3; }
 .os26-pdp .product-form__buttons .quantity__button:not(.disabled):active { background: #e4e4e8; transform: scale(.9); }
 .os26-pdp .product-form__buttons .quantity__button.disabled { opacity: .35; cursor: default; }
+/* not for sale yet (COMING_SOON): one quiet button that says so, where Add to Cart would be */
+.os26-pdp .os26-soon-button { display: block; width: 100%; min-height: 54px; padding: 0 20px; border: 0; border-radius: 999px; background: #e8e8ed; color: #515154; font: 600 16px/24px Poppins, sans-serif; cursor: default; }
 .os26-pdp .product-form__submit.button--primary { width: 100% !important; max-width: none; min-height: 54px; margin: 0; border-radius: 999px !important; font-size: 16px !important; line-height: 24px !important; font-weight: 600; }
 .os26-pdp #spb__pre-order-button { min-height: 54px; border-radius: 999px !important; font-size: 16px !important; font-weight: 600; }
 /* "animation: none": a shop app makes Add to Cart jump to a bigger size every few seconds, over the quantity beside it */

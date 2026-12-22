@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
+import { COMING_SOON } from "../src/data/site.js";
 import { SISTERS } from "../src/data/supplies.js";
 import { ROW_GROUPS, SPEC_WORDS } from "../src/data/compare.js";
 import { REFURB_LIST_POINTS, REFURB_NOT, REFURB_MODELS, REFURB_POINTS, REFURB_WORDS } from "../src/data/refurb.js";
@@ -151,6 +152,15 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   <p class="ih-card-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s><span class="ih-card-break" aria-hidden="true"></span><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{% endif %}</p>
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}
+`);
+/* Machines not for sale yet (COMING_SOON in src/data/site.js), for the theme's own product page. */
+writeFileSync("shopify-theme/snippets/os26-soon.liquid", `{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from COMING_SOON in src/data/site.js. Do not edit by hand.
+  Prints "soon" for a machine that is shown but not for sale yet, nothing for every other product.
+  @param {product} p
+{% enddoc %}
+{%- assign os26_key = ',' | append: p.handle | append: ',' -%}
+{%- if p.handle != blank and ',${COMING_SOON.join(",")},' contains os26_key -%}soon{%- endif -%}
 `);
 /* The published figures of a refurbished machine's model (src/data/refurb.js). Values made of words carry data-t, which
    src/shopify/refurb.js puts into the visitor's language; figures read the same everywhere. */

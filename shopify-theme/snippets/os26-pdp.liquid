@@ -38,6 +38,8 @@
     </div>
   </template>
 </div>
+{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}
+{%- if os26_soon == blank -%}
 {%- assign v = product.selected_or_first_available_variant -%}
 <div class="os26-bar" data-name="{{ product.title | split: ' - ' | first | escape }}">
   <div class="os26-bar-in">
@@ -45,3 +47,4 @@
     <button type="button" class="os26-bar-buy">{{ 'products.product.add_to_cart' | t }}</button>
   </div>
 </div>
+{%- endif -%}

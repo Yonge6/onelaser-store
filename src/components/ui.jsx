@@ -5,6 +5,7 @@ import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { SHOP, cur, layer, lowestOption, officialUrl, ownPath, shopUrl } from "../shopify/shop.js";
 import { isBooked } from "../data/supplies.js";
+import { soon } from "../data/site.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
 const ShopLink = ({ to, href, children, ...rest }) => {
@@ -296,8 +297,8 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   );
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
-      <button type="button" className={`${className}${added ? " added" : ""}`} disabled={!product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
-        {isBooked(product.handle) ? <><Icon name="calendar" size={iconSize} />{t("Schedule Your Time")}</> : added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : busy ? <><i className="os26-ring" aria-hidden="true" />{t("Adding…")}</> : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
+      <button type="button" className={`${className}${added ? " added" : ""}`} disabled={soon(product.handle) || !product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
+        {soon(product.handle) ? t("Coming soon") : isBooked(product.handle) ? <><Icon name="calendar" size={iconSize} />{t("Schedule Your Time")}</> : added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : busy ? <><i className="os26-ring" aria-hidden="true" />{t("Adding…")}</> : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
       {open && !sheet && list}
       {sheet && createPortal(

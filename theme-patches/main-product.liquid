@@ -474,7 +474,20 @@
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
+          {%- comment -%} A machine that is not for sale yet (COMING_SOON in src/data/site.js): one button that says so, and
+            nothing that sells, ships or finances it {%- endcomment -%}
+          {%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}
+          {%- assign os26_soon = os26_soon | strip -%}
+
           {%- for block in section.blocks -%}
+            {%- if os26_soon != blank -%}
+              {%- if block.type == 'buy_buttons' -%}
+                <div class="os26-soon" {{ block.shopify_attributes }}><button type="button" class="os26-soon-button" disabled>Coming soon</button></div>
+                {% render 'product-mobile-actions' %}
+              {%- endif -%}
+              {%- assign os26_sells = 'buy_buttons,sticky-add-cart,delivery_estimate,shipping_cost,quantity_selector,quantity_selector_err_qty,Installment-prompt,financing_price,inventory,countdown,checkout_list,group_buying,complementary' | split: ',' -%}
+              {%- if os26_sells contains block.type or block.type contains '/selleasy/' or block.type contains '/affirm' or block.settings.custom_liquid contains 'pro_footer__payment' or block.settings.custom_liquid contains 'Financing For As Low As' -%}{%- continue -%}{%- endif -%}
+            {%- endif -%}
             {%- case block.type -%}
               {%- when '@app' -%}
                 {% render block %}
@@ -524,13 +537,13 @@
                     {%- endif -%}
                   </div>
                 {%- endif -%}
-                <div {{ block.shopify_attributes }}>
+                {%- if os26_soon == blank -%}<div {{ block.shopify_attributes }}>
                   {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                   {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
                     <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                     {{ form | payment_terms }}
                   {%- endform -%}
-                </div>
+                </div>{%- endif -%}
                 {% if product.metafields.custom.extra_desc != blank %}
                   <div class="ex_desc">
                     {{ product.metafields.custom.extra_desc }}
