@@ -36,6 +36,8 @@ else {
   p = await loud(); p.press(node()); is("something else pressed", p, false);
   p = await loud(); p.doc.hidden = true; p.doc.fire("visibilitychange"); is("another tab", p, false);
   p = await loud({ refuse: true }); await wait(); is("a browser that refuses sound", p, false);
+  p = page({ refuse: true }); p.press(p.b); await wait(); await wait(); is("refused at the very first press", p, false);
+  p = await loud(); p.v.fire("error"); is("a film that did not load", p, false);
   p = page({ button: false }); p.view(true); await wait(); if (p.v.paused || !p.v.muted) fails.push("a film without a sound button does not run silently");
 }
 const liquid = read("shopify-theme/sections/os26-pdp-highlights.liquid"), button = /\{%- if section\.settings\.film_sound %\}([^]*?)\{%- endif %\}/.exec(liquid)?.[1] || "";

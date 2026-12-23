@@ -280,6 +280,7 @@
     button.addEventListener("click", () => { if (!v.muted) return hush(); v.muted = false; play(); });
     doc.addEventListener("click", (e) => { if (!inside(e.target)) hush(); }, true);
     doc.addEventListener("visibilitychange", () => { if (doc.hidden) hush(); });
+    v.addEventListener("error", hush); // a film that did not load is not heard
     button.hidden = false;
     return hush;
   }
