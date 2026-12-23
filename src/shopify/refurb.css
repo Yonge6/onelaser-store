@@ -139,7 +139,7 @@
 @media (max-width: 860px) {
   .rf { padding-top: 20px; padding-bottom: 48px; }
   .rf-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 20px; } .rf-hero > div { padding: 24px 20px; }
-  .rf-hero > img { position: static; order: -1; width: 100%; height: 96px; -webkit-mask-image: linear-gradient(0deg, transparent, #000 40%); mask-image: linear-gradient(0deg, transparent, #000 40%); }
+  .rf-hero > img { position: static; order: -1; width: 100%; height: auto; aspect-ratio: 13 / 6; -webkit-mask-image: linear-gradient(0deg, transparent, #000 40%); mask-image: linear-gradient(0deg, transparent, #000 40%); }
   .rf-hero h1 { font-size: 32px; line-height: 40px; } .rf-hero p { margin-top: 4px; font-size: 16px; line-height: 24px; } .rf-hero .rf-terms { margin-top: 16px; }
   .rf-h2 { margin: 40px 0 16px; font-size: 24px; line-height: 32px; }
   .rf-row { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 14px; align-items: start; padding: 14px; } /* picture beside the name, the rest below */

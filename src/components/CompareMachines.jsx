@@ -19,7 +19,7 @@ import { figure, t, tf } from "../i18n.js";
 import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap } from "../lib.js";
 import { layer } from "../shopify/shop.js";
 import { cardVideo, COMPARE_EXTRA, COMPARE_LINES, COMPARE_NOT_BESIDE } from "../data/site.js";
-import { useCardClip } from "./cardClip.jsx";
+import { mayMove, useCardClip } from "./cardClip.jsx";
 import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
 import TalkBand from "./TalkBand.jsx";
 import { Icon, Link } from "./ui.jsx";
@@ -206,6 +206,34 @@ export function bandWords(show) {
   return show.every((m) => m.line === show[0].line) && !sizes.has(undefined) && sizes.size === show.length && one("Max engraving speed") && one("Max resolution") ? "size" : "any";
 }
 
+/* The bed, drawn to one scale inside the largest bed of the row. It grows out of its corner when it comes on screen, then
+   a laser point works over it once, and again for as long as the pointer is on the card (the user, 12-23: "可以给一点交互动效").
+   Less motion asked for: the plain drawing (styles.css, .cm-bed). */
+function Bed({ bed, big }) {
+  const box = useRef(null);
+  const [step, setStep] = useState(""); // "" drawn plainly, " wait" not seen yet, " on" seen
+  useEffect(() => {
+    if (!mayMove()) return undefined;
+    setStep(" wait");
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) { setStep(" on"); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+  const r = big.w * 0.035;
+  return (
+    <svg ref={box} className={`cm-bed${step}`} viewBox={`0 0 ${big.w} ${big.d}`} width="72" height={Math.round((72 * big.d) / big.w)} style={{ "--bw": `${bed.w - 2 * r}px`, "--bd": `${bed.d - 2 * r}px` }} aria-hidden="true">
+      <rect className="all" width={big.w} height={big.d} rx="40" />
+      <svg y={big.d - bed.d} width={bed.w} height={bed.d}>
+        <g className="grow">
+          <rect className="own" width={bed.w} height={bed.d} rx="40" />
+          <rect className="done" width={bed.w} height={bed.d} rx="40" />
+        </g>
+        <g className="down"><circle className="ray" cx={r} cy={r} r={r} /></g>
+      </svg>
+    </svg>
+  );
+}
+
 /* On a machine's page: the machine among its own line, so the visitor sees what sets them apart without opening anything
    (the user, 12-20: "需要优化，你看下怎么设计更好"; before: three small pictures and a button). Each card: the picture,
    the bed drawn to one scale inside the largest bed of the row, who it is for, the price. A tap on another machine opens
@@ -241,7 +269,7 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
               <span className="cm-entry-pic">{picture}</span>
               <span className="cm-entry-name"><b>{plain(m)}</b>{at && <em>{t("Now Viewing")}</em>}</span>
               <span className="cm-entry-bed">
-                {bed && <svg viewBox={`0 0 ${big.w} ${big.d}`} width="72" height={Math.round((72 * big.d) / big.w)} aria-hidden="true"><rect className="all" width={big.w} height={big.d} rx="40" /><rect className="own" y={big.d - bed.d} width={bed.w} height={bed.d} rx="40" /></svg>}
+                {bed && <Bed bed={bed} big={big} />}
                 <span><small>{t("Work area")}</small><b>{bed?.text || value(m.spec["Work area"])}</b></span>
               </span>
               {m.bestFor && <span className="cm-entry-for">{t(m.bestFor)}</span>}

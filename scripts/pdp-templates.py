@@ -609,14 +609,21 @@ def follow(data, plan, sample):
             raw = raw.replace(old, new)
         sections[key] = json.loads(raw)
     # words and icons copied along from another machine's page (VertiGo's materials: a tree for glass, "large-format projects")
+    # Only what is still the copied text (its sha1 stands in "was") or already ours is written; anything else is the team's edit
+    # and stops the run (gpt-review 12-23, blocked: the editor's changes were overwritten without a word).
     for key, fix in plan.get("reword", {}).items():
-        for name, value in fix.get("settings", {}).items():
-            sections[key]["settings"][name] = value
-        for tab, icon in fix.get("icons", {}).items():
+        def swap(settings, name, value, was):
+            now = settings.get(name) or ""
+            if now != value and hashlib.sha1(now.encode()).hexdigest()[:12] != was:
+                raise SystemExit("%s: %s of %s edited in the theme editor. Bring the edit into plan \"reword\" first." % (plan["name"], name, key))
+            settings[name] = value
+        for name, (was, value) in fix.get("settings", {}).items():
+            swap(sections[key]["settings"], name, value, was)
+        for tab, (was, icon) in fix.get("icons", {}).items():
             hit = [b["settings"] for b in sections[key]["blocks"].values() if b["settings"].get("tab_title") == tab]
             if len(hit) != 1:
                 raise SystemExit("%s: %s has no single tab \"%s\" for its icon" % (plan["name"], key, tab))
-            hit[0]["tab_icon"] = icon
+            swap(hit[0], "tab_icon", icon, was)
     # the questions of the old folding list, word for word, in the list the newer pages use
     if plan.get("faq_from") in sections:
         rows = [b["settings"] for b in (sections[plan["faq_from"]]["blocks"][k] for k in sections[plan["faq_from"]]["block_order"]) if not b.get("disabled")]

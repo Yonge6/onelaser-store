@@ -80,6 +80,10 @@ try {
     today[s] = JSON.stringify(own);
     draft("the sample machine ships in its own way", G2, oldG2, null, false, true, [s]); asToday("the sample machine ships in its own way"); today[s] = was;
   }
+  // words and icons put right in a block copied from another machine: the team's own ones stop the run (gpt-review 12-23, blocked)
+  const VG = "product.vertigo-new-202610126.json", MAT = "one_material_showcase_tabs_9DHTic";
+  draft("the team's own words over VertiGo's materials", VG, (d) => { d.sections[MAT].settings.description = "Ours."; }, /description of one_material_showcase_tabs_9DHTic edited/);
+  draft("the team's own icon in VertiGo's materials", VG, (d) => { Object.values(d.sections[MAT].blocks)[0].settings.tab_icon = "<svg></svg>"; }, /tab_icon of one_material_showcase_tabs_9DHTic edited/);
   const G1 = "product.xrf-model.json", REL = "related-products", rel = () => JSON.parse(readFileSync("theme-patches/before/xrf-related.section.json", "utf8"));
   draft("the first XRF's page before the bar", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); d.order.push(REL); });
   draft("the first XRF's page with \"You may also like\" in use", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); delete d.sections[REL].disabled; d.order.push(REL); }, /related-products or switched it on again/);

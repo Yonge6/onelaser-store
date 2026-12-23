@@ -10,6 +10,7 @@ const NO_MOTION = typeof window !== "undefined" && !!window.matchMedia?.("(prefe
    a passage of a longer video: it starts at "start", starts over at "end", and may run slower ("rate"). It is fetched once
    the page itself has loaded and the card is seen, and not at all for visitors who asked for less motion or less data:
    they, and phones that refuse to play, keep the still picture. */
+export const mayMove = () => !NO_MOTION && "IntersectionObserver" in window;
 const mayTurn = () => !NO_MOTION && "IntersectionObserver" in window && !navigator.connection?.saveData && !/(^|-)2g$/.test(navigator.connection?.effectiveType || "");
 export function useCardClip(clip) {
   const card = useRef(null);

@@ -1851,7 +1851,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .cm-entry-pic { position: relative; container-type: size; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 168px; }
 /* the turning machine: in every clip (3:4) it fills the width and the middle 47% of the height, so the clip is laid over the box at twice its height and only white is cut */
 .cm-turn { display: contents; }
-.cm-turn .ih-card-clip { inset: 50% auto auto 50%; width: min(100cqw, 156cqh); height: auto; max-width: none; aspect-ratio: 3 / 4; object-fit: contain; object-position: 50% 50%; border-radius: 0; translate: -50% -50%; }
+.cm-turn .ih-card-clip { inset: 50% auto auto 50%; width: min(100cqw, 136cqh); height: auto; max-width: none; aspect-ratio: 3 / 4; object-fit: contain; object-position: 50% 50%; border-radius: 0; translate: -50% -50%; filter: brightness(1.02); /* the clip's white is 253: its edge showed as a faint box */ -webkit-mask: linear-gradient(transparent 23%, #000 27%, #000 74%, transparent 77.5%); mask: linear-gradient(transparent 23%, #000 27%, #000 74%, transparent 77.5%); }
 .cm-turn.clip-on .ih-card-clip { opacity: 1; } .cm-turn.clip-on > img { opacity: 0; }
 .cm-entry-pic img.framed { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; height: auto; }
 .cm-entry-pic img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
@@ -1863,6 +1863,24 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .cm-entry-bed svg { flex: none; overflow: visible; }
 .cm-entry-bed .all { fill: #e8f6fe; stroke: #38bdf8; stroke-width: 1; vector-effect: non-scaling-stroke; } /* a solid blue line (the user, 12-21) */
 .cm-entry-bed .own { fill: #38bdf8; }
+.cm-bed .done { fill: #0a70aa; opacity: .55; transform: scaleY(0); } .cm-bed .ray { fill: #fff; opacity: 0; }
+.cm-bed.wait .grow { transform: scale(0); } .cm-bed .grow { transform-box: fill-box; transform-origin: 0 100%; } .cm-bed .done { transform-box: fill-box; transform-origin: 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cm-bed.on .grow { animation: cm-bed-grow .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .cm-bed.on .done { animation: cm-bed-done 2.4s linear .7s 1; } .cm-bed.on .down { animation: cm-bed-down 2.4s linear .7s 1; }
+  .cm-bed.on .ray { animation: cm-bed-ray .3s ease-in-out .7s 8 alternate, cm-bed-lit 2.4s linear .7s 1; }
+  .cm-entry-m:is(:hover, :focus-visible) .cm-bed.on .done { animation: cm-bed-done-again 2.4s linear infinite; } .cm-entry-m:is(:hover, :focus-visible) .cm-bed.on .down { animation: cm-bed-down-again 2.4s linear infinite; }
+  .cm-entry-m:is(:hover, :focus-visible) .cm-bed.on .ray { animation: cm-bed-ray-again .3s ease-in-out infinite alternate, cm-bed-lit-again 2.4s linear infinite; }
+}
+@keyframes cm-bed-grow { from { transform: scale(0); } }
+@keyframes cm-bed-done { 0% { transform: scaleY(0); opacity: .55; } 88% { transform: scaleY(1); opacity: .55; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes cm-bed-done-again { 0% { transform: scaleY(0); opacity: .55; } 88% { transform: scaleY(1); opacity: .55; } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes cm-bed-down { 88%, 100% { transform: translateY(var(--bd)); } }
+@keyframes cm-bed-down-again { 88%, 100% { transform: translateY(var(--bd)); } }
+@keyframes cm-bed-ray { to { transform: translateX(var(--bw)); } }
+@keyframes cm-bed-ray-again { to { transform: translateX(var(--bw)); } }
+@keyframes cm-bed-lit { 0%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes cm-bed-lit-again { 0%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
 .cm-entry-bed > span { display: grid; min-width: 0; }
 .cm-entry-bed small { font-size: 12px; line-height: 16px; color: #6e6e73; }
 .cm-entry-bed b { font-size: 16px; line-height: 24px; font-weight: 600; color: #262629; }
