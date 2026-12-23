@@ -260,7 +260,7 @@ GPT 审查两轮后还剩这 7 条，用户决定先放行。6 条助手的问�
 - `/pages/user-manual`：没有 Cobra 的说明书。帮助中心有网页版（`/blogs/knowledge/onelaser-cobra-user-manual`），先链过去，或等 PDF。
 - Hydra Gen2 分类页的搜索标题里 "Hydrid System" 应为 "Hybrid System"（后台 SEO 字段）。
 - ~~XRF Gen2 页没有运费说明和发货时间两块。~~ 12-22 已补：运费 $399（结账实测），发货时间跟库存走。
-- XRF Gen2 上线前核对：后台 38W 库存是 1 台，页面因此写"24 小时内发货"；仓库若没有现货，先把库存改对。70W 库存 0，显示预订、30 个工作日内发货。
+- XRF Gen2 恢复销售时再核对（现在页面写敬请期待、不能下单，步骤见 `docs/launch-steps.md`）：后台 38W 库存是 1 台，页面因此写"24 小时内发货"；仓库若没有现货，先把库存改对。70W 库存 0，显示预订、30 个工作日内发货。
 - XRF Gen2 选 70W 时，主图是带增高底座的机器，但卖的是单机：后台给 70W 换一张单机图。
 - 初代 XRF 页顶部也有 XRF Gen2 / XRF Gen1 / XT 切换条了（用户 12-22 要求）。它会把顾客带到 XRF Gen2 页，XT 页同样有这三格，首页"台式"分类也有它的卡片（用户 12-22）。Gen2 页不公开列出也能从这些入口打开，写着 Coming soon；要不要拿掉、一共有哪几处，见 launch-steps.md 的 XRF Gen2 一段。
 - 博客封面是同一套红黑模板，图里的小字在手机上看不清；由 Trung 决定要不要重做。
@@ -291,7 +291,7 @@ GPT 审查两轮后还剩这 7 条，用户决定先放行。6 条助手的问�
 - [ ] **机器页导航高亮：补滚回购买区、改窗口大小后的检查。**（2026-12-21 审查建议） `src/shopify/pdp.js`，草稿里手动试过来回滚动都对。
 - [ ] **分类名称和后台一致的检查。**（2026-12-21 审查建议） 后台给分类改名后，中文等语言的标题会变回英文，`LIST_TITLES`（`src/data/listPages.js`）要跟着改；检查要能读到店铺里的真实名称。
 - [ ] **清仓页有两个版本，上线时要选一个。**（2026-12-21） 正式网站现在用独立的 `sections/ol-clearance.liquid`（源文件在 `live-clearance/`，由"线上的版本修改-库存"维护），草稿用 `src/pages/Clearance.jsx`。上线前逐项对一遍机器、价格、库存和 XT 免运费的写法，并确认草稿上线后显示的是哪一版。草稿里的 `sections/ol-clearance.liquid`、`templates/collection.ol-clearance-test.json` 是对方的测试文件，上线前请对方清掉。
-- [ ] **上线时把旧主题的几个改动一起带上。**（2026-12-22） 所有购买页统一样式靠 `theme-patches/` 里的 `main-product.liquid`、`product-media-gallery.liquid`（购买页图片区的 360° 和视频，配合 `snippets/os26-gallery-video.liquid`）、`price.liquid`、`cart-drawer.liquid`、`main-cart-items.liquid`、`cart-notification-product.liquid`、`main-order.liquid`，上线后逐页看一遍礼品卡、代金券、免费咨询页。
+- [ ] **上线时把旧主题的几个改动一起带上。**（2026-12-22） 所有购买页统一样式靠 `theme-patches/` 里的 `main-product.liquid`、`product-media-gallery.liquid`（购买页图片区的 360° 和视频，配合 `snippets/os26-gallery-video.liquid`）、`price.liquid`、`cart-drawer.liquid`、`main-cart-items.liquid`、`cart-notification-product.liquid`、`main-order.liquid`、`product-list-nav.liquid`（同类产品切换条的短名称），上线后逐页看一遍礼品卡、代金券、免费咨询页。
 - [ ] **同类产品切换条：脚本加载前也要去掉没上架的产品。**（2026-12-21 审查建议） `scripts/shopify-theme.mjs`（`os26-supply-sisters`），现在七款都在售，没有问题。
 - [ ] **混选颜色全部取消后，底栏显示的是单包价。**（2026-12-21 审查建议，已改成合计 $0）上线前看一眼是否更清楚，`src/pages/Supply.jsx`。
 - [ ] **RF 充气代金券标价 $0，谁都能直接加购。** 正式店原来就这样，没买 Hydra 的人也能领，请团队确认。
