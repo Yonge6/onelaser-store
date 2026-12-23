@@ -567,6 +567,11 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
   .os26-hl-film-text { padding: 24px 8px 24px 32px; }
   .os26-hl-film ul { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 1200px) and (max-width: 1399px) { /* no higher than the film beside it, in every language */
+  .os26-hl-film-text { padding-top: 12px; padding-bottom: 12px; }
+  .os26-hl-film ul { margin-top: 12px; }
+  .os26-hl-film button { padding: 8px 0; }
+}
 
 /* an option with one choice is no choice: not shown (XRF Gen2 "Bundle": the machine alone; the Hydra's page has no such row) */
 .os26-pdp variant-selects fieldset:has(.options__list > div:only-child) { display: none; }
