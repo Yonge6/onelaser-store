@@ -543,7 +543,7 @@ function Credibility() {
           <div className="icv-main">
             <div className="icv-player">
               {playing ? embed(id, title) : (
-                <button type="button" onClick={() => setPlaying(true)} aria-label={`${t("Play video")}: ${t(title)}`}>
+                <button type="button" data-peek={id} data-peek-start={CLIP_START[id]} onClick={() => setPlaying(true)} aria-label={`${t("Play video")}: ${t(title)}`}>
                   <img src={cur === 0 ? img(homeStandard.image, 1400) : thumb(id)} onError={(e) => thumbFallback(e, id)} alt="" loading="lazy" />
                   <span className="icv-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span>
                 </button>
@@ -555,8 +555,8 @@ function Credibility() {
           <ol className={`icv-list${nav.axis && !nav.end ? " more" : ""}`} ref={list}>
             {CLIPS.map(([cid, ctag, ctitle], n) => (
               <li key={cid}>
-                <button type="button" className={n === cur ? "on" : ""} aria-current={n === cur ? "true" : undefined} onClick={() => pick(n)}>
-                  <span className="icv-thumb"><img src={thumb(cid)} srcSet={thumbSet(cid)} sizes="150px" onError={(e) => thumbFallback(e, cid)} alt="" loading="lazy" />{n === cur && playing ? <em>{t("Playing")}</em> : <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></i>}</span>
+                <button type="button" className={n === cur ? "on" : ""} aria-current={n === cur ? "true" : undefined} data-peek={n === cur && playing ? undefined : cid} data-peek-start={CLIP_START[cid]} onClick={() => pick(n)}>
+                  <span className="icv-thumb" data-peek-in=""><img src={thumb(cid)} srcSet={thumbSet(cid)} sizes="150px" onError={(e) => thumbFallback(e, cid)} alt="" loading="lazy" />{n === cur && playing ? <em>{t("Playing")}</em> : <i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></i>}</span>
                   <span className="icv-text"><small>{t(ctag)}</small><b>{t(ctitle)}</b></span>
                 </button>
               </li>
@@ -608,7 +608,7 @@ function OwnerReel() {
       <ul className="ih-scroller iown-row" ref={row}>
         {ownerVideos.map((v) => (
           <li key={v.id}>
-            <button type="button" className="iown-card" onClick={() => setVideo(v)} aria-label={`${t("Play video")}: ${t(v.who)}, ${t(v.what)}`}>
+            <button type="button" className="iown-card" data-peek={v.id} data-peek-start={v.start} data-peek-x={v.pos} onClick={() => setVideo(v)} aria-label={`${t("Play video")}: ${t(v.who)}, ${t(v.what)}`}>
               <img src={`https://i.ytimg.com/vi/${v.id}/${v.frame}.jpg`} onError={(e) => thumbFallback(e, v.id)} alt="" loading="lazy" style={{ objectPosition: `${v.pos} 0` }} />
               <span className="iown-tag">{t(v.machine)}</span>
               <span className="iown-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg></span>

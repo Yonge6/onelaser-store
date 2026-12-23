@@ -99,7 +99,7 @@ for (const f of ["src/shopify/cart.js", "src/shopify/pdp.js"]) if (/selling_plan
 }
 is("a date still to come", planWords('{"displayCondition":"x","deliveryDate":"2099-03-03T20:00:00Z"}'), "Ships by Mar 3, 2099");
 is("a date gone by", planWords('{"displayCondition":"x","deliveryDate":"2020-03-03T20:00:00Z"}'), "Yes");
-if (!/settleNotes\(cart\)/.test(readFileSync("src/shopify/costs.js", "utf8")) || !/settleNotes\(c\)/.test(readFileSync("src/components/CartDrawer.jsx", "utf8")) || !/settleNotes\(cart\)/.test(cart)) fails.push("the notes must be settled when a page loads (cart.js) and after every change of the cart (costs.js, CartDrawer.jsx)");
+if (!/settleNotes\(cart\)/.test(readFileSync("src/shopify/costs.js", "utf8")) || !/settleNotes\(cart\)/.test(cart)) fails.push("the notes must be settled when a page loads (cart.js) and after every change of the cart (costs.js)");
 if (!/inventory_policy == 'continue'[^]*render 'os26-preorder-plan'[^]*os26_note \| json \}\},\{\{ v\.inventory_quantity/.test(data)) fails.push("os26-product-data.liquid must give the ship words (message or date) and how many are left");
 // the guard of the machine pages and the campaign page, run as it is
 {

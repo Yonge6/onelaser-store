@@ -288,7 +288,7 @@ export function Header({ path }) {
         <div className="drawer-scrim" onClick={() => setMobile(false)}>
           {/* Mobile menu after thunderlaserusa.com: accordion sections; Machines lists every series as a row with thumbnail,
               one-line description and starting price, then a full-width compare button. */}
-          <aside className="drawer" onClick={(e) => e.stopPropagation()} aria-label={t("Menu")}>
+          <aside className="nav-drawer" onClick={(e) => e.stopPropagation()} aria-label={t("Menu")}>
             <div className="drawer-head">
               <Link to="/" className="brand"><img src={asset("onelaser-logo-transparent.svg")} alt="OneLaser" /></Link>
               <button type="button" className="icon-btn" aria-label={t("Close")} onClick={() => setMobile(false)}><Icon name="close" /></button>

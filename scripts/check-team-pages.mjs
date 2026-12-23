@@ -164,10 +164,6 @@ if (!STEPS.some((x) => x.id === "budget")) for (const f of ["src/pages/HelpChoos
 /* A button without an address goes to the page's form only where it is named (gpt-review 12-21): any other such link may
    belong to an app or a script of the team's */
 { const s = read("src/shopify/teampages.js"); if (!/const buttons = TO_FORM\[/.test(s) || !/if \(buttons\) main\.addEventListener\("click"/.test(s) || !/closest\?\.\(buttons\.join\(\)\)/.test(s)) fails.push("src/shopify/teampages.js: only the buttons listed in TO_FORM, on their page, may lead to the form"); }
-/* The open cart is read again on coming back to the tab: only the newest reading may unlock Checkout (gpt-review 12-21) */
-const drawerCode = read("src/components/CartDrawer.jsx"), on = drawerCode.slice(drawerCode.indexOf("const on = async"), drawerCode.indexOf('addEventListener("os26:cart-added"')), back = drawerCode.slice(drawerCode.indexOf("const back = async"), drawerCode.indexOf('addEventListener("visibilitychange"'));
-const inOrder = (code, ...parts) => { let p = -1; return parts.every((x) => (p = code.indexOf(x, p + 1)) >= 0); };
-if (!inOrder(on, "const mine = (turn.current += 1)", 'fetch("/cart.js"', "if (mine !== turn.current) { setOpen(true); return; }", "setReading(false)", "setCart(") || !inOrder(back, "const mine = (turn.current += 1)", "setReading(true)", 'fetch("/cart.js"', "if (mine !== turn.current) return;", "setCart(", "setReading(false)")) fails.push("src/components/CartDrawer.jsx: an outdated reading of the cart just stops (return); only the newest one, or a new add, sets reading to false");
 /* the pages' word list must not be empty: they would stay English */
 if (JSON.parse(read("src/locales/pages/team-pages/keys.json")).length < 500) fails.push("src/locales/pages/team-pages/keys.json is (nearly) empty: the team's pages would stay English in every language");
 if (fails.length) { console.error(`\n[team pages] ${fails.length} problem(s):\n  ${fails.slice(0, 30).join("\n  ")}\n(see the notes at the top of scripts/check-team-pages.mjs)`); process.exit(1); }

@@ -211,11 +211,11 @@ export function bandWords(show) {
    Less motion asked for: the plain drawing (styles.css, .cm-bed). */
 function Bed({ bed, big }) {
   const box = useRef(null);
-  const [step, setStep] = useState(""); // "" drawn plainly, " wait" not seen yet, " on" seen
+  const [step, setStep] = useState(""); // "" drawn plainly, " wait" not seen yet, " on" in view: over and over (the user, 12-23), " on rest" scrolled away
   useEffect(() => {
     if (!mayMove()) return undefined;
     setStep(" wait");
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.6)) { setStep(" on"); io.disconnect(); } }, { threshold: 0.6 });
+    const io = new IntersectionObserver((es) => { const e = es[es.length - 1], seen = e.isIntersecting && e.intersectionRatio >= 0.6; setStep((was) => (seen ? " on" : was === " wait" ? was : " on rest")); }, { threshold: 0.6 });
     io.observe(box.current);
     return () => io.disconnect();
   }, []);

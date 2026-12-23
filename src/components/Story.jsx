@@ -145,7 +145,7 @@ const PROMISE_ICONS = ["refresh", "shield", "headset"];
 /** Video thumbnail button. Defined outside Story so opening a video does not rebuild it, and focus can return to it on close. */
 function Play({ id, thumb, onPlay }) {
   return (
-    <button type="button" className="is-video" onClick={() => onPlay(id)} aria-label={t("Play video")}>
+    <button type="button" className="is-video" data-peek={id} onClick={() => onPlay(id)} aria-label={t("Play video")}>
       <img src={thumb ? img(thumb, 1400) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
       <span aria-hidden="true" />
     </button>

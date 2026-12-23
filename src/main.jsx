@@ -7,6 +7,7 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/800.css";
 import "@fontsource/poppins/900.css";
 import "./styles.css";
+import { hoverPlay } from "./hoverPlay.js";
 
 import { now, promo, saleOn } from "./data/site.js";
 
@@ -20,4 +21,5 @@ if (saleOn) {
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && check());
 }
 
+hoverPlay();
 createRoot(document.getElementById("root")).render(<App />);

@@ -20,15 +20,15 @@ const LIVE = [
   // printed by the old menu section (sections/header.liquid) on every page: search-engine data about the company and the site search
   '"@type": "Organization"', '"@type": "WebSite"',
 ];
-const OLD_THEME = "styles and scripts of the old theme's own menu, footer, sections and cart drawer, which os26 pages do not use";
+const OLD_THEME = "styles and scripts of the old theme's own menu, footer and sections, which os26 pages do not use";
 const DROPPED = {
-  "'onelaser-swiper-8.4.7.min.js'": OLD_THEME, "'onelaser-swiper-8.4.7.min.css'": OLD_THEME, "'constants.js'": OLD_THEME, "'pubsub.js'": OLD_THEME,
-  "'global.js'": OLD_THEME, "'details-disclosure.js'": OLD_THEME, "'details-modal.js'": OLD_THEME, "'search-form.js'": OLD_THEME, "'new_theme.js'": OLD_THEME,
+  "'onelaser-swiper-8.4.7.min.js'": OLD_THEME, "'onelaser-swiper-8.4.7.min.css'": OLD_THEME, 
+  "'details-disclosure.js'": OLD_THEME, "'details-modal.js'": OLD_THEME, "'search-form.js'": OLD_THEME, "'new_theme.js'": OLD_THEME,
   "'animations.js'": OLD_THEME, "'base.css'": OLD_THEME, "'new_theme.css'": OLD_THEME, "'component-cart-items.css'": OLD_THEME,
   "'component-cart-drawer.css'": OLD_THEME, "'component-cart.css'": OLD_THEME, "'component-totals.css'": OLD_THEME, "'component-price.css'": OLD_THEME,
   "'component-discounts.css'": OLD_THEME, "'component-localization-form.css'": OLD_THEME, "'localization-form.js'": OLD_THEME,
   "'component-predictive-search.css'": OLD_THEME, "'predictive-search.js'": OLD_THEME, "'onelaser-mobile.css'": OLD_THEME,
-  "'onelaser-responsive-content.css'": OLD_THEME, "'onelaser-responsive-content.js'": OLD_THEME, "render 'cart-drawer'": OLD_THEME, "'cart-drawer.js'": OLD_THEME,
+  "'onelaser-responsive-content.css'": OLD_THEME, "'onelaser-responsive-content.js'": OLD_THEME,
   "settings.color_schemes": OLD_THEME, "font_face": OLD_THEME,
   "sections 'header-group'": "replaced by the redesign's own menu (with the store's Christmas promo bar content)",
   "sections 'footer-group'": "replaced by the redesign's own footer (with the store's newsletter form)",
@@ -39,7 +39,10 @@ const DROPPED = {
 
 const seo = readFileSync("shopify-theme/snippets/os26-seo.liquid", "utf8"); // the company data, shared with the old pages' new menu
 const os26 = readFileSync("shopify-theme/layout/os26.liquid", "utf8");
-const layout = os26 + (os26.includes("{% render 'os26-seo' %}") ? seo : "");
+const drawer = readFileSync("shopify-theme/snippets/os26-cart-drawer.liquid", "utf8"); // the store's cart drawer, the same on every page (the user, 12-23)
+const layout = os26 + (os26.includes("{% render 'os26-seo' %}") ? seo : "") + (os26.includes("{% render 'os26-cart-drawer' %}") ? drawer : "");
+for (const css of ["quantity-popover.css", "component-card.css"]) if (!drawer.includes(`'${css}' | asset_url | stylesheet_tag -%}`)) { console.error(`snippets/os26-cart-drawer.liquid must leave out ${css}, which the theme's drawer brings along: it restyles the redesign's pages`); process.exit(1); }
+if (/className="drawer"|(^|[ ,}])\.drawer[ ,{]/m.test(readFileSync("src/components/Chrome.jsx", "utf8") + readFileSync("src/styles.css", "utf8"))) { console.error('the class "drawer" belongs to the store\'s cart drawer, whose styles hide it until it opens: name ours otherwise (nav-drawer)'); process.exit(1); }
 const missing = LIVE.filter((x) => !layout.includes(x) && !DROPPED[x]);
 const stale = Object.keys(DROPPED).filter((x) => layout.includes(x) || !LIVE.includes(x));
 if (missing.length || stale.length) {

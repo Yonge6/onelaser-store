@@ -54,7 +54,10 @@ function undo() {
 
 export function alignOldType() {
   if (typeof document === "undefined") return;
-  const all = () => align(document.body);
+  /* on the redesign's own pages only the store's cart drawer (snippets/os26-cart-drawer.liquid) */
+  const root = document.getElementById("os26-root") ? document.querySelector("cart-drawer") : document.body;
+  if (!root) return;
+  const all = () => align(root);
   all();
   let width = window.innerWidth;
   let timer = 0;
@@ -87,6 +90,6 @@ export function alignOldType() {
       const now = [...added]; added.clear();
       for (const n of now) if (n.isConnected) align(n);
     }, 80);
-  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }).observe(root, { childList: true, subtree: true, characterData: true });
 }
 export { SIZES };

@@ -61,6 +61,8 @@ cpSync("src/shopify/kb.css", join(out, "kb-help-center.css"));
 cpSync("src/shopify/pages.css", join(out, "os26-pages.css"));
 /* The store's cart page (/cart). */
 cpSync("src/shopify/cart.css", join(out, "os26-cart.css"));
+/* The store's cart drawer on the redesign's own pages (snippets/os26-cart-drawer.liquid). */
+cpSync("src/shopify/cart-drawer.css", join(out, "os26-cart-drawer.css"));
 /* Languages other than English: one file each, fetched when a visitor picks that language (src/shopify/lang.js). */
 for (const code of ["zh", "ja", "es", "fr", "de"]) {
   const dict = (await import(pathToFileURL(resolve(`src/locales/${code}.js`)).href)).default;

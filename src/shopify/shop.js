@@ -188,6 +188,8 @@ export const CREDIT_NOTE = " Subject to credit approval.";
 export const layer = () => (W && document.getElementById("os26-layer")) || document.body;
 /** True on a page of the old theme that carries only the new menu and footer (layout/theme.liquid + snippets/os26-chrome.liquid). */
 export const OLD_PAGE = () => !!W && !document.getElementById("os26-root") && !!document.getElementById("os26-layer");
+/** True where the cart is the store's own: the pages above, and the redesign's pages, which have the same cart drawer (snippets/os26-cart-drawer.liquid). */
+export const STORE_CART = () => OLD_PAGE() || (!!W && !!document.querySelector("cart-drawer"));
 
 /** Small message at the bottom of the screen (added to cart, cart errors), with an optional link: toast("Added", ["View cart", "/cart"]). */
 export function toast(text, link) {

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { OLD_PAGE, shopData, toast } from "./shop.js";
+import { OLD_PAGE, STORE_CART, shopData, toast } from "./shop.js";
 import { langReady, t, tf } from "../i18n.js";
 import { bridgeOldTheme, oldDrawerAnswers, refillDrawer } from "./oldtheme.js";
 import { dialogOpen } from "../dialogs.js";
@@ -155,8 +155,8 @@ const onCartPage = () => typeof location !== "undefined" && /(^|\/)cart\/?$/.tes
 /* "more": one of several options added together; only the last one is announced, so Check out is not offered while the rest are on their way. */
 const landed = (handle, variantId, qty, cart, more) => {
   if (more) return true;
-  /* On an old page the theme's cart drawer slides in instead (oldtheme.js); on the redesign's pages ours does (CartDrawer.jsx), unless a popup of ours is open. */
-  if (!oldDrawerAnswers() && !(window.__os26Drawer && !dialogOpen())) toast(t("Added to your cart."), [t("View cart"), "/cart"]);
+  /* The store's cart drawer slides in instead (oldtheme.js), unless a popup of ours is open. */
+  if (!oldDrawerAnswers()) toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 };
@@ -269,11 +269,11 @@ async function put(handle, variantId, qty, more) {
 const gone = (id) => { const k = String(id); return short.has(k) && !(lines && (lines.get(k) || 0) < short.get(k)); }; // no more of this option to add
 export { add as addToShopCart, looked as cartLookedAt, gone, onArrival }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why
-if (OLD_PAGE()) cartUx(add, { onArrival, refill: refillDrawer }); // says at once that an add or Check out is under way; before the next line, which presses another button
+if (STORE_CART()) cartUx(add, { onArrival, refill: refillDrawer }); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
-if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals
+if (STORE_CART()) cartCosts(); // shipping and tax under the theme's own totals
 bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too
-/* The pre-order notes of the cart this page was drawn with (preorder.js). Later changes: costs.js, CartDrawer.jsx. */
+/* The pre-order notes of the cart this page was drawn with (preorder.js). Later changes: costs.js. */
 if (shopData().cart?.planned || (shopData().cart?.lines || []).some(([id]) => stockOf(id))) {
   within(refresh(), LIMIT).then((cart) => cart && settleNotes(cart)).then((done) => {
     if (!done?.changed) return;

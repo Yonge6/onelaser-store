@@ -128,13 +128,14 @@ function Shipping({ free, lead, final, children }) {
 const Pay = () => <div className="su-pay"><p>{t("Safe & secure checkout")}</p>{own().pay?.length > 0 && <ul>{own().pay.map((svg) => <li key={svg} dangerouslySetInnerHTML={{ __html: svg }} />)}</ul>}</div>;
 
 /** Under the pictures: talk to us, one more thing worth a look, and what the store stands for. */
+/* second: one more button, only where it helps with this very product. Not "See all accessories": it leads away from what is
+   being read here, and the line above the title already goes there (the user, 12-23: "这里放这个不合适"). */
 function Promises({ second, final }) {
-  const [to, icon, text] = second;
   return (
     <div className="su-assure">
       <div className="su-assure-acts">
         <a {...popupLink("book", {}, "#/pages/sales-consultation")} className="main"><Icon name="phone" size={20} /><span>{t("Book a free call")}</span></a>
-        <Link to={to}><Icon name={icon} size={20} /><span>{t(text)}</span></Link>
+        {second && <Link to={second[0]}><Icon name={second[1]} size={20} /><span>{t(second[2])}</span></Link>}
       </div>
       <ul>{[
         final ? ["/policies/refund-policy", "refresh", "Final sale", "See the refund policy"] : ["/policies/refund-policy", "refresh", "30-Day Returns", "See terms and fees"],
@@ -428,7 +429,7 @@ function Accessory({ product }) {
       <section className="ip">
         <div className="su-side">
           <Stage photos={photos} first={variant.id} name={name} />
-          <Promises second={r ? ["/collections/rotary", "refresh", "See all rotaries"] : ["/collections/accessories", "layers", "See all accessories"]} final={a.final} />
+          <Promises final={a.final} />
         </div>
         <div className="ip-col">
           <p className="su-crumb"><Link to="/collections/accessories">{t("Accessories")}</Link>{r && <> / <Link to="/collections/rotary">{t("Rotary attachments")}</Link></>}</p>

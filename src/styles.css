@@ -148,7 +148,7 @@ ul { list-style: none; }
 .mega-inner a.search-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 4px; color: #0a70aa; } .mega-inner a.search-all:hover { text-decoration: underline; }
 .search-hits img { width: 56px; height: 56px; object-fit: contain; background: var(--tile); border-radius: 4px; }
 .drawer-scrim { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.45); } /* above the floating assistant button (.ai-pill, 60), which would cover the language row */
-.drawer { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; animation: drawer-in .25s ease; }
+.nav-drawer { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; animation: drawer-in .25s ease; }
 @keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } }
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px 0 20px; border-bottom: 1px solid #ececf0; }
 .drawer-head .brand img { height: 17px; }
@@ -1867,20 +1867,15 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .cm-bed.wait .grow { transform: scale(0); } .cm-bed .grow { transform-box: fill-box; transform-origin: 0 100%; } .cm-bed .done { transform-box: fill-box; transform-origin: 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .cm-bed.on .grow { animation: cm-bed-grow .7s cubic-bezier(.2, .7, .2, 1) both; }
-  .cm-bed.on .done { animation: cm-bed-done 2.4s linear .7s 1; } .cm-bed.on .down { animation: cm-bed-down 2.4s linear .7s 1; }
-  .cm-bed.on .ray { animation: cm-bed-ray .3s ease-in-out .7s 8 alternate, cm-bed-lit 2.4s linear .7s 1; }
-  .cm-entry-m:is(:hover, :focus-visible) .cm-bed.on .done { animation: cm-bed-done-again 2.4s linear infinite; } .cm-entry-m:is(:hover, :focus-visible) .cm-bed.on .down { animation: cm-bed-down-again 2.4s linear infinite; }
-  .cm-entry-m:is(:hover, :focus-visible) .cm-bed.on .ray { animation: cm-bed-ray-again .3s ease-in-out infinite alternate, cm-bed-lit-again 2.4s linear infinite; }
+  .cm-bed.on .done { animation: cm-bed-done 2.4s linear .7s infinite; } .cm-bed.on .down { animation: cm-bed-down 2.4s linear .7s infinite; }
+  .cm-bed.on .ray { animation: cm-bed-ray .3s ease-in-out .7s infinite alternate, cm-bed-lit 2.4s linear .7s infinite; }
+  .cm-bed.rest :is(.done, .down, .ray) { animation-play-state: paused; }
 }
 @keyframes cm-bed-grow { from { transform: scale(0); } }
 @keyframes cm-bed-done { 0% { transform: scaleY(0); opacity: .55; } 88% { transform: scaleY(1); opacity: .55; } 100% { transform: scaleY(1); opacity: 0; } }
-@keyframes cm-bed-done-again { 0% { transform: scaleY(0); opacity: .55; } 88% { transform: scaleY(1); opacity: .55; } 100% { transform: scaleY(1); opacity: 0; } }
 @keyframes cm-bed-down { 88%, 100% { transform: translateY(var(--bd)); } }
-@keyframes cm-bed-down-again { 88%, 100% { transform: translateY(var(--bd)); } }
 @keyframes cm-bed-ray { to { transform: translateX(var(--bw)); } }
-@keyframes cm-bed-ray-again { to { transform: translateX(var(--bw)); } }
 @keyframes cm-bed-lit { 0%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
-@keyframes cm-bed-lit-again { 0%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
 .cm-entry-bed > span { display: grid; min-width: 0; }
 .cm-entry-bed small { font-size: 12px; line-height: 16px; color: #6e6e73; }
 .cm-entry-bed b { font-size: 16px; line-height: 24px; font-weight: 600; color: #262629; }
@@ -5111,7 +5106,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .site-header-bar[data-fit="5"] .site-nav { display: none; }
   .site-header-bar[data-fit="5"] .only-mobile { display: inline-grid !important; }
   .site-header-bar[data-fit="5"] > .brand { margin-left: 8px; }
-  .drawer { inset: 0 auto 0 0; width: min(100%, 420px); } /* the menu button's drawer on a wide screen (step 5): a side panel, not the whole screen */
+  .nav-drawer { inset: 0 auto 0 0; width: min(100%, 420px); } /* the menu button's drawer on a wide screen (step 5): a side panel, not the whole screen */
 }
 .ff-monthly a { color: var(--accent-ink); font-weight: 600; }
 
@@ -5880,6 +5875,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* under the pictures: the machine pages' two buttons and promise cards (.os26-assure) */
 .su-assure { display: grid; gap: 12px; margin-top: 20px; }
 .su-assure-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.su-assure-acts a:only-child { grid-column: 1 / -1; }
 .su-assure-acts a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--su-ink); border-radius: 999px; background: #fff; font-size: 16px; line-height: 24px; font-weight: 600; text-align: center; color: var(--su-ink); transition: background-color .15s; }
 .su-assure-acts a:hover { background: #f5f5f7; } .su-assure-acts a.main { background: var(--su-ink); color: #fff; } .su-assure-acts a.main:hover { background: #2c2c30; }
 .su-assure ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -6008,7 +6004,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .su-bar { padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); } .su-bar > div { gap: 12px; } .su-bar p { flex: 1; } .su-bar b { font-size: 18px; line-height: 26px; } .su-bar p span { font-size: 12px; line-height: 16px; } .su .su-bar :is(.buy, .buy-now) { min-width: 0; padding: 0 24px; font-size: 16px; }
 }
 
-/* Cart drawer after "Add to Cart" on the redesign's pages (src/components/CartDrawer.jsx) */
+/* The demo cart of the preview site (src/components/CartDrawer.jsx); the store has its own drawer on every page */
 .cd-wrap { position: fixed; inset: 0; z-index: 1000; display: flex; justify-content: flex-end; background: rgba(0, 0, 0, 0.4); animation: cd-fade .2s ease; }
 .cd { display: flex; flex-direction: column; width: min(440px, 100%); height: 100dvh; background: #fff; box-shadow: -8px 0 32px rgba(0, 0, 0, 0.12); animation: cd-in .25s ease; }
 @keyframes cd-fade { from { opacity: 0; } } @keyframes cd-in { from { transform: translateX(40px); opacity: 0; } }
@@ -6023,9 +6019,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .cd-list small { display: block; margin-top: 2px; font-size: 12px; line-height: 18px; color: var(--muted); } .cd-list em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--title); }
 .cd-foot { padding: 20px 24px 24px; border-top: 1px solid #e4e4e7; }
 .cd-sum { display: flex; justify-content: space-between; font-size: 16px; line-height: 24px; color: var(--title); } .cd-sum b { font-weight: 700; }
-.cd-cost b.os26-free { color: #1a7f45; font-weight: 600; }
-.cd-cost { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--title); } .cd-cost small { margin-left: 6px; font-size: 12px; line-height: 16px; color: var(--muted); } .cd-cost b { font-weight: 500; }
-.cd-all { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e4e4e7; font-weight: 600; } .cd-all b { font-size: 20px; line-height: 24px; }
 .cd-tax { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .cd-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
 .cd .buy, .cd .buy-now { height: 52px; border-radius: 90px; font-size: 16px; font-weight: 700; } .cd .buy { background: #fff; color: #000; border: 1px solid #d4d4d8; } .cd .buy-now { background: linear-gradient(90deg, #ff5a36, var(--brand)); color: #fff; }
@@ -6038,7 +6031,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* an add or Check out under way (src/shopify/cartux.js, AddButton) */
 .os26-ring { flex: none; display: inline-block; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: os26-turn .7s linear infinite; }
 @keyframes os26-turn { to { transform: rotate(1turn); } }
-.cd-pre { color: #6e6e73; } .cd-pre b { display: inline; margin-right: 4px; font-size: 12px; font-weight: 600; color: #b3400e; }
 /* Check out: the same light and small hop as the buy buttons of the machine pages (pdp.css; the user, 12-21: "结算按钮也加光效和微动效").
    Both rest under the pointer, while it works, and for readers who asked their device for less motion. */
 @property --os26-sweep { syntax: "<percentage>"; inherits: false; initial-value: 140%; }

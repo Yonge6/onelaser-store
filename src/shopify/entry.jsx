@@ -34,12 +34,12 @@ import Catalog from "../pages/Catalog.jsx";
 import NotFound from "../pages/NotFound.jsx";
 import Search from "../pages/Search.jsx";
 import Assistant from "../components/Assistant.jsx";
-import CartDrawer from "../components/CartDrawer.jsx";
 import { liftOverAppBars } from "./dock.js";
 import { CompareEntry } from "../components/CompareMachines.jsx";
 import { homeReviews, reviewSeries } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
-import { OLD_PAGE, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
+import { hoverPlay } from "../hoverPlay.js";
+import { OLD_PAGE, STORE_CART, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { refurbPages } from "./refurb.js";
 import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
@@ -150,9 +150,7 @@ function start() {
   const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
   /* "/" tells the menu it floats over the new home page's banner. The old home page (old page, same address) gets the plain bar. */
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
-  /* The cart sliding in after "Add to Cart" (components/CartDrawer.jsx) on the redesign's pages; an old page keeps the theme's own drawer. */
-  const drawer = !OLD_PAGE() && !/^\/cart\b/.test(window.location.pathname);
-  mount("os26-header", () => <><Header path={path} /><Popup />{drawer && <CartDrawer />}</>);
+  mount("os26-header", () => <><Header path={path} /><Popup /></>); // the cart that slides in is the store's own on every page (snippets/cart-drawer.liquid)
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
   const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.page === "financing" ? () => <Finance /> : d.page === "payment" ? () => <Payment /> : d.page === "about" ? () => <About /> : d.page === "loan" ? () => <LoanForm /> : d.page === "contact" ? () => <Contact /> : d.page === "community" ? () => <Community /> : d.page === "stories" ? () => <Stories /> : d.page === "rewards" ? () => <Rewards /> : d.page === "partners" ? () => <Partners /> : d.page === "choose" ? () => <HelpChoose /> : d.page === "reviews" ? () => <Reviews /> : d.page === "catalog" ? () => <Catalog /> : d.page === "notfound" ? () => <NotFound /> : d.page === "search" ? () => <Search /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
   if (page) mount("os26-page", page);
@@ -190,8 +188,9 @@ function start() {
   liftOverAppBars(); // a store app's bar pinned to the bottom pushes our floating buttons up (src/shopify/dock.js)
   if (document.querySelector(".os26-pdp:not(.os26-plain)")) warmBooking(); // a machine page: its call popup opens with the calendar ready
   teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
-  if (OLD_PAGE()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
-  if (OLD_PAGE()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
+  if (STORE_CART()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
+  if (STORE_CART()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
+  hoverPlay(); // a video card plays while the mouse is over it (src/hoverPlay.js)
   keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }
 start(); // the page works at once, in English

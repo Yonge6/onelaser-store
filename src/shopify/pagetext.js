@@ -46,6 +46,9 @@ export const PAGES = {
   "/pages/product-pricing-delivery-changes": "team-pages",
 };
 
+/** Is this page in the visitor's language? The redesign's own pages always; a page of the old layout when it has a list. */
+export const spoken = () => !!document.getElementById("os26-root") || !!PAGES[oldPageKey()];
+
 /** This page's place in PAGES: a product's handle, "/cart" or "/pages/<handle>". */
 export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/(cart|pages\/[^/]+)\/?$/.exec(window.location.pathname) || [""])[0].replace(/\/$/, ""));
 
@@ -131,10 +134,12 @@ function sweep(root) {
   for (let n = walk.nextNode(); n; n = walk.nextNode()) (n.nodeType === 3 ? swapText(n) : swapAttrs(n));
 }
 
+/** The page's own words; on the redesign's pages, which speak for themselves, only the store's cart drawer, with the words of the cart page. */
 export function translateOldPage() {
   if (typeof document === "undefined") return;
-  const page = PAGES[oldPageKey()];
-  if (!page) return;
+  const ours = document.getElementById("os26-root");
+  const page = ours ? "cart" : PAGES[oldPageKey()], root = ours ? document.querySelector("cart-drawer") : document.body;
+  if (!page || !root) return;
   let pending = new Set();
   let frame = 0;
   const flush = () => { frame = 0; const list = pending; pending = new Set(); list.forEach((n) => n.isConnected && sweep(n)); };
@@ -144,11 +149,11 @@ export function translateOldPage() {
       else r.addedNodes.forEach((n) => pending.add(n));
     }
     if (pending.size && !frame) frame = requestAnimationFrame(flush);
-  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }).observe(root, { childList: true, subtree: true, characterData: true });
   const apply = () => {
     const code = getLang();
-    if (code === "en") { dict = null; sweep(document.body); return; }
-    loadPageDict(page, code).then((d) => { if (getLang() === code) { dict = d; sweep(document.body); } }, () => {});
+    if (code === "en") { dict = null; sweep(root); return; }
+    loadPageDict(page, code).then((d) => { if (getLang() === code) { dict = d; sweep(root); } }, () => {});
   };
   onLang(apply);
   apply();

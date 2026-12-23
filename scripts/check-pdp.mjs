@@ -54,7 +54,8 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   for (const sel of [".os26-hl-more", ".os26-card-more", ".os26-pdp-which", ".os26-proof-all"]) if (!read("src/shopify/pdp.css").split("\n").some((l) => l.startsWith(`${sel} {`) && /[ ;]color: var\(--pdp-link\)/.test(l))) fails.push(`src/shopify/pdp.css: ${sel} is a text link and must be blue (color: var(--pdp-link)), red is for price, promotions and the main button`);
   { // what is read on a machine's page: the spec table's lines and the FAQ's answers 18px (16px on a phone), the cards' sentences 16px (the user, 12-23: they were 12px and 14px)
     const css = read("src/shopify/pdp.css"), sizes = (sel) => [...css.matchAll(/^(.*)\{ font-size: (\d+)px !important/gm)].filter((m) => m[1].includes(sel)).map((m) => +m[2]);
-    for (const [sel, wide, phone] of [[".spec-row :is(.spec-label, .spec-value, .spec-value *)", 18, 16], [".faq-answer-content :is(p, li", 18, 16], [".feature-card-desc p", 16], [".os26-hl-text p", 16], [".cmp-table :is(th, td)", 18], [".detail-desc-text, .js-guidance, .block-footer", 16]]) {
+    if (sizes(".cmp-table :is(th, td)").some((x) => x > 16)) fails.push("src/shopify/pdp.css: the popups' two-column tables are 16px, like the text around them (the user, 12-23: 18px was too large)");
+    for (const [sel, wide, phone] of [[".spec-row :is(.spec-label, .spec-value, .spec-value *)", 18, 16], [".faq-answer-content :is(p, li", 18, 16], [".feature-card-desc p", 16], [".os26-hl-text p", 16], [".cmp-table :is(th, td)", 16], [".detail-desc-text, .js-guidance, .block-footer", 16]]) {
       const [w, p = w] = sizes(sel); if (!(w >= wide && p >= (phone || wide))) fails.push(`src/shopify/pdp.css: "${sel}" is text people read: at least ${wide}px${phone ? `, ${phone}px on a phone` : ""}`);
     }
   }

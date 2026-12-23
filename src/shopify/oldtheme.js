@@ -1,10 +1,10 @@
-/* Pages of the old theme that carry only the new menu and footer (layout/theme.liquid + snippets/os26-chrome.liquid).
-   The old theme keeps its own cart there (the drawer, the cart page, the product page's "Add to cart"); this file keeps
-   the old cart and the new menu telling the same story. Nothing here runs on the redesign's own pages. */
-import { OLD_PAGE } from "./shop.js";
+/* The store's own cart: the theme's drawer on every page (on the redesign's pages snippets/os26-cart-drawer.liquid puts it there),
+   the cart page, and the "Add to cart" of the pages that keep the old layout. This file keeps that cart and the new menu
+   telling the same story. */
+import { STORE_CART } from "./shop.js";
 import { dialogOpen } from "../dialogs.js";
 
-const drawer = () => (OLD_PAGE() ? document.querySelector("cart-drawer") : null);
+const drawer = () => (STORE_CART() ? document.querySelector("cart-drawer") : null);
 /* The old theme rewrites its cart icon after every change of the cart. On these pages that icon is a hidden stand-in
    with the same id (snippets/os26-chrome.liquid), which also opens the drawer when it is clicked (assets/cart-drawer.js). */
 const oldIcon = () => document.getElementById("cart-icon-bubble");
@@ -24,6 +24,7 @@ function fillQuietly(d, sections) {
     if (el && typeof sections[s.id] === "string") el.innerHTML = d.getSectionInnerHTML(sections[s.id], s.selector);
   }
   d.querySelector(".drawer__inner")?.classList.remove("is-empty");
+  d.classList.toggle("is-empty", !!d.querySelector(".drawer__inner-empty")); // emptied in another tab, or filled there
   d.querySelector("#CartDrawer-Overlay")?.addEventListener("click", () => d.close()); // the overlay was replaced with the contents
 }
 
@@ -38,7 +39,7 @@ export function openOldCart(e) {
 /** Keeps both sides up to date. "refresh" reads the store's cart again for the new menu's count. */
 /** refresh: re-read the cart; addToCart: cart.js's add (passed in, as cart.js loads this file). */
 export function bridgeOldTheme(refresh, addToCart) {
-  if (!OLD_PAGE()) return;
+  if (!STORE_CART()) return;
   // The old theme changed the cart (product page, drawer, cart page) → the count in the new menu.
   let timer = 0;
   const soon = () => { clearTimeout(timer); timer = setTimeout(refresh, 150); };
@@ -183,6 +184,19 @@ function drawerExtras(addToShopCart, fillNow) {
         }
       }
       else if (b.isConnected) b.removeAttribute("aria-busy");
+    } finally {
+      adding -= 1;
+      if (!adding) d.classList.remove("os26-adding");
+    }
+  });
+  /* The cart may have been changed in another tab: coming back to this one, the drawer is compared with the store's cart and
+     filled again when it is behind. Check out waits for that (gpt-review 12-21). */
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState !== "visible" || !d.querySelector("#CartDrawer")) return;
+    adding += 1;
+    d.classList.add("os26-adding");
+    try {
+      if ((await drawerMatchesCart(d)) === false && (!(await fillNow()) || (await drawerMatchesCart(d)) === false)) staleDrawer(d);
     } finally {
       adding -= 1;
       if (!adding) d.classList.remove("os26-adding");

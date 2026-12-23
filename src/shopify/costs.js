@@ -1,5 +1,5 @@
 /* Shipping and sales tax under the cart's total (the user, 12-20: "运费和税没有看见有展示"): on the store's cart page, in
-   the old theme's cart drawer (oldtheme.js loads this) and in the redesign's own drawer (components/CartDrawer.jsx).
+   the store's cart drawer, which every page has (oldtheme.js).
    - Shipping is the store's own answer for these items, never a figure kept here, asked with a cart made only for the
      question (Storefront API). NEVER ask with the buyer's cart (/cart/shipping_rates.json): the address asked about stays
      on that cart, and one the store does not ship to empties it and makes every later add "already sold out" (it
@@ -11,7 +11,7 @@
    The theme's own total stays as it is, a figure the drawer is checked against (oldtheme.js, drawerMatchesCart): it is
    shown as "Items total" and ours goes under it. Kept by scripts/check-cart-costs.mjs. */
 import { onLang, t, tf } from "../i18n.js";
-import { PAGES, oldPageKey } from "./pagetext.js";
+import { spoken } from "./pagetext.js";
 import { cur, shopData } from "./shop.js";
 import { settleNotes } from "./preorder.js";
 import { markPreorders } from "./cartux.js";
@@ -127,7 +127,7 @@ export function cartCosts() {
   const page = document.getElementById("main-cart-footer");
   if (!d && !page) return;
   // our words follow the page: a page without a word list stays English (pagetext.js), so these lines do too
-  const own = !!PAGES[oldPageKey()];
+  const own = spoken();
   const say = (s) => (own ? t(s) : s);
   const sayf = (s, v) => (own ? tf(s, v) : s.replace(/\{(\w+)\}/g, (_, k) => v[k]));
   const open = (foot) => !d || !d.contains(foot) || d.classList.contains("active"); // a closed drawer asks the store nothing

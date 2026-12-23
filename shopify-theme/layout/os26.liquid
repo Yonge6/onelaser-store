@@ -122,6 +122,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <body class="os26 tt_{{ template.suffix }}">
     <div style="display:none;width:1px;height:1px;" id="activity-switch">{{ settings.activity_switch }}</div>
+    {% render 'os26-cart-drawer' %}
     <div id="os26-root">
       {%- comment -%}
         "os26-header", "os26-footer" and "os26-page" (in our sections) are drawn ahead of time by the build and taken over

@@ -6,14 +6,14 @@
    - An empty cart leads somewhere: machines, accessories, materials.
    Kept by scripts/check-cart-ux.mjs. */
 import { t, tf } from "../i18n.js";
-import { PAGES, oldPageKey } from "./pagetext.js";
+import { spoken } from "./pagetext.js";
 import { NOTE, planWords } from "./preorder.js";
 import { COLLECTION_URL } from "./shop.js";
 import { drawTurn, swaps } from "./swap.js";
 
 const ADDS = '#spb__pre-order-button, product-form button[name="add"], .os26-bar-buy';
 const OUTS = 'button[name="checkout"], a[href="/checkout"]';
-const own = () => !!PAGES[oldPageKey()]; // a page without a word list stays English, our words on it too
+const own = spoken; // a page without a word list stays English, our words on it too
 const say = (s) => (own() ? t(s) : s);
 
 /** The button shows a turning ring and what is going on, over its own words (they are the theme's or an app's). */

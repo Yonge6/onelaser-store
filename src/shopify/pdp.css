@@ -998,7 +998,7 @@ body:has(.os26-pdp) .slide-video-tag { display: none !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.spec-row :is(.spec-label, .spec-value, .spec-value *), .faq-answer-content, .faq-answer-content :is(p, li, span, a, strong, b, em)) { font-size: 18px !important; line-height: 26px !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.spec-accordion-header .spec-group-title, .faq-question-text) { font-size: 20px !important; line-height: 28px !important; }
 /* the two-column tables in the popups (Pro or Hybrid, XRF against others) and the sentences around them */
-@media (min-width: 750px) { :is(body:has(.os26-pdp) #MainContent, .os26-sheet) .cmp-table :is(th, td) { font-size: 18px !important; line-height: 26px !important; } }
+@media (min-width: 750px) { :is(body:has(.os26-pdp) #MainContent, .os26-sheet) .cmp-table :is(th, td) { font-size: 16px !important; line-height: 24px !important; } } /* 18px was a little too large (the user, 12-23): the size of the other text in the popup */
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.detail-desc-text, .js-guidance, .block-footer) { font-size: 16px !important; line-height: 24px !important; }
 :is(body:has(.os26-pdp) #MainContent, .os26-sheet) :is(.feature-card-desc, .feature-card-desc p, .os26-hl-text p) { font-size: 16px !important; line-height: 24px !important; }
 @media (max-width: 749px) {

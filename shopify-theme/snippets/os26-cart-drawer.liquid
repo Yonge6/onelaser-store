@@ -1,0 +1,29 @@
+{% doc %}
+  The store's cart drawer on the redesign's own pages (layout/os26.liquid): the same one as on the machine pages, so the
+  cart looks and works alike everywhere. The drawer itself is the theme's (snippets/cart-drawer.liquid), run by the
+  theme's own scripts and by src/shopify/oldtheme.js. The theme's stylesheets are not loaded here, they would restyle the
+  page: assets/os26-cart-drawer.css holds what the drawer needs of them (scripts/cart-drawer-css.mjs in the
+  onelaser-store repository), and the two stylesheets the drawer brings along are left out.
+{% enddoc %}
+<style>cart-drawer.drawer{position:fixed;top:0;left:0;width:100vw;height:100%}</style>
+<link rel="stylesheet" href="{{ 'os26-cart-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<script>
+  window.cartStrings = {
+    error: {{ 'sections.cart.cart_error' | t | json }},
+    quantityError: {{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' | json }},
+  };
+  window.quickOrderListStrings = {
+    min_error: {{ 'sections.quick_order_list.min_error' | t: min: '[min]' | json }},
+    max_error: {{ 'sections.quick_order_list.max_error' | t: max: '[max]' | json }},
+    step_error: {{ 'sections.quick_order_list.step_error' | t: step: '[step]' | json }},
+  };
+</script>
+<script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+{%- assign os26_popover = 'quantity-popover.css' | asset_url | stylesheet_tag -%}
+{%- assign os26_card = 'component-card.css' | asset_url | stylesheet_tag -%}
+{%- capture os26_drawer -%}{%- render 'cart-drawer' -%}{%- endcapture -%}
+{{ os26_drawer | remove: os26_popover | remove: os26_card }}
+<a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>
+<script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
