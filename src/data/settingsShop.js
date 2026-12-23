@@ -14,22 +14,24 @@ export const SOLD = { Acrylic: "acrylic", Leatherette: "leatherette" };
 /* Cups, mugs and glasses turn on a rotary. */
 const ROUND = new Set(["Powder-Coated Tumblers", "Powdercoated Tumblers", "Ceramic", "Glass"]);
 
-/** The families of MACHINE_FITS (site.js) a picked machine and laser can be: a Hydra with a 70W RF is a Gen2 Pro, Hydra 7 with 38W or 80W a Gen1 (its Gen2 is 70W only), any other a Gen2 Hybrid or a Gen1. */
-export const familiesOf = (machineId, laserId) => (/^x/.test(machineId) ? ["x"] : machineId === "vertigo" ? ["vertigo"] : /^cobra/.test(machineId) ? ["cobra"] : laserId === "70w" ? ["hg2rf"] : machineId === "hydra-7" ? ["hg1"] : ["hg2hy", "hg1"]);
+/** The families of MACHINE_FITS (site.js) a picked machine and laser can be: a Hydra with a 70W RF is a Gen2 Pro, with the 80W tube a Hydra 7 Gen1, any other a Gen2 Hybrid or a Gen1. */
+export const familiesOf = (machineId, laserId) => (/^x/.test(machineId) ? ["x"] : machineId === "vertigo" ? ["vertigo"] : machineId === "cobra" ? ["cobra"] : laserId === "70w" ? ["hg2rf"] : laserId === "80w" ? ["hg1"] : ["hg2hy", "hg1"]);
 const goesOn = (handle, families) => families.every((f) => fits[handle]?.includes(f));
 /* Lasers a product is not rated for: the lens's page says "Recommended Power Rating: <150W". */
 const NOT_RATED = { [LENS]: ["150w"] };
 
 /* Spare glass tubes are made for one size of Hydra each: "C100 (For Hydra 9 Gen1/2 …)". Any other machine or laser gets none. */
-const TUBE = "co2-glass-laser-tube", TUBE_FOR = { "hydra-9 100w": "C100", "hydra-13 130w": "C130", "hydra-16 150w": "C150" };
+const TUBE = "co2-glass-laser-tube", TUBE_FOR = { "hydra 100w": "C100", "hydra 130w": "C130", "hydra 150w": "C150" };
 /* VertiGo turns round pieces: only the leatherettes, which wrap around a cup (as DRAWER_MATERIALS in site.js). */
 const sheetFits = (product, machineId) => machineId !== "vertigo" || product.category === "leatherette";
 
 /* A version that is less than the product's name and first picture say: how its card calls and shows it. */
 const PART_OF = { "Reflective Mirror (For Hydra & X Series)": { name: "Reflective Mirror", picture: /hand-held/ } }; // without the mounting bracket
 
-/** The FiltraBox for this machine, as FILTRA_FOR in supplies.js and the machine pages (src/shopify/pdp.js) say: desktop machines the Micro, Hydra 13 and 16 the Expand X-2, the rest the Compact X. */
-export const filterFor = (machineId) => (/^(x|vertigo)/.test(machineId) ? "filtrabox-micro" : Number(/^hydra-(\d+)/.exec(machineId)?.[1] || 0) > 9 ? "filtrabox-expand-x-2" : "filtrabox-compact-x");
+/** The FiltraBox for this machine, as FILTRA_FOR in supplies.js and the machine pages (src/shopify/pdp.js) say: desktop machines the Micro, Hydra 13 and 16 the Expand X-2, the rest the Compact X.
+    A Hydra's glass tube tells its size (130W and 150W: 13 and 16); an RF laser is in every size, so both are offered, each card with the sizes it is for. */
+export const filtersFor = (machineId, laserId) => (machineId !== "hydra" ? [[machineId === "cobra" ? "filtrabox-compact-x" : "filtrabox-micro"]]
+  : [["filtrabox-compact-x", "Hydra 7 / 9", ["80w", "100w"]], ["filtrabox-expand-x-2", "Hydra 13 / 16", ["130w", "150w"]]].filter(([, , glass]) => /^(38|70)w$/.test(laserId) || glass.includes(laserId)));
 
 /** The one gate for everything this page offers: the store's product with only the versions that go with this machine and
     are in stock (VERSION_FOR in supplies.js), its price that of those versions. option: the only version left, so the card shows,
@@ -76,12 +78,13 @@ export function jobShop(products, { machineId, laserId, material, rows = [] }) {
 
 /* The conveyor feeder is not here: it works only on the riser base, as the cart drawer minds too. */
 export function gearFor(products, machineId, laserId) {
-  const list = machineId === "vertigo" ? [filterFor(machineId), "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, filterFor(machineId), LENS,
+  const filters = filtersFor(machineId, laserId), note = Object.fromEntries(filters);
+  const list = machineId === "vertigo" ? [...filters.map(([h]) => h), "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"] : [ROTARY, OMNI, ...filters.map(([h]) => h), LENS,
     ...(laserId !== "38w" && laserId !== "70w" ? ["onelaser-industrial-chiller-for-hydra-laser-engraver"] : []),
     ...(machineId === "xrf" ? ["onelaser-x-series-riser-base"] : []),
     "lightburn-software-pro-license-key", "air-assist-for-laser-engraver-cutter", "mirror-mounting-bracket-replacement-kit",
   ];
-  return list.map((h) => goods(products, h, machineId, laserId)).filter(Boolean).slice(0, 8);
+  return list.map((h) => goods(products, h, machineId, laserId)).filter(Boolean).map((p) => (note[p.handle] ? { ...p, note: note[p.handle] } : p)).slice(0, 8);
 }
 
 /** The sheets the store sells for this machine. */

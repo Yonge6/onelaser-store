@@ -44,6 +44,9 @@ for (const a of page.TABS) for (const { name } of a.materials) for (const b of p
 }
 for (const { tab, id } of page.TABS) if (!page.MACHINES.some((m) => m.lasers.some((l) => l[0] === id))) fails.push(`laser power "${tab}" is on no machine of MACHINES (src/data/laserSettings.js): nobody can reach its table`);
 if (page.MACHINES.some((m) => m.id === "vertigo" && m.lasers.some((l) => page.TABS.some((x) => x.id === l[0])))) fails.push("VertiGo shows another machine's table (its top speed is 800 mm/s, the 38W table says 1000): give it a table of its own first");
+/* One choice per series: the numbers depend on the laser, not on the machine's size (the user, 12-22). */
+if (page.MACHINES.map((m) => m.name).join() !== "XRF,Cobra,Hydra,VertiGo") fails.push(`machines to pick from: ${page.MACHINES.map((m) => m.name)}. One per series, a size (Hydra 9, Cobra 10) is no choice of its own: name it on its laser in MACHINES (src/data/laserSettings.js)`);
+for (const m of page.MACHINES) for (const [id, , kind, model] of m.lasers) if (kind === "glass" && !model?.startsWith(`${m.name} `)) fails.push(`${m.name} ${id}: the button must name the machine this glass tube comes in`);
 for (const name of page.LEFT_OUT) if (!saved.tabs.some((x) => x.tab === name)) fails.push(`LEFT_OUT names "${name}", which the live page does not have`);
 saved.tabs = saved.tabs.filter((x) => !page.LEFT_OUT.includes(x.tab));
 for (const { tab, materials } of page.TABS) {
@@ -80,7 +83,7 @@ const expected = ([thick, job, speed, min, max, air, dpi]) => [
    version names the machine's series and the size in the table. The numbers of a store product always come from the store. */
 const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8"));
 let offers = 0;
-for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
+for (const m of page.MACHINES) for (const [laserId, , , model] of m.lasers) {
   const fam = page.familiesOf(m.id, laserId), series = m.id.startsWith("x") ? "X Series" : "Hydra Series";
   const wrong = (p) => p.kind === "accessory" && !fam.every((f) => page.fits[p.handle]?.includes(f));
   const where = `${m.name} ${laserId}`, gear = page.gearFor(products, m.id, laserId);
@@ -95,9 +98,11 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
     if (/^Reflective Mirror \(/.test(p.variants[0].title) && (/bracket/i.test(p.name) || p.images.some((u) => !/hand-held/.test(u)) || !/hand-held/.test(option?.image || ""))) fails.push(`${where}: the mirror without its bracket is shown as the kit`);
   };
   gear.forEach((p) => shown(p, p.option));
-  const size = Number(/hydra-(\d+)/.exec(m.id)?.[1] || 0), filters = gear.filter((p) => /^filtrabox-/.test(p.handle));
-  const right = !size ? (/^(xrf|vertigo)/.test(m.id) ? "filtrabox-micro" : "filtrabox-compact-x") : new RegExp(`Hydra[^;]*\\b${size}\\b[^;]*normal use`).test(page.FILTRA_FOR["filtrabox-compact-x"][1]) ? "filtrabox-compact-x" : "filtrabox-expand-x-2";
-  if (filters[0]?.handle !== right) fails.push(`${where}: offers ${filters[0]?.handle}, FILTRA_FOR in supplies.js says ${right}`);
+  /* The filter goes by the machine's size: a glass tube tells it, an RF laser is in every Hydra, so each size gets its own and the card says for which. */
+  const filters = gear.filter((p) => /^filtrabox-/.test(p.handle)).map((p) => `${p.handle} ${p.note || ""}`.trim()).join();
+  const sizes = m.id !== "hydra" ? [] : model ? [Number(model.split(" ")[1])] : [7, 9, 13, 16], small = (n) => new RegExp(`Hydra[^;]*\\b${n}\\b[^;]*normal use`).test(page.FILTRA_FOR["filtrabox-compact-x"][1]);
+  const right = !sizes.length ? (/^(xrf|vertigo)/.test(m.id) ? "filtrabox-micro" : "filtrabox-compact-x") : [sizes.some(small) && "filtrabox-compact-x Hydra 7 / 9", !sizes.every(small) && "filtrabox-expand-x-2 Hydra 13 / 16"].filter(Boolean).join();
+  if (filters !== right) fails.push(`${where}: offers the filters "${filters}", FILTRA_FOR in supplies.js says "${right}"`);
   gear.filter(bad).forEach((p) => fails.push(`${where}: ${p.handle} is offered in a version or for a laser it is not made for: ${p.variants.map((v) => v.title)}`));
   const noX = products.map((p) => ({ ...p, variants: p.variants.map((v) => (series === "X Series" && v.title === "X Series (XRF)" ? { ...v, available: false } : v)) }));
   if (series === "X Series" && page.gearFor(noX, m.id, laserId).some((p) => p.handle === "piburn-omni-for-onelaser")) fails.push(`${where}: PiBurn OMNI is offered though its X Series version is sold out`);
@@ -126,9 +131,9 @@ for (const m of page.MACHINES) for (const [laserId] of m.lasers) {
 if (/\$\d/.test(readFileSync("src/data/settingsShop.js", "utf8"))) fails.push("src/data/settingsShop.js holds a price: prices come from the store's data");
 /* The gate itself, also for things no list asks for yet (gpt-review 12-22). */
 const TUBE = "co2-glass-laser-tube", tubes = (m, l) => (page.goods(products, TUBE, m, l)?.variants || []).map((v) => v.title.split(" ")[0]).join();
-for (const [m, l, want] of [["hydra-9", "100w", "C100"], ["hydra-13", "130w", "C130"], ["hydra-16", "150w", "C150"], ["hydra-9", "38w", ""], ["hydra-7", "80w", ""], ["hydra-9", "70w", ""], ["cobra-10", "100w", ""]]) if (tubes(m, l) !== want) fails.push(`goods: spare tube for ${m} ${l} is "${tubes(m, l)}", should be "${want}"`);
-if (!page.goods(products, "hydra-focal-lens-tube", "hydra-7", "80w")) fails.push("goods: Hydra 7 with the 80W tube is a Gen1, its focal lens tube must be offered");
-if (page.goods(products, "hydra-focal-lens-tube", "hydra-7", "70w")) fails.push("goods: Hydra 7 Gen2 must not get the Gen1 focal lens tube");
+for (const [m, l, want] of [["hydra", "100w", "C100"], ["hydra", "130w", "C130"], ["hydra", "150w", "C150"], ["hydra", "38w", ""], ["hydra", "80w", ""], ["hydra", "70w", ""], ["cobra", "100w", ""], ["cobra", "130w", ""]]) if (tubes(m, l) !== want) fails.push(`goods: spare tube for ${m} ${l} is "${tubes(m, l)}", should be "${want}"`);
+if (!page.goods(products, "hydra-focal-lens-tube", "hydra", "80w")) fails.push("goods: Hydra 7 with the 80W tube is a Gen1, its focal lens tube must be offered");
+if (page.goods(products, "hydra-focal-lens-tube", "hydra", "70w")) fails.push("goods: Hydra 7 Gen2 must not get the Gen1 focal lens tube");
 for (const mat of ["Glass", "Acrylic", "Plywood"]) for (const { product } of page.jobShop(products, { machineId: "vertigo", laserId: "vertigo-38w", material: mat })) if (product.kind === "material" && product.category !== "leatherette") fails.push(`VertiGo / ${mat}: offers ${product.handle}, a flat sheet`);
 let drawn = "";
 // the page is drawn in two halves (snippets/os26-pre-settings-1 and -2, rendered in that order by os26-pre-settings)

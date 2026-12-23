@@ -17,22 +17,20 @@ export const POWERS = {
   "130W (CO2)": { id: "130w", watts: "130W", kind: "glass" },
   "150W(CO2)": { id: "150w", watts: "150W", kind: "glass" },
 };
-/* The machines people pick from, with the lasers each one has had (store titles and versions, read 2026-12-22): a Hydra
-   Hybrid has a 38W RF and a glass tube, a Hydra Pro (and every Hydra 7 Gen2) one 70W RF; the 80W glass tube is Hydra 7 Gen1.
-   The 70W RF has no table on the live page (its id is not in POWERS): the choice stays, so that nobody with a 70W tube works
-   with the 38W numbers, and the page offers support. Cobra 8 (90W) has no table at all and is left out, and so is XT with its
-   55W table (the user, 12-22). VertiGo is in, with a laser id of its own: it runs up to 800 mm/s and turns cups, the 38W table
-   says 1000 mm/s and cuts flat sheets, so until it has a table of its own the page offers support and what fits it. */
+/* The machines people pick from: one per series (the user, 12-22: "是不是不需要区分Cobra和Hydra 型号？"), since the numbers
+   depend on the laser, not on the size of the machine. Then the lasers the series has had (store titles and versions, read
+   2026-12-22): a Hydra Hybrid has a 38W RF and a glass tube, a Hydra Pro (and every Hydra 7 Gen2) one 70W RF; the 80W glass
+   tube is Hydra 7 Gen1. A glass tube comes in one size of machine only: the button names it, for those who know their model and
+   not its power. The 70W RF has no table on the live page (its id is not in POWERS): the choice stays, so that nobody with a
+   70W tube works with the 38W numbers, and the page offers support. Cobra 8 (90W) has no table at all and is left out, and so
+   is XT with its 55W table (the user, 12-22). VertiGo is in, with a laser id of its own: it runs up to 800 mm/s and turns
+   cups, the 38W table says 1000 mm/s and cuts flat sheets, so until it has a table of its own the page offers support and what fits it. */
 const RF38 = ["38w", "38W", "RF"], RF70 = ["70w", "70W", "RF"];
-const glass = (watts) => [`${watts}w`, `${watts}W`, "glass"];
+const glass = (watts, model) => [`${watts}w`, `${watts}W`, "glass", model];
 export const MACHINES = [
   { id: "xrf", name: "XRF", lasers: [RF38, RF70] },
-  { id: "cobra-10", name: "Cobra 10", lasers: [glass(100)] },
-  { id: "cobra-14", name: "Cobra 14", lasers: [glass(130)] },
-  { id: "hydra-7", name: "Hydra 7", lasers: [RF38, glass(80), RF70] },
-  { id: "hydra-9", name: "Hydra 9", lasers: [RF38, glass(100), RF70] },
-  { id: "hydra-13", name: "Hydra 13", lasers: [RF38, glass(130), RF70] },
-  { id: "hydra-16", name: "Hydra 16", lasers: [RF38, glass(150), RF70] },
+  { id: "cobra", name: "Cobra", lasers: [glass(100, "Cobra 10"), glass(130, "Cobra 14")] },
+  { id: "hydra", name: "Hydra", lasers: [RF38, RF70, glass(80, "Hydra 7"), glass(100, "Hydra 9"), glass(130, "Hydra 13"), glass(150, "Hydra 16")] },
   { id: "vertigo", name: "VertiGo", lasers: [["vertigo-38w", "38W", "RF"]] },
 ];
 /** "38W RF", "100W glass" in the visitor's language. */

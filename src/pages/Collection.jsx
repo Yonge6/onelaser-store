@@ -134,7 +134,7 @@ export function Card({ product, option = null, to = `/products/${product.handle}
         {armed && <span className="il-card-dots">{pics.map((u, n) => <i key={u} className={n === at ? "on" : undefined} />)}</span>}
       </Link>
       <h3><Link to={to}>{product.name}</Link></h3>
-      {option?.title && <p className="il-match">{option.title}</p>}
+      {(option?.title || product.note) && <p className="il-match">{option?.title || product.note}</p>}
       {machine && !brief && (
         <ul className="il-specs">
           {glanceRows(product, { full: false }).slice(0, 2).map(([icon, value, label]) => <li key={label}><Icon name={icon} size={15} /><span><b>{t(value)}</b> {t(label)}</span></li>)}

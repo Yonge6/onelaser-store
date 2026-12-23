@@ -166,7 +166,7 @@ export default function Settings() {
           </div>
           {machine.lasers.length > 1 && <div className="lset-lasers" role="group" aria-labelledby="lset-laser">
             <p id="lset-laser">{tf("Which laser on your {machine}?", { machine: machine.name })}</p>
-            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" aria-pressed={i === at.laser} onClick={() => { setQuery(""); pick({ laser: i }); }}>{laserName(l)}</button>)}</div>
+            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" aria-pressed={i === at.laser} onClick={() => { setQuery(""); pick({ laser: i }); }}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>
           </div>}
         </section>
 
