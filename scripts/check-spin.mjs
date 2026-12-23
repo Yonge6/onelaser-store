@@ -39,6 +39,9 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   const sold = [...readFileSync("src/shopify/pagetext.js", "utf8").matchAll(/"([\w-]+)": "(?:xrf-gen2|hydra-gen[12]|cobra|vertigo)"/g)].map((m) => m[1]);
   if (sold.length < 11) bad.push("check-spin: could not read the machine pages from src/shopify/pagetext.js");
   for (const h of new Set([...sold, ...[...liquid.matchAll(/when '([\w-]+)'/g)].map((m) => m[1])])) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} is a machine page without a video: add its clip to os26-gallery-video.liquid`);
+  const NO_MODEL = ["onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"]; // the first-generation Hydras go without 360° (the user, 12-22: "1代的Hydra不用做了")
+  for (const h of sold) if (!NO_MODEL.includes(h) && !liquid.includes(`when '${h}'`)) bad.push(`${h} is a machine page without 360°: render its model (3d-models/README.md) and add it to os26-spin.liquid`);
+  for (const h of NO_MODEL) if (!sold.includes(h) || liquid.includes(`when '${h}'`)) bad.push(`check-spin NO_MODEL: ${h} has 360° now (or is no machine page any more), but the user wants none for the first-generation Hydras`);
   if (new Set(has.values()).size !== has.size) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
   if (/file_img_url|file_url/.test(film)) bad.push("os26-gallery-video.liquid: Shopify's file filters do not know a video's cover (they print the grey no-image picture); write the cdn address");
   if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");

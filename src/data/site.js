@@ -383,13 +383,13 @@ export const homeTabs = [
 ];
 /* Home product cards: the clip a card plays by itself while it is on screen (Home.jsx, useCardClip). Each clip is one full
    turn of the machine's own 3D model on white (3d-models/<machine>, os26-card-<model>-turn.mp4); the visitor does not
-   steer it. Only the first-generation XRF has no model: its clip runs through its white-background photos
-   (os26-card-xrf-v6.mp4), never an XRF Gen2 picture. One clip per card, of the exact model the card sells;
+   steer it. The XRF 38W turns its own first-generation model (from the team's "XRF和XT-外壳" file), never the
+   XRF Gen2's. One clip per card, of the exact model the card sells;
    scripts/check-home-media.mjs fails the build if two cards share a clip. Upright 3:4 like the card, no sound, in the
    store's Files; the card blends the white into its own colour. The previous models have no clip. */
 export const cardVideo = {
   "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": { src: "https://cdn.shopify.com/videos/c/o/v/2663475159e3483684d409d642336dc0.mp4" },
-  "onelaser-xrf-desktop-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/fd4cc71a9fa644c3aa32171087309859.mp4" },
+  "onelaser-xrf-desktop-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/478f4b5dce5f4120baa64ffbe6eaa2fd.mp4" },
   "vertigo-vertical-laser-engraver": { src: "https://cdn.shopify.com/videos/c/o/v/359b72eeb3a84e12ba83dc3857561743.mp4" },
   "hydra-7-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/9f740065e9fa4d7caad61589e13adca6.mp4" },
   "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": { src: "https://cdn.shopify.com/videos/c/o/v/ff50839c5e3948f18beb237be0c6a685.mp4" },
