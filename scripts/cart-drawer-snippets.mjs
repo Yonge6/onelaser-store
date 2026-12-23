@@ -17,6 +17,9 @@ const ICON = {
   back: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
+/** "Show others" (the user, 12-22: "可以加一个 换一批 按钮，购物环节都可以加这个功能"), run by src/shopify/swap.js. */
+const SWAP = '<button type="button" class="os26-swap" data-os26-swap><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg><span>Show others</span></button>';
+
 /** { snippet name: Liquid } for the drawer. drawer = draw().drawer (src/shopify/ssr.jsx); machines = the catalog's machines. */
 export function cartSnippets(drawer, machines) {
   const { addOns, first, returns, process, finalSale, materials } = drawer;
@@ -29,13 +32,17 @@ export function cartSnippets(drawer, machines) {
     const hs = all.filter((h) => !NEEDS_MORE.includes(h));
     return [fam, [...first.filter((h) => hs.includes(h)), ...hs.filter((h) => !first.includes(h))]];
   }));
-  const byFamily = {};
+  /* By size, as the machine's own page says (FILTRA_FOR in supplies.js): Hydra 13 and 16 take the Expand X-2, not the Compact X,
+     and the focal lens is rated below the Hydra 16's 150W tube. */
+  const listOf = (h, fam) => { const size = fam === "hydra" ? Number(/hydra-(\d+)/.exec(h)?.[1] || 0) : 0; return lists[fam].filter((x) => size < 16 || !/focal-lens/.test(x)).map((x) => (size > 9 && x === "filtrabox-compact-x" ? "filtrabox-expand-x-2" : x)); };
+  const byFamily = {}, groups = {};
   for (const [h, fam] of [...machines.map((m) => [m.handle, m.family]), ...Object.entries(drawer.machines)]) {
     if (!lists[fam]) throw new Error(`theme build: machine "${h}" is in family "${fam}", which has no add-on list in addOns (src/data/site.js).`);
     (byFamily[fam] ||= []).push(h);
+    (groups[`${fam} ${listOf(h, fam)}`] ||= { fam, list: listOf(h, fam), hs: [] }).hs.push(h);
   }
   const common = first.filter((h) => !/rotary/.test(h)); // LightBurn and training fit every machine
-  const when = Object.entries(byFamily).map(([fam, hs]) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${lists[fam].join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'\n      assign os26_mats = os26_mats | append: ',${(materials[fam] || materials.all).join(",")}'`).join("\n");
+  const when = Object.values(groups).map(({ fam, list, hs }) => `    when ${hs.map((h) => `'${h}'`).join(", ")}\n      assign os26_want = os26_want | append: ',${list.join(",")}'\n      assign os26_fams = os26_fams | append: '${fam},'\n      assign os26_mats = os26_mats | append: ',${(materials[fam] || materials.all).join(",")}'`).join("\n");
   // a sheet's short name and pack; its own title is a full sentence, and the color would be cut off after it
   const sheets = [...new Set(Object.values(materials).flat())].map((h) => {
     const m = MATERIALS[h];
@@ -95,7 +102,6 @@ ${when}
 {%- if os26_want != blank -%}
   {%- capture os26_items -%}
     {%- for h in os26_list -%}
-      {%- if os26_shown >= 3 -%}{%- break -%}{%- endif -%}
       {%- assign os26_key = h | prepend: ',' | append: ',' -%}
       {%- if os26_have contains os26_key or os26_seen contains os26_key -%}{%- continue -%}{%- endif -%}
       {%- assign os26_seen = os26_seen | append: h | append: ',' -%}
@@ -134,7 +140,6 @@ ${versions}
     {%- endfor -%}
     {%- comment -%} the sheets, in the first color in stock, which is named: that is the one "Add" puts in the cart {%- endcomment -%}
     {%- for h in os26_mats -%}
-      {%- if os26_sheets >= 3 -%}{%- break -%}{%- endif -%}
       {%- assign os26_key = h | prepend: ',' | append: ',' -%}
       {%- if os26_have contains os26_key or os26_seen contains os26_key -%}{%- continue -%}{%- endif -%}
       {%- assign os26_seen = os26_seen | append: h | append: ',' -%}
@@ -159,8 +164,56 @@ ${sheets}
   {%- endcapture -%}
   {%- assign os26_offers = os26_shown | plus: os26_sheets -%}
   {%- if os26_offers > 0 -%}
-    <div class="os26-cd-pairs"><p class="os26-cd-pairs-h">Pairs well with your machine</p><ul role="list">{{ os26_items }}</ul></div>
+    <div class="os26-cd-pairs"><div class="os26-swap-row"><p class="os26-cd-pairs-h">Pairs well with your machine</p>{% if os26_shown > 2 or os26_sheets > 2 %}${SWAP}{% endif %}</div><ul role="list">{{ os26_items }}</ul></div>
   {%- endif -%}
+{%- endif -%}
+`;
+
+  /* "Frequently bought together" on a machine's page (Selleasy app) shows its two or three; "Show others" there goes on with
+     these: the same lists as above for the machine of the page, with every version in stock to choose from. Data only: the
+     rows are drawn by src/shopify/swap.js when the button is pressed. Booked products are left out: a time is picked first. */
+  const picks = `{%- liquid
+  assign os26_fams = ','
+  assign os26_want = ''
+  assign os26_mats = ''
+  case product.handle
+${when}
+  endcase
+  assign os26_list = os26_want | append: os26_mats | remove_first: ',' | split: ','
+  assign os26_booked = ',${BOOKED.join(",")},'
+  assign os26_n = 0
+-%}
+{%- if os26_want != blank -%}
+<script type="application/json" id="os26-picks">[
+{%- for h in os26_list -%}
+  {%- assign os26_key = h | prepend: ',' | append: ',' -%}
+  {%- if os26_booked contains os26_key -%}{%- continue -%}{%- endif -%}
+  {%- assign p = all_products[h] -%}
+  {%- if p.id == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+  {%- liquid
+    assign os26_names = ''
+    assign os26_name = p.title
+    assign os26_pack = ''
+    case h
+${versions}
+    endcase
+    case h
+${sheets}
+    endcase
+    assign os26_only = os26_names | remove_first: '|'
+  -%}
+  {%- capture os26_vs -%}
+    {%- for v in p.variants -%}
+      {%- if v.available == false -%}{%- continue -%}{%- endif -%}
+      {%- if os26_only != '' and v.title != os26_only -%}{%- continue -%}{%- endif -%}
+      ,[{{ v.id | json }},{{ v.title | json }},{{ v.price | json }},{{ v.price | money | json }}]
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if os26_vs == blank -%}{%- continue -%}{%- endif -%}
+  {%- if os26_n > 0 -%},{%- endif -%}{%- assign os26_n = os26_n | plus: 1 -%}
+  {"h":{{ h | json }},"title":{{ p.title | json }},"name":{{ os26_name | json }},"pack":{{ os26_pack | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 200 | json }},"one":{{ p.has_only_default_variant | json }},"v":[{{ os26_vs | strip | remove_first: ',' }}]}
+{%- endfor -%}
+]</script>
 {%- endif -%}
 `;
 
@@ -217,7 +270,7 @@ ${sheets}
   cart-drawer.os26-added .os26-cd-title{display:none}
   cart-drawer .os26-cd-ok{flex:none}
   cart-drawer .os26-cd-pair{display:flex;align-items:center}
-  /* the drawer shows two add-ons and two materials, the cart page all six (cartux.js, pairsOnPage) */
+  /* the drawer shows two add-ons and two materials, the cart page three and three (cartux.js, pairsOnPage); "Show others" brings the next ones (swap.js) */
   cart-drawer .os26-cd-more{display:none}
   cart-drawer .os26-cd-pair-opt{display:block;color:#5f5f64;font-size:12px;line-height:1.35}
   cart-drawer .os26-cd-pair-opt span{display:inline-block}
@@ -276,7 +329,12 @@ ${sheets}
   cart-drawer #CartDrawer cart-remove-button .button:after,cart-drawer #CartDrawer cart-remove-button .button:before{display:none}
   /* pairs: one white card, rows split by hairlines */
   cart-drawer #CartDrawer .os26-cd-pairs{margin:12px 0 12px;padding:14px 14px 4px;background:#fff;border-radius:16px}
-  cart-drawer #CartDrawer .os26-cd-pairs-h{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#111}
+  cart-drawer .os26-swap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+  cart-drawer .os26-swap{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:32px;margin:-4px 0;padding:0;border:0;background:none;color:#0a70aa;font:600 13px/20px Poppins,sans-serif;cursor:pointer}
+  cart-drawer .os26-swap svg{transition:transform .3s}
+  cart-drawer .os26-swap:active svg{transform:rotate(180deg)}
+  @media (hover:hover){cart-drawer .os26-swap:hover span{text-decoration:underline}}
+  cart-drawer #CartDrawer .os26-cd-pairs-h{margin:0;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#111}
   cart-drawer #CartDrawer .os26-cd-pairs ul{gap:0}
   cart-drawer #CartDrawer .os26-cd-pair{padding:10px 0;border:0;border-radius:0;border-top:1px solid #f0f0f2;background:none;gap:12px}
   cart-drawer #CartDrawer .os26-cd-pair:first-child{border-top:0}
@@ -423,5 +481,5 @@ ${sheets}
 {%- else -%}<p>Limited Warranty</p>
 {%- endif -%}
 `;
-  return { "os26-cart-warranty": warranty, "os26-cart-bar": bar, "os26-cart-pairs": pairs, "os26-cart-notes": notes, "os26-cart-heading": heading, "os26-cart-pay": pay, "os26-cart-style": style };
+  return { "os26-cart-warranty": warranty, "os26-cart-bar": bar, "os26-cart-pairs": pairs, "os26-picks": picks, "os26-cart-notes": notes, "os26-cart-heading": heading, "os26-cart-pay": pay, "os26-cart-style": style };
 }

@@ -40,6 +40,7 @@
 </div>
 {%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}
 {%- if os26_soon == blank -%}
+{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}{%- endunless -%}
 {%- assign v = product.selected_or_first_available_variant -%}
 <div class="os26-bar" data-name="{{ product.title | split: ' - ' | first | escape }}">
   <div class="os26-bar-in">

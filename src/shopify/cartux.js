@@ -9,6 +9,7 @@ import { t, tf } from "../i18n.js";
 import { PAGES, oldPageKey } from "./pagetext.js";
 import { NOTE, planWords } from "./preorder.js";
 import { COLLECTION_URL } from "./shop.js";
+import { drawTurn, swaps } from "./swap.js";
 
 const ADDS = '#spb__pre-order-button, product-form button[name="add"], .os26-bar-buy';
 const OUTS = 'button[name="checkout"], a[href="/checkout"]';
@@ -43,14 +44,15 @@ export function withoutGiftReads(gifts, send) {
 }
 
 function addFeedback() {
-  let working = false;
+  let working = false, stopped = false;
+  document.addEventListener("os26:add-stopped", () => { stopped = true; }); // something ticked did not go in (swap.js)
   document.addEventListener("click", (e) => {
     const b = e.target.closest?.(ADDS);
     if (!b) return;
     if (working) { if (e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); } return; } // the apps press the button again themselves: those go through
     if (b.disabled || (b.id !== "spb__pre-order-button" && b.getAttribute("aria-disabled") === "true")) return;
     withoutGiftReads(window.OneLaserGiftCart, (url, o) => window.fetch(url, o));
-    working = true;
+    working = true; stopped = false;
     const all = [...document.querySelectorAll(ADDS)];
     const drawer = document.querySelector("cart-drawer");
     const real = document.querySelector('product-form button[name="add"]');
@@ -62,7 +64,7 @@ function addFeedback() {
       const loading = real?.classList.contains("loading");
       sent ||= loading;
       const err = document.querySelector(".product-form__error-message-wrapper:not([hidden]) .product-form__error-message")?.textContent.trim();
-      const done = (!open && drawer?.classList.contains("active")) || (sent && !loading) || (err && Date.now() - t0 > 600) || Date.now() - t0 > 25000;
+      const done = stopped || (!open && drawer?.classList.contains("active")) || (sent && !loading) || (err && Date.now() - t0 > 600) || Date.now() - t0 > 25000;
       if (!done) return;
       clearInterval(look);
       working = false;
@@ -186,6 +188,7 @@ function pairsOnPage(add) {
   const box = from.cloneNode(true);
   box.className = "os26-pairs";
   for (const i of box.querySelectorAll("img")) { i.removeAttribute("srcset"); i.src = i.src.replace(/width=\d+/, "width=360"); }
+  drawTurn(box, "page"); // three of each kind
   const phone = window.matchMedia("(max-width: 989px)");
   const place = () => (phone.matches ? foot : form).after(box);
   place();
@@ -219,4 +222,5 @@ export function cartUx(add) {
   addFeedback();
   checkoutFeedback();
   if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); pairsOnPage(add); }
+  swaps(add); // after addFeedback: it hears the click first
 }

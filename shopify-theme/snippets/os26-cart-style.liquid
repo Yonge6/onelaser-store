@@ -11,7 +11,7 @@
   cart-drawer.os26-added .os26-cd-title{display:none}
   cart-drawer .os26-cd-ok{flex:none}
   cart-drawer .os26-cd-pair{display:flex;align-items:center}
-  /* the drawer shows two add-ons and two materials, the cart page all six (cartux.js, pairsOnPage) */
+  /* the drawer shows two add-ons and two materials, the cart page three and three (cartux.js, pairsOnPage); "Show others" brings the next ones (swap.js) */
   cart-drawer .os26-cd-more{display:none}
   cart-drawer .os26-cd-pair-opt{display:block;color:#5f5f64;font-size:12px;line-height:1.35}
   cart-drawer .os26-cd-pair-opt span{display:inline-block}
@@ -70,7 +70,12 @@
   cart-drawer #CartDrawer cart-remove-button .button:after,cart-drawer #CartDrawer cart-remove-button .button:before{display:none}
   /* pairs: one white card, rows split by hairlines */
   cart-drawer #CartDrawer .os26-cd-pairs{margin:12px 0 12px;padding:14px 14px 4px;background:#fff;border-radius:16px}
-  cart-drawer #CartDrawer .os26-cd-pairs-h{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#111}
+  cart-drawer .os26-swap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+  cart-drawer .os26-swap{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:32px;margin:-4px 0;padding:0;border:0;background:none;color:#0a70aa;font:600 13px/20px Poppins,sans-serif;cursor:pointer}
+  cart-drawer .os26-swap svg{transition:transform .3s}
+  cart-drawer .os26-swap:active svg{transform:rotate(180deg)}
+  @media (hover:hover){cart-drawer .os26-swap:hover span{text-decoration:underline}}
+  cart-drawer #CartDrawer .os26-cd-pairs-h{margin:0;font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:#111}
   cart-drawer #CartDrawer .os26-cd-pairs ul{gap:0}
   cart-drawer #CartDrawer .os26-cd-pair{padding:10px 0;border:0;border-radius:0;border-top:1px solid #f0f0f2;background:none;gap:12px}
   cart-drawer #CartDrawer .os26-cd-pair:first-child{border-top:0}

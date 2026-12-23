@@ -352,6 +352,7 @@ if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("sr
   const hides = (text) => rules(text, "x").filter((r) => {
     const part = target(r.sel), list = /\.lb-upsell-ppa-card-cont(?![\w-])/.test(own(part)), row = /\.(?:lb-upsell-ppa-card-product|lb-spc-cont|lb-spc-body)(?![\w-])/.test(own(part));
     if (part.includes("::") || !(list || row)) return false;
+    if (/\.os26-off(?![\w-])/.test(own(part))) return false; // swapped for others by the visitor ("Show others", swap.js, the user 12-22): the next press brings it back
     const cut = (v) => v && !/^(none|auto|100%|unset|initial|(max|min|fit)-content)$/.test(v);
     return r.get("display") === "none" || /^(hidden|collapse)$/.test(r.get("visibility") || "") || r.get("content-visibility") === "hidden" || cut(r.get("max-height")) || cut(r.get("height"));
   }).map((r) => r.sel);
@@ -360,7 +361,7 @@ if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("sr
   if (/See \$\{[^}]*\} more/.test(read("src/shopify/pdp.js"))) fails.push("pdp.js folds the add-ons list again: all of its rows show, on phones too (the user's decision)");
   // what the first version of this check read wrong (gpt-review 12-21)
   for (const [text, n] of [
-    [".lb-upsell-ppa-card-product { display : none }", 1], ["@media (max-width: 749px) { .a > .lb-upsell-ppa-card-product:nth-child(n + 5):not(:has(input:checked)) { display: none !important; } }", 1], [".lb-upsell-ppa-card-cont { max-height: 300px; overflow: hidden; }", 1],
+    [".lb-upsell-ppa-card-product { display : none }", 1], [".lb-upsell-ppa-card-product.os26-off { display: none !important; }", 0], ["@media (max-width: 749px) { .a > .lb-upsell-ppa-card-product:nth-child(n + 5):not(:has(input:checked)) { display: none !important; } }", 1], [".lb-upsell-ppa-card-cont { max-height: 300px; overflow: hidden; }", 1],
     [".lb-upsell-ppa-card-product .lb-spc-image { max-height: 64px; }", 0], [".lb-upsell-ppa-card-product .lb-spc-details-price-old, .lb-upsell-ppa-card-product::after { display: none; }", 0],
   ]) if (hides(text).length !== n) fails.push(`scripts/check-pdp.mjs: the add-ons check reads "${text}" wrong`);
 }

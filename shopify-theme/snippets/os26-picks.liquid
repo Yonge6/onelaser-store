@@ -1,0 +1,100 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- liquid
+  assign os26_fams = ','
+  assign os26_want = ''
+  assign os26_mats = ''
+  case product.handle
+    when 'onelaser-xrf-desktop-laser-machine', 'onelaser-xt-desktop-laser-machine', 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,filtrabox-micro'
+      assign os26_fams = os26_fams | append: 'xrf,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+    when 'cobra-8-90w-co2-laser-engraver-cutter', 'cobra-10-100w-co2-laser-engraver-cutter', 'cobra-14-130w-co2-laser-engraver-cutter'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-industrial-chiller-for-hydra-laser-engraver,piburn-omni-for-onelaser,filtrabox-compact-x'
+      assign os26_fams = os26_fams | append: 'cobra,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+    when 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine', 'hydra-9-gen-2-70w-rf-co2-dual-laser-machine', 'onelaser-hydra-9-laser-engraving-machine'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,piburn-omni-for-onelaser,filtrabox-compact-x,2-inch-focal-lens-laser-engraver'
+      assign os26_fams = os26_fams | append: 'hydra,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+    when 'hydra-13-gen-2-70w-rf-co2-dual-laser-machine'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,piburn-omni-for-onelaser,filtrabox-expand-x-2,2-inch-focal-lens-laser-engraver'
+      assign os26_fams = os26_fams | append: 'hydra,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+    when 'hydra-16-gen-2-70w-rf-co2-dual-laser-machine', 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
+      assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,piburn-omni-for-onelaser,filtrabox-expand-x-2'
+      assign os26_fams = os26_fams | append: 'hydra,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+    when 'vertigo-vertical-laser-engraver'
+      assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support,filtrabox-micro'
+      assign os26_fams = os26_fams | append: 'vertigo,'
+      assign os26_mats = os26_mats | append: ',makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+  endcase
+  assign os26_list = os26_want | append: os26_mats | remove_first: ',' | split: ','
+  assign os26_booked = ',engineer-1-on-1-training-support,'
+  assign os26_n = 0
+-%}
+{%- if os26_want != blank -%}
+<script type="application/json" id="os26-picks">[
+{%- for h in os26_list -%}
+  {%- assign os26_key = h | prepend: ',' | append: ',' -%}
+  {%- if os26_booked contains os26_key -%}{%- continue -%}{%- endif -%}
+  {%- assign p = all_products[h] -%}
+  {%- if p.id == blank or p.available == false -%}{%- continue -%}{%- endif -%}
+  {%- liquid
+    assign os26_names = ''
+    assign os26_name = p.title
+    assign os26_pack = ''
+    case h
+        when 'piburn-omni-for-onelaser'
+          if os26_fams contains ',xrf,'
+            assign os26_names = os26_names | append: '|X Series (XRF)'
+          endif
+          if os26_fams contains ',cobra,'
+            assign os26_names = os26_names | append: '|Hydra/Cobra Series'
+          endif
+          if os26_fams contains ',hydra,'
+            assign os26_names = os26_names | append: '|Hydra/Cobra Series'
+          endif
+        when '2-inch-focal-lens-laser-engraver'
+          if os26_fams contains ',xrf,'
+            assign os26_names = os26_names | append: '|2" for X Series & Hydra Series'
+          endif
+    endcase
+    case h
+        when 'makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Heritage Leatherette'
+          assign os26_pack = '5 sheets, 12″ × 20″'
+        when '1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Frosted Matte Acrylic'
+          assign os26_pack = '4 sheets, 12″ × 12″'
+        when '1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Glitter Acrylic'
+          assign os26_pack = '4 sheets, 12″ × 12″'
+        when 'makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+          assign os26_name = 'No-Foam Leatherette'
+          assign os26_pack = '5 sheets, 12″ × 20″'
+        when '1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Translucent Acrylic'
+          assign os26_pack = '4 sheets, 12″ × 12″'
+        when 'makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+          assign os26_name = 'Carbon Fiber Leatherette'
+          assign os26_pack = '5 sheets, 12″ × 20″'
+    endcase
+    assign os26_only = os26_names | remove_first: '|'
+  -%}
+  {%- capture os26_vs -%}
+    {%- for v in p.variants -%}
+      {%- if v.available == false -%}{%- continue -%}{%- endif -%}
+      {%- if os26_only != '' and v.title != os26_only -%}{%- continue -%}{%- endif -%}
+      ,[{{ v.id | json }},{{ v.title | json }},{{ v.price | json }},{{ v.price | money | json }}]
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if os26_vs == blank -%}{%- continue -%}{%- endif -%}
+  {%- if os26_n > 0 -%},{%- endif -%}{%- assign os26_n = os26_n | plus: 1 -%}
+  {"h":{{ h | json }},"title":{{ p.title | json }},"name":{{ os26_name | json }},"pack":{{ os26_pack | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 200 | json }},"one":{{ p.has_only_default_variant | json }},"v":[{{ os26_vs | strip | remove_first: ',' }}]}
+{%- endfor -%}
+]</script>
+{%- endif -%}

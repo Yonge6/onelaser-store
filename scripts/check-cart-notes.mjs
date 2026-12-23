@@ -39,7 +39,7 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
     if (!sold) bad.push(`os26-cart-pairs with ${hs.join(" + ")}: no lens is offered`); }
 }
 /* Every machine is offered with sheets to work with (the user, 12-22: "所有机器 都可以搭配材料来卖"): three on the cart page, two in the
-   drawer, in stock, not in the cart yet, and the color that is named is the one "Add" takes. */
+   drawer, the others when "Show others" is pressed (swap.js, scripts/check-swap.mjs), in stock, not in the cart yet, and the color that is named is the one "Add" takes. */
 {
   const { Liquid } = await import("liquidjs"), { MATERIALS } = await import("../src/data/supplies.js"), { DRAWER_MACHINES } = await import("../src/data/site.js");
   const { products } = JSON.parse(readFileSync("src/data/catalog.json", "utf8")), engine = new Liquid({ strictFilters: false });
@@ -51,14 +51,14 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
   const machines = [...products.filter((p) => p.kind === "machine").map((p) => p.handle), ...Object.keys(DRAWER_MACHINES), "a-new-machine", "a-refurbished-one"];
   for (const h of machines) {
     const got = (await drawn([[h, h === "a-refurbished-one" ? "Refurbished machine" : "Laser"]])).filter((x) => x.sheet);
-    if (got.length !== 3 || got.filter((x) => !x.more).length !== 2) bad.push(`os26-cart-pairs with ${h}: ${got.length} materials, ${got.filter((x) => !x.more).length} of them in the drawer; 3 and 2 expected (DRAWER_MATERIALS in src/data/site.js)`);
+    if (got.length < 3 || got.filter((x) => !x.more).length !== 2) bad.push(`os26-cart-pairs with ${h}: ${got.length} materials, ${got.filter((x) => !x.more).length} of them in the drawer; at least 3, and 2 expected (DRAWER_MATERIALS in src/data/site.js)`);
     if (/vertigo/.test(h) && got.some((x) => !/leatherette/.test(x.handle))) bad.push(`os26-cart-pairs with ${h}: a flat acrylic sheet is no use on a machine for round pieces`);
     for (const x of got) { const v = all()[x.handle].variants.find((y) => y.id === x.id); if (!v?.available || v.title.replace(/"/g, "&#34;") !== x.color) bad.push(`os26-cart-pairs with ${h}: ${x.handle} names "${x.color}" but adds "${v?.title}"`); }
   }
   /* refurbished: sheets for the machine it is; one that does not say gets only what every machine can work with */
   for (const [handle, now, flat] of [["refurbished-a1", "vertigo-vertical-laser-engraver", false], ["refurbished-vertigo-a2", "", false], ["refurbished-a3", "", false], ["refurbished-a4", "onelaser-xrf-desktop-laser-machine", true]]) {
     const got = (await drawn([[handle, "Refurbished machine", now]])).filter((x) => x.sheet);
-    if (got.length !== 3 || got.some((x) => !/leatherette/.test(x.handle)) !== flat) bad.push(`os26-cart-pairs with ${handle} (new_handle "${now}"): ${got.map((x) => x.handle.slice(0, 40))}; acrylic ${flat ? "must" : "must not"} be among them`);
+    if (got.length < 3 || got.some((x) => !/leatherette/.test(x.handle)) !== flat) bad.push(`os26-cart-pairs with ${handle} (new_handle "${now}"): ${got.map((x) => x.handle.slice(0, 40))}; acrylic ${flat ? "must" : "must not"} be among them`);
   }
   const M = machines[0], first = (await drawn([[M, "Laser"]])).find((x) => x.sheet).handle;
   if ((await drawn([[M, "Laser"], [first, ""]])).some((x) => x.handle === first)) bad.push("os26-cart-pairs: a material already in the cart is offered again");
