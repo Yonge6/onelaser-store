@@ -351,6 +351,7 @@ export default {
   "reviews of the": "件のレビュー：",
   "Verified buyer": "購入確認済み",
   "{name}: our team can tell you when it's available again.": "{name}：次の入荷時期は担当チームがご案内します。",
+  "The rest of what you asked isn't in its published specs. Our team can check for you.": "そのほかの項目は公開仕様に記載がありません。担当チームがお調べします。",
   "{name} is out of stock right now. Our team can tell you when it's back.": "{name} は現在在庫切れです。再入荷の時期はサポートチームにお尋ねください。",
   "Read owner reviews": "オーナーのレビューを読む",
   "I can't confirm one that fits the {name}. Our team can check for you.": "{name} に合うものを確認できませんでした。サポートチームがお調べします。",

@@ -125,6 +125,7 @@ const WORDS = [
   [/推荐|适合|哪款|哪个|选哪|recomiend|cuál|recommand|quel|empfehl|welche|おすすめ|どれ|選び/i, " which "],
   [/冷水机|enfriador|refroidisseur|kühler|チラー/i, " chiller "],
   [/转轴|旋转轴|旋转配件|rotativo|rotatif|drehvorrichtung|ロータリー/i, " rotary "],
+  [/软件|ソフト|logiciel/i, " software "],
   [/木|亚克力|madera|acrílico|bois|acrylique|holz|acryl|木材|アクリル/i, " wood "],
   [/皮革|皮|cuero|cuir|leder|レザー|革/i, " leather "],
   [/杯|保温杯|vaso|termo|gobelet|becher|タンブラー|マグ/i, " tumbler "],
@@ -282,6 +283,7 @@ const ROWS = ["Laser source", "Work area", "Max engraving speed", "Max resolutio
 /* What a question asks of the spec table. FACTS: one plain fact ("What does it weigh?"); its own line answers it, or it is said to be missing,
    never another line that shares a word with it ("laser spot size" is not the work area). GENERAL_SPECS: the usual lines (gpt-review 12-22, blocked). */
 const FACTS = [
+  [/\b(?:size|diameter|width|thickness) of (?:the |its |a )?(?:(?:laser|focus|focal|co2) )?(?:spot|dot|beam)\b(?! (?:expander|combiner))/, /^Laser spot$/],
   [/tube life|life\s?span|\bhow long\b.{0,20}\b(?:tube|laser|it)\b.{0,12}\blast/, /^Tube life$/], [/\b(?:how (?:big|wide|small|fine|large) (?:is|are) (?:the |its )?)?(?:(?:laser|beam|focus|focal) (?:spot|dot)|(?:spot|dot|beam)(?= (?:size|diameter|width)|\s*[?.!]*$))(?: (?:size|diameter|width))?/, /^Laser spot$/],
   [/dimension|footprint|\bhow (?:big|wide|tall|deep|high) (?:is|are)\b(?! (?:the |its )?(?:(?:laser|beam|focus|focal) )?(?:spot|dot|beam|work|bed|cut|engrav))|\bhow long (?:is|are) (?:it|this|the machine)\b/, /^Size /], [/accelerat/, /^Acceleration$/], [/accura|repeatab|\bprecis/, /accuracy$/],
   [/weigh|\bheavy\b/, /^Weight$/], [/camera/, /^Camera$/], [/auto-?\s?focus/, /^Autofocus$/], [/wi-?fi|ethernet/, /^Connectivity$/], [/red[- ]dot/, /^Red dot/], [/pass[- ]?through/, /^Pass-through$/],
@@ -293,7 +295,10 @@ const asksFact = (s) => FACTS.some(([q]) => q.test(s));
 const allSpecs = (p) => ({ ...p.specs, ...Object.fromEntries(Object.entries(SPECS[p.handle] || {}).filter(([k]) => !(k in p.specs))) });
 const askedRows = (s, p) => { const rest = FACTS.reduce((x, [q]) => x.replace(q, " "), s), want = [...FACTS.filter(([q]) => q.test(s)), ...GENERAL_SPECS.filter(([q]) => q.test(rest))].map(([, k]) => k); return Object.entries(allSpecs(p)).filter(([k]) => want.some((re) => re.test(k))); };
 const specsFor = (s, p) => { const first = askedRows(s, p), had = first.map(([k]) => k); return [...first, ...Object.entries(p.specs).filter(([k]) => k !== "Product line" && !had.includes(k))].slice(0, Math.max(7, first.length)); };
-const specReply = (s, p) => ({ text: tx("{name} key specs:", { name: short(p) }), specs: specsFor(s, p), links: [["Compare every spec", "/compare"]], src: ["Product specs"], next: [siblings(p).length > 1 ? "Compare the other sizes" : "What do owners say?", "Is it on sale?", "Which accessories fit?"] });
+/* Two facts asked, one of them published: the other one is said to be missing. */
+const REST_MISSING = "The rest of what you asked isn't in its published specs. Our team can check for you.";
+const lacks = (s, p) => FACTS.some(([q, k]) => q.test(s) && !Object.keys(allSpecs(p)).some((x) => k.test(x)));
+const specReply = (s, p) => ({ text: [tx("{name} key specs:", { name: short(p) }), lacks(s, p) && REST_MISSING], specs: specsFor(s, p), links: [["Compare every spec", "/compare"]], src: ["Product specs"], next: [siblings(p).length > 1 ? "Compare the other sizes" : "What do owners say?", "Is it on sale?", "Which accessories fit?"] });
 /* A fact its page does not publish is said to be missing, never answered with something else. */
 const NO_FACT = "I don't have that detail for the {name}. Our team can check for you.";
 const noFact = (p) => ({ text: tx(NO_FACT, { name: short(p) }), links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`], ["Contact us", "/pages/contact-us"]]), src: [], next: ["Key specs", "Talk to a person"] });
@@ -348,7 +353,8 @@ function productReply(s, p) {
       ? [tx(p.priceVaries ? "Yes. The {name} is on sale today, from {price}. Each version's price is below." : "Yes. The {name} is {price} today. You save {save} off the regular {was}.", { name: short(p), price: money(p.price), save: money(save), was: money(p.compareAt) }), saleOn && SALE.ends]
       : [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) })], options: open.length && p.variants.length > 1 ? open.map((v) => [v.title, v.price, v.compareAt]) : null, src: save ? ["Today's prices", SALE.offer] : ["Today's prices"], next: p.kind === "machine" ? ["Monthly payments for this machine", "Which accessories fit?", "What do owners say?"] : ["Which machines work with it?", "Show me laser machines", "Talk to a person"] };
   if (has(s, ["option", "version", "config", "variant", "hybrid", "pro "])) return open.length > 1 ? { text: tx("{name} comes in {n} configurations:", { name: short(p), n: open.length }), options: open.map((v) => [v.title, v.price, v.compareAt]) } : p.variants.length > 1 ? productReply("price", p) : null; // one left: that one
-  if (has(s, ["accessor", "fit", "add-on", "addon", "rotary", "chiller", "work with", "compatible", "need with"]))
+  if (goodsNamed(s) && (MONTHLY.test(s) || FINANCE.test(s))) { if (p.kind === "machine" && !machinesIn(toBuy(s), p).some((x) => x.h === p.handle)) return null; } // a rotary alone: the general answer about paying monthly
+  else if (has(s, ["accessor", "fit", "add-on", "addon", "rotary", "chiller", "work with", "compatible", "need with"]))
     return p.kind === "machine" ? { text: tx("These fit the {name}:", { name: short(p) }), cards: fitsWith(p), src: ["Product compatibility notes"], next: ["Do I need a chiller?", "Is it on sale?", "Talk to a person"] } : compatReply();
   if (has(s, ["monthly", "financ", "pay over", "installment", "afford", "per month"]))
     return { text: tx(p.price >= 5000 ? "Want to pay monthly for the {name}? Pay in installments at checkout, or apply for a $0-down business loan with terms up to 60 months." : "Want to pay monthly for the {name}? You can pay in installments at checkout, subject to approval.", { name: short(p) }), links: [[tx("Estimate payments for {name}", { name: short(p) }), `/pages/financing?p=${p.handle}`]], src: ["OneLaser financing page"], next: ["Is it on sale?", "Talk to a person"] };
@@ -416,7 +422,7 @@ const tidy = (raw) => raw.toLowerCase().replace(/[’‘]/g, "'").replace(/(^|[^
 export function reply(raw, product) {
   const s = tidy(raw), d = shopData(), cart = d.cart?.refurb || "";
   if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
-  let a = usualReply(spelledOut(s, product), product);
+  let a = usualReply(spelledOut(s.replace(AS_BUILT, "$1w"), product), product);
   if (finalSale(product) && !goodsIn(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
   const named = s.includes("refurb"), terms = TERMS.test(s), delivery = !terms && has(s, ["ship", "deliver"]);
   const promise = NEW_TERMS.test(plain(a.text));
@@ -503,29 +509,51 @@ function machinesIn(s, product) {
   const same = (x) => out.filter((y) => y.h === x.h && y.none === x.none);
   return out.filter((x) => same(x)[0] === x).map((x) => ({ ...x, ws: [...new Set(same(x).flatMap((y) => y.ws))] }));
 }
-/* On a machine's page "this", "it", "the machine" and "the 70W version" are that machine. A question about money that also names something else is
-   read with the machine's own name in their place, so each power, part and machine keeps to its own ("this and a 70W Hydra 9"). "A rotary for
-   this", "this rotary" and a bare "it" after a part that was named are about the part (gpt-review 12-22, blocked). */
+/* Who is meant (gpt-review 12-22, blocked four times while each wording had a rule of its own). Two rules decide, and nothing else:
+   1. A machine that is named is answered for itself. On a machine's page "this", "it" or "the 70W version" are the machine of the page only when no
+      name is said, or when they stand beside the name with an "and" between them ("this and a 70W Hydra 9"): never "this Hydra 9".
+   2. A machine is where a part goes ("a rotary for this machine", "the Cobra 10 chiller"), or it is bought itself: see goesTo() and toBuy(). */
 const PART_AFTER = "(?!\\s+(?:(?:co2|glass|rf|metal|replacement|spare)\\s+)*(?:air|rotary|chuck|chiller|cooler|cooling|filters?|fume|smoke|extractor|riser|base|stand|table|bed|lens|lenses|mirrors?|tubes?|head|software|licen[cs]e|training|feeder|conveyor|beam|combiner|parts?|accessor\\w*|materials?|kits?|bracket|power|module|camera|spot)\\b)";
+const PART_CJK = "(?!\\s*(?:用|上)?[的の]?\\s*(?:配件|附件|转轴|旋转|软件|材料|底座|冷水机|镜|管|滤|排烟|培训|授权|アクセサリー|ロータリー|ソフト|チラー|用))";
 const HERE = new RegExp([
   String.raw`(\b(?:for|fits?|on|with|to|of|in|onto) )?(?:\b(?:this|that|the|your) (?:(\d{2,3})\s*-?\s*w(?:atts?)?\s+)?(?:machine|laser|engraver|cutter|unit)\b${PART_AFTER}(?!\s+of\b)`,
   String.raw`\b(?:this|that) (?:version|model|one)\b(?!\s+of\b)`,
-  String.raw`\b(?:this|that|the) (\d{2,3})\s*-?\s*w(?:atts?)?\b(?!\s+(?:[\w-]+\s+){0,2}(?:tubes?|xrf|xt|cobra|hydra|vertigo|power|psu)\b)(?!\s+(?:(?:version|model|one)\s+)?(?:of|in|for)\s+(?:\w+\s+){0,2}(?:xrf|xt|cobra|hydra|vertigo)\b)(?: (?:version|model|one)\b)?`,
+  String.raw`\b(?:this|that|the) (\d{2,3})\s*-?\s*w(?:atts?)?\b(?!\s+(?:[\w-]+\s+){0,2}(?:tubes?|xrf|xt|cobra|hydra|vertigo|power|psu)\b)(?: (?:version|model|one)\b)?`,
   String.raw`(\b(?:this|that|it)(?=\s*(?:(?:with|and|plus|along|together|including|over|monthly|today|now|in (?:monthly|installments?|payments?)|by the month|per month|using|through|via)\b|[,+&?!.]|$)))`,
-  String.raw`这[台款](?!\s*(?:配件|转轴|旋转|软件|材料|底座|冷水机|镜|管))(?:机器|激光机|雕刻机|机)?|这个(?:机器|激光机|雕刻机)|它(?!的)|この(?:機械|マシン|機種)|\besta (?:máquina|láser)|\bcette machine|\bdiese[rn]? (?:maschine|laser))`,
+  String.raw`(?:\b(?:machine|laser|engraver)(?=\s*(?:(?:and|with|plus)\b|[+&]))|(?<=(?:\b(?:and|plus|with)\s+|[+&]\s*))(?:machine|laser|engraver)\b${PART_AFTER})`,
+  String.raw`(?:这[台款个])?(?:机器|激光机|雕刻机|整机|主机)${PART_CJK}|这[台款](?!机器|激光机|雕刻机)机?${PART_CJK}|这个(?=\s*(?:和|跟|与|及|加|配(?!件)|\+))|它(?!的)|(?:この)?(?:機械|マシン|機種|本体)${PART_CJK}`,
+  String.raw`\b(?:la|esta|una) (?:máquina|láser)|\b(?:la|cette|une) machine\b|\b(?:die|diese[rn]?|eine) (?:maschine|laser)\b)`,
 ].join("|"), "g");
+const AND = /(?:\b(?:and|or|plus|y|et|und)|\bas well as|\b(?:along|together) with|[+&]|和|跟|与|及|加上?|、|と)\s*$/, AND_NEXT = /^\s*(?:(?:and|or|plus|with|as well as|along with|together with|y|et|und)\b|[+&,]|和|跟|与|及|加|、|，|と)/;
+const partAt = (s) => Math.min(...[...PARTS.map(([re]) => re), OTHER_PART].map((re) => s.search(re)).filter((n) => n >= 0));
+const ITS_PRICE = /\b(?:how much|(?:the|a|what's|what is) (?:(?:total|full|combined|all-in|current|sale|best|the) )*(?:price|cost|total))\s+$/;
+/** Does "for the machine" (at i) say where a part goes? Yes when it opens the question or a part was said before it; "the price for the XRF
+    with LightBurn" is about the machine itself. */
+const goesTo = (s, i) => !s.slice(0, i).trim() || (partAt(s) < i && !ITS_PRICE.test(s.slice(0, i)));
+/** Rule 1: the question with the page's machine written out by name wherever it is meant. */
 function spelledOut(s, product) {
   const at = placeOf(product);
   if (!at || !(PRICE.test(s) || MONTHLY.test(s) || FINANCE.test(s) || PAYS.test(s) || SELLS.test(s)) || COMPARES(s) || RETURNS.test(s) || PLACED.test(s)) return s;
-  if (!soon(product.handle) && !goodsNamed(s) && !machinesIn(s, null).length) return s;
-  const part = Math.min(...[...PARTS.map(([re]) => re), OTHER_PART].map((re) => s.search(re)).filter((n) => n >= 0));
+  const names = [...s.matchAll(SERIES_NAME)].map((m) => m.index);
+  if (!soon(product.handle) && !goodsNamed(s) && !names.length) return s;
+  const part = partAt(s);
   return s.replace(HERE, (all, prep, w1, w2, bare, i) => {
-    const after = i > part, w = w1 || w2; // "a rotary for this machine" says where the rotary goes; "pay monthly for this machine and a rotary" is about both
-    if ((prep && (after || !s.slice(0, i).trim())) || (bare && after && !/^\s*(?:with|if i add|adding)\b/.test(s))) return all;
+    const w = w1 || w2, before = s.slice(0, i), rest = s.slice(i + all.length), joined = AND.test(before) && !/^(?:it|它)$/.test(all);
+    if (names.length) {
+      const first = i < names[0];
+      if (!(first ? AND_NEXT.test(rest) : joined && !w2)) return all; // "this Hydra 9", "the Hydra 9 with the 70W laser", "the Hydra 9, can I finance it"
+      if (w2 && (!/(?:version|model|one)$/.test(all) || !hasWatts(product, [w2]) || /\bof\b/.test(s.slice(i, names[0])))) return all; // "the 70W and 130W Cobra"
+    }
+    if (prep && !/^with /.test(prep) && goesTo(s, i)) return all; // "a rotary for this machine"
+    if (prep && /^with /.test(prep) && /\b(?:works?|compatible|used?|goes?|comes?)\s+$/.test(before)) return all;
+    if (bare && i > part && !joined && !/^\s*(?:with|if i add|adding)\b/.test(s)) return all; // "a rotary, can I finance it"
+    if (/(?:适合|适配|适用于?|用于|装在|用在|兼容|配在?)\s*$/.test(before) || (/(?:[给为]|\b(?:para|pour|für))\s*$/.test(before) && !AND_NEXT.test(rest))) return all;
     const gen = /gen ?2/i.test(product.name) ? " gen2" : at[1] === "hydra" ? " gen1" : "";
     return `${prep || ""}${w ? `${w}w ` : ""}${at[1]}${w && !hasWatts(product, [w]) ? "" : `${at[2] ? ` ${at[2]}` : ""}${gen}`} `;
   });
 }
+/* "the Hydra 9 with the 70W laser", "in the 70W version": a version of that machine, no second thing. */
+const AS_BUILT = /(?<=\b(?:xrf|xt|cobra|hydra|vertigo)(?:[\s-]*(?:\d{1,2}|pro|hybrid|gen(?:eration)?\s*\d|machine|laser))*\s+)(?:with|in) (?:a |an |the |its )?(\d{2,4})\s*-?\s*w(?:atts?)?\s+(?:(?:rf|co2|glass|metal)\s+)*(?:laser(?: tube| source)?|tube|version|option|source)\b(?!\s+(?:tube|rotary|air|software))/g;
 /* What a price is asked for. An accessory, a material or a service that is named is what is asked about: "for my XRF" only
    says where it goes. With a machine named as well ("the XRF with LightBurn") both prices are given. */
 const PRICE = /\b(?:price[sd]?|pricing|costs?|how expensive)\b|\bhow much(?: (?:is|are|was|for|would|money|do you (?:want|charge))\b|\s*[?.!]*$)/; // not "how much does it weigh"
@@ -540,9 +568,12 @@ const PARTS = [
   [/(?<!lens )\btubes?\b/, (p) => /laser-tube$/.test(p.handle)], [/leatherette/, (p) => p.category === "leatherette"], [/acrylic (?:sheet|pack|panel)s?/, (p) => p.category === "acrylic"],
 ];
 const OTHER_PART = /accessor|attachment|\bparts?\b|add-?ons?\b|\bkits?\b|materials?\b/;
-const FOR_MACHINE = /(?<!^\s*(?:what(?:'s| is|s) )?(?:the )?(?:how much|price|cost) )\b(?:for|to fit|fits?|fitting|compatible with|works? with|on|to use with)\s+(?:(?:my|the|a|an|our|your|this|that|new|old)\s+)*(?:\d{2,3}\s*-?\s*w(?:atts?)?\s+)?(?:onelaser\s+)?(?:(?:xrf|xt|cobra|hydra|vertigo)\b(?:\s*(?:pro|hybrid|dual|rf|gen(?:eration)?\s*\d|\d{2,3}\s*-?\s*w(?:atts?)?|-?\d{1,2}(?!\s*w|\d))\b)*|machine\b|laser\b(?!\s*tube))/g;
-/* "a riser base for the 70W version": what it has to fit, not what is bought. */
-const FOR_VERSION = /(?<!^\s*(?:what(?:'s| is|s) )?(?:the )?(?:how much|price|cost) )\b(?:for|to fit|fits?|fitting|compatible with|works? with|on)\s+(?:my|the|this|that|a|your)\s+\d{2,3}\s*-?\s*w(?:atts?)?\b(?!\s+(?:[\w-]+\s+){0,2}tubes?)(?:\s+(?:version|model|one)\b)?/g;
+const NAMED = String.raw`(?:xrf|xt|cobra|hydra|vertigo)\b(?:\s*(?:pro|hybrid|dual|rf|gen(?:eration)?\s*\d|\d{2,3}\s*-?\s*w(?:atts?)?|-?\d{1,2}(?!\s*w|\d))\b)*`;
+const FOR_MACHINE = new RegExp(String.raw`\b(?:for|to fit|fits?|fitting|compatible with|works? with|on|to use with)\s+(?:(?:my|the|a|an|our|your|this|that|new|old)\s+)*(?:(?:\d{2,3}\s*-?\s*w(?:atts?)?\s+)?(?:onelaser\s+)?(?:${NAMED}|machine\b|laser\b(?!\s*tube))|\d{2,3}\s*-?\s*w(?:atts?)?\b(?!\s+(?:[\w-]+\s+){0,2}tubes?)(?:\s+(?:version|model|one)\b)?)`, "g");
+/* "the Cobra 10 chiller": the chiller made for it. */
+const ITS_PART = new RegExp(String.raw`(?:\d{2,3}\s*-?\s*w(?:atts?)?\s+)?\b${NAMED}\s+(?=(?:(?:laser|co2|glass|rf|metal|replacement|spare)\s+)*(?:rotary|chuck|chiller|filters?|riser|lens|lenses|mirrors?|tubes?|accessor\w*|parts?|software|training|feeder|conveyor|air assist|fume extractor)\b)`, "g");
+/** Rule 2: the question without the machines that only say where a part goes. What is left is what would be bought. */
+const toBuy = (s) => s.replace(FOR_MACHINE, (m, i, all) => (/^for|^on/.test(m) && !goesTo(all, i) ? m : " ")).replace(ITS_PART, " ").replace(TUBE_WATTS, " ");
 /* The machine as the accessories' own list knows it (fits, src/data/site.js). */
 const fitKeys = (p, setup) => (p.series === "cobra" ? ["cobra"] : p.series === "vertigo" ? ["vertigo"] : /hydra/.test(p.handle) ? (p.series === "legacy" ? ["hg1"] : /hydra-7/.test(p.handle) ? ["hg2rf"] : setup || ["hg2rf", "hg2hy"]) : ["x"]);
 /* The Hydra 9, 13 and 16 Gen2 come as Pro (RF tube only) or Hybrid (RF and glass tube): the one that was said, else null (both). */
@@ -585,7 +616,7 @@ function partPrice(s, product) {
   const said = s.replace(NO_SPARE, " "), kinds = PARTS.filter(([re]) => re.test(said)), other = OTHER_PART.test(s), setup = setupOf(s);
   if (!kinds.length && !other) return null;
   const call = withChat([["Shop accessories", store("/collections/accessories")], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), next = ["Which accessories fit?", "Talk to a person"];
-  const alone = s.replace(FOR_MACHINE, " ").replace(FOR_VERSION, " ").replace(TUBE_WATTS, " "), asked = machinesIn(alone, product?.kind === "machine" ? product : null), named = machinesIn(s, null);
+  const alone = toBuy(s), asked = machinesIn(alone, product?.kind === "machine" ? product : null), named = machinesIn(s, null);
   const none = [...named, ...asked].find((x) => x.none);
   const own = named.length ? named.filter((x) => x.h).map((x) => byHandle[x.h]) : product?.kind === "machine" ? [product] : []; // what it has to fit
   const tube = /\bglass(?: laser)? tube/.test(said) ? /glass/ : /\b(?:rf|metal)(?: laser| metal)? tube/.test(said) ? /metal/ : null; // which of the two tubes
@@ -669,18 +700,20 @@ function soonMachine(s, product) {
 }
 const SAFETY = [ASK_FIRST, HARD_NOTE, BARE_NOTE, PVC_NOTE];
 const goodsNamed = (s) => SOFT.test(s) || OTHER_PART.test(s) || PARTS.some(([re]) => re.test(s.replace(NO_SPARE, " ")));
+const wantsToBuy = (s) => goodsNamed(s) && [PRICE, MONTHLY, FINANCE, PAYS, SELLS].some((re) => re.test(s)) && ![TERMS, RETURNS, CANCEL, PLACED, OWED, SAMPLE, VISIT, NOT_OURS, PEOPLE, /refurb/].some((re) => re.test(s)) && !SHIP_COST(s) && !COMPARES(s);
 function usualReply(s, product) {
   const waits = soonMachine(s, product);
   const said = anyReply(s, product), lines = [].concat(said?.text);
   if (lines.some((x) => SAFETY.includes(x))) return said; // what a material does under a laser comes before any price
-  if (!waits) { // "monthly for the XRF Gen2 and the Cobra 10": an answer that sells says first which of them can't be ordered
-    const early = OFFERS.test(plain(said?.text)) && !lines.includes(NOT_YET) && [...machinesIn(s, product).map((x) => byHandle[x.h || x.page])].find((p) => p && soon(p.handle));
-    return early ? { ...said, text: [...soonReply(early, s, product).text, FOR_REST, ...lines] } : said; // then whom the rest of the answer is for
+  if (!waits) { // machines and parts together, two machines: whatever the answer is, it says first which of them can't be ordered
+    const early = (OFFERS.test(plain(said?.text)) || wantsToBuy(s)) && !lines.includes(NOT_YET) && machinesIn(toBuy(s), product).map((x) => byHandle[x.h || x.page]).find((p) => p && soon(p.handle));
+    return early ? { ...said, text: [...soonReply(early, s, product).text, said?.text?.tpl !== NO_FIT && FOR_REST, ...lines] } : said; // then whom the rest of the answer is for
   }
   if (PRICE.test(s) || MONTHLY.test(s) || SELLS.test(s) || PAYS.test(s)) return soonReply(waits, s, product);
   return OFFERS.test(plain(said.text)) ? soonReply(waits, s, product) : said;
 }
 const personReply = () => ({ src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
+const supportReply = () => ({ text: faq("How does support"), links: withChat([["Contact support", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
 /* These buttons answer for the machine of the page: not under an answer about another one (gpt-review 12-22, blocked). */
 const OF_THE_PAGE = ["Key specs", "Is it on sale?", "What do owners say?", "Which accessories fit?", "Monthly payments for this machine", "Compare the other sizes"];
 const away = (a) => ({ ...a, next: [...new Set([...(a.next || []).filter((q) => !OF_THE_PAGE.includes(q)), "Which laser fits me?", "Talk to a person"])] });
@@ -723,6 +756,7 @@ function anyReply(s, product) {
   }
   if ((!topic || picking) && unknownWork(s)) return askFirst;
   if (sample || visit) return sample || visit; // only now: "Can you cut ABS samples?" is first a question about ABS
+  if (PEOPLE.test(s)) return /repair|broken|ticket/.test(s) || (/support/.test(s) && ![PRICE, MONTHLY, FINANCE, ON_SALE].some((re) => re.test(s))) ? supportReply() : personReply(); // whoever asks for a person gets one, whatever it is about (gpt-review 12-22, blocked)
   if (START.test(s) || (picking && !topic && !COMPARES(s))) return pickReply();
   /* Software, training and other services are final sale (Refund Policy) and nothing is shipped: never the machines'
      returns, freight or warranty for them, whichever of the three is asked about. */
@@ -737,7 +771,6 @@ function anyReply(s, product) {
     const about = products.filter((p) => p.kind !== "machine" && PARTS.some(([re, is]) => re.test(s) && is(p)));
     if (about.length) return { ...compatReply(), cards: about.slice(0, 6) };
   }
-  if (PEOPLE.test(s) && !topic && !/support|repair|broken|ticket/.test(s)) return personReply(); // before prices, deals and machines (gpt-review 12-22, blocked)
   if (NOT_OURS.test(s) && !topic) return personReply();
   if (PRICE.test(s) && !topic && !MONTHLY.test(s)) { const part = partPrice(s, product); if (part) return part; }
   const models = machinesIn(s, product), missing = models.find((x) => x.none);
@@ -781,7 +814,7 @@ function anyReply(s, product) {
   if (has(s, ["software", "lightburn"]) || /\b(mac|macos|macbook|imac|windows|pc)\b/.test(s)) // whole words: "machine" is not a Mac
     return { text: faq("Which software"), cards: list(["lightburn-software-pro-license-key"]) };
   if (has(s, ["support", "help after", "broken", "repair", "service"]))
-    return { text: faq("How does support"), links: withChat([["Contact support", "https://zohodesk.1laser.com/portal/en/newticket"]]) };
+    return supportReply();
   // the table shows the models the visitor named ("Cobra 8 and Hydra 13"), else one representative per named series, else three
   const named = models.map((m) => m.h);
   const lineUp = letters(s) === "showmelasermachines" || has(s, ["other series"]); // our own button on accessory and material pages

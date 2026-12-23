@@ -351,6 +351,7 @@ export default {
   "reviews of the": "avis sur",
   "Verified buyer": "Acheteur vérifié",
   "{name}: our team can tell you when it's available again.": "{name} : notre équipe peut vous dire quand il sera de nouveau disponible.",
+  "The rest of what you asked isn't in its published specs. Our team can check for you.": "Le reste de votre question ne figure pas dans ses caractéristiques publiées. Notre équipe peut vérifier pour vous.",
   "{name} is out of stock right now. Our team can tell you when it's back.": "{name} est actuellement en rupture de stock. Notre équipe peut vous dire quand il sera de retour.",
   "Read owner reviews": "Lire les avis des propriétaires",
   "I can't confirm one that fits the {name}. Our team can check for you.": "Je ne peux pas confirmer lequel convient à la {name}. Notre équipe peut vérifier pour vous.",

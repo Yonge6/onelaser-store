@@ -349,6 +349,7 @@ export default {
   "reviews of the": "条评价，机型",
   "Verified buyer": "已验证买家",
   "{name}: our team can tell you when it's available again.": "{name}：什么时候恢复供应，可以问我们的团队。",
+  "The rest of what you asked isn't in its published specs. Our team can check for you.": "您问的其他几项，公开参数里没有。可以让我们的团队帮您确认。",
   "{name} is out of stock right now. Our team can tell you when it's back.": "{name} 目前缺货，什么时候到货可以问我们的团队。",
   "Read owner reviews": "看机主评价",
   "I can't confirm one that fits the {name}. Our team can check for you.": "我没法确认哪一款适配 {name}，我们的团队可以帮你核对。",
