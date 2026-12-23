@@ -90,13 +90,14 @@ function Cost({ variant, sheet }) {
 }
 
 /** The bottom bar: only while the page's own button is out of view. The button itself, not the box around it: the booking app puts a button of
-    its own in there, so the box is watched, less what stands above the button in it and the button's upper part. */
+    its own in there, so the box is watched, less what stands above the button in it and the button's upper part; at the top
+    less the menu's height, as on the machine pages (pdp.js). */
 function Bar({ watch, price, line, button }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     if (!watch.current) return undefined;
     const b = watch.current.querySelector(".buy, .buy-now, #appointo-btn"), above = b ? Math.max(0, Math.round(b.getBoundingClientRect().top - watch.current.getBoundingClientRect().top)) : 0;
-    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting), { rootMargin: `0px 0px -${previewBar() + above + 20}px` });
+    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting), { rootMargin: `-60px 0px -${previewBar() + above + 20}px` });
     io.observe(watch.current);
     return () => io.disconnect();
   }, [watch]);
