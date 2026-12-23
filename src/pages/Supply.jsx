@@ -462,7 +462,7 @@ function Accessory({ product }) {
           </>}
 
           {a.booked ? <div ref={btn}><BookButton handle={product.handle} /></div> : <>
-          {(qty > 1 || both || left) && <p className="su-total"><span>{both || left ? t("Total") : tf("Quantity {n}", { n: qty })}</span><b>{money(total)}</b></p>}
+          {(qty > 1 || both || left) && <p className="su-total"><span>{both || left ? t("Total") : tf("Quantity {n}", { n: qty })}{both && !left && <small>{money(variant.price * qty)} + {money(needV.price)}</small>}</span><b>{money(total)}</b></p>}
           <div className="su-add" ref={btn}>
             {!wait && <QtyStepper value={qty} min={1} disabled={busy} onChange={change(setQty)} />}
             {button}

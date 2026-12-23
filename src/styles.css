@@ -5861,7 +5861,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-note { margin-top: 16px; font-size: 14px; line-height: 20px; color: #515157; }
 .su-need { display: flex; gap: 16px; align-items: center; padding: 16px; border: 1px solid #e4e4e7; border-radius: 16px; color: inherit; text-decoration: none; }
 .su-need > span { flex: 1; min-width: 0; } .su-need > input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--brand); cursor: pointer; } .su-need:has(input) { cursor: pointer; } .su-need.on { border-color: var(--brand); background: #fff7f4; }
-.su-need small a { color: #0a70aa; white-space: nowrap; }
+.su-need small a { color: #0a70aa; white-space: nowrap; } .su-total small { margin-left: 8px; font-size: 14px; line-height: 20px; color: var(--su-soft); }
+@media (max-width: 600px) { .su-need { flex-wrap: wrap; row-gap: 4px; } .su-need > span { flex-basis: calc(100% - 128px); } .su-need > em { flex-basis: 100%; padding-left: 88px; } .su-need:has(input) > em { padding-left: 124px; } }
 .su-need:not(.on):hover { border-color: #a1a1aa; } .su-need img { width: 72px; height: 72px; object-fit: contain; border-radius: 12px; background: #f4f4f5; }
 .su-need b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--title); } .su-need small { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: #515157; } .su-need em { font-style: normal; font-weight: 600; color: var(--title); }
 .su-video { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 300px)); gap: 24px; margin: 0; padding: 0; list-style: none; }
