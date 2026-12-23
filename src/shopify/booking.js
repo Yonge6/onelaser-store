@@ -4,11 +4,35 @@
    Checked by scripts/check-booking-load.mjs. */
 export const CALENDAR = '<div class="appointo-custom-btn" data-appointo-product-handle="sales-consultation-call" type="embed"></div>';
 
+const ASKED = /appointo\.me\/scripttag\/(product|calendar_availability|next_availabile_timeslot)\b/;
+/* How the app's requests ended. Its errors are kept from us (a script of another site) and Safari's list of requests names no status, so the
+   page's fetch is watched: handed on untouched, only what comes back is noted. days: the last request for a month was answered; false
+   while it is on its way and after it failed. The calendar alone does not tell: the month before brings the first of the next one along,
+   which stays open to pick when that month's own answer is refused. */
+export function answers(w = window) {
+  if (w.__os26Answers) return w.__os26Answers;
+  const net = w.__os26Answers = { days: true, failed: new Set() }, real = w.fetch;
+  if (typeof real !== "function") return net;
+  let last = 0;
+  w.fetch = function (...a) {
+    const got = real.apply(this, a), url = String(a[0]?.url ?? a[0]);
+    if (ASKED.test(url)) {
+      const n = url.includes("/calendar_availability") ? ++last : 0;
+      if (n) net.days = false;
+      got.then((r) => r.ok, () => false).then((ok) => {
+        if (n && n === last) net.days = ok;
+        if (!ok) for (const f of net.failed) f();
+      });
+    }
+    return got;
+  };
+  return net;
+}
 /** Something of the app's stands there (its calendar, with or without open days). */
 export const framed = (el) => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
 /** …and the days have come: open days, or the app's own words that this month has none. Days alone say nothing: after a refused answer the
     app takes its cover away and leaves every day gray. stood = they have been there before: a page after the calendar has none, and is fine. */
-export const hasDays = (el, stood = false) => framed(el) && !el.querySelector(".vanilla-calendar-loader-overlay--visible")
+export const hasDays = (el, stood = false) => framed(el) && globalThis.__os26Answers?.days !== false && !el.querySelector(".vanilla-calendar-loader-overlay--visible")
   && (el.querySelector(".vanilla-calendar-date") ? !!el.querySelector(".vanilla-calendar-date--active, #apt-no-availability") : stood && !el.querySelector('[class*="vanilla-calendar"]'));
 /** Asks for the month in view again and leaves the month where it is (the app does that when a time zone is picked). false: it cannot be. */
 export function askMonth(el) {
@@ -20,7 +44,6 @@ export function askMonth(el) {
 
 const WAITS = [8000, 12000, 15000, 20000, 30000, 60000]; // how long an answer may take before it is asked for again
 const SOON = [1500, 4000, 8000, 15000, 30000, 60000]; // after a request that failed for certain
-const ASKED = /appointo\.me\/scripttag\/(product|calendar_availability|next_availabile_timeslot)\b/;
 const SRC = 'script[src*="appointo_bundle"]';
 
 const LATE = 20000; // the app's script itself: a weak line needs its time, asking for it anew too early would only start it over
@@ -66,15 +89,9 @@ export function keepAsking({ here, ask, month = () => false, tell = () => {}, tr
     if (n > 1) say(stood ? "stuck" : "slow"); // the second time in vain: the visitor is told, and it goes on in the background
     go();
   };
-  /* Its errors are kept from us (a script of another site), but the browser's list of requests says how each of them ended. An answer that
-     did come is followed by its days at once, so here() is what counts, and a browser that tells no status does no harm. */
-  let list = null;
-  try {
-    list = new w.PerformanceObserver((l) => {
-      if (since && !over && !here(stood) && l.getEntries().some((x) => ASKED.test(x.name) && (x.responseStatus === 0 || x.responseStatus >= 400))) over = clock() + SOON[Math.min(n, SOON.length - 1)];
-    });
-    list.observe({ type: "resource" });
-  } catch { /* an older browser: the waiting times do */ }
+  /* a request that failed for certain is asked for again sooner than one without an answer */
+  const net = answers(w), failed = () => { if (since && !over && !here(stood)) over = clock() + SOON[Math.min(n, SOON.length - 1)]; };
+  net.failed.add(failed);
   const back = () => { if (!here(stood)) { n = 0; go(); } };
   w.addEventListener("online", back);
   const timer = w.setInterval(look, 400);
@@ -83,6 +100,6 @@ export function keepAsking({ here, ask, month = () => false, tell = () => {}, tr
     look,
     given: () => n >= tries,
     again: () => { n = 0; say(stood ? "ready" : "wait"); go(true); },
-    stop: () => { w.clearInterval(timer); list?.disconnect(); w.removeEventListener("online", back); },
+    stop: () => { w.clearInterval(timer); net.failed.delete(failed); w.removeEventListener("online", back); },
   };
 }
