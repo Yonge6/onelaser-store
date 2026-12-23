@@ -6,6 +6,7 @@ import { Card } from "./Collection.jsx";
 import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, fromSaved, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
 import { SOLD, gearFor, jobShop, lensFor, lensesNotFor, sheetsFor } from "../data/settingsShop.js";
 import { MATERIALS, ROTARIES } from "../data/supplies.js";
+import { TICKET } from "../data/supportPages.js";
 import { PRERENDER } from "../shopify/shop.js";
 import "../settings.css";
 
@@ -15,7 +16,6 @@ import "../settings.css";
    Every table is drawn, the ones not picked are hidden, so the page drawn ahead of time holds every value.
    A thickness without a speed has no usable setting: it is named in one line under the table instead of a row of ×. */
 
-const TICKET = "https://zohodesk.1laser.com/portal/en/newticket";
 const KEY = "onelaser-settings-pick";
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const cell = (v) => (v === NONE ? <span title={t("No setting listed")}>×</span> : v);
@@ -111,8 +111,8 @@ function MaterialCard({ material, id, laser, on, doubt }) {
           </tr>
         ))}</tbody>
       </table>
-      {doubt && <p className="lset-doubt"><Icon name="headset" size={18} /><span>{t("We are double-checking these numbers.")} <Link href={TICKET}>{t("Ask support before you use them.")}</Link></span></p>}
-      {noLens.length > 0 && <p className="lset-without lset-nolens">{tf("Our {size} lens is not made for {machine}.", { size: noLens.join(", "), machine: on.name })} <Link href={TICKET}>{t("Ask support which lens to use.")}</Link></p>}
+      {doubt && <p className="lset-doubt"><Icon name="headset" size={18} /><span>{t("We are double-checking these numbers.")} <Link to={TICKET}>{t("Ask support before you use them.")}</Link></span></p>}
+      {noLens.length > 0 && <p className="lset-without lset-nolens">{tf("Our {size} lens is not made for {machine}.", { size: noLens.join(", "), machine: on.name })} <Link to={TICKET}>{t("Ask support which lens to use.")}</Link></p>}
       {without.length > 0 && <p className="lset-without">{tf("No settings for {list} with this laser.", { list: without.join(", ") })}</p>}
     </article>
   );
@@ -154,7 +154,7 @@ export default function Settings() {
         <section aria-labelledby="lset-1">
           <div className="lset-head">
             <h2 className="lset-step" id="lset-1">{t("1. Pick your machine")}</h2>
-            <p>{t("Don’t see your machine?")} <Link href={TICKET}>{t("Ask support")}</Link></p>
+            <p>{t("Don’t see your machine?")} <Link to={TICKET}>{t("Ask support")}</Link></p>
           </div>
           <div className="lset-machines">
             {MACHINES.map((m) => (
@@ -173,7 +173,7 @@ export default function Settings() {
         {!tab && <div className="lset-empty">
           <h2>{tf("No settings for {laser} yet", { laser: `${machine.name}\u00a0·\u00a0${laserName(laser)}` })}</h2>
           <p>{t("Tell our support team your material and thickness, and they will help you.")}</p>
-          <Link href={TICKET} className="btn-soft">{t("Ask support")}</Link>
+          <Link to={TICKET} className="btn-soft">{t("Ask support")}</Link>
         </div>}
 
         <div className="lset-work" hidden={!tab}>
@@ -204,7 +204,7 @@ export default function Settings() {
             {tab && !material && <div className="lset-empty">
               <h2>{tf("No settings for {material} with this laser", { material: materialName(at.material) })}</h2>
               <p>{t("Pick another material, or ask our support team.")}</p>
-              <Link href={TICKET} className="btn-soft">{t("Ask support")}</Link>
+              <Link to={TICKET} className="btn-soft">{t("Ask support")}</Link>
             </div>}
             {buys.length > 0 && <section className="lset-job" aria-labelledby="lset-job">
               <h2 id="lset-job">{SOLD[material] ? t("Shop for this job") : tf("For your {machine}", { machine: machine.name })}</h2>

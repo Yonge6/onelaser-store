@@ -8,7 +8,9 @@ export const storePic = (name, width) => `${FILES}${name}?width=${width}`;
 
 export const PHONE = { text: "(626) 800-4130", href: "tel:+16268004130" };
 export const MAIL = { support: "cs@1laser.com", sales: "sales@1laser.com", media: "bd@1laser.com", reseller: "cs@1laser.com" };
-export const TICKET = "https://zohodesk.1laser.com/portal/en/newticket";
+/* Submit a ticket (src/pages/Ticket.jsx, template page.os26-ticket): a page of the store, with the store's menu. Every link to
+   a ticket uses TICKET (scripts/check-support-pages.mjs). */
+export const TICKET = "/pages/after-sales-service";
 export const FACEBOOK_GROUP = "https://www.facebook.com/groups/onelaserofficial/";
 export const FACEBOOK_PAGE = "https://www.facebook.com/onelaser.official";
 export const MAKER_PLAYLIST = "https://www.youtube.com/watch?v=RxgWwJg5kAk&list=PLs2zh-VtJKZIlNuyOBusoZl9SvN68aLDZ";
@@ -19,6 +21,34 @@ export const MAKER_PLAYLIST = "https://www.youtube.com/watch?v=RxgWwJg5kAk&list=
    word and in English in every language (scripts/check-support-pages.mjs compares it with the saved live wording). */
 export const MESSAGE_HOOK = "https://hooks.zapier.com/hooks/catch/20175189/3Vv3chg5Nb7EoroF/";
 export const TOPICS = ["Sales question", "Quote request", "Order or shipping", "Technical support", "Other"];
+/* The help desk's own web form (Zoho Desk), as the team put it on this page (sections/zoho-after-sale.liquid, a copy in
+   scripts/fixtures): the same address, hidden fields and names, so what is sent becomes a ticket there. A new form made in
+   Zoho means new values here (scripts/check-support-pages.mjs compares them with the copy). */
+export const TICKET_FORM = {
+  action: "https://desk.zoho.com/support/WebToCase", captcha: "https://desk.zoho.com/support/GenerateCaptcha?action=getNewCaptcha&_=",
+  hidden: { xnQsjsdp: "edbsn64789a9443d1dd7e0c27c48596e797c2", xmIwtLD: "edbsn4e05d3411742ac67018458d5da557a127c41ab6313e278627a78facdc1873cdd", actionType: "Q2FzZXM=", returnURL: "https://www.1laser.com" },
+  files: 5, fileMB: 20, // per file
+  refused: ["ade", "adp", "apk", "appx", "appxbundle", "bat", "cab", "cer", "chm", "cmd", "com", "cpl", "dll", "dmg", "exe", "hlp", "hta", "ins", "iso", "isp", "jar", "js", "jse", "lnk", "mde", "msc", "msi", "msix", "msixbundle", "msp", "mst", "nsh", "pif", "ps1", "pst", "reg", "scr", "sct", "shb", "sys", "tmp", "url", "vb", "vbe", "vbs", "vxd", "wsc", "wsf", "wsh", "terminal"],
+};
+/* "Classification" of that form: value is what Zoho takes, word for word; the page shows it in everyday words (typeName). */
+export const TICKET_TYPES = [
+  { id: "hardware", icon: "bolt", value: "Hardware/ Functionality Issue and Questions" },
+  { id: "software", icon: "tv", value: "Software Usage/ Setting Issue and Questions" },
+  { id: "setup", icon: "box", value: "First Time Setup Support" },
+  { id: "alignment", icon: "target", value: "Alignment Issue and Questions" },
+  { id: "accessory", icon: "layers", value: "Accessories Usage/ Setting Issue and Questions" },
+  { id: "other", icon: "help", value: "Others" },
+];
+/* Zoho takes no form without these; "said" is the page's own name for what becomes the Description. */
+export const TICKET_NEEDED = ["Classification", "Subject", "said", "First Name", "Contact Name", "Email", "Phone", "zsWebFormCaptchaWord"];
+export const TICKET_MACHINES = ["XRF", "XT", "Hydra 7", "Hydra 9", "Hydra 13", "Hydra 16", "Hydra 7 Gen2", "Hydra 9 Gen2", "Hydra 13 Gen2", "Hydra 16 Gen2", "Cobra 8", "Cobra 10", "Cobra 14", "VertiGo"];
+/** The description as the team reads it: Zoho's form has no field for the machine, so it stands on top. */
+export const ticketText = (machine, text) => (machine ? `Machine: ${machine}\n\n${text}` : text);
+/* Zoho leads a sent form to the home page, without a word. The page leaves this note when it sends one and takes it back when the
+   visitor returns to it (a wrong code); the home page then says that the ticket is in (src/shopify/entry.jsx). */
+const SENT = "os26-ticket-sent";
+export const noteTicket = (on) => { try { if (on) sessionStorage.setItem(SENT, String(Date.now())); else sessionStorage.removeItem(SENT); } catch { /* private mode: no word on the home page */ } };
+export const ticketJustSent = () => { try { const at = +sessionStorage.getItem(SENT); sessionStorage.removeItem(SENT); return at > 0 && Date.now() - at < 180000; } catch { return false; } };
 export const SMS_CONSENT = ["Yes, I agree to receive conversational text messages from OneLaser. Message types: one-to-one conversations with OneLaser sales and support staff about my inquiry, including product questions, quote follow-ups, order updates, call scheduling and technical support. No marketing messages. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. See our ", ["Privacy Policy", "/pages/privacy-policy"], " and ", ["SMS Terms", "/pages/sms-terms"], "."];
 export const smsConsentText = SMS_CONSENT.map((part) => (Array.isArray(part) ? part[0] : part)).join("");
 

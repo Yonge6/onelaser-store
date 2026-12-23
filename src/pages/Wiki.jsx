@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import wiki from "../data/wiki.json";
+import { TICKET } from "../data/supportPages.js";
 import { t, tf, getLang, localeTag } from "../i18n.js";
 import { asset, byHandle, frontImg, go, img } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
@@ -20,7 +21,6 @@ const POPULAR_SEARCHES = ["Firmware", "Air assist", "Autofocus", "LightBurn", "C
 const POPULAR_GUIDES = ["x-series/firmware-upgrade", "onelaser-cobra/air-assist-fails-to-turn-off", "x-series/incorrect-autofocus-focal-distance", "vertigo/first-time-setup-guide", "x-series/unboxing", "software-app/lightburn-2-1-device-camera-errors"];
 // Each family's old landing page on wiki.1laser.com, shown first as "Start here".
 const START = { "x-series": "x-series/overview", "hydra-series": "hydra-series/overview", cobra: "onelaser-cobra", vertigo: "vertigo/vertigo-series-wiki", software: "software-app", accessories: "accessories/overview", materials: "material-library", general: "faq" };
-const SUPPORT_TICKET = "https://zohodesk.1laser.com/portal/en/newticket";
 
 const familyName = (f) => ({ "x-series": t("X Series"), "hydra-series": t("Hydra Series"), cobra: t("Cobra Series"), vertigo: t("VertiGo"), software: t("Software & firmware"), accessories: t("Accessories"), materials: t("Materials"), basics: t("Laser basics & care"), general: t("General help") })[f] || f;
 const familyText = (f) => ({
@@ -207,7 +207,7 @@ function Help() {
         <span className="wk-help-icon"><Icon name="headset" size={28} tone /></span>
         <div><h2>{t("Still need help?")}</h2><p>{t("Our U.S. support team can help with your machine.")}</p></div>
         <div className="wk-help-actions">
-          <Link href={SUPPORT_TICKET} className="btn-primary">{t("Open a support ticket")}</Link>
+          <Link to={TICKET} className="btn-primary">{t("Open a support ticket")}</Link>
           <Link to="/pages/sales-consultation" className="btn-soft">{t("Book a free call")}</Link>
         </div>
       </div>
@@ -427,7 +427,7 @@ function SafetyNote({ safety = [] }) {
         {strong && <p><b>{t("This fix switches off a safety protection.")}</b> {t("Please contact our support team before trying it, so a technician can confirm it's the right fix for your machine.")}</p>}
         {safety.includes("fire") && <p><b>{t("If a fire grows or spreads, get everyone out and call the fire department (911 in the U.S.).")}</b> {t("Only fight a small fire you can put out safely.")}</p>}
         {safety.includes("electrical") && !strong && <p>{t("Before opening any panel, turn the machine off and unplug it. If you're not comfortable working inside the machine, our support team can help.")}</p>}
-        {(strong || safety.includes("electrical")) && <Link href={SUPPORT_TICKET}>{t("Open a support ticket")} →</Link>}
+        {(strong || safety.includes("electrical")) && <Link to={TICKET}>{t("Open a support ticket")} →</Link>}
       </div>
     </div>
   );

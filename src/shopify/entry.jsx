@@ -28,6 +28,7 @@ import Finance from "../pages/Finance.jsx";
 import Payment from "../pages/Payment.jsx";
 import About from "../pages/About.jsx";
 import LoanForm from "../pages/LoanForm.jsx";
+import Ticket from "../pages/Ticket.jsx";
 import HelpChoose from "../pages/HelpChoose.jsx";
 import Reviews from "../pages/Reviews.jsx";
 import Catalog from "../pages/Catalog.jsx";
@@ -39,9 +40,10 @@ import { CompareEntry } from "../components/CompareMachines.jsx";
 import { homeReviews, reviewSeries } from "../data/site.js";
 import PdpReviews from "../components/PdpReviews.jsx";
 import { hoverPlay } from "../hoverPlay.js";
-import { OLD_PAGE, STORE_CART, collectionKey, drawBookingCalendar, keepPart, layer, shopData } from "./shop.js";
+import { OLD_PAGE, STORE_CART, collectionKey, drawBookingCalendar, keepPart, layer, shopData, toast } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { refurbPages } from "./refurb.js";
+import { ticketJustSent } from "../data/supportPages.js";
 import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
@@ -152,7 +154,7 @@ function start() {
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
   mount("os26-header", () => <><Header path={path} /><Popup /></>); // the cart that slides in is the store's own on every page (snippets/cart-drawer.liquid)
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
-  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.page === "financing" ? () => <Finance /> : d.page === "payment" ? () => <Payment /> : d.page === "about" ? () => <About /> : d.page === "loan" ? () => <LoanForm /> : d.page === "contact" ? () => <Contact /> : d.page === "community" ? () => <Community /> : d.page === "stories" ? () => <Stories /> : d.page === "rewards" ? () => <Rewards /> : d.page === "partners" ? () => <Partners /> : d.page === "choose" ? () => <HelpChoose /> : d.page === "reviews" ? () => <Reviews /> : d.page === "catalog" ? () => <Catalog /> : d.page === "notfound" ? () => <NotFound /> : d.page === "search" ? () => <Search /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
+  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.page === "financing" ? () => <Finance /> : d.page === "payment" ? () => <Payment /> : d.page === "about" ? () => <About /> : d.page === "loan" ? () => <LoanForm /> : d.page === "contact" ? () => <Contact /> : d.page === "ticket" ? () => <Ticket /> : d.page === "community" ? () => <Community /> : d.page === "stories" ? () => <Stories /> : d.page === "rewards" ? () => <Rewards /> : d.page === "partners" ? () => <Partners /> : d.page === "choose" ? () => <HelpChoose /> : d.page === "reviews" ? () => <Reviews /> : d.page === "catalog" ? () => <Catalog /> : d.page === "notfound" ? () => <NotFound /> : d.page === "search" ? () => <Search /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
   if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product
@@ -190,6 +192,7 @@ function start() {
   teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
   if (STORE_CART()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (STORE_CART()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
+  if (home && ticketJustSent()) toast(t("We got your ticket. Our support team will get back to you by email.")); // Zoho leads there after a ticket (src/pages/Ticket.jsx)
   hoverPlay(); // a video card plays while the mouse is over it (src/hoverPlay.js)
   keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }

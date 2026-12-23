@@ -26,6 +26,7 @@ const PAGE_TEMPLATES = [
   ["/pages/about-us", "os26-about", "about-us-v2"],
   ["/pages/onelaser-loan-form", "os26-loan", "ascentium-loan-form"],
   ["/pages/contact-us", "os26-contact", "contact"],
+  ["/pages/after-sales-service", "os26-ticket", "after-sales-service"],
   ["/pages/laser-engraving-community", "os26-community", "community"],
   ["/pages/testimonials", "os26-stories", "user-testimonial"],
   ["/pages/onelaser-rewards", "os26-rewards", "onelaser-loyalty-program"],

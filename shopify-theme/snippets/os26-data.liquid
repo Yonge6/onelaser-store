@@ -16,6 +16,8 @@
     assign os26_page = 'settings'
   elsif request.page_type == 'page' and template.suffix == 'os26-contact'
     assign os26_page = 'contact'
+  elsif request.page_type == 'page' and template.suffix == 'os26-ticket'
+    assign os26_page = 'ticket'
   elsif request.page_type == 'page' and template.suffix == 'os26-community'
     assign os26_page = 'community'
   elsif request.page_type == 'page' and template.suffix == 'os26-stories'

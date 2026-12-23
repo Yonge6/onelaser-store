@@ -1,0 +1,437 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "assist_banner_kYwFjH": {
+      "type": "assist-banner",
+      "name": "Assist Banner",
+      "settings": {
+        "page_name": "OneLaser User Manual",
+        "title": "<p>OneLaser User Manual</p>",
+        "text": "Your complete guide to setting up and using OneLaser machine.",
+        "image_pc": "shopify://shop_images/OneLaser_User_Guide_desktop.jpg",
+        "image_mb": "shopify://shop_images/OneLaser_User_Guide_Mobile.jpg",
+        "show_breadcrumb": true,
+        "pc_height": 500,
+        "text_max_width": 645,
+        "color": "#ffffff",
+        "filter": false
+      }
+    },
+    "multicolumn_hWrKVb": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_NMpLf3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XRF_User_Manual.jpg",
+            "coloe_txt": "black",
+            "title": "OneLaser XRF User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/2025_OneLaser_X_Series_User_Manual_f755315f-1c5e-4a46-9cea-4fe46f786cf9.pdf?v=1750223658\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/2025_OneLaser_X_Series_User_Manual_f755315f-1c5e-4a46-9cea-4fe46f786cf9.pdf?v=1750223658\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_8ThHL8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/OneLaser_XT_User_Manual.jpg",
+            "coloe_txt": "black",
+            "title": "OneLaser XT User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/OneLaser_X_Series_User_s_Manual--20250108.pdf?v=1741331097\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/OneLaser_X_Series_User_s_Manual--20250108.pdf?v=1741331097\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_NMpLf3",
+        "column_8ThHL8"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "X Series",
+        "sub_title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_XGBK3x": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_kR9n6H": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/HYDRA_7_GEN_2.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 7 Gen2",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3AyX3V": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/HYDRA_9_GEN_2.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 9 Gen2",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_zW6qYU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/HYDRA_13_GEN_2.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 13 Gen2",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_pqnQEL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/HYDRA_16_GEN_2.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 16 Gen2",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_kR9n6H",
+        "column_3AyX3V",
+        "column_zW6qYU",
+        "column_pqnQEL"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Hydra Gen2 Series",
+        "sub_title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_Y3WBRi": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_ELjreW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Hydra_7_User_Manual.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 7 User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097\" target=\"_blank\" title=\"Hydra 7 User Manual\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_6bwxaJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Hydra_9_User_Manual.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 9 User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097\" target=\"_blank\" title=\"Hydra 9 User Manual\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_AwT4XN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Hydra_13_User_Manual.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 13 User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097\" target=\"_blank\" title=\"Hydra 13 User Manual\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_9Vqw8p": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Hydra_16_User_Manual.jpg",
+            "coloe_txt": "black",
+            "title": "Hydra 16 User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097\" target=\"_blank\" title=\"Hydra 16 User Manual\"><span style=\"text-decoration:underline\"><em>Download</em></span></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_ELjreW",
+        "column_6bwxaJ",
+        "column_AwT4XN",
+        "column_9Vqw8p"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "Hydra Series",
+        "sub_title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "multicolumn_RQpwpa": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_e7kYRd": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Vertigo_3523b24b-a445-43ed-8a6e-e1dfd3965f42.jpg",
+            "coloe_txt": "black",
+            "title": "VertiGo User Manual",
+            "text": "<p><a href=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_VertiGO_User_s_Manual-V1.6-20260330.pdf?v=1774921877\" target=\"_blank\" title=\"https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_VertiGO_User_s_Manual-V1.6-20260330.pdf?v=1774921877\"><em>Download</em></a></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_YKxeCX": {
+          "type": "column",
+          "settings": {
+            "coloe_txt": "black",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4tcTkh": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "coloe_txt": "black",
+            "title": "Column",
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_e7kYRd",
+        "column_YKxeCX",
+        "column_4tcTkh"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "class": "",
+        "title": "VertiGo",
+        "sub_title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "is_community": false
+      }
+    },
+    "collapsible_content_wfE93L": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_jHBnFb": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is this manual for?",
+            "icon": "check_mark",
+            "row_content": "<p>This manual serves as the official installation and user guide for <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\" target=\"_blank\" title=\"OneLaser machines\">OneLaser machines</a> from Kraft Engineering Corp.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_ENfc8g": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What topics does the manual cover?",
+            "icon": "check_mark",
+            "row_content": "<p>It includes six main chapters: general information, safety instructions, key laser components, installation steps, operation guidance, and maintenance instructions.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_eMbP8r": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Why is proper installation important?",
+            "icon": "check_mark",
+            "row_content": "<p>Incorrect installation can lead to poor performance, reduced machine life, high maintenance costs, or even machine damage.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_9HpCgD": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What should I do before installing the machine?",
+            "icon": "check_mark",
+            "row_content": "<p>Carefully read the notes and requirements provided in the manual to ensure correct and safe installation.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_K3t6Nd": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Who can I contact for help during installation?",
+            "icon": "check_mark",
+            "row_content": "<p>If you face any issues, please contact OneLaser’s technical or customer service team for assistance.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_jHBnFb",
+        "collapsible_row_ENfc8g",
+        "collapsible_row_eMbP8r",
+        "collapsible_row_9HpCgD",
+        "collapsible_row_K3t6Nd"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "FAQs",
+        "heading_size": "h1",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 68,
+        "is_community": false,
+        "is_financing": true,
+        "show_btn": true,
+        "btn_text": "Have Question? Contact us now!",
+        "btn_url": "https://www.1laser.com/pages/after-sales-service",
+        "set_page_width": false,
+        "page_width": 1160,
+        "page_padding": 40,
+        "variant_special": false
+      }
+    },
+    "featured_collection_Adt4ba": {
+      "type": "featured-collection",
+      "disabled": true,
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "title": "Featured collection",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "",
+        "products_to_show": 4,
+        "columns_desktop": 1,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "financing_way_pxetN9": {
+      "type": "financing-way",
+      "disabled": true,
+      "name": "Financing Way",
+      "settings": {
+        "section_id": "",
+        "title": "",
+        "text": "",
+        "payway_type": "shop_pay",
+        "clicklease_url": "",
+        "clicklease_title": "Apply with ClickLease!",
+        "show_top_line": false,
+        "image_left": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "assist_banner_kYwFjH",
+    "multicolumn_hWrKVb",
+    "multicolumn_XGBK3x",
+    "multicolumn_Y3WBRi",
+    "multicolumn_RQpwpa",
+    "collapsible_content_wfE93L",
+    "featured_collection_Adt4ba",
+    "financing_way_pxetN9"
+  ]
+}

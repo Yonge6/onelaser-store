@@ -12,6 +12,7 @@
   src/pages/Finance.jsx, Payment.jsx, About.jsx, LoanForm.jsx) work the same way; the form and the blog posts are printed below.
   Help me choose ("os26-finder"), reviews ("os26-reviews"), all collections (templates/list-collections.json) and "page
   not found" (templates/404.json) too: src/pages/HelpChoose.jsx, Reviews.jsx, Catalog.jsx, NotFound.jsx.
+  Submit a ticket (pages/after-sales-service, "os26-ticket", src/pages/Ticket.jsx): the help desk's web form (Zoho) in our look.
   Any other page given one of these templates shows its own text.
 {% endcomment %}
 {%- if request.page_type == 'list-collections' -%}
@@ -33,6 +34,7 @@
 <div id="os26-page">
   {%- case template.suffix -%}
     {%- when 'os26-contact' -%}{% render 'os26-pre-contact' %}
+    {%- when 'os26-ticket' -%}{% render 'os26-pre-ticket' %}
     {%- when 'os26-community' -%}{% render 'os26-pre-community' %}
     {%- when 'os26-stories' -%}{% render 'os26-pre-stories' %}
     {%- when 'os26-partners' -%}{% render 'os26-pre-partners' %}

@@ -13,6 +13,7 @@ import { M, STEPS, rank } from "./finderRules.js";
 import { SPECS } from "../data/compare.js";
 import { DRAWER_FINAL_SALE, HIDDEN, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn, soon } from "../data/site.js";
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
+import { TICKET } from "../data/supportPages.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./Finder.jsx";
 
@@ -47,7 +48,6 @@ const GUIDE_LABELS = ["Stuck on something?", "Find the right guide", "Contact su
 const GUIDE_CHIPS = ["How do I update the firmware?", "Autofocus isn't working", "Air assist won't turn off", "How do I calibrate the camera?", "Contact support"];
 const GUIDE_TO = { xrf: "/wiki/x-series", cobra: "/wiki/cobra", hydra: "/wiki/hydra-series", vertigo: "/wiki/vertigo" };
 const GUIDE_CATS = CATS.filter((c) => GUIDE_TO[c[0]]).map(([k, name, h]) => [k, name, h, false, GUIDE_TO[k]]);
-const SUPPORT_TICKET = "https://zohodesk.1laser.com/portal/en/newticket";
 /* "Talk to a person" opens the store's live chat (Tidio, src/shopify/livechat.js) when it is on the page: CHAT is the
    address of that link, drawn as a button. withChat() puts it first; without the chat the other ways stay. */
 const CHAT = "chat:";
@@ -847,7 +847,7 @@ function usualReply(s, product) {
   return OFFERS.test(plain(said.text)) ? soonReply(waits, s, product) : said;
 }
 const personReply = () => ({ src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
-const supportReply = () => ({ text: faq("How does support"), links: withChat([["Contact support", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
+const supportReply = () => ({ text: faq("How does support"), links: withChat([["Contact support", TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
 /* These buttons answer for the machine of the page: not under an answer about another one (gpt-review 12-22, blocked). */
 const OF_THE_PAGE = ["Key specs", "Is it on sale?", "What do owners say?", "Which accessories fit?", "Monthly payments for this machine", "Compare the other sizes"];
 const away = (a) => ({ ...a, next: [...new Set([...(a.next || []).filter((q) => !OF_THE_PAGE.includes(q)), "Which laser fits me?", "Talk to a person"])] });
@@ -982,15 +982,15 @@ function guideReply(raw, guides) {
   if (PVC.test(s) || START.test(s)) return reply(raw, null);
   // whole words only: "automatically" is not a request to call, "return the head to origin" is not about returns
   if (/\b(talk to|person|human|call|phone|ticket|contact|technician|agent)\b/.test(s))
-    return { text: liveChatOn() ? tx("Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.", { phone }) : tx("Our U.S. support team can help. Open a support ticket, or call {phone}.", { phone }), links: withChat([["Open a support ticket", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser contact details"], next: GUIDE_CHIPS.slice(0, 3) };
+    return { text: liveChatOn() ? tx("Our U.S. support team can help. Chat with them now, open a support ticket, or call {phone}.", { phone }) : tx("Our U.S. support team can help. Open a support ticket, or call {phone}.", { phone }), links: withChat([["Open a support ticket", TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["OneLaser contact details"], next: GUIDE_CHIPS.slice(0, 3) };
   if (/\b(price|prices|buy|deals?|sale|financing|finance|monthly payments?|shipping|ship to|delivery|return policy|refund|warranty|which laser|recommend)\b/.test(s)) return reply(raw, null);
   const found = guides(raw);
   const checkFirst = found.checkFirst ? ["Some fixes for this switch off a safety protection. Please check with our support team before opening the machine."] : [];
   if (found.checkFirst && !found.length)
-    return { text: checkFirst, links: [["Open a support ticket", SUPPORT_TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]], src: ["OneLaser Knowledge Base"], next: GUIDE_CHIPS.slice(0, 3) };
+    return { text: checkFirst, links: [["Open a support ticket", TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]], src: ["OneLaser Knowledge Base"], next: GUIDE_CHIPS.slice(0, 3) };
   if (found.length)
-    return { text: [...checkFirst, found.length === 1 ? "This guide should help:" : "These guides should help:"], links: [...found.map((g) => [g.title, `/wiki/${g.slug}`]), ...(found.checkFirst ? [["Open a support ticket", SUPPORT_TICKET]] : [])], src: ["OneLaser Knowledge Base"], next: ["Contact support", ...GUIDE_CHIPS.filter((c) => c !== "Contact support").slice(0, 2)] };
-  return { text: "No matching guide found. Try your model and the problem, like “Hydra autofocus stops early”, or contact support.", links: [["Open a support ticket", SUPPORT_TICKET]], src: [], next: GUIDE_CHIPS };
+    return { text: [...checkFirst, found.length === 1 ? "This guide should help:" : "These guides should help:"], links: [...found.map((g) => [g.title, `/wiki/${g.slug}`]), ...(found.checkFirst ? [["Open a support ticket", TICKET]] : [])], src: ["OneLaser Knowledge Base"], next: ["Contact support", ...GUIDE_CHIPS.filter((c) => c !== "Contact support").slice(0, 2)] };
+  return { text: "No matching guide found. Try your model and the problem, like “Hydra autofocus stops early”, or contact support.", links: [["Open a support ticket", TICKET]], src: [], next: GUIDE_CHIPS };
 }
 
 function Cards({ list, why = {} }) {

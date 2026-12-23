@@ -153,7 +153,8 @@ export function translateOldPage() {
   const apply = () => {
     const code = getLang();
     if (code === "en") { dict = null; sweep(root); return; }
-    loadPageDict(page, code).then((d) => { if (getLang() === code) { dict = d; sweep(root); } }, () => {});
+    // the cart drawer is on every page: its words (the "cart" list) go with each page's own
+    Promise.all([...new Set(["cart", page])].map((p) => loadPageDict(p, code))).then((all) => { if (getLang() === code) { dict = Object.assign({}, ...all); sweep(root); } }, () => {});
   };
   onLang(apply);
   apply();

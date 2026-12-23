@@ -235,7 +235,7 @@ const fee = shipped.replace(/<[^>]+>/g, " ").match(/[^.>]{0,60}(restocking|proce
 if (fee) throw new Error(`theme build: the drawn pages name a return fee ("${fee[0].trim()}"). The store's pages state different fees, so the wording in SHOP_COPY (src/shopify/shop.js) must name none and point to the Refund Policy.`);
 /* Nothing of the live store's Support, Community and Contact menus may be missing from the new menu (addresses read from
    www.1laser.com on 2026-12-08; add an address here when the live menu gets a new item). */
-const LIVE_MENU = ["/pages/financing", "/blogs/topic", "/pages/knowledge", "/pages/policies", "/products/engineer-1-on-1-training-support", "https://zohodesk.1laser.com/portal/en/newticket",
+const LIVE_MENU = ["/pages/financing", "/blogs/topic", "/pages/knowledge", "/pages/policies", "/products/engineer-1-on-1-training-support", "/pages/after-sales-service",
   "/pages/laser-engraving-community", "/pages/testimonials", "/pages/onelaser-rewards", "/pages/partners", "/pages/contact-us"];
 const lost = LIVE_MENU.filter((u) => !during.menuLinks.includes(u));
 if (lost.length) throw new Error(`theme build: the Support menu no longer has these addresses of the live store's Support / Community / Contact menus: ${lost.join(", ")}. Add them back to the Support item of nav in src/data/site.js.`);

@@ -45,6 +45,7 @@ export const PAGE_VIEW = {
   [REFURB_URL]: "os26-refurb",
   "/pages/laser-cutter-engraving-settings-for-different-materials": "os26-settings",
   "/pages/contact-us": "os26-contact",
+  "/pages/after-sales-service": "os26-ticket",
   "/pages/laser-engraving-community": "os26-community",
   "/pages/testimonials": "os26-stories",
   "/pages/onelaser-rewards": "os26-rewards",

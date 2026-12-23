@@ -66,7 +66,7 @@ function MessageForm() {
 }
 
 const MORE = [
-  { icon: "headset", title: () => t("Machine not working right?"), text: () => t("Open a support ticket and our technicians will follow up."), label: () => t("Submit a ticket"), href: TICKET },
+  { icon: "headset", title: () => t("Machine not working right?"), text: () => t("Open a support ticket and our technicians will follow up."), label: () => t("Submit a ticket"), to: TICKET },
   { icon: "calendar", title: () => t("Not sure which laser to buy?"), text: () => t("Book a free 30-minute call with a laser expert."), label: () => t("Book a free call"), to: "/pages/sales-consultation" },
   { icon: "store", title: () => t("Buying for a business"), text: () => t("Send a purchase order or apply for a tax-exempt account."), label: () => MAIL.sales, href: `mailto:${MAIL.sales}` },
   { icon: "tv", title: () => t("Influencers and media"), text: () => t("Want to review or feature OneLaser? Email our team."), label: () => MAIL.media, href: `mailto:${MAIL.media}` },

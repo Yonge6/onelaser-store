@@ -31,8 +31,11 @@ EDITS = {
         ("zoho_form_title", "Departments", "Get support"),
         ("monday_form_title", "Departments", "Share your ideas"),
         ("btn_text@form_iten_GMnWpP", "Submit Ticket", "Send feedback"),
+        # out of the store to the help desk's own site: our page has the same department's form (12-23)
+        ("btn_link@form_iten_9JKYwX", "https://zohodesk.1laser.com/portal/en/newticket?departmentId=1041815000001178575&layoutId=1041815000001185014", "https://www.1laser.com/pages/after-sales-service"),
         ("btn_link@form_iten_GMnWpP", "https://forms.monday.com/forms/4bb8489409be37b98abba5ae1cdfb7ab?r=use1", "https://www.1laser.com/pages/customer-feedback"),  # that form was deleted
     ],
+    "page.user-manual.json": [("btn_url", "https://zohodesk.1laser.com/portal/en/newticket", "https://www.1laser.com/pages/after-sales-service")],
     # three cartoon drawings → photographs
     "page.trade-up.json": [
         ("image", PIC + "02_2233f6a2-a996-49d1-a208-ea82ecc927b7.png", PIC + "OneLaser-trade-up-old-laser.jpg"),

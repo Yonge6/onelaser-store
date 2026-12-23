@@ -14,8 +14,8 @@
         the team removed it from the live page;
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
-import { readFileSync } from "node:fs";
-import { COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
+import { readFileSync, readdirSync } from "node:fs";
+import { TICKET, TICKET_FORM, TICKET_TYPES, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
@@ -24,8 +24,10 @@ const LIVE_HOOK = "https://hooks.zapier.com/hooks/catch/20175189/3Vv3chg5Nb7Eoro
 const LIVE_TOPICS = ["Sales question", "Quote request", "Order or shipping", "Technical support", "Other"];
 const FIELDS = ["name", "email", "phone", "topic", "message", "sms_consent", "consent_text", "page_url", "website"];
 const KEEP = {
-  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "https://zohodesk.1laser.com/portal/en/newticket",
+  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "/pages/after-sales-service",
     "/pages/sales-consultation", "/pages/laser-engraving-community", "/pages/privacy-policy", "/pages/sms-terms"],
+  // the old page's own links, and the help desk's web form
+  ticket: ["https://desk.zoho.com/support/WebToCase", "https://www.1laser.com/blogs/knowledge/faq", "tel:+16268004130", "mailto:cs@1laser.com"].map((x) => x.replace("https://www.1laser.com/blogs", "/blogs")),
   community: ["https://www.facebook.com/groups/onelaserofficial/", "https://www.facebook.com/onelaser.official", "/pages/partners", "/pages/testimonials",
     "One_Laser_Engraved_Wooden_Ornaments.jpg", "One_Laser_Engraved_Phone_Case.jpg", "One_Laser_Engraved_Wooden_Coasters.jpg", "One_Laser_Engraved_Leather.jpg", "One_Laser_Engraved_Leather-1.jpg",
     "One_Laser_Engraved_Logo.jpg", "One_Laser_Engraved_Pokemon_Card.jpg", "One_Laser_Engraved_Wood_Photo.jpg", "One_Laser_Engraved_Wood_Decoration.jpg", "One_Laser_Engraved_Wood_and_Acrylic_Photo.jpg",
@@ -63,6 +65,22 @@ const drawnForm = /<form[^>]*id="send-message"[\s\S]*?<\/form>/.exec(readFileSyn
 if (!/<form[^>]*method="post"/.test(drawnForm)) fails.push('contact page as drawn ahead of time: the message form needs method="post" (src/pages/Contact.jsx), or a browser sending it before the script loads puts the name, email and message into the address');
 if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawnForm) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawnForm)) fails.push("contact page as drawn ahead of time: the send button must be off until the script is in charge (`disabled={!ready || …}` in src/pages/Contact.jsx)");
 if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(form)) fails.push('src/pages/Contact.jsx: the fields must be locked while a message is on its way (<fieldset className="sup-lock" disabled={state.kind === "busy"}>): text added after the click would be cleared without having been sent');
+/* Submit a ticket: a page of ours whose form is the help desk's web form, and no link to a ticket leads out of the store (the
+   user, 12-23: "提交工单 怎么跳转了"). The copy in scripts/fixtures is the team's section with Zoho's form as it was generated. */
+{
+  const zoho = unescape(readFileSync("scripts/fixtures/zoho-after-sale.liquid", "utf8")).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  const drawn = unescape(readFileSync("shopify-theme/snippets/os26-pre-ticket.liquid", "utf8"));
+  if (!zoho.includes(`action="${TICKET_FORM.action}"`)) fails.push("TICKET_FORM.action is not the address of Zoho's form");
+  for (const [k, v] of Object.entries(TICKET_FORM.hidden)) if (!zoho.includes(`name="${k}" value="${v}"`)) fails.push(`TICKET_FORM.hidden.${k} (src/data/supportPages.js) is not what Zoho's form sends: tickets would be refused`);
+  for (const { value } of TICKET_TYPES) if (!zoho.includes(`<option value="${value}">`)) fails.push(`TICKET_TYPES: "${value}" is not a classification of Zoho's form`);
+  const named = [...new Set([...zoho.slice(zoho.indexOf("<form")).matchAll(/\sname="([^"]+)"/g)].map((m) => m[1]))].filter((n) => n !== "zsCaptchaImage" && !/^zsWebToCase_/.test(n));
+  if (named.length < 15) fails.push("the fields of Zoho's form were not found in scripts/fixtures/zoho-after-sale.liquid");
+  for (const n of named) if (!drawn.includes(` name="${n}"`)) fails.push(`ticket page: Zoho's field "${n}" is missing (src/pages/Ticket.jsx)`);
+  if (!/<form[^>]*enctype="multipart\/form-data"/i.test(drawn) || !/<form[^>]*method="post"/.test(drawn)) fails.push("ticket page: the form must be sent as multipart/form-data by post, or the files are lost");
+  if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawn) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawn)) fails.push("ticket page as drawn ahead of time: the send button is off until the script is in charge");
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+  for (const f of [...walk("src"), ...walk("shopify-theme/snippets"), ...walk("shopify-theme/sections")]) if (readFileSync(f, "utf8").includes("zohodesk.1laser.com")) fails.push(`${f}: a link leads out to the help desk's site: use TICKET ("${TICKET}")`);
+}
 /* Community: every project picture is on the page as drawn, owners' projects carry their maker's name, the hero
    only uses the team's own pictures, and no machine is named that is not one of ours. */
 {

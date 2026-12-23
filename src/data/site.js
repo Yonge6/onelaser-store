@@ -2,6 +2,7 @@
 // Copy and offers follow www.1laser.com as of 2026-11-16.
 import { SHOP, SHOP_COPY, SHOP_PROMO } from "../shopify/shop.js";
 import { REFURB_URL } from "../shopify/view.js";
+import { TICKET } from "./supportPages.js";
 
 const blackFriday = {
   label: "Black Friday deals · Ends Cyber Monday, Nov 30",
@@ -114,7 +115,7 @@ export const nav = [
         { title: "Knowledge Center", to: "/wiki", desc: "Guides, fixes and manuals", photo: `${FILES}megamenu-support-knowledge.webp?v=1796867688` },
         { title: "Policy", to: `${SITE}/pages/policies`, desc: "Shipping, returns and warranty terms", photo: `${FILES}megamenu-support-policy-3.webp?v=1796868789` },
         { title: "1-on-1 Support", to: `${SITE}/products/engineer-1-on-1-training-support`, desc: "Live training with a OneLaser engineer", photo: `${FILES}1-on-1_training.png?v=1764920272` },
-        { title: "Submit a Ticket", to: "https://zohodesk.1laser.com/portal/en/newticket", desc: "Get help from our U.S. support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
+        { title: "Submit a Ticket", to: TICKET, desc: "Get help from our U.S. support team", photo: `${FILES}Consultation_Call_Session_f357d165-c36d-445e-8589-cd76cb193639.png?v=1764916744` },
       ] },
       { title: "Community", kind: "cards", tiles: [
         { title: "Join Community", to: `${SITE}/pages/laser-engraving-community`, photo: `${FILES}megamenu-support-community-3.webp?v=1796868788` },

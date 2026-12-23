@@ -86,6 +86,7 @@
 | /pages/about-us | `page.os26-about` | `page.about-us-v2` |
 | /pages/onelaser-loan-form | `page.os26-loan` | `page.ascentium-loan-form` |
 | /pages/contact-us | `page.os26-contact` | `page.contact` |
+| /pages/after-sales-service | `page.os26-ticket` | `page.after-sales-service` |
 | /pages/laser-engraving-community | `page.os26-community` | `page.community` |
 | /pages/testimonials | `page.os26-stories` | `page.user-testimonial` |
 | /pages/onelaser-rewards | `page.os26-rewards` | `page.onelaser-loyalty-program` |

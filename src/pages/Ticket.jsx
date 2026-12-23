@@ -1,0 +1,161 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { t, tf } from "../i18n.js";
+import { Icon, Link } from "../components/ui.jsx";
+import { SHOP } from "../shopify/shop.js";
+import { MAIL, PHONE, TICKET_FORM, TICKET_MACHINES, TICKET_NEEDED, TICKET_TYPES, noteTicket, ticketText } from "../data/supportPages.js";
+import { Crumb } from "./supportParts.jsx";
+
+/* Submit a ticket: /pages/after-sales-service (template page.os26-ticket). The menu led out of the store to the help desk's own
+   site (Zoho), without our menu (the user, 12-23). The form here is the help desk's web form of this page, drawn in our look:
+   the browser posts it to Zoho as before, so a real ticket comes of it, with its files, and Zoho checks the code. What Zoho
+   does not take (the machine) is written on top of the description. */
+const typeName = {
+  hardware: () => t("Hardware problem"), software: () => t("Software or connection"), setup: () => t("First-time setup"),
+  alignment: () => t("Laser alignment"), accessory: () => t("Accessories"), other: () => t("Something else"),
+};
+const EMAIL = /^([\w_][\w\-_.+'&]*)@(?=.{4,256}$)(([\w]+)([-_]*[\w])*[.])+[a-zA-Z]{2,22}$/; // Zoho's own test
+
+/* Up to five photos or videos, each in a field of its own: that is how Zoho reads them. */
+function Files({ locked }) {
+  const [files, setFiles] = useState(() => Array(TICKET_FORM.files).fill(null));
+  const [bad, setBad] = useState("");
+  const inputs = useRef([]);
+  const free = files.findIndex((f) => !f);
+  const set = (i, f) => setFiles((all) => all.map((x, k) => (k === i ? f : x)));
+  const take = (i, input) => {
+    const f = input.files[0];
+    setBad("");
+    if (!f) { set(i, null); return; }
+    const no = f.size > TICKET_FORM.fileMB * 1048576 ? tf("This file is too large. The limit is {n} MB.", { n: TICKET_FORM.fileMB }) : TICKET_FORM.refused.includes(f.name.split(".").pop().toLowerCase()) ? t("This file type isn’t supported. Try a photo, video or PDF.") : "";
+    if (no) { input.value = ""; set(i, null); setBad(no); return; }
+    set(i, f.name);
+  };
+  return (
+    <div className="sup-wide tk-files">
+      <span>{t("Photos or videos (optional)")}</span>
+      <div>
+        {files.map((name, i) => (
+          <label key={i} className={name ? "tk-file" : "tk-add"} hidden={!name && i !== free}>
+            <input ref={(el) => { inputs.current[i] = el; }} type="file" name={`attachment_${i + 1}`} onChange={(e) => take(i, e.currentTarget)} />
+            {name ? <><Icon name="check" size={16} /><b>{name}</b></> : <><Icon name="plus" size={18} />{t("Add a file")}</>}
+            {name && <button type="button" disabled={locked} aria-label={tf("Remove {name}", { name })} onClick={(e) => { e.preventDefault(); inputs.current[i].value = ""; set(i, null); }}><Icon name="close" size={14} /></button>}
+          </label>
+        ))}
+      </div>
+      <small role="status" className={bad ? "bad" : ""}>{bad || tf("Up to {n} files, {m} MB each.", { n: TICKET_FORM.files, m: TICKET_FORM.fileMB })}</small>
+    </div>
+  );
+}
+
+function TicketForm() {
+  const [state, setState] = useState({ kind: "", text: "" }); // kind: "" | "busy" | "ok" | "bad"
+  const [type, setType] = useState("");
+  const [machine, setMachine] = useState("");
+  const [said, setSaid] = useState("");
+  const [code, setCode] = useState(null); // { url, digest }: the picture with the characters, from Zoho; false: it did not come
+  const [ready, setReady] = useState(false); // off until the script is in charge, as on the contact page
+  const form = useRef(null);
+  const newCode = useCallback(() => {
+    setCode(null);
+    if (form.current) form.current.elements.zsWebFormCaptchaWord.value = "";
+    if (!SHOP) { setCode({ url: "", digest: "" }); return; } // the design preview sends nothing
+    fetch(TICKET_FORM.captcha + Date.now()).then((r) => r.json()).then((c) => setCode({ url: c.captchaUrl, digest: c.captchaDigest })).catch(() => setCode(false));
+  }, []);
+  useEffect(() => {
+    setReady(true); newCode(); noteTicket(false);
+    // back from Zoho's page (a wrong code): the form as it was left, ready to be sent again with a new code
+    const back = (e) => { if (e.persisted) { noteTicket(false); setState({ kind: "", text: "" }); newCode(); } };
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, [newCode]);
+  const send = (e) => {
+    const f = e.currentTarget, val = (n) => f.elements[n].value.trim();
+    if (state.kind === "busy") { e.preventDefault(); return; }
+    const bad = !type ? TICKET_NEEDED[0] : TICKET_NEEDED.slice(1).find((n) => !val(n)) || (EMAIL.test(val("Email")) ? "" : "Email");
+    if (bad || !code) {
+      e.preventDefault();
+      setState({ kind: "bad", text: bad === TICKET_NEEDED[0] ? t("Choose what you need help with.") : bad === "Email" ? t("Please enter a valid email.") : bad ? t("Please fill in the fields marked with *.") : code === false ? t("The verification code did not load. Tap Refresh and try again.") : t("The verification code is still loading. Please try again in a moment.") });
+      const at = f.elements[bad]; (at?.focus ? at : at?.[0])?.focus();
+      return;
+    }
+    if (!SHOP) { e.preventDefault(); setState({ kind: "ok", text: t("We got your ticket. Our support team will get back to you by email.") }); return; }
+    noteTicket(true);
+    setState({ kind: "busy", text: "" }); // the fields stay open: a locked field would not be sent
+  };
+  const busy = state.kind === "busy";
+  return (
+    <form ref={form} className="sup-form tk-form" id="ticket" action={TICKET_FORM.action} method="post" encType="multipart/form-data" onSubmit={send} noValidate>
+      {Object.entries(TICKET_FORM.hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} readOnly />)}
+      <input type="hidden" name="xJdfEaS" value={code ? code.digest : ""} readOnly />
+      <input type="hidden" name="zsCaptchaSrc" value="" readOnly />
+      <input type="hidden" name="Description" value={ticketText(machine, said)} readOnly />
+      <fieldset className="tk-types">
+        <legend>{t("What do you need help with?")} *</legend>
+        <div>{TICKET_TYPES.map((x) => (
+          <label key={x.id} className={type === x.id ? "on" : ""}>
+            <input type="radio" name="Classification" value={x.value} checked={type === x.id} onChange={() => setType(x.id)} />
+            <Icon name={x.icon} size={22} /><span>{typeName[x.id]()}</span>
+          </label>
+        ))}</div>
+      </fieldset>
+      <div className="sup-fields">
+        <label><span>{t("Your machine")}</span><select value={machine} onChange={(e) => setMachine(e.target.value)}><option value="">{t("Choose (optional)")}</option>{TICKET_MACHINES.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
+        <label><span>{t("Order number (optional)")}</span><input type="text" inputMode="numeric" maxLength={9} name="Order Number" autoComplete="off" placeholder={t("In your confirmation email")} onInput={(e) => { e.currentTarget.value = e.currentTarget.value.replace(/\D/g, ""); }} /></label>
+        <label className="sup-wide"><span>{t("Subject")} *</span><input type="text" name="Subject" maxLength={255} autoComplete="off" placeholder={t("Example: Autofocus stops too early")} required /></label>
+        <label className="sup-wide"><span>{t("What happened?")} *</span><textarea name="said" rows="6" maxLength={2900} value={said} onChange={(e) => setSaid(e.target.value)} placeholder={t("What happened, and what have you tried? Include any error message.")} required /></label>
+        <Files locked={busy} />
+        <label><span>{t("First name")} *</span><input type="text" name="First Name" maxLength={120} autoComplete="given-name" required /></label>
+        <label><span>{t("Last name")} *</span><input type="text" name="Contact Name" maxLength={120} autoComplete="family-name" required /></label>
+        <label><span>{t("Email")} *</span><input type="email" name="Email" maxLength={120} autoComplete="email" required /></label>
+        <label><span>{t("Phone")} *</span><input type="tel" name="Phone" maxLength={120} autoComplete="tel" required /></label>
+        <div className="sup-wide tk-code">
+          <label><span>{t("Verification code")} *</span><input type="text" name="zsWebFormCaptchaWord" autoComplete="off" autoCapitalize="off" spellCheck="false" required /></label>
+          <div className="tk-pic">{code?.url ? <img src={code.url} alt={t("Verification code to type")} /> : code === false ? <small>{t("The verification code did not load.")}</small> : null}</div>
+          <button type="button" onClick={newCode}><Icon name="refresh" size={16} />{t("Refresh")}</button>
+        </div>
+      </div>
+      <button type="submit" className="btn-primary" disabled={!ready || busy} aria-busy={busy || undefined}>{busy ? t("Sending…") : t("Submit ticket")}</button>
+      <p className={`sup-form-msg${state.kind === "bad" ? " sup-bad" : state.kind === "ok" ? " sup-ok" : ""}`} role="status">{state.text}</p>
+      <p className="sup-fine">{t("By submitting, you agree to receive follow-ups from the OneLaser team (human or AI) by email, phone, or text regarding your inquiry.")}</p>
+    </form>
+  );
+}
+
+const FAST = [
+  { icon: "help", title: () => t("Guides and fixes"), text: () => t("Setup guides, manuals and common fixes."), label: () => t("Open the Knowledge Center"), to: "/wiki" },
+  { icon: "quote", title: () => t("Common questions"), text: () => t("Quick answers about support, buying and financing."), label: () => t("Read the FAQs"), href: "https://www.1laser.com/blogs/knowledge/faq" },
+  { icon: "gauge", title: () => t("Laser settings"), text: () => t("Speed and power for each material."), label: () => t("Find your settings"), to: "/pages/laser-cutter-engraving-settings-for-different-materials" },
+  { icon: "truck", title: () => t("Orders, shipping and returns"), text: () => t("Ask about an order you placed."), label: () => t("Send us a message"), to: "/pages/contact-us" },
+  { icon: "phone", title: () => t("Call support"), text: () => t("Talk to our U.S.-based support team."), label: () => PHONE.text, href: PHONE.href },
+  { icon: "mail", title: () => t("Email support"), text: () => t("Write to us from your own inbox."), label: () => MAIL.support, href: `mailto:${MAIL.support}` },
+];
+
+export default function Ticket() {
+  return (
+    <div className="sup sup-contact sup-ticket">
+      <section className="sup-hero">
+        <div className="container">
+          <Crumb here={t("Submit a ticket")} />
+          <h1>{t("Submit a support ticket")}</h1>
+          <p className="sup-lead">{t("Tell us what’s going on with your machine. Our U.S. support team will take it from there.")}</p>
+        </div>
+      </section>
+      <section className="container sup-contact-grid">
+        <TicketForm />
+        <div className="sup-more">
+          <h2>{t("More ways to get help")}</h2>
+          <ul>{FAST.map((m) => (
+            <li key={m.icon}>
+              <span className="sup-more-ico"><Icon name={m.icon} size={20} /></span>
+              <div>
+                <h3>{m.title()}</h3>
+                <p>{m.text()}</p>
+                <Link to={m.to} href={m.href}>{m.label()}{m.to && <Icon name="chevron" size={14} />}</Link>
+              </div>
+            </li>
+          ))}</ul>
+        </div>
+      </section>
+    </div>
+  );
+}

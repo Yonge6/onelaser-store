@@ -3,6 +3,7 @@ import { t, tf } from "../i18n.js";
 import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth, useHeld } from "../lib.js";
 import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, reviewSet, trustpilot, shortSlogans, soon, wallMoreFilms } from "../data/site.js";
 import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
+import { TICKET } from "../data/supportPages.js";
 import { useCardClip } from "../components/cardClip.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
 import { SHOP, CREDIT_NOTE, HOME_H1, PRERENDER, SHOP_COPY } from "../shopify/shop.js";
@@ -401,7 +402,7 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
           </div>
         )}
         <div className="tdlg-links">
-          <More href="https://zohodesk.1laser.com/portal/en/newticket">{t("Open a support ticket")}</More>
+          <More to={TICKET}>{t("Open a support ticket")}</More>
           <More to="/wiki" ghost>{t("Product knowledge base")}</More>
         </div>
       </>

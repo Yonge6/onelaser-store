@@ -31,6 +31,7 @@ import Partners from "./pages/Partners.jsx";
 import Payment from "./pages/Payment.jsx";
 import About from "./pages/About.jsx";
 import LoanForm from "./pages/LoanForm.jsx";
+import Ticket from "./pages/Ticket.jsx";
 import Catalog from "./pages/Catalog.jsx";
 import HelpChoose from "./pages/HelpChoose.jsx";
 import Reviews from "./pages/Reviews.jsx";
@@ -82,6 +83,7 @@ function Page({ path, query }) {
   if (section === "compare") return <Compare />;
   if (section === "pages" && handle === "sales-consultation") return <Consult />;
   if (section === "pages" && handle === "laser-cutter-engraving-settings-for-different-materials") return <Settings />; // laser settings per material, same address as the store
+  if (section === "pages" && handle === "after-sales-service") return <Ticket />;
   if (section === "pages" && handle === "contact-us") return <Contact />; // the three Support pages, same addresses as the store
   if (section === "pages" && handle === "laser-engraving-community") return <Community />;
   if (section === "pages" && handle === "testimonials") return <Stories />;
