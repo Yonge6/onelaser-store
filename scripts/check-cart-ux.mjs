@@ -32,7 +32,7 @@ gifts.mutate("/cart/add", { body: form("2") }); gifts.mutate("/cart/add", { body
 is("where an add goes", went, ["store", "gift script", "gift script"]);
 const read = (f) => readFileSync(f, "utf8");
 const cart = read("src/shopify/cart.js"), ux = read("src/shopify/cartux.js");
-if (cart.indexOf("cartUx(add);") < 0 || cart.indexOf("cartUx(add);") > cart.indexOf("preorderWithExtras, true)")) fails.push("cart.js: cartUx() comes before the pre-order button's rerouting, or its press is never seen");
+if (cart.indexOf("cartUx(add,") < 0 || cart.indexOf("cartUx(add,") > cart.indexOf("preorderWithExtras, true)")) fails.push("cart.js: cartUx() comes before the pre-order button's rerouting, or its press is never seen");
 for (const s of ["#spb__pre-order-button", 'button[name="add"]', ".os26-bar-buy", 'button[name="checkout"]']) if (!ux.includes(s)) fails.push(`cartux.js: ${s} must say that it is under way`);
 if (!/if \(err\) real\?\.removeAttribute\("aria-disabled"\)/.test(ux)) fails.push("cartux.js: after a refused add the button must work again");
 if (!ux.includes('"Or pay faster with"') || !read("scripts/cart-drawer-snippets.mjs").includes('<p class="os26-or">Or pay faster with</p>')) fails.push("the line over the express buttons is missing on the cart page or in the drawer (.os26-or)");
@@ -43,6 +43,6 @@ for (const f of ["src/shopify/cart.css", "scripts/cart-drawer-snippets.mjs", "sr
   const css = read(f);
   if (!/os26-sweep 6s [^;]*os26-hop 6s/.test(css) || !/prefers-reduced-motion: reduce\) \{ [^{]*(cart__checkout-button|CartDrawer-Checkout|buy-now)[^{]*\{ animation: none/.test(css)) fails.push(`${f}: Check out has the light and the hop of the buy buttons, and none for readers who want less motion`);
 }
-if (!/cartUx\(add\)/.test(cart) || !/pairsOnPage\(add\)/.test(ux) || !/cart-drawer \.os26-cd-pairs/.test(ux)) fails.push("the cart page offers the drawer's own list of what goes with the machine (pairsOnPage)");
+if (!/cartUx\(add, \{/.test(cart) || !/pairsOnPage\(add\)/.test(ux) || !/cart-drawer \.os26-cd-pairs/.test(ux)) fails.push("the cart page offers the drawer's own list of what goes with the machine (pairsOnPage)");
 if (fails.length) { console.error(`cart UX:\n  ${fails.join("\n  ")}`); process.exit(1); }
 console.log("cart UX: adds and Check out say they are under way, pre-orders say when they ship");

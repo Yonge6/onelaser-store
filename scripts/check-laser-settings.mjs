@@ -45,6 +45,11 @@ for (const a of page.TABS) for (const { name } of a.materials) for (const b of p
 for (const { tab, id } of page.TABS) if (!page.MACHINES.some((m) => m.lasers.some((l) => l[0] === id))) fails.push(`laser power "${tab}" is on no machine of MACHINES (src/data/laserSettings.js): nobody can reach its table`);
 if (page.MACHINES.some((m) => m.id === "vertigo" && m.lasers.some((l) => page.TABS.some((x) => x.id === l[0])))) fails.push("VertiGo shows another machine's table (its top speed is 800 mm/s, the 38W table says 1000): give it a table of its own first");
 /* One choice per series: the numbers depend on the laser, not on the machine's size (the user, 12-22). */
+/* What a visitor picked before the sizes became one series each (12-22) still opens, by its laser and not by its place. */
+for (const [was, want] of [[{ machine: "hydra-16", laser: 1, material: "Acrylic" }, "hydra 150w Acrylic"], [{ machine: "hydra-7", laser: 2 }, "hydra 70w "], [{ machine: "hydra-9", laser: 0 }, "hydra 38w "], [{ machine: "cobra-14", laser: 0 }, "cobra 130w "], [{ machine: "xrf", laser: 1 }, "xrf 70w "], [{ machine: "hydra", laser: 0, laserId: "130w" }, "hydra 130w "], [{ machine: "gone" }, ""], [{}, ""]]) {
+  const r = page.fromSaved(was), got = r ? `${r.machine} ${page.MACHINES.find((m) => m.id === r.machine).lasers[r.laser][0]} ${r.material || ""}` : "";
+  if (got !== want) fails.push(`src/data/laserSettings.js, fromSaved: ${JSON.stringify(was)} opens "${got}", expected "${want}"`);
+}
 if (page.MACHINES.map((m) => m.name).join() !== "XRF,Cobra,Hydra,VertiGo") fails.push(`machines to pick from: ${page.MACHINES.map((m) => m.name)}. One per series, a size (Hydra 9, Cobra 10) is no choice of its own: name it on its laser in MACHINES (src/data/laserSettings.js)`);
 for (const m of page.MACHINES) for (const [id, , kind, model] of m.lasers) if (kind === "glass" && !model?.startsWith(`${m.name} `)) fails.push(`${m.name} ${id}: the button must name the machine this glass tube comes in`);
 for (const name of page.LEFT_OUT) if (!saved.tabs.some((x) => x.tab === name)) fails.push(`LEFT_OUT names "${name}", which the live page does not have`);

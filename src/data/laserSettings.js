@@ -33,6 +33,15 @@ export const MACHINES = [
   { id: "hydra", name: "Hydra", lasers: [RF38, RF70, glass(80, "Hydra 7"), glass(100, "Hydra 9"), glass(130, "Hydra 13"), glass(150, "Hydra 16")] },
   { id: "vertigo", name: "VertiGo", lasers: [["vertigo-38w", "38W", "RF"]] },
 ];
+/* Until 12-22 every size was a machine of its own, and the laser was kept by its place in that machine's list. */
+const BEFORE = { "cobra-10": ["100w"], "cobra-14": ["130w"], "hydra-7": ["38w", "80w", "70w"], "hydra-9": ["38w", "100w", "70w"], "hydra-13": ["38w", "130w", "70w"], "hydra-16": ["38w", "150w", "70w"] };
+/** What this visitor picked last time, as { machine, laser (its place), material }; null when there is nothing to go by. */
+export const fromSaved = (was) => {
+  const old = BEFORE[was?.machine], m = MACHINES.find((x) => x.id === (old ? was.machine.split("-")[0] : was?.machine));
+  if (!m) return null;
+  const id = old ? old[was.laser] : was.laserId, at = id ? m.lasers.findIndex((l) => l[0] === id) : was.laser;
+  return { machine: m.id, laser: m.lasers[at] ? at : 0, ...(typeof was.material === "string" && { material: was.material }) };
+};
 /** "38W RF", "100W glass" in the visitor's language. */
 export const laserName = ([, watts, kind]) => (kind === "RF" ? `${watts} RF` : tf("{watts} glass", { watts }));
 

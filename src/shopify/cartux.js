@@ -69,6 +69,7 @@ function addFeedback() {
       clearInterval(look);
       working = false;
       all.forEach(idle);
+      if (err && !stopped) document.dispatchEvent(new CustomEvent("os26:machine-refused"));
       if (err) real?.removeAttribute("aria-disabled"); // the theme locks its button after any refusal: a second press did nothing
     }, 120);
   }, true);
@@ -217,10 +218,11 @@ export function payOverTime(e) {
   window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "financing", amount: Number(line.dataset.os26Fin) / 100 } }));
 }
 
-export function cartUx(add) {
+/** cart: { onArrival, refill }, how cart.js tells of a late add and draws the drawer anew. */
+export function cartUx(add, cart) {
   document.addEventListener("click", payOverTime);
   addFeedback();
   checkoutFeedback();
   if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); pairsOnPage(add); }
-  swaps(add); // after addFeedback: it hears the click first
+  swaps(add, cart); // after addFeedback: it hears the click first
 }

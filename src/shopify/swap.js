@@ -70,13 +70,17 @@ function rowOf(p) {
     + '<div class="lb-spc-details-cont"><a class="lb-spc-details-name" target="_blank"></a><div class="lb-spc-details-price-cont"><div class="lb-spc-details-price-wrap"><span class="lb-spc-details-price"><span class="money"></span></span></div></div><div class="lb-spc-details-btm"></div></div></div></div>';
   const $ = (s) => row.querySelector(s);
   $("img").src = p.img;
-  for (const a of row.querySelectorAll("a")) a.href = p.url;
   $(".lb-spc-details-name").textContent = p.name;
   $(TICK).setAttribute("aria-label", p.name);
   $(TICK).dataset.h = p.h;
+  $(TICK).dataset.name = p.name;
   const price = $(".money"), foot = $(".lb-spc-details-btm");
   let v = p.v[0];
-  const show = () => { price.textContent = v[3]; $(TICK).dataset.id = v[0]; };
+  const show = () => { // the links open the version that is offered, too
+    price.textContent = v[3];
+    $(TICK).dataset.id = v[0];
+    for (const a of row.querySelectorAll("a")) a.href = `${p.url}${p.url.includes("?") ? "&" : "?"}variant=${v[0]}`;
+  };
   if (p.pack) { const s = document.createElement("small"); s.className = "os26-pick-pack"; s.textContent = p.pack; foot.append(s); }
   if (p.v.length > 1) {
     const sel = document.createElement("select");
@@ -133,37 +137,85 @@ function swapAddons(box, picks) {
 
 /* Ours go in first, one after the other, each looked after by the store's add (cart.js: a lost answer never puts one in
    twice, a refused one says why); then the button that was pressed goes on with the app's ticks and the machine. One that
-   does not go in stops it: the machine is not sent without what was ticked. */
+   does not go in stops it: the machine is not sent without what was ticked, the drawer is drawn anew with what did go in,
+   and a line under the list says which is which. What goes in is what was ticked when the button was pressed: until all
+   is answered, nothing in the list can be changed. An answer that comes late (onArrival, cart.js) takes the tick off too.
+   "Buy it now" and the store's other fast buttons buy the machine alone, so with anything ticked, ours or the app's, they
+   go the way of "Add to cart": the ticked ones and the machine, and checkout from the cart. */
 const BUY = '#spb__pre-order-button, product-form button[name="add"], .os26-bar-buy';
-export function withPicks(add, root = document) {
-  let on = false, through = false;
+const PAY = ".shopify-payment-button", OURS = `.os26-pick ${TICK}`;
+export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {}, root = document) {
+  let on = false, through = false, went = 0;
+  const waiting = new Set(); // options whose add has no known result
+  const all = (s) => [...root.querySelectorAll(s)];
+  const lock = (yes) => all(".os26-pick input, .os26-pick select").forEach((x) => { x.disabled = yes; });
+  const note = (into, left) => {
+    root.querySelector(".os26-picks-note")?.remove();
+    const list = into?.length && root.querySelector(".os26-picks");
+    if (!list) return;
+    const p = document.createElement("p");
+    p.className = "os26-picks-note";
+    p.setAttribute("role", "status");
+    for (const [words, names] of [["In your cart now:", into], ["Not added yet:", [...left, "this machine"]]]) {
+      const line = document.createElement("span"), head = document.createElement("b");
+      head.textContent = words;
+      line.append(head);
+      names.forEach((n, i) => { const x = document.createElement("span"); x.textContent = n; line.append(i ? ", " : " ", x); });
+      p.append(line);
+    }
+    list.after(p);
+  };
+  onArrival((id) => {
+    if (!waiting.delete(String(id))) return false;
+    for (const x of all(OURS)) if (x.checked && x.dataset.id === String(id)) x.checked = false;
+    if (!on) { note(null); refill(); }
+    return true; // the machine is still to be added: a message, not the cart with its Check out
+  });
+  root.addEventListener("os26:machine-refused", () => { if (went) refill(); went = 0; }); // cartux.js: ours are in, the machine is not
   root.addEventListener("click", async (e) => {
-    const b = e.target.closest?.(BUY);
-    if (!b || through) return;
+    if (through) return;
+    const pay = e.target.closest?.(PAY), b = pay || e.target.closest?.(BUY);
+    if (!b) return;
     if (on) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    const picked = [...root.querySelectorAll(`.os26-pick ${TICK}`)].filter((x) => x.checked);
+    if (pay) {
+      if (!all(TICK).some((x) => x.checked)) return;
+      const to = all(BUY).find((x) => x.offsetParent && !x.disabled);
+      if (!to) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      to.click();
+      return;
+    }
+    went = 0;
+    const picked = all(OURS).filter((x) => x.checked).map((x) => ({ x, h: x.dataset.h, id: x.dataset.id, name: x.dataset.name }));
     if (!picked.length || b.disabled || (b.id !== "spb__pre-order-button" && b.getAttribute("aria-disabled") === "true")) return;
     e.preventDefault(); e.stopImmediatePropagation();
     on = true;
-    let all = true;
-    for (const x of picked) {
-      const ok = await Promise.resolve(add(x.dataset.h, Number(x.dataset.id), 1, true)).catch(() => null);
-      if (ok !== true) { all = false; break; }
-      x.checked = false; // it is in the cart: pressing again must not put it in twice
+    lock(true); note(null);
+    for (const p of picked) {
+      const ok = await Promise.resolve(add(p.h, Number(p.id), 1, true)).catch(() => null);
+      if (ok !== true) { if (ok === null) waiting.add(p.id); break; }
+      waiting.delete(p.id);
+      p.x.checked = false; // it is in the cart: pressing again must not put it in twice
+      went += 1;
     }
+    lock(false);
     on = false;
-    if (!all) { root.dispatchEvent(new CustomEvent("os26:add-stopped")); return; }
+    if (went < picked.length) {
+      root.dispatchEvent(new CustomEvent("os26:add-stopped"));
+      if (went) { refill(); note(picked.slice(0, went).map((p) => p.name), picked.slice(went).map((p) => p.name)); }
+      return;
+    }
     through = true;
     try { b.click(); } finally { through = false; }
   }, true);
 }
 
-export function swaps(add) {
+export function swaps(add, cart) {
   swapPairs();
   let picks = null;
   try { picks = JSON.parse(document.getElementById("os26-picks")?.textContent || "null"); } catch { /* the app's rows stay as they are */ }
   if (!picks?.length) return;
-  withPicks(add);
+  withPicks(add, cart);
   const ready = () => { const row = document.querySelector(`.os26-pdp ${ROW}`), box = row?.closest(".selleasy-block-product-addon"); if (box) swapAddons(box, picks); return !!box; };
   if (ready()) return;
   const mo = new MutationObserver(() => { if (ready()) mo.disconnect(); }); // the app draws its rows when it is loaded

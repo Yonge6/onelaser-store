@@ -71,20 +71,39 @@ for (const h of machines) {
 }
 if (!read("shopify-theme/snippets/os26-pdp.liquid").includes("{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}")) bad.push("os26-pdp.liquid: the machine's page must carry os26-picks (not XT's: the user leaves that page as it is)");
 
-/* the ticked ones and the machine */
-for (const answers of [[true, true], [true, false], [null, true]]) {
-  let click, n = 0;
-  const log = [];
-  const event = (target) => ({ target, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, stopImmediatePropagation() {} });
-  const ticks = [11, 12].map((id) => ({ checked: true, dataset: { h: `h${id}`, id: String(id) } }));
-  const root = { addEventListener: (_, f) => { click = f; }, querySelectorAll: () => ticks, dispatchEvent: (e) => log.push(e.type) };
-  const b = { id: "", disabled: false, getAttribute: () => null, closest() { return b; }, click: () => { const again = event(b); click(again); log.push(again.defaultPrevented ? "machine held" : "machine"); } };
-  withPicks(async (h, id) => { log.push(id); n += 1; return answers[n - 1]; }, root);
-  await click(event(b));
-  const went = answers.findIndex((x) => x !== true), all = went < 0;
-  const want = all ? "11,12,machine" : [...[11, 12].slice(0, went + 1), "os26:add-stopped"].join();
-  if (log.join() !== want) bad.push(`withPicks with answers ${answers}: ${log.join()}, expected ${want}`);
-  if (ticks.map((x) => x.checked).join() !== [0, 1].map((i) => !all && i >= went).join()) bad.push(`withPicks with answers ${answers}: what went in must lose its tick, what did not must keep it`);
+/* the ticked ones and the machine (gpt-review 12-22: late answers, a part that went in, changes on the way, the fast buttons) */
+function stand2(answer) {
+  const on = {}, log = [], event = (target) => ({ target, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, stopImmediatePropagation() {} });
+  const ticks = [11, 12].map((id) => ({ checked: true, disabled: false, dataset: { h: `h${id}`, id: String(id), name: `n${id}` } })), theirs = { checked: false };
+  let late, n = 0;
+  const b = { id: "", disabled: false, offsetParent: {}, getAttribute: () => null, closest: (q) => (q.includes("payment") ? null : b), click: () => { const e = event(b); const r = on.click(e); if (!e.defaultPrevented) log.push("machine"); return r; } };
+  const pay = { closest: (q) => (q.includes("payment") ? pay : null) };
+  const root = { addEventListener: (t, f) => { on[t] = f; }, dispatchEvent: (e) => log.push(e.type), querySelector: () => null,
+    querySelectorAll: (q) => (q.includes('name="add"') ? [b] : q.includes("select") ? ticks : q.includes(".os26-pick") ? ticks : [...ticks, theirs]) };
+  withPicks(async (h, id) => { log.push(id); n += 1; return answer(n, ticks); }, { onArrival: (f) => { late = f; }, refill: () => log.push("refill") }, root);
+  return { log, ticks, theirs, press: async (x = b) => { const e = event(x); on.click(e); await new Promise((r) => setTimeout(r, 5)); return e; }, late: (id) => late(id), refused: () => on["os26:machine-refused"](), pay };
+}
+const expect = (what, got, want) => { if (String(got) !== String(want)) bad.push(`withPicks, ${what}: ${got}, expected ${want}`); };
+{
+  let x = stand2(() => true); await x.press();
+  expect("both go in", x.log, "11,12,machine"); expect("both go in, ticks", x.ticks.map((t) => t.checked), "false,false");
+  x.refused(); expect("the machine is refused after them: the drawer is drawn anew", x.log.at(-1), "refill");
+  x = stand2((n) => n === 1); await x.press();
+  expect("the second is refused", x.log, "11,12,os26:add-stopped,refill"); expect("the second is refused, ticks", x.ticks.map((t) => t.checked), "false,true");
+  expect("after it, nothing stays locked", x.ticks.map((t) => t.disabled), "false,false");
+  x = stand2((n) => (n === 1 ? null : true)); await x.press();
+  expect("no answer for the first", x.log, "11,os26:add-stopped"); expect("no answer, ticks", x.ticks.map((t) => t.checked), "true,true");
+  expect("its late answer: the page still has something to add", x.late("11"), true); expect("its late answer takes the tick off", x.ticks.map((t) => t.checked), "false,true");
+  expect("another option's late answer is not ours", x.late("99"), false);
+  await x.press(); expect("pressed again, it is not sent twice", x.log, "11,os26:add-stopped,refill,12,machine");
+  let locked = null;
+  x = stand2((n, ticks) => { if (n === 1) { locked = ticks.every((t) => t.disabled); ticks[1].dataset.id = "77"; } return true; }); await x.press();
+  expect("while adding, the list is locked", locked, true); expect("what goes in is what was ticked when the button was pressed", x.log, "11,12,machine");
+  x = stand2(() => true); await x.press(x.pay); expect("Buy it now with ticked ones", x.log, "11,12,machine");
+  x = stand2(() => true); x.ticks.forEach((t) => { t.checked = false; }); x.theirs.checked = true;
+  expect("Buy it now with one of the app's ticked is held", (await x.press(x.pay)).defaultPrevented, true); expect("and goes by Add to cart", x.log, "machine");
+  x = stand2(() => true); x.ticks.forEach((t) => { t.checked = false; });
+  expect("Buy it now with nothing ticked stays the store's own", (await x.press(x.pay)).defaultPrevented, false);
 }
 /* Every word the button brings is in the page's list, in all languages: names, versions, colors, packs. And the app's rows are known
    by the store's own words: on the Chinese page three of them came up a second time (12-22). */
@@ -94,15 +113,17 @@ for (const answers of [[true, true], [true, false], [null, true]]) {
     if (!PAGES[h]) continue;
     const keys = new Set(JSON.parse(read(`src/locales/pages/${PAGES[h]}/keys.json`)));
     const picks = JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }))[1]);
-    const words = new Set(["Show others", ...picks.flatMap((p) => [p.name, p.pack, ...(p.one ? [] : p.v.map((v) => v[1]))])].filter(Boolean).map(listed));
+    const words = new Set(["Show others", "In your cart now:", "Not added yet:", "this machine", ...picks.flatMap((p) => [p.name, p.pack, ...(p.one ? [] : p.v.map((v) => v[1]))])].filter(Boolean).map(listed));
     const none = [...words].filter((w) => !keys.has(w));
     if (none.length) bad.push(`src/locales/pages/${PAGES[h]}: not in its list, so English in every language: ${none.slice(0, 6).join("; ")}`);
   }
   const js = read("src/shopify/swap.js");
+  if (!/a\.href = `\$\{p\.url\}[^`]*variant=\$\{v\[0\]\}`/.test(js)) bad.push("swap.js: the links of an offered product must open the version that is offered (?variant=)");
   if (!js.includes("name: storeWords(") || !js.includes("if (!rows) choose();")) bad.push("swap.js: the app's rows are read when the button is pressed (it fills them late), by handle or the store's own words, never the translated ones");
 }
 const ux = read("src/shopify/cartux.js");
-if (!ux.includes('drawTurn(box, "page")') || !ux.includes("swaps(add)") || ux.lastIndexOf("addFeedback();") > ux.indexOf("swaps(add)")) bad.push("cartux.js: the cart page shows three of each kind (drawTurn), and swaps(add) runs after addFeedback()");
+if (!ux.includes('drawTurn(box, "page")') || !ux.includes("swaps(add, cart)") || ux.lastIndexOf("addFeedback();") > ux.indexOf("swaps(add, cart)")) bad.push("cartux.js: the cart page shows three of each kind (drawTurn), and swaps(add, cart) runs after addFeedback()");
+if (!ux.includes("os26:machine-refused") || !read("src/shopify/cart.js").includes("cartUx(add, { onArrival, refill: refillDrawer })")) bad.push("cartux.js / cart.js: the list must hear of late adds (onArrival) and draw the drawer anew after a part went in (refill)");
 if (!ux.includes("const done = stopped ||")) bad.push('cartux.js: when a ticked item does not go in, the buttons must stop saying "Adding…"');
 if (!read("shopify-theme/snippets/os26-cart-pairs.liquid").includes('os26_shown > 2 or os26_sheets > 2 %}<button type="button" class="os26-swap" data-os26-swap>')) bad.push("os26-cart-pairs.liquid: the button is missing");
 for (const [f, place] of [["src/shopify/pdp.css", ".os26-pdp"], ["src/shopify/cart.css", ".os26-pairs"], ["scripts/cart-drawer-snippets.mjs", "cart-drawer"]]) if (!read(f).split("\n").some((l) => l.trim().startsWith(place) && /\.os26-swap ?\{[^}]*background: ?none/.test(l))) bad.push(`${f}: the button has no look of its own there (each page loads only its own style sheet)`);

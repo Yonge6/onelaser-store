@@ -269,7 +269,7 @@ async function put(handle, variantId, qty, more) {
 const gone = (id) => { const k = String(id); return short.has(k) && !(lines && (lines.get(k) || 0) < short.get(k)); }; // no more of this option to add
 export { add as addToShopCart, looked as cartLookedAt, gone, onArrival }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why
-if (OLD_PAGE()) cartUx(add); // says at once that an add or Check out is under way; before the next line, which presses another button
+if (OLD_PAGE()) cartUx(add, { onArrival, refill: refillDrawer }); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
 if (OLD_PAGE()) cartCosts(); // shipping and tax under the theme's own totals
 bridgeOldTheme(() => { if (!adding) refresh(); }, add); // add: the drawer's own "Add" buttons use it too

@@ -3,7 +3,7 @@ import { t, tf } from "../i18n.js";
 import { asset, img, money, products } from "../lib.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { Card } from "./Collection.jsx";
-import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
+import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, fromSaved, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
 import { SOLD, gearFor, jobShop, lensFor, lensesNotFor, sheetsFor } from "../data/settingsShop.js";
 import { MATERIALS, ROTARIES } from "../data/supplies.js";
 import { PRERENDER } from "../shopify/shop.js";
@@ -123,10 +123,10 @@ export default function Settings() {
   const [query, setQuery] = useState("");
   const answer = useRef(null);
   useEffect(() => {
-    const was = saved(), m = MACHINES.find((x) => x.id === was.machine);
-    if (m) setAt((now) => ({ machine: m.id, laser: m.lasers[was.laser] ? was.laser : 0, material: typeof was.material === "string" ? was.material : now.material }));
+    const was = fromSaved(saved());
+    if (was) setAt((now) => ({ ...now, ...was }));
   }, []);
-  const pick = (next) => { const now = { ...at, ...next }; setAt(now); try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* private mode: this visit only */ } };
+  const pick = (next) => { const now = { ...at, ...next }; setAt(now); try { localStorage.setItem(KEY, JSON.stringify({ ...now, laserId: MACHINES.find((m) => m.id === now.machine).lasers[now.laser][0] })); } catch { /* private mode: this visit only */ } };
 
   const machine = MACHINES.find((x) => x.id === at.machine);
   const laser = machine.lasers[at.laser];
