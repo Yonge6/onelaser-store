@@ -169,7 +169,7 @@
     handOver(); busy = true; lidB.disabled = true; say("Loading…");
     const mid = (calm ? [] : [1, 2, 3, 4, 5, 6, 7]).map((k) => `m${k}`);
     // the lid moves only when the machine can be shown both ways: each set has to arrive, one cannot make up for the other
-    try { await Promise.all([mid, round("c").slice(0, N / 3), round("o").slice(0, N / 3)].map(load)); } catch { lidB.disabled = false; busy = false; say("Try again"); return; }
+    try { await Promise.all([mid, [id("c", at), ...round("c").slice(0, N / 3)], [id("o", at), ...round("o").slice(0, N / 3)]].map(load)); } catch { lidB.disabled = false; busy = false; say("Try again"); return; }
     load(round("o").slice(N / 3)).then(draw, () => {});
     pos = mod(pos);
     let to = at; if (to - pos > N / 2) to -= N; if (pos - to > N / 2) to += N;

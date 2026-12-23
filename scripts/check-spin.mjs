@@ -26,6 +26,7 @@ for (const what of ['xrf-gen2-c00.webp|lid|3', 'vertigo-c00.webp|door|35']) { //
   const [s, opens, at] = what.split("|"), part = (liquid.split(`'os26-spin-${s}'`)[1] || "").split(/\n +when/)[0];
   if (!part.includes(`spin_opens = '${opens}'`) || Number(/spin_at = (\d+)/.exec(part)?.[1] ?? 3) !== Number(at)) bad.push(`os26-spin.liquid ${s}: spin_opens '${opens}' with spin_at ${at}, or the machine jumps when it opens`);
 }
+if (!js.includes('[id("c", at), ') || !js.includes('[id("o", at), ')) bad.push("spin.js swing(): load the closed and open picture at `at` with the first ones, or the machine jumps to a neighbour as it opens");
 if (!js.includes("let to = at;") || !js.includes("pos = at;")) bad.push("spin.js swing(): turn to `at`, the picture m1-m7 were taken at, before they play");
 if (!js.includes("lidB.hidden = !opens")) bad.push("spin.js start(): a machine without lid pictures must not show the lid button");
 for (const s of readdirSync("src/shopify/spin")) if (!sets.includes(s)) bad.push(`src/shopify/spin/${s} belongs to no machine in os26-spin.liquid`);
