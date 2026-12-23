@@ -235,9 +235,10 @@ for (const name of names) {
   } else if (FILMS[family]) say("the team's film of the machine is gone from the feature section (the user, 12-22 and 12-23)");
   if (FILMS[family] && hl.settings.film) {
     const [name, big, small, length] = FILMS[family];
-    if (!hl.settings.film.includes(big) || !(hl.settings.film_small || "").includes(small)) say(`the film under the core tiles is not the one the user gave (Drive, ${name}), or its smaller copy for phones is missing`);
+    if (!hl.settings.film.endsWith(`/cdn/shop/videos/c/o/v/${big}.mp4`) || !(hl.settings.film_small || "").endsWith(`/cdn/shop/videos/c/o/v/${small}.mp4`)) say(`the film under the core tiles is not the one the user gave (Drive, ${name}), or its smaller copy for phones is missing`);
     if (hl.settings.film_sound !== true) say("the film has sound, but its sound button is off (film_sound; the user, 12-23)");
     const spans = (hl.settings.film_parts || "").split("\n").map((l) => (l.split("|")[2] || "").trim().split("-").map(Number));
+    if (spans.length !== 4) say("the film is told in four parts (film_parts)");
     if (!spans.every(([a, b], i) => a < b && b <= length && (!i || a >= spans[i - 1][1]))) say(`the parts of the film do not follow each other within its ${Math.floor(length)} seconds`);
   }
   for (const c of cores) {

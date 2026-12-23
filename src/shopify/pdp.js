@@ -285,8 +285,10 @@
      film leaves the view, the tab is left, or anything else on the page is pressed (a popup with a video of its own). */
   function filmSound(v, button, inside, play, doc) {
     const hush = () => { v.muted = true; };
-    v.addEventListener("volumechange", () => button.classList.toggle("os26-loud", !v.muted));
-    button.addEventListener("click", () => { if (!v.muted) return hush(); v.muted = false; play(); });
+    const heard = () => !v.muted && v.volume > 0; // on the whole screen the reader can also turn it down to nothing
+    let volume = 1;
+    v.addEventListener("volumechange", () => { if (v.volume > 0) volume = v.volume; button.classList.toggle("os26-loud", heard()); });
+    button.addEventListener("click", () => { if (heard()) return hush(); if (!v.volume) v.volume = volume; v.muted = false; play(); });
     doc.addEventListener("click", (e) => { if (!inside(e.target)) hush(); }, true);
     doc.addEventListener("visibilitychange", () => { if (doc.hidden) hush(); });
     v.addEventListener("error", hush); // a film that did not load is not heard
@@ -294,8 +296,9 @@
     return hush;
   }
   /* The film on the whole screen (the user, 12-23), with the browser's own controls while it lasts. An iPhone has its own way for that,
-     only for a video whose beginning has arrived, and stops the film when the reader leaves. Gives: is it on the whole screen now? */
-  function filmFull(v, button, load, play, doc) {
+     only for a video whose beginning has arrived, and stops the film when the reader leaves; "back" then starts it again. A film the
+     reader stopped there stays stopped (whole.stopped, until it is started or leaves the view). Gives: is it on the whole screen now? */
+  function filmFull(v, button, load, play, doc, back) {
     const whole = () => (doc.fullscreenElement || doc.webkitFullscreenElement) === v || !!v.webkitDisplayingFullscreen;
     const ask = v.requestFullscreen || v.webkitRequestFullscreen;
     if (!ask && !v.webkitEnterFullscreen) return whole; // the button stays away
@@ -305,10 +308,15 @@
       if (ask || v.readyState) enter(); else v.addEventListener("loadedmetadata", enter, { once: true });
       play();
     });
+    v.addEventListener("pause", () => { if (whole()) whole.stopped = Date.now(); });
+    v.addEventListener("play", () => { whole.stopped = 0; });
     const turned = () => {
       const on = whole();
       v.controls = on;
-      if (on) v.removeAttribute("aria-hidden"); else { v.setAttribute("aria-hidden", "true"); play(); }
+      if (on) return v.removeAttribute("aria-hidden");
+      v.setAttribute("aria-hidden", "true");
+      if (!ask && Date.now() - whole.stopped < 1000) whole.stopped = 0; // stopped by the iPhone on the way out, not by the reader
+      back();
     };
     for (const k of ["fullscreenchange", "webkitfullscreenchange", "webkitbeginfullscreen", "webkitendfullscreen"]) v.addEventListener(k, turned);
     button.hidden = false;
@@ -324,7 +332,8 @@
     const button = box.querySelector(".os26-hl-sound");
     const hush = button ? filmSound(v, button, (el) => box.contains(el), play, document) : () => {};
     const wide = box.querySelector(".os26-hl-full");
-    const whole = wide ? filmFull(v, wide, load, play, document) : () => false;
+    let watch; // looks again whether the film is in view, once it is back in the page
+    const whole = wide ? filmFull(v, wide, load, play, document, () => { if (watch) { watch.unobserve(v); watch.observe(v); } }) : () => false;
     const mark = () => {
       for (const { el, from, to } of rows) {
         const on = v.currentTime >= from && v.currentTime < to;
@@ -343,7 +352,12 @@
     if (!("IntersectionObserver" in window)) continue;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm) new IntersectionObserver(([e], self) => { if (e.isIntersecting) { v.preload = "auto"; load(); self.disconnect(); } }, { rootMargin: "400px 0px" }).observe(v);
-    new IntersectionObserver(([e]) => { if (whole()) return; if (!e.isIntersecting) { v.pause(); hush(); } else if (e.intersectionRatio >= 0.4 && !calm) play(); }, { threshold: [0, 0.4] }).observe(v);
+    watch = new IntersectionObserver((seen) => {
+      const e = seen[seen.length - 1];
+      if (whole()) return;
+      if (!e.isIntersecting) { v.pause(); hush(); whole.stopped = 0; } else if (e.intersectionRatio >= 0.4 && !calm && !whole.stopped) play();
+    }, { threshold: [0, 0.4] });
+    watch.observe(v);
   }
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");

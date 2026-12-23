@@ -17,6 +17,8 @@ import { ROW_GROUPS, SPEC_WORDS } from "../src/data/compare.js";
 import { REFURB_LIST_POINTS, REFURB_NOT, REFURB_MODELS, REFURB_POINTS, REFURB_WORDS } from "../src/data/refurb.js";
 
 const out = "shopify-theme/assets";
+// a picture put straight into the theme's folder is lost here, and the page that names it stays without: it is told at the end
+const dropped = execFileSync("git", ["ls-files", "--others", "--", out], { encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()).filter((f) => /^os26-.*\.(jpe?g|png|webp|svg|mp4)$/.test(f));
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
 execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio: "inherit" });
 
@@ -136,6 +138,8 @@ for (const page of readdirSync("src/locales/pages")) {
 const pics = readdirSync(out).filter((f) => !f.startsWith("os26-spin-")).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-(locale|pagetext)-[\w-]+\.js$/.test(f)).sort();
 writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
+const cleared = dropped.filter((f) => !readdirSync(out).includes(f));
+if (cleared.length) { console.error(`put into ${out} by hand and cleared by this build: ${cleared.join(", ")}. A picture belongs in public/assets/<folder>/<name>, from where it comes here as os26-<folder>-<name>`); process.exitCode = 1; }
 
 /* ---------- pages drawn ahead of time ----------
    The same components are drawn here, without a browser, into theme snippets, so a visitor sees the page before the

@@ -13,19 +13,20 @@ const node = (more = {}) => {
 };
 function page({ refuse = false, button = true, full = "" } = {}) {
   const b = node(), w = node(), part = node({ dataset: { os26Span: "5-9" } }), seen = [];
-  let muted = true;
+  let muted = true, volume = 1, inView = null;
   const v = node({ dataset: { os26Film: "film.mp4" }, src: "", readyState: 1, currentTime: 0, paused: true,
-    play() { if (refuse && !muted) return Promise.reject(Object.assign(new Error(), { name: "NotAllowedError" })); v.paused = false; return Promise.resolve(); }, pause() { v.paused = true; } });
+    play() { if (refuse && !muted) return Promise.reject(Object.assign(new Error(), { name: "NotAllowedError" })); if (v.paused) { v.paused = false; v.fire("play"); } return Promise.resolve(); }, pause() { if (!v.paused) { v.paused = true; v.fire("pause"); } } });
+  Object.defineProperty(v, "volume", { get: () => volume, set: (x) => { if (x !== volume) { volume = x; v.fire("volumechange"); } } });
   Object.defineProperty(v, "muted", { get: () => muted, set: (x) => { if (x !== muted) { muted = x; v.fire("volumechange"); } } });
   if (full === "all") v.requestFullscreen = function () { doc.fullscreenElement = this; v.fire("fullscreenchange"); return Promise.resolve(); };
   if (full === "no") v.requestFullscreen = () => Promise.reject(new Error());
   if (full === "iphone") v.webkitEnterFullscreen = () => { if (!v.readyState) throw new Error("InvalidStateError"); v.webkitDisplayingFullscreen = true; v.fire("webkitbeginfullscreen"); };
-  const back = () => { doc.fullscreenElement = null; v.webkitDisplayingFullscreen = false; if (full === "iphone") v.pause(); v.fire(full === "iphone" ? "webkitendfullscreen" : "fullscreenchange"); };
+  const back = () => { doc.fullscreenElement = null; if (full === "iphone") v.pause(); v.webkitDisplayingFullscreen = false; v.fire(full === "iphone" ? "webkitendfullscreen" : "fullscreenchange"); };
   const box = node({ querySelector: (s) => (s === ".os26-hl-sound" ? (button ? b : null) : s === ".os26-hl-full" ? w : v), querySelectorAll: () => [part], contains: (x) => x === b || x === w || x === part || x === v });
   const doc = node({ hidden: false, querySelectorAll: () => [box] });
-  const Observer = class { constructor(f) { seen.push(f); } observe() {} disconnect() {} };
+  const Observer = class { constructor(f) { this.f = f; seen.push(f); } observe() { if (inView !== null) this.f([{ isIntersecting: inView, intersectionRatio: inView ? 1 : 0 }], this); } unobserve() {} disconnect() {} };
   new Function("document", "window", "matchMedia", "IntersectionObserver", js.slice(from, to))(doc, { IntersectionObserver: Observer }, () => ({ matches: false }), Observer);
-  const view = (yes) => seen[1]([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }], { disconnect() {} });
+  const view = (yes) => { inView = yes; if (v.webkitDisplayingFullscreen || doc.fullscreenElement) return; seen[1]([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }], { disconnect() {} }); };
   const press = (x) => { doc.fire("click", { target: x }); x.fire?.("click", { target: x }); };
   return { v, b, w, part, doc, view, press, back };
 }
@@ -46,7 +47,12 @@ else {
   for (const full of ["all", "iphone"]) {
     p = await loud({ full }); if (p.w.hidden) fails.push(`${full}: the full-screen button stays hidden`);
     p.press(p.w); await wait(); if (!p.v.controls) fails.push(`${full}: on the whole screen the film needs the browser's controls`); is(`${full}: whole screen`, p, true);
-    p.view(false); is(`${full}: the page behind turned with the phone`, p, true); p.back(); await wait(); if (p.v.controls) fails.push(`${full}: back in the page the controls go`); is(`${full}: back in the page`, p, true);
+    p.view(false); is(`${full}: the page behind turned with the phone`, p, true); p.view(true); p.back(); await wait(); if (p.v.controls) fails.push(`${full}: back in the page the controls go`); is(`${full}: back in the page`, p, true);
+    p = await loud({ full }); p.press(p.w); await wait(); p.view(false); p.back(); await wait(); is(`${full}: back in a page that shows another part`, p, false, false);
+    p = await loud({ full }); p.press(p.w); await wait(); p.v.volume = 0; p.back(); await wait(); if (p.b.classes.has("os26-loud")) fails.push(`${full}: turned down to nothing, the sound button still says it is on`);
+    p.press(p.b); await wait(); if (p.v.muted || !p.v.volume) fails.push(`${full}: turned down to nothing, the sound button does not bring the sound back`);
+    p = await loud({ full }); p.press(p.w); await wait(); p.v.pause(); const now = Date.now; Date.now = () => now() + 5000; p.back(); await wait(); Date.now = now; if (!p.v.paused) fails.push(`${full}: the reader stopped the film there, and leaving starts it again`);
+    p.view(false); p.view(true); await wait(); if (p.v.paused) fails.push(`${full}: a film stopped there has to start again when it comes back into view`);
     p = page({ full }); p.v.readyState = 0; p.press(p.w); await wait(); p.v.readyState = 1; p.v.fire("loadedmetadata"); await wait(); if (!p.v.controls || p.v.paused) fails.push(`${full}: pressed before the film arrived: it opens as soon as it can`);
   }
   p = page({ full: "no" }); p.press(p.w); await wait(); if (p.v.controls || p.v.paused) fails.push("a browser that refuses the whole screen: the film runs on in its place");
