@@ -7,7 +7,7 @@ import { glanceRows } from "../components/Glance.jsx";
 import { goToFinder } from "../components/goToFinder.js";
 import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { jobFit } from "../data/compare.js";
-import { SHOP, hasOwnCollection } from "../shopify/shop.js";
+import { PRERENDER, SHOP, hasOwnCollection } from "../shopify/shop.js";
 import { LIST_LEAD, LIST_PICS, LIST_SERIES, LIST_TILES, TILE_OF } from "../data/listPages.js";
 import { SERIES_COPY } from "../data/site.js";
 import { Crumb } from "./supportParts.jsx";
@@ -146,10 +146,10 @@ export function Card({ product, option = null, to = `/products/${product.handle}
           "Add to cart" (a product with versions opens its list first) and "Learn more" */}
       <div className="il-card-foot">
         {/* the price as the home page's cards show it (.ih-card-price): "From" small, the price red, the old price struck */}
-        <span className="il-price">{!option && product.priceVaries && <span>{t("From")}</span>}<b>{money(sale.price)}</b>{sale.compareAt > sale.price && <s>{money(sale.compareAt)}</s>}
+        {PRERENDER ? <span className="il-price" data-os26-listprice="" /> : <span className="il-price">{!option && product.priceVaries && <span>{t("From")}</span>}<b>{money(sale.price)}</b>{sale.compareAt > sale.price && <s>{money(sale.compareAt)}</s>}
           {/* the saving stands with the price (the user, 12-20: "和价钱放一起"), as on the home page's cards */}
           {(!sale.available || sale.compareAt > sale.price) && <i className="ih-card-break" aria-hidden="true" />}
-          {!sale.available ? <em className="out">{t(soon(product.handle) ? "Coming soon" : "Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>
+          {!sale.available ? <em className="out">{t(soon(product.handle) ? "Coming soon" : "Out of stock")}</em> : sale.compareAt > sale.price && <em>{t("Save")} {money(sale.compareAt - sale.price)}</em>}</span>}
         <div className="ih-card-btns">
           <AddButton product={product} option={option} className="ih-btn line sm" drop="up" pop={pop} />
           <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
@@ -173,7 +173,7 @@ function Hero({ title, handle, kind }) {
         {LIST_SERIES[handle] && <p className="ls-slogan">{t(SERIES_COPY[LIST_SERIES[handle]].slogan)}</p>}
         <p className="ls-text">{t(LIST_LEAD[key])}</p>
       </div>
-      <img className="ls-pic" src={asset(LIST_PICS[key])} alt="" width="1200" height="800" />
+      <img className="ls-pic" src={asset(LIST_PICS[key])} alt="" width="1200" height="800" fetchPriority="high" />
     </div></header>
   );
 }
@@ -317,7 +317,7 @@ function Listing({ handle, search, shop }) {
           {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
         </div>
       </div>
-      {machinesHere && (
+      {machinesHere && !PRERENDER && (
         <div className="il-cmp-wrap">
           <CompareMachines picks={cmp || picks} onPicks={setCmp} />
         </div>

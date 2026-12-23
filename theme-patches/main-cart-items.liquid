@@ -36,9 +36,8 @@
 
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
-        {{ 'general.continue_shopping' | t }}
-      </a>
+      {%- comment -%} in the page from the start: added by the page script, they pushed the lines below down when it arrived {%- endcomment -%}
+      <nav class="os26-empty"><a href="/collections/laser-engraving-cutting-marking-machines" class="main">Shop machines</a><a href="/collections/laser-accessories">Accessories</a><a href="/collections/materials-for-laser-engraving-cutting">Materials</a></nav>
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
         <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>

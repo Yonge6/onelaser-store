@@ -1,0 +1,14 @@
+{% doc %}
+  First thing in <head> of the old theme's pages (theme-patches/theme.liquid): what the visitor sees first is asked for before the
+  tracking code, the apps and the theme's own scripts. The store's server sends files much in the order they are asked for.
+  The viewport stands before it: without it a phone reckons with a 980 px page and fetches the picture in a size it then does not use.
+{% enddoc %}
+{% render 'os26-first-picture' %}
+{%- comment -%} The stylesheets every one of these pages waits for. They stand in <head> behind two scripts and some thirty files of the store's own, which went first. {%- endcomment -%}
+{%- assign os26_css = 'base,new_theme,onelaser-swiper-8.4.7.min,component-cart-drawer,component-cart,component-totals,component-price,component-discounts,onelaser-mobile,onelaser-responsive-content,os26-chrome-first,component-list-payment' -%}
+{%- if request.page_type == 'product' and product.type == 'Laser' -%}
+  {%- comment -%} A machine's buy box asks for these small files where it starts, far down the page, and nothing below shows until all are there: on a slow line the picture was there after 4 s and showed after 7. {%- endcomment -%}
+  {%- assign os26_css = os26_css | append: ',os26-pdp,section-main-product,onelaser-delivery-estimate,component-accordion,component-slider,component-rating,component-deferred-media,component-product-variant-picker,component-swatch-input,component-swatch,onelaser-installment-comparison,onelaser-purchase-options,onelaser-business-financing,onelaser-rewards-member' -%}
+{%- endif -%}
+{%- assign os26_css = os26_css | split: ',' -%}
+{%- for os26_f in os26_css -%}{%- assign os26_file = os26_f | append: '.css' -%}<link rel="preload" as="style" href="{{ os26_file | asset_url }}">{%- endfor %}

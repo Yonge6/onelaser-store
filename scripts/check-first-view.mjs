@@ -12,6 +12,7 @@ import postcss from "postcss";
 import { firstCss, wordsOf } from "./first-css.mjs";
 import { whenStyled } from "../src/shopify/styled.js";
 import { PAGES, pageKey, part } from "../src/shopify/boot.js";
+import { COLLECTION_URL, hasOwnCollection } from "../src/shopify/shop.js";
 
 const bad = [];
 const need = (ok, text) => { if (!ok) bad.push(text); };
@@ -87,12 +88,27 @@ const fake = (media) => {
   need(tries === 6, "src/shopify/boot.js: after giving up, the next request for a part must start afresh.");
 }
 
+/* ---- the listing pages are drawn whole before the page script (sections/os26-collection.liquid) ---- */
+{
+  const drawn = ["1", "2"].map((n) => read(`snippets/os26-pre-list-${n}.liquid`)).join("") ;
+  for (const [key, url] of Object.entries(COLLECTION_URL)) {
+    if (!hasOwnCollection(key) || key === "clearance" || !url.startsWith("/collections/")) continue;
+    const h = url.replace("/collections/", ""), [, box = ""] = drawn.split(`when '${h}'`);
+    need(box && box.split("{%- when")[0].includes("ls-hero") && box.split("{%- when")[0].includes("il-strip"), `the listing page ${url} is not drawn ahead: its title and picture came only with the page script, over 7 s late on a slow line (scripts/shopify-theme.mjs, "listing pages").`);
+    need(read("snippets/os26-first-picture.liquid").includes(`when '${h}'`), `snippets/os26-first-picture.liquid does not ask for the banner picture of ${url} ahead.`);
+  }
+  need(/render 'os26-pre-list'/.test(read("sections/os26-collection.liquid")) && /render 'os26-pre-card-1'/.test(read("sections/os26-collection.liquid")), "sections/os26-collection.liquid must show the drawing made ahead (os26-pre-list, os26-pre-card-1 and -2).");
+  for (const f of ["os26-pre-list-1", "os26-pre-list-2", "os26-pre-card-1", "os26-pre-card-2"]) need(!/\$\d/.test(read(`snippets/${f}.liquid`).replace(/<div class="il-group-body">.*?<\/div>/gs, "")), `snippets/${f}.liquid holds a price written down at build time; prices come from the store (snippets/os26-list-price.liquid).`);
+  need(/<nav class="os26-empty">/.test(readFileSync("theme-patches/main-cart-items.liquid", "utf8")), "theme-patches/main-cart-items.liquid must print the empty cart's links itself (nav.os26-empty): added by the page script, they pushed the page down.");
+}
+
 /* ---- pictures ---- */
 const EAGER = { "os26-pre-header": 8, "os26-pre-home-sale": 1, "os26-pre-home-regular": 1, "os26-pre-about": 1, "os26-pre-catalog": 1, "os26-pre-stories": 1, "os26-pre-notfound": 1, "os26-pre-settings-1": 5 }; // pictures in the first view of the page
 for (const f of readdirSync(join(T, "snippets")).filter((x) => /^os26-pre-/.test(x))) {
   const text = read(`snippets/${f}`); const name = f.replace(".liquid", "");
   need(!/<link rel="preload"/.test(text), `snippets/${f} asks for pictures ahead of the page (<link rel="preload">).`);
-  const eager = (text.match(/<img\b[^>]*>/g) || []).filter((x) => !/loading="lazy"/.test(x));
+  // the listing pages' file holds one drawing for each category, of which a page shows one: only its banner may come at once
+  const eager = (text.match(/<img\b[^>]*>/g) || []).filter((x) => !/loading="lazy"/.test(x) && !(/^os26-pre-list-/.test(name) && /class="ls-pic"/.test(x)));
   need(eager.length <= (EAGER[name] || 0), `snippets/${f} loads ${eager.length} picture(s) at once, ${EAGER[name] || 0} belong to the first view: ${eager.slice(0, 4).map((x) => (/os26-[\w-]+\.\w+|files\/[\w./-]+/.exec(x) || [x.slice(0, 60)])[0]).join(", ")}. Give those further down loading="lazy"; a new one in the first view goes into EAGER here.`);
 }
 need((read("snippets/os26-pre-home-sale.liquid").match(/fetchPriority="high"|fetchpriority="high"/g) || []).length === 1, "The banner's first picture on the home page must be the one with fetchPriority=\"high\" (src/pages/Home.jsx).");
@@ -112,10 +128,18 @@ need((read("snippets/os26-pre-home-sale.liquid").match(/fetchPriority="high"|fet
     const main = JSON.parse(readFileSync(`theme-patches/${f}`, "utf8").replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections.main;
     need(main.settings.media_size === "medium" && main.settings.gallery_layout !== "columns", `theme-patches/${f}: the gallery has another size ("${main.settings.media_size}") than snippets/os26-first-picture.liquid reckons with (medium), so the first picture would load twice.`);
   }
+  need(/<head>\s*<meta charset="utf-8">\s*<meta name="viewport"[^>]*>\s*\{% render 'os26-early' %\}/.test(readFileSync("theme-patches/theme.liquid", "utf8")), "theme-patches/theme.liquid: {% render 'os26-early' %} must be the first thing in <head> after the viewport (without it a phone fetches the picture in a wrong size, then again): behind the tracking code and the apps, a machine's picture showed 3 s later on a slow line.");
+  for (const f of ["layout/os26.liquid", "snippets/os26-early.liquid"]) need(/render 'os26-first-picture'/.test(read(f)), `${f} must ask for the first picture ahead ({% render 'os26-first-picture' %}).`);
   for (const f of ["layout/os26.liquid", "snippets/os26-chrome.liquid"]) {
-    need(/render 'os26-first-picture'/.test(read(f)), `${f} must ask for the first picture ahead ({% render 'os26-first-picture' %}).`);
     need(/\{% render 'os26-script' %\}/.test(read(f)), `${f}: the page script comes through {% render 'os26-script' %}, which puts it ahead of the store's apps; without that the page did not answer to taps for over 12 s on a slow line.`);
   }
+}
+
+/* In Liquid, giving a loop's own variable a new value inside the loop does nothing: the ten files asked for ahead lost their ".css" and
+   were ten errors. */
+for (const dir of ["shopify-theme/snippets", "shopify-theme/sections", "shopify-theme/layout", "theme-patches"]) for (const f of readdirSync(dir).filter((x) => x.endsWith(".liquid"))) {
+  const text = readFileSync(join(dir, f), "utf8");
+  for (const m of text.matchAll(/\bfor (\w+) in /g)) need(!new RegExp(`assign ${m[1]} =`).test(text.slice(m.index).split("endfor")[0]), `${dir}/${f}: "assign ${m[1]}" inside "for ${m[1]} in …" does nothing in Liquid; use another name.`);
 }
 
 /* ---- the old theme's pages ---- */
@@ -126,9 +150,10 @@ need((read("snippets/os26-pre-home-sale.liquid").match(/fetchPriority="high"|fet
   need(/render 'os26-fonts', old: true/.test(read("snippets/os26-chrome.liquid")), "snippets/os26-chrome.liquid must render 'os26-fonts', or the old pages start in another font and change when the page script runs.");
   const top = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
   need(!/stylesheet_tag/.test(top.slice(0, top.indexOf("<cart-drawer"))), "theme-patches/cart-drawer.liquid: a stylesheet in front of the closed drawer keeps the whole page white. Load it with media=\"print\" onload=\"this.media='all'\".");
-  const box = readFileSync("theme-patches/main-product.liquid", "utf8"); const ahead = read("snippets/os26-chrome.liquid");
+  const box = readFileSync("theme-patches/main-product.liquid", "utf8"); const ahead = read("snippets/os26-early.liquid");
+  for (const [, f] of theme.slice(0, theme.indexOf("</head>")).matchAll(/'([\w.-]+)\.css' \| asset_url \| stylesheet_tag/g)) if (!/localization/.test(f)) need(ahead.includes(f), `snippets/os26-early.liquid does not ask for ${f}.css ahead (os26_css), which every page of the old theme waits for before it shows anything.`);
   const start = box.slice(0, box.indexOf("quantity_price_breaks_configured"));
-  for (const [, f] of start.matchAll(/'([\w-]+)\.css' \| asset_url \| stylesheet_tag/g)) if (f !== "component-price") need(ahead.includes(f), `snippets/os26-chrome.liquid does not ask for ${f}.css ahead, which the buy box waits for before it shows (os26_box).`); // component-price.css is in <head> already
+  for (const [, f] of start.matchAll(/'([\w-]+)\.css' \| asset_url \| stylesheet_tag/g)) if (f !== "component-price") need(ahead.includes(f), `snippets/os26-early.liquid does not ask for ${f}.css ahead, which the buy box waits for before it shows (os26_css).`); // component-price.css is in <head> already
 }
 
 if (bad.length) { console.error(`first view: ${bad.length} problem(s)\n- ${bad.join("\n- ")}`); process.exit(1); }

@@ -17,6 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- if request.page_type == 'index' %}{% render 'os26-first-picture', home: true %}{% else %}{% render 'os26-first-picture' %}{% endif %}
     <meta name="theme-color" content="">
     {%- comment -%}
       Blog tag lists (/blogs/topic/tagged/…): page 1 of a blog topic's own tag points search engines to the topic's page
@@ -93,7 +94,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </script>
     {% comment %} Apps installed on the store may expect the theme's jQuery, as on every other page. {% endcomment %}
     <script src="{{ 'jquery.js' | asset_url }}"></script>
-    {%- if request.page_type == 'index' %}{% render 'os26-first-picture', home: true %}{% endif %}
     {% render 'onelaser-bfcm-gift-cart' %}
     {{ content_for_header }}
 

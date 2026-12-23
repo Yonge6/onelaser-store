@@ -19,4 +19,20 @@
     {%- capture os26_set -%}{%- for w in os26_widths -%}{%- assign n = w | plus: 0 -%}{%- if n <= os26_pic.preview_image.width -%}{%- unless forloop.first -%}, {% endunless -%}{{ os26_pic.preview_image | image_url: width: n }} {{ n }}w{%- endif -%}{%- endfor -%}{%- endcapture -%}
     <link rel="preload" as="image" imagesrcset="{{ os26_set }}" imagesizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: 0.55 | round }}px, (min-width: 990px) calc(55.0vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw / 1 - 4rem)" fetchpriority="high">
   {%- endif -%}
+{%- elsif request.page_type == 'collection' -%}
+  {%- case collection.handle -%}
+  {%- when 'laser-engraving-cutting-marking-machines' -%}<link rel="preload" as="image" href="{{ 'os26-list-machines.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'x-series' -%}<link rel="preload" as="image" href="{{ 'os26-list-xrf.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'cobra-series' -%}<link rel="preload" as="image" href="{{ 'os26-list-cobra.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'hydra-gen-2-rf-laser-engravers-cutters' -%}<link rel="preload" as="image" href="{{ 'os26-list-hydra.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'hydra-series' -%}<link rel="preload" as="image" href="{{ 'os26-list-hydra1.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'laser-accessories' -%}<link rel="preload" as="image" href="{{ 'os26-list-accessories.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'laser-rotary-attachments' -%}<link rel="preload" as="image" href="{{ 'os26-list-rotary.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'fume-extractors' -%}<link rel="preload" as="image" href="{{ 'os26-list-fume.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'laser-focus-lens-mirrors' -%}<link rel="preload" as="image" href="{{ 'os26-list-optics.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'chiller-base' -%}<link rel="preload" as="image" href="{{ 'os26-list-cooling.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'materials-for-laser-engraving-cutting' -%}<link rel="preload" as="image" href="{{ 'os26-list-materials.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'acrylic-sheets-for-laser-engraving-cutting' -%}<link rel="preload" as="image" href="{{ 'os26-list-acrylic.webp' | asset_url }}" fetchpriority="high">
+  {%- when 'leatherette-for-laser-engraving-cutting' -%}<link rel="preload" as="image" href="{{ 'os26-list-leatherette.webp' | asset_url }}" fetchpriority="high">
+  {%- endcase -%}
 {%- endif -%}

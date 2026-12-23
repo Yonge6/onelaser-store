@@ -1,6 +1,6 @@
 {% comment %}
   Listing page of the 2026 redesign. The store decides which products are in the collection and in what order;
-  assets/os26-app.js draws the page from that. The plain grid below is what shows before the script starts.
+  the page script draws the page from that. Until it starts, the drawing made ahead shows (scripts/shopify-theme.mjs, "listing pages").
 {% endcomment %}
 {%- paginate collection.products by 100 -%}
 <script>
@@ -16,20 +16,29 @@
   }, window.__OS26__.live);
 </script>
 <div id="os26-page">
+{%- capture os26_cards -%}
+  {%- for p in collection.products -%}
+    {%- if p.type == 'Refurbished machine' -%}{%- continue -%}{%- endif -%}
+    {%- if collection.handle == 'limited-offers' and p.available == false -%}{%- continue -%}{%- endif -%}
+    {%- capture os26_card -%}{% if collection.handle != 'limited-offers' %}{% render 'os26-pre-card-1', p: p %}{% render 'os26-pre-card-2', p: p %}{% endif %}{%- endcapture -%}
+    {%- if os26_card contains '<article' -%}{{ os26_card }}
+    {%- else -%}
+      <article class="il-card{% unless p.type == 'Laser' %} part{% endunless %}">
+        <a href="{{ p.url }}" class="il-card-media" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="{{ 500 | divided_by: p.featured_image.aspect_ratio | round }}" class="on">{% endif %}</a>
+        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        <div class="il-card-foot">{% render 'os26-list-price', p: p %}</div>
+      </article>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if collection.handle == 'limited-offers' -%}
 <section class="il">
   <h1 class="il-sr">{{ collection.title }}</h1>
-  <div class="il-body"><div class="il-main"><div class="il-grid">
-    {%- for p in collection.products -%}
-      {%- if p.type == 'Refurbished machine' -%}{%- continue -%}{%- endif -%}
-      {%- if collection.handle == 'limited-offers' and p.available == false -%}{%- continue -%}{%- endif -%}
-      <article class="il-card">
-        <a href="{{ p.url }}" class="il-card-media" tabindex="-1" aria-hidden="true">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 500 }}" alt="" loading="lazy" width="500" height="{{ 500 | divided_by: p.featured_image.aspect_ratio | round }}">{% endif %}</a>
-        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
-        <div class="il-card-foot">{%- comment -%} price and compare-at price of the same option: the cheapest one in stock, as the page script shows them {%- endcomment -%}{%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}<span class="il-price">{% if p.price_varies %}From {% endif %}{{ v.price | money_without_trailing_zeros }}{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span></div>
-      </article>
-    {%- endfor -%}
-  </div></div></div>
+  <div class="il-body"><div class="il-main"><div class="il-grid">{{ os26_cards }}</div></div></div>
 </section>
+{%- else -%}
+{% render 'os26-pre-list', collection: collection %}{{ os26_cards }}</div></div></div></section>
+{%- endif -%}
 </div>
 {%- endpaginate -%}
 {% schema %}

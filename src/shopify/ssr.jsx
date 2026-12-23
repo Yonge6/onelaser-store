@@ -18,16 +18,31 @@ import HelpChoose from "../pages/HelpChoose.jsx";
 import Reviews from "../pages/Reviews.jsx";
 import Catalog from "../pages/Catalog.jsx";
 import NotFound from "../pages/NotFound.jsx";
-import { FIN_APR, FIN_MONTHS, perMonth } from "../lib.js";
-import { addOns, DRAWER_FINAL_SALE, DRAWER_MATERIALS, DRAWER_FIRST, DRAWER_MACHINES, nav, promo, saleOn } from "../data/site.js";
-import { ownPath, SHOP_COPY, shopUrl } from "./shop.js";
+import Collection, { Card } from "../pages/Collection.jsx";
+import { FIN_APR, FIN_MONTHS, perMonth, products } from "../lib.js";
+import { addOns, collections, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, DRAWER_MATERIALS, nav, promo, saleOn } from "../data/site.js";
+import { COLLECTION_URL, hasOwnCollection, ownPath, SHOP_COPY, shopUrl } from "./shop.js";
+import { LIST_PICS } from "../data/listPages.js";
 import { SHIP_DAYS } from "../data/shipping.js";
 
 /* Where the Support menu leads inside the store (for the build's "nothing of the live menu is missing" check). */
 const support = nav.find((n) => n.groups);
 const menuLinks = [...support.groups.flatMap((g) => g.tiles.map((x) => x.to)), ...support.contact.map((c) => c[1])].map((u) => ownPath(u) || (/^https?:/.test(u) ? u : shopUrl(u)));
 
+/* The listing pages (sections/os26-collection.liquid): one drawing for each category of the redesign, and one for machines and one for
+   accessories that the store files under another name. The cards are drawn one by one; which of them a page shows, and in what
+   order, is the store's to say. */
+const listing = (key, handle = key) => renderToStaticMarkup(<Collection handle={handle} shop={{ title: LIST_TITLE, handles: products.filter(collections[key].filter).map((p) => p.handle) }} />);
+export const LIST_TITLE = "@@26@@";
+
 export const draw = () => ({
+  lists: {
+    title: LIST_TITLE,
+    keys: Object.fromEntries(Object.keys(LIST_PICS).filter((k) => hasOwnCollection(k) && k !== "clearance" && /^\/collections\//.test(COLLECTION_URL[k])).map((k) => [COLLECTION_URL[k].replace("/collections/", ""), listing(k)])),
+    machine: listing("machines", "os26-other"),
+    accessory: listing("accessories", "os26-other"),
+    cards: Object.fromEntries(products.map((p) => [p.handle, renderToStaticMarkup(<Card product={p} />)])),
+  },
   saleOn,
   menuLinks,
   endsAt: promo.endsAt,

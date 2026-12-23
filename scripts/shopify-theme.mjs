@@ -158,9 +158,66 @@ const fitNow = `<script>(function(){${fitSrc}\nvar bar=document.querySelector("#
 snip("os26-pre-header", `{%- if home -%}\n${bySale(promoState + liquid(during.headerHome), liquid(after.headerHome))}{%- else -%}\n${bySale(promoState + liquid(during.header), liquid(after.header))}{%- endif -%}\n${fitNow}\n`);
 snip("os26-pre-home-sale", liquid(during.home));
 snip("os26-pre-home-regular", liquid(after.home));
+snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
+if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
+snip("os26-pre-footer", liquid(during.footer));
+if (during.settings !== after.settings) throw new Error("theme build: the laser settings page differs during and after the campaign; it has no campaign part, so draw it once.");
+/* All six laser powers are drawn (every value readable before the script starts), more than one file may hold: two
+   halves, cut between two powers, which os26-pre-settings renders one after the other. */
+{
+  const cut = during.settings.split('<div class="lset-list"');
+  const half = Math.ceil(cut.length / 2);
+  snip("os26-pre-settings-1", liquid(cut.slice(0, half).join('<div class="lset-list"')));
+  snip("os26-pre-settings-2", liquid('<div class="lset-list"' + cut.slice(half).join('<div class="lset-list"')));
+  snip("os26-pre-settings", "{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}\n");
+}
+/* The listing pages (sections/os26-collection.liquid). Drawn without the campaign: a card's price is the store's own. The top (title,
+   picture, categories, filters) and the bottom stand around the list, which the section fills with the store's products. */
+const listPics = {};
+{
+  const { lists } = during;
+  if (JSON.stringify(lists) !== JSON.stringify(after.lists)) throw new Error("theme build: the listing pages differ during and after the campaign; they have no campaign part, so draw them once.");
+  const GRID = '<div class="il-grid">';
+  const split = (html, what) => {
+    const a = html.indexOf(GRID), b = html.lastIndexOf("</article>");
+    if (a < 0 || b < a) throw new Error(`theme build: the listing page "${what}" has no ${GRID} with cards in it (src/pages/Collection.jsx).`);
+    let top = html.slice(0, a + GRID.length);
+    const parts = top.split(lists.title);
+    const count = parts.at(-1).split(/<p>\d+ (?=items found)/);
+    if (parts.length !== 3 || count.length !== 2) throw new Error(`theme build: the listing page "${what}" no longer shows its title twice and "… items found" once before the list.`);
+    top = `${liquid(parts[0])}{{ list_title | escape }}${liquid(parts[1])}{{ list_title | escape }}${liquid(count[0])}<p>{{ collection.products_count }} ${liquid(count[1])}`;
+    return { top, end: html.slice(b + "</article>".length) };
+  };
+  const all = Object.entries(lists.keys).map(([h, html]) => [h, split(html, h)]);
+  const other = [split(lists.machine, "other machines"), split(lists.accessory, "other accessories")];
+  const end = other[1].end;
+  if ([...all.map(([, x]) => x), ...other].some((x) => x.end !== end)) throw new Error("theme build: something stands under the list of one listing page only; os26-collection.liquid prints one end for all.");
+  if (end !== "</div></div></div></section>") throw new Error(`theme build: the listing page's end changed to ${end}; change it in sections/os26-collection.liquid too.`);
+  const half = Math.ceil(all.length / 2);
+  const params = "{%- comment -%} list_title: the collection's own title {%- endcomment -%}\n";
+  const cases = (some) => `{%- case collection.handle -%}\n${some.map(([h, x]) => `{%- when '${h}' -%}${x.top}`).join("\n")}\n`;
+  snip("os26-pre-list-1", `${params}${cases(all.slice(0, half))}{%- endcase -%}\n`);
+  snip("os26-pre-list-2", `${params}${cases(all.slice(half))}{%- endcase -%}\n`);
+  snip("os26-pre-list-other", `${params}{%- if collection.products.first.type == 'Laser' -%}${other[0].top}{%- else -%}${other[1].top}{%- endif -%}\n`);
+  snip("os26-pre-list", `{%- assign os26_drawn = ',${all.map(([h]) => h).join(",")},' -%}{%- assign os26_this = ',' | append: collection.handle | append: ',' -%}
+{%- if os26_drawn contains os26_this -%}{% render 'os26-pre-list-1', list_title: collection.title, collection: collection %}{% render 'os26-pre-list-2', list_title: collection.title, collection: collection %}{%- else -%}{% render 'os26-pre-list-other', list_title: collection.title, collection: collection %}{%- endif -%}\n`);
+  for (const [h, html] of Object.entries(lists.keys)) listPics[h] = /<img class="ls-pic" src="@@ASSET:([^@]+)@@"/.exec(html)?.[1];
+  const PRICE = '<span class="il-price" data-os26-listprice=""></span>';
+  const cards = Object.entries(lists.cards).map(([h, html]) => {
+    if (html.split(PRICE).length !== 2) throw new Error(`theme build: the card of ${h} has no place for its price (Card in src/pages/Collection.jsx).`);
+    return `{%- when '${h}' -%}${liquid(html).split(PRICE).join("{% render 'os26-list-price', p: p %}")}`;
+  });
+  const third = Math.ceil(cards.length / 2);
+  const card = (some) => `{%- case p.handle -%}\n${some.join("\n")}\n{%- endcase -%}\n`;
+  snip("os26-pre-card-1", card(cards.slice(0, third)));
+  snip("os26-pre-card-2", card(cards.slice(third)));
+  snip("os26-list-price", `{%- comment -%} price and compare-at price of the same option: the cheapest one in stock, as the page script shows them {%- endcomment -%}
+{%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}
+<span class="il-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span>\n`);
+}
 /* The biggest picture of the first view, asked for in <head>: the page itself, with the apps' code in front, takes a second to get
    to it on a slow line. The home page's comes from its own drawing; a machine's is the first of its gallery, with the
-   same sizes as snippets/product-thumbnail.liquid (theme-patches), or the browser would fetch two. */
+   same sizes as snippets/product-thumbnail.liquid (theme-patches), or the browser would fetch two; a listing page's is its banner's. */
 {
   const banner = (html) => {
     const [, box] = /<section class="ih-hero"[^>]*>.*?<picture>(.*?)<\/picture>/s.exec(html) || [];
@@ -179,21 +236,12 @@ snip("os26-pre-home-regular", liquid(after.home));
     {%- capture os26_set -%}{%- for w in os26_widths -%}{%- assign n = w | plus: 0 -%}{%- if n <= os26_pic.preview_image.width -%}{%- unless forloop.first -%}, {% endunless -%}{{ os26_pic.preview_image | image_url: width: n }} {{ n }}w{%- endif -%}{%- endfor -%}{%- endcapture -%}
     <link rel="preload" as="image" imagesrcset="{{ os26_set }}" imagesizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: 0.55 | round }}px, (min-width: 990px) calc(55.0vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw / 1 - 4rem)" fetchpriority="high">
   {%- endif -%}
+{%- elsif request.page_type == 'collection' -%}
+  {%- case collection.handle -%}
+  ${Object.entries(listPics).map(([h, f]) => `{%- when '${h}' -%}<link rel="preload" as="image" href="{{ '${f}' | asset_url }}" fetchpriority="high">`).join("\n  ")}
+  {%- endcase -%}
 {%- endif -%}
 `);
-}
-snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
-if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
-snip("os26-pre-footer", liquid(during.footer));
-if (during.settings !== after.settings) throw new Error("theme build: the laser settings page differs during and after the campaign; it has no campaign part, so draw it once.");
-/* All six laser powers are drawn (every value readable before the script starts), more than one file may hold: two
-   halves, cut between two powers, which os26-pre-settings renders one after the other. */
-{
-  const cut = during.settings.split('<div class="lset-list"');
-  const half = Math.ceil(cut.length / 2);
-  snip("os26-pre-settings-1", liquid(cut.slice(0, half).join('<div class="lset-list"')));
-  snip("os26-pre-settings-2", liquid('<div class="lset-list"' + cut.slice(half).join('<div class="lset-list"')));
-  snip("os26-pre-settings", "{% render 'os26-pre-settings-1' %}{% render 'os26-pre-settings-2' %}\n");
 }
 /* The Support pages (sections/os26-info.liquid): one drawing each, no campaign part. */
 for (const name of Object.keys(during.info)) {

@@ -6,12 +6,12 @@ cd "${1:-.}" || exit 1; export PATH="$PWD/node_modules/.bin:$PATH"
 D=$(mktemp -d) && [ -n "$D" ] && mkdir "$D/run" || { echo "no temporary folder"; exit 1; }
 trap 'rm -rf "$D"' EXIT
 L="$D/run"; bad=0
-run() { # commands from stdin, at most 6 at once
+run() { # commands from stdin, at most 8 at once: the next one starts as soon as one is done
   local n=0 c pids=() names=()
   while IFS= read -r c; do
     [ -z "$c" ] && continue
     ( eval "$c" > $L/$n.log 2>&1; echo $? > $L/$n.rc; echo "$c" > $L/$n.cmd ) &
-    n=$((n+1)); (( n % 6 == 0 )) && wait
+    n=$((n+1)); while (( ${#${(f)"$(jobs -r)"}} >= 8 )); do sleep 0.05; done
   done; wait
   for ((c = 0; c < n; c++)); do [ -s $L/$c.rc ] || { bad=1; echo "FAILED: step $((c+1)) of this round never finished"; }; done
   for f in $L/*.rc(N); do [ "$(cat $f)" = 0 ] || { bad=1; echo "FAILED: $(cat ${f%.rc}.cmd)"; tail -15 ${f%.rc}.log | cut -c1-300; }; done
