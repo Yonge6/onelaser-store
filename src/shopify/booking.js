@@ -29,7 +29,8 @@ export const isLive = (who, net = globalThis.__os26Answers) => !net?.live || net
 const monthCame = (who, net = globalThis.__os26Answers) => net?.days[latest(who, net)] !== false;
 const latest = (who, net) => ((net?.at?.[""] || 0) > (net?.at?.[who] || 0) || net?.days[who] === undefined ? "" : who);
 /** The month asked for as number n has been asked for again, or another one after it: how n ended does not matter any more. */
-const passed = (n, who, net) => !!n && n < Math.max(net.at[who] || 0, net.at[""] || 0);
+const newest = (who, net) => Math.max(net.at[who] || 0, net.at[""] || 0);
+const passed = (n, who, net) => !!n && n < newest(who, net);
 export function answers(w = window) {
   if (w.__os26Answers) return w.__os26Answers;
   const net = w.__os26Answers = { days: {}, at: {}, live: "", failed: new Set() }, real = w.fetch;
@@ -83,7 +84,7 @@ const LATE = 20000; // the app's script itself: a weak line needs its time, aski
 export function keepAsking({ here, ask, month = () => false, tell = () => {}, tries = Infinity, asked = false, alone = true, stood = false, redo = false, who = CALL, w = window, d = document }) {
   const net = answers(w);
   const there = () => typeof w.onRefreshAppointoWidget === "function", clock = () => w.Date.now();
-  let n = 0, since = asked ? clock() : 0, from = clock(), said = "", over = 0, lost = 0, missing = false;
+  let n = 0, since = asked ? clock() : 0, from = clock(), said = "", over = 0, lost = 0, seen = 0, missing = false;
   const say = (x) => { if (x !== said) { said = x; tell(x); } };
   const fetchApp = () => {
     const old = d.querySelector(SRC);
@@ -112,14 +113,15 @@ export function keepAsking({ here, ask, month = () => false, tell = () => {}, tr
     }
     if (missing) { missing = false; from = now; since = alone ? now : 0; } // its script has just arrived
     if (!since) { since = from = now; ask(false); return; }
-    if (over && passed(lost, who, net)) { over = 0; from = now; } // another month was picked meanwhile: that one gets its time
+    const last = newest(who, net);
+    if (last > seen) { seen = last; from = now; if (passed(lost, who, net)) over = 0; } // a month has just been asked for (another one was picked): it gets its time
     if (over ? now < over : now - from < WAITS[Math.min(n, WAITS.length - 1)]) return;
     n += 1;
     if (n > 1) say(stood ? "stuck" : "slow"); // the second time in vain: the visitor is told, and it goes on in the background
     go();
   };
   /* a request that failed for certain is asked for again sooner than one without an answer */
-  const failed = (of, at) => { if ((of && of !== who) || passed(at, who, net)) return; if (since && !over && !here(stood)) { over = clock() + SOON[Math.min(n, SOON.length - 1)]; lost = at; } };
+  const failed = (of, at) => { if ((of && of !== who) || passed(at, who, net)) return; if (since && (!over || passed(lost, who, net)) && !here(stood)) { over = clock() + SOON[Math.min(n, SOON.length - 1)]; lost = at; } };
   net.failed.add(failed);
   /* back online: asked at once; one that gives up after a few tries counts this as one of them and stays given up */
   const back = () => { if (n >= tries || here(stood)) return; n = tries < Infinity ? n + 1 : 0; go(); };

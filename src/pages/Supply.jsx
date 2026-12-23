@@ -89,17 +89,23 @@ function Cost({ variant, sheet }) {
   );
 }
 
-/** The bottom bar: only while the page's own button is out of view. The button itself, not the box around it: the booking app puts a button of
-    its own in there, so the box is watched, less what stands above the button in it and the button's upper part; at the top
-    less the menu's height, as on the machine pages (pdp.js). */
+/** The bottom bar: only while the page's own first button is out of view, under the menu that stays at the top, or under a draft's own bar.
+    Looked up each time: the booking app puts a button of its own in there. */
 function Bar({ watch, price, line, button }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
-    if (!watch.current) return undefined;
-    const b = watch.current.querySelector(".buy, .buy-now, #appointo-btn"), above = b ? Math.max(0, Math.round(b.getBoundingClientRect().top - watch.current.getBoundingClientRect().top)) : 0;
-    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting), { rootMargin: `-60px 0px -${previewBar() + above + 20}px` });
-    io.observe(watch.current);
-    return () => io.disconnect();
+    const place = () => {
+      const box = watch.current, b = box?.querySelector(".buy") || box?.querySelector("#appointo-btn, .buy-now") || box;
+      if (!b) return;
+      const r = b.getBoundingClientRect(), menu = Math.max(0, document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0);
+      setOn(r.bottom < menu + 12 || r.top > window.innerHeight - 20 - previewBar());
+    };
+    const grown = new ResizeObserver(place); // pictures arrive, a version with more lines is picked
+    grown.observe(document.body);
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    place();
+    return () => { grown.disconnect(); window.removeEventListener("scroll", place); window.removeEventListener("resize", place); };
   }, [watch]);
   if (!on) return null;
   return (
@@ -410,17 +416,18 @@ function BookButton({ handle }) {
        keeps its button half faded. */
     const keep = keepAsking({ who: handle, redo: true, here: () => bookingOpen() || !isLive(handle) || !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
     /* Every way to the calendar (the button, the bottom bar, a link to "#book" from another page or from this one's side cart) comes through
-       here. A press before the button is ready is kept for half a minute. After the free call's popup was open on this page the app serves the
+       here. A press before the button is ready is kept for half a minute; a link counts
+       as long as the address says "#book" (gone back: no calendar pops up any more). After the free call's popup was open on this page the app serves the
        call (isLive, booking.js), our button opens nothing, and asked again the app would draw the training's calendar into the button's own
        place: the page starts anew and opens it. Only when it is asked for, so what was typed in the call's popup stays until then. */
-    const start = () => { until = Date.now() + 30000; tapped = null; clearInterval(opening); opening = setInterval(openIt, 250); openIt(); };
-    wish = () => {
+    const start = (link) => { until = link ? 0 : Date.now() + 30000; tapped = null; clearInterval(opening); opening = setInterval(openIt, 250); openIt(); };
+    wish = (link) => {
       if (!isLive(handle)) {
         window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + "#book");
         window.location.reload();
         return;
       }
-      start();
+      start(link === true);
     };
     const take = (e) => { // the app's own button, pressed while it can open nothing
       if (!e.target.closest?.("#appointo-btn") || (isLive(handle) && usable())) return;
@@ -428,9 +435,9 @@ function BookButton({ handle }) {
       wish();
     };
     document.addEventListener("click", take, true);
-    const sent = () => { if (window.location.hash !== "#book") return; document.querySelector("cart-drawer.active")?.close?.(); wish(); };
+    const sent = () => { if (window.location.hash !== "#book") return; document.querySelector("cart-drawer.active")?.close?.(); wish(true); };
     window.addEventListener("hashchange", sent);
-    if (window.location.hash === "#book") start(); // never a new page from here: it could go round in circles
+    if (window.location.hash === "#book") start(true); // never a new page from here: it could go round in circles
     const paid = watchPopup(handle);
     return () => { keep.stop(); paid(); clearInterval(opening); document.removeEventListener("click", take, true); window.removeEventListener("hashchange", sent); wish = () => {}; watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
