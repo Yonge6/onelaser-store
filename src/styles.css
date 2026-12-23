@@ -1194,6 +1194,7 @@ ul { list-style: none; }
 .ih-card:not(.fc) .ih-card-media { flex: none; height: var(--mh); margin: auto 0; padding: 0; }
 .ih-card:not(.fc) .ih-card-media img { width: var(--mh); height: var(--mh); max-height: none; transform: none; }
 .ih-card:not(.fc):hover .ih-card-media img { transform: scale(1.06); }
+.ih-card:not(.fc) .ih-card-media img:is([data-os26-wait~="on"], [data-os26-wait~="no"]) { clip-path: inset(16% 6% 14% round 14px); } /* the picture's empty edge lies over the words: a block of colour (src/shopify/waiting.js) keeps off them */
 /* the machine's clip fills the card from its first frame on (Home.jsx, useCardClip): the machine turning
    on white, which the card blends into its own colour; the words stay on top as they are */
 .ih-card-clip { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 34%; /* whole machine: on narrow cards "cover" cut its sides off; 34% sets it where the still picture stands */ border-radius: inherit; opacity: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity .3s ease; }
@@ -5913,7 +5914,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-side { position: sticky; top: 88px; min-width: 0; }
 .su .ip-stage { position: relative; top: 0; }
 .su .ip-stage-view { display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 1; border-radius: 24px; background: #fff; }
-.su-strip { display: flex; gap: 8px; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.su-strip { display: flex; gap: 8px; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .su-strip::-webkit-scrollbar { display: none; }
 .su-strip li { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
 .su-strip button { display: block; width: 100%; height: 100%; cursor: zoom-in; } .su-strip img { display: block; width: 100%; height: 100%; object-fit: scale-down; border-radius: 24px; } /* scale-down: a small file (LightBurn, 422 px) keeps its size instead of blurring */

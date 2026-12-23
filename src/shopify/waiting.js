@@ -1,0 +1,55 @@
+/* A picture that is still on its way shows as a block of colour with a light passing over it (waiting.css), then fades in (the user,
+   12-23: "弱网预加载的时候先出色块", "色块也需要加载的动效"). Stands in <head> of every page (snippets/os26-waiting.liquid, written by
+   scripts/shopify-theme.mjs), so it works before any other script and for whatever is drawn later. Plain code, no imports.
+   data-os26-wait on an <img> or a <video poster>: "" on its way, "on" near the screen (only these move), "on dark" on a dark ground,
+   "no" (or "no dark") when it could not be had: the block stays, still, instead of the browser's broken picture. Without this script nothing is marked,
+   so a block can never stay behind a picture that is there. Checked by scripts/check-waiting.mjs. */
+(function (w, d) {
+  if (!w.MutationObserver || !w.IntersectionObserver) return;
+  var KEY = "data-os26-wait", OURS = "#MainContent,#os26-page,#os26-header,#os26-footer,#os26-assistant,#os26-layer,cart-drawer,dialog.os26-sheet";
+  var since = new WeakMap();
+  var state = function (el, v) { if (v === null) el.removeAttribute(KEY); else if (el.getAttribute(KEY) !== v) el.setAttribute(KEY, v); };
+  // light words around a picture mean a dark ground: a light block there would swallow them
+  var ground = function (el) { var c = (w.getComputedStyle(el.parentNode).color.match(/[\d.]+/g) || []).map(Number); return c.length > 2 && c[0] + c[1] + c[2] > 540 ? " dark" : ""; };
+  var near = new w.IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      var el = x.target, v = el.getAttribute(KEY);
+      if (v === null || /^no/.test(v)) { near.unobserve(el); return; }
+      if (!x.isIntersecting) { state(el, ""); return; }
+      if (v === "" && w.getComputedStyle(el).animationName !== "none") { near.unobserve(el); state(el, null); return; } // it has a movement of its own (the finder's scenes)
+      if (!since.has(el)) since.set(el, Date.now());
+      state(el, "on" + ground(el));
+    });
+  }, { rootMargin: "200px" });
+  var start = function (el) {
+    if (el.hasAttribute(KEY) && !/^no/.test(el.getAttribute(KEY))) return;
+    state(el, ""); since.delete(el); near.observe(el);
+  };
+  var end = function (el, failed) {
+    var was = el.getAttribute(KEY), at = since.get(el);
+    if (was === null) return;
+    near.unobserve(el); since.delete(el); state(el, failed ? "no" + ground(el) : null);
+    // seen as a block long enough: the picture comes in softly. One that is hidden, or moves by itself, is left alone.
+    if (failed || !at || Date.now() - at < 150 || !el.animate || w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var s = w.getComputedStyle(el);
+    if (s.opacity === "1" && s.animationName === "none") el.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+  };
+  var look = function (el) {
+    if (!el.closest(OURS) || el.closest('[class*="os26-spin"]')) return; // the turning machine has its own way of waiting (spin.css)
+    if (el.tagName === "VIDEO") {
+      if (!el.poster || el.readyState > 1 || el.__os26Poster === el.poster) return;
+      var pic = new w.Image(), from = el.__os26Poster = el.poster, done = function (e) { if (el.__os26Poster === from) end(el, e.type === "error"); };
+      pic.onload = pic.onerror = done; pic.src = from; // the same address the video asks for: one request
+      if (!pic.complete) start(el);
+    } else if (!el.complete && !/\.svg(\?|$)|^data:/.test(el.currentSrc || el.src)) start(el);
+    else if (el.complete && el.naturalWidth) end(el);
+  };
+  d.addEventListener("load", function (e) { if (e.target.tagName === "IMG") end(e.target); }, true);
+  d.addEventListener("loadeddata", function (e) { if (e.target.tagName === "VIDEO") end(e.target); }, true);
+  d.addEventListener("error", function (e) { var el = e.target; if (el.tagName === "IMG" && el.closest(OURS)) { if (!el.hasAttribute(KEY)) state(el, ""); end(el, true); } }, true);
+  var all = function (el) { if (el.nodeType !== 1) return; if (/^(IMG|VIDEO)$/.test(el.tagName)) look(el); else if (el.firstElementChild) el.querySelectorAll("img,video[poster]").forEach(look); };
+  new w.MutationObserver(function (list) {
+    list.forEach(function (m) { if (m.type === "attributes") all(m.target); else m.addedNodes.forEach(all); });
+  }).observe(d.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "srcset", "poster"] });
+  all(d.documentElement);
+})(window, document);
