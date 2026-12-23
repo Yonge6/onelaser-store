@@ -3797,8 +3797,8 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
   .ai-head { gap: 8px; }
   .ai-title small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 3px; }
 }
-/* phones: the name and the status need the picture's place ("OneLaser Assist…", "replies insta") */
-@media (max-width: 480px) { .ai-head .ai-avatar.sm { display: none; } .ai-title small i { flex: none; } }
+/* the name and the status need the picture's place, in the phone's sheet and in the desktop's panel ("OneLaser Assist…", "replies insta") */
+.ai-head .ai-avatar.sm { display: none; } .ai-title small i { flex: none; }
 /* per-model front renders are cropped tight to the machine, so they need no enlarging (the series PNGs carry wide margins) */
 .ih-card:not(.fc) .ih-card-media img.front[src*="/front/"] { transform: scale(1.1); }
 .ih-card:not(.fc):hover .ih-card-media img.front[src*="/front/"] { transform: scale(1.15); }
@@ -4873,7 +4873,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .ai-panel { width: 460px; }
   .ai-head { gap: 8px; padding-right: 10px; }
   .ai-call { padding: 0 10px 0 8px; gap: 6px; }
-  .ai-panel.chatting .ai-head .ai-avatar.sm { display: none; }
 }
 .ai-bot > p { white-space: pre-line; } /* multi-line replies (line-up list) */
 /* old Black Friday links after the sale: say so above the machine list */

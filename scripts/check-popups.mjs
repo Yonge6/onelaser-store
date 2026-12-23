@@ -46,6 +46,6 @@ for (const f of ["src/styles.css", "src/shopify/cart.css", "src/shopify/pdp.css"
 // phones (12-23, every button on a phone tapped): the open filter covers the whole screen, the empty cart's close button stands in the corner, the assistant's name fits
 if (!/\.il-filter \{ display: none; position: fixed; inset: 0;[^}]*align-self: stretch;[^}]*height: 100%/.test(css)) fails.push("styles.css: the phone's .il-filter needs align-self: stretch and height: 100% (the desktop's flex-start leaves the page visible below it)");
 if (!/\.cart-drawer__warnings \.drawer__close\{top:\d+px\}/.test(readFileSync("scripts/cart-drawer-snippets.mjs", "utf8"))) fails.push("scripts/cart-drawer-snippets.mjs: the empty side cart's close button needs a top of its own, or it floats next to \"Continue shopping\"");
-if (!/@media \(max-width: 480px\) \{ \.ai-head \.ai-avatar\.sm \{ display: none; \}/.test(css)) fails.push("styles.css: on a phone the assistant's picture takes the room of its name (\"OneLaser Assist…\")");
+if (!/\n\.ai-head \.ai-avatar\.sm \{ display: none; \}/.test(css)) fails.push("styles.css: the assistant's picture takes the room of its name (\"OneLaser Assist…\")");
 if (fails.length) { console.error("popups:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("popups: one look, one close button");
