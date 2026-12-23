@@ -33,13 +33,26 @@
 
 ## XRF Gen2 商品页（发布前先定，要你确认）
 
-初代 XRF 页和 XT 页顶部的切换条都会把顾客带到 XRF Gen2 页（用户 12-22 要求）。所以草稿发布前先定一条：发布后马上做下面第 1 步，让 Gen2 同时公开；或者先从这两页的切换条里去掉 XRF Gen2。
+"看得到"和"买得到"是两件事，分开定：
+
+- **看得到（现在的做法）**：首页"台式"分类第一张卡片、初代 XRF 页和 XT 页顶部的切换条都会把顾客带到 XRF Gen2 页（用户 12-22 要求）。商品是"不公开列出"，知道地址就能打开，所以这些入口点得进去，页面和卡片都写 Coming soon，不能买。**照这样发布，不用再做任何事。**
+- **买得到**：决定开售那天，按下面"开售"一段做。开售前不做。
+
+如果发布时想完全不提 XRF Gen2，下面每一处都要一起拿掉，只拿掉一处会留下入口：
+
+| 入口 | 位置 |
+|---|---|
+| 首页"台式"分类的卡片和那行说明（"XRF Gen2 also comes in 70W"） | `src/data/site.js` 的 `homeTabs`（五种语言的说明一起改） |
+| 首页给卡片准备的商品数据 | `shopify-theme/snippets/os26-data.liquid` 里 "XRF Gen2 is in no collection yet" 那一行 |
+| 初代 XRF 页的切换条 | `theme-patches/product.xrf-model.json`（切换条在 `scripts/pdp-plans.py` 里定） |
+| XT 页的切换条 | `theme-patches/product.xt-model.json` |
+| 对应的检查 | `scripts/check-pdp.mjs`（切换条三格）、`scripts/check-home-media.mjs`（首页卡片） |
 
 页面用的是团队按设计稿做好的商品模板 `product.demo-host-detail`，Gen2 草稿商品已经设成这个模板，不用改。真实功率计算器和 RF 光源说明已加进这个模板（也加进了 Gen1 的 `product.xrf-model`），改动记录见 `theme-patches/README.md`。
 
 上线前预览：`/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube?preview_theme_id=194680389666`。Gen2 商品 2026-12-11 起是"不公开列出"（Unlisted）：搜索、分类、站点地图里没有，网页带 noindex，但知道地址的人能打开。
 
-**2026-12-22 起草稿里不能买，按钮写 Coming soon（用户要求）。** 决定开售时先做：从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，重新生成并上传草稿。开售之前，下面两步都不做。2026-12-22 用户同意后，后台也设成了不能购买（正式网站显示 Sold out）。**开售时先在后台恢复：** 38W 和 70W 都改回"缺货时继续销售"；ONELASER HQ USA 仓把 38W 的 1 台从"安全库存"移回"可售"。不恢复的话，去掉 `COMING_SOON` 后页面会显示售罄。 **新版已经是正式主题之后再开售：** 只更新草稿不够，重新生成的文件要上传到当时的正式主题（动正式主题要用户同意），再在正式网站上把 38W 和 70W 各加一次购物车，都能加进去才算开售。
+**开售。** 2026-12-22 起草稿里不能买，按钮写 Coming soon（用户要求）。决定开售时先做：从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，重新生成并上传草稿。下面两步也是开售那天做，开售之前不做。2026-12-22 用户同意后，后台也设成了不能购买（正式网站显示 Sold out）。**开售时先在后台恢复：** 38W 和 70W 都改回"缺货时继续销售"；ONELASER HQ USA 仓把 38W 的 1 台从"安全库存"移回"可售"。不恢复的话，去掉 `COMING_SOON` 后页面会显示售罄。 **新版已经是正式主题之后再开售：** 只更新草稿不够，重新生成的文件要上传到当时的正式主题（动正式主题要用户同意），再在正式网站上把 38W 和 70W 各加一次购物车，都能加进去才算开售。
 
 1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）状态从"不公开列出"改成"上架"（Active），并加进 X 系列和激光机分类；模板保持 `product.demo-host-detail`。
 2. 打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格；点购买区的 "See real power" 要跳到计算器，38W 显示 33.4–34.2 W 和 47.3–56.4 W。

@@ -64,7 +64,7 @@ for (const [handle, c] of Object.entries(cardVideo)) {
 {
   const home = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8"), hook = home.slice(home.indexOf("function useCardClip"), home.indexOf("function HomeCard"));
   if (!/if \(seen && !held\) \{[^}]*v\.play\(\)/.test(hook) || !/else v\.pause\(\);/.test(hook)) bad.push("Home.jsx useCardClip: a card on screen plays by itself, and only pauses (no jump to the start) under the pointer");
-  if (!/e\.pointerType === "mouse"/.test(hook)) bad.push("Home.jsx useCardClip: only a mouse may stop a card; a finger that touched it would leave it stopped");
+  if (!/const \[held, hold\] = useHeld\(\)/.test(hook) || !/e\.pointerType === "mouse"/.test(fs.readFileSync(path.join(root, "src/lib.js"), "utf8"))) bad.push("Home.jsx useCardClip: only a mouse may stop a card; a finger that touched it would leave it stopped");
   if (!/!NO_MOTION &&[^;]*saveData/.test(home)) bad.push("Home.jsx mayTurn: visitors who asked for less motion or less data keep the still picture");
 }
 if (!/\.ih-card-clip \{[^}]*object-fit: contain;/.test(fs.readFileSync(path.join(root, "src/styles.css"), "utf8"))) bad.push("styles.css .ih-card-clip: object-fit contain, a card taller than 3:4 (phones) must not cut the machine");
@@ -130,6 +130,13 @@ for (const g of homeVideos) for (const [id, title] of g.items)
   if (!/posterMid=\{s\.imageTablet && pic\(s\.imageTablet\)\}/.test(homeSrc)) bad.push("src/pages/Home.jsx: HeroVideo needs posterMid={s.imageTablet && pic(s.imageTablet)} so tablets don't flash the phone still");
   if (!css.includes(`@media ${TAB} {\n  .ih-slide > picture > img.ih-band { object-position: 50% 50%; }`)) bad.push(`src/styles.css: centre the tablet still only inside @media ${TAB}; narrower screens get the phone still, bottom-aligned`);
   if (!/const BAND = \/\^hero-still-/.test(homeSrc) || !/className=\{BAND\.test\(s\.image\) \? "ih-band"/.test(homeSrc)) bad.push("src/pages/Home.jsx: the banner stills must carry className \"ih-band\" (BAND test on s.image)");
+}
+/* What moves by itself (gpt-review 12-22, blocked): isIntersecting is already true for a sliver, so "half of it on screen" needs the ratio too; and the
+   mouse leaving must not let go of what the keyboard holds: useHeld (src/lib.js) keeps the two apart. */
+for (const dir of ["src/pages", "src/components", "src/shopify"]) for (const f of fs.readdirSync(path.join(root, dir)).filter((x) => /\.jsx?$/.test(x))) {
+  const code = fs.readFileSync(path.join(root, dir, f), "utf8");
+  for (const part of code.split("new IntersectionObserver").slice(1)) { const end = /threshold: ?\[?[^\n}]*/.exec(part.slice(0, 700))?.[0]; if (end && /0?\.(?:[2-9]|1\d)/.test(end) && !part.slice(0, 700).includes("intersectionRatio")) bad.push(`${dir}/${f}: an observer with a threshold must read intersectionRatio as well (${end})`); }
+  if (/on(?:Mouse|Pointer)Leave[^\n]{0,60}set(?:Hold|Held)\(false\)/.test(code)) bad.push(`${dir}/${f}: use useHeld() from src/lib.js for what stops under the mouse or the keyboard`);
 }
 if (bad.length) { console.error("[home media] Banner and card clips must be our own uploads, and every video the team sent is on the home page:\n  " + bad.join("\n  ")); process.exit(1); }
 console.log(`home media: ${heroSlides.length} banner slides and ${Object.keys(cardVideo).length} cards play our own clips.`);

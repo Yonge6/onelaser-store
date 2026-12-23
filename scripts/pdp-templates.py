@@ -732,7 +732,8 @@ def follow(data, plan, sample):
                 if kind == "shipping_cost":
                     block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
                 else:
-                    block["settings"]["preorder_date"] = ""  # the sample's date is another machine's: blank reads "to be confirmed"
+                    # the sample's words, never its machine's own state: the ship time follows this machine's stock, a blank date reads "to be confirmed" (gpt-review 12-22, blocked)
+                    block["settings"].update(enabled=True, mode="auto", preorder_date="", dispatch_hours=24, transit_min=5, transit_max=7)
                 at = [i for i, k in enumerate(main["block_order"]) if main["blocks"][k]["type"] == "price"]
                 if not at:
                     raise SystemExit("%s: the buy box has no price block, and freight and ship time stand right under it" % plan["name"])

@@ -1,7 +1,7 @@
 /* A machine of COMING_SOON (src/data/site.js) cannot be bought anywhere (the user, 12-22: "XRF gen2 不能加购不能下单 按钮上写敬请期待吧"):
    the cards' button and the store cart's add, the theme's own product page, the buy bar, the assistant's answers. */
 import { build } from "esbuild";
-import { readFileSync, rmSync } from "node:fs";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -65,6 +65,18 @@ for (const open of [false, true]) {
     const money2 = (r) => JSON.stringify(r.text);
     for (const q of ["Can it cut polycarbonate?", "Which laser should I buy to cut ABS?", "Can it cut ABS?", "How much is the XRF Gen2 for cutting ABS?"]) for (const on of [gen2, cobra]) { const [a] = ask(q, on); if (!a.includes("toxic fumes")) fails.push(`"${q}" (${on.name}) loses the warning about the material: ${a.slice(0, 200)}`); }
     for (const q of ["Can I pay monthly for XRF Gen2 and LightBurn?", "Can I pay monthly for the XRF Gen2 and the Cobra 10?", "Can I lease the XRF Gen2 with a rotary?", "Is the XRF Gen2 with LightBurn on sale?"]) for (const on of [gen2, cobra, null]) { const [a] = ask(q, on); if (!a.includes(NOT)) fails.push(`"${q}" (${on?.name || "no product page"}) sells XRF Gen2: ${a.slice(0, 220)}`); }
+    /* gpt-review 12-22 (blocked): asked on the home page too. A power belongs to the machine it was said with; what can't be ordered is not offered a plan
+       in the next breath; a question that names XRF Gen2 is never answered with the first XRF. */
+    for (const on of [null, cobra, gen2]) {
+      for (const [q, price, not] of [["Can I finance the XRF Gen2 and a 70W Hydra 9?", "5,999", "7,999"], ["Can I finance a 70W Hydra 9 and the XRF Gen2?", "5,999", "7,999"], ["Can I finance the 70W XRF Gen2 and a Cobra 10?", "7,999", "5,999"]]) {
+        const [, r] = ask(q, on), text = [].concat(r.text).map((x) => JSON.stringify(x)), at = text.findIndex((x) => x.includes(NOT)), rest = text.findIndex((x) => x.includes("For what you can order today:"));
+        if (!text[0].includes(price) || text.join().includes(not) || at < 0 || (text.length > at + 1 && rest !== at + 1)) fails.push(`"${q}" (${on?.name || "no product page"}): $${price}, not $${not}; "${NOT}", then "For what you can order today:" before any payment plan: ${text.join(" ").slice(0, 260)}`);
+      }
+      for (const [q, row] of [["Does the 70W XRF Gen2 have a camera?", "Top-cover + IVS camera"], ["Does the XRF Gen2 have autofocus?", "Autofocus"], ["Is the XRF Gen2 loud?", "38W or 70W"], ["Tell me about the XRF Gen2", "38W or 70W"]]) {
+        const [a, r] = ask(q, on);
+        if (!JSON.stringify(r.specs || []).includes(row) || (r.cards || []).some((c) => c.handle !== GEN2)) fails.push(`"${q}" (${on?.name || "no product page"}): XRF Gen2's own specs, no other machine: ${a.slice(0, 220)}`);
+      }
+    }
     for (const q of ["Talk to sales", "Contact sales", "Can I speak with a sales rep?", "Call your sales team"]) for (const on of [gen2, cobra, null]) { const [a] = ask(q, on); if (!/Happy to help/.test(a) || /on sale today|You save/.test(a)) fails.push(`"${q}" (${on?.name || "no product page"}) is for our team: ${a.slice(0, 200)}`); }
     for (const q of ["Is it ideal for wood?", "Please show me what it does"]) for (const on of [cobra, null]) { const [a] = ask(q, on); if (/on sale today|You save|ClickLease|biggest savings/.test(a)) fails.push(`"${q}" (${on?.name || "no product page"}) is no question about a deal or a lease: ${a.slice(0, 200)}`); }
     { const [, r] = ask("How much is the 70W XRF Gen2 with a riser base?"); if (!money2(r).includes("7,999") || !money2(r).includes(NOT) || !(r.cards || []).some((c) => /Riser/.test(c.name))) fails.push(`the 70W with a riser base: its own price, "coming soon" and the base: ${money2(r).slice(0, 200)}`); }
@@ -101,5 +113,11 @@ if (!/custom_liquid contains 'affirm' or block\.settings\.custom_liquid contains
 if (!/async function add\([^)]*\) \{\n  if \(isBooked[^\n]*\n  if \(soon\(handle\)\) return false;/.test(read("src/shopify/cart.js"))) fails.push("src/shopify/cart.js: add() must refuse a machine of COMING_SOON before anything is sent");
 if (!/\.price__badge-sold-out, \.label-unavailable, \.price-item--sold-out\) \{ display: none !important; \}/.test(loop)) fails.push('main-product.liquid: "Sold out" shows beside "Coming soon"');
 if (!/t\(soon\(product\.handle\) \? "It's coming soon and can't be ordered yet\."/.test(read("src/components/Assistant.jsx"))) fails.push("Assistant.jsx: its greeting offers monthly payments for a machine not for sale yet");
+/* Every place that leads to XRF Gen2 is named in the launch steps: hiding it in one place only leaves a way in (gpt-review 12-22, blocked). */
+{
+  const GEN2 = "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", steps = read("docs/launch-steps.md");
+  const shows = [["src/data/site.js", /homeTabs = \[[\s\S]*?\n\];/], ["shopify-theme/snippets/os26-data.liquid", /[\s\S]*/], ...readdirSync("theme-patches").filter((f) => /^product\..*\.json$/.test(f) && f !== "product.demo-host-detail.json").map((f) => [`theme-patches/${f}`, /[\s\S]*/])];
+  for (const [f, part] of shows) if ((read(f).match(part)?.[0] || "").includes(GEN2) && !steps.includes(f)) fails.push(`docs/launch-steps.md: ${f} leads to XRF Gen2 and is not in the list of places to take it out of`);
+}
 if (fails.length) { console.error(`soon: ${fails.length} problem(s)\n- ${fails.join("\n- ")}`); process.exit(1); }
 console.log("soon: machines not for sale yet cannot be bought anywhere, and say so");

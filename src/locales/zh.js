@@ -466,6 +466,7 @@ export default {
   "Refurbished machines are final sale: they can't be returned or exchanged.": "翻新机售出后不退不换。",
   "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "翻新机的有限质保比新机短，具体天数写在每台机器的页面上。",
   "For new machines:": "新机：",
+  "For what you can order today:": "今天可以下单的商品：",
   "Help me choose": "帮我选机",
   "Models": "型号",
   "Compare all machines": "对比全部机型",

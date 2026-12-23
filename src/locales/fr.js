@@ -468,6 +468,7 @@ export default {
   "Refurbished machines are final sale: they can't be returned or exchanged.": "Les machines reconditionnées sont en vente ferme : elles ne peuvent être ni retournées ni échangées.",
   "Their limited warranty is shorter than a new machine's. The exact length is on each machine's page.": "Leur garantie limitée est plus courte que celle d'une machine neuve. La durée exacte figure sur la page de chaque machine.",
   "For new machines:": "Pour les machines neuves :",
+  "For what you can order today:": "Pour ce que vous pouvez commander aujourd'hui :",
   "Help me choose": "Aidez-moi à choisir",
   "Models": "Modèles",
   "Compare all machines": "Comparer toutes les machines",

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth } from "../lib.js";
+import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth, useHeld } from "../lib.js";
 import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, reviewSet, trustpilot, shortSlogans, soon, wallMoreFilms } from "../data/site.js";
 import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
 import FinderCard, { FinderHelp } from "../components/Finder.jsx";
@@ -163,12 +163,12 @@ function useCardClip(clip) {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false); // at least half of the card is on screen
   const [armed, setArmed] = useState(false); // it has been: the clip is in the page
-  const [held, setHeld] = useState(false); // the pointer or the keyboard is on the card
+  const [held, hold] = useHeld(); // the pointer or the keyboard is on the card
   const [shown, setShown] = useState(false); // the first frames came: the clip covers the still picture from here on
   const start = clip?.start || 0;
   useEffect(() => {
     if (!clip || !mayTurn()) return undefined;
-    const io = new IntersectionObserver((es) => setSeen(es[es.length - 1].isIntersecting), { threshold: 0.5 });
+    const io = new IntersectionObserver((es) => { const e = es[es.length - 1]; setSeen(e.isIntersecting && e.intersectionRatio >= 0.5); }, { threshold: 0.5 });
     const watch = () => { if (card.current) io.observe(card.current); };
     if (document.readyState === "complete") watch(); else window.addEventListener("load", watch, { once: true });
     return () => { window.removeEventListener("load", watch); io.disconnect(); };
@@ -182,14 +182,9 @@ function useCardClip(clip) {
   }, [seen, held, armed]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!clip) return { cls: "", card: {}, clip: null };
   const again = (e) => { const v = e.currentTarget; if ((clip.end && v.currentTime >= clip.end) || v.currentTime < start - 0.5) v.currentTime = start; }; // the passage only, also after the video's own end
-  const mouse = (on) => (e) => { if (e.pointerType === "mouse") setHeld(on); }; // a finger only passes over a card
   return {
     cls: shown ? " clip-on" : "",
-    card: {
-      ref: card, onPointerEnter: mouse(true), onPointerLeave: mouse(false),
-      onFocus: (e) => { if (e.target.matches(":focus-visible")) setHeld(true); },
-      onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget) && !e.currentTarget.matches(":hover")) setHeld(false); },
-    },
+    card: { ref: card, ...hold },
     clip: !armed ? null : <video ref={ref} className="ih-card-clip" src={start ? `${clip.src}#t=${start}` : clip.src} style={clip.pos ? { objectPosition: clip.pos } : undefined} muted loop playsInline preload="auto" tabIndex={-1} aria-hidden="true" onPlaying={() => setShown(true)} onTimeUpdate={again} />,
   };
 }
@@ -748,7 +743,9 @@ const words = (s) => (/\s/.test(s) ? s.split(/(?<=\s)/) : s.match(/.{1,2}/gu) ||
 function QuoteReel({ quotes: QUOTES, items }) {
   const [i, setI] = useState(0);
   const touch = useRef(null); // swipe left / right on phones
-  const [hold, setHold] = useState(false);
+  const [finger, setFinger] = useState(false);
+  const [held, holding] = useHeld();
+  const hold = finger || held;
   useEffect(() => {
     if (hold || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
     const id = setTimeout(() => setI((n) => (n + 1) % QUOTES.length), 3800);
@@ -758,7 +755,7 @@ function QuoteReel({ quotes: QUOTES, items }) {
   // stars from the same review the quote is taken from (Trustpilot ones can be 4 stars)
   const stars = items.find((x) => x.name === r.name)?.rating || 5;
   return (
-    <blockquote className="iowners-quote" onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; setHold(true); }} onTouchEnd={(e) => { const s = touch.current; touch.current = null; setHold(false); if (!s) return; const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) setI((n) => (n + (dx < 0 ? 1 : QUOTES.length - 1)) % QUOTES.length); }} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)} aria-live="polite">
+    <blockquote className="iowners-quote" onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; setFinger(true); }} onTouchEnd={(e) => { const s = touch.current; touch.current = null; setFinger(false); if (!s) return; const dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) setI((n) => (n + (dx < 0 ? 1 : QUOTES.length - 1)) % QUOTES.length); }} onTouchCancel={() => { touch.current = null; setFinger(false); }} {...holding} aria-live="polite">
       <span className="iowners-mark" aria-hidden="true">“</span>
       <div className="iowners-q" key={i}>
         <span className="iowners-stars" aria-label={`${stars} / 5`}>{[0, 1, 2, 3, 4].map((n) => <i key={n} className={n < stars ? undefined : "off"} style={{ "--s": n }} aria-hidden="true">★</i>)}</span>

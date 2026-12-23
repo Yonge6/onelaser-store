@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { t, tf, localeTag } from "../i18n.js";
-import { img } from "../lib.js";
+import { img, useHeld } from "../lib.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
@@ -417,7 +417,7 @@ const QUOTES = [
     the dots pick one. All of them sit in the same place, so the box is as tall as the longest and never jumps. */
 function QuoteTurns() {
   const [i, setI] = useState(0);
-  const [hold, setHold] = useState(false);
+  const [hold, holding] = useHeld();
   const touch = useRef(null); // phones: swipe left / right for the next / previous review
   useEffect(() => {
     if (hold || QUOTES.length < 2 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -426,7 +426,7 @@ function QuoteTurns() {
   }, [i, hold]);
   if (!QUOTES.length) return null;
   return (
-    <blockquote className="cs-quote" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}
+    <blockquote className="cs-quote" {...holding}
       onTouchStart={(e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
       onTouchEnd={(e) => {
         const s = touch.current; touch.current = null;

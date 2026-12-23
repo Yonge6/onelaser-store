@@ -26,6 +26,20 @@ export const accessories = products.filter((p) => p.kind === "accessory");
 export const materials = products.filter((p) => p.kind === "material");
 
 export const asset = (name) => (SHOP ? shopAsset(name) : `${import.meta.env.BASE_URL}assets/${name}`);
+/** Something that moves by itself is held while the mouse is on it or the keyboard is in it. The two are kept apart: the mouse
+    leaving does not let go of what the keyboard holds, nor the other way round (gpt-review 12-22, blocked). A finger only passes over it.
+    [held, handlers for the element] */
+export function useHeld() {
+  const [mouse, setMouse] = useState(false);
+  const [keys, setKeys] = useState(false);
+  const over = (on) => (e) => { if (e.pointerType === "mouse") setMouse(on); };
+  return [mouse || keys, {
+    onPointerEnter: over(true), onPointerLeave: over(false),
+    onFocus: (e) => setKeys(e.target.matches(":focus-visible")),
+    onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setKeys(false); },
+  }];
+}
+
 /** Shopify CDN image at a given width. */
 export const img = (src, width = 800) => (src ? sized(src, width) : "");
 /* Straight front views of each series, from the 1laser.com home page product row (transparent PNGs).
