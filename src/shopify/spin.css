@@ -28,7 +28,7 @@
 /* the popup: the page's own (dialog.os26-sheet in pdp.css), as large as the machine or the video needs. Its top edge stays
    where it is when the other view comes. */
 dialog.os26-sheet.os26-view.os26-view { --top: 64px; width: min(1120px, calc(100vw - 48px)); height: min(92vh, 900px); margin: max(4vh, calc((100vh - 900px) / 2)) auto auto; }
-dialog.os26-sheet.os26-view.os26-view[data-view="film"] { width: min(1120px, calc(100vw - 48px), calc((min(92vh, 900px) - var(--top)) * var(--ar, 1.7778))); height: auto; }
+dialog.os26-sheet.os26-view.os26-view[data-view="film"] { width: min(1120px, calc(100vw - 48px), calc((min(92vh, 900px) - var(--top)) * var(--ar, 1.7778))); height: fit-content; }
 .os26-view .os26-sheet-head { gap: 12px; }
 .os26-view .os26-sheet-head p { flex: 1; }
 .os26-view-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f3f3f5; }
@@ -51,7 +51,7 @@ dialog.os26-sheet.os26-view.os26-view[data-view="film"] { width: min(1120px, cal
 .os26-spin-lid[disabled] { opacity: .5; cursor: default; }
 .os26-spin-lid[hidden] { display: none; }
 @media (max-width: 749px) {
-  dialog.os26-sheet.os26-view.os26-view, dialog.os26-sheet.os26-view.os26-view[data-view="film"] { --top: 56px; width: 100vw; height: auto; max-height: calc(100dvh - 40px); margin: auto 0 0; }
+  dialog.os26-sheet.os26-view.os26-view, dialog.os26-sheet.os26-view.os26-view[data-view="film"] { --top: 56px; width: 100vw; height: fit-content; max-height: calc(100dvh - 40px); margin: auto 0 0; }
   .os26-spin { flex: none; height: min(calc(75vw + 84px), calc(100dvh - 100px)); }
   .os26-view-film { flex: none; aspect-ratio: auto; height: min(calc(100vw / var(--ar, 1.7778)), calc(100dvh - 100px)); }
   .os26-view-film video { background: #000; }
