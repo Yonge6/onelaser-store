@@ -41,6 +41,10 @@ async function inject(sha){
   main.insertAdjacentHTML('afterend','<div id="os26-footer">'+doc.getElementById('os26-footer').innerHTML+'</div><div id="os26-layer"></div>');
   const css=(await fetch('https://raw.githubusercontent.com/Yonge6/onelaser-store/'+sha+'/shopify-theme/assets/os26-chrome.css').then(r=>r.text())).replaceAll('url(./','url('+base);
   const st=document.createElement('style'); st.textContent=css; document.head.append(st);
+  const fonts=[...doc.querySelectorAll('style')].filter(s=>/@font-face[^}]*Poppins/.test(s.textContent)); // named by snippets/os26-fonts.liquid, not by the stylesheet
+  if(!fonts.length) throw Error('no Poppins in the page (snippets/os26-fonts.liquid)');
+  fonts.forEach(s=>document.head.append(document.importNode(s,true)));
+  await Promise.all([400,500,600,700].map(n=>document.fonts.load(n+' 16px Poppins')));
   (0,eval)(data); window.__OS26__.page=''; delete window.__OS26__.collection; window.__OS26__.view=''; document.documentElement.classList.remove('os26-on');
   await new Promise((res,rej)=>{const s=document.createElement('script'); s.type='module'; s.src=app; s.onload=res; s.onerror=rej; document.head.append(s);});
   for(let i=0;i<100&&!document.documentElement.classList.contains('os26-on');i++) await wait(100); // the page script comes in parts: it says so itself when it has drawn (src/shopify/entry.jsx)

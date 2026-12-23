@@ -30,7 +30,7 @@
     const ours = document.querySelector("#os26-revs > *"), list = [...document.querySelectorAll("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")].find(seen);
     const to = ours || list;
     if (to) to.scrollIntoView({ behavior: "smooth", block: "start" });
-    else window.addEventListener("onelaser:reviews-here", () => document.getElementById("os26-revs")?.scrollIntoView({ behavior: "smooth", block: "start" }), { once: true });
+    else { const at = Date.now(); window.addEventListener("onelaser:reviews-here", () => Date.now() - at < 10000 && document.getElementById("os26-revs")?.scrollIntoView({ behavior: "smooth", block: "start" }), { once: true }); }
   }
 
   // put every moved section back and drop the popups' own content; on close, and again before each opening, because the

@@ -43,18 +43,10 @@ const BUDGETS = [
 ];
 /* Price ranges for accessories and materials, set where their prices actually fall (catalog, 2026-12-10: accessories
    $35 – $9,250, materials $30 – $65). A range with nothing in the collection being viewed is not offered. */
+const range = (id, label, from, to = Infinity) => Object.assign([id, label, (p) => p.price >= from && p.price <= to], { from, to });
 const PRICES = {
-  accessories: [
-    ["a1", "Under $100", (p) => p.price < 100],
-    ["a2", "$100 – $500", (p) => p.price >= 100 && p.price <= 500],
-    ["a3", "$500 – $2,000", (p) => p.price > 500 && p.price <= 2000],
-    ["a4", "Over $2,000", (p) => p.price > 2000],
-  ],
-  materials: [
-    ["m1", "Under $40", (p) => p.price < 40],
-    ["m2", "$40 – $60", (p) => p.price >= 40 && p.price <= 60],
-    ["m3", "Over $60", (p) => p.price > 60],
-  ],
+  accessories: [range("a1", "Under $100", 0, 99.99), range("a2", "$100 – $500", 100, 500), range("a3", "$500 – $2,000", 500.01, 2000), range("a4", "Over $2,000", 2000.01)],
+  materials: [range("m1", "Under $40", 0, 39.99), range("m2", "$40 – $60", 40, 60), range("m3", "Over $60", 60.01)],
 };
 /* Leatherette thickness, as the product's own name states it (the store's records give none for the carbon fiber and
    metallic sheets, so those two are left out once a thickness is ticked rather than given a guessed one). */
@@ -65,6 +57,10 @@ const THICK = [
   ["t10", "1.0 mm, no foam layer", (p) => thick(p) === 1],
   ["t15", "1.5 mm", (p) => thick(p) === 1.5],
 ];
+
+/** For the drawing made ahead (scripts/shopify-theme.mjs): which of these options a product answers to. Prices are the store's to compare. */
+export const listOptions = (p) => [["fit", FIT], ["thick", THICK]].flatMap(([k, all]) => all.filter(([, , f]) => f(p)).map(([id]) => `${k}-${id}`));
+export const priceRanges = Object.values(PRICES).flat().map(({ 0: id, from, to }) => ({ id, from, to: to === Infinity ? null : to }));
 
 /* Layout, sizes and type follow the Insta360 Store listing page (store.insta360.com/accessory, measured 2026-11-17 at 1440):
    gray page #F8F9FC → sticky white category strip (124×148 tiles, 80px image) → 240px filter column (20/28 bold head, count badge,
@@ -251,9 +247,9 @@ function Listing({ handle, search, shop }) {
   const machinesHere = group[1] === "machines";
   const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" name={`os26-${k}`} value={id} checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
   // price and thickness: only the options that have products here, each with how many (in the collection, before other filters).
-  // Drawn ahead (PRERENDER) without numbers: how many there are is the store's to say. The names let a tick made before the page
+  // Drawn ahead (PRERENDER) all of them, without numbers: the theme prints those its products answer to (listOptions above). The names let a tick made before the page
   // script is there be carried over (src/shopify/carry.js).
-  const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n).map(([id, label, n]) => <label key={id}><input type="checkbox" name={`os26-${k}`} value={id} checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span>{!PRERENDER && <small className="il-n">{n}</small>}</label>);
+  const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n || PRERENDER).map(([id, label, n]) => <label key={id}><input type="checkbox" name={`os26-${k}`} value={id} checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span>{!PRERENDER && <small className="il-n">{n}</small>}</label>);
   const priceOpts = counted("price", prices); // shown even with one range, so every accessory and material page has the same groups
   const thickOpts = counted("thick", THICK);
   const fitOpts = group[1] === "accessories" ? counted("fit", FIT) : [];
@@ -281,7 +277,7 @@ function Listing({ handle, search, shop }) {
         <aside className={`il-filter${filterOpen ? " open" : ""}`}>
           <div className="il-filter-head">
             <h2>{t("Filter")}</h2><em>{count}</em>
-            <button type="button" onClick={reset}>{t("Reset")}</button>
+            <button type="button" data-os26-reset="" onClick={reset}>{t("Reset")}</button>
             <button type="button" className="icon-btn only-mobile" aria-label={t("Close filter")} onClick={() => setFilterOpen(false)}><Icon name="close" /></button>
           </div>
           {machinesHere && (

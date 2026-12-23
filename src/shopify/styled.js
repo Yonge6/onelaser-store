@@ -14,7 +14,7 @@ export function whenStyled(start, doc = document, wait = setTimeout) {
     const next = (ms) => { if (over || begun) return; over = true; wait(() => { if (!begun) again(n + 1); }, ms); };
     el.addEventListener("load", () => { el.media = "all"; go(); }, { once: true });
     if (el.dataset?.os26Failed) next(0); // it failed before this script was here: that event is not coming again (snippets/os26-css.liquid)
-    else { el.addEventListener("error", () => next(n < 2 ? 800 : 5000), { once: true }); wait(() => next(0), HANGS); }
+    else { el.addEventListener("error", () => { if (el !== link) el.remove?.(); next(n < 2 ? 800 : 5000); }, { once: true }); wait(() => next(0), HANGS); }
   };
   const again = (n) => {
     const el = doc.createElement("link");

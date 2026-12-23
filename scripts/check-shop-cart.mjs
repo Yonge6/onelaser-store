@@ -136,6 +136,25 @@ toasts.length = 0; plan = { cart: cartOf(2, 7) };
 for (const f of timers.splice(0)) await f();
 await new Promise((r) => { setImmediate(r); });
 asked("late first request, found by the page's own look", 1);
+/* A reading sent before an add (the one at the start of the page) comes back with the number from before it: the count in the menu
+   must keep the add, also when the reading after it fails; a later reading alone says how many there are. */
+{
+  cases += 1; kept.clear(); timers.length = 0; toasts.length = 0;
+  const c = await page("/collections/all", [], 41);
+  const waits = []; const real = globalThis.fetch;
+  globalThis.fetch = (u) => new Promise((ok, no) => { waits.push({ add: String(u).includes("add.js"), ok, no }); });
+  const tick = () => new Promise((r) => { setImmediate(r); });
+  c.syncCart(); const going = c.addToShopCart("y", 7, 1); await tick();
+  expect("count at once", c.cartCount(), 1);
+  waits.find((w) => !w.add).ok(cartOf(0, 7)); await tick(); await tick();
+  expect("a reading from before the add arrives → count", c.cartCount(), 1);
+  const n = waits.length; waits.find((w) => w.add).ok(answer(true, {})); await tick(); await tick();
+  waits.slice(n).forEach((w) => w.no(new Error("offline"))); await going;
+  expect("and the reading after it fails → count", c.cartCount(), 1);
+  c.syncCart(); await tick(); waits.at(-1).ok(cartOf(1, 7)); await tick(); await tick();
+  expect("a later reading → count, not one too many", c.cartCount(), 1);
+  globalThis.fetch = real; toasts.length = 0; timers.length = 0;
+}
 // an add whose request never answers: after the time limit it is "not known" (the button is free again), never stuck
 kept.clear(); timers.length = 0; toasts.length = 0;
 m = await page("/products/y", [], 24);

@@ -45,6 +45,10 @@ const noteRefurb = (items) => {
 };
 /* The count the store has right now (gifts included). Only a refresh of what is shown: if it fails, nothing changes. */
 let asked = 0, shown = 0, newest = null; // readings are numbered: a slow, older one never replaces what a newer one said, and whoever waited for it gets the newer one
+/* Adds since a reading was sent: { qty, after }, "after" being the last reading asked for before the add. A reading from before an add
+   does not know of it: its number alone put the count in the menu back to 0 (gpt-review 12-23). */
+const begun = new Set();
+const newer = (mine) => { let n = 0; for (const b of begun) { if (b.after >= mine) n += b.qty; else if (b.in) begun.delete(b); } return n; };
 const refresh = async () => {
   const mine = (asked += 1);
   try {
@@ -52,7 +56,7 @@ const refresh = async () => {
     if (!r.ok) return null;
     const cart = await r.json();
     if (mine < shown) return newest;
-    shown = mine; newest = cart; count = cart.item_count; noteRefurb(cart.items || []); lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
+    shown = mine; newest = cart; count = cart.item_count + newer(mine); noteRefurb(cart.items || []); lines = tally((cart.items || []).map((i) => [i.variant_id, i.quantity])); emit();
     settle();
     return cart;
   } catch { return null; }
@@ -236,6 +240,7 @@ async function put(handle, variantId, qty, more) {
   const extra = before ? (before.qty || 0) + (before.extra || 0) : 0;
   const had = lines ? lines.get(id) || 0 : null;
   count += qty; emit(); // show it at once
+  const mark = { qty, after: asked, in: false }; begun.add(mark);
   adding += 1;
   const token = `${Date.now()}-${(sent += 1)}`;
   sending.set(token, { id, want: had === null ? null : had + qty, qty, extra }); save(); // before it goes out (see "sending")
@@ -253,7 +258,7 @@ async function put(handle, variantId, qty, more) {
   const done = () => { sending.delete(token); };
   if (answer && !answer.ok && answer.status >= 400 && answer.status < 500) { // the store refused it (sold out, wrong quantity…)
     const e = await answer.json().catch(() => ({}));
-    count = Math.max(0, count - qty); emit();
+    begun.delete(mark); count = Math.max(0, count - qty); emit();
     /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
     const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
     done(); save(); if ((got > 0 && got < qty) || (answer.status === 422 && usedUp(`${e.description || ""} ${e.message || ""}`, lines?.get(id) || 0))) short.set(id, lines?.get(id) || 0);
@@ -263,7 +268,7 @@ async function put(handle, variantId, qty, more) {
     return false;
   }
   if (!answer || !answer.ok) { // no answer, or an error on the way (5xx, time-out): the item may be in the cart anyway, so ask the store
-    count = Math.max(0, count - qty); emit();
+    begun.delete(mark); count = Math.max(0, count - qty); emit();
     cart = await within(refresh(), LIMIT);
     if (!cart) lines = null; // what the cart holds is not known any more
     if (!cart || had === null || (lines.get(id) || 0) < had + qty) {
@@ -273,6 +278,7 @@ async function put(handle, variantId, qty, more) {
       return notKnown();
     }
   }
+  mark.in = true; // a reading asked for from here on holds it
   if (!cart) cart = await within(refresh(), LIMIT);
   if (!cart) lines = null; // the item is in, but the number read earlier is now too low: never compare against it
   done(); short.delete(id);
@@ -280,7 +286,8 @@ async function put(handle, variantId, qty, more) {
   return landed(handle, variantId, qty, cart, more);
 }
 const gone = (id) => { const k = String(id); return short.has(k) && !(lines && (lines.get(k) || 0) < short.get(k)); }; // no more of this option to add
-export { add as addToShopCart, looked as cartLookedAt, gone, onArrival, holds as cartHolds, look as readCart }; // for scripts/check-shop-cart.mjs
+const nowCount = () => count;
+export { add as addToShopCart, looked as cartLookedAt, gone, onArrival, holds as cartHolds, look as readCart, nowCount as cartCount }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why
 if (STORE_CART()) cartUx(add, { onArrival, refill: refillDrawer }); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order

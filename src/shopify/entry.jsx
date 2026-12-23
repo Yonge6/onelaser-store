@@ -126,9 +126,18 @@ function mount(id, draw) {
   const active = document.activeElement;
   const focus = active && el.contains(active) && active.name ? [active.name, active.selectionStart, active.selectionEnd] : null;
   for (const part of el.querySelectorAll("[data-os26-keep]")) { part.remove(); keepPart(part.dataset.os26Keep, part); } // still alive, only out of the way
+  el.dataset.os26Live = "1"; // from here on the page script answers, not early.js
   flushSync(() => createRoot(el).render(<Place draw={draw} />)); // in one go, so the pre-rendered part is swapped without a blank frame
   refill(el, before);
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
+  replay(el);
+}
+/* A button tapped while it was only drawn (early.js), pressed now. Found by its class and place, which no language changes. */
+function replay(el) {
+  const was = window.__os26Tap;
+  if (!was || was.root !== el.id) return;
+  window.__os26Tap = null;
+  if (Date.now() - was.at < 12000) [...el.querySelectorAll("button")].filter((b) => b.className === was.look)[was.n]?.click();
 }
 
 /* The booking calendar comes from the booking app's server, which can take many seconds to answer (9 s measured on
@@ -150,11 +159,14 @@ function warmBooking() {
   else window.addEventListener("load", idle, { once: true });
 }
 
-/* "Add to cart" tapped on a drawn card before this script was here (early.js): done now, the way a tap does it. */
+/* "Add to cart" tapped on a drawn card before this script was here (early.js): done now, the way a tap does it. A card that is no
+   longer shown (a filter ticked before the tap leaves it out): its own page, where it can be bought, rather than nothing. */
 function earlyAdd() {
   const was = window.__os26Want;
   window.__os26Want = null;
-  if (was && Date.now() - was.at < 9000) document.querySelector(`#os26-page [data-os26-adds="${CSS.escape(was.handle)}"]`)?.click();
+  if (!was || Date.now() - was.at >= 9000) return;
+  const b = document.querySelector(`#os26-page [data-os26-adds="${CSS.escape(was.handle)}"]:not(:disabled)`);
+  if (b) b.click(); else window.location.assign(was.href);
 }
 /* The code of the page is late or could not be had: menu, footer and the rest do not wait for it longer than PAGE_WAIT, and it is asked
    for until it is there (every 10 s, at once when the device is back online). The page then comes to life by itself. */
@@ -162,7 +174,7 @@ const PAGE_WAIT = 8000, PAGE_AGAIN = 10000;
 async function pageLater(get) {
   for (;;) {
     try { return await get(); } catch { /* not yet */ }
-    await new Promise((go) => { const t = setTimeout(go, PAGE_AGAIN); window.addEventListener("online", () => { clearTimeout(t); go(); }, { once: true }); });
+    await new Promise((go) => { const next = () => { clearTimeout(t); window.removeEventListener("online", next); go(); }; const t = setTimeout(next, PAGE_AGAIN); window.addEventListener("online", next); });
   }
 }
 
@@ -205,7 +217,15 @@ async function start(parts, key) {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
       // the review app's own list goes, and the stars lead here (pdp.js), only once ours stands: without a signal the page keeps the list
-      const ours = () => { window.dispatchEvent(new Event("onelaser:reviews-here")); if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) { document.documentElement.classList.add("os26-revs-on"); window.dispatchEvent(new Event("onelaser:reviews-on")); } };
+      const ours = () => {
+        window.dispatchEvent(new Event("onelaser:reviews-here"));
+        const list = document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews");
+        if (!list) return;
+        const r = list.getBoundingClientRect(), reading = r.height > 0 && r.top < window.innerHeight * 0.8 && r.bottom > 0; // somebody is at the list: they stay with the reviews
+        document.documentElement.classList.add("os26-revs-on");
+        window.dispatchEvent(new Event("onelaser:reviews-on"));
+        if (reading) revSpot.scrollIntoView({ block: "start", behavior: "instant" });
+      };
       mount("os26-revs", () => <Later code={quiet(parts.reviews)} shown={ours} draw={({ default: PdpReviews }) => <PdpReviews name={title} series={reviewSeries(handle)} />} />);
     }
   }

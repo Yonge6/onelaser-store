@@ -86,7 +86,7 @@ need(!/warranty_days/.test(list + item + todo), "refurbished pages: the warranty
 need(/unless p\.type == 'Refurbished machine'/.test(read("snippets/os26-product-data.liquid")), "os26-product-data: must print nothing for a refurbished machine, or listings and the assistant can add it to the cart");
 need(/if p\.type == 'Refurbished machine' -%}\{%- continue/.test(read("sections/os26-collection.liquid")), "os26-collection: refurbished machines must be left out of the general listing");
 need(/collection\.handle == 'refurbished' and template\.suffix != 'os26-refurb'[^]*?location\.replace/.test(data), "os26-data: /collections/refurbished opened with another template must be sent to its own");
-need(/refurb: \{\{ os26_cart_refurb/.test(data) && /count = cart\.item_count; noteRefurb\(/.test(readFileSync("src/shopify/cart.js", "utf8")), "os26-data and cart.js refresh(): the page must know, and keep knowing, that a refurbished machine is in the cart");
+need(/refurb: \{\{ os26_cart_refurb/.test(data) && /count = cart\.item_count[^;]*; noteRefurb\(/.test(readFileSync("src/shopify/cart.js", "utf8")), "os26-data and cart.js refresh(): the page must know, and keep knowing, that a refurbished machine is in the cart");
 for (const w of ["price{%", "RMA number as the SKU", "what is included", "condition", "below the new machine", "stock of exactly 1"]) need(todo.includes(w), `os26-refurb-check: no longer checks "${w.replace("{%", "")}"`);
 for (const [f, s] of [["os26-refurb", list], ["os26-refurb-item", item], ["os26-refurb-more", read("snippets/os26-refurb-more.liquid")]]) {
   const w = /\bas[- ]is\b|sold out|like new|certified|30-day returns/i.exec(s);

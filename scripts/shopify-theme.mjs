@@ -201,6 +201,10 @@ const listPics = {};
     const count = parts.at(-1).split(/<p>\d+ (?=items found)/);
     if (parts.length !== 3 || count.length !== 2) throw new Error(`theme build: the listing page "${what}" no longer shows its title twice and "… items found" once before the list.`);
     top = `${liquid(parts[0])}{{ list_title | escape }}${liquid(parts[1])}{{ list_title | escape }}${liquid(count[0])}<p>{{ shown }} ${liquid(count[1])}`;
+    // a filter's option only when one of the products answers to it, a group only with an option in it (os26-list-opts)
+    top = top.replace(/<div class="il-group"><button[^>]*>(?:(?!<\/button>).)*<\/button><div class="il-group-body">((?:<label><input type="checkbox" name="os26-(price|fit|thick)"(?:(?!<\/label>).)*<\/label>)+)<\/div><\/div>/gs, (group, labels, k) =>
+      `{%- if has contains ',${k}-' -%}${group.replace(labels, labels.replace(/<label><input type="checkbox" name="os26-\w+" value="(\w+)"(?:(?!<\/label>).)*<\/label>/gs, (l, id) => `{%- if has contains ',${k}-${id},' -%}${l}{%- endif -%}`))}{%- endif -%}`);
+    if (top.replace(/\{%- if has contains ',\w+-\w+,' -%\}<label>/g, "").match(/<label><input type="checkbox" name="os26-(price|fit|thick)"/)) throw new Error(`theme build: the listing page "${what}" draws a filter whatever the collection holds; its markup changed (Group and counted in src/pages/Collection.jsx).`);
     return { top, end: html.slice(b + "</article>".length) };
   };
   const all = Object.entries(lists.keys).map(([h, html]) => [h, split(html, h)]);
@@ -209,13 +213,17 @@ const listPics = {};
   if ([...all.map(([, x]) => x), ...other].some((x) => x.end !== end)) throw new Error("theme build: something stands under the list of one listing page only; os26-collection.liquid prints one end for all.");
   if (end !== "</div></div></div></section>") throw new Error(`theme build: the listing page's end changed to ${end}; change it in sections/os26-collection.liquid too.`);
   const half = Math.ceil(all.length / 2);
-  const params = "{%- comment -%} list_title: the collection's own title; shown: how many products the page lists; kind: what they are (os26-list-kind) {%- endcomment -%}\n";
+  const params = "{%- comment -%} list_title: the collection's own title; shown: how many products the page lists; kind: what they are (os26-list-kind); has: the filter options they answer to (os26-list-opts) {%- endcomment -%}\n";
   const cases = (some) => `{%- case collection.handle -%}\n${some.map(([h, x]) => `{%- when '${h}' -%}${x.top}`).join("\n")}\n`;
   snip("os26-pre-list-1", `${params}${cases(all.slice(0, half))}{%- endcase -%}\n`);
   snip("os26-pre-list-2", `${params}${cases(all.slice(half))}{%- endcase -%}\n`);
   snip("os26-pre-list-other", `${params}{%- if kind == 'machine' -%}${other[0].top}{%- elsif kind == 'material' -%}${other[2].top}{%- else -%}${other[1].top}{%- endif -%}\n`);
   snip("os26-pre-list", `{%- assign os26_drawn = ',${all.map(([h]) => h).join(",")},' -%}{%- assign os26_this = ',' | append: collection.handle | append: ',' -%}
-{%- if os26_drawn contains os26_this -%}{% render 'os26-pre-list-1', list_title: collection.title, collection: collection, shown: shown, kind: kind %}{% render 'os26-pre-list-2', list_title: collection.title, collection: collection, shown: shown, kind: kind %}{%- else -%}{% render 'os26-pre-list-other', list_title: collection.title, collection: collection, shown: shown, kind: kind %}{%- endif -%}\n`);
+{%- if os26_drawn contains os26_this -%}{% render 'os26-pre-list-1', list_title: collection.title, collection: collection, shown: shown, kind: kind, has: has %}{% render 'os26-pre-list-2', list_title: collection.title, collection: collection, shown: shown, kind: kind, has: has %}{%- else -%}{% render 'os26-pre-list-other', list_title: collection.title, collection: collection, shown: shown, kind: kind, has: has %}{%- endif -%}\n`);
+  snip("os26-list-opts", `{%- comment -%} The filter options one product answers to, each followed by a comma (src/pages/Collection.jsx: listOptions, priceRanges) {%- endcomment -%}
+{%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}
+{%- if v -%}${lists.priceRanges.map((r) => `{%- if v.price >= ${Math.round(r.from * 100)}${r.to == null ? "" : ` and v.price <= ${Math.round(r.to * 100)}`} -%}price-${r.id},{%- endif -%}`).join("")}{%- endif -%}
+{%- case p.handle -%}${lists.options.map(([h, o]) => `{%- when '${h}' -%}${o.join(",")},`).join("")}{%- endcase -%}\n`);
   /* What a collection holds, from its first product: the redesign's own list, then the store's product type, then the section's setting. The
      page script gets the same word (window.__OS26__.collection.kind), so both draw the same categories and filters. */
   snip("os26-list-kind", `{%- comment -%} p: the first product listed; other: the kind of one the redesign does not know. Prints machine, accessory or material {%- endcomment -%}

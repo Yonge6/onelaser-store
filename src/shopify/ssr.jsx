@@ -18,7 +18,7 @@ import HelpChoose from "../pages/HelpChoose.jsx";
 import Reviews from "../pages/Reviews.jsx";
 import Catalog from "../pages/Catalog.jsx";
 import NotFound from "../pages/NotFound.jsx";
-import Collection, { Card } from "../pages/Collection.jsx";
+import Collection, { Card, listOptions, priceRanges } from "../pages/Collection.jsx";
 import { FIN_APR, FIN_MONTHS, perMonth, products } from "../lib.js";
 import { addOns, collections, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, DRAWER_MATERIALS, nav, promo, saleOn } from "../data/site.js";
 import { COLLECTION_URL, hasOwnCollection, ownPath, SHOP_COPY, shopUrl } from "./shop.js";
@@ -45,6 +45,7 @@ export const draw = () => ({
     machine: listing("machines", "os26-other"),
     accessory: listing("accessories", "os26-other"),
     material: listing("materials", "os26-other"),
+    options: products.map((p) => [p.handle, listOptions(p)]).filter(([, o]) => o.length), priceRanges,
     kinds: Object.fromEntries(["machine", "accessory", "material"].map((k) => [k, products.filter((p) => p.kind === k).map((p) => p.handle)])),
     cards: Object.fromEntries(products.map((p) => [p.handle, renderToStaticMarkup(<Card product={p} />)])),
   },
