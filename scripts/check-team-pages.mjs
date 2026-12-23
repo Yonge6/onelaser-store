@@ -6,6 +6,7 @@
    4. The edited templates (theme-patches/pages) are what scripts/page-edits.py makes, and no button on the support pages
       leads nowhere (the Support Hub's "Call us" had no address, its ticket button opened the feedback form).
    5. Every listing the store has shows a picture and a sentence (src/data/listPages.js, public/assets/list).
+   6. Nothing is cut off on a phone (tables, players, names, columns).
    Fix: the message names the file and what is missing. */
 import { existsSync, readFileSync, readdirSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -165,6 +166,23 @@ if (!STEPS.some((x) => x.id === "budget")) for (const f of ["src/pages/HelpChoos
    belong to an app or a script of the team's */
 { const s = read("src/shopify/teampages.js"); if (!/const buttons = TO_FORM\[/.test(s) || !/if \(buttons\) main\.addEventListener\("click"/.test(s) || !/closest\?\.\(buttons\.join\(\)\)/.test(s)) fails.push("src/shopify/teampages.js: only the buttons listed in TO_FORM, on their page, may lead to the form"); }
 /* the pages' word list must not be empty: they would stay English */
+/* 6. On a phone nothing the team wrote is cut off: wide tables slide, players fit the column, long names end in "…", three
+      columns become one, and a headline never sits on a card's round corner (12-23, every page looked at on a phone). */
+{
+  const rules = [], add = (f) => postcss.parse(read(f)).walkRules((r) => rules.push({ f, s: r.selector.replace(/\s+/g, " "), phone: r.parent.type === "atrule" && /max-width/.test(r.parent.params), d: Object.fromEntries(r.nodes.filter((n) => n.type === "decl").map((n) => [n.prop, n.value])) }));
+  add(css); add(process.argv[3] || "src/styles.css");
+  const has = (sel, prop, val, phone) => rules.some((r) => r.s.includes(sel) && (!phone || r.phone) && val.test(r.d[prop] || ""));
+  const want = [
+    [".su-desc table", "overflow-x", /auto/, false, "a wide table in a product's full description runs off the screen"],
+    [".su-desc iframe", "width", /^100%/, false, "a video in a product's full description is wider than the phone"],
+    [".author-box", "text-overflow", /ellipsis/, false, "long names on /pages/community-videos are cut in the middle of a letter"],
+    ['.video-item_youtube[data-src=""]', "display", /none/, false, "a video without a number shows as a black box"],
+    [".suppo_list", "grid-template-columns", /^minmax\(0, 1fr\)$/, true, "/pages/education squeezes three columns of tiny words onto a phone"],
+    ['[class*="ai-text-wrapper-"]', "padding", /32px/, true, "the button on /pages/sample-testing is cut by the card's edge"],
+  ];
+  for (const [sel, prop, val, phone, why] of want) if (!has(sel, prop, val, phone)) fails.push(`${why}: "${sel}" needs ${prop} ${val}${phone ? " inside the phone rules" : ""}`);
+  for (const r of rules) if (/ai-media-text-container-/.test(r.s) && /hidden/.test(r.d.overflow || "")) fails.push('pages.css: "ai-media-text-container" also holds the headline: overflow hidden cuts its first letter (/pages/makerboost)');
+}
 if (JSON.parse(read("src/locales/pages/team-pages/keys.json")).length < 500) fails.push("src/locales/pages/team-pages/keys.json is (nearly) empty: the team's pages would stay English in every language");
 if (fails.length) { console.error(`\n[team pages] ${fails.length} problem(s):\n  ${fails.slice(0, 30).join("\n  ")}\n(see the notes at the top of scripts/check-team-pages.mjs)`); process.exit(1); }
 console.log(`team pages: ${look.length} pages in the new look and translated, ${Object.keys(LIST_PICS).length} listing pictures`);

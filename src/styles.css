@@ -5969,6 +5969,9 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-faq p { max-width: 820px; padding-bottom: 16px; font-size: 16px; line-height: 24px; color: #3b3e40; }
 .su-desc > div { max-width: 820px; padding-bottom: 24px; font-size: 16px; line-height: 24px; color: #3b3e40; }
 .su-desc h2, .su-desc h3 { margin: 24px 0 8px; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
+/* the team's text brings its own tables, pictures and players: a wide table slides inside its own frame, the rest is never wider than the column */
+.su-desc table { display: block; width: 100% !important; max-width: 100%; margin: 0 0 16px; border-collapse: collapse; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; line-height: 20px; }
+.su-desc :is(img, video) { max-width: 100%; height: auto; } .su-desc iframe { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
 .su-desc p, .su-desc ul { margin: 0 0 12px; } .su-desc ul { padding-left: 20px; list-style: disc; } .su-desc div a { color: var(--accent-ink); }
 .su-bar { justify-content: center; height: auto; padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--su-line); box-shadow: none; }
 .su-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1300px; } .su-bar p { min-width: 0; }

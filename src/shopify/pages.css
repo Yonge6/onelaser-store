@@ -57,7 +57,10 @@
 #MainContent .troubleshooting-help .content-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: auto !important; max-width: none; height: auto; margin: 0 !important; padding: 32px; border: 0; border-radius: 24px; background: var(--soft); text-align: left; }
 #MainContent .troubleshooting-help .content-item * { color: inherit; }
 #MainContent .troubleshooting-help .item-icon { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; border-radius: 12px; background: #fff; color: var(--blue); }
-#MainContent .troubleshooting-help .item-icon svg { width: 24px; height: 24px; }
+/* the team's icons are pale gray pictures (#bbb) and the ticket stays empty in a small box: drawn here in the site's blue */
+#MainContent .troubleshooting-help .item-icon svg { display: none; }
+#MainContent .troubleshooting-help .item-icon::before { content: ""; width: 24px; height: 24px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%207a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v2.5a2.5%202.5%200%200%200%200%205V17a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2v-2.500a2.500%202.500%200%200%200%200-5z%22/%3E%3Cpath%20d=%22M14%205v2M14%2011v2M14%2017v2%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%207a2%202%200%200%201%202-2h12a2%202%200%200%201%202%202v2.5a2.5%202.5%200%200%200%200%205V17a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2v-2.500a2.500%202.500%200%200%200%200-5z%22/%3E%3Cpath%20d=%22M14%205v2M14%2011v2M14%2017v2%22/%3E%3C/svg%3E") center / contain no-repeat; }
+#MainContent .troubleshooting-help .content-item:has(a[href^="tel:"]) .item-icon::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%2014v-2a8%208%200%200%201%2016%200v2%22/%3E%3Cpath%20d=%22M4%2014a2%202%200%200%201%202-2h1v6H6a2%202%200%200%201-2-2zM20%2014a2%202%200%200%200-2-2h-1v6h1a2%202%200%200%200%202-2z%22/%3E%3Cpath%20d=%22M20%2016v1a3%203%200%200%201-3%203h-3%22/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22%23000%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M4%2014v-2a8%208%200%200%201%2016%200v2%22/%3E%3Cpath%20d=%22M4%2014a2%202%200%200%201%202-2h1v6H6a2%202%200%200%201-2-2zM20%2014a2%202%200%200%200-2-2h-1v6h1a2%202%200%200%200%202-2z%22/%3E%3Cpath%20d=%22M20%2016v1a3%203%200%200%201-3%203h-3%22/%3E%3C/svg%3E"); }
 #MainContent .troubleshooting-help .item-title { margin: 8px 0 0; text-align: left; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
 #MainContent .troubleshooting-help .item-text { margin: 0; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); text-align: left; }
 #MainContent .troubleshooting-help .item-btn { height: 40px; margin-top: 8px; padding: 0 20px; font-size: 14px; line-height: 20px; color: #fff; }
@@ -198,6 +201,9 @@
 #MainContent .one-video-fall > .main-container { display: block; }
 #MainContent .one-video-fall .btn-box { justify-content: flex-start; margin: 24px 0 0; text-align: left; }
 #MainContent .one-video-fall .video-box { margin-top: 32px; }
+#MainContent .one-video-fall .author-box { right: 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+/* a video the team left without a number is a black box */
+#MainContent .video-item_youtube[data-src=""] { display: none; }
 
 /* ---------- trade up: three steps, rewards, machines ---------- */
 #MainContent .one-event-step { margin: 0; padding: 64px var(--w) 0; background: none; }
@@ -311,7 +317,9 @@
 #MainContent [class*="ai-banner-buttons-"] a { background: var(--red) !important; border: 0 !important; color: #fff !important; }
 #MainContent [class*="ai-banner-buttons-"] a[class*="secondary"] { background: #fff !important; color: var(--title) !important; }
 #MainContent [class*="ai-media-text-section-"] { padding: 64px var(--w) 0 !important; background: none !important; }
-#MainContent [class*="ai-media-text-container-"], #MainContent [class*="ai-media-text-content-wrapper-"] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 24px; background: var(--soft) !important; box-shadow: none !important; overflow: hidden; }
+/* the gray card is the picture and its text; the headline above it stands on the page, not on the card's round corner */
+#MainContent [class*="ai-media-text-container-"] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; overflow: visible; }
+#MainContent [class*="ai-media-text-content-wrapper-"] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 24px; background: var(--soft) !important; box-shadow: none !important; overflow: hidden; }
 #MainContent [class*="ai-media-text-section-"] [class^="ai-media-text-content-"]:not([class*="wrapper"]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 !important; align-items: stretch !important; }
 #MainContent [class*="ai-media-text-media-wrapper-"] { width: auto !important; max-width: none !important; height: 100%; margin: 0; padding: 0 !important; }
 #MainContent [class*="ai-media-text-media-"]:is(img, video) { width: 100% !important; height: 100% !important; min-height: 320px; max-height: none !important; object-fit: cover !important; border-radius: 0 !important; }
@@ -412,6 +420,23 @@
   #MainContent [class*="ai-comparison-table__header-"], #MainContent [class*="ai-faq-wrapper-"] { padding: 48px 16px 0 !important; }
   #MainContent [class*="ai-comparison-table__wrapper-"] { margin: 0 16px; }
   #MainContent [class*="ai-comparison-table__table-"] :is(th, td) { padding: 12px 8px !important; }
+  /* phones: words under a full-width picture keep their own margin, the button never sits on the card's edge */
+  #MainContent [class*="ai-image-text-section-"] [class*="ai-text-wrapper-"] { padding: 24px 24px 32px !important; }
+  #MainContent [class*="ai-image-text-container-"] { height: auto !important; }
+  /* three columns of very small words become three rows: picture left, words right */
+  #MainContent .suppo_list { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+  #MainContent .suppo_item { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 16px; border-radius: 16px; background: var(--soft); text-align: left; }
+  #MainContent .suppo_item img { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; object-fit: contain; }
+  #MainContent .suppo_item h3 { margin: 0; font-family: inherit; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
+  #MainContent .suppo_item :is(div, p, span) { margin: 0; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); text-align: left; }
+  #MainContent .suppo_item > div { grid-column: 2; }
+  #MainContent .suppo__bottom { margin-top: 24px; }
+  #MainContent .suppo__bottom .buttons_links { height: 48px; padding: 0 28px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  #MainContent .sale-customer-comment .main-title { padding: 0 16px; }
+  #MainContent .one-faq .faq-question { align-items: flex-start; }
+  #MainContent .one-faq .faq-question-text { font-size: 16px; line-height: 24px; }
+  #MainContent .one-faq .faq-icon { flex: none; margin-top: 4px; }
+  #MainContent .one-faq .faq-answer { font-size: 16px; line-height: 24px; }
   #MainContent .one-faq > .main-container { padding: 0 16px; }
   #MainContent .one-prefer .content-tab_active { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 16px; border-radius: 16px; }
   #MainContent .one-prefer .content-item-img { order: -1; max-height: 200px; }
