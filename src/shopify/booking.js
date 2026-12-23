@@ -11,6 +11,7 @@ export const hasDays = (el) => framed(el) && !el.querySelector(".vanilla-calenda
 
 const WAITS = [8000, 12000, 15000, 20000, 30000, 60000]; // how long an answer may take before it is asked for again
 const SOON = [1500, 4000, 8000, 15000, 30000, 60000]; // after a request that failed for certain
+const ASKED = /appointo\.me\/scripttag\/(product|calendar_availability)\b/;
 const SRC = 'script[src*="appointo_bundle"]';
 
 const LATE = 20000; // the app's script itself: a weak line needs its time, asking for it anew too early would only start it over
@@ -47,19 +48,22 @@ export function keepAsking({ here, ask, tell = () => {}, asked = false, alone = 
     if (n > 1) say("slow"); // the second time in vain: the visitor is told, and it goes on in the background
     go();
   };
-  const failed = (e) => { // the app's own requests fail as an error nobody catches
-    const why = e.reason, text = `${why?.stack || ""} ${why?.message || why || ""}`;
-    if (over || !since || !/appointo|popups-main|dh5lo0rakl82a/i.test(text) || here()) return;
-    over = clock() + SOON[Math.min(n, SOON.length - 1)];
-  };
+  /* Its errors are kept from us (a script of another site), but the browser's list of requests says how each of them ended. An answer that
+     did come is followed by its days at once, so here() is what counts, and a browser that tells no status does no harm. */
+  let list = null;
+  try {
+    list = new w.PerformanceObserver((l) => {
+      if (since && !over && !here() && l.getEntries().some((x) => ASKED.test(x.name) && (x.responseStatus === 0 || x.responseStatus >= 400))) over = clock() + SOON[Math.min(n, SOON.length - 1)];
+    });
+    list.observe({ type: "resource" });
+  } catch { /* an older browser: the waiting times do */ }
   const back = () => { if (!here()) { n = 0; go(); } };
-  w.addEventListener("unhandledrejection", failed);
   w.addEventListener("online", back);
   const timer = w.setInterval(look, 400);
   look();
   return {
     look,
     again: () => { n = 0; say("wait"); go(); },
-    stop: () => { w.clearInterval(timer); w.removeEventListener("unhandledrejection", failed); w.removeEventListener("online", back); },
+    stop: () => { w.clearInterval(timer); list?.disconnect(); w.removeEventListener("online", back); },
   };
 }

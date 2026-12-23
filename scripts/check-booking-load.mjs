@@ -8,6 +8,7 @@ const bad = []; const need = (ok, say) => { if (!ok) bad.push(say); };
 const page = (o = {}) => {
   const on = {}, said = [], p = { here: false, asks: [], scripts: 0, said, now: 0 };
   const w = { Date: { now: () => p.now + 1 }, setInterval: (f) => { p.tick = f; return 1; }, clearInterval: () => { p.tick = null; }, addEventListener: (t, f) => { on[t] = f; }, removeEventListener: (t) => { delete on[t]; } };
+  w.PerformanceObserver = class { constructor(f) { p.answered = (name, responseStatus) => f({ getEntries: () => [{ name, responseStatus }] }); } observe() {} disconnect() { p.answered = null; } };
   if (o.app !== false) w.onRefreshAppointoWidget = () => {};
   const d = { querySelector: () => ({ src: "appointo_bundle.js", replaceWith: () => { p.scripts += 1; } }), createElement: () => ({}) };
   p.arrive = () => { w.onRefreshAppointoWidget = () => {}; };
@@ -28,8 +29,8 @@ const page = (o = {}) => {
   p.here = true; p.run(1); need(p.said.at(-1) === "ready", "booking.js: an answer after all is shown.");
 }
 {
-  const p = page(); p.run(1); p.on.unhandledrejection({ reason: { message: "Failed to fetch", stack: "at R (https://cdn.shopify.com/extensions/x/assets/appointo_bundle.js:1:2)" } }); p.run(3); need(p.asks.length === 2, "booking.js: a refused request is asked for again within seconds.");
-  const q = page(); q.run(1); q.on.unhandledrejection({ reason: { message: "Failed to fetch", stack: "at klaviyo.js" } }); q.run(3); need(q.asks.length === 1, "booking.js: another app's error is not ours to answer.");
+  const p = page(); p.run(1); p.answered("https://app.appointo.me/scripttag/product?shop=x", 403); p.run(3); need(p.asks.length === 2, "booking.js: a refused request is asked for again within seconds.");
+  const q = page(); q.run(1); q.answered("https://a.klaviyo.com/x", 403); q.answered("https://app.appointo.me/scripttag/product?shop=x", 200); q.run(3); need(q.asks.length === 1, "booking.js: another app's error, or a good answer, is no reason to ask again.");
   const r = page(); r.run(1); r.on.online(); need(r.asks.length === 2, "booking.js: back online: asked at once.");
 }
 {
@@ -37,7 +38,7 @@ const page = (o = {}) => {
   p.arrive(); p.run(1); need(!p.asks.length, "booking.js: the app draws the calendar by itself when it arrives: asked as well it would come twice."); p.run(9); need(p.asks.length === 1, "booking.js: …and asked for when it did not.");
   const m = page({ app: false, alone: false }); m.run(5); m.arrive(); m.run(1); need(m.asks.length === 1, "booking.js: on a machine's page the app looks for that machine, so the call's calendar must be asked for when the app arrives, however late.");
   const n = page({ app: false }); n.run(21); need(n.scripts === 1 && n.said.at(-1) === "slow", "booking.js: a script that never came is fetched again.");
-  const k = page(); k.keep.stop(); need(!k.tick && !Object.keys(k.on).length, "booking.js: a closed popup leaves nothing running.");
+  const k = page(); k.keep.stop(); need(!k.tick && !k.answered && !Object.keys(k.on).length, "booking.js: a closed popup leaves nothing running.");
 }
 const read = (f) => readFileSync(f, "utf8"), consult = read("src/pages/Consult.jsx"), css = read("src/shopify/shop.css");
 for (const f of ["src/pages/Consult.jsx", "src/shopify/entry.jsx", "src/pages/Supply.jsx"]) need(/keepAsking\(\{ here:/.test(read(f)), `${f}: a calendar or button of the booking app needs keepAsking() (src/shopify/booking.js), or one lost answer leaves it empty for good.`);
