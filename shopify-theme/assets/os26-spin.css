@@ -2,17 +2,22 @@
    (100px wide, 56px high, round ends); "360°" has its size. */
 .product--thumbnail_slider .os26-spin-row { gap: 12px; }
 .product--thumbnail_slider .os26-spin-row:has(.os26-spin-chip) .thumbnail-slider { width: calc(100% - 236px); }
+/* the small pictures had 18px of their own above them and stood lower than the capsules: the space is the row's now */
+@media (min-width: 751px) {
+  .product--thumbnail_slider .os26-spin-row { padding-top: 18px; }
+  .product--thumbnail_slider .os26-spin-row .thumbnail-slider { margin-top: 0 !important; }
+}
 /* tablets and small windows: beside the two capsules only one small picture was left, so they stand on a line of their own */
 @media (min-width: 750px) and (max-width: 1199px) {
   .product--thumbnail_slider .os26-spin-row { flex-wrap: wrap; }
   .product--thumbnail_slider .os26-spin-row .thumbnail-slider { width: 100%; }
 }
-.os26-spin-chip { display: flex; flex: none; align-items: center; justify-content: center; gap: 4px; width: 112px; height: 56px; padding: 0 6px; border: 1px solid #e5e6ea; border-radius: 100px; background: #fff; color: #262629; font: 700 12px/16px Poppins, sans-serif; cursor: pointer; transition: border-color .2s; }
+.os26-spin-chip { display: flex; flex: none; align-items: center; justify-content: center; gap: 0; width: 112px; height: 56px; padding: 0 8px 0 4px; border: 1px solid #e5e6ea; border-radius: 100px; background: #fff; color: #262629; font: 700 12px/16px Poppins, sans-serif; cursor: pointer; transition: border-color .2s; }
 .os26-spin-row > .product-thumbnail-video-wrapper { height: 56px !important; cursor: pointer; }
 .os26-spin-row > .product-thumbnail-video-wrapper video { display: block; height: 56px !important; box-sizing: border-box; border: 1px solid #e5e6ea; object-fit: cover; transition: border-color .2s; }
 @media (hover: hover) { .os26-spin-chip:hover, .os26-spin-row > .product-thumbnail-video-wrapper:hover video { border-color: #fa4616; } }
 /* one full turn, 72 pictures side by side, one after the other */
-.os26-spin-strip { position: relative; display: block; flex: none; width: 58px; height: 42px; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.os26-spin-strip { position: relative; display: block; flex: none; width: 68px; height: 50px; overflow: hidden; opacity: 0; transition: opacity .3s; }
 .os26-spin-strip.os26-on { opacity: 1; }
 .os26-spin-strip img { position: absolute; top: 0; left: 0; display: block; width: 7200%; max-width: none; height: 100%; animation: os26-turn 7.2s steps(72) infinite; }
 @keyframes os26-turn { to { transform: translateX(-100%); } }

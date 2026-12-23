@@ -35,7 +35,7 @@
     turn = make("button", "os26-spin-chip", '<span class="os26-spin-strip"><img alt="" decoding="async"></span><span aria-hidden="true">360°</span>');
     const strip = turn.firstChild, pic = strip.firstChild;
     pic.addEventListener("load", () => { // each machine has its own shape: as large as the capsule lets it be
-      const r = pic.naturalWidth / 72 / pic.naturalHeight, w = Math.min(58, 46 * r);
+      const r = pic.naturalWidth / 72 / pic.naturalHeight, w = Math.min(68, 50 * r);
       strip.style.width = `${w}px`; strip.style.height = `${w / r}px`;
       strip.classList.add("os26-on");
     });
