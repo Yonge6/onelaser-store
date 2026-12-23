@@ -3288,6 +3288,8 @@ export default {
   "This refurbished one is {n}": "Esta reacondicionada es {n}",
   "Coming soon": "Próximamente",
   "It's coming soon and can't be ordered yet.": "Llegará pronto y todavía no se puede pedir.",
+  "Not sure which tube fits? Our team can confirm.": "¿No sabe qué tubo le sirve? Nuestro equipo puede confirmarlo.",
+  "{name} is coming soon and can't be ordered yet.": "{name} llegará pronto y todavía no se puede pedir.",
   "100W Glass CO₂": "100W CO₂ de vidrio",
   "100W Glass CO₂ + 38W RF CO₂": "100W CO₂ de vidrio + 38W RF CO₂",
   "130W Glass CO₂": "130W CO₂ de vidrio",

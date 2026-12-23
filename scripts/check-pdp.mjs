@@ -51,6 +51,12 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (!/openPopup\("reviews", \{ series \}\)/.test(read("src/pages/Home.jsx")) || !/const own = reviewSet\(start\?\.series\)/.test(read("src/pages/Home.jsx"))) fails.push("src/pages/Home.jsx: the reviews popup must show the same owners as the section it was opened from (series)");
   // "详情，都用蓝色": the text links of a machine's page
   for (const sel of [".os26-hl-more", ".os26-card-more", ".os26-pdp-which", ".os26-proof-all"]) if (!read("src/shopify/pdp.css").split("\n").some((l) => l.startsWith(`${sel} {`) && /[ ;]color: var\(--pdp-link\)/.test(l))) fails.push(`src/shopify/pdp.css: ${sel} is a text link and must be blue (color: var(--pdp-link)), red is for price, promotions and the main button`);
+  { // what is read on a machine's page: the spec table's lines and the FAQ's answers 18px (16px on a phone), the cards' sentences 16px (the user, 12-23: they were 12px and 14px)
+    const css = read("src/shopify/pdp.css"), sizes = (sel) => [...css.matchAll(/^(.*)\{ font-size: (\d+)px !important/gm)].filter((m) => m[1].includes(sel)).map((m) => +m[2]);
+    for (const [sel, wide, phone] of [[".spec-row :is(.spec-label, .spec-value, .spec-value *)", 18, 16], [".faq-answer-content :is(p, li", 18, 16], [".feature-card-desc p", 16], [".os26-hl-text p", 16]]) {
+      const [w, p = w] = sizes(sel); if (!(w >= wide && p >= (phone || wide))) fails.push(`src/shopify/pdp.css: "${sel}" is text people read: at least ${wide}px${phone ? `, ${phone}px on a phone` : ""}`);
+    }
+  }
   if (!/\.os26-hl-core \.os26-hl-more \{[^}]*color: var\(--pdp-accent\)/.test(read("src/shopify/pdp.css"))) fails.push('src/shopify/pdp.css: "Details" on the dark tiles must be the light blue (var(--pdp-accent))');
   const css = read("src/shopify/pdp.css").replace(/@media \(max-width: 749px\)[\s\S]*/, "");
   if (!/#os26-layer \.ai-pill, body:has\(\.os26-pdp\) #os26-header \.to-top \{ right: \d+px; \}/.test(css) || (css.match(/\.(?:ai-pill|to-top) \{[^}]*\bright:/g) || []).length !== 1) fails.push('src/shopify/pdp.css: the assistant button and "back to top" stand on one line: one rule sets "right" for both');
@@ -251,7 +257,7 @@ for (const name of names) {
         if (pic && !icon) once(pic, c.title);
         once(title, c.title);
         if (title.length > 40) say(`card "${c.title}": the feature title "${title}" is too long (40)`);
-        if (/dual-air-assist|rf-lifespan|workspace-sizes|SmartWorkflow(See|Control|Print)|RFLongerLifespan|RFFasterResponse|RunCleaner|vertical-comparison|speed-comparison|footprint-checkout|DSP_5f57|654d3e67/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
+        if (/dual-air-assist|rf-lifespan|workspace-sizes|SmartWorkflow(See|Control|Print)|xrf-full-bed|RFLongerLifespan|RFFasterResponse|RunCleaner|vertical-comparison|speed-comparison|footprint-checkout|DSP_5f57|654d3e67/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
         if (words.length > 240) say(`card "${c.title}": "${title}" has ${words.length} characters of text; 240 at most`);
         if (pic.startsWith("os26-") && !themePic(pic)) say(`card "${c.title}": the theme has no picture ${pic}`);
         if (/-three-parts/.test(pic) && !pic.includes(`-${size}-`)) say(`card "${c.title}" shows another size's machine (${pic})`);

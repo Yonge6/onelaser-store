@@ -519,7 +519,7 @@
             "facts": "Camera in the lid|XFocus™ autofocus|Red-dot positioning",
             "image_asset": "os26-xrf-cover-camera.webp",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_SmartWorkflowSeeFullBed_EN_v2.webp | See the bed on your screen | The lid camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape instead of measuring from the edge. | wide\nicon:target | Focus sets itself | XFocus™ moves to the right distance on its own, with no gauge to fiddle with. Then a red dot shows where the laser will start.",
+            "items": "os26-xrf-full-bed.webp | See the bed on your screen | The lid camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape instead of measuring from the edge. | wide\nicon:target | Focus sets itself | XFocus™ moves to the right distance on its own, with no gauge to fiddle with. Then a red dot shows where the laser will start.",
             "proof": "“I’ve never had such consistent focus across uneven materials”",
             "proof_by": "Michael Robert, XRF owner"
           }
@@ -614,7 +614,7 @@
             "facts": "MagSwitch™ magnetic holder|2.5 in lens fitted|Optional 2 in lens",
             "image_asset": "os26-xrf-cover-lens.webp",
             "sections": "",
-            "items": "os26-xrf-magswitch.webp | Out by magnet, back in place | The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back.\nicon:lens | Two lenses for two jobs | The 2.5 in lens it comes with covers most work. The optional 2 in lens is for finer detail."
+            "items": "os26-xrf-cover-lens.webp | Out by magnet, back in place | The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back.\nicon:lens | Two lenses for two jobs | The 2.5 in lens it comes with covers most work. The optional 2 in lens is for finer detail."
           }
         },
         "card_12": {
@@ -659,14 +659,14 @@
         "card_15": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp",
             "title": "Full sheets fit without trimming",
             "group": "Size and setup",
             "text": "A true 24 × 12 in work area, the size most sheet stock is sold in.",
             "lead": "Load a standard 24 × 12 in sheet and run it whole.",
             "facts": "24 × 12 in work area|25.6 × 13.7 in table|No trimming first",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it.",
-            "image_asset": "os26-xrf-cover-sheet.webp"
+            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it."
           }
         },
         "card_16": {

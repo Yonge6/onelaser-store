@@ -26,7 +26,7 @@ HY = "shopify://shop_images/OneLaser-Hydra_Gen2-"
 # under them ("wide", the user 12-21: "这个图 放大展示"). Every other popup picture takes two thirds of the width.
 WORDED = ("dual-air-assist", "rf-lifespan", "workspace-sizes",
           # the other machines' (scripts/pdp-plans.py)
-          "SmartWorkflowSeeFullBed", "SmartWorkflowControlMachine", "SmartWorkflowPrintCut", "RFLongerLifespan", "RFFasterResponse", "ReliabilitySafetyRunCleaner",
+          "SmartWorkflowSeeFullBed", "xrf-full-bed", "SmartWorkflowControlMachine", "SmartWorkflowPrintCut", "RFLongerLifespan", "RFFasterResponse", "ReliabilitySafetyRunCleaner",
           "vertical-comparison", "rf-speed-comparison", "footprint-checkout", "DSP_5f57c37d", "5f8093a7", "654d3e67")
 
 # The selling points of Hydra Gen2 and how much each one matters (P0 = big card, P1 = card, the rest = button) come from

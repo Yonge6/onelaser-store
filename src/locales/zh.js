@@ -3288,6 +3288,8 @@ export default {
   "This refurbished one is {n}": "这台翻新机是 {n}",
   "Coming soon": "敬请期待",
   "It's coming soon and can't be ordered yet.": "即将推出，目前还不能下单。",
+  "Not sure which tube fits? Our team can confirm.": "不确定哪种激光管合适？团队可以帮你确认。",
+  "{name} is coming soon and can't be ordered yet.": "{name} 即将推出，目前还不能下单。",
   "100W Glass CO₂": "100W 玻璃管 CO₂",
   "100W Glass CO₂ + 38W RF CO₂": "100W 玻璃管 CO₂ + 38W RF CO₂",
   "130W Glass CO₂": "130W 玻璃管 CO₂",

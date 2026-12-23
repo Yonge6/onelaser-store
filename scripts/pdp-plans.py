@@ -102,11 +102,10 @@ def software(name, **more):
         (XG + "SoftwareMakerboost_EN_v3.webp", "MakerBoost AI gets you started", "It turns an idea into artwork and suggests settings for your material, so the first good piece comes sooner on your %s." % name)], **more)
 
 
-# The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay. "Say yes to longer, taller jobs" shows its popup's first picture (user, 12-21)
+# The covers ChatGPT drew for the first XRF's cards (user, 12-21); inside the popups the team's pictures stay. "Say yes to longer, taller jobs" and "Full sheets fit without trimming" show their popup's first picture (user, 12-21 and 12-23)
 XRF_COVERS = {"Set it on a bench and start.": "allinone", "Years of work from the RF tube.": "tube", "Detail your customers can see.": "detail",
               "Place it on screen, then start.": "camera", "See what you could sell": "sell", "RF or a glass tube?": "versus",
-              "Run jobs from the touchscreen": "touch", "Keep the software you know": "software", "Swap lenses without tools": "lens", "Open the lid and the laser stops": "lid",
-              "Full sheets fit without trimming": "sheet"}
+              "Run jobs from the touchscreen": "touch", "Keep the software you know": "software", "Swap lenses without tools": "lens", "Open the lid and the laser stops": "lid"}
 
 
 def speed_cover(plan, asset):
@@ -152,7 +151,7 @@ def xrf(two):
                   size="top", claim="Camera + autofocus", title="Place it on screen, then start.", text="See the bed on your computer, drop the design where you want it, and focus sets itself.",
                   lead="Less measuring and fewer ruined pieces: see it, let it focus, check the dot, press start.",
                   facts="Camera in the lid|XFocus™ autofocus|Red-dot positioning", image_asset="os26-xrf-camera.webp", sections="", items=[
-                      (XG + "SmartWorkflowSeeFullBed_EN_v2.webp", "See the bed on your screen", "The lid camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape instead of measuring from the edge."),
+                      ("os26-xrf-full-bed.webp", "See the bed on your screen", "The lid camera shows the material where it lies, so you can drop a design onto a scrap or an odd shape instead of measuring from the edge."),
                       ("icon:target", "Focus sets itself", "XFocus™ moves to the right distance on its own, with no gauge to fiddle with. Then a red dot shows where the laser will start.")],
                   proof="“I’ve never had such consistent focus across uneven materials”", proof_by="Michael Robert, XRF owner")
     return dict(
@@ -210,7 +209,7 @@ def xrf(two):
             dict(title="Swap lenses without tools", group=EU, text="The lens holder snaps out by magnet, so cleaning takes a moment.",
                  lead="A clean lens cuts better. Getting to it should take seconds, not tools.",
                  facts="MagSwitch™ magnetic holder|2.5 in lens fitted|Optional 2 in lens", image_asset="os26-xrf-magswitch.webp", sections="", items=[
-                     ("os26-xrf-magswitch.webp", "Out by magnet, back in place", "The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back."),
+                     ("os26-xrf-magswitch.webp" if two else "os26-xrf-cover-lens.webp", "Out by magnet, back in place", "The MagSwitch™ holder pulls out by hand for cleaning or a lens change and seats itself when it goes back."),
                      ("icon:lens", "Two lenses for two jobs", "The 2.5 in lens it comes with covers most work. The optional 2 in lens is for finer detail.")]),
             dict(title="Open the lid and the laser stops", group=SR, text="A Class 1 enclosure with a lid interlock and a heat alarm.",
                  lead="The beam stays inside: the laser won't fire while the lid is open.",

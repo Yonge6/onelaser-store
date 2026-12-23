@@ -3288,6 +3288,8 @@ export default {
   "This refurbished one is {n}": "この整備済み機は{n}です",
   "Coming soon": "近日発売",
   "It's coming soon and can't be ordered yet.": "近日発売予定で、まだご注文いただけません。",
+  "Not sure which tube fits? Our team can confirm.": "どのレーザー管が合うか分からない場合は、担当者が確認します。",
+  "{name} is coming soon and can't be ordered yet.": "{name} は近日発売予定で、まだご注文いただけません。",
   "100W Glass CO₂": "100W ガラス管 CO₂",
   "100W Glass CO₂ + 38W RF CO₂": "100W ガラス管 CO₂ + 38W RF CO₂",
   "130W Glass CO₂": "130W ガラス管 CO₂",
