@@ -86,9 +86,24 @@ for (const answers of [[true, true], [true, false], [null, true]]) {
   if (log.join() !== want) bad.push(`withPicks with answers ${answers}: ${log.join()}, expected ${want}`);
   if (ticks.map((x) => x.checked).join() !== [0, 1].map((i) => !all && i >= went).join()) bad.push(`withPicks with answers ${answers}: what went in must lose its tick, what did not must keep it`);
 }
+/* Every word the button brings is in the page's list, in all languages: names, versions, colors, packs. And the app's rows are known
+   by the store's own words: on the Chinese page three of them came up a second time (12-22). */
+{
+  const { NUM, PAGES } = await import("../src/shopify/pagetext.js"), listed = (s) => { let i = 0; return s.replace(/\s+/g, " ").trim().replace(NUM, () => `{${(i += 1) - 1}}`); };
+  for (const h of machines) {
+    if (!PAGES[h]) continue;
+    const keys = new Set(JSON.parse(read(`src/locales/pages/${PAGES[h]}/keys.json`)));
+    const picks = JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }))[1]);
+    const words = new Set(["Show others", ...picks.flatMap((p) => [p.name, p.pack, ...(p.one ? [] : p.v.map((v) => v[1]))])].filter(Boolean).map(listed));
+    const none = [...words].filter((w) => !keys.has(w));
+    if (none.length) bad.push(`src/locales/pages/${PAGES[h]}: not in its list, so English in every language: ${none.slice(0, 6).join("; ")}`);
+  }
+  if (!read("src/shopify/swap.js").includes("name: storeWords(n)")) bad.push("swap.js: the app's rows are compared by the store's own words (storeWords, pagetext.js), not by the translated ones");
+}
 const ux = read("src/shopify/cartux.js");
 if (!ux.includes('drawTurn(box, "page")') || !ux.includes("swaps(add)") || ux.lastIndexOf("addFeedback();") > ux.indexOf("swaps(add)")) bad.push("cartux.js: the cart page shows three of each kind (drawTurn), and swaps(add) runs after addFeedback()");
 if (!ux.includes("const done = stopped ||")) bad.push('cartux.js: when a ticked item does not go in, the buttons must stop saying "Adding…"');
 if (!read("shopify-theme/snippets/os26-cart-pairs.liquid").includes('os26_shown > 2 or os26_sheets > 2 %}<button type="button" class="os26-swap" data-os26-swap>')) bad.push("os26-cart-pairs.liquid: the button is missing");
+for (const [f, place] of [["src/shopify/pdp.css", ".os26-pdp"], ["src/shopify/cart.css", ".os26-pairs"], ["scripts/cart-drawer-snippets.mjs", "cart-drawer"]]) if (!read(f).split("\n").some((l) => l.trim().startsWith(place) && /\.os26-swap ?\{[^}]*background: ?none/.test(l))) bad.push(`${f}: the button has no look of its own there (each page loads only its own style sheet)`);
 if (bad.length) { console.error(`show others:\n  ${bad.join("\n  ")}`); process.exit(1); }
 console.log(`show others: every offer comes up, on ${machines.length} machines' pages only what goes with the machine; ticked ones go in first`);

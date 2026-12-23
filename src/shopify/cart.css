@@ -96,13 +96,13 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .os26-pairs[hidden] { display: none; }
 .os26-pairs .os26-swap-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
 .os26-pairs .os26-cd-more { display: none; }
-/* "Show others" (src/shopify/swap.js), on the cart page and on a machine's page; the drawer's is in cart-drawer-snippets.mjs */
-:is(.os26-pairs, .os26-pdp) .os26-swap { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: #0a70aa; font: 600 14px/20px Poppins, sans-serif !important; cursor: pointer; }
-.os26-swap[hidden] { display: none !important; }
-:is(.os26-pairs, .os26-pdp) .os26-swap svg { transition: transform .3s; } :is(.os26-pairs, .os26-pdp) .os26-swap:active svg { transform: rotate(180deg); }
-@media (hover: hover) { :is(.os26-pairs, .os26-pdp) .os26-swap:hover span { text-decoration: underline; } }
-@media (max-width: 749px) { :is(.os26-pairs, .os26-pdp) .os26-swap { min-height: 44px; } }
-@media (prefers-reduced-motion: reduce) { .os26-swap svg { transition: none !important; } }
+/* "Show others" (src/shopify/swap.js), on the cart page; the drawer's is in cart-drawer-snippets.mjs, a machine's page has it in pdp.css */
+.os26-pairs .os26-swap { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: #0a70aa; font: 600 14px/20px Poppins, sans-serif !important; cursor: pointer; }
+.os26-pairs .os26-swap[hidden] { display: none !important; }
+.os26-pairs .os26-swap svg { transition: transform .3s; } .os26-pairs .os26-swap:active svg { transform: rotate(180deg); }
+@media (hover: hover) { .os26-pairs .os26-swap:hover span { text-decoration: underline; } }
+@media (max-width: 749px) { .os26-pairs .os26-swap { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .os26-pairs .os26-swap svg { transition: none !important; } }
 .os26-pairs .os26-cd-pairs-h { margin: 0; color: #262629; font: 600 20px/28px Poppins, sans-serif !important; letter-spacing: 0; }
 .os26-pairs ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .os26-pairs li { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px; border: 1px solid #e5e6ea; border-radius: 16px; background: #fff; transition: border-color .15s; }

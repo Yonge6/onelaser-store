@@ -7,6 +7,8 @@
      cart with the machine, as the app's does.
    Kept by scripts/check-swap.mjs. */
 
+import { storeWords } from "./pagetext.js";
+
 /** The places of the "per" ones to show at turn "at" of a list of n: the next ones each time, starting over after the last. */
 export const turnOf = (n, per, at) => (n <= per ? Array.from({ length: n }, (_, i) => i) : Array.from({ length: per }, (_, i) => (at * per + i) % n));
 
@@ -93,7 +95,7 @@ const SWAP_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
 /** The button and our rows, once the app has drawn its own. */
 function swapAddons(box, picks) {
   const theirs = () => [...box.querySelectorAll(`${ROW}:not(.os26-pick)`)];
-  const pool = poolOf(picks, theirs().flatMap((r) => { const i = r.querySelector("img"); const n = r.querySelector(".lb-spc-details-name"); return [{ name: n?.dataset.os26En || n?.textContent, img: i?.src }, { name: i?.alt }]; }));
+  const pool = poolOf(picks, theirs().flatMap((r) => { const i = r.querySelector("img"); const n = r.querySelector(".lb-spc-details-name"); return [{ name: storeWords(n), img: i?.src }, { name: i?.alt }]; }));
   if (!pool.length) return;
   const list = document.createElement("div");
   list.className = "os26-picks";

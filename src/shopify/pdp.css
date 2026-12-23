@@ -161,7 +161,10 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
    .os26-off: a row that was swapped for others; it comes back, and one that is ticked is never put away. */
 .os26-pdp .selleasy-block-product-addon { position: relative; }
 .os26-pdp .selleasy-block-product-addon:has(> .os26-swap) .lb-upsell-ppa-title-cont { padding-right: 132px !important; }
-.os26-pdp .selleasy-block-product-addon > .os26-swap { position: absolute; inset: -3px 0 auto auto; }
+.os26-pdp .selleasy-block-product-addon > .os26-swap { position: absolute; inset: -3px 0 auto auto; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: var(--pdp-link); font: 600 14px/20px Poppins, sans-serif !important; cursor: pointer; }
+.os26-pdp .os26-swap svg { transition: transform .3s; } .os26-pdp .os26-swap:active svg { transform: rotate(180deg); }
+@media (hover: hover) { .os26-pdp .os26-swap:hover span { text-decoration: underline; } }
+@media (prefers-reduced-motion: reduce) { .os26-pdp .os26-swap svg { transition: none !important; } }
 .os26-pdp .lb-upsell-ppa-card-product.os26-off { display: none !important; }
 /* one card, whichever rows stand in it: its first and last row are marked while ours are among them */
 .os26-pdp .os26-picks-on .lb-upsell-ppa-card-product { border-top-width: 0 !important; border-radius: 0 !important; }
@@ -905,7 +908,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   /* the assistant keeps its round button, without the words that would cover the page */
   body:has(.os26-pdp) #os26-layer .ai-pill { bottom: calc(80px + env(safe-area-inset-bottom)); right: 12px; width: 50px; }
   body:has(.os26-pdp) #os26-header .to-top { display: none; }
-  .os26-pdp .selleasy-block-product-addon > .os26-swap { inset: -9px 0 auto auto; }
+  .os26-pdp .selleasy-block-product-addon > .os26-swap { inset: -9px 0 auto auto; min-height: 44px; }
 
   /* "Not ready to check out?" and guarantee / warranty / support: cards side by side, swiped, instead of stacked */
   body:has(.os26-pdp) #MainContent .decision-cards,

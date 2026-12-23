@@ -94,6 +94,8 @@ const beside = (node) => {
 
 /** Is this text looked after here? */
 export const isSwapped = (node) => texts.has(node);
+/** What the store wrote in this element, whatever language it is shown in. */
+export const storeWords = (el) => [...(el?.childNodes || [])].map((n) => (n.nodeType === 3 ? texts.get(n)?.orig ?? n.nodeValue : storeWords(n))).join("");
 function swapText(node) {
   if (!node.parentElement || node.parentElement.closest(SKIP)) return;
   const was = texts.get(node);
