@@ -304,6 +304,7 @@ await fewLeft("only 2 left, both put in: red is done, blue follows", 82, "Only 2
 await fewLeft("sold out: red leaves the list, blue follows", 83, "The product is already sold out.", 0, { left: { 72: 1 }, again: {} });
 const supply = (await import("node:fs")).readFileSync("src/pages/Supply.jsx", "utf8");
 if (!/pickList\(/.test(supply) || !/\.send\(\{/.test(supply)) fails.push("src/pages/Supply.jsx: several colours are added with pickList(...).send (src/addPicked.js), not a loop of its own");
+if (!/<input type="checkbox" checked=\{withIt\}/.test(supply) || !/useState\(false\);\n  const \[rest, showRest\]/.test(supply) || (supply.match(/\.send\(\{/g) || []).length < 2) fails.push("src/pages/Supply.jsx: what goes with an accessory can be ticked (never ticked by itself) and is added with it through pickList(...).send");
 if ((supply.match(/disabled=\{busy/g) || []).length < 3) fails.push("src/pages/Supply.jsx: swatches, amounts and the mode button are disabled={busy} while colours are being added");
 /* gpt-review 12-21, third round (blocked): the list emptied while the first colour was on its way counted as "all added", and Buy Now went to checkout with that one. */
 { cases += 1; const list = pickList(), got = []; list.edit({ 71: 1, 72: 2 });
