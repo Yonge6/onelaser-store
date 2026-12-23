@@ -24,6 +24,15 @@
   const section = (key) => document.querySelector(`.shopify-section[id$="__${CSS.escape(key)}"]`);
   const byAnchor = (id) => document.getElementById(id)?.closest(".shopify-section");
 
+  /* To what owners say: our own block once it stands, until then the review app's list (entry.jsx hides that one only when ours is
+     there). With neither on the page yet, as soon as ours has come. */
+  function toOwners() {
+    const ours = document.querySelector("#os26-revs > *"), list = [...document.querySelectorAll("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")].find(seen);
+    const to = ours || list;
+    if (to) to.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.addEventListener("onelaser:reviews-here", () => document.getElementById("os26-revs")?.scrollIntoView({ behavior: "smooth", block: "start" }), { once: true });
+  }
+
   // put every moved section back and drop the popups' own content; on close, and again before each opening, because the
   // close event comes late (or, in a tab in the background, not at all) and a quick second tap must not find the old one
   function restore() {
@@ -85,7 +94,7 @@
         sheet.close();
         restore();
         document.documentElement.classList.remove("os26-sheet-open");
-        (document.querySelector("#os26-revs .irv") || document.getElementById("os26-revs"))?.scrollIntoView({ behavior: "smooth", block: "start" });
+        toOwners();
       });
     }
     return fig;

@@ -57,6 +57,9 @@ const refresh = async () => {
     return cart;
   } catch { return null; }
 };
+/** Something may have gone into the cart before this script was here to hear of it (the store's own form on a product page, on a slow
+    line): read once when the script starts (entry.jsx, run). */
+export const syncCart = () => { if (!adding) refresh(); };
 /* Coming back to this tab (the cart may have changed in another one) or to this page with the Back button. */
 if (typeof window !== "undefined" && window.addEventListener) {
   const again = () => { if (!adding) refresh(); };

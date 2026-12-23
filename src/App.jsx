@@ -148,7 +148,7 @@ export default function App() {
           {path !== "/cart" && <CartDrawer />}
           {/* Shopping assistant while people are choosing (home, product, collection, search, compare).
               Left out of the single-goal pages: booking, financing, cart and checkout. */}
-          {/^\/($|products\/|collections\/|search|compare)/.test(path) && <Assistant key={path.split("/")[2] || "site"} product={path.startsWith("/products/") ? byHandle[path.split("/")[2]] : null} />}
+          {/^\/($|products\/|collections\/|search|compare)/.test(path) && <Assistant key={path.split("/")[2] || "site"} words={/^\/($|collections\/)/.test(path)} product={path.startsWith("/products/") ? byHandle[path.split("/")[2]] : null} />}
         </>
       )}
     </CartProvider>

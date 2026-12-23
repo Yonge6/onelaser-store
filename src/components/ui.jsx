@@ -305,7 +305,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   if (PRERENDER) return <span data-os26-add={product.handle} className={`addbtn ${drop}`} title={className} />;
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
-      <button type="button" className={`${className}${added ? " added" : ""}${soon(product.handle) ? " soon" : ""}`} disabled={soon(product.handle) || !product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
+      <button type="button" data-os26-adds={product.handle} className={`${className}${added ? " added" : ""}${soon(product.handle) ? " soon" : ""}`} disabled={soon(product.handle) || !product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">
         {soon(product.handle) ? t("Coming soon") : isBooked(product.handle) ? <><Icon name="calendar" size={iconSize} />{t("Schedule Your Time")}</> : added ? <><Icon name="check" size={iconSize} />{t("Added")}</> : !product.available || (option && option.available === false) ? t("Sold Out") : busy ? <><i className="os26-ring" aria-hidden="true" />{t("Adding…")}</> : <><Icon name="cart" size={iconSize} />{t("Add to cart")}</>}
       </button>
       {open && !sheet && list}

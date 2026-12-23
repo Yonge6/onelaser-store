@@ -30,6 +30,7 @@ import { teamPages } from "./teampages.js";
 import { isSwapped, translateOldPage } from "./pagetext.js";
 import { keepHeadWords } from "./headwords.js";
 import { whenStyled } from "./styled.js";
+import { syncCart } from "./cart.js";
 import { langReady, t, useLang } from "../i18n.js";
 
 /* A part of the page whose code comes after the page works (src/shopify/boot.js): nothing until then. When it cannot be had, it is
@@ -69,6 +70,9 @@ function Popups({ code }) {
     window.addEventListener("onelaser:finder-open", onFinder);
     const onKey = (e) => { if (e.key === "Escape") drop(); };
     window.addEventListener("keydown", onKey);
+    const early = window.__os26Ask; // asked for before anybody listened (early.js)
+    window.__os26Ask = null;
+    if (early) ask(early);
     quiet(code)().then(take).catch(() => {});
     return () => { here = false; window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); window.removeEventListener("keydown", onKey); };
   }, [Body]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -146,6 +150,22 @@ function warmBooking() {
   else window.addEventListener("load", idle, { once: true });
 }
 
+/* "Add to cart" tapped on a drawn card before this script was here (early.js): done now, the way a tap does it. */
+function earlyAdd() {
+  const was = window.__os26Want;
+  window.__os26Want = null;
+  if (was && Date.now() - was.at < 9000) document.querySelector(`#os26-page [data-os26-adds="${CSS.escape(was.handle)}"]`)?.click();
+}
+/* The code of the page is late or could not be had: menu, footer and the rest do not wait for it longer than PAGE_WAIT, and it is asked
+   for until it is there (every 10 s, at once when the device is back online). The page then comes to life by itself. */
+const PAGE_WAIT = 8000, PAGE_AGAIN = 10000;
+async function pageLater(get) {
+  for (;;) {
+    try { return await get(); } catch { /* not yet */ }
+    await new Promise((go) => { const t = setTimeout(go, PAGE_AGAIN); window.addEventListener("online", () => { clearTimeout(t); go(); }, { once: true }); });
+  }
+}
+
 async function start(parts, key) {
   const d = shopData();
   const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
@@ -153,10 +173,11 @@ async function start(parts, key) {
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
   mount("os26-header", () => <><Header path={path} /><Popups code={parts.popup} /></>); // the cart that slides in is the store's own on every page (snippets/cart-drawer.liquid)
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
-  const code = parts.page && !(key === "home" && !home) ? await parts.page().catch(() => null) : null; // when it cannot be had, the page stays as it was drawn: readable, its links work
-  const Page = code?.default;
-  const page = !Page ? null : key === "collection" ? () => <Page handle={collectionKey(d.collection.handle)} shop={d.collection} /> : key === "product" ? (byHandle[d.product.handle] ? () => <Page handle={d.product.handle} /> : null) : () => <Page />;
-  if (page) mount("os26-page", page);
+  const wants = parts.page && !(key === "home" && !home);
+  const code = wants ? await Promise.race([parts.page().catch(() => null), new Promise((go) => { setTimeout(go, PAGE_WAIT, null); })]) : null; // when it cannot be had, the page stays as it was drawn (readable, its links work) until pageLater has it
+  const draw = (Page) => (key === "collection" ? () => <Page handle={collectionKey(d.collection.handle)} shop={d.collection} /> : key === "product" ? (byHandle[d.product.handle] ? () => <Page handle={d.product.handle} /> : null) : () => <Page />);
+  const takeOver = (m) => { const page = draw(m.default); if (page) mount("os26-page", page); earlyAdd(); };
+  if (code) takeOver(code); else if (wants) pageLater(parts.page).then(takeOver);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product
      page it answers about that product first. Not drawn ahead of time: its place stays empty until this script runs.
@@ -169,7 +190,7 @@ async function start(parts, key) {
   }
   const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
   const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
-  mount("os26-assistant", () => <Later code={quiet(parts.assistant)} draw={(m) => <m.default product={product} />} />);
+  mount("os26-assistant", () => <Later code={quiet(parts.assistant)} draw={(m) => <m.default product={product} words={home || key === "collection"} />} />);
   /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
   const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
   if (handle) mount("os26-compare", () => <Later code={quiet(parts.compare)} draw={(m) => <m.CompareEntry handle={decodeURIComponent(handle)} talk={talks} />} />);
@@ -184,7 +205,7 @@ async function start(parts, key) {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
       // the review app's own list goes, and the stars lead here (pdp.js), only once ours stands: without a signal the page keeps the list
-      const ours = () => { if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) { document.documentElement.classList.add("os26-revs-on"); window.dispatchEvent(new Event("onelaser:reviews-on")); } };
+      const ours = () => { window.dispatchEvent(new Event("onelaser:reviews-here")); if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) { document.documentElement.classList.add("os26-revs-on"); window.dispatchEvent(new Event("onelaser:reviews-on")); } };
       mount("os26-revs", () => <Later code={quiet(parts.reviews)} shown={ours} draw={({ default: PdpReviews }) => <PdpReviews name={title} series={reviewSeries(handle)} />} />);
     }
   }
@@ -200,6 +221,7 @@ async function start(parts, key) {
 }
 /** Called by src/shopify/boot.js with the parts that come later. */
 export function run(parts, key) {
+  syncCart();
   whenStyled(() => { // at once when the full stylesheet is there (src/shopify/styled.js)
     start(parts, key).then(refurbPages); // the page works at once, in English
   });

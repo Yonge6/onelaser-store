@@ -213,7 +213,8 @@ function pairsOnPage(add) {
 export function payOverTime(e) {
   const line = e.target.closest?.("[data-os26-fin]");
   if (!line || e.target.closest(".affirm-modal-trigger") || line.querySelector(".affirm-modal-trigger")) return; // Affirm's own popup
-  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  // until the page script works (class os26-on) nobody listens for the popup: the link leads to the financing page as before
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || !document.documentElement.classList.contains("os26-on")) return;
   e.preventDefault();
   window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "financing", amount: Number(line.dataset.os26Fin) / 100 } }));
 }

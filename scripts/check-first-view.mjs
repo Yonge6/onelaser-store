@@ -13,6 +13,7 @@ import { firstCss, wordsOf } from "./first-css.mjs";
 import { whenStyled } from "../src/shopify/styled.js";
 import { PAGES, pageKey, part } from "../src/shopify/boot.js";
 import { COLLECTION_URL, hasOwnCollection } from "../src/shopify/shop.js";
+import { bookingUrl } from "../src/data/supplies.js";
 
 const bad = [];
 const need = (ok, text) => { if (!ok) bad.push(text); };
@@ -63,10 +64,11 @@ const fake = (media, failed) => {
   need(fake("").runs() === 1 && fake("all").runs() === 1, "src/shopify/styled.js: with the stylesheet already there the page script must start at once.");
   const a = fake("print"); need(a.runs() === 0, "src/shopify/styled.js starts the page script before the full stylesheet applies: popups and the assistant would show without their look.");
   a.link.fire("load"); a.timers.forEach((f) => f()); need(a.runs() === 1, "src/shopify/styled.js must start the page script exactly once.");
-  const b = fake("print"); b.link.fire("error"); need(b.runs() === 0 && b.made.length === 1 && b.made[0].href === "s.css?v=1&again=1", "src/shopify/styled.js: a stylesheet that failed is asked for once more.");
-  b.made[0]?.fire("error"); need(b.runs() === 1, "src/shopify/styled.js: when the second try fails too, the page script must still start (menu and cart work without looks).");
-  const e = fake("print", true); need(e.made.length === 1 && e.runs() === 0, "src/shopify/styled.js: a stylesheet that failed before the page script was there must be asked for again at once; its error event is over.");
-  const c = fake("print"); c.timers.forEach((f) => f()); need(c.runs() === 1, "src/shopify/styled.js: a stylesheet that never answers must not keep the page script waiting for ever.");
+  const b = fake("print"); b.link.fire("error"); b.timers.forEach((f) => f()); need(b.runs() === 0 && b.made[0]?.href === "s.css?v=1&again=1", "src/shopify/styled.js: a stylesheet that failed is asked for again.");
+  b.timers.length = 0; b.made[0]?.fire("error"); b.timers.forEach((f) => f()); need(b.runs() === 0 && b.made.length === 2, "src/shopify/styled.js: and again, for as long as it takes: without it a list of options lies at the end of a page that is held still.");
+  b.made[1]?.fire("load"); need(b.runs() === 1, "src/shopify/styled.js: the page script starts when a later try brings the stylesheet.");
+  const e = fake("print", true); e.timers.forEach((f) => f()); need(e.made.length >= 1 && e.runs() === 0, "src/shopify/styled.js: a stylesheet that failed before the page script was there must be asked for again at once; its error event is over.");
+  const c = fake("print"); c.timers.splice(0).forEach((f) => f()); c.timers.splice(0, 1).forEach((f) => f()); need(c.runs() === 0 && c.made.length === 1, "src/shopify/styled.js: a stylesheet that never answers is asked for again after a while; the page script does not start without it.");
   need(/whenStyled\(\(\) => \{[^\n]*\n\s*start\(parts, key\)/.test(readFileSync("src/shopify/entry.jsx", "utf8")), "src/shopify/entry.jsx: start() must run inside whenStyled(…).");
 }
 
@@ -121,7 +123,8 @@ const fake = (media, failed) => {
   need(!/<input type="checkbox"(?![^>]*name="os26-)/.test(lists) && !/<select(?![^>]*name="os26-sort")/.test(lists), "a filter or the sorting of a drawn listing has no name: what a visitor picks before the page script is there gets lost (src/shopify/carry.js).");
   need(/kind == 'material'/.test(read("snippets/os26-pre-list-other.liquid")) && /kind: \{\{ os26_kind \| json \}\}/.test(list), "sections/os26-collection.liquid: the drawing and the page script must get the same kind of products (os26-list-kind), or a new collection of acrylic is drawn as accessories first.");
   for (const f of readdirSync(join(T, "snippets")).filter((x) => /^os26-pre-/.test(x))) need(!/<span class="addbtn/.test(read(`snippets/${f}`)), `snippets/${f} holds an "Add to cart" drawn from the catalog's stock: it must come from os26-add (AddButton in src/components/ui.jsx, PRERENDER).`);
-  need(/p\.available/.test(read("snippets/os26-add.liquid")) && /href="\{\{ p\.url \}\}"/.test(read("snippets/os26-add.liquid")), "snippets/os26-add.liquid: today's stock, and a link that works before the page script does.");
+  need(/p\.available/.test(read("snippets/os26-add.liquid")) && /href="\{\{ p\.url \}\}" data-os26-want="\{\{ p\.handle \}\}"/.test(read("snippets/os26-add.liquid")), "snippets/os26-add.liquid: today's stock, and a tap that is heard before the page script is there (data-os26-want, src/shopify/early.js).");
+  need(/href="\{\{ p\.url \}\}#book"/.test(read("snippets/os26-add.liquid")) && bookingUrl("x") === "/products/x#book", "snippets/os26-add.liquid: a product with a booked time leads to its calendar (bookingUrl in src/data/supplies.js).");
   need(/<nav class="os26-empty">/.test(readFileSync("theme-patches/main-cart-items.liquid", "utf8")), "theme-patches/main-cart-items.liquid must print the empty cart's links itself (nav.os26-empty): added by the page script, they pushed the page down.");
 }
 

@@ -74,7 +74,7 @@ export const PAGES = {
   product: () => import("../pages/Supply.jsx"),
 };
 /** Which of them this page is, from what the theme printed (window.__OS26__); "" on a page of the old theme. */
-export const pageKey = (d, place) => (!place ? "" : PAGES[d.page] ? d.page : d.collection ? "collection" : d.product ? "product" : "");
+export const pageKey = (d, place) => (!place ? "" : Object.prototype.hasOwnProperty.call(PAGES, d.page) ? d.page : d.collection ? "collection" : d.product ? "product" : "");
 
 if (typeof window !== "undefined" && typeof document !== "undefined" && document.head) {
   const key = pageKey(window.__OS26__ || {}, document.getElementById("os26-page"));

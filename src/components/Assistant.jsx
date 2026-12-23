@@ -1051,7 +1051,7 @@ const load = () => {
 const keep = (v) => { try { sessionStorage.setItem(STORE, JSON.stringify(v)); } catch { /* private mode: this page only */ } };
 const wide = () => typeof window !== "undefined" && !window.matchMedia("(max-width: 860px)").matches;
 
-export default function Assistant({ product, guides }) {
+export default function Assistant({ product, guides, words = false }) { // words: the home page or a list of products (see mini)
   // a machine's name is short ("Hydra 9 Gen2"); an accessory's or material's is a whole line, so the button says "this item"
   const about = product && (short(product).length <= 16 ? tx("Questions about the {name}?", { name: short(product) }) : "Questions about this item?");
   const labels = guides ? GUIDE_LABELS : product ? [about, "Need help choosing?", product.compareAt > product.price ? "See today's deal" : "Find my machine"] : LABELS;
@@ -1089,7 +1089,7 @@ export default function Assistant({ product, guides }) {
     if (typeof window === "undefined" || wide()) return false;
     let seen = false;
     try { seen = !!sessionStorage.getItem("onelaser-ai-words"); } catch { /* ignore */ }
-    if (seen || !/^\/(?:$|collections)/.test(window.location.pathname)) return true;
+    if (seen || !words) return true;
     try { sessionStorage.setItem("onelaser-ai-words", "1"); } catch { /* ignore */ }
     return false;
   });

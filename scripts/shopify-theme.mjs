@@ -51,6 +51,7 @@ const PARTS = readdirSync(out).filter((f) => /^os26-(app|core|part-[\w-]+)\.js$/
   The page script (src/shopify/boot.js) and, ahead of it, the part every page needs. "High", because the page answers to taps
   only once they are there: the store's apps ask for some twenty files of their own at the same time.
 {% enddoc %}
+<script>${transformSync(readFileSync("src/shopify/early.js", "utf8"), { minify: true, target: "es2017", legalComments: "none" }).code.trim()}</script>
 {%- comment -%} "preload", not "modulepreload": some browsers remember a module that failed there and never run it again (src/shopify/boot.js) {%- endcomment -%}
 <link rel="preload" as="script" crossorigin href="${at("os26-core.js")}" fetchpriority="high">
 <script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high" onerror="(function again(src,n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src=src+'&again='+n;s.onerror=function(){if(n<6)again(src,n+1)};document.head.appendChild(s)},n*1500)})(this.src,1)"></script>
@@ -291,11 +292,13 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}
 `);
-/* The first button of a card before the page script is there: today's stock, and a link that already leads somewhere. */
+/* The first button of a card before the page script is there: today's stock, and a tap that is heard at once
+   (src/shopify/early.js). A product with a booked time leads to its calendar (bookingUrl in src/data/supplies.js). */
 snip("os26-add", `{%- comment -%} p: product; box and look: the classes of the button's place and of the button (AddButton in src/components/ui.jsx) {%- endcomment -%}
 {%- capture os26_soon -%}{%- render 'os26-soon', p: p -%}{%- endcapture -%}{%- assign os26_h = ',' | append: p.handle | append: ',' -%}
 <span class="{{ box }}">{%- if os26_soon contains 'soon' -%}<button type="button" class="{{ look }} soon" disabled>Coming soon</button>
-{%- elsif p.available -%}<a class="{{ look }}" href="{{ p.url }}">{%- if ',${during.add.booked.join(",")},' contains os26_h -%}${during.add.book}{%- else -%}${during.add.cart}{%- endif -%}</a>
+{%- elsif p.available and ',${during.add.booked.join(",")},' contains os26_h -%}<a class="{{ look }}" href="{{ p.url }}#book">${during.add.book}</a>
+{%- elsif p.available -%}<a class="{{ look }}" href="{{ p.url }}" data-os26-want="{{ p.handle }}">${during.add.cart}</a>
 {%- else -%}<button type="button" class="{{ look }}" disabled>Sold Out</button>{%- endif -%}</span>\n`);
 /* Machines not for sale yet (COMING_SOON in src/data/site.js), for the theme's own product page. */
 writeFileSync("shopify-theme/snippets/os26-soon.liquid", `{% doc %}
@@ -391,7 +394,7 @@ console.log(`pages drawn ahead of time; dollar figures left in the static drawin
   const rest = [...own("snippets"), ...own("sections"), "shopify-theme/layout/os26.liquid", "theme-patches/cart-drawer.liquid"];
   const full = (f) => readFileSync(join(out, f), "utf8");
   for (const [name, from, files, most] of [
-    ["os26-style-home-first.css", "os26-style.css", [...frame, ...rest.filter((f) => home.test(f) || /layout|cart-drawer|card-price/.test(f))], 20],
+    ["os26-style-home-first.css", "os26-style.css", [...frame, ...rest.filter((f) => home.test(f) || /layout|cart-drawer|card-price|os26-add|os26-script/.test(f))], 20],
     ["os26-style-first.css", "os26-style.css", rest.filter((f) => !home.test(f)), 32],
     ["os26-chrome-first.css", "os26-chrome.css", [...frame, "shopify-theme/snippets/os26-chrome.liquid"], 10],
   ]) {
