@@ -76,7 +76,8 @@ function rowOf(p) {
   $(TICK).dataset.name = p.name;
   const price = $(".money"), foot = $(".lb-spc-details-btm");
   let v = p.v[0];
-  const show = () => { // the links open the version that is offered, too
+  const show = () => { // the picture and the links are of the version that is offered, too
+    if (v[4] || p.img !== $("img").getAttribute("src")) $("img").src = v[4] || p.img;
     price.textContent = v[3];
     $(TICK).dataset.id = v[0];
     for (const a of row.querySelectorAll("a")) a.href = `${p.url}${p.url.includes("?") ? "&" : "?"}variant=${v[0]}`;
@@ -143,20 +144,23 @@ function swapAddons(box, picks) {
    "Buy it now" and the store's other fast buttons buy the machine alone, so with anything ticked, ours or the app's, they
    go the way of "Add to cart": the ticked ones and the machine, and checkout from the cart. */
 const BUY = '#spb__pre-order-button, product-form button[name="add"], .os26-bar-buy';
+/* What the press would buy: the machine's version and quantity, the app's list and ours. */
+const CHOICES = "variant-selects, variant-radios, product-form select, quantity-input, .selleasy-block-product-addon";
 const PAY = ".shopify-payment-button", OURS = `.os26-pick ${TICK}`;
 export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {}, root = document) {
-  let on = false, through = false, went = 0;
+  let on = false, through = false, went = [];
   const waiting = new Set(); // options whose add has no known result
   const all = (s) => [...root.querySelectorAll(s)];
-  const lock = (yes) => all(".os26-pick input, .os26-pick select").forEach((x) => { x.disabled = yes; });
-  const note = (into, left) => {
+  const lock = (yes) => all(CHOICES).forEach((x) => { x.inert = yes; }); // "inert" and not "disabled": the form still reads what is in them
+  const note = (into = [], unsure = [], left = null) => { // left null: nothing to say, the line of the press before goes
     root.querySelector(".os26-picks-note")?.remove();
-    const list = into?.length && root.querySelector(".os26-picks");
+    const list = left && root.querySelector(".os26-picks");
     if (!list) return;
     const p = document.createElement("p");
     p.className = "os26-picks-note";
     p.setAttribute("role", "status");
-    for (const [words, names] of [["In your cart now:", into], ["Not added yet:", [...left, "this machine"]]]) {
+    for (const [words, names] of [["In your cart now:", into], ["We couldn't confirm, please check your cart:", unsure], ["Not added yet:", [...left, "this machine"]]]) {
+      if (!names.length) continue;
       const line = document.createElement("span"), head = document.createElement("b");
       head.textContent = words;
       line.append(head);
@@ -168,10 +172,10 @@ export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {},
   onArrival((id) => {
     if (!waiting.delete(String(id))) return false;
     for (const x of all(OURS)) if (x.checked && x.dataset.id === String(id)) x.checked = false;
-    if (!on) { note(null); refill(); }
+    if (!on) { note(); refill(); }
     return true; // the machine is still to be added: a message, not the cart with its Check out
   });
-  root.addEventListener("os26:machine-refused", () => { if (went) refill(); went = 0; }); // cartux.js: ours are in, the machine is not
+  root.addEventListener("os26:machine-refused", () => { if (went.length) { refill(); note(went, [], []); } went = []; }); // cartux.js: ours are in, the machine is not
   root.addEventListener("click", async (e) => {
     if (through) return;
     const pay = e.target.closest?.(PAY), b = pay || e.target.closest?.(BUY);
@@ -182,27 +186,33 @@ export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {},
       const to = all(BUY).find((x) => x.offsetParent && !x.disabled);
       if (!to) return;
       e.preventDefault(); e.stopImmediatePropagation();
+      went = []; note();
       to.click();
       return;
     }
-    went = 0;
     const picked = all(OURS).filter((x) => x.checked).map((x) => ({ x, h: x.dataset.h, id: x.dataset.id, name: x.dataset.name }));
-    if (!picked.length || b.disabled || (b.id !== "spb__pre-order-button" && b.getAttribute("aria-disabled") === "true")) return;
+    if (b.disabled || (b.id !== "spb__pre-order-button" && b.getAttribute("aria-disabled") === "true")) return;
+    if (!picked.length && e.isTrusted === false) return; // the app presses the button once more when its own are in: still the same press
+    went = []; note(); // what it said was about the press before
+    if (!picked.length) return;
     e.preventDefault(); e.stopImmediatePropagation();
     on = true;
-    lock(true); note(null);
+    lock(true);
+    let unsure = false;
     for (const p of picked) {
       const ok = await Promise.resolve(add(p.h, Number(p.id), 1, true)).catch(() => null);
-      if (ok !== true) { if (ok === null) waiting.add(p.id); break; }
+      if (ok !== true) { unsure = ok === null; if (unsure) waiting.add(p.id); break; }
       waiting.delete(p.id);
       p.x.checked = false; // it is in the cart: pressing again must not put it in twice
-      went += 1;
+      went.push(p.name);
     }
     lock(false);
     on = false;
-    if (went < picked.length) {
+    if (went.length < picked.length) {
       root.dispatchEvent(new CustomEvent("os26:add-stopped"));
-      if (went) { refill(); note(picked.slice(0, went).map((p) => p.name), picked.slice(went).map((p) => p.name)); }
+      const rest = picked.slice(went.length).map((p) => p.name); // the first of them is the one it stopped at
+      if (went.length) refill();
+      note(went, unsure ? rest.slice(0, 1) : [], unsure ? rest.slice(1) : rest);
       return;
     }
     through = true;

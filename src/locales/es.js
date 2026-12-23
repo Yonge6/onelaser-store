@@ -355,6 +355,8 @@ export default {
   "{name} is out of stock right now. Our team can tell you when it's back.": "{name} está agotado en este momento. Nuestro equipo puede decirte cuándo volverá a estar disponible.",
   "Read owner reviews": "Leer reseñas de propietarios",
   "I can't confirm one that fits the {name}. Our team can check for you.": "No puedo confirmar cuál es compatible con la {name}. Nuestro equipo puede comprobarlo por ti.",
+  "It isn't made for the {name}.": "No es para la {name}.",
+  "We don't list a spare tube with that power. Our team can check for you.": "No tenemos publicado un tubo de repuesto con esa potencia. Nuestro equipo puede comprobarlo.",
   "I don't have that detail for the {name}. Our team can check for you.": "No tengo ese dato de la {name}. Nuestro equipo puede comprobarlo por ti.",
   "X Series": "Serie X",
   "XRF Performance Desktop Laser Engraver (38W RF)": "Grabador láser de escritorio XRF de alto rendimiento (38W RF)",

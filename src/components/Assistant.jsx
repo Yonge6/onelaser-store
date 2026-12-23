@@ -133,7 +133,12 @@ const WORDS = [
   [/杯|保温杯|vaso|termo|gobelet|becher|タンブラー|マグ/i, " tumbler "],
   [/切割|cortar|corte|découp|schneid|カット|切断/i, " cut "],
   [/雕刻|grabar|grabado|gravure|graver|gravier|彫刻|刻印/i, " engrav "],
-  [/价格|多少钱|precio|prix|preis|価格|値段/i, " price "],
+  [/价格|多少钱|precio|prix|preis|価格|値段|cu[aá]nto (?:cuest|val)|combien co[uû]t|\bco[uû]tent?\b|\bkostet\b|\bkosten\b|いくら/i, " price "],
+  [/激光头.{0,6}[重轻]/, " laser head weight "],
+  [/(?<!激光头.{0,6})(?:重量|多重)|\bgewicht\b|\bpoids\b|\bpeso\b|重さ/i, " weigh "],
+  [/速度|velocidad|vitesse|geschwindigkeit|スピード/i, " engraving speed "],
+  [/分辨率|resolución|résolution|auflösung|解像度/i, " what is the resolution "],
+  [/(?:工作|加工|雕刻)(?:幅面|区域|面积|范围)|área de trabajo|zone de travail|arbeitsbereich|加工範囲|作業エリア/i, " what is the work area "],
   [/需要|要不要|必须|necesito|hace falta|besoin|brauche|必要/i, " need do i "],
   [/怎么说|好不好|靠谱|值得|vale la pena|ça vaut|lohnt|評判/i, " review "],
   [/切|corta|découpe|schneide|切り/i, " cut "],
@@ -292,6 +297,12 @@ const FACTS = [
   [/touch\s?screen|control panel/, /^Control panel$/], [/(?:air|water)[- ]cooled/, /^Cooling$/], [/\bhow fast (?:is|does|can|will)\b/, /speed$/],
 ];
 const GENERAL_SPECS = [[/watt|power|laser source|\btube/, /^(?:Laser source|Power)$/], [/work(?:ing)? (?:area|surface|space)|\b(?:the|its) bed\b/, /^Work area$/], [/\bsize/, /^(?:Work area|Size )/], [/speed|fast/, /speed$/], [/resolution|dpi/, /resolution$/]];
+/* A part of the machine has a weight and a size of its own: "the laser head weight" is not the machine's (gpt-review 12-22, blocked). */
+const PIECE = "(?:(?:laser|cutting|engraving|rf|co2|glass|metal|red|top|front|rear|side)\\s+)*(?:heads?|tubes?|lens(?:es)?|mirrors?|nozzles?|lids?|covers?|doors?|gantry|rails?|motors?|power suppl(?:y|ies)|modules?|cameras?|crates?|packages?|carriages?|legs?|stands?|honeycomb|chillers?|rotary|rotaries)", MEASURE = "(?:weighs?|weight|heavy|dimensions?|footprint|sizes?|height|width|length|depth|big|large|wide|tall)";
+const OF_PIECE = new RegExp(`\\b${PIECE}(?:'s)?\\s+${MEASURE}\\b|\\b${MEASURE}\\s+(?:of|is|are|does|do|has)\\s+(?:(?:the|its|an?|this|that)\\s+)?(?:(?:xrf|xt|cobra|hydra|vertigo)(?:\\s+(?:gen\\s*)?\\d+)*(?:'s)?\\s+)?${PIECE}\\b`);
+const ofPiece = (s) => OF_PIECE.test(s) && !/\b(?:engrave|cut|mark|etch|fit|fits|buy|need)\b/.test(s);
+/* A line of the spec table asked for by its name: that line, before any answer that only shares words with the question. */
+const asksLine = (s) => FACTS.some(([q]) => q.test(s)) || /\b(?:engraving|cutting|max(?:imum)?|top|working|scan(?:ning)?) speeds?\b|\bwhat(?:'s| is| are)\b.{0,60}\b(?:speeds?|resolution|dpi|work(?:ing)? area|wattage|laser source)\b/.test(s);
 const asksFact = (s) => FACTS.some(([q]) => q.test(s));
 /* The catalog holds eight lines a machine; the rest of what its page publishes is in src/data/compare.js (gpt-review 12-22, blocked). */
 const allSpecs = (p) => ({ ...p.specs, ...Object.fromEntries(Object.entries(SPECS[p.handle] || {}).filter(([k]) => !(k in p.specs))) });
@@ -344,12 +355,13 @@ function productReply(s, p) {
     const sib = siblings(p).filter((x) => x.handle !== p.handle);
     return sib.length ? { text: tx("Here's how the {series} sizes compare, starting with the one you're looking at:", { series: { tpl: p.seriesName || "This series" } }), table: table([p, ...sib]), links: [["Compare every spec", "/compare"]], src: ["Product specs", "Today's prices"], next: ["Which accessories fit?", "Monthly payments for this machine", "Talk to a person"] } : null;
   }
+  if (p.kind === "machine" && ofPiece(s) && !PRICE.test(s)) return noFact(p);
   if (p.kind === "machine" && asksFact(s) && !PRICE.test(s) && Object.keys(p.specs || {}).length) return askedRows(s, p).length ? specReply(s, p) : noFact(p);
   if (has(s, ["spec", "work area", "how big is the bed", "how big is its bed", "speed", "power", "watt", "resolution", "dpi", "size"]) && !PRICE.test(s) && Object.keys(p.specs || {}).length) return specReply(s, p);
   const open = inStock(p);
   // Whatever way the question came here, a machine not for sale yet is never sold; what is asked about other goods is answered in general.
   if (soon(p.handle) && (MONTHLY.test(s) || PRICE.test(s) || ON_SALE.test(s) || FINANCE.test(s))) {
-    if (!machinesIn(s, p).length && goodsNamed(s)) return null;
+    if (!machinesIn(toBuy(s), p).length && goodsNamed(s)) return null; // "a rotary for the XRF Gen2" too
     const wait = soonReply(p, s, p), rest = MONTHLY.test(s) || FINANCE.test(s) ? machinesIn(toBuy(s), p).map((x) => byHandle[x.h]).filter((x) => x && !soon(x.handle)) : [];
     const more = rest.length === 1 ? productReply(s, rest[0]) : null; // "this and the Cobra 10 monthly": then what holds for the Cobra
     return more ? { ...more, text: [...wait.text, FOR_REST, ...[].concat(more.text)], links: [...(more.links || []), ...wait.links], next: wait.next } : wait;
@@ -480,29 +492,33 @@ function model(series, size, gen, product, ws = []) {
 /** The models a question names. It is read piece by piece ("Hydra 9 Gen1 | vs | Hydra 7"): a generation or a power belongs
     to the machine in its own piece; a piece that is only a generation, a size or a power ("vs Gen2", "and 13", "or 70W")
     goes with the machine named before it, or after it ("Gen1 or Gen2 of the Hydra 9", "the 90W and 130W Cobra"). */
-const BETWEEN = /\b(?:or|vs|versus|and|than|to|with|against|plus)\b|[,;?&+\/、，；？]|和|与|跟|还是|比|加上?|搭配|と/;
+const BETWEEN = /\b(?:or|vs|versus|and|than|to|with|against|plus|as well as|y|et|und|oder|ou)\b|[,;?&+\/、，；？]|以及|及|和|与|跟|同|还有|还是|或者?|比|加上?|搭配|と|や/;
 /* "the XRF Gen2 as well as a 70W Hydra 9": what stands right before the next name goes with that one. */
 const NEXT_WATTS = /(?:(?<=\S\s+)(?:the|a|an|my|our|your)\s+|(?<=\b(?:as|also|then)\s+))\d{2,4}\s*-?\s*w(?:atts?)?\s+(?:onelaser\s+)?$/;
-const ONLY_WATTS = /^\s*(?:(?:the|a|compare|between)\s+)*\d{2,4}\s*-?\s*w(?:atts?)?(?:\s+(?:one|version|model|price|cost))?[\s.!]*$/;
+const ASKING = /\b(?:the|an?|compare|between|ones?|versions?|models?|options?|price[sd]?|pricing|costs?|how|much|what|what's|is|are|was|do|does|for|of|each|both|please|today|now|currently|rf|laser|cu[aá]nto|cuestan?|precio|vale[n]?|combien|prix|wie|viel|kostet|kosten|preis|los?|las?|les?|des?|del|der|die|das)\b|coûte(?:nt)?|分别|多少钱?|价格|价钱|售价|版本?|各|是|的|呢|吗|请问|いくら|ですか|価格|値段|は|の|[\s.!:。：！¿]/g;
+/** 2: only a power; 1: with a question's words around it, then it counts only where the series has it ("70W版本和Cobra 10"); 0: no. */
+const BARE_WATTS = /^\s*(?:(?:the|a|compare|between)\s+)*\d{2,4}\s*-?\s*w(?:atts?)?(?:\s+(?:one|version|model|price|cost))?[\s.!]*$/;
+const onlyWatts = (x) => (BARE_WATTS.test(x) ? 2 : /^\d{2,4}-?w(?:atts?)?$/.test(x.replace(ASKING, "")) ? 1 : 0);
 function machinesIn(s, product) {
   const out = [], pieces = s.split(BETWEEN), draw = DRAW.test(s), power = (x) => (draw ? [] : wattsIn(x));
   let last = null, waiting = [];
+  const has1 = ([series, size], gen, ws) => !model(series, ["cobra", "hydra"].includes(series) ? size : "", gen, product, ws)[0].none;
   const put = (series, size, gen, page = product, ws = []) => out.push(...model(series, ["cobra", "hydra"].includes(series) ? size : "", gen, page, ws).map((x) => ({ ...x, ws }))); // ws: the power said with this very machine
   for (const piece of pieces) {
     const hits = [...piece.matchAll(SERIES_NAME)];
     if (!hits.length) {
-      const gen = genOf(piece), ws = ONLY_WATTS.test(piece) ? power(piece) : [], size = /^\s*(?:the\s+)?(\d{1,2})\b(?![\d.,]?\d|\s*(?:mm|cm|in\b|inch|["”%x×]|w\b|watt|k\b|years?|days?|months?|weeks?|of\b))/.exec(piece)?.[1];
+      const gen = genOf(piece), sure = onlyWatts(piece), ws = sure ? power(piece) : [], size = /^\s*(?:the\s+)?(\d{1,2})\b(?![\d.,]?\d|\s*(?:mm|cm|in\b|inch|["”%x×]|w\b|watt|k\b|years?|days?|months?|weeks?|of\b))/.exec(piece)?.[1];
       if (last && gen) put(last[0], size || last[1], gen, null);
-      else if (last && ws.length) put(last[0], last[1], last[2], null, ws);
+      else if (last && ws.length) { if (sure > 1 || has1(last, last[2], ws)) put(last[0], last[1], last[2], product, ws); }
       else if (last && size && Object.keys(MODEL).some((k) => k.startsWith(`${last[0]}${size} `))) put(last[0], size, last[2]);
-      else if (gen || ws.length) waiting.push([gen, ws]);
+      else if (gen || ws.length) waiting.push([gen, ws, sure]);
       continue;
     }
     hits.forEach((m, i) => {
       const between = (n) => piece.slice(hits[n].index + hits[n][0].length, hits[n + 1]?.index), next = (n) => (hits[n + 1] && NEXT_WATTS.exec(between(n))?.[0]) || "";
       const after = between(i).slice(0, between(i).length - next(i).length), before = i ? next(i - 1) : /(?:\S+[\s-]+){0,3}\S*\s*$/.exec(piece.slice(0, m.index))[0];
       const gen = m[1] === "xrf" && m[2] === "2" ? 2 : genOf(after) || genOf(before), ws = power(after).length ? power(after) : power(before); // "XRF 2"
-      for (const [g, w] of waiting) if (g !== gen || w.length) put(m[1], m[2], g, null, w);
+      for (const [g, w, sure] of waiting) if ((g && g !== gen) || (w.length && (sure > 1 || has1(m.slice(1), g || gen, w)))) put(m[1], m[2], g || gen, g ? null : product, w); // the generation said with the name holds for the power before it
       waiting = [];
       put(m[1], m[2], gen, product, ws);
       last = [m[1], m[2], gen];
@@ -539,6 +555,8 @@ const ITS_PRICE = /\b(?:how much|(?:the|a|what's|what is) (?:(?:total|full|combi
     with LightBurn" is about the machine itself. */
 const goesTo = (s, i) => !s.slice(0, i).trim() || (partAt(s) < i && !ITS_PRICE.test(s.slice(0, i)));
 const SERIES_NAME_ONE = new RegExp(SERIES_NAME.source);
+/* One part, and "together": the other thing is the machine of the page. Not "two rotaries together". */
+const TOGETHER = /^(?!.*(?:两|二|2)\s*(?:个|支|台|件)|.*\b(?:two|both|2)\b).*(?:一起|一并|一块儿?|连同|套装|together|\bbundled?\b|\bjunt[oa]s?\b|\bensemble\b|zusammen|一緒|セット)/;
 /** Rule 1: the question with the page's machine written out by name wherever it is meant. */
 function spelledOut(s, product) {
   const at = placeOf(product);
@@ -562,6 +580,8 @@ function spelledOut(s, product) {
     return `${prep || ""}${w ? `${w}w ` : ""}${at[1]}${w && !hasWatts(product, [w]) ? "" : `${at[2] ? ` ${at[2]}` : ""}${gen}`} `;
   });
   if (names.length || SERIES_NAME_ONE.test(named)) return named;
+  const itself = `${at[1]}${at[2] ? ` ${at[2]}` : ""}${/gen ?2/i.test(product.name) ? " gen2" : at[1] === "hydra" ? " gen1" : ""}`;
+  if (TOGETHER.test(s) && PARTS.filter(([re]) => re.test(s)).length === 1 && !wattsIn(toBuy(s)).length) return `${itself} plus ${s}`; // "带旋转轴一起买能分期吗？": with what, if not with this machine
   /* "a 70W version with a rotary", "70W + rotary", "la versión de 70W": in whatever words, a power this machine has, that no part has and that is not what a part goes on */
   const w = wattsIn(toBuy(s))[0];
   if (!w || !goodsNamed(s) || !hasWatts(product, [w]) || new RegExp(`(?:适合|适配|适用于?|用于|兼容|给)\\s*${w}w|${w}w\\s*的?\\s*(?:版本?|款|机器|型号)?\\s*(?:用|上)?的\\s*(?:配件|附件|转轴|旋转|软件|材料|底座|冷水机|镜|管)`).test(s)) return s;
@@ -628,15 +648,33 @@ const saidPrices = (list) => {
   const each = list.filter((x) => x.h).map((x) => [byHandle[x.h], versionPrices(byHandle[x.h], x.ws)]), wait = each.filter(([p]) => soon(p.handle));
   return [...wait.flatMap(([p, own]) => [...(own.length ? own : [tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) })]), NOT_YET]), ...each.filter((x) => !wait.includes(x)).flatMap((x) => x[1])];
 };
+/* A spare glass tube named by its model or its power ("C150", "a 150W tube"): that one's price, whatever machine's page it is
+   asked on, and that it is not that machine's (gpt-review 12-22, blocked: C100's price was given for it). null: none was named. */
+const NOT_MADE_FOR = "It isn't made for the {name}.", NO_SUCH_TUBE = "We don't list a spare tube with that power. Our team can check for you.";
+const TUBE_CODE = /(?<![a-z\d])c-?(1[0-9]0)(?!\d|\s*(?:mm|cm|w\b))/;
+function tubeAsked(s, own) {
+  const glass = byHandle["co2-glass-laser-tube"], metal = byHandle["co2-rf-metal-laser-tube"], codes = [...s.matchAll(new RegExp(TUBE_CODE, "g"))].map((m) => m[1]);
+  const said = [...new Set([...codes, ...(s.replace(NO_SPARE, " ").match(TUBE_WATTS) || []).flatMap(wattsIn)])];
+  if (!glass || !said.length) return null;
+  const is = (v) => /^C(\d+)/.exec(v.title)?.[1], got = said.map((w) => glass.variants.find((v) => is(v) === w) || (w === "38" && !codes.includes(w) ? metal : null));
+  if (got.some((v) => !v)) return { none: true };
+  const list = got.filter((v) => v !== metal);
+  if (!list.length) return null; // XRF's own tube: the usual way
+  const size = (v) => /Hydra (\d+)/.exec(v.title)?.[1], other = own.filter((m) => !list.some((v) => new RegExp(`^hydra\\s*${size(v)}\\b`, "i").test(short(m))));
+  return { lines: [...list.map((v) => (v.available === false ? tx(OUT, { name: `CO2 Glass Laser Tube ${v.title}` }) : tx("{name} is {price}.", { name: `CO2 Glass Laser Tube ${v.title}`, price: money(v.price) }))), ...other.map((m) => tx(NOT_MADE_FOR, { name: short(m) }))], options: list.filter((v) => v.available !== false).map((v) => [v.title, v.price, v.compareAt]), glass };
+}
 function partPrice(s, product) {
   const said = s.replace(NO_SPARE, " "), kinds = PARTS.filter(([re]) => re.test(said)), other = OTHER_PART.test(s), setup = setupOf(s);
-  if (!kinds.length && !other) return null;
+  if (!kinds.length && !other && !TUBE_CODE.test(s)) return null;
   const call = withChat([["Shop accessories", store("/collections/accessories")], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), next = ["Which accessories fit?", "Talk to a person"];
   const alone = toBuy(s), asked = machinesIn(alone, product?.kind === "machine" ? product : null), named = machinesIn(s, null);
   const none = [...named, ...asked].find((x) => x.none);
   const own = named.length ? named.filter((x) => x.h).map((x) => byHandle[x.h]) : product?.kind === "machine" ? [product] : []; // what it has to fit
   const tube = /\bglass(?: laser)? tube/.test(said) ? /glass/ : /\b(?:rf|metal)(?: laser| metal)? tube/.test(said) ? /metal/ : null; // which of the two tubes
   const all = products.filter((p) => p.kind !== "machine" && kinds.some(([, is]) => is(p)) && !(tube && /laser-tube$/.test(p.handle) && !tube.test(p.handle))), parts = own.length ? all.filter((p) => own.some((m) => goesWith(p, m, setup))) : all;
+  const spare = !none && (kinds.some(([re]) => re.test("laser tube")) || TUBE_CODE.test(s)) ? tubeAsked(s, own) : null, alsoOther = asked.some((x) => x.h) || kinds.some(([re]) => !re.test("laser tube"));
+  if (spare?.none && !alsoOther) return { text: own.length ? tx(NO_FIT, { name: short(own[0]) }) : NO_SUCH_TUBE, links: call, src: [], next };
+  if (spare?.lines && !alsoOther) return { text: spare.lines, options: spare.options, src: ["Today's prices", "Product compatibility notes"], next };
   if (none) return { ...unknownModel(none), cards: all.filter((p) => !fits[p.handle] || fits[p.handle].length === MACHINE_FITS.length) }; // only what fits every machine
   if (all.length && !parts.length) return { text: tx(NO_FIT, { name: `${short(own[0])}${setup && fitKeys(own[0], setup) === setup ? (setup[0] === "hg2rf" ? " Pro" : " Hybrid") : ""}` }), links: call, src: ["Product compatibility notes"], next };
   const cards = [...asked.filter((x) => x.h).map((x) => byHandle[x.h]), ...parts.filter((p) => p.available !== false && inStock(p).length)];
@@ -644,7 +682,7 @@ function partPrice(s, product) {
   if (!cards.length) return { text: "Each accessory shows its price on its own page. Not sure which one fits? Our team can help.", links: call, src: [], next };
   if (cards.length > 1) { // "the 70W XRF Gen2 with a riser base": the machine's card says "From …", so the power that was named gets its own price
     const only = asked.length === 1 && asked[0].h && !asked[0].ws.length ? [{ ...asked[0], ws: wattsIn(alone) }] : asked;
-    return { text: [...saidPrices(only), "Here are today's prices:"], cards: cards.slice(0, 8), src: ["Today's prices"], next };
+    return { text: [...saidPrices(only), ...(spare?.lines || []), "Here are today's prices:"], cards: (spare?.lines && !cards.includes(spare.glass) ? [...cards, spare.glass] : cards).slice(0, 8), src: ["Today's prices"], next };
   }
   const p = cards[0], titles = own.flatMap((m) => fitKeys(m, setup).flatMap((k) => VERSION_FOR[p.handle]?.[k] || []));
   const sizes = own.map((m) => /^hydra\s*(\d+)/i.exec(short(m))?.[1]).filter(Boolean); // the glass tubes are named after the size: "C100 (For Hydra 9 …)"
@@ -703,7 +741,8 @@ const soonReply = (p, s, product) => {
   // beside another machine only the power said with this one counts: "the XRF Gen2 and a 70W Hydra 9" (gpt-review 12-22, blocked)
   const bought = toBuy(s), named = machinesIn(bought, product), mine = named.find((x) => (x.h || x.page) === p.handle);
   const one = versionPrice(p, named.length > 1 || mine?.ws.length ? (mine?.ws || []).map((w) => `${w}w`).join(" ") : bought), price = one || tx(p.priceVaries ? "{name} is from {price}." : "{name} is {price}.", { name: short(p), price: money(p.price) });
-  return { text: [price, NOT_YET], options: !one && p.variants.length > 1 ? p.variants.map((x) => [x.title, x.price, x.compareAt]) : null,
+  const each = mine?.ws.length > 1 ? versionPrices(p, mine.ws) : [];
+  return { text: [...(each.length ? each : [price]), NOT_YET], options: !one && !each.length && p.variants.length > 1 ? p.variants.map((x) => [x.title, x.price, x.compareAt]) : null,
     links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]), src: ["Product page"],
     next: [...(p.handle === product?.handle ? ["Key specs"] : []), "Talk to a person"] }; // asked on another page, "Key specs" would show that page's machine
 };
@@ -810,6 +849,10 @@ function anyReply(s, product) {
     const metal = says(METAL, s) && !SURFACE.test(s);
     if (metal || ((/\bbrick\b/.test(s) || parse(s).material) && !/thick|deep|inch|\bmm\b|need|tumbler|mug|cup|bottle|round/.test(s) && (!product || (product.kind === "machine" && !own1 && !cuts))))
       return { text: GENERAL.find(([q]) => q.startsWith("What materials"))[1], src: ["OneLaser FAQ"], next: ["Which laser fits me?", "Talk to a person"] };
+  }
+  if (product?.kind === "machine" && !topic && ![PRICE, MONTHLY, FINANCE, PAYS, SELLS].some((re) => re.test(s)) && !COMPARES(s) && Object.keys(product.specs || {}).length) {
+    if (ofPiece(s)) return noFact(product);
+    if (asksLine(s) && !quickAnswers(product).some(([q]) => letters(q) === letters(s))) return askedRows(s, product).length ? specReply(s, product) : noFact(product);
   }
   if (product) {
     const hit = lookup(s, quickAnswers(product).map(([q, ans]) => [q, typeof ans === "string" ? ans : { ...ans }]));

@@ -75,30 +75,37 @@ if (!read("shopify-theme/snippets/os26-pdp.liquid").includes("{%- unless product
 function stand2(answer) {
   const on = {}, log = [], event = (target) => ({ target, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, stopImmediatePropagation() {} });
   const ticks = [11, 12].map((id) => ({ checked: true, disabled: false, dataset: { h: `h${id}`, id: String(id), name: `n${id}` } })), theirs = { checked: false };
-  let late, n = 0;
+  let late, n = 0, said = null;
+  const choices = [{ inert: false }, { inert: false }]; // the machine's version and quantity, the app's list
+  const node = () => ({ kids: [], append(...x) { this.kids.push(...x); }, setAttribute() {}, get text() { return this.textContent ?? this.kids.map((k) => (typeof k === "string" ? k : k.text)).join(""); } });
+  globalThis.document = { createElement: node };
+  const list = { after: (p) => { said = p; } };
   const b = { id: "", disabled: false, offsetParent: {}, getAttribute: () => null, closest: (q) => (q.includes("payment") ? null : b), click: () => { const e = event(b); const r = on.click(e); if (!e.defaultPrevented) log.push("machine"); return r; } };
   const pay = { closest: (q) => (q.includes("payment") ? pay : null) };
-  const root = { addEventListener: (t, f) => { on[t] = f; }, dispatchEvent: (e) => log.push(e.type), querySelector: () => null,
-    querySelectorAll: (q) => (q.includes('name="add"') ? [b] : q.includes("select") ? ticks : q.includes(".os26-pick") ? ticks : [...ticks, theirs]) };
-  withPicks(async (h, id) => { log.push(id); n += 1; return answer(n, ticks); }, { onArrival: (f) => { late = f; }, refill: () => log.push("refill") }, root);
-  return { log, ticks, theirs, press: async (x = b) => { const e = event(x); on.click(e); await new Promise((r) => setTimeout(r, 5)); return e; }, late: (id) => late(id), refused: () => on["os26:machine-refused"](), pay };
+  const root = { addEventListener: (t, f) => { on[t] = f; }, dispatchEvent: (e) => log.push(e.type), querySelector: (q) => (q === ".os26-picks" ? list : said && { remove: () => { said = null; } }),
+    querySelectorAll: (q) => (q.includes('name="add"') ? [b] : q.includes("quantity-input") && q.includes("variant-selects") && q.includes("selleasy") ? choices : q.includes(".os26-pick") ? ticks : [...ticks, theirs]) };
+  withPicks(async (h, id) => { log.push(id); n += 1; return answer(n, ticks, choices); }, { onArrival: (f) => { late = f; }, refill: () => log.push("refill") }, root);
+  return { log, ticks, theirs, choices, said: () => said && said.kids.map((k) => k.text).join(" / "), press: async (x = b, isTrusted = true) => { const e = { ...event(x), isTrusted }; on.click(e); await new Promise((r) => setTimeout(r, 5)); return e; }, late: (id) => late(id), refused: () => on["os26:machine-refused"](), pay };
 }
 const expect = (what, got, want) => { if (String(got) !== String(want)) bad.push(`withPicks, ${what}: ${got}, expected ${want}`); };
 {
   let x = stand2(() => true); await x.press();
   expect("both go in", x.log, "11,12,machine"); expect("both go in, ticks", x.ticks.map((t) => t.checked), "false,false");
-  x.refused(); expect("the machine is refused after them: the drawer is drawn anew", x.log.at(-1), "refill");
+  x.refused(); expect("the machine is refused after them: the drawer is drawn anew", x.log.at(-1), "refill"); expect("and it says what is in", x.said(), "In your cart now: n11, n12 / Not added yet: this machine");
+  x = stand2(() => true); await x.press(); await x.press(undefined, false); x.refused(); expect("the app pressed once more, then the machine is refused", x.said(), "In your cart now: n11, n12 / Not added yet: this machine");
   x = stand2((n) => n === 1); await x.press();
   expect("the second is refused", x.log, "11,12,os26:add-stopped,refill"); expect("the second is refused, ticks", x.ticks.map((t) => t.checked), "false,true");
-  expect("after it, nothing stays locked", x.ticks.map((t) => t.disabled), "false,false");
+  expect("after it, nothing stays locked", x.choices.map((t) => t.inert), "false,false"); expect("the second is refused, the line", x.said(), "In your cart now: n11 / Not added yet: n12, this machine");
+  x.ticks[1].checked = false; await x.press(); expect("taken off and pressed again: the line about the press before goes", x.said(), null);
+  x = stand2((n) => (n === 1 ? true : null)); await x.press(); expect("no answer for the second: not said to be missing", x.said(), "In your cart now: n11 / We couldn't confirm, please check your cart: n12 / Not added yet: this machine");
   x = stand2((n) => (n === 1 ? null : true)); await x.press();
   expect("no answer for the first", x.log, "11,os26:add-stopped"); expect("no answer, ticks", x.ticks.map((t) => t.checked), "true,true");
   expect("its late answer: the page still has something to add", x.late("11"), true); expect("its late answer takes the tick off", x.ticks.map((t) => t.checked), "false,true");
   expect("another option's late answer is not ours", x.late("99"), false);
   await x.press(); expect("pressed again, it is not sent twice", x.log, "11,os26:add-stopped,refill,12,machine");
   let locked = null;
-  x = stand2((n, ticks) => { if (n === 1) { locked = ticks.every((t) => t.disabled); ticks[1].dataset.id = "77"; } return true; }); await x.press();
-  expect("while adding, the list is locked", locked, true); expect("what goes in is what was ticked when the button was pressed", x.log, "11,12,machine");
+  x = stand2((n, ticks, choices) => { if (n === 1) { locked = choices.every((t) => t.inert); ticks[1].dataset.id = "77"; } return true; }); await x.press();
+  expect("while adding, version, quantity and both lists are locked", locked, true); expect("what goes in is what was ticked when the button was pressed", x.log, "11,12,machine");
   x = stand2(() => true); await x.press(x.pay); expect("Buy it now with ticked ones", x.log, "11,12,machine");
   x = stand2(() => true); x.ticks.forEach((t) => { t.checked = false; }); x.theirs.checked = true;
   expect("Buy it now with one of the app's ticked is held", (await x.press(x.pay)).defaultPrevented, true); expect("and goes by Add to cart", x.log, "machine");
@@ -113,11 +120,12 @@ const expect = (what, got, want) => { if (String(got) !== String(want)) bad.push
     if (!PAGES[h]) continue;
     const keys = new Set(JSON.parse(read(`src/locales/pages/${PAGES[h]}/keys.json`)));
     const picks = JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }))[1]);
-    const words = new Set(["Show others", "In your cart now:", "Not added yet:", "this machine", ...picks.flatMap((p) => [p.name, p.pack, ...(p.one ? [] : p.v.map((v) => v[1]))])].filter(Boolean).map(listed));
+    const words = new Set(["Show others", "In your cart now:", "Not added yet:", "We couldn't confirm, please check your cart:", "this machine", ...picks.flatMap((p) => [p.name, p.pack, ...(p.one ? [] : p.v.map((v) => v[1]))])].filter(Boolean).map(listed));
     const none = [...words].filter((w) => !keys.has(w));
     if (none.length) bad.push(`src/locales/pages/${PAGES[h]}: not in its list, so English in every language: ${none.slice(0, 6).join("; ")}`);
   }
   const js = read("src/shopify/swap.js");
+  if (!js.includes(".src = v[4] || p.img;") || !/\{% if v\.featured_image %\},\{\{ v\.featured_image \| image_url: width: 200 \| json \}\}/.test(read("shopify-theme/snippets/os26-picks.liquid"))) bad.push("swap.js / os26-picks.liquid: the picture must be of the color that is offered (v.featured_image)");
   if (!/a\.href = `\$\{p\.url\}[^`]*variant=\$\{v\[0\]\}`/.test(js)) bad.push("swap.js: the links of an offered product must open the version that is offered (?variant=)");
   if (!js.includes("name: storeWords(") || !js.includes("if (!rows) choose();")) bad.push("swap.js: the app's rows are read when the button is pressed (it fills them late), by handle or the store's own words, never the translated ones");
 }

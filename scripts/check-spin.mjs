@@ -63,8 +63,8 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
     const { Liquid } = await import("liquidjs"), lines = /\{%- liquid\n    assign os26_thumbs = false[\s\S]*?-%\}/.exec(gallery)?.[0];
     const row = gallery.slice(gallery.indexOf("{%- if os26_row -%}"), gallery.indexOf("{% if section.settings.cus_text_1"));
     if (!lines || !/^\{%- if os26_row -%\}\s*\{% if custom_video_tab %\}\s*<div class="product-thumbnail-has-video-wrapper">\s*\{% endif %\}\s*\{%- if os26_thumbs -%\}\s*<slider-component[\s\S]*<\/slider-component>\s*\{%- endif -%\}\s*\{% if custom_video_tab %\}/.test(row)) bad.push("theme-patches/product-media-gallery.liquid: only <slider-component> may depend on the number of pictures (os26_thumbs); the row with the two capsules needs os26_row");
-    else for (const [n, video, thumbs, all] of [[1, true, "false", "true"], [5, true, "true", "true"], [1, false, "false", "false"], [5, false, "true", "true"]]) {
-      const got = (await new Liquid().parseAndRender(`${lines}{{ os26_thumbs }},{{ os26_row }}`, { is_not_limited_to_single_item: true, media_count: n, custom_video_tab: video, section: { settings: { gallery_layout: "thumbnail_slider", mobile_thumbnails: "hide" } } })).trim();
+    else for (const [n, video, thumbs, all, layout = "thumbnail_slider"] of [[1, true, "false", "true"], [5, true, "true", "true"], [1, false, "false", "false"], [5, false, "true", "true"], [5, true, "false", "true", "stacked"], [5, true, "false", "true", "columns"], [5, false, "false", "false", "stacked"]]) { // whatever the layout of the pictures
+      const got = (await new Liquid().parseAndRender(`${lines}{{ os26_thumbs }},{{ os26_row }}`, { is_not_limited_to_single_item: true, media_count: n, custom_video_tab: video, section: { settings: { gallery_layout: layout, mobile_thumbnails: "hide" } } })).trim();
       if (got !== `${thumbs},${all}`) bad.push(`theme-patches/product-media-gallery.liquid: ${n} picture(s), video ${video}: small pictures and row are ${got}, expected ${thumbs},${all}`);
     }
   }
