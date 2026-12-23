@@ -1049,8 +1049,9 @@ body:has(.os26-pdp) #MainContent .faq-container { max-width: 1280px !important; 
   body:has(.os26-pdp) #MainContent :is(.featured-media-video__grid, .featured-media-video__content) { margin: 0; padding-left: 0; padding-right: 0; }
   body:has(.os26-pdp) #MainContent .featured-media-video__media-tag { display: none; }
   body:has(.os26-pdp) #MainContent .faq-section { padding-left: 16px !important; padding-right: 16px !important; }
-  .os26-total-more, .os26-pdp .ol-options__finance-link { position: relative; }
-  :is(.os26-total-more, .os26-pdp .ol-options__finance-link)::after { content: ""; position: absolute; inset: -11px -6px; }
+  .os26-total-more, .os26-pdp .ol-options__finance-link, .os26-pdp a[href^="tel:"]:not(:has(*)) { position: relative; }
+  .os26-pdp .shopify-payment-button__more-options { min-height: 44px; }
+  :is(.os26-total-more, .os26-pdp .ol-options__finance-link, .os26-pdp a[href^="tel:"]:not(:has(*)))::after { content: ""; position: absolute; inset: -11px -6px; }
 }
 
 /* ---------- gift cards (theme-patches/main-product.liquid, os26-plain), vouchers and the free call: the same buy box; an empty review box is not shown ---------- */

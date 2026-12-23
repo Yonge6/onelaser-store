@@ -1725,7 +1725,7 @@ ul { list-style: none; }
   .il-slim > nav { justify-content: flex-start; gap: 6px; padding: 0 12px; }
   .il-slim a { height: 32px; padding: 0 14px; line-height: 32px; }
   .il-strip > div { justify-content: flex-start; gap: 8px; padding: 8px 12px 9px; }
-  .il-strip a { width: 88px; height: 104px; padding: 8px 6px 10px; grid-template-rows: 52px 1fr; }
+  .il-strip a { width: 88px; height: auto; min-height: 104px; padding: 8px 6px 10px; grid-template-rows: 52px 1fr; }
   .il-strip span, .il-strip img { width: 52px; height: 52px; }
   .il-strip b { font-size: 14px; line-height: 20px; }
   .il-body { display: block; }
@@ -6028,7 +6028,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-total ~ .su-add { margin-top: 12px; }
 /* "Goes with it": which version of it, when several fit; and the word when it sold out while the item itself went in */
 .su-need-v { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 14px; line-height: 20px; color: #515157; } .su-need-v span { flex: none; }
-.su-need-v select { flex: 0 1 auto; min-width: 0; height: 44px; padding: 0 32px 0 12px; border: 1px solid #d2d2d7; border-radius: 12px; background-color: #fff; color: #262629; font: inherit; text-overflow: ellipsis; }
+.su-need-v select { min-width: 0; flex: 1; max-width: 320px; height: 44px; padding: 0 12px; border: 1px solid #d2d2d7; border-radius: 12px; background-color: #fff; color: #262629; font: inherit; text-overflow: ellipsis; }
 .su-alone { margin: 20px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff4ec; color: #262629; font-size: 14px; line-height: 20px; } .su-alone:empty { display: none; } .su-alone:not(:empty) + .su-add { margin-top: 12px; }
 .su-rot.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1180px) { .su-rot.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
