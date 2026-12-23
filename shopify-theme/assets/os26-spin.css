@@ -1,7 +1,7 @@
 /* The two capsules of a machine page's picture area and their popup (src/shopify/spin.js). The video's capsule is the theme's
    (100px wide, 56px high, round ends); "360°" has its size. */
 .product--thumbnail_slider .os26-spin-row { gap: 12px; }
-.product--thumbnail_slider .os26-spin-row:has(.os26-spin-chip) .thumbnail-slider { width: calc(100% - 236px); }
+@media (min-width: 1200px) { .product--thumbnail_slider .os26-spin-row:has(.os26-spin-chip) .thumbnail-slider { width: calc(100% - 236px); } }
 /* the small pictures had 18px of their own above them and stood lower than the capsules: the space is the row's now */
 @media (min-width: 751px) {
   .product--thumbnail_slider .os26-spin-row { padding-top: 18px; }
