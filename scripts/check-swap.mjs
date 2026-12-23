@@ -127,5 +127,6 @@ if (!ux.includes("os26:machine-refused") || !read("src/shopify/cart.js").include
 if (!ux.includes("const done = stopped ||")) bad.push('cartux.js: when a ticked item does not go in, the buttons must stop saying "Adding…"');
 if (!read("shopify-theme/snippets/os26-cart-pairs.liquid").includes('os26_shown > 2 or os26_sheets > 2 %}<button type="button" class="os26-swap" data-os26-swap>')) bad.push("os26-cart-pairs.liquid: the button is missing");
 for (const [f, place] of [["src/shopify/pdp.css", ".os26-pdp"], ["src/shopify/cart.css", ".os26-pairs"], ["scripts/cart-drawer-snippets.mjs", "cart-drawer"]]) if (!read(f).split("\n").some((l) => l.trim().startsWith(place) && /\.os26-swap ?\{[^}]*background: ?none/.test(l))) bad.push(`${f}: the button has no look of its own there (each page loads only its own style sheet)`);
+if (!read("src/shopify/pdp.css").includes(".selleasy-block-product-addon:not(:has(.lb-spc-details-name)) > .os26-swap { display: none; }")) bad.push("pdp.css: the button must wait for the app's list (12-22: it stood there alone while the app was loading)");
 if (bad.length) { console.error(`show others:\n  ${bad.join("\n  ")}`); process.exit(1); }
 console.log(`show others: every offer comes up, on ${machines.length} machines' pages only what goes with the machine; ticked ones go in first`);
