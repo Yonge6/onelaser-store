@@ -13,6 +13,7 @@ const tiles = new Set();
 for (const f of pages) {
   const data = JSON.parse(readFileSync(`theme-patches/${f}`, "utf8").replace(/^\s*\/\*[^]*?\*\//, ""));
   for (const s of Object.values(data.sections)) for (const b of Object.values(s.blocks || {})) if (b.settings?.claim && b.settings.image_asset && !b.settings.worded) tiles.add(b.settings.image_asset);
+  if (/front-cobra-\d+-front/.test(JSON.stringify(data.sections))) fails.push(`${f}: a card shows the Cobra edge to edge ("太饱满了", the user 12-23); use os26-cobra-full-<size>.webp, with air around it`);
   if (f === "product.xrf-model.json") for (const [re, why] of [[/SmartWorkflowSeeFullBed/, "Gen2 badge: use os26-xrf-full-bed.webp"], [/BusinessExpansionContinuousJob|FeatureOverviewCapabilitiesVariant4|FeatureOverviewHero_v3|RFFasterResponseVariant2|SmartWorkflowPrintCut|SpeedMotion|cover-speed-gen2|xrf-gen2-beam/, "a Gen2 picture"], [/ReliabilitySafetyRunCleanerVariant2_EN_v2\.webp/, "the Gen2's own version: use the .jpg"]])
     for (const m of JSON.stringify(Object.values(data.sections).filter((s) => !s.disabled)).matchAll(new RegExp(`[\\w./:-]*(?:${re.source})[\\w./:-]*`, "g"))) fails.push(`${f}: ${m[0]} is on the first XRF's page (${why})`);
 }

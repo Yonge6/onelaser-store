@@ -1848,7 +1848,11 @@ ul { list-style: none; }
 button.cm-entry-m { cursor: pointer; }
 button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .cm-entry-m.here { border-color: #0a70aa; background: #fff; }
-.cm-entry-pic { position: relative; container-type: size; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 148px; }
+.cm-entry-pic { position: relative; container-type: size; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 168px; }
+/* the turning machine: in every clip (3:4) it fills the width and the middle 47% of the height, so the clip is laid over the box at twice its height and only white is cut */
+.cm-turn { display: contents; }
+.cm-turn .ih-card-clip { inset: 50% auto auto 50%; width: min(100cqw, 156cqh); height: auto; max-width: none; aspect-ratio: 3 / 4; object-fit: contain; object-position: 50% 50%; border-radius: 0; translate: -50% -50%; }
+.cm-turn.clip-on .ih-card-clip { opacity: 1; } .cm-turn.clip-on > img { opacity: 0; }
 .cm-entry-pic img.framed { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; height: auto; }
 .cm-entry-pic img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .cm-entry-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 20px; }

@@ -78,10 +78,13 @@ for (const [handle, c] of Object.entries(cardVideo)) {
 }
 // The cards turn by themselves while they are on screen and stop where they are under the pointer (the user, 12-22).
 {
-  const home = fs.readFileSync(path.join(root, "src/pages/Home.jsx"), "utf8"), hook = home.slice(home.indexOf("function useCardClip"), home.indexOf("function HomeCard"));
-  if (!/if \(seen && !held\) \{[^}]*v\.play\(\)/.test(hook) || !/else v\.pause\(\);/.test(hook)) bad.push("Home.jsx useCardClip: a card on screen plays by itself, and only pauses (no jump to the start) under the pointer");
-  if (!/const \[held, hold\] = useHeld\(\)/.test(hook) || !/e\.pointerType === "mouse"/.test(fs.readFileSync(path.join(root, "src/lib.js"), "utf8"))) bad.push("Home.jsx useCardClip: only a mouse may stop a card; a finger that touched it would leave it stopped");
-  if (!/!NO_MOTION &&[^;]*saveData/.test(home)) bad.push("Home.jsx mayTurn: visitors who asked for less motion or less data keep the still picture");
+  const home = fs.readFileSync(path.join(root, "src/components/cardClip.jsx"), "utf8"), hook = home.slice(home.indexOf("function useCardClip"));
+  /* every machine comparison turns its machines too (the user, 12-23: "所有机器对比 都用旋转的") */
+  const cmp = fs.readFileSync(path.join(root, "src/components/CompareMachines.jsx"), "utf8");
+  if ((cmp.match(/<Turning key=\{m\.handle\}/g) || []).length !== 2 || (cmp.match(/<HeadPicture /g) || []).length !== 1 || !/useCardClip\(dark \? null : cardVideo\[m\.handle\]\)/.test(cmp)) bad.push("CompareMachines.jsx: every machine shown goes through <Turning key={m.handle}>, which plays its cardVideo clip; no bare <HeadPicture>");
+  if (!/if \(seen && !held\) \{[^}]*v\.play\(\)/.test(hook) || !/else v\.pause\(\);/.test(hook)) bad.push("cardClip.jsx useCardClip: a card on screen plays by itself, and only pauses (no jump to the start) under the pointer");
+  if (!/const \[held, hold\] = useHeld\(\)/.test(hook) || !/e\.pointerType === "mouse"/.test(fs.readFileSync(path.join(root, "src/lib.js"), "utf8"))) bad.push("cardClip.jsx useCardClip: only a mouse may stop a card; a finger that touched it would leave it stopped");
+  if (!/!NO_MOTION &&[^;]*saveData/.test(home)) bad.push("cardClip.jsx mayTurn: visitors who asked for less motion or less data keep the still picture");
 }
 if (!/\.ih-card-clip \{[^}]*object-fit: contain;/.test(fs.readFileSync(path.join(root, "src/styles.css"), "utf8"))) bad.push("styles.css .ih-card-clip: object-fit contain, a card taller than 3:4 (phones) must not cut the machine");
 const seen = new Map();

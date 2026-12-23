@@ -53,7 +53,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   for (const sel of [".os26-hl-more", ".os26-card-more", ".os26-pdp-which", ".os26-proof-all"]) if (!read("src/shopify/pdp.css").split("\n").some((l) => l.startsWith(`${sel} {`) && /[ ;]color: var\(--pdp-link\)/.test(l))) fails.push(`src/shopify/pdp.css: ${sel} is a text link and must be blue (color: var(--pdp-link)), red is for price, promotions and the main button`);
   { // what is read on a machine's page: the spec table's lines and the FAQ's answers 18px (16px on a phone), the cards' sentences 16px (the user, 12-23: they were 12px and 14px)
     const css = read("src/shopify/pdp.css"), sizes = (sel) => [...css.matchAll(/^(.*)\{ font-size: (\d+)px !important/gm)].filter((m) => m[1].includes(sel)).map((m) => +m[2]);
-    for (const [sel, wide, phone] of [[".spec-row :is(.spec-label, .spec-value, .spec-value *)", 18, 16], [".faq-answer-content :is(p, li", 18, 16], [".feature-card-desc p", 16], [".os26-hl-text p", 16]]) {
+    for (const [sel, wide, phone] of [[".spec-row :is(.spec-label, .spec-value, .spec-value *)", 18, 16], [".faq-answer-content :is(p, li", 18, 16], [".feature-card-desc p", 16], [".os26-hl-text p", 16], [".cmp-table :is(th, td)", 18], [".detail-desc-text, .js-guidance, .block-footer", 16]]) {
       const [w, p = w] = sizes(sel); if (!(w >= wide && p >= (phone || wide))) fails.push(`src/shopify/pdp.css: "${sel}" is text people read: at least ${wide}px${phone ? `, ${phone}px on a phone` : ""}`);
     }
   }
@@ -236,6 +236,8 @@ for (const name of names) {
     else if (c.claim.length > 24) say(`core tile claim "${c.claim}" is too long for a small tile on a phone`);
     // the team's speed comparison is the cover of the XRF speed card and takes turns with the film (the user, 12-21)
     if (/^xrf/.test(family) && c.title === "Finish orders in less time." && !(c.worded && c.video && /cover-speed/.test(c.image_asset || ""))) say(`core tile "${c.title}" lost the team's speed picture or its film: scripts/pdp-plans.py, speed_cover()`);
+    // a picture with words of its own is shown whole and never under the tile's words (12-23: "Up to 3x faster" was cut and lay under "2,000 mm/s")
+    if (/speed-motion|cover-speed/.test(`${c.image || ""}${c.image_asset || ""}`) && !c.worded) say(`core tile "${c.title}": its picture has words in it, so it needs worded=True (scripts/pdp-templates.py, pdp-plans.py)`);
     if (c.video && !/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(c.video)) say(`core tile "${c.title}" plays a video from outside the shop: use the shop's own file`);
   }
   // the user (12-20): "让每个模块讲一组功能，点开弹窗尽量不要重复": on the Hydra Gen2 pages a section, a picture and a feature belong to

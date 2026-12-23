@@ -108,7 +108,7 @@ def hydra(n):
              lead="Closed-loop AC servo motors verify every move, so you can run at full speed without losing detail or skipping steps.",
              facts="2,000 mm/s engraving|4G acceleration|Closed-loop servo control",
              proof="Independent review", proof_by="Make or Break Shop", proof_video="y0YUu-4rx7A",
-             image=HY + "speed-motion-hydra-wood-v3.webp", video=VIDEO + "e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4", sections=SPEED),
+             image=HY + "speed-motion-hydra-wood-v3.webp", worded=True, video=VIDEO + "e0947b02d4c04f8ba8c864c626a90925/e0947b02d4c04f8ba8c864c626a90925.HD-1080p-7.2Mbps-65820255.mp4", sections=SPEED),
         pair,
         dict(size="top", claim="Auto air assist", title="Clean edges, no knob to turn.", text="Soft air when you engrave, strong air when you cut. Hydra switches for you.",
              lead="Gentle air keeps engraving clean; strong air speeds up cuts and keeps them safe. Hydra adjusts airflow for you.",

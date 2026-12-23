@@ -1,5 +1,6 @@
-/* Pictures: the same front view the listing cards show (frontImg), framed alike and centred; a product's first store
-   photo is framed unevenly (some sit low or touch the bottom edge). */
+/* Pictures: each machine turns by itself, with the clip its home card plays (cardVideo), wherever machines are compared;
+   the pointer on it stops it. Until the clip runs, and for the models without one (XT, first-generation Hydras), the same
+   front view the listing cards show (frontImg), framed alike and centred. */
 /* "Compare models", as apple.com compares iPhones: two or three machines side by side (three on a wide screen, two on a
    phone), each column with its own picker on top. The pickers stay under the menu while the table scrolls, so any
    column can be switched without going back up. Picking a machine another column already shows swaps the two.
@@ -17,7 +18,8 @@ import { createPortal } from "react-dom";
 import { figure, t, tf } from "../i18n.js";
 import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap } from "../lib.js";
 import { layer } from "../shopify/shop.js";
-import { COMPARE_EXTRA, COMPARE_LINES, COMPARE_NOT_BESIDE } from "../data/site.js";
+import { cardVideo, COMPARE_EXTRA, COMPARE_LINES, COMPARE_NOT_BESIDE } from "../data/site.js";
+import { useCardClip } from "./cardClip.jsx";
 import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
 import TalkBand from "./TalkBand.jsx";
 import { Icon, Link } from "./ui.jsx";
@@ -76,6 +78,12 @@ function HeadPicture({ src }) {
   const pct = (v) => `${(-v * 100).toFixed(2)}%`;
   return <img className="framed" src={img(src, 1000)} alt="" loading="lazy" style={{ width: `min(${(82 / (r - l)).toFixed(1)}cqw, ${((78 * a) / (b - t0)).toFixed(1)}cqh)`, translate: `${pct((l + r) / 2)} ${pct((t0 + b) / 2)}` }} />;
 }
+/* One machine in a comparison: a <Tag> whose picture turns (children gets the picture). Give it key={m.handle}: another
+   machine is another clip. dark: the clips are on white, so a black page keeps the still picture. */
+function Turning({ tag: Tag, m, dark, className, children }) {
+  const turn = useCardClip(dark ? null : cardVideo[m.handle]);
+  return <Tag className={className} {...turn.card}>{children(<span className={`cm-turn${turn.cls}`}><HeadPicture src={frontImg(m)} />{turn.clip}</span>)}</Tag>;
+}
 export default function CompareMachines({ handle = null, picks: given, onPicks, dark = false, id = "compare" }) {
   const list = useMemo(() => comparable(handle), [handle]);
   const [own, setOwn] = useState(() => startSet(list, handle));
@@ -123,13 +131,13 @@ export default function CompareMachines({ handle = null, picks: given, onPicks, 
         </div>
         <div className="cm-row cm-heads">
           {shown.map((m) => (
-            <div key={m.handle} className="cm-head">
-              <Link to={`/products/${m.handle}`} className="cm-img" tabIndex={-1} aria-hidden="true"><HeadPicture src={frontImg(m)} /></Link>
+            <Turning key={m.handle} tag="div" m={m} dark={dark} className="cm-head">{(picture) => <>
+              <Link to={`/products/${m.handle}`} className="cm-img" tabIndex={-1} aria-hidden="true">{picture}</Link>
               <b>{m.name}</b>
               <p className="cm-price">{m.priceVaries && <span>{t("From")}</span>}<strong>{money(m.price)}</strong>{m.compareAt > m.price && <s>{money(m.compareAt)}</s>}</p>
               {m.handle === handle ? <span className="cm-here">{t("Now Viewing")}</span> : <Link to={`/products/${m.handle}`} className="cm-more">{t("Learn more")}</Link>}
               {m.bestFor && <p className="cm-best">{t(m.bestFor)}</p>}
-            </div>
+            </>}</Turning>
           ))}
         </div>
         <div className="cm-tools">
@@ -228,9 +236,9 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
         {show.map((m, i) => {
           const at = m === here;
           const bed = beds[i];
-          const card = (
+          const card = (picture) => (
             <>
-              <span className="cm-entry-pic"><HeadPicture src={frontImg(m)} /></span>
+              <span className="cm-entry-pic">{picture}</span>
               <span className="cm-entry-name"><b>{plain(m)}</b>{at && <em>{t("Now Viewing")}</em>}</span>
               <span className="cm-entry-bed">
                 {bed && <svg viewBox={`0 0 ${big.w} ${big.d}`} width="72" height={Math.round((72 * big.d) / big.w)} aria-hidden="true"><rect className="all" width={big.w} height={big.d} rx="40" /><rect className="own" y={big.d - bed.d} width={bed.w} height={bed.d} rx="40" /></svg>}
@@ -240,7 +248,7 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
               <span className="cm-entry-foot"><span>{m.priceVaries && t("From")} <strong>{money(m.price)}</strong></span>{!at && <i>{t("Compare")} ›</i>}</span>
             </>
           );
-          return <li key={m.handle}>{at ? <div className="cm-entry-m here">{card}</div> : <button type="button" className="cm-entry-m" aria-haspopup="dialog" aria-label={tf("Compare {a} with {b}", { a: plain(here), b: plain(m) })} onClick={() => go(m.handle)}>{card}</button>}</li>;
+          return <Turning key={m.handle} tag="li" m={m} dark={dark}>{(picture) => at ? <div className="cm-entry-m here">{card(picture)}</div> : <button type="button" className="cm-entry-m" aria-haspopup="dialog" aria-label={tf("Compare {a} with {b}", { a: plain(here), b: plain(m) })} onClick={() => go(m.handle)}>{card(picture)}</button>}</Turning>;
         })}
       </ul>
       {talk && <TalkBand />}

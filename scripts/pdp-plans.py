@@ -555,8 +555,8 @@ def cobra(n):
                      ("lQLPJxhQbiN4_SnNA8DNCWCwm-i4f9JrNxYJpKyBaZhEAA_2400_960.webp", "People who pick up the phone", "From setup and training to repairs, you talk to a real team. On-site service is offered across the U.S.")]),
             dict(title="Room for full-size work", group=SS, text="A %s bed in a %s body." % (bed, size),
                  lead="Run big sheets, or fill the bed with small parts and let it work.",
-                 facts="%s work area|%s overall|%s" % (bed, size, weight), image_asset="os26-front-cobra-%d-front.webp" % n, sections="", items=[
-                     ("os26-front-cobra-%d-front.webp" % n, "Measure the doorway first", "The machine is %s (%s) and weighs %s. Check the door, the floor and the turning space." % (size, sizemm, weight))]),
+                 facts="%s work area|%s overall|%s" % (bed, size, weight), image_asset="os26-cobra-full-%d.webp" % n, sections="", items=[
+                     ("os26-cobra-full-%d.webp" % n, "Measure the doorway first", "The machine is %s (%s) and weighs %s. Check the door, the floor and the turning space." % (size, sizemm, weight))]),
             dict(title="Know what it needs", group=SS, text="A water chiller, a way to vent, and a regular 110V outlet.",
                  lead="Three things to plan before it arrives: cooling, exhaust and power.",
                  facts="Chiller: sold separately|Exhaust fan: optional|110V, %s" % amps, image_asset="os26-cobra-chiller.webp", sections="", items=[
