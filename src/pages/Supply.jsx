@@ -348,7 +348,7 @@ function watchPopup() {
     p.textContent = t("That did not load. Check your connection and try again."); b.type = "button"; b.textContent = t("Try again");
     b.addEventListener("click", () => keep?.again());
     note.replaceChildren(p, b);
-    bookingBox()?.querySelector("#appointo-body-calendar")?.before(note);
+    bookingBox()?.querySelector("#appointo-calendar")?.before(note);
   };
   const anew = () => { const shown = note?.isConnected; bookingBox()?.querySelector(".appointo-close")?.click(); document.getElementById("appointo-btn")?.click(); if (shown) tell("slow"); };
   const timer = setInterval(() => {

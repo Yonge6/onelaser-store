@@ -88,6 +88,8 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-modal-content { position: relative; inset: auto; transform: none; width: 100%; max-width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: #fff; box-shadow: none; z-index: auto; font-family: inherit; --vanilla-calendar-selected-bg-color: var(--brand); height: auto !important; max-height: none !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-modal-content * { box-sizing: border-box; letter-spacing: normal; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; min-height: 0; height: auto !important; }
+/* opened a second time, or back from the details, the app writes "display: flex" on it: the days and the times stood squeezed side by side */
+:is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar[style*="flex"] { display: grid !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar > .appointo-left { display: contents !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar .appointo-left-header { display: none !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar > .appointo-left > .appointo-calendar-container { grid-area: 1 / 1; min-width: 0; width: 100%; overflow: visible; }
