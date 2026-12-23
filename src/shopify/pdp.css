@@ -576,17 +576,22 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl-film li button span { font: 400 14px/20px Poppins, sans-serif; color: #c9c9cf; transition: color .3s; }
 .os26-hl-film ul:has([aria-current]) button:not([aria-current], :hover, :focus-visible) :is(b, span) { color: #a3a3ab; }
 .os26-hl-film li button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
-/* the sound of the film: off until this is pressed. The panel fades at its lower edge on a phone, so the button stands above that. */
-.os26-hl-sound { position: absolute; right: 12px; bottom: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, .32); border-radius: 22px; background: rgba(12, 13, 16, .72); color: #fff; font: 500 14px/20px Poppins, sans-serif; cursor: pointer; transition: background .2s, border-color .2s; }
-.os26-hl-sound[hidden], .os26-hl-sound:not(.os26-loud) .os26-hl-sound-on, .os26-hl-sound.os26-loud .os26-hl-sound-off { display: none; }
-.os26-hl-sound svg { flex: none; }
-.os26-hl-sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* the film's keys: the whole screen, and its sound, off until pressed. The panel fades at its lower edge on a phone, so they stand above that. */
+.os26-hl-keys { position: absolute; right: 12px; bottom: 28px; display: flex; gap: 8px; }
+.os26-hl-key { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, .32); border-radius: 22px; background: rgba(12, 13, 16, .72); color: #fff; font: 500 14px/20px Poppins, sans-serif; cursor: pointer; transition: background .2s, border-color .2s; }
+.os26-hl-key[hidden], .os26-hl-sound:not(.os26-loud) .os26-hl-sound-on, .os26-hl-sound.os26-loud .os26-hl-sound-off { display: none; }
+.os26-hl-key svg { flex: none; }
+.os26-hl-key span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .os26-hl-sound.os26-loud { border-color: var(--pdp-brand); background: var(--pdp-brand); }
-.os26-hl-sound:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (hover: hover) { .os26-hl-sound:not(.os26-loud):hover { border-color: #fff; background: #0c0d10; } }
+.os26-hl-key:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: hover) { .os26-hl-key:not(.os26-loud):hover { border-color: #fff; background: #0c0d10; } }
+/* the film on the whole screen: all of it, whatever the panel does with it (two rules: a browser drops a list with a name it does not know) */
+.os26-hl-film-pic video:fullscreen { object-fit: contain; opacity: 1; background: #000; }
+.os26-hl-film-pic video:-webkit-full-screen { object-fit: contain; opacity: 1; background: #000; }
 @media (min-width: 768px) {
-  .os26-hl-sound { right: 20px; bottom: 20px; width: auto; padding: 0 18px 0 14px; }
-  .os26-hl-sound span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .os26-hl-keys { right: 20px; bottom: 20px; }
+  .os26-hl-key { width: auto; padding: 0 18px 0 14px; }
+  .os26-hl-key span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 }
 @media (min-width: 768px) {
   .os26-hl-film { margin-top: 16px; }

@@ -293,6 +293,27 @@
     button.hidden = false;
     return hush;
   }
+  /* The film on the whole screen (the user, 12-23), with the browser's own controls while it lasts. An iPhone has its own way for that,
+     only for a video whose beginning has arrived, and stops the film when the reader leaves. Gives: is it on the whole screen now? */
+  function filmFull(v, button, load, play, doc) {
+    const whole = () => (doc.fullscreenElement || doc.webkitFullscreenElement) === v || !!v.webkitDisplayingFullscreen;
+    const ask = v.requestFullscreen || v.webkitRequestFullscreen;
+    if (!ask && !v.webkitEnterFullscreen) return whole; // the button stays away
+    const enter = () => { try { Promise.resolve(ask ? ask.call(v) : v.webkitEnterFullscreen()).catch(() => {}); } catch { /* refused: the film runs on in its place */ } };
+    button.addEventListener("click", () => {
+      load();
+      if (ask || v.readyState) enter(); else v.addEventListener("loadedmetadata", enter, { once: true });
+      play();
+    });
+    const turned = () => {
+      const on = whole();
+      v.controls = on;
+      if (on) v.removeAttribute("aria-hidden"); else { v.setAttribute("aria-hidden", "true"); play(); }
+    };
+    for (const k of ["fullscreenchange", "webkitfullscreenchange", "webkitbeginfullscreen", "webkitendfullscreen"]) v.addEventListener(k, turned);
+    button.hidden = false;
+    return whole;
+  }
   for (const box of document.querySelectorAll(".os26-hl-film")) {
     const v = box.querySelector("video[data-os26-film]");
     const rows = [...box.querySelectorAll("[data-os26-span]")].map((el) => { const [from, to] = el.dataset.os26Span.split("-").map(Number); return { el, from, to }; });
@@ -302,6 +323,8 @@
     const play = () => { load(); v.play().then(() => v.classList.add("os26-on"), (e) => { if (e.name === "NotAllowedError" && !v.muted) { v.muted = true; play(); } }); };
     const button = box.querySelector(".os26-hl-sound");
     const hush = button ? filmSound(v, button, (el) => box.contains(el), play, document) : () => {};
+    const wide = box.querySelector(".os26-hl-full");
+    const whole = wide ? filmFull(v, wide, load, play, document) : () => false;
     const mark = () => {
       for (const { el, from, to } of rows) {
         const on = v.currentTime >= from && v.currentTime < to;
@@ -320,7 +343,7 @@
     if (!("IntersectionObserver" in window)) continue;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm) new IntersectionObserver(([e], self) => { if (e.isIntersecting) { v.preload = "auto"; load(); self.disconnect(); } }, { rootMargin: "400px 0px" }).observe(v);
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting) { v.pause(); hush(); } else if (e.intersectionRatio >= 0.4 && !calm) play(); }, { threshold: [0, 0.4] }).observe(v);
+    new IntersectionObserver(([e]) => { if (whole()) return; if (!e.isIntersecting) { v.pause(); hush(); } else if (e.intersectionRatio >= 0.4 && !calm) play(); }, { threshold: [0, 0.4] }).observe(v);
   }
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
