@@ -35,8 +35,8 @@ export default function Payment() {
           <span className="sup-step-no" aria-hidden="true">1</span>
           <h2>{t("Pay by Credit or Debit Card — Flexible Payment Options")}</h2>
           <ul className="pay-icons">
-            {CARDS.map(([file, name]) => <li key={file}><img src={`${ICONS}${file}.svg`} alt={name} width="80" height="50" /></li>)}
-            <li><img src={VENMO} alt="Venmo" width="80" height="50" /></li>
+            {CARDS.map(([file, name]) => <li key={file}><img src={`${ICONS}${file}.svg`} alt={name} width="80" height="50" loading="lazy" /></li>)}
+            <li><img src={VENMO} alt="Venmo" width="80" height="50" loading="lazy" /></li>
           </ul>
           <p>{t("The available credit card options are listed above. The credit card companies listed above are the most commonly used credit cards on this website. If your card issuer is not listed, please contact us or try another available payment method.")}</p>
           <p>{t("Please note that OneLaser does not collect your credit/debit card number or personal information when you make a payment. For questions regarding your transactions on our site, please consult your card-issuing bank for information.")}</p>
@@ -45,7 +45,7 @@ export default function Payment() {
         <article>
           <span className="sup-step-no" aria-hidden="true">2</span>
           <h2>{t("Pay with Shop Pay")}</h2>
-          <img className="pay-logo" src={SHOP_PAY} alt="Shop Pay" width="160" height="38" />
+          <img className="pay-logo" src={SHOP_PAY} alt="Shop Pay" width="160" height="38" loading="lazy" />
           <p>{t("Shop Pay is an accelerated checkout option designed to enhance your shopping experience with speed and convenience. It offers 4 interest-free payments or monthly installments to suit your needs.")}</p>
           <p>{t("Shop Pay securely stores your email, credit card, and shipping information, so you don't have to re-enter it each time you check out. Enjoy a seamless and efficient shopping experience with Shop Pay, making your purchases faster and more convenient.")}</p>
           <p className="fin-links"><Link href="https://www.1laser.com/policies/shipping-policy">{t("Shipping policy")}</Link></p>
@@ -53,7 +53,7 @@ export default function Payment() {
         <article>
           <span className="sup-step-no" aria-hidden="true">3</span>
           <h2>{t("Pay with Clicklease")}</h2>
-          <img className="pay-logo" src={CLICKLEASE} alt="Clicklease" width="195" height="38" />
+          <img className="pay-logo" src={CLICKLEASE} alt="Clicklease" width="195" height="38" loading="lazy" />
           <p>{t("Get instant approval with no hard credit pull through Clicklease, and save your cash for other essential business expenses while accessing the top-quality laser equipment you need to grow your business.")}</p>
           <div className="inf-btns">
             <Link href="https://www.clicklease.com/partner/onelaser" className="ih-btn dark">{t("Apply now")}<External /></Link>

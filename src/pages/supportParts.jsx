@@ -33,7 +33,7 @@ export const Faq = ({ id, kicker, title, items }) => (
 
 /* A video from YouTube: the store's own cover picture until it is played, so nothing loads from YouTube before that
    (privacy-enhanced player). The title is the published one, word for word. */
-export function VideoCard({ video, lead = false, level = 3 }) {
+export function VideoCard({ video, lead = false, level = 3, late = false }) {
   const [on, setOn] = useState(false);
   const Title = `h${level}`;
   return (
@@ -43,7 +43,7 @@ export function VideoCard({ video, lead = false, level = 3 }) {
           <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
         ) : (
           <button type="button" onClick={() => setOn(true)} aria-label={tf("Play video: {title}", { title: video.title })}>
-            <img src={storePic(video.cover, lead ? 1200 : 640)} alt="" width="16" height="9" loading={lead ? "eager" : "lazy"} />
+            <img src={storePic(video.cover, lead ? 1200 : 640)} alt="" width="16" height="9" loading={lead && !late ? "eager" : "lazy"} />
             <span className="sup-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
           </button>
         )}

@@ -1,0 +1,16 @@
+{% doc %}
+  Poppins on the old theme's pages from the first moment (docs/ui-spec.md: one font). The old theme asks for Archivo and for
+  six cuts of Certia by name; those names stand for Poppins here, so its text is drawn in Poppins at once. Before, it came in
+  Archivo and Certia (about 120 KB of fonts) and changed when the page script had started, seconds later on a slow line.
+  src/shopify/oldtype.js still sets the sizes. At the end of <head>: the last definition of a name wins.
+{% enddoc %}
+{%- assign os26_names = 'Archivo,Certia,Certia-Medium,Certia-SemiBold,Certia-Bold,Certia-ExtraBold,Certia-Black' | split: ',' -%}
+{%- assign os26_weights = '400,500,600,700' | split: ',' -%}
+<style>
+{%- for os26_w in os26_weights -%}
+  {%- assign os26_file = 'os26-poppins-latin-' | append: os26_w | append: '-normal.woff2' -%}
+  {%- for os26_n in os26_names -%}
+    @font-face{font-family:'{{ os26_n }}';font-weight:{{ os26_w }};font-style:normal;font-display:swap;src:url("{{ os26_file | asset_url }}") format("woff2")}
+  {%- endfor -%}
+{%- endfor -%}
+</style>

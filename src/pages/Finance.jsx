@@ -22,7 +22,7 @@ const LOGO = {
   fcb: ["FCB_HOR_4C_reg_RGB.png", "First Citizens Bank"],
   cl: ["Group17.png", "ClickLease"],
 };
-const Logo = ({ id }) => <img className={`fin-logo fin-logo-${id}`} src={storePic(LOGO[id][0], 600)} alt={LOGO[id][1]} width="180" height="47" />;
+const Logo = ({ id }) => <img className={`fin-logo fin-logo-${id}`} src={storePic(LOGO[id][0], 600)} alt={LOGO[id][1]} width="180" height="47" loading="lazy" />;
 
 const CHECKS = [() => t("$0 down options"), () => t("Instant decisions"), () => t("First 3 months payment-free"), () => t("Imperfect credit OK"), () => t("New businesses welcome")];
 const OPTIONS = [

@@ -1,0 +1,15 @@
+{% doc %}
+  A stylesheet of ours in two parts: the rules the page needs at first sight, which it waits for, and the full stylesheet,
+  which it does not (scripts/first-css.mjs in the onelaser-store repository). The page script starts when the full one is
+  there (src/shopify/styled.js finds it by "data-os26-full"). The two stay next to each other in this order: styles
+  written after this snippet keep winning over both. "High", because the page answers to taps only once it is there: the
+  store's apps ask for some twenty files of their own at the same time.
+
+  @param {string} name - 'os26-style' (the redesign's own pages) or 'os26-chrome' (menu and footer on every other page)
+{% enddoc %}
+{%- assign os26_first = name | append: '-first.css' -%}
+{%- if name == 'os26-style' and request.page_type == 'index' -%}{%- assign os26_first = 'os26-style-home-first.css' -%}{%- endif -%}
+{%- assign os26_full = name | append: '.css' -%}
+{{ os26_first | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ os26_full | asset_url }}" media="print" fetchpriority="high" data-os26-full onload="this.onload=null;this.media='all'">
+<noscript>{{ os26_full | asset_url | stylesheet_tag }}</noscript>

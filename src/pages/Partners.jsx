@@ -32,7 +32,7 @@ function PartnerVideo({ video }) {
         ) : (
           /* a link to the store's video file: it opens the video even before the page script runs; with it, it plays here */
           <a href={video.src} onClick={(e) => { e.preventDefault(); setOn(true); }} aria-label={tf("Play the video by {name}", { name: video.by })}>
-            <img src={storePic(video.cover, 640)} alt="" width="9" height="16" />
+            <img src={storePic(video.cover, 640)} alt="" width="9" height="16" loading="lazy" />
             <span className="sup-play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
           </a>
         )}

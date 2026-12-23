@@ -41,7 +41,7 @@ const seo = readFileSync("shopify-theme/snippets/os26-seo.liquid", "utf8"); // t
 const os26 = readFileSync("shopify-theme/layout/os26.liquid", "utf8");
 const drawer = readFileSync("shopify-theme/snippets/os26-cart-drawer.liquid", "utf8"); // the store's cart drawer, the same on every page (the user, 12-23)
 const layout = os26 + (os26.includes("{% render 'os26-seo' %}") ? seo : "") + (os26.includes("{% render 'os26-cart-drawer' %}") ? drawer : "");
-for (const css of ["quantity-popover.css", "component-card.css"]) if (!drawer.includes(`'${css}' | asset_url | stylesheet_tag -%}`)) { console.error(`snippets/os26-cart-drawer.liquid must leave out ${css}, which the theme's drawer brings along: it restyles the redesign's pages`); process.exit(1); }
+for (const css of ["quantity-popover.css", "component-card.css"]) if (!drawer.includes(`<link rel="stylesheet" href="{{ '${css}' | asset_url }}" media="print" onload="this.media='all'">{%- endcapture -%}`) || !readFileSync("theme-patches/cart-drawer.liquid", "utf8").includes(`<link rel="stylesheet" href="{{ '${css}' | asset_url }}" media="print" onload="this.media='all'">`)) { console.error(`snippets/os26-cart-drawer.liquid must leave out ${css}, which the theme's drawer brings along (theme-patches/cart-drawer.liquid, the very same line): it restyles the redesign's pages`); process.exit(1); }
 if (/className="drawer"|(^|[ ,}])\.drawer[ ,{]/m.test(readFileSync("src/components/Chrome.jsx", "utf8") + readFileSync("src/styles.css", "utf8"))) { console.error('the class "drawer" belongs to the store\'s cart drawer, whose styles hide it until it opens: name ours otherwise (nav-drawer)'); process.exit(1); }
 const missing = LIVE.filter((x) => !layout.includes(x) && !DROPPED[x]);
 const stale = Object.keys(DROPPED).filter((x) => layout.includes(x) || !LIVE.includes(x));
@@ -84,12 +84,12 @@ if (missing.length || stale.length) {
 {
   const chrome = readFileSync("shopify-theme/snippets/os26-chrome.liquid", "utf8");
   const need = ['<div id="os26-header">', '<div id="os26-footer">', '<div id="os26-layer">', 'id="cart-icon-bubble"', "{% render 'os26-seo' %}", "{% render 'os26-data' %}",
-    "'os26-chrome.css'", "'os26-app.js'", "render 'os26-pre-header', home: false", "render 'os26-pre-footer'",
+    "render 'os26-css', name: 'os26-chrome'", "'os26-app.js'", "render 'os26-pre-header', home: false", "render 'os26-pre-footer'",
     "html body a.return_top.return_top{display:none!important}", // the old layout's back-to-top button; the new menu has its own (two showed, 12-12; again on the Christmas page, 12-21)
     "{% render 'os26-klaviyo' %}", // the coupon popup's look, and its tab waiting behind our panels (12-21)
     "html .sticky-tab-nav{z-index:39}"]; // the machine pages' 01-07 bar sat over the menu's dropdowns and closed them (12-12)
   const gone = need.filter((x) => !chrome.includes(x));
-  if (chrome.includes("'os26-style.css'")) gone.push("(must not load 'os26-style.css': that stylesheet is not tied to our places and restyles the old page)");
+  if (chrome.includes("render 'os26-css', name: 'os26-style'")) gone.push("(must not load render 'os26-css', name: 'os26-style': that stylesheet is not tied to our places and restyles the old page)");
   if (gone.length) { console.error(`shopify-theme/snippets/os26-chrome.liquid lacks:\n  ${gone.join("\n  ")}\nThe old pages' new menu needs each of these (see the snippet's own notes and src/shopify/oldtheme.js).`); process.exit(1); }
 }
 

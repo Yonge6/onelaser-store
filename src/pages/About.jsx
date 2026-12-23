@@ -45,7 +45,7 @@ export default function About() {
         <img src={storePic("Onelaser_Vision.png", 1200)} alt={t("OneLaser machines on the production floor")} width="600" height="300" loading="lazy" />
       </section>
 
-      <section className="container sup-sec ab-video"><VideoCard video={VIDEO} lead level={2} /></section>
+      <section className="container sup-sec ab-video"><VideoCard video={VIDEO} lead late level={2} /></section>
 
       <section className="ab-band ab-mission">
         <Back wide="OneLaser_Machines.png" tall="OneLaser_Machines_m.png" />

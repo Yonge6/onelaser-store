@@ -43,7 +43,7 @@ export default function Community() {
           <div className="cm-wall" aria-hidden="true">
             {[0, 1, 2].map((col) => (
               <div key={col} className="cm-wall-col">
-                {COMMUNITY_HERO.filter((_, i) => i % 3 === col).map((file) => <img key={file} src={storePic(file, 600)} alt="" width="2" height="3" />)}
+                {COMMUNITY_HERO.filter((_, i) => i % 3 === col).map((file) => <img key={file} src={storePic(file, 600)} alt="" width="2" height="3" loading="lazy" />)}
               </div>
             ))}
           </div>

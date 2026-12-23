@@ -20,8 +20,10 @@
 {%- assign os26_team_pages = 'troubleshooting,after-sales-service,demoroom,community-videos,find-demo-host,user-manual,machine-comparison,trade-up,customer-feedback,support-and-feedback,engineer-1-on-1-feedback,education,makerboost,sample-testing,wood-laser-engraving-cutting-ideas,questions,product-pricing-delivery-changes' | split: ',' -%}
 {%- case part -%}
   {%- when 'head' -%}
+    {% render 'os26-first-picture' %}
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
-    {{ 'os26-chrome.css' | asset_url | stylesheet_tag }}
+    {% render 'os26-fonts' %}
+    {% render 'os26-css', name: 'os26-chrome' %}
     {%- comment -%} The old footer loaded the theme's payment-icon list styles; the product page's "Safe & secure checkout" row needs them too {%- endcomment -%}
     {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
     <style>
@@ -48,13 +50,16 @@
     {%- endunless -%}
     {%- if request.page_type == 'cart' -%}{{ 'os26-cart.css' | asset_url | stylesheet_tag }}{%- endif -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}
+      {%- comment -%} The buy box asks for these ten small files where it starts, far down the page, and nothing below shows until all are there. Asked for here, they are there in time. {%- endcomment -%}
+      {%- assign os26_box = 'section-main-product,onelaser-delivery-estimate,component-accordion,component-slider,component-rating,component-deferred-media,component-product-variant-picker,component-swatch-input,component-swatch' | split: ',' -%}
+      {%- for os26_f in os26_box -%}{%- assign os26_f = os26_f | append: '.css' -%}<link rel="preload" as="style" href="{{ os26_f | asset_url }}">{%- endfor %}
       {%- comment -%} The machine pages' short buy box, highlight cards, popup and buy bar (src/shopify/pdp.css, pdp.js) {%- endcomment -%}
       {{ 'os26-pdp.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'os26-pdp.js' | asset_url }}" defer="defer" onerror="document.documentElement.classList.add('os26-pdp-off')"></script>
     {%- endif %}
     {% render 'os26-seo' %}
     {% render 'os26-data' %}
-    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer" fetchpriority="high"></script>
   {%- when 'header' -%}
     <div id="os26-header">{%- render 'os26-pre-header', home: false -%}</div>
     <a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>

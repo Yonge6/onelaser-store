@@ -19,8 +19,8 @@
   };
 </script>
 <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
-{%- assign os26_popover = 'quantity-popover.css' | asset_url | stylesheet_tag -%}
-{%- assign os26_card = 'component-card.css' | asset_url | stylesheet_tag -%}
+{%- capture os26_popover -%}<link rel="stylesheet" href="{{ 'quantity-popover.css' | asset_url }}" media="print" onload="this.media='all'">{%- endcapture -%}
+{%- capture os26_card -%}<link rel="stylesheet" href="{{ 'component-card.css' | asset_url }}" media="print" onload="this.media='all'">{%- endcapture -%}
 {%- capture os26_drawer -%}{%- render 'cart-drawer' -%}{%- endcapture -%}
 {{ os26_drawer | remove: os26_popover | remove: os26_card }}
 <a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>

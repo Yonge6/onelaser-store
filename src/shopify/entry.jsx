@@ -51,6 +51,7 @@ import { alignOldType } from "./oldtype.js";
 import { teamPages } from "./teampages.js";
 import { isSwapped, translateOldPage } from "./pagetext.js";
 import { keepHeadWords } from "./headwords.js";
+import { whenStyled } from "./styled.js";
 import { langReady, t, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine), "financing" (payment estimate), "book" (the store's own booking
@@ -196,6 +197,8 @@ function start() {
   hoverPlay(); // a video card plays while the mouse is over it (src/hoverPlay.js)
   keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }
-start(); // the page works at once, in English
-refurbPages();
+whenStyled(() => { // at once when the full stylesheet is there (src/shopify/styled.js)
+  start(); // the page works at once, in English
+  refurbPages();
+});
 langReady(); // a visitor who chose another language gets it as soon as its dictionary has arrived

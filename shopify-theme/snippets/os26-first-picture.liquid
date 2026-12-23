@@ -1,0 +1,22 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- if home -%}
+{%- assign os26_now = 'now' | date: '%s' | plus: 0 -%}
+{%- if os26_now < 1798790399 -%}
+<link rel="preload" as="image" href="{{ 'os26-hero-xmas-lineup-phone.webp' | asset_url }}" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ 'os26-hero-xmas-lineup-desktop.webp' | asset_url }}" media="(not (max-width: 860px))" fetchpriority="high">
+{%- else -%}
+<link rel="preload" as="image" href="{{ 'os26-hero-still-xrf-tablet.webp' | asset_url }}" media="((min-width: 600px) and (max-width: 860px))" fetchpriority="high">
+<link rel="preload" as="image" href="{{ 'os26-hero-still-xrf-phone.webp' | asset_url }}" media="(max-width: 860px) and (not ((min-width: 600px) and (max-width: 860px)))" fetchpriority="high">
+<link rel="preload" as="image" href="{{ 'os26-hero-still-xrf.webp' | asset_url }}" media="(not ((min-width: 600px) and (max-width: 860px))) and (not (max-width: 860px))" fetchpriority="high">
+{%- endif -%}
+{%- elsif request.page_type == 'product' and product.type == 'Laser' -%}
+  {%- assign os26_pic = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+  {%- if os26_pic.media_type == 'image' -%}
+    {%- assign os26_widths = '246,493,600,713,823,990,1100,1206,1346,1426,1646,1946' | split: ',' -%}
+    {%- capture os26_set -%}{%- for w in os26_widths -%}{%- assign n = w | plus: 0 -%}{%- if n <= os26_pic.preview_image.width -%}{%- unless forloop.first -%}, {% endunless -%}{{ os26_pic.preview_image | image_url: width: n }} {{ n }}w{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    <link rel="preload" as="image" imagesrcset="{{ os26_set }}" imagesizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: 0.55 | round }}px, (min-width: 990px) calc(55.0vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw / 1 - 4rem)" fetchpriority="high">
+  {%- endif -%}
+{%- endif -%}

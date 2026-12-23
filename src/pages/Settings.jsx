@@ -186,7 +186,7 @@ export default function Settings() {
             {GROUPS.map(([g, title]) => [g, title, found.filter((n) => GROUP_OF[n] === g)]).filter(([, , list]) => list.length).map(([g, title, list]) => (
               <div key={g} className="lset-group" role="group" aria-label={title()}>
                 <h3>{title()}</h3>
-                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" />{materialName(n)}</button>)}</div>
+                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" loading="lazy" />{materialName(n)}</button>)}</div>
               </div>
             ))}
             {found.length === 0 && <div className="lset-nohit">

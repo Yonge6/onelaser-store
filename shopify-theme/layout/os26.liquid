@@ -93,11 +93,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </script>
     {% comment %} Apps installed on the store may expect the theme's jQuery, as on every other page. {% endcomment %}
     <script src="{{ 'jquery.js' | asset_url }}"></script>
+    {%- if request.page_type == 'index' %}{% render 'os26-first-picture', home: true %}{% endif %}
     {% render 'onelaser-bfcm-gift-cart' %}
     {{ content_for_header }}
 
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
-    {{ 'os26-style.css' | asset_url | stylesheet_tag }}
+    {% render 'os26-css', name: 'os26-style' %}
     {% render 'os26-klaviyo' %}
     {% style %}
       /* Positions of app widgets, as in layout/theme.liquid */
@@ -120,7 +121,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- comment -%} before the page's own script: it listens to the store's "cart-update" (src/shopify/oldtheme.js) {%- endcomment -%}
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer" fetchpriority="high"></script>
   </head>
 
   <body class="os26 tt_{{ template.suffix }}">

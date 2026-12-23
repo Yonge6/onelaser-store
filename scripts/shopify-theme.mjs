@@ -2,10 +2,13 @@
    the page script and stylesheet (vite.shopify.config.mjs) plus the pictures in public/assets, all named "os26-…". */
 import { execFileSync } from "node:child_process";
 import { cpSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { transformSync } from "esbuild";
 import postcss from "postcss";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
+import { firstCss, wordsOf } from "./first-css.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
 import { COMING_SOON } from "../src/data/site.js";
 import { SISTERS } from "../src/data/supplies.js";
@@ -49,20 +52,22 @@ const walk = (dir, prefix = "") => {
   }
 };
 walk("public/assets");
+/* Files written by hand, sent without their comments and spaces: a visitor waits for every byte of them. */
+const slim = (from, to) => writeFileSync(join(out, to), transformSync(readFileSync(from, "utf8"), { loader: from.endsWith(".css") ? "css" : "js", minify: true, target: "es2020", legalComments: "none" }).code);
 /* The old theme's machine pages (snippets/os26-chrome.liquid loads both there only). */
-for (const f of ["pdp.css", "pdp.js"]) cpSync(join("src/shopify", f), join(out, `os26-${f}`));
+for (const f of ["pdp.css", "pdp.js"]) slim(join("src/shopify", f), `os26-${f}`);
 /* The 360° view of a machine's picture area (snippets/os26-spin.liquid) and each machine's turning pictures. */
-for (const f of ["spin.css", "spin.js"]) cpSync(join("src/shopify", f), join(out, `os26-${f}`));
+for (const f of ["spin.css", "spin.js"]) slim(join("src/shopify", f), `os26-${f}`);
 for (const set of readdirSync("src/shopify/spin")) for (const f of readdirSync(join("src/shopify/spin", set))) cpSync(join("src/shopify/spin", set, f), join(out, `os26-spin-${set}-${f}`));
 /* Policies and terms (snippets/ol-shipping-policy.liquid), and the Help Center under the name the team's kb- sections load. */
-cpSync("src/shopify/doc.css", join(out, "os26-doc.css"));
-cpSync("src/shopify/kb.css", join(out, "kb-help-center.css"));
+slim("src/shopify/doc.css", "os26-doc.css");
+slim("src/shopify/kb.css", "kb-help-center.css");
 /* The team's own pages: support hub, demo hosts, trade-up, education… (snippets/os26-chrome.liquid lists them). */
-cpSync("src/shopify/pages.css", join(out, "os26-pages.css"));
+slim("src/shopify/pages.css", "os26-pages.css");
 /* The store's cart page (/cart). */
-cpSync("src/shopify/cart.css", join(out, "os26-cart.css"));
+slim("src/shopify/cart.css", "os26-cart.css");
 /* The store's cart drawer on the redesign's own pages (snippets/os26-cart-drawer.liquid). */
-cpSync("src/shopify/cart-drawer.css", join(out, "os26-cart-drawer.css"));
+slim("src/shopify/cart-drawer.css", "os26-cart-drawer.css");
 /* Languages other than English: one file each, fetched when a visitor picks that language (src/shopify/lang.js). */
 for (const code of ["zh", "ja", "es", "fr", "de"]) {
   const dict = (await import(pathToFileURL(resolve(`src/locales/${code}.js`)).href)).default;
@@ -97,7 +102,9 @@ if (!during.saleOn || after.saleOn) throw new Error("theme build: the campaign e
 /* Static HTML → Liquid: asset markers become asset_url, price placeholders become the price snippet, anything else that
    looks like Liquid is wrapped in raw. */
 const raw = (html) => (/\{\{|\{%/.test(html) ? `{% raw %}${html}{% endraw %}` : html);
-const liquid = (html) => html
+/* React writes a <link rel="preload"> for every picture that is not marked "lazy". In a drawing the picture itself stands a few
+   lines below, so the link only pushes it in front of what the visitor sees first. */
+const liquid = (html) => html.replace(/<link rel="preload" as="image"[^>]*>/g, "")
   .split(/(@@ASSET:[^@]+@@\??|<p class="ih-card-price" data-os26-price="[^"]+" data-os26-kind="[^"]+"><\/p>)/)
   .map((part) => {
     // asset_url already carries "?v=…", so a size added after it ("?width=700") continues with "&"
@@ -120,6 +127,30 @@ const fitNow = `<script>(function(){${fitSrc}\nvar bar=document.querySelector("#
 snip("os26-pre-header", `{%- if home -%}\n${bySale(promoState + liquid(during.headerHome), liquid(after.headerHome))}{%- else -%}\n${bySale(promoState + liquid(during.header), liquid(after.header))}{%- endif -%}\n${fitNow}\n`);
 snip("os26-pre-home-sale", liquid(during.home));
 snip("os26-pre-home-regular", liquid(after.home));
+/* The biggest picture of the first view, asked for in <head>: the page itself, with the apps' code in front, takes a second to get
+   to it on a slow line. The home page's comes from its own drawing; a machine's is the first of its gallery, with the
+   same sizes as snippets/product-thumbnail.liquid (theme-patches), or the browser would fetch two. */
+{
+  const banner = (html) => {
+    const [, box] = /<section class="ih-hero"[^>]*>.*?<picture>(.*?)<\/picture>/s.exec(html) || [];
+    if (!box) throw new Error("theme build: the home page's banner no longer starts with a <picture>; its first picture cannot be asked for ahead (snippets/os26-first-picture.liquid).");
+    const seen = [];
+    return [...box.matchAll(/<source media="([^"]+)" srcSet="([^"]+)"|<img src="([^"]+)"/g)].map(([, media, set, src]) => {
+      const mine = [...(media ? [media.includes(" and ") ? `(${media})` : media] : []), ...seen.map((m) => `(not ${m})`)].join(" and ");
+      if (media) seen.push(media.includes(" and ") ? `(${media})` : media);
+      return `<link rel="preload" as="image" href="${set || src}"${mine ? ` media="${mine}"` : ""} fetchpriority="high">`;
+    }).join("\n");
+  };
+  snip("os26-first-picture", `{%- if home -%}\n${bySale(banner(liquid(during.home)), banner(liquid(after.home)))}{%- elsif request.page_type == 'product' and product.type == 'Laser' -%}
+  {%- assign os26_pic = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+  {%- if os26_pic.media_type == 'image' -%}
+    {%- assign os26_widths = '246,493,600,713,823,990,1100,1206,1346,1426,1646,1946' | split: ',' -%}
+    {%- capture os26_set -%}{%- for w in os26_widths -%}{%- assign n = w | plus: 0 -%}{%- if n <= os26_pic.preview_image.width -%}{%- unless forloop.first -%}, {% endunless -%}{{ os26_pic.preview_image | image_url: width: n }} {{ n }}w{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    <link rel="preload" as="image" imagesrcset="{{ os26_set }}" imagesizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | times: 0.55 | round }}px, (min-width: 990px) calc(55.0vw - 10rem), (min-width: 750px) calc((100vw - 11.5rem) / 2), calc(100vw / 1 - 4rem)" fetchpriority="high">
+  {%- endif -%}
+{%- endif -%}
+`);
+}
 snip("os26-pre-home", bySale("{% render 'os26-pre-home-sale' %}", "{% render 'os26-pre-home-regular' %}"));
 if (during.footer !== after.footer) throw new Error("theme build: the footer differs during and after the campaign; write both drawings (bySale) for os26-pre-footer.");
 snip("os26-pre-footer", liquid(during.footer));
@@ -242,3 +273,24 @@ if (lost.length) throw new Error(`theme build: the Support menu no longer has th
 const stale = [during.home, after.home, during.headerHome, during.header, after.header, during.footer].join("").match(/\$\d[\d,.]*/g) || [];
 console.log(`pages drawn ahead of time; dollar figures left in the static drawing (must be campaign or policy copy, never a product price): ${[...new Set(stale)].join(" ") || "none"}`);
 
+/* The rules each page needs at first sight, cut from the full stylesheets (scripts/first-css.mjs, snippets/os26-css.liquid).
+   Last, because it reads the finished pages. The home page has a cut of its own: it is the page most visits start on.
+   The limits keep a page's first part small: over them, look for what was added to the page's first view. */
+{
+  const own = (dir) => readdirSync(`shopify-theme/${dir}`).filter((f) => /^os26-.*\.liquid$/.test(f)).map((f) => `shopify-theme/${dir}/${f}`);
+  const frame = ["os26-pre-header", "os26-pre-footer"].map((f) => `shopify-theme/snippets/${f}.liquid`);
+  const home = /os26-(pre-)?home/;
+  const rest = [...own("snippets"), ...own("sections"), "shopify-theme/layout/os26.liquid", "theme-patches/cart-drawer.liquid"];
+  const full = (f) => readFileSync(join(out, f), "utf8");
+  for (const [name, from, files, most] of [
+    ["os26-style-home-first.css", "os26-style.css", [...frame, ...rest.filter((f) => home.test(f) || /layout|cart-drawer|card-price/.test(f))], 20],
+    ["os26-style-first.css", "os26-style.css", rest.filter((f) => !home.test(f)), 32],
+    ["os26-chrome-first.css", "os26-chrome.css", [...frame, "shopify-theme/snippets/os26-chrome.liquid"], 10],
+  ]) {
+    const css = firstCss(full(from), wordsOf(files));
+    const kb = gzipSync(css).length / 1024;
+    if (kb > most) throw new Error(`theme build: ${name} is ${kb.toFixed(1)} KB packed, at most ${most} KB: every page waits for it before it shows anything. Find what grew in the files it is cut for (scripts/shopify-theme.mjs, end).`);
+    writeFileSync(join(out, name), css);
+    console.log(`${name}: ${kb.toFixed(1)} KB packed`);
+  }
+}

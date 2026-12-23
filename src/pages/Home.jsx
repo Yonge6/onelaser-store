@@ -82,6 +82,15 @@ function Hero() {
     return () => io.disconnect();
   }, []);
   const next = () => setI((n) => (n + 1) % heroSlides.length);
+  /* The other slides' pictures wait until the page has loaded: at the start they only took the line away from the picture on show. */
+  const [rest, setRest] = useState(false);
+  useEffect(() => {
+    const go = () => setRest(true);
+    if (document.readyState === "complete") { go(); return undefined; }
+    window.addEventListener("load", go, { once: true });
+    const late = setTimeout(go, 6000); // an app that never finishes loading must not hold them back
+    return () => { window.removeEventListener("load", go); clearTimeout(late); };
+  }, []);
   // the showing slide's clip: its real length and whether it is moving right now (drives the progress bar)
   const [clip, setClip] = useState({ i: -1, len: 0, moving: false });
   const withClip = !!heroSlides[i].video && !NO_MOTION;
@@ -111,13 +120,13 @@ function Hero() {
       {heroSlides.map((s, n) => (
         <article key={s.title} className={`ih-slide${n === i ? " on" : ""}${s.cls ? ` ${s.cls}` : ""}`} aria-hidden={n !== i}>
           <>
-              {s.imagePhone ? (
+              {n === 0 || n === i || rest ? (s.imagePhone ? (
                 <picture>
                   {s.imageTablet && <source media={TABLET} srcSet={pic(s.imageTablet)} />}
                   <source media="(max-width: 860px)" srcSet={pic(s.imagePhone)} />
-                  <img src={pic(s.image)} alt="" className={BAND.test(s.image) ? "ih-band" : undefined} />
+                  <img src={pic(s.image)} alt="" className={BAND.test(s.image) ? "ih-band" : undefined} fetchPriority={n === 0 ? "high" : undefined} />
                 </picture>
-              ) : <img src={pic(s.image)} alt="" />}
+              ) : <img src={pic(s.image)} alt="" fetchPriority={n === 0 ? "high" : undefined} />) : null}
               {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} posterMid={s.imageTablet && pic(s.imageTablet)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">

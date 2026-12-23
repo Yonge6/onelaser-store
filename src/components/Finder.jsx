@@ -39,7 +39,7 @@ export function MachineMorph() {
     <div className="fx-morph" aria-hidden="true" style={{ "--dur": `${DUR}s`, "--step": `${DUR / SHAPES.length}s` }}>
       <div className="fx-art">
         {SHAPES.map((x, n) => (
-          <img key={x.art} src={asset(`finder-scene-${x.art}.jpg`)} alt="" width="720" height="540" decoding="async" className="fv" style={{ animationDelay: `${(n * DUR) / SHAPES.length}s` }} />
+          <img key={x.art} src={asset(`finder-scene-${x.art}.jpg`)} alt="" width="720" height="540" loading="lazy" decoding="async" className="fv" style={{ animationDelay: `${(n * DUR) / SHAPES.length}s` }} />
         ))}
         <span className="fx-beam" />
       </div>
