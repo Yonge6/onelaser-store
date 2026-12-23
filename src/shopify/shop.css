@@ -72,7 +72,7 @@ html.os26-chat-showing .ai-pill, html.os26-chat-showing .to-top { visibility: hi
 html.os26-chat-in-assistant .to-top { right: 24px; bottom: 120px; width: 56px; height: 56px; }
 @media (max-width: 860px) {
   html.os26-chat-in-assistant .ai-pill { right: 3px; bottom: 12px; }
-  html.os26-chat-in-assistant .to-top { right: 0; bottom: 74px; }
+  html.os26-chat-in-assistant .to-top { right: 3px; bottom: 74px; width: 50px; height: 50px; }
 }
 /* A product's bottom bar (price and "Add to Cart") is showing: the column stands above it, never on its button. */
 html.os26:has(.ip-bar) .ai-pill { bottom: 96px; }
