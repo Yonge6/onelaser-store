@@ -83,3 +83,4 @@ XRF、XRF Gen2、VertiGo、一代 Hydra 9 和 16、Cobra 8 / 10 / 14。XT 按用
 - 橙色是加入购物车和预订，红色是立即购买和预约时间。
 - $0 的商品不显示分期和付款方式。
 - 由 scripts/check-buy-pages.mjs 守着；要改一个值，几处一起改。
+- 核心卖点下的影片模块（XRF Gen2、VertiGo）：用团队给的整段影片，电脑和手机各一份压缩版，静音自动播，带全屏和声音按钮；四段文字跟着画面亮，点一下跳到那一段。换片子要同时改 `scripts/pdp-plans.py` 的 `film` 和 `scripts/check-pdp.mjs` 的 `FILMS`。

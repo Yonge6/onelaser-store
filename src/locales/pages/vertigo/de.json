@@ -763,5 +763,18 @@
  "In your cart now:": "Jetzt im Warenkorb:",
  "Not added yet:": "Noch nicht hinzugefügt:",
  "this machine": "diese Maschine",
- "We couldn't confirm, please check your cart:": "Nicht bestätigt, bitte prüfe deinen Warenkorb:"
+ "We couldn't confirm, please check your cart:": "Nicht bestätigt, bitte prüfe deinen Warenkorb:",
+ "Full screen": "Vollbild",
+ "Turn on sound": "Ton einschalten",
+ "Turn off sound": "Ton ausschalten",
+ "From beam to tumbler.": "Vom Strahl zum Becher.",
+ "Inside VertiGo, from the laser tube to a finished tumbler.": "Im Inneren von VertiGo, von der Laserröhre bis zum fertigen Becher.",
+ "RF metal tube": "RF-Metallröhre",
+ "Cooled by air. No water, no chiller.": "Luftgekühlt. Kein Wasser, kein Kühler.",
+ "Beam path": "Strahlengang",
+ "Off the mirrors, up the column, to your tumbler.": "Über die Spiegel, die Säule hinauf, bis zum Becher.",
+ "Laser head": "Laserkopf",
+ "Autofocus built in. The lens slides out to clean.": "Autofokus eingebaut. Die Linse lässt sich zum Reinigen herausziehen.",
+ "Engraving": "Gravur",
+ "The tumbler turns upright. Up to {0} DPI.": "Der Becher dreht sich stehend. Bis zu {0} DPI."
 }

@@ -349,6 +349,10 @@ VERTIGO = dict(
     flow=["main", "sticky_tab_nav_BfN6Xk", "one_grid_video_images_6dgjaC", "one_grid_video_images_VMXcfX", "os26_highlights", "os26_more", "slide_introduction_imgs_mig8DG", "slide_introduction_imgs_os26s",
           "product_specs_accordion_qmjcgg", "one_combination_blocks_JLgdhA", "product_feature_faq_EewpQy"],
     trust=("one_combination_blocks_JLgdhA", "vertigo"), specs="product_specs_accordion_qmjcgg", nav=NAV,
+    # the team's own film (Drive, "VertiGo-V8-1080p60"; the user 12-23: "也像 XRF Gen2 一样做一个一样的模块"), told as on the XRF Gen2
+    film=dict(film=CLIP + "c/o/v/7c3c95f82708476e9de85ca1c85ce6e6.mp4", film_small=CLIP + "c/o/v/bad20ab10b884fe5a727e327eab01df0.mp4", film_still="os26-vertigo-beam.webp", film_sound=True, film_title="From beam to tumbler.",
+              film_text="Inside VertiGo, from the laser tube to a finished tumbler.",
+              film_parts="RF metal tube | Cooled by air. No water, no chiller. | 5.8-11.6\nBeam path | Off the mirrors, up the column, to your tumbler. | 11.6-19\nLaser head | Autofocus built in. The lens slides out to clean. | 19-24.2\nEngraving | The tumbler turns upright. Up to 1,000 DPI. | 24.2-33.9"),
     spec_rows={"Limited warranty": ("Limited warranty", None)},
     # the block came from the Hydra page with Hydra's words and icons (a tumbler, a wine glass, a mug, a tree)
     reword={"one_material_showcase_tabs_9DHTic": dict(settings={"description": ("4467b73e4cc2", "Single gifts, repeat batches, fine engraved detail.")}, icons={

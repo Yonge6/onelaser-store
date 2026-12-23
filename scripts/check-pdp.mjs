@@ -16,6 +16,11 @@ const BANNER_WORDS = {
   "OneLaser_Hydra_Gen2_listing.jpg": ["the endgame of industrial co2 lasers", "built for nonstop, repeatable output"],
 };
 // every machine page follows the Hydra Gen2 one (the user, 12-21; docs/machine-page-sample.md)
+// the team's films under the core tiles: name in Drive, the shop's file, its copy for phones, seconds
+const FILMS = {
+  xrf2: ["OneLaser-XRF-Gen2-V13-4K60", "244598b863e5457799cc41686fa93257", "31963263307c4f8e97fc1b02d4f86ee7", 38.1],
+  vertigo: ["VertiGo-V8-1080p60", "7c3c95f82708476e9de85ca1c85ce6e6", "bad20ab10b884fe5a727e327eab01df0", 38.1],
+};
 const FAMILY = (name) => (/hydra-\d+-gen2/.test(name) ? "hydra2" : /hydra-(9|16)-new/.test(name) ? "hydra1" : /xrf-model/.test(name) ? "xrf" : /demo-host/.test(name) ? "xrf2" : /xt-model/.test(name) ? "xt" : /vertigo/.test(name) ? "vertigo" : /cobra/.test(name) ? "cobra" : "");
 // what must not be said about a machine, and why
 const NEVER = {
@@ -227,12 +232,13 @@ for (const name of names) {
   if (hl.settings.film) {
     if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(hl.settings.film)) say("the film under the core tiles is not the shop's own file");
     if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").length === 3 && l.split("|").every((x) => x.trim()) && /^\d+(\.\d+)?-\d+(\.\d+)?$/.test(l.split("|")[2].trim()))) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts: one a line, name | what it does | its seconds in the film, as 5.8-10.1)");
-  } else if (family === "xrf2") say("the team's film of the machine is gone from the feature section (the user, 12-22)");
-  if (family === "xrf2" && hl.settings.film) {
-    if (!/244598b863e5457799cc41686fa93257/.test(hl.settings.film) || !/31963263307c4f8e97fc1b02d4f86ee7/.test(hl.settings.film_small)) say("the film under the core tiles is not the one the user gave (Drive, OneLaser-XRF-Gen2-V13-4K60), or its smaller copy for phones is missing");
+  } else if (FILMS[family]) say("the team's film of the machine is gone from the feature section (the user, 12-22 and 12-23)");
+  if (FILMS[family] && hl.settings.film) {
+    const [name, big, small, length] = FILMS[family];
+    if (!hl.settings.film.includes(big) || !(hl.settings.film_small || "").includes(small)) say(`the film under the core tiles is not the one the user gave (Drive, ${name}), or its smaller copy for phones is missing`);
     if (hl.settings.film_sound !== true) say("the film has sound, but its sound button is off (film_sound; the user, 12-23)");
     const spans = (hl.settings.film_parts || "").split("\n").map((l) => (l.split("|")[2] || "").trim().split("-").map(Number));
-    if (!spans.every(([a, b], i) => a < b && b <= 38.1 && (!i || a >= spans[i - 1][1]))) say("the parts of the film do not follow each other within its 38 seconds");
+    if (!spans.every(([a, b], i) => a < b && b <= length && (!i || a >= spans[i - 1][1]))) say(`the parts of the film do not follow each other within its ${Math.floor(length)} seconds`);
   }
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);

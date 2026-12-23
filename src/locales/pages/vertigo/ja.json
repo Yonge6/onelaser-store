@@ -763,5 +763,18 @@
  "In your cart now:": "カートに入った商品：",
  "Not added yet:": "まだ入っていない商品：",
  "this machine": "このマシン",
- "We couldn't confirm, please check your cart:": "追加を確認できませんでした。カートをご確認ください："
+ "We couldn't confirm, please check your cart:": "追加を確認できませんでした。カートをご確認ください：",
+ "Full screen": "全画面で見る",
+ "Turn on sound": "音声をオンにする",
+ "Turn off sound": "音声をオフにする",
+ "From beam to tumbler.": "光から、タンブラーへ。",
+ "Inside VertiGo, from the laser tube to a finished tumbler.": "VertiGo の内部を、レーザー管からタンブラーの完成まで。",
+ "RF metal tube": "RF 金属管",
+ "Cooled by air. No water, no chiller.": "空冷式。水もチラーも不要です。",
+ "Beam path": "ビームの経路",
+ "Off the mirrors, up the column, to your tumbler.": "ミラーで反射し、支柱を上ってタンブラーへ。",
+ "Laser head": "レーザーヘッド",
+ "Autofocus built in. The lens slides out to clean.": "オートフォーカス内蔵。レンズは引き出して掃除できます。",
+ "Engraving": "彫刻",
+ "The tumbler turns upright. Up to {0} DPI.": "タンブラーは立てたまま回転。最大{0} DPI。"
 }

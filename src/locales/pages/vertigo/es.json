@@ -763,5 +763,18 @@
  "In your cart now:": "Ya en tu carrito:",
  "Not added yet:": "Aún sin añadir:",
  "this machine": "esta máquina",
- "We couldn't confirm, please check your cart:": "No pudimos confirmarlo, revisa tu carrito:"
+ "We couldn't confirm, please check your cart:": "No pudimos confirmarlo, revisa tu carrito:",
+ "Full screen": "Pantalla completa",
+ "Turn on sound": "Activar sonido",
+ "Turn off sound": "Desactivar sonido",
+ "From beam to tumbler.": "Del haz al vaso térmico.",
+ "Inside VertiGo, from the laser tube to a finished tumbler.": "El interior de VertiGo, del tubo láser al vaso térmico terminado.",
+ "RF metal tube": "Tubo metálico RF",
+ "Cooled by air. No water, no chiller.": "Se enfría con aire. Sin agua ni enfriador.",
+ "Beam path": "Recorrido del haz",
+ "Off the mirrors, up the column, to your tumbler.": "Pasa por los espejos, sube por la columna y llega al vaso.",
+ "Laser head": "Cabezal láser",
+ "Autofocus built in. The lens slides out to clean.": "Autoenfoque integrado. La lente se saca para limpiarla.",
+ "Engraving": "Grabado",
+ "The tumbler turns upright. Up to {0} DPI.": "El vaso gira de pie. Hasta {0} DPI."
 }

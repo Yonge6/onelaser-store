@@ -490,7 +490,14 @@
       "settings": {
         "heading": "Why drinkware shops pick VertiGo.",
         "text": "Five things that matter when most of your orders are round.",
-        "popup_only": ""
+        "popup_only": "",
+        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/7c3c95f82708476e9de85ca1c85ce6e6.mp4",
+        "film_small": "https://www.1laser.com/cdn/shop/videos/c/o/v/bad20ab10b884fe5a727e327eab01df0.mp4",
+        "film_still": "os26-vertigo-beam.webp",
+        "film_sound": true,
+        "film_title": "From beam to tumbler.",
+        "film_text": "Inside VertiGo, from the laser tube to a finished tumbler.",
+        "film_parts": "RF metal tube | Cooled by air. No water, no chiller. | 5.8-11.6\nBeam path | Off the mirrors, up the column, to your tumbler. | 11.6-19\nLaser head | Autofocus built in. The lens slides out to clean. | 19-24.2\nEngraving | The tumbler turns upright. Up to 1,000 DPI. | 24.2-33.9"
       }
     },
     "os26_more": {

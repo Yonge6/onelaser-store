@@ -763,5 +763,18 @@
  "In your cart now:": "Déjà dans votre panier :",
  "Not added yet:": "Pas encore ajouté :",
  "this machine": "cette machine",
- "We couldn't confirm, please check your cart:": "Ajout non confirmé, vérifiez votre panier :"
+ "We couldn't confirm, please check your cart:": "Ajout non confirmé, vérifiez votre panier :",
+ "Full screen": "Plein écran",
+ "Turn on sound": "Activer le son",
+ "Turn off sound": "Couper le son",
+ "From beam to tumbler.": "Du faisceau au gobelet.",
+ "Inside VertiGo, from the laser tube to a finished tumbler.": "À l’intérieur de VertiGo, du tube laser au gobelet fini.",
+ "RF metal tube": "Tube métallique RF",
+ "Cooled by air. No water, no chiller.": "Refroidi à l'air. Ni eau ni refroidisseur.",
+ "Beam path": "Trajet du faisceau",
+ "Off the mirrors, up the column, to your tumbler.": "Par les miroirs, puis le long de la colonne, jusqu’au gobelet.",
+ "Laser head": "Tête laser",
+ "Autofocus built in. The lens slides out to clean.": "Autofocus intégré. La lentille coulisse pour le nettoyage.",
+ "Engraving": "Gravure",
+ "The tumbler turns upright. Up to {0} DPI.": "Le gobelet tourne debout. Jusqu’à {0} DPI."
 }

@@ -763,5 +763,18 @@
  "In your cart now:": "已在购物车：",
  "Not added yet:": "还没加入：",
  "this machine": "这台机器",
- "We couldn't confirm, please check your cart:": "不确定是否已加入，请查看购物车："
+ "We couldn't confirm, please check your cart:": "不确定是否已加入，请查看购物车：",
+ "Full screen": "全屏播放",
+ "Turn on sound": "打开声音",
+ "Turn off sound": "关闭声音",
+ "From beam to tumbler.": "从一束光，到一只保温杯。",
+ "Inside VertiGo, from the laser tube to a finished tumbler.": "走进 VertiGo 内部，看激光从 RF 金属管出发，刻好一只保温杯。",
+ "RF metal tube": "RF 金属管",
+ "Cooled by air. No water, no chiller.": "风冷，不用水，也不用冷水机。",
+ "Beam path": "光路",
+ "Off the mirrors, up the column, to your tumbler.": "经过反射镜，沿立柱向上，直达杯身。",
+ "Laser head": "激光头",
+ "Autofocus built in. The lens slides out to clean.": "自带自动对焦，镜片抽出来就能清洁。",
+ "Engraving": "雕刻",
+ "The tumbler turns upright. Up to {0} DPI.": "杯子立着转，最高 {0} DPI。"
 }
