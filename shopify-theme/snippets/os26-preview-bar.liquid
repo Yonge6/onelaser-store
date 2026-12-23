@@ -1,0 +1,12 @@
+{% doc %}
+  Only in a theme that is not live: Shopify lays its own black bar ("Draft", 68px) over the bottom of the page, exactly over "Check out" in
+  the side cart and on the cart page and over the buy bars, so on a phone a tap there did nothing (the user, 12-23: "手机上的结账 有 bug").
+  Our bars stand above it. Buyers never get that bar, nor these lines. Rendered by layout/os26.liquid and snippets/os26-chrome.liquid.
+  Kept by scripts/check-popups.mjs.
+{% enddoc %}
+{%- if theme.role != 'main' -%}
+<style>
+  html:has(#PBarNextFrameWrapper) :is(.os26-bar,.os26-paybar,.ip-bar,.cs-bar,.sticky-bar,.ic-bar,.ik-bar){bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+  html:has(#PBarNextFrameWrapper) cart-drawer #CartDrawer .drawer__inner{height:calc(100% - 68px - env(safe-area-inset-bottom,0px))!important}
+</style>
+{%- endif -%}
