@@ -1,7 +1,7 @@
 /* The booking calendar comes in the end, also when the booking app's server refuses, loses or delays an answer (src/shopify/booking.js;
    the user, 12-23: on the phone it did not load). Run by npm run theme. */
 import { readFileSync } from "node:fs";
-import { hasDays, keepAsking } from "../src/shopify/booking.js";
+import { hasDays, isLive, keepAsking } from "../src/shopify/booking.js";
 
 const bad = []; const need = (ok, say) => { if (!ok) bad.push(say); };
 /* a page with a clock of its own; here = the calendar with its days has come */
@@ -71,18 +71,20 @@ const page = (o = {}) => {
   m.w.appointments = [{ product_uuid: "gid://shopify/Product/2", duration_uuid: "gid://shopify/ProductVariant/22" }]; await m.answered(days(22), 403); m.run(4);
   need(m.net().days[CALL] === true && m.net().days[PAID] === false && m.asks.length === 1, "booking.js: the training's refused month is no fault of the free call's calendar on the same page.");
   await m.answered(days(11), 403); need(m.net().days[CALL] === false, "booking.js: a product's later months are known as its own, also when the app's list holds the other product by then."); m.run(4); need(m.asks.length === 2, "booking.js: its own refused month is asked for again.");
+  need(isLive(CALL, m.net()) && !isLive(PAID, m.net()) && isLive(PAID, { live: "" }), "booking.js: the app serves one product per page, the one it asked for last (isLive).");
   const b = page({ redo: true }); b.here = true; b.run(1); b.here = false; b.run(30); need(b.asks.length >= 2 && b.asks.at(-1)[1], "booking.js: a button that was there and fails later is made anew (redo).");
   const o = page({ tries: 4 }); for (let i = 0; i < 40; i++) { o.on.online?.(); o.run(5); } need(o.asks.length <= 5 && o.keep.given(), "booking.js: a line that comes and goes does not make the calendar out of sight ask without end.");
 }
 const read = (f) => readFileSync(f, "utf8"), consult = read("src/pages/Consult.jsx"), css = read("src/shopify/shop.css");
+const supply = read("src/pages/Supply.jsx");
 for (const f of ["src/pages/Consult.jsx", "src/shopify/entry.jsx", "src/pages/Supply.jsx"]) need(/keepAsking\(\{[^\n]*here:/.test(read(f)), `${f}: a calendar or button of the booking app needs keepAsking() (src/shopify/booking.js), or one lost answer leaves it empty for good.`);
 need(/hasDays\(el, stood\)/.test(consult) && /<CalendarGhost \/>/.test(consult) && /keeper\.current\?\.again\(\)/.test(consult), "src/pages/Consult.jsx: until the days are there the card shows the calendar's gray shape, and \"Try again\" when it takes too long.");
 need(/<div class="cs-ghost"[^\n]*\n\s*<div class="cs-appt" data-os26-keep="booking">/.test(read("shopify-theme/sections/os26-consult.liquid")), "sections/os26-consult.liquid: the gray shape stands right ahead of the calendar's place.");
 need(/\.cs-ghost::after \{[^}]*os26-wait-light/.test(css), "src/shopify/shop.css: the gray calendar needs its moving light.");
-const supply = read("src/pages/Supply.jsx");
+need(/pre = isLive\(CALL\) \? kept : null/.test(consult) && /if \(isLive\(handle\) \|\| !e\.target\.closest\?\.\("#appointo-btn"\)\) return;/.test(supply), "Consult.jsx / Supply.jsx: the app serves one product per page: a calendar or button left from the other one is made anew before it is used, or the free call shows the training's days.");
 need(/os26Stood/.test(consult) && /stood: before/.test(consult), "src/pages/Consult.jsx: a popup opened again hands on that its calendar stood (stood: before), or what was typed is cleared.");
 need(/usable = \(\) => \{ const b = el\.querySelector\("#appointo-btn"\) \|\| document\.getElementById\("appointo-btn"\)/.test(supply), "src/pages/Supply.jsx: a button the app makes outside our place opens the calendar too, by hand and for \"#book\".");
-need(/who: handle, redo: true, here: \(\) => !!usable\(\) \|\| bookingOpen\(\)/.test(supply), "src/pages/Supply.jsx: the button's watch needs redo (made anew when it fails later), but never while its popup is open.");
+need(/who: handle, redo: true, here: \(\) => bookingOpen\(\) \|\| callOpen\(\) \|\| !!usable\(\)/.test(supply), "src/pages/Supply.jsx: the button's watch needs redo (made anew when it fails later), but never while its popup is open.");
 need(/else if \(on && bad\) place\(\)/.test(supply) && /#appointo-modal-content"\) \|\| box\)\.append\(note\)/.test(supply), "src/pages/Supply.jsx: \"Try again\" is put back when the app draws its popup late or anew.");
 need(/setInterval\(openIt, 250\)/.test(supply) && /if \(bookingOpen\(\)\) \{\s*clearInterval\(opening\);\s*window\.history\.replaceState/.test(supply), "src/pages/Supply.jsx: a link to \"#book\" stays wanted until the calendar really stands open; a first press can come to nothing.");
 need(/const paid = watchPopup\(handle\)/.test(supply) && /hasDays\(bookingBox\(\), stood, who\)/.test(supply), "src/pages/Supply.jsx: the paid booking popup needs its own watch (watchPopup): it asks for its days only once it is open.");

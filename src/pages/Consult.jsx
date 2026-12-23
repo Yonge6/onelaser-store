@@ -5,7 +5,7 @@ import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
 import { SHOP, drawBookingCalendar, keepPart, takePart } from "../shopify/shop.js";
-import { askMonth, CALENDAR, framed, hasDays, keepAsking } from "../shopify/booking.js";
+import { askMonth, CALENDAR, CALL, framed, hasDays, isLive, keepAsking } from "../shopify/booking.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
@@ -350,7 +350,8 @@ function StoreBooking() {
     // Appointo replaces this placeholder with its calendar, so it lives in an element React never redraws.
     // A calendar drawn before is moved in as it is, so a time picked and details typed there stay: the one drawn ahead of
     // time on the booking page, or the one of a booking popup that was closed (by a tap outside it, say) and opened again.
-    const pre = takePart("booking");
+    const kept = takePart("booking"), pre = isLive(CALL) ? kept : null; // on the training's page the app may have gone over to the training meanwhile: then a new one
+    if (kept && !pre) kept.os26Keeper?.stop();
     if (pre) el.append(...pre.childNodes);
     else el.innerHTML = CALENDAR;
     const before = !!pre?.dataset.os26Stood || !!pre?.os26Keeper?.stood(); // its days have been there: from then on it is the visitor's

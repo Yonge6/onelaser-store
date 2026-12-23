@@ -21,17 +21,21 @@ const productOf = (url, w, known) => {
   if (v && handle) known[v] = handle; // the list only holds the product drawn last
   return handle;
 };
+/** The app looks after one product per page: the one it asked for last. A calendar or button of another product still standing there is dead:
+    its days and its next step would be the other product's. true: this one may be used, or the app has asked for none yet. */
+export const isLive = (who, net = globalThis.__os26Answers) => !net?.live || net.live === who;
 /** Did the last request for a month of this product's calendar end well? */
 const monthCame = (who, net = globalThis.__os26Answers) => (net?.days[who] ?? net?.days[""]) !== false;
 export function answers(w = window) {
   if (w.__os26Answers) return w.__os26Answers;
-  const net = w.__os26Answers = { days: {}, failed: new Set() }, real = w.fetch;
+  const net = w.__os26Answers = { days: {}, live: "", failed: new Set() }, real = w.fetch;
   if (typeof real !== "function") return net;
   const last = {}, known = {};
   w.fetch = function (...a) {
     const got = real.apply(this, a), url = String(a[0]?.url ?? a[0]);
     if (ASKED.test(url)) {
       const who = productOf(url, w, known), n = url.includes("/calendar_availability") ? (last[who] = (last[who] || 0) + 1) : 0;
+      if (who) net.live = who;
       if (n) net.days[who] = false;
       got.then((r) => r.ok, () => false).then((ok) => {
         if (n && n === last[who]) net.days[who] = ok;

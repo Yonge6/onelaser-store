@@ -11,7 +11,7 @@ import colors from "../data/swatches.json";
 import { Icon, Link, QtyStepper } from "../components/ui.jsx";
 import Lightbox, { two } from "../components/Lightbox.jsx";
 import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
-import { askMonth, hasDays, keepAsking } from "../shopify/booking.js";
+import { askMonth, hasDays, isLive, keepAsking } from "../shopify/booking.js";
 import { previewBar } from "../shopify/preview.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
@@ -322,8 +322,10 @@ const mine = () => { try { const k = localStorage.getItem(MINE); return MACHINE_
    Kept by scripts/check-booking-popup.mjs. */
 const openBooking = (e) => {
   if (e?.target?.closest?.("#appointo-btn")) return; // the app's own button: it opens the calendar itself
-  document.getElementById("appointo-btn")?.click();
+  const b = document.getElementById("appointo-btn");
+  if (b) b.click(); else wish(); // the app has not made it yet: opened as soon as it has
 };
+let wish = () => {}; // set by BookButton while it is on the page
 /* The app's button is a plain <div>: made reachable and usable from the keyboard like a button, and its English label
    (the app writes it again after loading its calendar) shown in the page's language, as the bottom bar's. */
 const labelBooking = (el) => {
@@ -383,17 +385,18 @@ function BookButton({ handle }) {
        as the app has made its button, once */
     /* the app may leave our place alone and make a button of its own elsewhere: that one opens the calendar too (openBooking) */
     const usable = () => { const b = el.querySelector("#appointo-btn") || document.getElementById("appointo-btn"); return b && b.style.opacity !== "0.5" ? b : null; };
-    let tapped = null, at = 0, opening = 0;
+    let tapped = null, at = 0, opening = 0, until = 0;
+    const callOpen = () => [...document.querySelectorAll(".cs-book-shop")].some((x) => x.getClientRects().length); // the free call's popup
     /* wanted until the calendar really stands open: a first press can come to nothing (the app still on its way), then it is pressed again */
     const openIt = () => {
-      if (window.location.hash !== "#book") { clearInterval(opening); return; } // the visitor went on to another part of the page
+      if (window.location.hash !== "#book" && Date.now() > until) { clearInterval(opening); return; } // the visitor went on to another part of the page
       if (bookingOpen()) {
         clearInterval(opening);
         window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
         return;
       }
       const b = usable();
-      if (!b || (b === tapped && Date.now() - at < 5000)) return;
+      if (!b || !isLive(handle) || (b === tapped && Date.now() - at < 5000)) return;
       tapped = b; at = Date.now();
       b.click();
     };
@@ -405,9 +408,19 @@ function BookButton({ handle }) {
     el.addEventListener("keydown", key);
     /* the app's answer was refused or lost: asked again (booking.js), or the button would do nothing. Until its calendar is loaded the app
        keeps its button half faded. */
-    const keep = keepAsking({ who: handle, redo: true, here: () => !!usable() || bookingOpen(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
+    const keep = keepAsking({ who: handle, redo: true, here: () => bookingOpen() || callOpen() || !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
+    /* a press before the button is ready is kept for half a minute. After the free call's popup was open on this page the app serves the call
+       (isLive, booking.js) and our button opens nothing: it is made anew first, only when it is pressed, so what was typed in the call's popup
+       stays as long as it can. */
+    wish = () => { until = Date.now() + 30000; tapped = null; clearInterval(opening); opening = setInterval(openIt, 250); };
+    const take = (e) => {
+      if (isLive(handle) || !e.target.closest?.("#appointo-btn")) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      wish(); keep.again();
+    };
+    document.addEventListener("click", take, true);
     const paid = watchPopup(handle);
-    return () => { keep.stop(); paid(); clearInterval(opening); watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
+    return () => { keep.stop(); paid(); clearInterval(opening); document.removeEventListener("click", take, true); wish = () => {}; watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
   useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
   if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;
