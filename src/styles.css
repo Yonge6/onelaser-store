@@ -3365,7 +3365,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .ic-more h2 { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
 .ic-more ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .ic-more li { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; background: #fff; }
-.ic-more-img { aspect-ratio: 1; display: grid; place-items: center; border-radius: 12px; background: var(--tile); overflow: hidden; }
+.ic-more-img { aspect-ratio: 1; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; border-radius: 12px; background: var(--tile); overflow: hidden; }
 .ic-more-img img { width: 82%; height: 82%; object-fit: contain; transition: transform .4s; }
 .ic-more li:hover .ic-more-img img { transform: scale(1.04); }
 .ic-more h3 { margin-top: 14px; flex: 1; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--title); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -3526,12 +3526,13 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .ai-cards { margin: 10px -16px 0; padding: 0 16px 4px; display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .ai-cards::-webkit-scrollbar { display: none; }
 .ai-card { scroll-snap-align: start; display: flex; flex-direction: column; padding: 10px; border-radius: 14px; background: #fff; color: var(--title); }
-.ai-card-img { height: 100px; display: grid; place-items: center; border-radius: 10px; background: var(--tile); }
+.ai-card-img { height: 100px; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; border-radius: 10px; background: var(--tile); }
 .ai-card-img img { width: 90%; height: 86%; object-fit: contain; }
 .ai-card b { margin-top: 8px; flex: 1; font-size: 14px; line-height: 20px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ai-card p { margin-top: 4px; font-size: 14px; font-weight: 700; } .ai-card p small { font-weight: 400; color: var(--muted); } .ai-card p s { margin-left: 6px; font-size: 12px; font-weight: 400; color: #a1a1aa; }
-.ai-card-btns { margin-top: 8px; display: grid; grid-template-columns: 1fr auto; gap: 6px; }
-.ai-card-btns .ai-add { width: 100%; height: 32px; padding: 0 8px; border-radius: 8px; background: var(--title); color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+/* Side by side while both labels fit; "In den Warenkorb" takes a line of its own (no room for the cart icon in a 148px card). */
+.ai-card-btns { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; } .ai-card-btns > * { flex: 1 0 auto; max-width: 100%; } .ai-card-btns .ai-add svg { display: none; }
+.ai-card-btns .ai-add { width: 100%; min-height: 32px; padding: 0 3px; border-radius: 8px; background: var(--title); color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; line-height: 1.2; }
 .ai-view { height: 32px; display: grid; place-items: center; padding: 0 10px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--line); font-size: 14px; font-weight: 600; }
 .ai-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
 .ai-links a, .ai-links button { padding: 8px 12px; border-radius: 8px; background: #fff; color: var(--title); font-size: 14px; font-weight: 600; }
@@ -3572,7 +3573,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .ai-cats-wrap::after { content: ""; position: absolute; top: 0; right: 0; bottom: 6px; width: 36px; background: linear-gradient(90deg, rgba(20, 20, 22, 0), #141416); pointer-events: none; }
 .ai-cats { margin: 0; padding: 0 28px 6px 0; grid-auto-columns: 104px; gap: 10px; scroll-padding-left: 0; }
 .ai-cats button { gap: 8px; }
-.ai-cats .ai-cat-img { height: 84px; display: grid; place-items: center; border-radius: 14px; background: radial-gradient(120% 90% at 50% 20%, #2e2e34 0%, #1f1f23 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); overflow: hidden; transition: box-shadow .2s, transform .2s; }
+.ai-cats .ai-cat-img { height: 84px; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; border-radius: 14px; background: radial-gradient(120% 90% at 50% 20%, #2e2e34 0%, #1f1f23 70%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); overflow: hidden; transition: box-shadow .2s, transform .2s; }
 .ai-cats button:hover .ai-cat-img { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.7); }
 .ai-cats .ai-cat-img img { width: 86%; height: 78%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
 .ai-cats button:nth-child(5) .ai-cat-img { background: linear-gradient(135deg, #7a1a07, var(--brand)); box-shadow: none; }
@@ -5484,7 +5485,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .kx-help small { grid-column: 2; font-size: 12px; color: var(--muted); }
 .kx-lines { list-style: none; margin: 0; padding: 16px 0; display: grid; gap: 14px; }
 .kx-lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
-.kx-thumb { position: relative; width: 64px; height: 64px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center; }
+.kx-thumb { position: relative; width: 64px; height: 64px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
 .kx-thumb img { width: 84%; height: 84%; object-fit: contain; }
 .kx-thumb em { position: absolute; top: -7px; right: -7px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center; background: rgba(0,0,0,.72); color: #fff; font-style: normal; font-size: 12px; font-weight: 700; }
 .kx-name b { display: block; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--title); }
