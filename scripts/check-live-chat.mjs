@@ -30,7 +30,7 @@ const as = fs.readFileSync(file, "utf8");
 const askFn = (as.match(/const ask = \(q, typed = false\) => \{[\s\S]*?\n  \};/) || [""])[0];
 if (!/q === "Talk to a person" && liveChatOn\(\)\) \{[^}]*openLiveChat\(\)/.test(askFn)) bad.push(`${file}: the "Talk to a person" button must open the live chat directly (top of ask())`);
 const need = [
-  ["the sales reply (person, human, call…)", /has\(s, \["person", "human"[^\n]*\n[^\n]*withChat\(\[/],
+  ["the sales reply (person, human, call…)", /const personReply = \(\) => [^\n]*withChat\(\[[\s\S]*has\(s, \["person", "human"[^\n]*\n[^\n]*personReply\(\)/],
   ["the support reply", /faq\("How does support"\), links: withChat\(/],
   ['the "didn\'t catch that" reply', /Sorry, I didn't catch that[^\n]*links: withChat\(/],
   ["the Knowledge Base support reply", /Our U\.S\. support team can help[^\n]*links: withChat\(/],

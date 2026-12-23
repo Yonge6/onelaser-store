@@ -55,6 +55,16 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   if (/file_img_url|file_url/.test(film)) bad.push("os26-gallery-video.liquid: Shopify's file filters do not know a video's cover (they print the grey no-image picture); write the cdn address");
   if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");
   for (const m of gallery.matchAll(/<div [^>]*?onclick="show(?:Image|Video)Wrapper\(\)"/g)) if (!/role="button" tabindex="0" onkeydown=/.test(m[0])) bad.push("theme-patches/product-media-gallery.liquid: Image, Video and the video's capsule are plain boxes; without role, tabindex and onkeydown the keyboard cannot use them");
+  // with one picture the small pictures go, the row with "360°" and the video stays (gpt-review 12-22, blocked): the real lines, run with one and with several pictures
+  {
+    const { Liquid } = await import("liquidjs"), lines = /\{%- liquid\n    assign os26_thumbs = false[\s\S]*?-%\}/.exec(gallery)?.[0];
+    const row = gallery.slice(gallery.indexOf("{%- if os26_row -%}"), gallery.indexOf("{% if section.settings.cus_text_1"));
+    if (!lines || !/^\{%- if os26_row -%\}\s*\{% if custom_video_tab %\}\s*<div class="product-thumbnail-has-video-wrapper">\s*\{% endif %\}\s*\{%- if os26_thumbs -%\}\s*<slider-component[\s\S]*<\/slider-component>\s*\{%- endif -%\}\s*\{% if custom_video_tab %\}/.test(row)) bad.push("theme-patches/product-media-gallery.liquid: only <slider-component> may depend on the number of pictures (os26_thumbs); the row with the two capsules needs os26_row");
+    else for (const [n, video, thumbs, all] of [[1, true, "false", "true"], [5, true, "true", "true"], [1, false, "false", "false"], [5, false, "true", "true"]]) {
+      const got = (await new Liquid().parseAndRender(`${lines}{{ os26_thumbs }},{{ os26_row }}`, { is_not_limited_to_single_item: true, media_count: n, custom_video_tab: video, section: { settings: { gallery_layout: "thumbnail_slider", mobile_thumbnails: "hide" } } })).trim();
+      if (got !== `${thumbs},${all}`) bad.push(`theme-patches/product-media-gallery.liquid: ${n} picture(s), video ${video}: small pictures and row are ${got}, expected ${thumbs},${all}`);
+    }
+  }
   if (!/max-width: 1199px\) \{\n[^}]*os26-spin-row \{ flex-wrap: wrap; \}/.test(css)) bad.push("spin.css: on tablets the small pictures need a line of their own, or only one shows beside the two capsules");
 }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }

@@ -599,7 +599,9 @@ def follow(data, plan, sample):
     copy in theme-patches/before, and what it says is in the cards or the spec list. Run on its own output it changes nothing."""
     sections, order = data["sections"], data["order"]
     copy = lambda v: json.loads(json.dumps(v))
-    like = lambda kind: copy(next(x for x in sample["sections"].values() if x["type"] == kind))
+    # a copy never brings the sample's own "switched off" along (gpt-review 12-22, blocked)
+    fresh = lambda x: {k: v for k, v in copy(x).items() if k != "disabled"}
+    like = lambda kind: fresh(next(x for x in sample["sections"].values() if x["type"] == kind))
     for key in sections:
         raw = json.dumps(sections[key], ensure_ascii=False)
         for old, new in [DOORS, *FEE]:
@@ -687,6 +689,7 @@ def follow(data, plan, sample):
         nav = sections["product_list_nav_os26"] = like("product-list-nav")
         nav["blocks"] = {"product_%d" % i: {"type": "product", "settings": {"product_item": h, "label": name}} for i, (h, name) in enumerate(plan["series"], 1)}
         nav["block_order"] = list(nav["blocks"])
+        nav["settings"]["show_btn"] = False  # names only, no price button, whatever the sample has
     for key in plan["off"]:
         if key in sections:
             sections[key]["disabled"] = True
@@ -728,7 +731,7 @@ def follow(data, plan, sample):
                 name = kind  # a block of another kind may carry this name: it stays, ours takes the next free one
                 while name in main["blocks"] or name in main["block_order"]:
                     name += "_os26"
-                block = main["blocks"][name] = copy(like_it[0])
+                block = main["blocks"][name] = fresh(like_it[0])
                 if kind == "shipping_cost":
                     block["settings"].update(rate_mode="fixed", rate_usd=plan["delivery"])
                 else:

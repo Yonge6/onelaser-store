@@ -77,6 +77,23 @@ for (const open of [false, true]) {
         if (!JSON.stringify(r.specs || []).includes(row) || (r.cards || []).some((c) => c.handle !== GEN2)) fails.push(`"${q}" (${on?.name || "no product page"}): XRF Gen2's own specs, no other machine: ${a.slice(0, 220)}`);
       }
     }
+    /* gpt-review 12-22, second round (blocked): "+" parts two machines; a version named among several things gets its own price; "this" on a
+       machine's page is that machine; the fact that was asked is in the answer; whoever wants a person gets one. */
+    const T = (r) => [].concat(r.text).map((x) => JSON.stringify(x)).join(" "), row = (r, k) => (r.specs || []).find(([n]) => n === k)?.[1];
+    for (const on of [null, cobra, gen2]) {
+      const at = on?.name || "no product page", say = (q) => ask(q, on)[1];
+      for (const q of ["Can I finance 38W XRF Gen2 + 70W Hydra 9?", "Can I finance the XRF Gen2 plus a 70W Hydra 9?", "Can I finance the XRF Gen2 as well as a 70W Hydra 9?"]) { const x = T(say(q)); if (!x.includes("5,999") || x.includes("7,999")) fails.push(`"${q}" (${at}): 70W belongs to the Hydra: ${x.slice(0, 220)}`); }
+      for (const [q, yes, no] of [["How much is the 70W XRF Gen2 and a Cobra 10?", "7,999", "5,999"], ["How much is a Cobra 10 + the 70W XRF Gen2?", "7,999", "5,999"], ["How much is the XRF Gen2 and a Cobra 10?", "5,999", "7,999"], ["How much is the 70W XRF Gen2, a Cobra 10 and LightBurn?", "7,999", "5,999"]]) {
+        const r = say(q), x = T(r); if (!x.includes(yes) || x.includes(no) || !x.includes(NOT) || !(r.cards || []).some((c) => /Cobra/.test(c.name))) fails.push(`"${q}" (${at}): $${yes}, "${NOT}" and the Cobra's card: ${x.slice(0, 220)}`);
+      }
+      for (const [q, k] of [["What is the weight of XRF Gen2?", "Weight"], ["How much does the XRF Gen2 weigh?", "Weight"], ["What is the laser spot size of the XRF Gen2?", "Laser spot"], ["What is the tube life of the XRF Gen2?", "Tube life"], ["How long does the XRF Gen2 tube last?", "Tube life"], ["Does a Cobra 10 have autofocus?", "Autofocus"], ["Does the Cobra 10 have a camera?", "Camera"], ["How heavy is the Cobra 10?", "Weight"], ["Does the Hydra 9 Gen2 have Wi-Fi?", "Connectivity"]]) { const r = say(q); if (!row(r, k)) fails.push(`"${q}" (${at}): the answer has no "${k}": ${JSON.stringify(r).slice(0, 220)}`); }
+      { const r = say("Does the VertiGo have a camera?"), x = T(r); if (!x.includes("I don't have that detail") || r.cards) fails.push(`"Does the VertiGo have a camera?" (${at}): its page does not say, so the answer says that: ${x.slice(0, 200)}`); }
+      for (const q of ["Contact a representative about a discount on XRF Gen2", "Can I contact a rep about the Cobra 10 price?", "I want to talk to a person about a deal"]) { const r = say(q); if (!/Happy to help/.test(T(r)) || r.cards) fails.push(`"${q}" (${at}): a person, no sale: ${JSON.stringify(r).slice(0, 220)}`); }
+    }
+    for (const q of ["Can I finance this with a rotary?", "Can I pay monthly for this machine and a rotary?", "Can I lease it with LightBurn?", "With a rotary, can I finance this?"]) { const x = T(ask(q)[1]); if (!x.includes(NOT)) fails.push(`"${q}" on XRF Gen2's page: the machine can't be ordered yet: ${x.slice(0, 220)}`); }
+    for (const q of ["Can I finance a rotary?", "Can I finance this rotary?", "How much is a rotary for this machine?", "How much is this rotary?"]) { const x = T(ask(q)[1]); if (x.includes(NOT)) fails.push(`"${q}" on XRF Gen2's page is about the rotary: ${x.slice(0, 220)}`); }
+    for (const [q, yes, no] of [["How much is the 70W with LightBurn?", "7,999", "5,999"], ["How much is the 38W with LightBurn?", "5,999", "7,999"], ["How much is this with LightBurn?", "5,999", "7,999"]]) { const r = ask(q)[1], x = T(r); if (!x.includes(yes) || x.includes(no) || !x.includes(NOT) || !(r.cards || []).some((c) => /LightBurn/i.test(c.name))) fails.push(`"${q}" on XRF Gen2's page: $${yes}, "${NOT}" and LightBurn: ${JSON.stringify(r).slice(0, 220)}`); }
+    { const r = ask("How much is a 70W laser tube?")[1]; if (T(r).includes("7,999")) fails.push(`a 70W laser tube is not the 70W machine: ${T(r).slice(0, 200)}`); }
     for (const q of ["Talk to sales", "Contact sales", "Can I speak with a sales rep?", "Call your sales team"]) for (const on of [gen2, cobra, null]) { const [a] = ask(q, on); if (!/Happy to help/.test(a) || /on sale today|You save/.test(a)) fails.push(`"${q}" (${on?.name || "no product page"}) is for our team: ${a.slice(0, 200)}`); }
     for (const q of ["Is it ideal for wood?", "Please show me what it does"]) for (const on of [cobra, null]) { const [a] = ask(q, on); if (/on sale today|You save|ClickLease|biggest savings/.test(a)) fails.push(`"${q}" (${on?.name || "no product page"}) is no question about a deal or a lease: ${a.slice(0, 200)}`); }
     { const [, r] = ask("How much is the 70W XRF Gen2 with a riser base?"); if (!money2(r).includes("7,999") || !money2(r).includes(NOT) || !(r.cards || []).some((c) => /Riser/.test(c.name))) fails.push(`the 70W with a riser base: its own price, "coming soon" and the base: ${money2(r).slice(0, 200)}`); }
@@ -90,6 +107,23 @@ for (const open of [false, true]) {
     if (/monthly/i.test(quick)) fails.push("answers.js offers monthly payments for XRF Gen2");
     if (!/3 years on mechanical/.test(quick) || /1 year on mechanical/.test(quick)) fails.push(`answers.js gives XRF Gen2 another warranty than its page (3/2/1 years): ${quick.slice(0, 300)}`);
   }
+}
+
+/* Hidden altogether (HIDDEN in src/data/site.js, docs/launch-steps.md): only its own page still knows it, the assistant gives no price and no link (gpt-review 12-22, blocked). */
+{
+  const GEN2 = "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", code = bundled.outputFiles[0].text, off = code.replace(/\bHIDDEN = \[\];/, `HIDDEN = ["${GEN2}"];`);
+  if (off === code) fails.push("src/data/site.js: HIDDEN is gone or not empty; check-soon.mjs tries it out");
+  else {
+    const at = async (path) => { globalThis.location.pathname = path; return import(`data:text/javascript;base64,${Buffer.from(`${off}\n// ${path}`).toString("base64")}`); };
+    const away = await at("/"), cobra = Object.values(away.byHandle).find((p) => /Cobra.*10/.test(p.name));
+    if (away.byHandle[GEN2]) fails.push("src/lib.js: a machine of HIDDEN is still known away from its own page");
+    for (const on of [null, cobra]) for (const q of ["How much is XRF Gen2?", "How much is the XRF 70W?", "Tell me about the XRF Gen2", "Can I finance the XRF Gen2?", "Compare XRF Gen2 and Cobra 10", "How much is the XRF Gen2 and a Cobra 10?", "How much is the XRF Gen2 with a rotary?"]) {
+      const a = JSON.stringify(away.reply(away.normalize(q), on)); if (a.includes(GEN2) || /5,999|7,999/.test(a)) fails.push(`hidden XRF Gen2: "${q}" (${on?.name || "no product page"}) still leads to it: ${a.slice(0, 220)}`);
+    }
+    if (!(await at(`/products/${GEN2}`)).byHandle[GEN2]) fails.push("src/lib.js: a machine of HIDDEN must still be known on its own page");
+    globalThis.location.pathname = "/";
+  }
+  if (!/`HIDDEN`/.test(read("docs/launch-steps.md"))) fails.push("docs/launch-steps.md: hiding XRF Gen2 starts with HIDDEN (src/data/site.js), or the assistant still links to it");
 }
 
 /* Whatever template a link asks for (?view=os26-accessory), the forms that sell are off (gpt-review 12-22: that page still had one, scripts off). */

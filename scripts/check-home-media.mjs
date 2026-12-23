@@ -20,11 +20,11 @@ import { fileURLToPath, pathToFileURL } from "url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "node_modules", ".os26-check", "home-media.mjs"); // inside the project, so "react" resolves
 await build({
-  stdin: { contents: 'export { COMPARE_EXTRA, homeTabs, heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js"; export { SHOP_PROMO } from "./src/shopify/shop.js";', resolveDir: root, loader: "js" },
+  stdin: { contents: 'export { buildQuality, COMPARE_EXTRA, homeTabs, heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms } from "./src/data/site.js"; export { SHOP_PROMO } from "./src/shopify/shop.js";', resolveDir: root, loader: "js" },
   bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", loader: { ".js": "jsx", ".json": "json" },
   external: ["react", "react-dom"], define: { "import.meta.env.BASE_URL": '"/"' },
 });
-const { COMPARE_EXTRA, homeTabs, heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms, SHOP_PROMO } = await import(pathToFileURL(out).href);
+const { buildQuality, COMPARE_EXTRA, homeTabs, heroSlides, cardVideo, homeVideos, ownerVideos, wallMoreFilms, SHOP_PROMO } = await import(pathToFileURL(out).href);
 
 const OWN = /^https:\/\/cdn\.shopify\.com\/videos\/c\/o\/v\/([0-9a-f]{32})\.mp4$/;
 const bad = [];
@@ -47,6 +47,22 @@ for (const [handle, c] of Object.entries(cardVideo)) {
   if (!OWN.test(c.src || "")) bad.push(`card ${handle}: clip is not one of our uploads in Files (${c.src})`);
   // the team asked for the clip to fill the whole card: an upright clip, no band or other layout switch
   for (const k of Object.keys(c)) if (!["src", "start", "end", "rate", "pos"].includes(k)) bad.push(`card ${handle}: "${k}" is not allowed, a card clip fills the whole card (cut it upright, 3:4)`);
+}
+// "Built to last" is about XRF and Hydra, the core machines (the user, 12-22); its subtitle and the owners band's stay on one line on a computer in every language, their labels brand red.
+{
+  const words = JSON.stringify(buildQuality), css = fs.readFileSync("src/styles.css", "utf8"), page = fs.readFileSync("src/pages/Home.jsx", "utf8");
+  if (/Cobra|VertiGo/i.test(words)) bad.push("buildQuality (src/data/site.js): only XRF and Hydra are named in this block");
+  for (const c of ["ibq-sub", "iown-sub"]) {
+    if (new RegExp(`\\.${c} \\{[^}]*max-width`).test(css)) bad.push(`.${c} (src/styles.css): no max-width, it stays on one line on a computer`);
+    const en = new RegExp(`className="${c}">\\{t\\("([^"]+)"\\)`).exec(page)?.[1];
+    if (!en) { bad.push(`.${c}: not found in src/pages/Home.jsx`); continue; }
+    for (const l of ["en", "zh", "ja", "es", "fr", "de"]) {
+      const said = l === "en" ? en : (await import(pathToFileURL(`src/locales/${l}.js`).href)).default?.[en], most = /zh|ja/.test(l) ? 56 : 112;
+      if (!said) bad.push(`.${c}: no ${l} text`); else if (said.length > most) bad.push(`.${c} in ${l} has ${said.length} characters, more than ${most} do not fit on one line: ${said}`);
+    }
+  }
+  if (/\.(?:iown|ibook)[^{},]*\.ist-kicker[^{]*\{[^}]*color/.test(css)) bad.push("src/styles.css: the small labels are brand red everywhere (.ist-kicker), no colour of their own in the dark bands");
+  if (!/\.ibq-h span \{ color: var\(--accent-ink\)/.test(css)) bad.push("src/styles.css: the second line of \"Built to last\" is blue (--accent-ink)");
 }
 // A card's clip shows the very model the card sells; a machine only the store knows (COMPARE_EXTRA) needs its card's front picture and store data too.
 {

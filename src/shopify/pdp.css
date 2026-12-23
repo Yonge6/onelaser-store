@@ -614,6 +614,14 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 #More-features .os26-hl-list::-webkit-scrollbar { display: none; }
 #More-features .os26-hl-list > li { flex: 0 0 calc((100% - 64px) / 4.5); min-width: 220px; scroll-snap-align: start; }
 #More-features .os26-hl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+/* The row runs from the text's left edge out to the edge of the screen, like the videos and the reviews (the user, 12-22:
+   "和视频模块一样 宽屏通栏展示"): the block is as wide as the page, and what stands in it keeps to the 1280px column. */
+@media (min-width: 750px) {
+  #More-features.os26-hl { --side: max(24px, calc((100% - 1280px) / 2)); padding-inline: 0; }
+  #More-features .os26-hl-in { max-width: none; }
+  #More-features :is(.os26-hl-head, .os26-hl-tabs, .os26-hl-list) { padding-inline: var(--side); }
+  #More-features .os26-hl-list { scroll-padding-inline: var(--side); }
+}
 .os26-row-arrows { display: flex; gap: 8px; }
 .os26-row-arrows button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--pdp-line); border-radius: 999px; background: #fff; color: var(--pdp-ink); cursor: pointer; }
 .os26-row-arrows button:disabled { opacity: .35; cursor: default; }

@@ -674,8 +674,8 @@ function BuildQuality() {
     <section className="ih-block ibq">
       <div className="ih-wrap">
         <p className="ist-kicker">{t("Built to last")}</p>
-        <h2 className="ih-h2 ibq-h">{t("Built for the long haul.")}<br /><span>{t("Year one and every year after.")}</span></h2>
-        <p className="ibq-sub">{t("Every OneLaser is built around a long-life laser source, a rigid frame and safety sensors, so it keeps working through your busiest seasons.")}</p>
+        <h2 className="ih-h2 ibq-h">{t("Keep your shop running.")}<br /><span>{t("Even in your busiest season.")}</span></h2>
+        <p className="ibq-sub">{t("Less upkeep, fewer redos and U.S.-based engineers, so your time goes into making and selling.")}</p>
         <div className="ibq-machine"><img src={asset(machine)} alt={t("OneLaser Hydra 16 Gen2")} loading="lazy" /></div>
         <ul className="ibq-points">
           {points.map(([head, text]) => (

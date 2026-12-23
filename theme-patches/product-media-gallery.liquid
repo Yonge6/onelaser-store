@@ -294,14 +294,22 @@
       assign is_not_limited_to_single_item = true
     endif
   -%}
-  {%- if is_not_limited_to_single_item
-    and media_count > 1
-    and section.settings.gallery_layout contains 'thumbnail'
-    or section.settings.mobile_thumbnails == 'show'
+  {%- comment -%} OS26: "360°" and the video stand in this row too, so with one picture only the small pictures are left out, never the row (gpt-review 12-22) {%- endcomment -%}
+  {%- liquid
+    assign os26_thumbs = false
+    if is_not_limited_to_single_item and media_count > 1 and section.settings.gallery_layout contains 'thumbnail' or section.settings.mobile_thumbnails == 'show'
+      assign os26_thumbs = true
+    endif
+    assign os26_row = os26_thumbs
+    if is_not_limited_to_single_item and custom_video_tab and section.settings.gallery_layout contains 'thumbnail'
+      assign os26_row = true
+    endif
   -%}
+  {%- if os26_row -%}
     {% if custom_video_tab %}
       <div class="product-thumbnail-has-video-wrapper">
     {% endif %}
+    {%- if os26_thumbs -%}
     <slider-component
       id="GalleryThumbnails-{{ section.id }}"
       class="thumbnail-slider slider-mobile-gutter quick-add-hidden{% unless section.settings.gallery_layout contains 'thumbnail' %} medium-hide large-up-hide{% endunless %}{% if section.settings.mobile_thumbnails != 'show' %} small-hide{% endif %}{% if media_count <= 3 %} thumbnail-slider--no-slide{% endif %}"
@@ -436,6 +444,7 @@
         </span>
       </button>
     </slider-component>
+    {%- endif -%}
     {% if custom_video_tab %}
       <div class="custom-hidden-desktop custom-hidden-desktop--bottom product-thumbnail-tabs-wrapper">
         <div class="custom-hidden-desktop product-thumbnail-tabs-content">

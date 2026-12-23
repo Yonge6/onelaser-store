@@ -2,7 +2,7 @@ import { sized } from "./picurl.js";
 import { useEffect, useState } from "react";
 import catalog from "./data/catalog.json";
 
-import { COMPARE_EXTRA, saleOn } from "./data/site.js";
+import { COMPARE_EXTRA, HIDDEN, saleOn } from "./data/site.js";
 import { SPECS } from "./data/compare.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
 import { SHOP, cur, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
@@ -15,7 +15,9 @@ const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, comp
 const LEAD = ["Laser source", "Work area", "Max engraving speed", "Acceleration", "Positioning accuracy", "Max resolution"]; // in the order of the catalog's machines
 const lead = (specs) => ({ ...Object.fromEntries(LEAD.filter((k) => k in specs).map((k) => [k, specs[k]])), ...specs });
 export const known = (p) => (COMPARE_EXTRA[p.handle] ? { ...p, ...COMPARE_EXTRA[p.handle], specs: lead(SPECS[p.handle] || {}) } : p);
-export const products = SHOP ? mergeLive(catalog.products).map(known) : saleOn ? catalog.products : catalog.products.map((p) => {
+/* A machine of HIDDEN is known on its own page only: no card, comparison or answer can lead to it from anywhere else. */
+const ownPage = (handle) => typeof window !== "undefined" && window.location.pathname.endsWith(`/products/${handle}`);
+export const products = SHOP ? mergeLive(catalog.products).map(known).filter((p) => !HIDDEN.includes(p.handle) || ownPage(p.handle)) : saleOn ? catalog.products : catalog.products.map((p) => {
   const variants = p.variants.map(regular);
   const prices = variants.map((v) => v.price);
   return { ...p, variants, price: Math.min(...prices), compareAt: null, priceVaries: new Set(prices).size > 1 };

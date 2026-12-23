@@ -5661,10 +5661,9 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 
 /* ===== Home: owners band (Home.jsx, OwnerReel): full-width dark band, tall cards from owners' videos ===== */
 .iown { background: #0b0d11; color: #fff; padding: 72px 0 104px; }
-.iown .ist-kicker { color: #ffb48f; }
 .iown .ih-h2 { color: #fff; }
 .iown-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-.iown-sub { margin-top: 14px; max-width: 620px; font-size: 18px; line-height: 26px; color: rgba(255, 255, 255, 0.72); }
+.iown-sub { margin-top: 14px; text-wrap: balance; font-size: 18px; line-height: 26px; color: rgba(255, 255, 255, 0.72); }
 .iown-arrows button { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .iown-arrows button:hover { background: rgba(255, 255, 255, 0.22); }
 .iown-row { list-style: none; margin: 40px 0 0; gap: 16px; }
@@ -5693,8 +5692,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* ===== Home: built to last (Home.jsx, BuildQuality) ===== */
 .ibq { background: #f5f6f8; padding: 72px 0 112px; text-align: center; }
 .ibq-h { margin: 0 auto; }
-.ibq-h span { color: var(--muted); }
-.ibq-sub { max-width: 680px; margin: 18px auto 0; font-size: 18px; line-height: 26px; color: #5b616b; }
+.ibq-h span { color: var(--accent-ink); } /* blue (the user, 12-22) */
+.ibq-sub { margin: 18px auto 0; text-wrap: balance; /* one line on a computer, in every language (the user, 12-22) */ font-size: 18px; line-height: 26px; color: #5b616b; }
 /* the catalog photo sits on white: multiply blends that white into the section's grey */
 .ibq-machine { margin: 40px auto 0; max-width: 820px; }
 .ibq-machine img { width: 100%; height: auto; mix-blend-mode: multiply; }
@@ -5728,7 +5727,6 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px); background-size: 48px 48px;
   -webkit-mask-image: radial-gradient(70% 85% at 25% 35%, #000, transparent); mask-image: radial-gradient(70% 85% at 25% 35%, #000, transparent); }
 .ibook-copy, .ibook-card { position: relative; z-index: 1; }
-.ibook .ist-kicker { color: #ffb48f; }
 .ibook .ih-h2 { max-width: 560px; color: #fff; font-size: 48px; line-height: 56px; letter-spacing: -0.02em; }
 .ibook-sub { max-width: 540px; margin: 18px 0 0; font-size: 18px; line-height: 26px; color: rgba(255, 255, 255, 0.72); }
 .ibook-facts { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }

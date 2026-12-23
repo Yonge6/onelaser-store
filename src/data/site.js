@@ -350,6 +350,9 @@ export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "mak
    draws the button) and in the redesign's cards; src/shopify/cart.js refuses them. On sale: take the handle out here. */
 export const COMING_SOON = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"];
 export const soon = (handle) => COMING_SOON.includes(handle);
+/* Machines the site does not mention at all: no home card, no comparison, no link or price from the assistant, anywhere but on their own page.
+   Empty: XRF Gen2 is shown, "Coming soon". The other places to take out with it are listed in docs/launch-steps.md. */
+export const HIDDEN = [];
 /* "Compare models" on machine pages (src/components/CompareMachines.jsx): the machines a picker offers, by product line,
    in the menu's order. Only machines the store sells right now are offered (prices and stock come from the store).
    COMPARE_NOT_BESIDE: not offered on another machine's page (the user, 12-22: "购买页的机器对比 不要放 XT"), nor is a
@@ -713,14 +716,14 @@ const SHOP_FILE = (name) => `https://cdn.shopify.com/s/files/1/0747/8748/7778/fi
 export const buildQuality = {
   machine: "front/hydra-16-gen2-front.webp",
   points: [
-    ["RF tubes that outlast glass.", "XRF, Hydra Gen2 and VertiGo use air-cooled RF tubes rated for up to 30,000 hours, with no chiller or water lines."],
-    ["Precision that stays put.", "Cobra's gantry is one piece of extruded aerospace-grade aluminum, and its ball-screw Z axis repeats to ±0.01 mm."],
-    ["Early heat warnings.", "Hydra Gen2 sensors watch lens and rail temperature, warn you early and cut the laser output to help prevent damage."],
-    ["Warranty and U.S. engineers.", "X Series and Hydra get up to 3 years on mechanical parts, and U.S.-based laser engineers answer when you need help."],
+    ["Fewer tube changes.", "The RF laser tube in XRF and Hydra Gen2 is rated for up to 30,000 hours, so you stop for tube changes less often."],
+    ["Fewer redos on repeat orders.", "XRF and Hydra Gen2 return to the same spot within 0.01 mm, so second passes and repeat jobs line up."],
+    ["Catch heat before it costs you.", "Hydra Gen2 watches lens and rail temperature, alerts you early and cuts the laser output to help prevent damage."],
+    ["Help when something breaks.", "XRF and Hydra come with up to 3 years of coverage on mechanical parts, plus U.S.-based laser engineers when you get stuck."],
   ],
   details: [
-    [SHOP_FILE("os26-hydra-gen2-autofocus-real.webp?v=1796800707"), "Autofocus and red dot.", "Hydra Gen2 sets its focus automatically, and a red-dot pointer shows where the laser will fire."],
-    [SHOP_FILE("os26-hydra-gen2-rf-tube-real.webp?v=1796800707"), "Sealed, air-cooled RF tube.", "Hydra Gen2 runs it with no chiller and no water lines to fill, drain or maintain."],
-    [SHOP_FILE("os26-hydra-gen2-lens-real.webp?v=1796800707"), "Lens temperature sensor.", "Hydra Gen2 watches the lens temperature and warns you early."],
+    [SHOP_FILE("os26-hydra-gen2-autofocus-real.webp?v=1796800707"), "No focusing by hand.", "Hydra Gen2 sets the focus for you, and a red dot shows where the laser will fire."],
+    [SHOP_FILE("os26-hydra-gen2-rf-tube-real.webp?v=1796800707"), "No water upkeep on the RF tube.", "Hydra Gen2's RF tube is air-cooled, so it has nothing to fill, drain or flush."],
+    [SHOP_FILE("os26-hydra-gen2-lens-real.webp?v=1796800707"), "Help protect your lens.", "Hydra Gen2 watches the lens temperature and warns you early."],
   ],
 };

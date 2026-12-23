@@ -379,6 +379,9 @@ if (/\.os26-fold\s*\{[^}]*display:\s*none/.test(css) || /classList\.(add|remove)
 // (phone 24px), intros 18px (phone 16px)
 if (!/\.tech-showcase__title, \.spec-header \.spec-title, \.feature-block__title, \.Slide-introduction--heading \.title, \.cmp-title, \.faq-title, \.featured-media-video__title, \.main-title, \.h2\.heading\) \{ font-size: 40px !important; line-height: 48px !important; font-weight: 600/.test(css))
   fails.push("pdp.css: every section title of a machine page (.spec-title only inside .spec-header: the figures in .spec-item share its name and are 24px) takes the new home page's 40px semibold (24px on a phone): keep the shared title rule");
+// the feature cards run to the edge of the screen on every machine page, like the videos and the reviews (the user, 12-22)
+if (!/#More-features\.os26-hl \{ --side: max\(24px, calc\(\(100% - 1280px\) \/ 2\)\); padding-inline: 0; \}/.test(css) || !/#More-features \.os26-hl-in \{ max-width: none; \}/.test(css) || !/#More-features :is\(\.os26-hl-head, \.os26-hl-tabs, \.os26-hl-list\) \{ padding-inline: var\(--side\); \}/.test(css) || !/#More-features \.os26-hl-list \{ scroll-padding-inline: var\(--side\); \}/.test(css))
+  fails.push("pdp.css: the row of feature cards (#More-features) stops at the text column again; it runs to the edge of the screen, its first card under the heading");
 if (!/--pdp-accent: #38bdf8/.test(css) || !/\.os26-hl-claim \{[^}]*color: var\(--pdp-accent\)/.test(css)) fails.push("pdp.css: the core tiles' claim (.os26-hl-claim) must use the secondary blue, --pdp-accent: #38bdf8");
 if (!/:has\(\.os26-bar\) :is\(\.sticky-cart-bar, \.ewck-s-atc-w\) \{ display: none !important/.test(css)) fails.push("pdp.css no longer hides the other two buy bars (.sticky-cart-bar, .ewck-s-atc-w)");
 if (!css.includes(".official-package__monthly")) fails.push("pdp.css no longer hides the monthly price without interest (.official-package__monthly)");

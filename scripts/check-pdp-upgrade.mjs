@@ -74,7 +74,10 @@ try {
   {
     const s = "product.hydra-9-gen2-new202610.json", was = today[s], d = parse(was); rename(d, "delivery_estimate", "delivery_estimate_abc"); today[s] = JSON.stringify(d);
     draft("the sample page's delivery card under another name", G2, oldG2, null, false, true, [s]); asToday("the sample page's delivery card under another name");
-    const own = parse(was); Object.assign(Object.values(own.sections.main.blocks).find((b) => b.type === "delivery_estimate").settings, { enabled: false, mode: "regular", preorder_date: "March 1, 2027", dispatch_hours: 72, transit_min: 9, transit_max: 12 }); today[s] = JSON.stringify(own);
+    const own = parse(was); Object.assign(Object.values(own.sections.main.blocks).find((b) => b.type === "delivery_estimate").settings, { enabled: false, mode: "regular", preorder_date: "March 1, 2027", dispatch_hours: 72, transit_min: 9, transit_max: 12 });
+    for (const b of Object.values(own.sections.main.blocks)) if (KINDS.includes(b.type)) b.disabled = true; // switched off in the sample: still on in the page made from it
+    for (const x of Object.values(own.sections)) if (x.type === "product-list-nav") { x.disabled = true; x.settings.show_btn = true; }
+    today[s] = JSON.stringify(own);
     draft("the sample machine ships in its own way", G2, oldG2, null, false, true, [s]); asToday("the sample machine ships in its own way"); today[s] = was;
   }
   const G1 = "product.xrf-model.json", REL = "related-products", rel = () => JSON.parse(readFileSync("theme-patches/before/xrf-related.section.json", "utf8"));
