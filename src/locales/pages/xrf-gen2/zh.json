@@ -1108,14 +1108,15 @@
  "{0} sheets, {1}″ × {2}″": "{0} 张，{1}″ × {2}″",
  "Our U.S. team replies within one business day.": "我们的美国团队会在一个工作日内回复。",
  "Ship date to be confirmed.": "发货日期待确认。",
- "See what's inside.": "看看里面有什么。",
- "XRF Gen2, taken apart piece by piece.": "把 XRF Gen2 一件一件拆开给你看。",
- "Safety lid": "安全上盖",
- "The laser stops when you open it": "一打开，激光就停",
  "Laser head": "激光头",
- "Autofocus sets the height": "自动对焦，不用手调高度",
- "All-steel axes": "全钢轴",
  "Up to {0} mm/s": "最高 {0} mm/s",
- "A true {0} × {1} in work area": "实打实的 {0} × {1} 英寸加工幅面",
- "Coming soon": "敬请期待"
+ "Coming soon": "敬请期待",
+ "Follow the beam.": "跟着激光走一遍。",
+ "Inside the XRF Gen2, from the laser tube to a finished engraving.": "走进 XRF Gen2 内部，看激光从射频管出发，刻成一件作品。",
+ "No water chiller. Rated up to {0} hours.": "不用水冷机，额定寿命最长 {0} 小时",
+ "Beam path": "光路",
+ "Locked at the factory. No beam to align.": "出厂已锁定，不用自己调光",
+ "Autofocus and a camera, built in.": "自带自动对焦和摄像头",
+ "Engraving": "雕刻",
+ "A {0} mm spot for fine detail.": "{0} mm 光斑，细节清楚"
 }

@@ -1108,14 +1108,15 @@
  "{0} sheets, {1}″ × {2}″": "{0}枚、{1}″ × {2}″",
  "Our U.S. team replies within one business day.": "米国チームが1営業日以内に返信します。",
  "Ship date to be confirmed.": "発送日は未定です。",
- "See what's inside.": "中身をご覧ください。",
- "XRF Gen2, taken apart piece by piece.": "XRF Gen2をひとつずつ分解しました。",
- "Safety lid": "安全カバー",
- "The laser stops when you open it": "開けるとレーザーが止まります",
  "Laser head": "レーザーヘッド",
- "Autofocus sets the height": "高さはオートフォーカスが調整",
- "All-steel axes": "オールスチール軸",
  "Up to {0} mm/s": "最大{0} mm/s",
- "A true {0} × {1} in work area": "実寸{0} × {1}インチの加工エリア",
- "Coming soon": "近日発売"
+ "Coming soon": "近日発売",
+ "Follow the beam.": "レーザーの道筋をたどる。",
+ "Inside the XRF Gen2, from the laser tube to a finished engraving.": "XRF Gen2の内部を、レーザー管から彫刻の完成まで。",
+ "No water chiller. Rated up to {0} hours.": "水冷チラー不要。定格寿命は最大{0}時間。",
+ "Beam path": "光路",
+ "Locked at the factory. No beam to align.": "工場で固定済み。光軸調整は不要。",
+ "Autofocus and a camera, built in.": "オートフォーカスとカメラを内蔵。",
+ "Engraving": "彫刻",
+ "A {0} mm spot for fine detail.": "{0} mmのスポットで細部まで鮮明。"
 }

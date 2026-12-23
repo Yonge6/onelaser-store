@@ -269,6 +269,35 @@
       }, { threshold: 0.5 }).observe(v.closest(".os26-hl-card"));
     }
   }
+  // The film of the machine: it starts at its beginning once it is in view (the other clips start a little before), the part
+  // it shows lights up beside it with a line that fills, and a click on a part jumps there. Readers who asked for less
+  // motion see the still picture until they click a part. Phones get the smaller file.
+  for (const box of document.querySelectorAll(".os26-hl-film")) {
+    const v = box.querySelector("video[data-os26-film]");
+    const rows = [...box.querySelectorAll("[data-os26-span]")].map((el) => { const [from, to] = el.dataset.os26Span.split("-").map(Number); return { el, from, to }; });
+    if (!v) continue;
+    const load = () => { if (!v.src) v.src = (matchMedia("(max-width: 767px)").matches && v.dataset.os26Small) || v.dataset.os26Film; };
+    const play = () => { load(); v.play().then(() => v.classList.add("os26-on"), () => {}); };
+    const mark = () => {
+      for (const { el, from, to } of rows) {
+        const on = v.currentTime >= from && v.currentTime < to;
+        if (on) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+        el.style.setProperty("--done", on ? Math.min(1, (v.currentTime - from) / (to - from)).toFixed(3) : 0);
+      }
+    };
+    v.addEventListener("timeupdate", mark);
+    v.addEventListener("seeked", mark);
+    for (const { el, from } of rows) el.addEventListener("click", () => {
+      load();
+      const go = () => { v.currentTime = from + 0.05; };
+      if (v.readyState) go(); else v.addEventListener("loadedmetadata", go, { once: true });
+      play();
+    });
+    if (!("IntersectionObserver" in window)) continue;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm) new IntersectionObserver(([e], self) => { if (e.isIntersecting) { v.preload = "auto"; load(); self.disconnect(); } }, { rootMargin: "400px 0px" }).observe(v);
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (e.intersectionRatio >= 0.4 && !calm) play(); }, { threshold: [0, 0.4] }).observe(v);
+  }
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
     if (card && openCard(card)) return e.preventDefault();

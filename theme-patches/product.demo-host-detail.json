@@ -525,11 +525,12 @@
         "heading": "Why makers pick XRF Gen2.",
         "text": "Five things you notice from the first job.",
         "popup_only": "",
-        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/d18b3b48ca7e488eb37330087bc2b48a.mp4",
-        "film_still": "os26-xrf-gen2-apart.webp",
-        "film_title": "See what's inside.",
-        "film_text": "XRF Gen2, taken apart piece by piece.",
-        "film_parts": "Safety lid | The laser stops when you open it\nLaser head | Autofocus sets the height\nAll-steel axes | Up to 1,200 mm/s\nHoneycomb table | A true 24 × 12 in work area"
+        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/bcad088c91444528a9ccfe2fc2443117.mp4",
+        "film_small": "https://www.1laser.com/cdn/shop/videos/c/o/v/d78478fee27d448a869ce5112ca1b4a0.mp4",
+        "film_still": "os26-xrf-gen2-beam.webp",
+        "film_title": "Follow the beam.",
+        "film_text": "Inside the XRF Gen2, from the laser tube to a finished engraving.",
+        "film_parts": "RF metal tube | No water chiller. Rated up to 30,000 hours. | 5.8-10.1\nBeam path | Locked at the factory. No beam to align. | 10.1-19.2\nLaser head | Autofocus and a camera, built in. | 19.2-24.2\nEngraving | A 0.07 mm spot for fine detail. | 24.2-34"
       }
     },
     "os26_more": {

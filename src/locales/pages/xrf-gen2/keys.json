@@ -1108,14 +1108,15 @@
  "{0} sheets, {1}″ × {2}″",
  "Our U.S. team replies within one business day.",
  "Ship date to be confirmed.",
- "See what's inside.",
- "XRF Gen2, taken apart piece by piece.",
- "Safety lid",
- "The laser stops when you open it",
  "Laser head",
- "Autofocus sets the height",
- "All-steel axes",
  "Up to {0} mm/s",
- "A true {0} × {1} in work area",
- "Coming soon"
+ "Coming soon",
+ "Follow the beam.",
+ "Inside the XRF Gen2, from the laser tube to a finished engraving.",
+ "No water chiller. Rated up to {0} hours.",
+ "Beam path",
+ "Locked at the factory. No beam to align.",
+ "Autofocus and a camera, built in.",
+ "Engraving",
+ "A {0} mm spot for fine detail."
 ]

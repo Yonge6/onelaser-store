@@ -1108,14 +1108,15 @@
  "{0} sheets, {1}″ × {2}″": "{0} feuilles, {1}″ × {2}″",
  "Our U.S. team replies within one business day.": "Notre équipe aux États-Unis répond sous un jour ouvré.",
  "Ship date to be confirmed.": "Date d'expédition à confirmer.",
- "See what's inside.": "Découvrez l'intérieur.",
- "XRF Gen2, taken apart piece by piece.": "La XRF Gen2, démontée pièce par pièce.",
- "Safety lid": "Capot de sécurité",
- "The laser stops when you open it": "Le laser s'arrête à l'ouverture",
  "Laser head": "Tête laser",
- "Autofocus sets the height": "L'autofocus règle la hauteur",
- "All-steel axes": "Axes tout acier",
  "Up to {0} mm/s": "Jusqu'à {0} mm/s",
- "A true {0} × {1} in work area": "Une vraie zone de travail de {0} × {1} in",
- "Coming soon": "Bientôt disponible"
+ "Coming soon": "Bientôt disponible",
+ "Follow the beam.": "Suivez le faisceau.",
+ "Inside the XRF Gen2, from the laser tube to a finished engraving.": "À l'intérieur de la XRF Gen2, du tube laser à la gravure finie.",
+ "No water chiller. Rated up to {0} hours.": "Sans refroidisseur à eau. Jusqu'à {0} heures nominales.",
+ "Beam path": "Trajet du faisceau",
+ "Locked at the factory. No beam to align.": "Verrouillé en usine. Aucun faisceau à aligner.",
+ "Autofocus and a camera, built in.": "Autofocus et caméra intégrés.",
+ "Engraving": "Gravure",
+ "A {0} mm spot for fine detail.": "Un point de {0} mm pour les détails fins."
 }

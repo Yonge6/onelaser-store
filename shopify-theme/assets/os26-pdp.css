@@ -537,25 +537,35 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 .os26-hl-line .os26-hl-card:hover { background: #ececef; }
 .os26-hl-line svg { flex: none; width: 14px; height: 14px; color: #9a9aa1; }
 
-/* the film of the machine taken apart, under the core tiles (the user, 12-22: "功能介绍区"); the ground is the film's own */
-.os26-hl-film { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; margin-top: 16px; overflow: hidden; border-radius: 24px; background: #0c0d10; color: #fff; }
-.os26-hl-film-text { padding: 40px 16px 40px 40px; }
-.os26-hl-film h3 { margin: 0; font: 600 32px/40px Poppins, sans-serif; letter-spacing: 0; color: #fff; }
-.os26-hl-film p { margin: 8px 0 0; font: 400 16px/24px Poppins, sans-serif; color: #c9c9cf; }
-.os26-hl-film ul { margin: 24px 0 0; padding: 0; list-style: none; }
-.os26-hl-film li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .16); }
-.os26-hl-film b { font: 600 16px/24px Poppins, sans-serif; }
-.os26-hl-film li span { font: 400 14px/20px Poppins, sans-serif; color: #c9c9cf; }
-.os26-hl-film-pic { position: relative; aspect-ratio: 5 / 4; }
+/* the team's film of the machine, under the core tiles (the user, 12-22); the ground is the film's own. It shows whole (16 : 9): beside
+   the words where there is room, above them where there is not. The part it shows is lit, with a line that fills. */
+.os26-hl-film { display: grid; margin-top: 12px; overflow: hidden; border-radius: 24px; background: #0c0d10; color: #fff; }
+.os26-hl-film-pic { position: relative; order: -1; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(0deg, transparent, #000 12%); mask-image: linear-gradient(0deg, transparent, #000 12%); }
 .os26-hl-film-pic :is(img, video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .os26-hl-film-pic video { opacity: 0; transition: opacity .4s; }
 .os26-hl-film-pic video.os26-on { opacity: 1; }
-@media (min-width: 990px) { .os26-hl-film-pic { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); } } /* no edge where the film starts */
-@media (max-width: 989px) {
-  .os26-hl-film { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
-  .os26-hl-film-pic { order: -1; aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(0deg, transparent, #000 12%); mask-image: linear-gradient(0deg, transparent, #000 12%); }
-  .os26-hl-film-text { padding: 4px 20px 16px; }
-  .os26-hl-film h3 { font-size: 24px; line-height: 32px; }
+.os26-hl-film-text { padding: 4px 20px 16px; }
+.os26-hl-film h3 { margin: 0; font: 600 24px/32px Poppins, sans-serif; letter-spacing: 0; color: #fff; }
+.os26-hl-film p { margin: 8px 0 0; font: 400 16px/24px Poppins, sans-serif; color: #c9c9cf; }
+.os26-hl-film ul { display: grid; margin: 16px 0 0; padding: 0; list-style: none; }
+.os26-hl-film button { --done: 0; position: relative; display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; margin: 0; padding: 12px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .16); background: none; color: #fff; text-align: left; cursor: pointer; }
+.os26-hl-film button::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--pdp-brand); transform: scaleX(var(--done)); transform-origin: left; }
+.os26-hl-film button[aria-current]::before { transition: transform .3s linear; }
+.os26-hl-film b { font: 600 16px/24px Poppins, sans-serif; transition: color .3s; }
+.os26-hl-film button span { font: 400 14px/20px Poppins, sans-serif; color: #c9c9cf; transition: color .3s; }
+.os26-hl-film ul:has([aria-current]) button:not([aria-current], :hover, :focus-visible) :is(b, span) { color: #a3a3ab; }
+.os26-hl-film button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 768px) {
+  .os26-hl-film { margin-top: 16px; }
+  .os26-hl-film-text { padding: 8px 32px 28px; }
+  .os26-hl-film h3 { font-size: 32px; line-height: 40px; }
+  .os26-hl-film ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+}
+@media (min-width: 1200px) {
+  .os26-hl-film { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
+  .os26-hl-film-pic { order: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); } /* no edge where the film starts */
+  .os26-hl-film-text { padding: 24px 8px 24px 32px; }
+  .os26-hl-film ul { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* an option with one choice is no choice: not shown (XRF Gen2 "Bundle": the machine alone; the Hydra's page has no such row) */

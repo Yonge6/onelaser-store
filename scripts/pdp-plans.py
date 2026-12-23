@@ -244,8 +244,10 @@ def xrf(two):
         series=[("xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "XRF Gen2"), ("onelaser-xrf-desktop-laser-machine", "XRF Gen1"), ("onelaser-xt-desktop-laser-machine", "XT")],
         **(dict(delivery=399,  # the store's own rate for both powers, read at checkout 12-22 (delivery profile "XRF $399")
                 room={"one_grid_video_images_rypbe6": "xrf-gen2-poster.section.json"},  # taken off by the user 12-11; makes room for the bar of machines; its copy is in theme-patches/before
-                film=dict(film=CLIP + "c/o/v/d18b3b48ca7e488eb37330087bc2b48a.mp4", film_still="os26-xrf-gen2-apart.webp", film_title="See what's inside.", film_text="XRF Gen2, taken apart piece by piece.",
-                          film_parts="Safety lid | The laser stops when you open it\nLaser head | Autofocus sets the height\nAll-steel axes | Up to 1,200 mm/s\nHoneycomb table | A true 24 × 12 in work area")) if two else
+                # the team's own film (Drive, "XRF-Gen2-v9-4K60", the user 12-22); each part: name | what it means | its seconds in the film
+                film=dict(film=CLIP + "c/o/v/bcad088c91444528a9ccfe2fc2443117.mp4", film_small=CLIP + "c/o/v/d78478fee27d448a869ce5112ca1b4a0.mp4", film_still="os26-xrf-gen2-beam.webp", film_title="Follow the beam.",
+                          film_text="Inside the XRF Gen2, from the laser tube to a finished engraving.",
+                          film_parts="RF metal tube | No water chiller. Rated up to 30,000 hours. | 5.8-10.1\nBeam path | Locked at the factory. No beam to align. | 10.1-19.2\nLaser head | Autofocus and a camera, built in. | 19.2-24.2\nEngraving | A 0.07 mm spot for fine detail. | 24.2-34")) if two else
            dict(room={"related-products": "xrf-related.section.json"})),  # the theme's empty "You may also like", switched off by the team from the start; makes room for the bar
         flow=["product_list_nav_os26", "main", "sticky_tab_nav_BfN6Xk" if two else "sticky_tab_nav_cc3hXD", k["hero"]] + (["one_grid_video_images_VMXcfX"] if two else [])
              + ["os26_highlights", "os26_more", k["fox"], k["tests"], k["stories"], k["specs"], k["trust"], k["faq"]],

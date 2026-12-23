@@ -218,8 +218,13 @@ for (const name of names) {
   // the film under the core tiles: from the shop's own files, with a still for readers who asked for less motion, and its parts named in text
   if (hl.settings.film) {
     if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(hl.settings.film)) say("the film under the core tiles is not the shop's own file");
-    if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").length === 2 && l.split("|").every((x) => x.trim()))) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts: one a line, name | what it does, exactly one |)");
-  } else if (family === "xrf2") say("the film of the machine taken apart is gone from the feature section (the user, 12-22)");
+    if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").length === 3 && l.split("|").every((x) => x.trim()) && /^\d+(\.\d+)?-\d+(\.\d+)?$/.test(l.split("|")[2].trim()))) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts: one a line, name | what it does | its seconds in the film, as 5.8-10.1)");
+  } else if (family === "xrf2") say("the team's film of the machine is gone from the feature section (the user, 12-22)");
+  if (family === "xrf2" && hl.settings.film) {
+    if (!/bcad088c91444528a9ccfe2fc2443117/.test(hl.settings.film) || !hl.settings.film_small) say("the film under the core tiles is not the one the user gave (Drive, XRF-Gen2-v9-4K60), or its smaller copy for phones is missing");
+    const spans = (hl.settings.film_parts || "").split("\n").map((l) => (l.split("|")[2] || "").trim().split("-").map(Number));
+    if (!spans.every(([a, b], i) => a < b && b <= 38.1 && (!i || a >= spans[i - 1][1]))) say("the parts of the film do not follow each other within its 38 seconds");
+  }
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);
     else if (c.claim.length > 24) say(`core tile claim "${c.claim}" is too long for a small tile on a phone`);
