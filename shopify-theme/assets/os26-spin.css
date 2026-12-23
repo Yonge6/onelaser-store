@@ -56,6 +56,7 @@ dialog.os26-sheet.os26-view.os26-view[data-view="film"] { width: min(1120px, cal
 .os26-spin-lid[disabled] { opacity: .5; cursor: default; }
 .os26-spin-lid[hidden] { display: none; }
 @media (max-width: 749px) {
+  .os26-view .os26-sheet-head p { font-size: 14px; line-height: 20px; } /* "Official video · Cobra 10" beside the two tabs */
   dialog.os26-sheet.os26-view.os26-view, dialog.os26-sheet.os26-view.os26-view[data-view="film"] { --top: 56px; width: 100vw; height: fit-content; max-height: calc(100dvh - 40px); margin: auto 0 0; }
   .os26-spin { flex: none; height: min(calc(75vw + 84px), calc(100dvh - 100px)); }
   .os26-view-film { flex: none; aspect-ratio: auto; height: min(calc(100vw / var(--ar, 1.7778)), calc(100dvh - 100px)); }

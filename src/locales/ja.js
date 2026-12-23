@@ -350,6 +350,7 @@ export default {
   "Owners say it better.": "オーナーの声をご覧ください。",
   "reviews of the": "件のレビュー：",
   "Verified buyer": "購入確認済み",
+  "{name}: our team can tell you when it's available again.": "{name}：次の入荷時期は担当チームがご案内します。",
   "{name} is out of stock right now. Our team can tell you when it's back.": "{name} は現在在庫切れです。再入荷の時期はサポートチームにお尋ねください。",
   "Read owner reviews": "オーナーのレビューを読む",
   "I can't confirm one that fits the {name}. Our team can check for you.": "{name} に合うものを確認できませんでした。サポートチームがお調べします。",

@@ -44,7 +44,7 @@ for (const none of ["", "h", "zzzz", "!!"]) if (find(none).length) fails.push(`"
 if (find("hydra 9").some((n) => !/9/.test(n))) fails.push(`"hydra 9" also finds ${find("hydra 9").filter((n) => !/9/.test(n))}`);
 for (const n of ["Hydra™ 7 Gen2", "Hydra™ 9 Gen2", "Hydra™ 13 Gen2", "Hydra™ 16 Gen2"]) if (!find("70w").includes(n)) fails.push(`"70w" does not find ${n}`);
 if (find("laser").length > 6) fails.push("at most six products in the dropdown");
-if (!/findProducts\(products, q/.test(readFileSync("src/components/Chrome.jsx", "utf8"))) fails.push("src/components/Chrome.jsx: the header's search must use findProducts");
+if (!/findProducts\(products(?:\.filter\(\(p\) => !soon\(p\.handle\)\))?, q/.test(readFileSync("src/components/Chrome.jsx", "utf8"))) fails.push("src/components/Chrome.jsx: the header's search must use findProducts");
 {
   const page = readFileSync("src/pages/Collection.jsx", "utf8");
   if (!/findProducts\(products, search, kindWords\(collections, t\), Infinity\)/.test(page) || !/if \(order\) l\.sort\(/.test(page)) fails.push("src/pages/Collection.jsx: the preview site's result page must take findProducts' whole list and its order, or it shows other products first than the dropdown");

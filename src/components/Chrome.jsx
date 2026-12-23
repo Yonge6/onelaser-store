@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
 import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { collections, nav, promo, saleOn, benefits, contact, footer } from "../data/site.js";
+import { collections, nav, promo, saleOn, benefits, contact, footer, soon } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
 import { goToFinder } from "./Finder.jsx";
 import { fitHeader } from "./fitHeader.js";
@@ -87,7 +87,7 @@ export function Header({ path }) {
   }, []);
   // Insta360: the bar floats transparent over the home hero and turns white once the page scrolls or a menu opens.
   const overlay = path === "/" && top && !open && !search && !hover;
-  const hits = search ? findProducts(products, q, kindWords(collections, t)) : [];
+  const hits = search ? findProducts(products.filter((p) => !soon(p.handle)), q, kindWords(collections, t)) : [];
   /* A menu changes a moment after the pointer rests on another word: on the way from "Lasers" down to the right side of its
      menu the pointer crosses "Accessories" and "Materials", and the menu must not change under it (12-22). Reaching the open
      menu, or coming back to the bar, calls the change off. */
