@@ -6,6 +6,12 @@ const bad = []; const need = (ok, say) => { if (!ok) bad.push(say); };
 const code = readFileSync("src/shopify/waiting.js", "utf8"), css = readFileSync("src/shopify/waiting.css", "utf8"), read = (f) => readFileSync(f, "utf8");
 const K = "data-os26-wait";
 let clock = 1000;
+/* Where a picture stands, nearest first: "tag#id.class.class"; closest() reads the script's own selectors on it, so a list that
+   leaves out a place of ours, or takes in another app's, is found here. */
+const HOME = ["div.page-width", "main#MainContent"];
+const step = (x) => (typeof x === "string" ? { tag: x.match(/^[\w-]*/)[0], id: x.match(/#([\w-]+)/)?.[1], cls: [...x.matchAll(/\.([\w-]+)/g)].map((m) => m[1]).join(" ") } : x);
+const fits = (one, n) => { const [, tag, rest] = one.trim().match(/^([\w-]*)(.*)$/), left = rest.replace(/#([\w-]+)|\.([\w-]+)|\[class\*="([^"]+)"\]/g, (_, id, c, part) => ((id ? n.id === id : c ? (n.cls || "").split(" ").includes(c) : (n.cls || "").includes(part)) ? "" : "!")); return (!tag || tag === n.tag) && !left; };
+const near = (q, path) => { const list = path.map(step), i = list.findIndex((n) => q.split(",").some((one) => fits(one, n))); return i < 0 ? null : { i, contains: (o) => o.i <= i }; };
 const page = () => {
   const on = {}, io = {}, mo = {}, seen = new Set();
   const win = {
@@ -15,10 +21,11 @@ const page = () => {
   };
   const doc = { documentElement: { nodeType: 1, tagName: "HTML", firstElementChild: null }, addEventListener: (t, f) => { on[t] = f; } };
   new Function("window", "document", "Date", code)(win, doc, { now: () => clock });
-  const pic = (o = {}) => { const a = {}; const e = { nodeType: 1, tagName: "IMG", complete: false, src: "x.webp", isConnected: true, offsetWidth: 300, nextElementSibling: null, parentElement: { words: o.words, nextElementSibling: null }, faded: 0, hasAttribute: (k) => k in a, getAttribute: (k) => a[k] ?? null, setAttribute: (k, v) => { a[k] = v; }, removeAttribute: (k) => { delete a[k]; }, closest: (q) => (q.includes("os26-spin") ? !!o.spin : !o.foreign), animate: () => { e.faded += 1; }, ...o }; return e; };
-  const add = (e) => { mo.f([{ type: "childList", addedNodes: [e] }]); return e; };
+  const pic = (o = {}) => { const a = {}; const own = (x) => ({ tag: x.tagName.toLowerCase(), cls: o.cls || "" }); const e = { nodeType: 1, tagName: "IMG", complete: false, src: "x.webp", poster: "", isConnected: true, offsetWidth: 300, nextElementSibling: null, parentElement: { words: o.words, nextElementSibling: null }, faded: 0, hasAttribute: (k) => k in a, getAttribute: (k) => a[k] ?? (k === "src" ? e.src || null : null), setAttribute: (k, v) => { a[k] = v; }, removeAttribute: (k) => { delete a[k]; }, closest: (q) => near(q, [own(e), ...(o.in || HOME)].filter(Boolean)), animate: () => { e.faded += 1; }, ...o }; return e; };
+  const add = (e) => { mo.f([{ type: "childList", addedNodes: [e], removedNodes: [] }]); return e; };
+  const away = (e) => { e.isConnected = false; mo.f([{ type: "childList", addedNodes: [], removedNodes: [e] }]); };
   const show = (e, is = true) => { if (seen.has(e)) io.f([{ target: e, isIntersecting: is }]); };
-  return { on, win, mo, pic, add, show, seen };
+  return { on, win, mo, pic, add, away, show, seen };
 };
 {
   const p = page(), e = p.add(p.pic()); need(e.getAttribute(K) === "", "waiting.js: a picture on its way must be marked as soon as it is in the page.");
@@ -35,7 +42,7 @@ const page = () => {
   e.complete = true; e.naturalWidth = 9; p.mo.f([{ type: "attributes", target: e }]); need(e.getAttribute(K) === null, "waiting.js: a picture that is there already must not keep its block.");
 }
 {
-  const p = page(); for (const [o, say] of [[{ complete: true, naturalWidth: 5 }, "a picture that is there"], [{ src: "a.svg?v=1" }, "a small drawing"], [{ foreign: true }, "a picture of another app"], [{ spin: true }, "the turning machine"]]) { const e = p.add(p.pic(o)); need(e.getAttribute(K) === null, `waiting.js: ${say} must be left alone.`); }
+  const p = page(); for (const [o, say] of [[{ complete: true, naturalWidth: 5 }, "a picture that is there"], [{ src: "a.svg?v=1" }, "a small drawing"], [{ in: ["div.klaviyo-form", "body"] }, "a picture of another app"], [{ in: ["div.lb-spc-image-cont", "div.lb-upsell-ppa-card-product", ...HOME] }, "Selleasy's own row on a machine's page"], [{ in: ["div.x", "div#shopify-block-1.shopify-app-block", ...HOME] }, "an app's block among ours"], [{ in: ["div.jdgm-rev__pics", "div#judgeme_product_reviews", ...HOME] }, "a picture in Judge.me's list"], [{ in: ["div.os26-spin", ...HOME] }, "the turning machine"]]) { const e = p.add(p.pic(o)); need(e.getAttribute(K) === null, `waiting.js: ${say} must be left alone.`); }
   const own = p.add(p.pic({ own: "fx-engrave" })); p.show(own); need(own.getAttribute(K) === null, "waiting.js: a picture with a movement of its own must keep it.");
   const film = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(film); need(film.getAttribute(K) === "on", "waiting.js: a video's first picture waits as a block too.");
   p.win.posters[0].onload({ type: "load" }); need(film.getAttribute(K) === null, "waiting.js: and the block goes when that picture is there.");
@@ -45,8 +52,24 @@ const page = () => {
   const words = { tagName: "SPAN", textContent: "Tumblers", offsetWidth: 300, pos: "absolute", words: "rgb(255, 255, 255)", nextElementSibling: null }, under = p.add(p.pic({ nextElementSibling: words })); p.show(under); need(under.getAttribute(K) === "on dark", "waiting.js: light words laid over a picture need a dark block.");
   const film = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(film); p.win.posters.at(-1).onerror({ type: "error" }); need(film.getAttribute(K) === "no", "waiting.js: a video whose first picture failed becomes a still block.");
   const gone = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(gone); gone.poster = ""; p.mo.f([{ type: "attributes", target: gone }]); p.win.posters.at(-1).onerror({ type: "error" }); need(gone.getAttribute(K) === null, "waiting.js: without its first picture a video waits for nothing.");
-  const spin = p.pic({ spin: true }), svg = p.pic({ src: "a.svg" }); p.on.error({ target: spin }); p.on.error({ target: svg }); need(spin.getAttribute(K) === null && svg.getAttribute(K) === null, "waiting.js: what is left alone while it comes is left alone when it fails.");
+  const spin = p.pic({ in: ["div.os26-spin", ...HOME] }), svg = p.pic({ src: "a.svg" }); p.on.error({ target: spin }); p.on.error({ target: svg }); need(spin.getAttribute(K) === null && svg.getAttribute(K) === null, "waiting.js: what is left alone while it comes is left alone when it fails.");
   const lost = p.add(p.pic({ isConnected: false })); p.show(lost); need(!p.seen.has(lost), "waiting.js: a picture taken off the page must not be watched on.");
+}
+{ // gpt-review 12-23, second round
+  const p = page();
+  for (const [at, say] of [[["div#os26-compare", "body"], "the machine comparison (#os26-compare)"], [["div.os26-lb-stage", "dialog.os26-lightbox", "body"], "the enlarged picture on machine pages"], [["div.lb-stage", "dialog.lb", "body"], "the enlarged picture on the other pages"], [["div.os26-bar", "body"], "the buy bar"], [["div#os26-layer"], "our popups"], [["cart-drawer", "body"], "the side cart"], [["div.lb-spc-image-cont", "div.lb-upsell-ppa-card-product.os26-pick", "div.selleasy-block-product-addon", ...HOME], "the rows we add to Selleasy's list"], [["div.page-width", "main#MainContent", "body.jdgm-on"], "a page whose <body> an app has marked"]]) { const e = p.add(p.pic({ in: at })); need(e.getAttribute(K) === "", `waiting.js: ${say} must show the block too: add its place to OURS (or ADDED).`); }
+  const bare = p.add(p.pic()); p.show(bare); bare.src = ""; bare.complete = true; bare.naturalWidth = 0; p.mo.f([{ type: "attributes", target: bare }]); need(bare.getAttribute(K) === null && !p.seen.has(bare), "waiting.js: a picture whose address was taken away waits for nothing: no block, not watched.");
+  const late = p.add(p.pic({ complete: true, naturalWidth: 0 })); need(late.getAttribute(K) === "no", "waiting.js: a picture that failed before it was put into the page must be a still block, not the broken sign.");
+  const svgFilm = p.add(p.pic({ tagName: "VIDEO", src: "a.mp4", poster: "p.svg", readyState: 0 })), dataFilm = p.add(p.pic({ tagName: "VIDEO", src: "data:video/mp4;base64,AA", poster: "p.jpg", readyState: 0 })); need(svgFilm.getAttribute(K) === null && dataFilm.getAttribute(K) === "", "waiting.js: for a video the address of its first picture (poster) counts, not the film's.");
+  const far = p.add(p.pic()); p.show(far); p.show(far, false); p.away(far); need(!p.seen.has(far) && far.getAttribute(K) === null, "waiting.js: a picture taken off the page while out of sight must not be watched on.");
+  const moved = p.add(p.pic()); p.mo.f([{ type: "childList", addedNodes: [moved], removedNodes: [moved] }]); need(p.seen.has(moved) && moved.getAttribute(K) === "", "waiting.js: a picture that only changed its place still waits.");
+  const back = p.add(p.pic()); p.show(back); clock += 5000; p.show(back, false); p.show(back); clock += 50; p.on.load({ target: back }); need(!back.faded, "waiting.js: time out of sight does not count as waiting.");
+  const inPicture = p.pic(); p.mo.f([{ type: "attributes", target: { nodeType: 1, tagName: "SOURCE", parentElement: { nodeType: 1, tagName: "PICTURE", firstElementChild: {}, querySelectorAll: () => [inPicture] } } }]); need(inPicture.getAttribute(K) === "", "waiting.js: another <source> address in a <picture> means its picture waits again.");
+}
+{ // what the pages carry is what stands here
+  const { transformSync } = await import("esbuild"), made = read("shopify-theme/snippets/os26-waiting.liquid");
+  const small = (f, loader) => transformSync(read(`src/shopify/${f}`), { loader, minify: true, target: ["es2017", "safari15"], legalComments: "none" }).code.trim();
+  need(made.includes(small("waiting.js", "js")) && made.includes(small("waiting.css", "css")), "shopify-theme/snippets/os26-waiting.liquid is not what src/shopify/waiting.js and waiting.css make: run node scripts/shopify-theme.mjs.");
 }
 need(/^:is\(img, video\):is\(\[data-os26-wait~="on"\], \[data-os26-wait~="no"\]\) \{/m.test(css), "waiting.css: pictures and videos, on their way or failed, all need the block's colour.");
 need(/\[data-os26-wait~="on"\] \{ animation: os26-wait-light/.test(css) && /prefers-reduced-motion: reduce/.test(css), "waiting.css: the block needs its moving light, and stillness for who asked for it.");

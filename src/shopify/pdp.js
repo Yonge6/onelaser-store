@@ -1257,6 +1257,7 @@
       const { src, alt } = full(set[at]);
       stage.classList.remove("os26-lb-zoomed");
       pic.style.transformOrigin = "";
+      pic.removeAttribute("src"); // on a weak line the last picture would stay up as if the arrow had done nothing: the waiting block (waiting.js) shows instead
       pic.src = src;
       pic.alt = alt;
       $(".os26-lb-count", box).textContent = `${pad(at + 1)} / ${pad(set.length)}`;

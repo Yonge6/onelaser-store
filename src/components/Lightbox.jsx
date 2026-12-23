@@ -43,7 +43,7 @@ export default function Lightbox({ photos, from = 0, name, onClose }) {
         onTouchStart={(e) => { swipe.current.moved = false; swipe.current.x = e.touches.length === 1 ? e.touches[0].clientX : null; }}
         onTouchMove={(e) => { const s = swipe.current, dx = s.x === null ? 0 : e.touches[0].clientX - s.x; if (Math.abs(dx) > 50 && !near) { s.moved = true; s.x = null; step(dx < 0 ? 1 : -1); } }}
         onTouchEnd={() => setTimeout(() => { swipe.current.moved = false; }, 50)}>
-        <img src={img(photos[at], 2000)} alt={name} draggable="false" style={near ? { transformOrigin: near } : undefined}
+        <img key={photos[at]} src={img(photos[at], 2000)} alt={name} draggable="false" style={near ? { transformOrigin: near } : undefined}
           onClick={(e) => { if (!swipe.current.moved) setNear(near ? "" : spot(e)); }} onMouseMove={(e) => near && setNear(spot(e))} />
       </div>
       <button type="button" className="lb-x" aria-label={t("Close")} onClick={() => box.current.close()}><Icon name="close" size={18} /></button>
