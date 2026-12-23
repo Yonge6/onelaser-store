@@ -16,11 +16,11 @@
 
   // the page's language is on <html lang>; it changes when the visitor picks another one
   const WORDS = {
-    zh: { "See it in 360°": "360° 查看", "Drag to turn": "拖动旋转", "Open the lid": "打开上盖", "Close the lid": "合上上盖", "Video": "视频", "Close": "关闭", "Watch the video large": "放大看视频", "Loading…": "加载中…", "Try again": "重试", "Turn the {name}": "旋转 {name}" },
-    ja: { "See it in 360°": "360°で見る", "Drag to turn": "ドラッグで回転", "Open the lid": "ふたを開ける", "Close the lid": "ふたを閉じる", "Video": "動画", "Close": "閉じる", "Watch the video large": "動画を大きく見る", "Loading…": "読み込み中…", "Try again": "もう一度", "Turn the {name}": "{name}を回す" },
-    es: { "See it in 360°": "Ver en 360°", "Drag to turn": "Arrastra para girar", "Open the lid": "Abrir la tapa", "Close the lid": "Cerrar la tapa", "Video": "Vídeo", "Close": "Cerrar", "Watch the video large": "Ver el vídeo en grande", "Loading…": "Cargando…", "Try again": "Reintentar", "Turn the {name}": "Girar la {name}" },
-    fr: { "See it in 360°": "Voir à 360°", "Drag to turn": "Glissez pour tourner", "Open the lid": "Ouvrir le capot", "Close the lid": "Fermer le capot", "Video": "Vidéo", "Close": "Fermer", "Watch the video large": "Voir la vidéo en grand", "Loading…": "Chargement…", "Try again": "Réessayer", "Turn the {name}": "Tourner la {name}" },
-    de: { "See it in 360°": "In 360° ansehen", "Drag to turn": "Zum Drehen ziehen", "Open the lid": "Deckel öffnen", "Close the lid": "Deckel schließen", "Video": "Video", "Close": "Schließen", "Watch the video large": "Video groß ansehen", "Loading…": "Wird geladen…", "Try again": "Erneut versuchen", "Turn the {name}": "{name} drehen" },
+    zh: { "Official video": "官方视频", "See it in 360°": "360° 查看", "Drag to turn": "拖动旋转", "Open the lid": "打开上盖", "Close the lid": "合上上盖", "Video": "视频", "Close": "关闭", "Watch the video large": "放大看视频", "Loading…": "加载中…", "Try again": "重试", "Turn the {name}": "旋转 {name}" },
+    ja: { "Official video": "公式動画", "See it in 360°": "360°で見る", "Drag to turn": "ドラッグで回転", "Open the lid": "ふたを開ける", "Close the lid": "ふたを閉じる", "Video": "動画", "Close": "閉じる", "Watch the video large": "動画を大きく見る", "Loading…": "読み込み中…", "Try again": "もう一度", "Turn the {name}": "{name}を回す" },
+    es: { "Official video": "Vídeo oficial", "See it in 360°": "Ver en 360°", "Drag to turn": "Arrastra para girar", "Open the lid": "Abrir la tapa", "Close the lid": "Cerrar la tapa", "Video": "Vídeo", "Close": "Cerrar", "Watch the video large": "Ver el vídeo en grande", "Loading…": "Cargando…", "Try again": "Reintentar", "Turn the {name}": "Girar la {name}" },
+    fr: { "Official video": "Vidéo officielle", "See it in 360°": "Voir à 360°", "Drag to turn": "Glissez pour tourner", "Open the lid": "Ouvrir le capot", "Close the lid": "Fermer le capot", "Video": "Vidéo", "Close": "Fermer", "Watch the video large": "Voir la vidéo en grand", "Loading…": "Chargement…", "Try again": "Réessayer", "Turn the {name}": "Tourner la {name}" },
+    de: { "Official video": "Offizielles Video", "See it in 360°": "In 360° ansehen", "Drag to turn": "Zum Drehen ziehen", "Open the lid": "Deckel öffnen", "Close the lid": "Deckel schließen", "Video": "Video", "Close": "Schließen", "Watch the video large": "Video groß ansehen", "Loading…": "Wird geladen…", "Try again": "Erneut versuchen", "Turn the {name}": "{name} drehen" },
   };
   const t = (s) => (WORDS[(document.documentElement.lang || "en").slice(0, 2)]?.[s] || s).replace("{name}", name);
 
@@ -49,7 +49,7 @@
   /* ---------- the view itself, made on the first tap ---------- */
   const N = 36, HERO = 3;
   const img = {};
-  let dlg, box, cv, cx, lidB, hint, film;
+  let dlg, box, cv, cx, lidB, hint, film, talk = "";
   let pos = HERO, lid = false, busy = false, vel = 0, raf = 0, shown = "", started = false, state = "Drag to turn";
   const id = (p, i) => p + String(i).padStart(2, "0");
   const mod = (n) => ((n % N) + N) % N;
@@ -107,9 +107,11 @@
     dlg.querySelector(".os26-sheet-x").setAttribute("aria-label", t("Close"));
     dlg.querySelector('[data-view="film"]').textContent = t("Video");
     cv.setAttribute("aria-label", t("Turn the {name}"));
+    heading();
     hint.textContent = t(state);
     lidB.textContent = t(started ? (lid ? "Close the lid" : "Open the lid") : "Try again");
   };
+  const heading = () => { dlg.querySelector("p").textContent = talk && dlg.dataset.view === "film" ? `${t("Official video")} · ${talk}` : name; };
   const say = (s) => { state = s; words(); };
 
   function build() {
@@ -122,8 +124,9 @@
     dlg.querySelector(".os26-view-tabs").hidden = !first;
     // the large video: the file the theme would show in the big picture's place
     const big = gallery.querySelector(".galleryViewer-video-wrapper video");
+    talk = big.dataset.os26Talk || ""; // someone explains the machine: with the sound, once; the heading says which machine is shown
     film = document.createElement("video");
-    Object.assign(film, { controls: true, muted: true, loop: true, playsInline: true, preload: "none", src: big.querySelector("source").src, poster: big.poster.replace("_small.", ".") });
+    Object.assign(film, { controls: true, muted: !talk, loop: !talk, playsInline: true, preload: "none", src: big.querySelector("source").src, poster: big.poster.replace("_small.", ".") });
     film.setAttribute("aria-label", big.getAttribute("aria-label") || name);
     const shape = (w, h) => w && h && dlg.style.setProperty("--ar", (w / h).toFixed(4));
     shape(+big.getAttribute("width") || 16, +big.getAttribute("height") || 9);
@@ -181,7 +184,7 @@
   function show(view) {
     still();
     box.hidden = view !== "spin"; film.parentElement.hidden = view !== "film";
-    dlg.dataset.view = view;
+    dlg.dataset.view = view; heading();
     for (const b of dlg.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
     if (!dlg.open) return;
     if (view === "film") { if (!calm) film.play().catch(() => {}); return; }

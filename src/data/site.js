@@ -178,11 +178,11 @@ export const homeStandard = {
 // The user asked for no whole first-generation machine after the opening and not the car-shop scenes. Subtitles cropped off.
 // Desktop 2048x882 and upright phone cut in Files as os26-hero-hydra-v4-*.mp4.
 // Made with scratchpad hydra/cut.py.
-// Cobra (12-10, same order): opens on the whole Cobra 10 ("COBRA 10" on its side) in OneLaser's own "Meet the COBRA" product
-// tour (F1ZJvoeANgk), then from OneLaser's "Why I Chose the Cobra" (UxN-bVOpAKg, Joe Braga's Cobra 10): its side and bed, the
-// head over a pizza peel, engraving a tile, the engraved cobra tile in hand; ends on the tour's leatherette national-park
-// patches. Subtitles cropped off. Desktop 2048x882 and upright phone cut in Files as os26-hero-cobra-v1-*.mp4.
-// Made with scratchpad cobra/cut.py.
+// Cobra (12-22, the user: the official film as the material, our cut): all of it from OneLaser's own "Meet the COBRA: Official Product Tour"
+// (F1ZJvoeANgk, the host beside a Cobra 10): the host and the whole machine ("COBRA 10" on its side), the head over the bed, the touch
+// screen, engraving leatherette, a patch being engraved, and last the finished national-park patches. Its subtitles are cropped off, no shot
+// with a caption box is used. In the first shot the empty wall at the left is drawn 128 px wider so that the whole name shows. Desktop
+// 2048x882 and upright phone cut in Files as os26-hero-cobra-v2-*.mp4. Made with scripts/media/cobra-cut.py.
 // VertiGo (12-10, same order): opens on the whole VertiGo in OneLaser's setup guide (qAn4HhGjRDs), its door opening, then the
 // trade-show film "Vertigo is the World's BEST Tumbler Machine" (CwMCGw1aPTA, OneLaser x LensDigital): the VertiGo at the
 // booth, loading a tumbler, engraving a black tumbler, the finished sunglasses and VERTIGO tumblers; then the "B BROOKLYN"
@@ -204,7 +204,7 @@ export const heroSlides = [
   ...(SHOP && saleOn ? [SHOP_PROMO.slide] : []), // the campaign's own slide comes first
   { eyebrow: bf ? "Black Friday · Ends Nov 30" : "XRF 38W", title: SERIES_COPY.xrf.slogan, text: bf ? "Desktop RF laser, now $1,000 off." : SERIES_COPY.xrf.line, long: !bf, image: "hero-still-xrf.webp", imagePhone: "hero-still-xrf-phone.webp", imageTablet: "hero-still-xrf-tablet.webp", ms: 15050, video: "https://cdn.shopify.com/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a56d026578e1404ebd7761ba30252dae.mp4", to: "/products/onelaser-xrf-desktop-laser-machine", dark: true, countdown: !SHOP },
   { eyebrow: "Hydra Gen2", title: SERIES_COPY.hydra.slogan, text: SERIES_COPY.hydra.sub, image: "hero-still-hydra9-gen2.webp", imagePhone: "hero-still-hydra9-gen2-phone.webp", imageTablet: "hero-still-hydra9-gen2-tablet.webp", ms: 15200, video: "https://cdn.shopify.com/videos/c/o/v/f8965ac041144494b735dc1ecd2562ff.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/daabfee619c0438693be3b078eca2caf.mp4", to: "/collections/hydra-gen2", dark: true },
-  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10.webp", imagePhone: "hero-still-cobra10-phone.webp", imageTablet: "hero-still-cobra10-tablet.webp", ms: 16000, video: "https://cdn.shopify.com/videos/c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a0d541a40b3a4a33813e2793b1d94f8d.mp4", to: "/collections/cobra-series", dark: true },
+  { eyebrow: "Cobra Series", title: SERIES_COPY.cobra.slogan, text: bf ? "90–130W CO₂ cutting from $3,999." : "90–130W CO₂ glass-tube cutting for wood and acrylic.", image: "hero-still-cobra10.webp", imagePhone: "hero-still-cobra10-phone.webp", imageTablet: "hero-still-cobra10-tablet.webp", ms: 15800, video: "https://cdn.shopify.com/videos/c/o/v/639219c7abc242f2a91c7ec31eb92ccb.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/a51aa411322044c5b8a6cb64852ef0f2.mp4", to: "/collections/cobra-series", dark: true },
   { eyebrow: "VertiGo", title: SERIES_COPY.vertigo.slogan, text: SERIES_COPY.vertigo.line, long: true, image: "hero-still-vertigo.webp", imagePhone: "hero-still-vertigo-phone.webp", imageTablet: "hero-still-vertigo-tablet.webp", ms: 15250, video: "https://cdn.shopify.com/videos/c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4", videoPhone: "https://cdn.shopify.com/videos/c/o/v/7298191b377f4a4b8eacd80d4dfe9b0d.mp4", to: "/products/vertigo-vertical-laser-engraver", dark: true },
 ];
 

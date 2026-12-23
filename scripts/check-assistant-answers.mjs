@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const out = join(mkdtempSync(join(tmpdir(), "os26-answers-")), "assistant.mjs");
-await build({ stdin: { contents: 'export { reply, normalize, headings } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
+await build({ stdin: { contents: 'export { reply, normalize, headings } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js"; export { HIDDEN } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
   define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" },
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -18,7 +18,7 @@ const el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}
 globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {} }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
 globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
-const { reply, normalize, headings, byHandle } = await import(pathToFileURL(out).href);
+const { reply, normalize, headings, byHandle, HIDDEN } = await import(pathToFileURL(out).href);
 rmSync(dirname(out), { recursive: true, force: true });
 
 const flat = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? flat(x.tpl) : String(x));
@@ -155,7 +155,8 @@ says(/tracking number/, [["Where is my order?"], ["my order is late"]]); not(/wo
   every(["Hydra Gen2 16 vs Cobra 8", "Compare the Hydra Gen 2 16 and the Cobra 8", "Hydra second gen 16 vs Cobra 8"], (a) => handles(a.raw).sort().join() === ["hydra-16-gen-2-70w-rf-co2-dual-laser-machine", C8].sort().join(), "the Hydra 16 Gen2 and the Cobra 8");
   every(["How much is the Hydra Pro 13?"], (a) => handles(a.raw).join() === H13 || /Hydra 13/.test(words(a)), "the Hydra 13");
   every(["How much is the 70W XRF Gen1?"], (a) => /won't guess/.test(a.text) && !(a.raw.links || []).some(([, to]) => /gen2/.test(to)), "no link to the Gen2 page for a Gen1");
-  every(["How much is the 70W XRF?", "XRF Gen2 70W price"], (a) => (a.raw.links || []).some(([, to]) => /xrf-gen2/.test(to)), "the 70W has a page of its own");
+  const away = HIDDEN.includes("xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"); // taken out everywhere (docs/launch-steps.md): then no link leads to it
+  every(["How much is the 70W XRF?", "XRF Gen2 70W price"], (a) => (a.raw.links || []).some(([, to]) => /xrf-gen2/.test(to)) !== away, away ? "XRF Gen2 is hidden (HIDDEN): no link to it" : "the 70W has a page of its own");
   every(["Can I get a sample cut in PEEK sheets?", "Can you send me a PEEK sample?", "Can you make a sample in PEEK?", "Can you cut parts from PEEK sheets?", "Do you have samples of unobtainium?", "Can you test my PEEK material and send a sample?"], (a) => /checked answer for that material/.test(a.text), "an unknown material is first a question for the team");
   every(["Can I get a free sample before I buy?", "Can you send me a sample?", "How do I request a sample?", "Can you cut wood samples?", "Can I see a sample in person?", "Can I get a sample of your work?", "Can you engrave a sample on leather?", "Do you have samples of engraved slate?", "Can I get an acrylic sample?", "Can you test my material?"], (a) => !/checked answer for that material/.test(a.text) && /samples lab/.test(a.text), "a plain sample request is answered");
   every(["Can it engrave wood in my garage?", "Can it cut wood in half?", "Can it engrave a photo from my phone?", "Can it engrave tumblers in color?"], (a) => !/checked answer for that material/.test(a.text), "no material was named there");

@@ -2,7 +2,9 @@
   The video of a machine page's picture area, for machines whose product holds no video in the store (a video there would
   show on the live store too). Asked for by snippets/product-media-gallery.liquid (theme-patches/); looks and works like
   the XRF Gen2's own. Each clip shows its own machine first, then real work and finished pieces; no clip names another
-  model. The files: Content > Files, os26-gallery-<machine>.mp4. Kept by scripts/check-spin.mjs.
+  model. The three Cobra pages show OneLaser's official film instead (the user, 12-22: the host with a Cobra 10): the popup
+  plays it with its sound (data-os26-talk), the capsule a short silent cut of it; the popup's heading names the machine in it.
+  Its last card, a monthly price of the launch, is cut off. The files: Content > Files, os26-gallery-<machine>.mp4. Kept by scripts/check-spin.mjs.
 
   @param {product} product - The machine
   @param {string} place - "big" (its file is the one the popup plays, src/shopify/spin.js) or "chip" (the small one, which plays by itself)
@@ -10,6 +12,7 @@
 {%- liquid
   assign clip = ''
   assign clip_upright = false
+  assign clip_talk = false
   case product.handle
     when 'onelaser-xrf-desktop-laser-machine'
       assign clip = '9c66f2237f13496ca89e9a4c222cd68c/106261299'
@@ -35,14 +38,17 @@
       assign clip_name = 'OneLaser Hydra 16 Gen1'
       assign clip_upright = true
     when 'cobra-8-90w-co2-laser-engraver-cutter'
-      assign clip = '371550d818c6498394bcf0eea1e1562c/106261295'
-      assign clip_name = 'OneLaser Cobra 8'
+      assign clip = '7388f453ad4549a394f7eb164fbf8fa0/106290575'
+      assign clip_name = 'OneLaser Cobra: official product tour'
+      assign clip_talk = true
     when 'cobra-10-100w-co2-laser-engraver-cutter'
-      assign clip = 'e3c130ded78245db8e759dcd7bd5c562/106261296'
-      assign clip_name = 'OneLaser Cobra 10'
+      assign clip = '7388f453ad4549a394f7eb164fbf8fa0/106290575'
+      assign clip_name = 'OneLaser Cobra: official product tour'
+      assign clip_talk = true
     when 'cobra-14-130w-co2-laser-engraver-cutter'
-      assign clip = 'c96a3375d7fd4ed1aced54f3afa67e6e/106261297'
-      assign clip_name = 'OneLaser Cobra 14'
+      assign clip = '7388f453ad4549a394f7eb164fbf8fa0/106290575'
+      assign clip_name = 'OneLaser Cobra: official product tour'
+      assign clip_talk = true
     when 'vertigo-vertical-laser-engraver'
       assign clip = '3201eae263b3430492e4f81a2c4bef8a/106261298'
       assign clip_name = 'OneLaser VertiGo'
@@ -52,9 +58,11 @@
   {%- assign clip_id = clip | split: '/' | first -%}
   {%- assign clip_no = clip | split: '/' | last -%}
   {%- capture clip_poster -%}https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/{{ clip_id }}.thumbnail.0000000000.jpg{%- endcapture -%}
-  {%- if place == 'chip' -%}
+  {%- if place == 'chip' and clip_talk -%}
+    <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="480" height="270" style="aspect-ratio: 16/9; object-fit: cover;" aria-label="{{ clip_name }}" poster="https://cdn.shopify.com/s/files/1/0747/8748/7778/files/preview_images/9a353d01540349309d77bd9f8d36c9aa.thumbnail.0000000000.jpg?width=240"><source src="https://cdn.shopify.com/videos/c/o/v/9a353d01540349309d77bd9f8d36c9aa.mp4" type="video/mp4"></video>
+  {%- elsif place == 'chip' -%}
     <video class="slide_video_auto" autoplay muted loop playsinline preload="none" width="852" height="480" style="aspect-ratio: 16/9; object-fit: cover;" aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=240"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.SD-480p-0.9Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
   {%- else -%}
-    <video class="slide_video_auto" muted loop playsinline preload="none" {% if clip_upright %}width="720" height="810"{% else %}width="1280" height="720"{% endif %} aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=1280"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
+    <video class="slide_video_auto" muted {% if clip_talk %}data-os26-talk="Cobra 10"{% else %}loop{% endif %} playsinline preload="none" {% if clip_upright %}width="720" height="810"{% else %}width="1280" height="720"{% endif %} aria-label="{{ clip_name }}" poster="{{ clip_poster }}?width=1280"><source src="https://cdn.shopify.com/videos/c/vp/{{ clip_id }}/{{ clip_id }}.HD-720p-1.6Mbps-{{ clip_no }}.mp4" type="video/mp4"></video>
   {%- endif -%}
 {%- endif -%}

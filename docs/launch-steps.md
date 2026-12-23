@@ -44,7 +44,7 @@
 |---|---|
 | 首页"台式"分类的卡片和那行说明（"XRF Gen2 also comes in 70W"） | `src/data/site.js` 的 `homeTabs`（五种语言的说明一起改） |
 | 首页给卡片准备的商品数据 | `shopify-theme/snippets/os26-data.liquid` 里 "XRF Gen2 is in no collection yet" 那一行 |
-| 助手的回答和链接、首页卡片、机器对比 | `src/data/site.js` 的 `HIDDEN` 里加上它的地址。加上后除了它自己的商品页，别处都不再出现，助手也不给链接和价格 |
+| 助手的回答和链接、首页卡片、机器对比 | `src/data/site.js` 的 `HIDDEN` 里加上它的地址。加上后除了它自己的商品页，别处都不再出现，助手也不给链接和价格。加不加，自动检查都能通过 |
 | 初代 XRF 页的切换条 | `theme-patches/product.xrf-model.json`（切换条在 `scripts/pdp-plans.py` 里定） |
 | XT 页的切换条 | `theme-patches/product.xt-model.json` |
 | 对应的检查 | `scripts/check-pdp.mjs`（切换条三格）、`scripts/check-home-media.mjs`（首页卡片） |

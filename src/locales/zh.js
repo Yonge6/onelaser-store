@@ -2091,7 +2091,7 @@ export default {
   "A sensor watches the lens temperature in real time and warns you before heat can damage it.": "传感器实时监测镜片温度，过热伤到镜片之前就提醒你。",
   "Fewer tube changes.": "少换激光管。",
   "The RF laser tube in XRF and Hydra Gen2 is rated for up to 30,000 hours, so you stop for tube changes less often.": "XRF 和 Hydra Gen2 的 RF 激光管额定寿命最长 30,000 小时，不用老是停工换管。",
-  "Fewer redos on repeat orders.": "回头单也不用返工。",
+  "Fewer redos on repeat orders.": "回头单，少返工。",
   "XRF and Hydra Gen2 return to the same spot within 0.01 mm, so second passes and repeat jobs line up.": "XRF 和 Hydra Gen2 每次都能回到同一位置，误差在 0.01 毫米以内，第二遍雕刻和重复做的单子都对得上。",
   "Catch heat before it costs you.": "过热早发现，少花冤枉钱。",
   "Hydra Gen2 watches lens and rail temperature, alerts you early and cuts the laser output to help prevent damage.": "Hydra Gen2 会盯着镜片和导轨的温度，提前提醒你，并切断激光输出，帮助避免损坏。",
