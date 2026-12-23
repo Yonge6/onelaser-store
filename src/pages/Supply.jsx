@@ -11,7 +11,8 @@ import colors from "../data/swatches.json";
 import { Icon, Link, QtyStepper } from "../components/ui.jsx";
 import Lightbox, { two } from "../components/Lightbox.jsx";
 import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
-import { keepAsking } from "../shopify/booking.js";
+import { askMonth, hasDays, keepAsking } from "../shopify/booking.js";
+import { previewBar } from "../shopify/preview.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
    machine?). The buy area is the Hydra page's (the user, 12-21: "头部样式应该要和Hydra购买页差不多…整体要看上去是一个网站的";
@@ -93,7 +94,7 @@ function Bar({ watch, price, line, button }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     if (!watch.current) return undefined;
-    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting), { rootMargin: `0px 0px -${previewBar()}px` });
     io.observe(watch.current);
     return () => io.disconnect();
   }, [watch]);
@@ -332,6 +333,31 @@ const labelBooking = (el) => {
   const now = b.textContent.trim();
   if ((now === "Schedule Your Time" || now === b.dataset.os26Label) && now !== t("Schedule Your Time")) { b.textContent = t("Schedule Your Time"); b.dataset.os26Label = b.textContent; }
 };
+const bookingBox = () => document.getElementById("appointo-modal");
+const bookingOpen = () => (bookingBox()?.getClientRects().length || 0) > 0;
+/* The popup the app opens from that button asks for its days only then, and once. Lost or refused: asked for again (booking.js), with the
+   words and the button of the free call's card on top. When the month cannot be asked for by itself, the popup is opened anew. */
+function watchPopup() {
+  let keep = null, note = null;
+  const tell = (x) => {
+    const bad = x === "slow" || x === "stuck";
+    if (!bad) { note?.remove(); return; }
+    note ||= Object.assign(document.createElement("div"), { className: "cs-appt-wait" });
+    note.setAttribute("role", "status");
+    const p = document.createElement("p"), b = document.createElement("button");
+    p.textContent = t("That did not load. Check your connection and try again."); b.type = "button"; b.textContent = t("Try again");
+    b.addEventListener("click", () => keep?.again());
+    note.replaceChildren(p, b);
+    bookingBox()?.querySelector("#appointo-body-calendar")?.before(note);
+  };
+  const anew = () => { const shown = note?.isConnected; bookingBox()?.querySelector(".appointo-close")?.click(); document.getElementById("appointo-btn")?.click(); if (shown) tell("slow"); };
+  const timer = setInterval(() => {
+    const on = bookingOpen();
+    if (on && !keep) keep = keepAsking({ here: (stood) => !bookingOpen() || hasDays(bookingBox(), stood), ask: (again) => { if (again) anew(); }, month: () => askMonth(bookingBox()), tell, asked: true });
+    else if (!on && keep) { keep.stop(); keep = null; note?.remove(); }
+  }, 300);
+  return () => { clearInterval(timer); keep?.stop(); note?.remove(); };
+}
 function BookButton({ handle }) {
   const host = useRef(null);
   useLayoutEffect(() => {
@@ -349,23 +375,31 @@ function BookButton({ handle }) {
     const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
     /* came here to book (bookingUrl, src/data/supplies.js: cart suggestions, home, assistant): the calendar opens as soon
        as the app has made its button, once */
-    let open = window.location.hash === "#book";
-    const ready = () => {
-      labelBooking(el);
-      const b = open && el.querySelector("#appointo-btn");
-      if (!b) return;
-      open = false;
-      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
-      setTimeout(() => b.click());
+    const usable = () => { const b = el.querySelector("#appointo-btn"); return b && b.style.opacity !== "0.5" ? b : null; };
+    let tapped = null, at = 0, opening = 0;
+    /* wanted until the calendar really stands open: a first press can come to nothing (the app still on its way), then it is pressed again */
+    const openIt = () => {
+      if (bookingOpen()) {
+        clearInterval(opening);
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+        return;
+      }
+      const b = usable();
+      if (!b || (b === tapped && Date.now() - at < 5000)) return;
+      tapped = b; at = Date.now();
+      b.click();
     };
+    if (window.location.hash === "#book") opening = setInterval(openIt, 250);
+    const ready = () => labelBooking(el);
     const watch = new MutationObserver(ready);
     watch.observe(el, { childList: true, subtree: true });
     ready();
     el.addEventListener("keydown", key);
     /* the app's answer was refused or lost: asked again (booking.js), or the button would do nothing. Until its calendar is loaded the app
        keeps its button half faded. */
-    const keep = keepAsking({ here: () => { const b = el.querySelector("#appointo-btn"); return !!b && b.style.opacity !== "0.5"; }, ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
-    return () => { keep.stop(); watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
+    const keep = keepAsking({ here: () => !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
+    const paid = watchPopup();
+    return () => { keep.stop(); paid(); clearInterval(opening); watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
   useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
   if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;

@@ -153,8 +153,8 @@ function warmBooking() {
     held.innerHTML = CALENDAR;
     document.body.append(held);
     keepPart("booking", held);
-    /* the free call's calendar, not this machine (src/shopify/shop.js); asked for again when it fails (booking.js), until a popup takes it over */
-    held.os26Keeper = keepAsking({ here: () => hasDays(held), ask: (again) => { if (again) held.innerHTML = CALENDAR; held.dataset.os26Asked = "1"; drawBookingCalendar(); }, tell: (x) => { if (x === "ready") setTimeout(() => held.os26Keeper.stop()); }, alone: false });
+    /* the free call's calendar, not this machine (src/shopify/shop.js); asked for again when it fails (booking.js), a few times only while nobody has asked to see it; the popup goes on from there */
+    held.os26Keeper = keepAsking({ here: (stood) => hasDays(held, stood), tries: 4, ask: (again) => { if (again) held.innerHTML = CALENDAR; held.dataset.os26Asked = "1"; drawBookingCalendar(); }, tell: (x) => { if (x === "ready") setTimeout(() => held.os26Keeper.stop()); }, alone: false });
   };
   const idle = () => ("requestIdleCallback" in window ? requestIdleCallback(draw, { timeout: 3000 }) : setTimeout(draw, 1500));
   if (document.readyState === "complete") idle();

@@ -1395,10 +1395,11 @@
     let timer = 0;
     new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(refresh, 120); }).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "class", "checked"] });
     box.addEventListener("change", () => setTimeout(refresh, 120));
+    const under = window.Shopify?.theme && window.Shopify.theme.role !== "main" ? 68 : 0; // a draft's own bar lies there (preview.js)
     const place = () => {
       const b = real();
       const r = b && b.getBoundingClientRect();
-      bar.classList.toggle("on", !!r && (r.bottom < 60 || r.top > window.innerHeight - 20));
+      bar.classList.toggle("on", !!r && (r.bottom < 60 || r.top > window.innerHeight - 20 - under));
     };
     window.addEventListener("scroll", place, { passive: true });
     window.addEventListener("resize", place);

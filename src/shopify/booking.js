@@ -6,22 +6,33 @@ export const CALENDAR = '<div class="appointo-custom-btn" data-appointo-product-
 
 /** Something of the app's stands there (its calendar, with or without open days). */
 export const framed = (el) => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
-/** …and the days have come: the app keeps a cover over them until its server has said which are open. */
-export const hasDays = (el) => framed(el) && !el.querySelector(".vanilla-calendar-loader-overlay--visible") && (!!el.querySelector(".vanilla-calendar-date") || !el.querySelector('[class*="vanilla-calendar"]'));
+/** …and the days have come: open days, or the app's own words that this month has none. Days alone say nothing: after a refused answer the
+    app takes its cover away and leaves every day gray. stood = they have been there before: a page after the calendar has none, and is fine. */
+export const hasDays = (el, stood = false) => framed(el) && !el.querySelector(".vanilla-calendar-loader-overlay--visible")
+  && (el.querySelector(".vanilla-calendar-date") ? !!el.querySelector(".vanilla-calendar-date--active, #apt-no-availability") : stood && !el.querySelector('[class*="vanilla-calendar"]'));
+/** Asks for the month in view again and leaves the month where it is (the app does that when a time zone is picked). false: it cannot be. */
+export function askMonth(el) {
+  const zone = el.querySelector("#appointo-timezone-select");
+  if (!zone?.value || zone.options.length < 2 || !el.querySelector(".vanilla-calendar-date")) return false;
+  zone.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+}
 
 const WAITS = [8000, 12000, 15000, 20000, 30000, 60000]; // how long an answer may take before it is asked for again
 const SOON = [1500, 4000, 8000, 15000, 30000, 60000]; // after a request that failed for certain
-const ASKED = /appointo\.me\/scripttag\/(product|calendar_availability)\b/;
+const ASKED = /appointo\.me\/scripttag\/(product|calendar_availability|next_availabile_timeslot)\b/;
 const SRC = 'script[src*="appointo_bundle"]';
 
 const LATE = 20000; // the app's script itself: a weak line needs its time, asking for it anew too early would only start it over
 
-/* here(): what is waited for has come. ask(again): asks the app for it; again = what stands there half drawn goes first.
-   tell("wait" | "slow" | "ready"). asked: the app has been asked already (drawn ahead of time). alone: the app draws it by itself when
-   its script arrives (every page but a machine's, where it looks for that machine instead). Gives { again, look, stop }. */
-export function keepAsking({ here, ask, tell = () => {}, asked = false, alone = true, w = window, d = document }) {
+/* here(stood): what is waited for has come; stood = it has been there before. ask(again): asks the app for it; again = what stands there half
+   drawn goes first. Once it has stood it is the visitor's: a later month that does not come is asked for with month() and never cleared
+   by itself, only by the visitor's "Try again" when month() cannot. tell("wait" | "slow" | "ready" | "stuck"): stuck = the calendar stands,
+   this month does not come. tries: gives up after so many (a calendar nobody has asked to see). asked: the app has been asked already (drawn ahead of time). alone: the app draws it by itself when
+   its script arrives (every page but a machine's, where it looks for that machine instead). Gives { again, look, stop, given }. */
+export function keepAsking({ here, ask, month = () => false, tell = () => {}, tries = Infinity, asked = false, alone = true, w = window, d = document }) {
   const there = () => typeof w.onRefreshAppointoWidget === "function", clock = () => w.Date.now();
-  let n = 0, since = asked ? clock() : 0, from = clock(), said = "", over = 0, missing = false;
+  let n = 0, since = asked ? clock() : 0, from = clock(), said = "", over = 0, missing = false, stood = false;
   const say = (x) => { if (x !== said) { said = x; tell(x); } };
   const fetchApp = () => {
     const old = d.querySelector(SRC);
@@ -30,14 +41,21 @@ export function keepAsking({ here, ask, tell = () => {}, asked = false, alone = 
     s.src = old.src; s.async = true;
     old.replaceWith(s);
   };
-  const go = () => { since = from = clock(); over = 0; if (there()) ask(true); else fetchApp(); };
+  const go = (wanted) => {
+    since = from = clock(); over = 0;
+    if (!there()) return fetchApp();
+    if (stood && (month() || !wanted)) return undefined;
+    stood = false;
+    return ask(true);
+  };
   const look = () => {
     const now = clock();
-    if (here()) { n = over = 0; since = from = now; say("ready"); return; }
-    if (said !== "slow") say("wait");
+    if (here(stood)) { stood = true; n = over = 0; since = from = now; say("ready"); return; }
+    if (n >= tries) return;
+    if (!stood && said !== "slow") say("wait");
     if (!there()) {
       missing = true;
-      if (now - from < LATE) return;
+      if (now - from < LATE * Math.min(n + 1, 3)) return;
       n += 1; say("slow"); go();
       return;
     }
@@ -45,7 +63,7 @@ export function keepAsking({ here, ask, tell = () => {}, asked = false, alone = 
     if (!since) { since = from = now; ask(false); return; }
     if (over ? now < over : now - from < WAITS[Math.min(n, WAITS.length - 1)]) return;
     n += 1;
-    if (n > 1) say("slow"); // the second time in vain: the visitor is told, and it goes on in the background
+    if (n > 1) say(stood ? "stuck" : "slow"); // the second time in vain: the visitor is told, and it goes on in the background
     go();
   };
   /* Its errors are kept from us (a script of another site), but the browser's list of requests says how each of them ended. An answer that
@@ -53,17 +71,18 @@ export function keepAsking({ here, ask, tell = () => {}, asked = false, alone = 
   let list = null;
   try {
     list = new w.PerformanceObserver((l) => {
-      if (since && !over && !here() && l.getEntries().some((x) => ASKED.test(x.name) && (x.responseStatus === 0 || x.responseStatus >= 400))) over = clock() + SOON[Math.min(n, SOON.length - 1)];
+      if (since && !over && !here(stood) && l.getEntries().some((x) => ASKED.test(x.name) && (x.responseStatus === 0 || x.responseStatus >= 400))) over = clock() + SOON[Math.min(n, SOON.length - 1)];
     });
     list.observe({ type: "resource" });
   } catch { /* an older browser: the waiting times do */ }
-  const back = () => { if (!here()) { n = 0; go(); } };
+  const back = () => { if (!here(stood)) { n = 0; go(); } };
   w.addEventListener("online", back);
   const timer = w.setInterval(look, 400);
   look();
   return {
     look,
-    again: () => { n = 0; say("wait"); go(); },
+    given: () => n >= tries,
+    again: () => { n = 0; say(stood ? "ready" : "wait"); go(true); },
     stop: () => { w.clearInterval(timer); list?.disconnect(); w.removeEventListener("online", back); },
   };
 }

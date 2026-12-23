@@ -1,6 +1,7 @@
 /* Refurbished machines (sections/os26-refurb.liquid, os26-refurb-item.liquid): the pages are the theme's; this file
    takes "Buy now" straight to checkout and puts the fixed words (data-t) into the visitor's language. */
 import { figure, onLang, t, tf } from "../i18n.js";
+import { previewBar } from "./preview.js";
 
 const FIGURES = ".rf-specs dd:not([data-t]), .rf-specs summary span:not([data-t]), .rf-points span:not([data-t])"; // not in the word list
 
@@ -111,7 +112,7 @@ function bar(page) {
   const strip = page.querySelector(".rf-bar"), main = page.querySelector(".rf-buy .rf-now");
   if (!strip || !main || typeof IntersectionObserver !== "function") return;
   const press = strip.querySelector("button"), same = () => { press.disabled = main.disabled; press.classList.toggle("busy", main.classList.contains("busy")); };
-  new IntersectionObserver(([e]) => { strip.hidden = e.isIntersecting; }).observe(main);
+  new IntersectionObserver(([e]) => { strip.hidden = e.isIntersecting; }, { rootMargin: `0px 0px -${previewBar()}px` }).observe(main);
   new MutationObserver(same).observe(main, { attributes: true, attributeFilter: ["disabled", "class"] });
   press.addEventListener("click", () => main.click());
   // what went wrong is written under the main button

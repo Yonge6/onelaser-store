@@ -8,11 +8,14 @@
 <style>
   /* The tab "Get $50 Code" lies over everything: it waits while a panel or popup of ours is open */
   html:has(.ai-panel,#os26-layer [aria-modal="true"],.cd,.os26-sheet[open]) :is([class*="kl-teaser"],[class*="kl-teaser"] *){visibility:hidden!important}
+  /* Its words lead to the popup below, so it goes where that goes: a tab that opens nothing is worse than none */
+  html:has(cart-drawer.active) :is([class*="kl-teaser"],[class*="kl-teaser"] *){visibility:hidden!important}
   /* Never between a buyer and "Check out": not over the open side cart (it comes when that is closed), not on the cart page (it comes on
      the next page). There it lay over the button and took the keyboard, a few seconds after the page was scrolled. */
   html:has(cart-drawer.active) [role="dialog"]:has(>div>[data-testid="POPUP"]){display:none!important}
   {%- if template.name == 'cart' %}
   [role="dialog"]:has(>div>[data-testid="POPUP"]){display:none!important}
+  :is([class*="kl-teaser"],[class*="kl-teaser"] *){display:none!important}
   html body.klaviyo-prevent-body-scroll{overflow:visible!important;position:static!important}
   {%- endif %}
   [role="dialog"]:has(>div>[data-testid="POPUP"]){background:rgba(17,17,20,.5)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

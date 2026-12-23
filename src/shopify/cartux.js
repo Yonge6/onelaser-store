@@ -8,6 +8,7 @@
 import { t, tf } from "../i18n.js";
 import { spoken } from "./pagetext.js";
 import { NOTE, planWords } from "./preorder.js";
+import { previewBar } from "./preview.js";
 import { COLLECTION_URL } from "./shop.js";
 import { drawTurn, swaps } from "./swap.js";
 
@@ -147,7 +148,7 @@ function payBar() {
     bar.classList.toggle("on", on);
     document.documentElement.classList.toggle("os26-paybar-on", on);
   };
-  const io = new IntersectionObserver(([x]) => { seen = x.isIntersecting; draw(); });
+  const io = new IntersectionObserver(([x]) => { seen = x.isIntersecting; draw(); }, { rootMargin: `0px 0px -${previewBar()}px` });
   const main = foot.querySelector("#checkout");
   if (main) io.observe(main);
   if (main) new MutationObserver(draw).observe(main, { attributes: true, attributeFilter: ["disabled"] });

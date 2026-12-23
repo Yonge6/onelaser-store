@@ -5,7 +5,7 @@ import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
 import { SHOP, drawBookingCalendar, keepPart, takePart } from "../shopify/shop.js";
-import { CALENDAR, framed, hasDays, keepAsking } from "../shopify/booking.js";
+import { askMonth, CALENDAR, framed, hasDays, keepAsking } from "../shopify/booking.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
@@ -320,8 +320,8 @@ function bookingStep(el) {
 const HINT = { 1: "day", 2: "time", 3: "next", 4: "details" };
 function StoreBooking() {
   const host = useRef(null);
-  const [load, setLoad] = useState("wait"); // "wait", "slow" (asked twice in vain, still asking), "ready"
-  const ready = load === "ready";
+  const [load, setLoad] = useState("wait"); // "wait", "slow" (asked twice in vain, still asking), "ready", "stuck" (it stands, but the month picked does not come)
+  const ready = load === "ready" || load === "stuck";
   const keeper = useRef(null);
   const [step, setStep] = useState(1);
   useEffect(() => {
@@ -359,9 +359,9 @@ function StoreBooking() {
     /* Asked for by the page itself (the booking page's own calendar: the app draws it as it arrives) or ahead of time (entry.jsx)?
        Then not a second time now: it would only be fetched and drawn twice. */
     const alone = !/\/products\//.test(window.location.pathname);
-    const asked = !!pre && (framed(el) || !!pre.dataset.os26Asked || (pre.dataset.os26Keep === "booking" && alone));
+    const asked = !!pre && !pre.os26Keeper?.given() && (framed(el) || !!pre.dataset.os26Asked || (pre.dataset.os26Keep === "booking" && alone));
     const ask = (again) => { if (again || !el.firstChild) el.innerHTML = CALENDAR; drawBookingCalendar(); }; // also on a machine page (src/shopify/shop.js)
-    const keep = keeper.current = keepAsking({ here: () => hasDays(el), ask, tell: setLoad, asked, alone });
+    const keep = keeper.current = keepAsking({ here: (stood) => hasDays(el, stood), ask, month: () => askMonth(el), tell: setLoad, asked, alone });
     const seen = new MutationObserver(keep.look);
     seen.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     return () => { seen.disconnect(); keep.stop(); keepIt(); };
@@ -378,6 +378,7 @@ function StoreBooking() {
           <p>{t(load === "slow" ? "That did not load. Check your connection and try again." : "Loading available dates and times…")}</p>
           {load === "slow" && <button type="button" onClick={() => keeper.current?.again()}>{t("Try again")}</button>}
         </div>}
+        {load === "stuck" && <div className="cs-appt-wait" role="status"><p>{t("That did not load. Check your connection and try again.")}</p><button type="button" onClick={() => keeper.current?.again()}>{t("Try again")}</button></div>}
         {!ready && <CalendarGhost />}
         {ready && (
           <ol className="cs-bsteps" aria-label={t("Booking steps")}>
