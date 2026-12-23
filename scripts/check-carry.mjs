@@ -49,6 +49,12 @@ refill(page(gone), { typed: [["name", "Pat"]], boxes: [], lists: [["topic", "Tec
 if (gone[0].value !== "Sales question" || gone[0].changes) fails.push("an option the live page does not have must not be picked");
 if (gone[1].value !== "Sam") fails.push("a field the live page filled itself must keep its value");
 
+/* A chosen file cannot be put back by a script (the browser throws), and a field that was off had nothing typed in. */
+const file = { ...text("attachment_1", "C:\\fakepath\\a.jpg"), type: "file" }, off = { ...text("said", "x"), matches: (q) => q === ":disabled" };
+if (filled(page([file, off])).typed.length) fails.push("a chosen file and a field that is switched off must not be carried over");
+const fileNow = { ...text("attachment_1"), type: "file", get value() { return ""; }, set value(v) { throw new Error("InvalidStateError"); } };
+try { refill(page([fileNow]), filled(page([file])), () => ({})); } catch { fails.push("putting the page back must never write into a file field"); }
+
 const entry = readFileSync("src/shopify/entry.jsx", "utf8");
 if (!/const before = filled\(el\);[\s\S]*createRoot\(el\)\.render[\s\S]*refill\(el, before\);/.test(entry)) fails.push("src/shopify/entry.jsx: mount() must read with filled(el) before drawing and put back with refill(el, before) after it");
 

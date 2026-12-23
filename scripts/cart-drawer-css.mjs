@@ -7,6 +7,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import postcss from "postcss";
 import { nearest, weight } from "../src/typeScale.js";
+import { pseudoElement } from "./css-selector.mjs";
 
 const from = process.argv[2];
 const read = (f) => readFileSync(join(from, f), "utf8");
@@ -22,8 +23,8 @@ function tie(sel) {
   const s = sel.trim();
   if (/^(html|body|:root)$/.test(s)) return null;
   if (!names(s).every((n) => words.has(n))) return null;
-  const at = s.search(/::?(before|after|placeholder|marker|-webkit|-moz|part|selection|backdrop)/); // the drawer's mark goes before a pseudo-element
-  return at < 0 ? s + IN : (s.slice(0, at) || "*") + IN + s.slice(at);
+  const at = pseudoElement(s); // the drawer's mark goes before a pseudo-element, else at the end
+  return at < 0 ? s + IN : (at && !/[\s>+~]$/.test(s.slice(0, at)) ? s.slice(0, at) : `${s.slice(0, at)}*`) + IN + s.slice(at);
 }
 const rem = (v) => v.replace(/(-?\d*\.?\d+)rem\b/g, (_, n) => `${+(n * 10).toFixed(3)}px`); // the theme's rem is 10px, ours is not
 const all = postcss.root(), used = new Set();

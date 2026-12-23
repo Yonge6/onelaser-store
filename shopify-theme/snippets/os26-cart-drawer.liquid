@@ -18,8 +18,6 @@
     step_error: {{ 'sections.quick_order_list.step_error' | t: step: '[step]' | json }},
   };
 </script>
-<script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
-<script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
 {%- assign os26_popover = 'quantity-popover.css' | asset_url | stylesheet_tag -%}
 {%- assign os26_card = 'component-card.css' | asset_url | stylesheet_tag -%}

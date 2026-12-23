@@ -36,6 +36,9 @@ export function openOldCart(e) {
   icon.click();
 }
 
+/* numbers of the drawer refreshes (bridgeOldTheme) */
+let asked = 0, shown = 0, drawing = false;
+
 /** Keeps both sides up to date. "refresh" reads the store's cart again for the new menu's count. */
 /** refresh: re-read the cart; addToCart: cart.js's add (passed in, as cart.js loads this file). */
 export function bridgeOldTheme(refresh, addToCart) {
@@ -51,9 +54,6 @@ export function bridgeOldTheme(refresh, addToCart) {
      itself (it redraws the drawer with its own, newer answer) makes every answer still on its way too old as well;
      not when that change is announced while we are filling the drawer ourselves ("drawing"), which is no news.
      Kept by scripts/check-old-drawer.mjs. */
-  let asked = 0;
-  let shown = 0;
-  let drawing = false;
   if (typeof window.subscribe === "function") window.subscribe("cart-update", () => { if (!drawing) shown = asked; soon(); }); // assets/pubsub.js of the old theme
   // The new menu changed the cart (an "Add to cart" in the menu) → the old theme's drawer, or the cart page itself.
   document.addEventListener("os26:cart-added", (e) => { redrawn = redraw(e); });
@@ -82,43 +82,59 @@ export function bridgeOldTheme(refresh, addToCart) {
       } finally { drawing = false; }
     } catch { if (mine > shown) staleDrawer(d); } // drawing it failed: the drawer may hold the old cart
   }
-  /* Fill the drawer with the cart as it is now, without opening it (the check after a drawer Add, below). */
-  const fillNow = async () => {
+  // one of several options is in, the others are on their way: the drawer shows it without opening
+  document.addEventListener("os26:cart-behind", () => {
     const d = drawer();
-    const sections = d && (await askSections());
-    if (!sections) return false;
-    shown = asked += 1;
-    drawing = true;
-    try { fillQuietly(d, sections); } finally { drawing = false; }
-    return true;
-  };
-  drawerExtras(addToCart, fillNow);
+    if (d) redrawn = refillDrawer().then(async (ok) => { if (!ok && !(await refillDrawer())) staleDrawer(d); });
+  });
+  drawerExtras(addToCart);
 }
 
-/** The drawer with the cart as it is now, not opened by it. */
+/** The drawer with the cart as it is now, not opened by it. True once it shows it (or something newer). */
 export async function refillDrawer() {
-  const d = drawer(), sections = d && (await askSections());
-  if (sections) fillQuietly(d, sections);
+  const d = drawer();
+  if (!d) return false;
+  const mine = (asked += 1); // before asking: an answer that comes back late never covers a newer one
+  const sections = await askSections();
+  if (!sections) return false;
+  if (mine <= shown) return true;
+  shown = mine;
+  delete d.dataset.os26Stale;
+  drawing = true;
+  try { fillQuietly(d, sections); } finally { drawing = false; }
+  return true;
 }
 
+/* No answer in this time counts as none: Check out is held meanwhile and must not wait for ever. */
+const ANSWER = 8000;
+async function ask(path) {
+  let timer = 0;
+  try {
+    return await Promise.race([
+      fetch(`${window.Shopify?.routes?.root || "/"}${path}`, { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+      new Promise((r) => { timer = setTimeout(() => r(null), ANSWER); }),
+    ]);
+  } catch { return null; } finally { clearTimeout(timer); }
+}
 async function askSections() {
-  try {
-    const r = await fetch(`${window.Shopify?.routes?.root || "/"}?sections=cart-drawer,cart-icon-bubble`, { headers: { Accept: "application/json" } });
-    const sections = r.ok ? await r.json() : null;
-    return typeof sections?.["cart-drawer"] === "string" ? sections : null;
-  } catch { return null; }
+  const sections = await ask("?sections=cart-drawer,cart-icon-bubble");
+  return typeof sections?.["cart-drawer"] === "string" ? sections : null;
 }
 
-/* Does the drawer show the store's cart? Its footer total against /cart.js (cents). null = can't tell. */
+/* Does the drawer show the store's cart? Line by line (key: option, plan and notes; quantity) and the total, as the drawer was
+   drawn with them (snippets/os26-cart-pay.liquid): two items of the same price swapped in another tab leave the total as it is.
+   null = can't tell. */
 async function drawerMatchesCart(d) {
-  const text = d.querySelector(".drawer__footer .totals__total-value")?.textContent || "";
-  const shown = Number(text.replace(/[^0-9]/g, ""));
-  if (!text || !Number.isFinite(shown)) return null;
-  try {
-    const r = await fetch(`${window.Shopify?.routes?.root || "/"}cart.js`, { headers: { Accept: "application/json" } });
-    const cart = r.ok ? await r.json() : null;
-    return typeof cart?.total_price === "number" ? cart.total_price === shown : null;
-  } catch { return null; }
+  const drawn = d.querySelector("[data-os26-cart]")?.dataset.os26Cart;
+  if (typeof drawn !== "string") return null;
+  const cart = await ask("cart.js");
+  return Array.isArray(cart?.items) ? `${cart.items.map((i) => `${i.key}:${i.quantity}`).join(",")}|${cart.total_price}` === drawn : null;
+}
+/* Check out is free only when the drawer is known to show the store's cart: when it does not, or nobody can tell, it is
+   filled again; still not known, and the cart page takes over. */
+async function makeSure(d) {
+  if ((await drawerMatchesCart(d)) === true) return;
+  if (!(await refillDrawer()) || (await drawerMatchesCart(d)) !== true) staleDrawer(d);
 }
 
 /** The drawer's redraw after the latest add (done when the drawer shows the new cart, or was marked stale). */
@@ -134,7 +150,7 @@ function staleDrawer(d) {
    - Its heading says "Added to your cart" when it opens after an add (it is then filled by renderContents, whoever added:
      the product page, the new menu, its own Add buttons) and "Your cart" when opened from the cart symbol.
    - "Add" in its "Pairs well with it" list adds that item, and the drawer is redrawn as after any add from the new menu. */
-function drawerExtras(addToShopCart, fillNow) {
+function drawerExtras(addToShopCart) {
   const d = drawer();
   if (!d) return;
   const mark = (on) => d.classList.toggle("os26-added", on);
@@ -157,7 +173,7 @@ function drawerExtras(addToShopCart, fillNow) {
      redraws the drawer; refused or not known → cart.js says so and the button can be pressed again. */
   /* While such an add runs, Check out, the quick-pay buttons, View cart and the item quantities are held
      ("os26-adding"): checking out then could leave the item out, or charge a total the drawer does not show yet.
-     Released once the store has answered and the drawer's total is the store's cart total (looked up in /cart.js; if
+     Released once the store has answered and the drawer shows the store's cart (makeSure: compared with /cart.js; if
      not, the drawer is filled again, and if it still differs the cart page takes over), or the add is refused / not
      known. Kept by scripts/check-old-drawer.mjs. */
   let adding = 0;
@@ -178,10 +194,7 @@ function drawerExtras(addToShopCart, fillNow) {
       if (ok === true) { // wait for the redraw the "os26:cart-added" of this add started; a store that never answers sends the cart page instead
         const late = await Promise.race([redrawn.then(() => false), new Promise((r) => setTimeout(() => r(true), 10000))]);
         if (late) staleDrawer(d);
-        else if ((await drawerMatchesCart(d)) === false) { // a quantity change of the theme crossed the add
-          const again = typeof fillNow === "function" && (await fillNow());
-          if (!again || (await drawerMatchesCart(d)) === false) staleDrawer(d);
-        }
+        else await makeSure(d); // a quantity change of the theme may have crossed the add
       }
       else if (b.isConnected) b.removeAttribute("aria-busy");
     } finally {
@@ -196,7 +209,7 @@ function drawerExtras(addToShopCart, fillNow) {
     adding += 1;
     d.classList.add("os26-adding");
     try {
-      if ((await drawerMatchesCart(d)) === false && (!(await fillNow()) || (await drawerMatchesCart(d)) === false)) staleDrawer(d);
+      await makeSure(d);
     } finally {
       adding -= 1;
       if (!adding) d.classList.remove("os26-adding");

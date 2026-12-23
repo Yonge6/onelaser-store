@@ -30,7 +30,7 @@ const answer = (ok, body, status = ok ? 200 : 422) => ({ ok, status, json: async
 let plan = {};
 let posts = 0; // add requests that really went out
 let events = 0; // "os26:cart-added" told to the page
-globalThis.document.dispatchEvent = () => { events += 1; };
+globalThis.document.dispatchEvent = (e) => { if (e.type === "os26:cart-added") events += 1; };
 const next = (x) => (Array.isArray(x) ? (x.length > 1 ? x.shift() : x[0]) : x); // a list of answers is used up in order
 const changes = []; // what /cart/change.js was asked to set
 globalThis.fetch = async (url, o) => {
@@ -304,8 +304,8 @@ await fewLeft("only 2 left, both put in: red is done, blue follows", 82, "Only 2
 await fewLeft("sold out: red leaves the list, blue follows", 83, "The product is already sold out.", 0, { left: { 72: 1 }, again: {} });
 const supply = (await import("node:fs")).readFileSync("src/pages/Supply.jsx", "utf8");
 if (!/pickList\(/.test(supply) || !/\.send\(\{/.test(supply)) fails.push("src/pages/Supply.jsx: several colours are added with pickList(...).send (src/addPicked.js), not a loop of its own");
-if (!/<input type="checkbox" checked=\{withIt\}/.test(supply) || !/useState\(false\);\n  const \[rest, showRest\]/.test(supply) || (supply.match(/\.send\(\{/g) || []).length < 2) fails.push("src/pages/Supply.jsx: what goes with an accessory can be ticked (never ticked by itself) and is added with it through pickList(...).send");
-if ((supply.match(/disabled=\{busy/g) || []).length < 3) fails.push("src/pages/Supply.jsx: swatches, amounts and the mode button are disabled={busy} while colours are being added");
+if (!/<input type="checkbox" checked=\{withIt\}/.test(supply) || !/const \[withIt, setWithIt\] = useState\(false\);/.test(supply) || (supply.match(/\.send\(\{/g) || []).length < 2) fails.push("src/pages/Supply.jsx: what goes with an accessory can be ticked (never ticked by itself) and is added with it through pickList(...).send");
+if ((supply.match(/disabled=\{busy/g) || []).length < 6) fails.push("src/pages/Supply.jsx: swatches, amounts and the mode button are disabled={busy} while colours are being added");
 /* gpt-review 12-21, third round (blocked): the list emptied while the first colour was on its way counted as "all added", and Buy Now went to checkout with that one. */
 { cases += 1; const list = pickList(), got = []; list.edit({ 71: 1, 72: 2 });
   const ok = await list.send({ add: async (id, n) => { list.edit({}); list.edit((l) => ({ ...l, 72: 9 })); got.push([id, n]); return true; }, gone: () => false });
@@ -314,6 +314,51 @@ if ((supply.match(/disabled=\{busy/g) || []).length < 3) fails.push("src/pages/S
   let let2; const hold = new Promise((f) => { let2 = f; }); const first = list.send({ add: () => hold, gone: () => false });
   expect("pressed twice: the second press adds nothing", await list.send({ add: async () => { got.push("twice"); return true; }, gone: () => false }), false); let2(true); await first; expect("pressed twice", got.includes("twice"), false); }
 if (!/return true;\n    \};\n    const toggle/.test((await import("node:fs")).readFileSync("src/cart.jsx", "utf8"))) fails.push("src/cart.jsx: the preview's add() answers true like the store's, or a second colour is never added and Buy Now goes nowhere");
+/* An accessory with what goes with it (gpt-review 12-23, blocked): the feeder in and its base sold out → a second press added
+   the feeder again; the feeder sold out → a second press bought the base alone and went to checkout. */
+{
+  const { pairOutcome } = await import("../src/addPicked.js");
+  const buyPair = async (answers) => { // answers: "in", "out" (sold out), "?" (no answer), item first
+    const list = pickList(), sold = new Set(), asked = [], gone = (id) => sold.has(String(id)); let i = 0;
+    const press = async () => {
+      if (!Object.keys(list.now()).length) list.edit({ 71: 1, 72: 1 });
+      const all = await list.send({ gone, add: async (id) => { asked.push(id); const a = answers[i]; i += 1; if (a === "out") sold.add(String(id)); return a === "in"; } });
+      return pairOutcome(list, all, 71, 72, gone);
+    };
+    const ends = [await press()]; if (!ends[0]) ends.push(await press());
+    return [ends, asked.join()];
+  };
+  for (const [name, answers, want] of [
+    ["both in", ["in", "in"], [["paid"], "71,72"]],
+    ["the other one sold out", ["in", "out"], [["alone"], "71,72"]],
+    ["the item itself sold out: the other one is not bought", ["out"], [["out"], "71"]],
+    ["no answer for the other one: the next press sends only that", ["in", "?", "in"], [["", "paid"], "71,72,72"]],
+    ["no answer for the other one, then sold out", ["in", "?", "out"], [["", "alone"], "71,72,72"]],
+    ["no answer for the item: nothing else is sent before it", ["?", "in", "in"], [["", "paid"], "71,71,72"]],
+  ]) { cases += 1; expect(`with what goes with it: ${name}`, await buyPair(answers), want); }
+  if (!/pairOutcome\(/.test(supply) || !/if \(end === "paid" && thenCheckout\) go\("\/checkout"\)/.test(supply) || !/if \(end === "out"\) list\.edit\(\{\}\)/.test(supply)) fails.push("src/pages/Supply.jsx: what happens after the press is decided by pairOutcome (src/addPicked.js); checkout only when it says \"paid\"");
+  /* Which version goes with it: the lens holder takes 2″ and 2.5″ lenses, the 1.5″ one was added with it. */
+  const { ACCESSORIES, companions } = await import("../src/data/supplies.js");
+  const cat = JSON.parse((await import("node:fs")).readFileSync("src/data/catalog.json", "utf8")), all = Array.isArray(cat) ? cat : cat.products || Object.values(cat);
+  for (const [handle, a] of Object.entries(ACCESSORIES)) {
+    const need = a.needs?.[1] && all.find((p) => p.handle === a.needs[0]);
+    if (!need) continue;
+    cases += 1;
+    for (const x of a.needs[2] || []) if (!need.variants.some((v) => v.title === x)) fails.push(`src/data/supplies.js: ${handle} names the version "${x}", which ${need.handle} does not have`);
+    if (!a.needs[2] && need.variants.some((v) => /series|hydra|cobra|xrf/i.test(v.title))) fails.push(`src/data/supplies.js: ${need.handle} has versions for certain machines: say in "needs" of ${handle} which ones go with it`);
+    if (!companions(handle, need, "").length) fails.push(`src/data/supplies.js: no version of ${need.handle} goes with ${handle}`);
+  }
+  const lens = all.find((p) => p.handle === "2-inch-focal-lens-laser-engraver");
+  for (const m of ["", "x", "hg1"]) expect(`lenses for the magnetic holder, machine "${m}"`, companions("magswitch-lens-holder-replacement-kit", lens, m).map((v) => v.title.split('"')[0]), ["2", "2.5"]);
+}
+/* The first of several is in: the page is told at once (the drawer would otherwise show the old cart when the next one fails). */
+{
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 91);
+  const told = document.dispatchEvent, got = []; document.dispatchEvent = (e) => { got.push(e.type); };
+  plan = { add: answer(true, {}), cart: cartOf(1, 7) }; await m.addToShopCart("y", 7, 1, true);
+  plan = { add: answer(false, { description: "Sold out." }), cart: cartOf(1, 7) }; await m.addToShopCart("z", 8, 1); document.dispatchEvent = told;
+  cases += 1; expect("one in, the next refused: what the page is told", got, ["os26:cart-behind"]);
+}
 // too many requests (429) says nothing about the stock; sold out (422) does
 kept.clear(); timers.length = 0;
 m = await page("/products/y", [], 76);

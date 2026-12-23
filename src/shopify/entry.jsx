@@ -51,7 +51,7 @@ import { alignOldType } from "./oldtype.js";
 import { teamPages } from "./teampages.js";
 import { isSwapped, translateOldPage } from "./pagetext.js";
 import { keepHeadWords } from "./headwords.js";
-import { langReady, useLang } from "../i18n.js";
+import { langReady, t, useLang } from "../i18n.js";
 
 /* Popups over the page: "finder" (Find my machine), "financing" (payment estimate), "book" (the store's own booking
    calendar, as on the booking page), "reviews" (behind the owners' score) and "trustpilot" (from there). */
@@ -192,7 +192,7 @@ function start() {
   teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
   if (STORE_CART()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (STORE_CART()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
-  if (home && ticketJustSent()) toast(t("We got your ticket. Our support team will get back to you by email.")); // Zoho leads there after a ticket (src/pages/Ticket.jsx)
+  if (home && ticketJustSent()) langReady().then(() => toast(t("We got your ticket. Our support team will get back to you by email."))); // Zoho leads there after a ticket (src/pages/Ticket.jsx)
   hoverPlay(); // a video card plays while the mouse is over it (src/hoverPlay.js)
   keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }

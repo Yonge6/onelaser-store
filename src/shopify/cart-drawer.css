@@ -685,19 +685,19 @@ deferred-media:is(cart-drawer, cart-drawer *) {
   line-height: 1.5;
 }
 .customer .field input:focus~label:is(cart-drawer, cart-drawer *),
-.customer .field input:not(:is(cart-drawer, cart-drawer *):placeholder-shown)~label,
-.customer .field input:is(cart-drawer, cart-drawer *):-webkit-autofill~label {
+.customer .field input:not(:placeholder-shown)~label:is(cart-drawer, cart-drawer *),
+.customer .field input:-webkit-autofill~label:is(cart-drawer, cart-drawer *) {
   font-size: 12px;
   top: calc(var(--inputs-border-width) + 5px);
   left: calc(var(--inputs-border-width) + 20px);
   letter-spacing: 0.4px;
 }
 .field__input:focus:is(cart-drawer, cart-drawer *),
-.field__input:not(:is(cart-drawer, cart-drawer *):placeholder-shown),
-.field__input:is(cart-drawer, cart-drawer *):-webkit-autofill,
+.field__input:not(:placeholder-shown):is(cart-drawer, cart-drawer *),
+.field__input:-webkit-autofill:is(cart-drawer, cart-drawer *),
 .customer .field input:focus:is(cart-drawer, cart-drawer *),
-.customer .field input:not(:is(cart-drawer, cart-drawer *):placeholder-shown),
-.customer .field input:is(cart-drawer, cart-drawer *):-webkit-autofill {
+.customer .field input:not(:placeholder-shown):is(cart-drawer, cart-drawer *),
+.customer .field input:-webkit-autofill:is(cart-drawer, cart-drawer *) {
 }
 .field__input:is(cart-drawer, cart-drawer *)::-webkit-search-cancel-button,
 .customer .field input:is(cart-drawer, cart-drawer *)::-webkit-search-cancel-button {
@@ -707,7 +707,7 @@ deferred-media:is(cart-drawer, cart-drawer *) {
 .customer .field input:is(cart-drawer, cart-drawer *)::placeholder {
   opacity: 0;
 }
-.customer .field input:is(cart-drawer, cart-drawer *):-webkit-autofill~label {
+.customer .field input:-webkit-autofill~label:is(cart-drawer, cart-drawer *) {
   color: #fff
 }
 .text-area:is(cart-drawer, cart-drawer *) {
@@ -796,9 +796,9 @@ input[type='checkbox']:is(cart-drawer, cart-drawer *) {
   box-shadow: inherit;
   background-color: inherit;
 }
-.quantity__input:is(cart-drawer, cart-drawer *):-webkit-autofill,
-.quantity__input:is(cart-drawer, cart-drawer *):-webkit-autofill:hover,
-.quantity__input:is(cart-drawer, cart-drawer *):-webkit-autofill:active {
+.quantity__input:-webkit-autofill:is(cart-drawer, cart-drawer *),
+.quantity__input:-webkit-autofill:hover:is(cart-drawer, cart-drawer *),
+.quantity__input:-webkit-autofill:active:is(cart-drawer, cart-drawer *) {
   box-shadow: 0 0 0 100px rgb(var(--color-background)) inset !important;
   -webkit-box-shadow: 0 0 0 100px rgb(var(--color-background)) inset !important;
 }

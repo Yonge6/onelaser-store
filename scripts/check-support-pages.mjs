@@ -15,7 +15,7 @@
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
 import { readFileSync, readdirSync } from "node:fs";
-import { TICKET, TICKET_FORM, TICKET_TYPES, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
+import { noteTicket, ticketDraft, ticketJustSent, TICKET, TICKET_FORM, TICKET_TYPES, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
@@ -78,6 +78,22 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
   for (const n of named) if (!drawn.includes(` name="${n}"`)) fails.push(`ticket page: Zoho's field "${n}" is missing (src/pages/Ticket.jsx)`);
   if (!/<form[^>]*enctype="multipart\/form-data"/i.test(drawn) || !/<form[^>]*method="post"/.test(drawn)) fails.push("ticket page: the form must be sent as multipart/form-data by post, or the files are lost");
   if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawn) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawn)) fails.push("ticket page as drawn ahead of time: the send button is off until the script is in charge");
+  /* gpt-review 12-23 (blocked): what was filled in before the script came was lost, a refused code request counted as a code,
+     "#123456789" lost its last digit, and a wrong code still said "we got your ticket". */
+  if (!/<fieldset[^>]*class="tk-all"[^>]*disabled=""|<fieldset[^>]*disabled=""[^>]*class="tk-all"/.test(drawn)) fails.push("ticket page as drawn ahead of time: every field is off until the script is in charge (<fieldset className=\"tk-all\" disabled={!ready}>)");
+  if (/name="Order Number"[^>]*maxlength|maxlength[^>]*name="Order Number"/i.test(drawn)) fails.push("ticket page: no maxLength on the order number: a pasted \"#123456789\" loses its last digit; count the digits instead");
+  const page = readFileSync("src/pages/Ticket.jsx", "utf8");
+  if (!/r\.ok \? r\.json\(\) : null/.test(page) || !/c\?\.captchaUrl && c\.captchaDigest \?/.test(page) || !/onError=\{\(\) => setCode\(false\)\}/.test(page)) fails.push("src/pages/Ticket.jsx: a code counts only when the answer is ok, has picture and digest, and the picture loads");
+  if (!/if \(bad \|\| \(SHOP && !code\)\)/.test(page) || !/\{SHOP && <div className="sup-wide tk-code">/.test(page)) fails.push("src/pages/Ticket.jsx: the design preview has no code to type and must not ask for one");
+  const kept = new Map(), said = { type: "hardware", machine: "XRF", said: "x", files: false, fields: {} }, at = (ref, host = "1laser.com") => { globalThis.document = { referrer: ref }; globalThis.window = { location: { hostname: host } }; };
+  globalThis.sessionStorage = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) };
+  for (const [name, ref, want] of [["straight from our form", "https://www.1laser.com/", true], ["from Zoho's error page", "https://desk.zoho.com/", false], ["typed in or without a word", "", false]]) {
+    at(ref); noteTicket(said);
+    if (ticketJustSent() !== want) fails.push(`home page after a ticket, reached ${name}: it must ${want ? "" : "not "}say that the ticket is in`);
+    if (ticketJustSent()) fails.push(`home page after a ticket (${name}): said twice`);
+  }
+  at("https://www.1laser.com/"); if (ticketJustSent()) fails.push("home page without a ticket must not say that one is in");
+  noteTicket(said); if (ticketDraft()?.said !== "x" || ticketDraft()) fails.push("back on the ticket page after a wrong code, what was filled in comes back, once");
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
   for (const f of [...walk("src"), ...walk("shopify-theme/snippets"), ...walk("shopify-theme/sections")]) if (readFileSync(f, "utf8").includes("zohodesk.1laser.com")) fails.push(`${f}: a link leads out to the help desk's site: use TICKET ("${TICKET}")`);
 }

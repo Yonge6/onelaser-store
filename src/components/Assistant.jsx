@@ -1082,13 +1082,15 @@ export default function Assistant({ product, guides }) {
     return () => clearTimeout(id);
   }, [product]);
   // the pill shrinks to its icon while scrolling down, grows back on the way up or when scrolling stops.
-  // On a product's page it stays an icon after a few seconds or the first scroll: its words lay over the options (12-21).
+  // On a product's page, and on every page of a phone, it stays an icon after a few seconds or the first scroll: its words
+  // lay over options, prices and Add buttons (12-21, 12-23).
   const [mini, setMini] = useState(false);
   useEffect(() => {
-    let y = window.scrollY, idle = product ? setTimeout(() => setMini(true), 5000) : 0;
+    const stay = product || !wide();
+    let y = window.scrollY, idle = stay ? setTimeout(() => setMini(true), 5000) : 0;
     const on = () => {
       const ny = window.scrollY;
-      if (product) { setMini(true); return; } // however short the scroll: the timer above may still be waiting (gpt-review 12-21)
+      if (stay) { setMini(true); return; } // however short the scroll: the timer above may still be waiting (gpt-review 12-21)
       if (Math.abs(ny - y) > 6) setMini(ny > y && ny > 160);
       y = ny;
       clearTimeout(idle);

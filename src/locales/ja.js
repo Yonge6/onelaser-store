@@ -3343,4 +3343,9 @@ export default {
   "What happened?": "詳しい状況",
   "Write to us from your own inbox.": "ご自身のメールからお問い合わせください。",
   "Verification code": "認証コード",
+  "This item is in your cart. {name} just sold out, so we left it out.": "この商品はカートに入りました。{name} は売り切れたため、入っていません。",
+  "Your ticket was not sent yet. Type the new code and submit again.": "チケットはまだ送信されていません。新しい確認コードを入力して、もう一度送信してください。",
+  "Your ticket was not sent yet. Add your files again, type the new code and submit.": "チケットはまだ送信されていません。ファイルを追加し直し、新しい確認コードを入力して送信してください。",
+  "An order number has up to 9 digits. Please check it.": "注文番号は最大 9 桁です。ご確認ください。",
+  "This is a preview: nothing was sent.": "これはプレビューです。送信されていません。",
 };

@@ -3343,4 +3343,9 @@ export default {
   "What happened?": "具体情况",
   "Write to us from your own inbox.": "用你自己的邮箱写信给我们。",
   "Verification code": "验证码",
+  "This item is in your cart. {name} just sold out, so we left it out.": "这件已在购物车里。{name} 刚刚售罄，没有加进去。",
+  "Your ticket was not sent yet. Type the new code and submit again.": "工单还没有提交成功。请输入新的验证码，再提交一次。",
+  "Your ticket was not sent yet. Add your files again, type the new code and submit.": "工单还没有提交成功。请重新添加文件，输入新的验证码后再提交。",
+  "An order number has up to 9 digits. Please check it.": "订单号最多 9 位数字，请核对一下。",
+  "This is a preview: nothing was sent.": "这是预览，没有真正提交。",
 };

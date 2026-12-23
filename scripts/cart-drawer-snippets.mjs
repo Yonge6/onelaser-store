@@ -259,6 +259,8 @@ ${sheets}
   {%- if additional_checkout_buttons -%}<div class="os26-cd-wallets additional-checkout-buttons"><p class="os26-or">Or pay faster with</p>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
   <a class="os26-cd-view" href="{{ routes.cart_url }}">View cart</a>
 {%- endif -%}
+{%- comment -%} what this drawer was drawn with, line by line: compared with the store's cart before Check out is offered (src/shopify/oldtheme.js) {%- endcomment -%}
+<span hidden data-os26-cart="{% for item in cart.items %}{{ item.key | escape }}:{{ item.quantity }}{% unless forloop.last %},{% endunless %}{% endfor %}|{{ cart.total_price }}"></span>
 `;
 
   const style = `<style>

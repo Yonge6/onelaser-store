@@ -151,7 +151,8 @@ export const VERSION_FOR = {
    current product templates (read 2026-12-12). lead: when it ships, only where the product page says so (otherwise the
    store's usual processing time shows). final: the Refund Policy makes it final sale (also DRAWER_FINAL_SALE / product
    type Consultation). works: replaces the machine picker when it would answer the same for every machine. needs: another
-   product it does not work without, or that it is often bought with. Words in specs, lead, works and notes are shown
+   product it does not work without, or that it is often bought with; third, only the versions of it that go with this item
+   (needed when that product has versions for certain machines). Words in specs, lead, works and notes are shown
    through t(); numbers and units are not (scripts/check-i18n.mjs). */
 const MAKER = "Ships from the maker in about 3–5 weeks.";
 const FILTERS = "Ships from the maker in about 1–3 weeks.";
@@ -176,7 +177,7 @@ export const ACCESSORIES = {
   "3x-laser-beam-expander": { specs: [["Expansion", "3×"], ["Outer diameter", "25 mm"], ["Thread", "M22 × 0.75"], ["Wavelength", "10.6 μm"]] },
   "2-inch-focal-lens-laser-engraver": { specs: [["Material", "Gold-plated ZnSe"], ["Diameter", "20 mm"], ["Wavelength", "10.6 μm"], ["Power", "Under 150W"]] },
   "hydra-focal-lens-tube": { specs: [["Material", "Anodized aluminum"], ["Lens included", "20 mm gold-plated ZnSe"], ["Focal lengths", "1.5″, 2″, 2.5″, 3″, 4″"]] },
-  "magswitch-lens-holder-replacement-kit": { specs: [["Material", "Anodized aluminum"], ["Lenses", "20 mm, 2″ or 2.5″ focal length"], ["Mounting", "Magnetic, no tools"]], needs: ["2-inch-focal-lens-laser-engraver", "The lens is not included."] },
+  "magswitch-lens-holder-replacement-kit": { specs: [["Material", "Anodized aluminum"], ["Lenses", "20 mm, 2″ or 2.5″ focal length"], ["Mounting", "Magnetic, no tools"]], needs: ["2-inch-focal-lens-laser-engraver", "The lens is not included.", ['2" for X Series & Hydra Series', '2.5" for X Series & Hydra Series']] },
   "mirror-mounting-bracket-replacement-kit": { specs: [["Mirror", "25 mm, silicon-coated molybdenum"], ["Bracket", "Anodized aluminum"]] },
   "air-assist-for-laser-engraver-cutter": { specs: [["Switches", "Low pressure to engrave, high to cut, from LightBurn or RDWorks"], ["Input pressure", "72.5–152.3 psi (0.5–1.05 MPa)"], ["Stops the job", "When pressure drops below 0.3 psi"], ["Power", "24V, 15W"], ["Size", "200 × 100 × 75 mm"], ["Hose", "6 mm"]], box: "Control box, dual relay, 6 mm air hose, DB9 cable and connectors, manual", note: "You need your own air compressor." },
   "onelaser-automatic-conveyor-feeder": { specs: [["For", "OneLaser XRF"], ["Speed", "Up to 300 mm/s"], ["Material width", "4.33–22.05″"], ["Material thickness", "Up to 0.55″"], ["Work area", "Up to 118.1 × 18.5″"], ["Size", "27.1 × 7.8 × 5.4″"], ["Weight", "8.5 kg"]], needs: ["onelaser-x-series-riser-base", "You need the riser base to use the feeder."] },
@@ -215,3 +216,12 @@ export const FILTRA_FOR = {
   "filtrabox-expand-x-2": ["Heavy duty", "Hydra 7 and 9; Hydra 13 and 16 for normal use"],
   "filtrabox-expand-x-3": ["Extreme duty", "Any OneLaser machine"],
 };
+
+/** The versions of "need" that go with this accessory, on this machine when it is known: only these are offered with it.
+    The magnetic lens holder once got the 1.5″ lens, which it does not take. */
+export function companions(handle, need, machine) {
+  const only = ACCESSORIES[handle]?.needs?.[2], mine = VERSION_FOR[need.handle]?.[machine];
+  const fit = need.variants.filter((v) => !only || only.includes(v.title));
+  const here = mine ? fit.filter((v) => mine.includes(v.title)) : fit;
+  return here.length ? here : fit;
+}

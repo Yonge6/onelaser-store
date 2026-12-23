@@ -189,3 +189,10 @@ cart-items.is-empty .cart__login-paragraph { margin: 0; color: #6e6e73; font: 40
 }
 @media (max-width: 749px) { #main-cart-items cart-remove-button .button { position: relative; } #main-cart-items cart-remove-button .button::after { content: ""; position: absolute; inset: -6px; box-shadow: none; }
   cart-items .title-wrapper-with-link .underlined-link { position: relative; } cart-items .title-wrapper-with-link .underlined-link::after { content: ""; position: absolute; inset: -12px -8px; } }
+/* one of an item: its price stands once, at the end of the line; the price each is only worth saying from two on */
+#main-cart-items .cart-item:has(.quantity__input[data-cart-quantity="1"]) .cart-item__details > :is(div.product-option, .cart-item__discounted-prices) { display: none; }
+@media (max-width: 749px) {
+  .os26-pairs .os26-cd-pairs-h { font-size: 18px !important; line-height: 24px !important; text-wrap: balance; }
+  /* paying is what this page is for: the round button lay over prices and Add buttons; the phone number stands under the total */
+  body:has(#main-cart-items) :is(.ai-pill, .ai-nudge, .to-top) { display: none; }
+}

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
 import { Icon, Link } from "../components/ui.jsx";
 import { SHOP } from "../shopify/shop.js";
-import { MAIL, PHONE, TICKET_FORM, TICKET_MACHINES, TICKET_NEEDED, TICKET_TYPES, noteTicket, ticketText } from "../data/supportPages.js";
+import { MAIL, PHONE, TICKET_FORM, TICKET_KEPT, TICKET_MACHINES, TICKET_NEEDED, TICKET_TYPES, noteTicket, ticketDraft, ticketText } from "../data/supportPages.js";
 import { Crumb } from "./supportParts.jsx";
 
 /* Submit a ticket: /pages/after-sales-service (template page.os26-ticket). The menu led out of the store to the help desk's own
@@ -53,33 +53,43 @@ function TicketForm() {
   const [machine, setMachine] = useState("");
   const [said, setSaid] = useState("");
   const [code, setCode] = useState(null); // { url, digest }: the picture with the characters, from Zoho; false: it did not come
-  const [ready, setReady] = useState(false); // off until the script is in charge, as on the contact page
+  const [ready, setReady] = useState(false); // every field is off until the script is in charge: what was picked or attached before that could not be kept
+  const [long, setLong] = useState(false); // an order number with too many digits
   const form = useRef(null);
+  const turn = useRef(0);
   const newCode = useCallback(() => {
     setCode(null);
-    if (form.current) form.current.elements.zsWebFormCaptchaWord.value = "";
-    if (!SHOP) { setCode({ url: "", digest: "" }); return; } // the design preview sends nothing
-    fetch(TICKET_FORM.captcha + Date.now()).then((r) => r.json()).then((c) => setCode({ url: c.captchaUrl, digest: c.captchaDigest })).catch(() => setCode(false));
+    if (!SHOP) return; // the design preview sends nothing and asks for no code
+    form.current.elements.zsWebFormCaptchaWord.value = "";
+    const mine = (turn.current += 1), done = (c) => { if (mine === turn.current) setCode(c); }; // pressed twice: the older answer is dropped
+    fetch(TICKET_FORM.captcha + Date.now()).then((r) => (r.ok ? r.json() : null)).then((c) => done(c?.captchaUrl && c.captchaDigest ? { url: c.captchaUrl, digest: c.captchaDigest } : false)).catch(() => done(false));
   }, []);
   useEffect(() => {
-    setReady(true); newCode(); noteTicket(false);
-    // back from Zoho's page (a wrong code): the form as it was left, ready to be sent again with a new code
-    const back = (e) => { if (e.persisted) { noteTicket(false); setState({ kind: "", text: "" }); newCode(); } };
+    setReady(true); newCode();
+    // back from Zoho's page (a wrong code): what was filled in, ready to be sent again with a new code
+    const was = ticketDraft();
+    if (was) {
+      setType(was.type); setMachine(was.machine); setSaid(was.said);
+      for (const [n, v] of Object.entries(was.fields)) if (form.current.elements[n]) form.current.elements[n].value = v;
+      setState({ kind: "bad", text: was.files ? t("Your ticket was not sent yet. Add your files again, type the new code and submit.") : t("Your ticket was not sent yet. Type the new code and submit again.") });
+    }
+    const back = (e) => { if (e.persisted) { ticketDraft(); setState({ kind: "bad", text: t("Your ticket was not sent yet. Type the new code and submit again.") }); newCode(); } };
     window.addEventListener("pageshow", back);
     return () => window.removeEventListener("pageshow", back);
   }, [newCode]);
   const send = (e) => {
     const f = e.currentTarget, val = (n) => f.elements[n].value.trim();
     if (state.kind === "busy") { e.preventDefault(); return; }
-    const bad = !type ? TICKET_NEEDED[0] : TICKET_NEEDED.slice(1).find((n) => !val(n)) || (EMAIL.test(val("Email")) ? "" : "Email");
-    if (bad || !code) {
+    const needed = SHOP ? TICKET_NEEDED : TICKET_NEEDED.filter((n) => n !== "zsWebFormCaptchaWord");
+    const bad = !type ? needed[0] : long ? TICKET_KEPT[0] : needed.slice(1).find((n) => !val(n)) || (EMAIL.test(val("Email")) ? "" : "Email");
+    if (bad || (SHOP && !code)) {
       e.preventDefault();
-      setState({ kind: "bad", text: bad === TICKET_NEEDED[0] ? t("Choose what you need help with.") : bad === "Email" ? t("Please enter a valid email.") : bad ? t("Please fill in the fields marked with *.") : code === false ? t("The verification code did not load. Tap Refresh and try again.") : t("The verification code is still loading. Please try again in a moment.") });
+      setState({ kind: "bad", text: bad === TICKET_NEEDED[0] ? t("Choose what you need help with.") : bad === TICKET_KEPT[0] ? t("An order number has up to 9 digits. Please check it.") : bad === "Email" ? t("Please enter a valid email.") : bad ? t("Please fill in the fields marked with *.") : code === false ? t("The verification code did not load. Tap Refresh and try again.") : t("The verification code is still loading. Please try again in a moment.") });
       const at = f.elements[bad]; (at?.focus ? at : at?.[0])?.focus();
       return;
     }
-    if (!SHOP) { e.preventDefault(); setState({ kind: "ok", text: t("We got your ticket. Our support team will get back to you by email.") }); return; }
-    noteTicket(true);
+    if (!SHOP) { e.preventDefault(); setState({ kind: "ok", text: t("This is a preview: nothing was sent.") }); return; }
+    noteTicket({ type, machine, said, files: [...f.querySelectorAll("input[type=file]")].some((x) => x.files.length), fields: Object.fromEntries(TICKET_KEPT.map((n) => [n, f.elements[n].value])) });
     setState({ kind: "busy", text: "" }); // the fields stay open: a locked field would not be sent
   };
   const busy = state.kind === "busy";
@@ -89,6 +99,7 @@ function TicketForm() {
       <input type="hidden" name="xJdfEaS" value={code ? code.digest : ""} readOnly />
       <input type="hidden" name="zsCaptchaSrc" value="" readOnly />
       <input type="hidden" name="Description" value={ticketText(machine, said)} readOnly />
+      <fieldset className="tk-all" disabled={!ready}>
       <fieldset className="tk-types">
         <legend>{t("What do you need help with?")} *</legend>
         <div>{TICKET_TYPES.map((x) => (
@@ -100,7 +111,7 @@ function TicketForm() {
       </fieldset>
       <div className="sup-fields">
         <label><span>{t("Your machine")}</span><select value={machine} onChange={(e) => setMachine(e.target.value)}><option value="">{t("Choose (optional)")}</option>{TICKET_MACHINES.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
-        <label><span>{t("Order number (optional)")}</span><input type="text" inputMode="numeric" maxLength={9} name="Order Number" autoComplete="off" placeholder={t("In your confirmation email")} onInput={(e) => { e.currentTarget.value = e.currentTarget.value.replace(/\D/g, ""); }} /></label>
+        <label><span>{t("Order number (optional)")}</span><input type="text" inputMode="numeric" name="Order Number" aria-invalid={long || undefined} autoComplete="off" placeholder={t("In your confirmation email")} onInput={(e) => { const n = e.currentTarget.value.replace(/\D/g, ""); if (n !== e.currentTarget.value) e.currentTarget.value = n; setLong(n.length > 9); /* no length limit on the field: "#123456789" pasted would lose its last digit before the "#" goes */ }} />{long && <small className="tk-long">{t("An order number has up to 9 digits. Please check it.")}</small>}</label>
         <label className="sup-wide"><span>{t("Subject")} *</span><input type="text" name="Subject" maxLength={255} autoComplete="off" placeholder={t("Example: Autofocus stops too early")} required /></label>
         <label className="sup-wide"><span>{t("What happened?")} *</span><textarea name="said" rows="6" maxLength={2900} value={said} onChange={(e) => setSaid(e.target.value)} placeholder={t("What happened, and what have you tried? Include any error message.")} required /></label>
         <Files locked={busy} />
@@ -108,12 +119,13 @@ function TicketForm() {
         <label className="tk-half"><span>{t("Last name")} *</span><input type="text" name="Contact Name" maxLength={120} autoComplete="family-name" required /></label>
         <label><span>{t("Email")} *</span><input type="email" name="Email" maxLength={120} autoComplete="email" required /></label>
         <label><span>{t("Phone")} *</span><input type="tel" name="Phone" maxLength={120} autoComplete="tel" required /></label>
-        <div className="sup-wide tk-code">
+        {SHOP && <div className="sup-wide tk-code">
           <label><span>{t("Verification code")} *</span><input type="text" name="zsWebFormCaptchaWord" autoComplete="off" autoCapitalize="off" spellCheck="false" required /></label>
-          <div className="tk-pic">{code?.url ? <img src={code.url} alt={t("Verification code to type")} /> : code === false ? <small>{t("The verification code did not load.")}</small> : null}</div>
+          <div className="tk-pic">{code?.url ? <img src={code.url} alt={t("Verification code to type")} onError={() => setCode(false)} /> : code === false ? <small>{t("The verification code did not load.")}</small> : null}</div>
           <button type="button" onClick={newCode}><Icon name="refresh" size={16} />{t("Refresh")}</button>
-        </div>
+        </div>}
       </div>
+      </fieldset>
       <button type="submit" className="btn-primary" disabled={!ready || busy} aria-busy={busy || undefined}>{busy ? t("Sending…") : t("Submit ticket")}</button>
       <p className={`sup-form-msg${state.kind === "bad" ? " sup-bad" : state.kind === "ok" ? " sup-ok" : ""}`} role="status">{state.text}</p>
       <p className="sup-fine">{t("By submitting, you agree to receive follow-ups from the OneLaser team (human or AI) by email, phone, or text regarding your inquiry.")}</p>

@@ -154,7 +154,9 @@ const staleCartPage = () => onCartPage() && lines !== drawn;
 const onCartPage = () => typeof location !== "undefined" && /(^|\/)cart\/?$/.test(location.pathname || "");
 /* "more": one of several options added together; only the last one is announced, so Check out is not offered while the rest are on their way. */
 const landed = (handle, variantId, qty, cart, more) => {
-  if (more) return true;
+  /* The drawer takes it in quietly at once: when a later one fails, nothing else would redraw it, and it would show the old
+     items over a Check out that charges the new ones (gpt-review 12-23). */
+  if (more) { document.dispatchEvent(new CustomEvent("os26:cart-behind")); return true; }
   /* The store's cart drawer slides in instead (oldtheme.js), unless a popup of ours is open. */
   if (!oldDrawerAnswers()) toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));

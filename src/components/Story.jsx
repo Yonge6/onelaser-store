@@ -147,7 +147,7 @@ function Play({ id, thumb, onPlay }) {
   return (
     <button type="button" className="is-video" data-peek={id} onClick={() => onPlay(id)} aria-label={t("Play video")}>
       <img src={thumb ? img(thumb, 1400) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
-      <span aria-hidden="true" />
+      <span className="is-video-play" aria-hidden="true" />
     </button>
   );
 }

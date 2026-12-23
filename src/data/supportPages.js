@@ -41,14 +41,23 @@ export const TICKET_TYPES = [
 ];
 /* Zoho takes no form without these; "said" is the page's own name for what becomes the Description. */
 export const TICKET_NEEDED = ["Classification", "Subject", "said", "First Name", "Contact Name", "Email", "Phone", "zsWebFormCaptchaWord"];
+export const TICKET_KEPT = ["Order Number", "Subject", "First Name", "Contact Name", "Email", "Phone"]; // put back as typed after a wrong code
 export const TICKET_MACHINES = ["XRF", "XT", "Hydra 7", "Hydra 9", "Hydra 13", "Hydra 16", "Hydra 7 Gen2", "Hydra 9 Gen2", "Hydra 13 Gen2", "Hydra 16 Gen2", "Cobra 8", "Cobra 10", "Cobra 14", "VertiGo"];
 /** The description as the team reads it: Zoho's form has no field for the machine, so it stands on top. */
 export const ticketText = (machine, text) => (machine ? `Machine: ${machine}\n\n${text}` : text);
-/* Zoho leads a sent form to the home page, without a word. The page leaves this note when it sends one and takes it back when the
-   visitor returns to it (a wrong code); the home page then says that the ticket is in (src/shopify/entry.jsx). */
+/* The ticket on its way to Zoho, kept for this tab: what was filled in (so a wrong code does not cost the visitor their
+   words) and when. Zoho leads to the home page only once the ticket is in; on a wrong code it shows a page of its own. The
+   home page therefore says "we got it" only when it was reached straight from our own form (the browser keeps the page the
+   form was on as the one that led here, through Zoho's redirect); from Zoho's error page, or typed in, it says nothing. */
 const SENT = "os26-ticket-sent";
-export const noteTicket = (on) => { try { if (on) sessionStorage.setItem(SENT, String(Date.now())); else sessionStorage.removeItem(SENT); } catch { /* private mode: no word on the home page */ } };
-export const ticketJustSent = () => { try { const at = +sessionStorage.getItem(SENT); sessionStorage.removeItem(SENT); return at > 0 && Date.now() - at < 180000; } catch { return false; } };
+export const noteTicket = (draft) => { try { sessionStorage.setItem(SENT, JSON.stringify({ at: Date.now(), draft })); } catch { /* no message then */ } };
+const note = () => { try { return JSON.parse(sessionStorage.getItem(SENT) || "null"); } catch { return null; } };
+const drop = () => { try { sessionStorage.removeItem(SENT); } catch { /* nothing kept */ } };
+const fromUs = () => { try { return new URL(document.referrer).hostname.replace(/^www\./, "") === window.location.hostname.replace(/^www\./, ""); } catch { return false; } };
+/** The home page: did a ticket just get in? Asked once. */
+export const ticketJustSent = () => { const n = note(); drop(); return !!n && fromUs() && Date.now() - n.at < 180000; };
+/** Back on the ticket page without it: what was filled in, once. */
+export const ticketDraft = () => { const n = note(); drop(); return n?.draft || null; };
 export const SMS_CONSENT = ["Yes, I agree to receive conversational text messages from OneLaser. Message types: one-to-one conversations with OneLaser sales and support staff about my inquiry, including product questions, quote follow-ups, order updates, call scheduling and technical support. No marketing messages. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. See our ", ["Privacy Policy", "/pages/privacy-policy"], " and ", ["SMS Terms", "/pages/sms-terms"], "."];
 export const smsConsentText = SMS_CONSENT.map((part) => (Array.isArray(part) ? part[0] : part)).join("");
 

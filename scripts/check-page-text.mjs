@@ -93,5 +93,10 @@ for (const code of LANGS) {
   const words = (page) => JSON.parse(fs.readFileSync(new URL(`${page}/${code}.json`, root), "utf8")), cart = words("cart");
   for (const page of dirs) for (const k of DRAWER) { const w = words(page)[k]; if (w && w !== cart[k]) bad.push(`${page}/${code}.json: "${k}" is "${w}" here and "${cart[k]}" in cart/${code}.json: the drawer must read the same on every page`); }
 }
+/* Two lists make up a page (the drawer's and its own): one that does not arrive must not keep the other from being used. */
+{
+  const code = fs.readFileSync(new URL("../../shopify/pagetext.js", root), "utf8");
+  if (/Promise\.all\(/.test(code) || !/Promise\.allSettled\(/.test(code)) bad.push("src/shopify/pagetext.js: load the lists with Promise.allSettled and use those that arrived");
+}
 if (bad.length) { console.error(`page text:\n  - ${bad.slice(0, 30).join("\n  - ")}${bad.length > 30 ? `\n  … ${bad.length - 30} more` : ""}`); process.exit(1); }
 console.log(`page text: ${dirs.length} page(s), ${total} pieces, complete in ${LANGS.length} languages; ${words} lines of the machine pages have theirs`);

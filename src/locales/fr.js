@@ -3343,4 +3343,9 @@ export default {
   "What happened?": "Que s’est-il passé ?",
   "Write to us from your own inbox.": "Écrivez-nous depuis votre messagerie.",
   "Verification code": "Code de vérification",
+  "This item is in your cart. {name} just sold out, so we left it out.": "Cet article est dans votre panier. {name} vient d’être épuisé et n’a pas été ajouté.",
+  "Your ticket was not sent yet. Type the new code and submit again.": "Votre ticket n’a pas encore été envoyé. Saisissez le nouveau code et renvoyez-le.",
+  "Your ticket was not sent yet. Add your files again, type the new code and submit.": "Votre ticket n’a pas encore été envoyé. Ajoutez à nouveau vos fichiers, saisissez le nouveau code et envoyez-le.",
+  "An order number has up to 9 digits. Please check it.": "Un numéro de commande comporte 9 chiffres au maximum. Vérifiez-le.",
+  "This is a preview: nothing was sent.": "Ceci est un aperçu : rien n’a été envoyé.",
 };

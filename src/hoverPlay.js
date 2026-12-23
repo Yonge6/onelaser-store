@@ -19,7 +19,7 @@ export const CARDS = [
   { card: ".video-local-ugc .video-item" },
   { card: ".su-video li" },
 ];
-const MARKS = ".play-icon-overlay, .featured-media-video__play-btn, .ugc-poster .icon, .iown-play, .icv-play, .icv-thumb i, .is-video > span"; // the play marks: away while the film runs
+const MARKS = ".play-icon-overlay, .featured-media-video__play-btn, .ugc-poster .icon, .iown-play, .icv-play, .icv-thumb i, .is-video-play"; // the play marks: away while the film runs
 export const PEEK_CSS = `.os26-peek{position:absolute!important;inset:0;overflow:hidden;border-radius:inherit;opacity:0;transition:opacity .3s;pointer-events:none}
 .os26-peek.on{opacity:1}
 .os26-peek iframe{position:absolute!important;left:0;top:0;max-width:none!important;border:0!important;border-radius:0!important;transform-origin:0 0}

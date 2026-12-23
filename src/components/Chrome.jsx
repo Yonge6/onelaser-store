@@ -80,7 +80,14 @@ export function Header({ path }) {
     setOpen(null); setMobile(false); setSearch(false); setLangOpen(false);
   }, [path]);
   useEffect(() => {
-    const onScroll = () => { setTop(window.scrollY < 8); setFar(window.scrollY > 700); };
+    let last = window.scrollY;
+    /* on a phone the button comes only on the way back up: reading down, it lay over prices and Add buttons (the user, 12-23) */
+    const onScroll = () => {
+      const y = window.scrollY, phone = window.matchMedia("(max-width: 860px)").matches;
+      setTop(y < 8);
+      if (y <= 700) setFar(false); else if (!phone) setFar(true); else if (Math.abs(y - last) > 6) setFar(y < last);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

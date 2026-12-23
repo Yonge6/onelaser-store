@@ -25,14 +25,16 @@ const drawer = {
   classList: { held: false, add(n) { if (n === "os26-adding") this.held = true; }, remove(n) { if (n === "os26-adding") this.held = false; }, contains: () => false, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
   dataset: {},
   addEventListener(type, f, capture) { if (type === "click" && capture) onHold = f; else if (type === "click") onDrawerClick = f; },
-  querySelector: (sel) => (sel === "#CartDrawer" ? inner : sel === ".drawer__footer .totals__total-value" && footerTotal !== null ? { textContent: footerTotal } : null),
+  querySelector: (sel) => (sel === "#CartDrawer" ? inner : sel === "[data-os26-cart]" && drawnCart !== null ? { dataset: { os26Cart: drawnCart } } : null),
   renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
   getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
   getSectionInnerHTML: (html) => html,
 };
-let onAdded = null, onBack = null;
-let footerTotal = null; // the drawer footer's total as shown (null: no footer)
-let storeTotal = 0; // /cart.js total_price, cents
+let onAdded = null, onBack = null, onBehind = null;
+let drawnCart = null; // what the drawer was drawn with (snippets/os26-cart-pay.liquid): "key:quantity,…|total"; null: not there
+let storeCart = { items: [], total_price: 0 }; // /cart.js; null: it answers with an error
+const cartIs = (total, ...items) => { storeCart = { items: items.map(([key, quantity]) => ({ key, quantity })), total_price: total }; };
+const written = () => `${storeCart.items.map((i) => `${i.key}:${i.quantity}`).join(",")}|${storeCart.total_price}`;
 let onDrawerClick = null;
 let onHold = null;
 let nextAdd = null; // when set, the next drawer Add waits for this promise
@@ -42,10 +44,10 @@ globalThis.document = {
   getElementById: (id) => (id === "os26-layer" ? {} : null),
   querySelector: (sel) => (sel === "cart-drawer" ? drawer : sel === "#CartDrawer" ? inner : null),
   visibilityState: "visible",
-  addEventListener: (type, f) => { if (type === "os26:cart-added") onAdded = f; if (type === "visibilitychange") onBack = f; },
+  addEventListener: (type, f) => { if (type === "os26:cart-added") onAdded = f; if (type === "visibilitychange") onBack = f; if (type === "os26:cart-behind") onBehind = f; },
 };
 const waiting = []; // drawer refreshes asked of the store and not answered yet, oldest first
-globalThis.fetch = (url) => (String(url).endsWith("cart.js") ? Promise.resolve({ ok: true, json: async () => ({ total_price: storeTotal }) }) : new Promise((res) => { waiting.push(res); }));
+globalThis.fetch = (url) => (String(url).endsWith("cart.js") ? Promise.resolve(storeCart ? { ok: true, json: async () => storeCart } : { ok: false, json: async () => ({}) }) : new Promise((res) => { waiting.push(res); }));
 const cartWith = (n) => ({ ok: true, json: async () => ({ "cart-drawer": `${n} in the cart`, "cart-icon-bubble": "" }) });
 const settle = () => new Promise((r) => { setImmediate(r); });
 
@@ -101,6 +103,7 @@ waiting.length = 0; shows.length = 0;
 const pressed = onDrawerClick({ target: { closest: (sel) => (sel === "[data-os26-pair]" ? button : null) } });
 await settle();
 if (!tryCheckout() || !drawer.classList.held) fails.push("while a drawer Add waits for the store, Check out must be held (class os26-adding, clicks stopped)");
+cartIs(5, ["a", 5]); drawnCart = written();
 onAdded({ detail: { variantId: 42 } }); finish(true); await settle(); // the add landed; its redraw is on its way
 if (!tryCheckout()) fails.push("after the add landed, Check out must stay held until the drawer shows the new cart");
 waiting.shift()(cartWith(5)); await pressed; await settle();
@@ -109,10 +112,10 @@ nextAdd = null;
 
 /* A quantity change of the theme crossed the add: the drawer's total is not the store's. The drawer is filled again
    before Check out is released. */
-button.attrs = {}; footerTotal = "$100.00 USD"; storeTotal = 30000; waiting.length = 0; shows.length = 0;
+button.attrs = {}; drawnCart = "a:1|10000"; cartIs(30000, ["a", 1], ["b", 2]); waiting.length = 0; shows.length = 0;
 const quietly = [];
 const was = Object.getOwnPropertyDescriptor(inner, "innerHTML");
-Object.defineProperty(inner, "innerHTML", { set(v) { quietly.push(v); footerTotal = "$300.00 USD"; }, configurable: true });
+Object.defineProperty(inner, "innerHTML", { set(v) { quietly.push(v); drawnCart = written(); }, configurable: true });
 let finish2; nextAdd = new Promise((r) => { finish2 = r; });
 const pressed2 = onDrawerClick({ target: { closest: (sel) => (sel === "[data-os26-pair]" ? button : null) } });
 await settle(); onAdded({ detail: { variantId: 42 } }); finish2(true); await settle(); // as cart.js does: "added" is told before add() returns
@@ -121,16 +124,39 @@ if (!tryCheckout()) fails.push("while the drawer's total differs from the store'
 waiting.shift()?.(cartWith(7)); await pressed2; await settle();
 if (!quietly.includes("7 in the cart")) fails.push("when the drawer's total differs from the store's cart after a drawer Add, the drawer must be filled again with the cart as it is now");
 if (tryCheckout()) fails.push("once the drawer's total matches the store's cart, Check out must be free again");
-Object.defineProperty(inner, "innerHTML", was); footerTotal = null; nextAdd = null;
-/* The cart was changed in another tab: back on this one the drawer is filled again, and Check out waits for it. */
-footerTotal = "$100.00 USD"; storeTotal = 20000; waiting.length = 0; quietly.length = 0;
-Object.defineProperty(inner, "innerHTML", { set(v) { quietly.push(v); footerTotal = "$200.00 USD"; }, configurable: true });
-const backAgain = onBack?.();
-await settle();
-if (!onBack || !tryCheckout()) fails.push("back from another tab, Check out must wait until the drawer was compared with the store's cart");
-await settle(); waiting.shift()?.(cartWith(8)); await backAgain; await settle();
-if (!quietly.includes("8 in the cart")) fails.push("back from another tab where the cart changed, the drawer must be filled again");
-if (tryCheckout()) fails.push("back from another tab, Check out must be free once the drawer shows the cart");
-Object.defineProperty(inner, "innerHTML", was); footerTotal = null;
+Object.defineProperty(inner, "innerHTML", was); drawnCart = null; nextAdd = null;
+/* Back from another tab: whatever changed there (a price, only the version of an item, all of it), and whenever nobody can tell,
+   the drawer is filled again, and Check out waits for it. Still not known: the cart page takes over (stale). */
+for (const [name, was2, cart, answers, want] of [
+  ["another quantity", "a:1|10000", [20000, ["a", 2]], [8], { filled: true, stale: false }],
+  ["another version at the same price", "lens2:1|4900", [4900, ["lens25:1", 1]], [8], { filled: true, stale: false }],
+  ["the same item with another note", "a:x:1|4900", [4900, ["a:y", 1]], [8], { filled: true, stale: false }],
+  ["filled from empty", "|0", [4900, ["a", 1]], [8], { filled: true, stale: false }],
+  ["emptied there", "a:1|4900", [0], [8], { filled: true, stale: false }],
+  ["nothing changed", "a:1|4900", [4900, ["a", 1]], [], { filled: false, stale: false }],
+  ["the cart cannot be read", "a:1|4900", null, [8], { filled: true, stale: true }],
+  ["the drawer cannot be filled", "a:1|4900", [9800, ["a", 2]], [null], { filled: false, stale: true }],
+]) {
+  cases += 1; drawnCart = was2; waiting.length = 0; quietly.length = 0; delete drawer.dataset.os26Stale;
+  if (cart) cartIs(...cart); else storeCart = null;
+  Object.defineProperty(inner, "innerHTML", { set(v) { quietly.push(v); drawnCart = storeCart ? written() : "?"; }, configurable: true });
+  const back = onBack?.();
+  if (!onBack || !tryCheckout()) fails.push(`back from another tab (${name}): Check out must wait until the drawer was compared with the store's cart`);
+  await settle(); await settle();
+  for (const n of answers) { waiting.shift()?.(n === null ? { ok: false, json: async () => ({}) } : cartWith(n)); await settle(); }
+  await back; await settle();
+  if (!!quietly.length !== want.filled) fails.push(`back from another tab (${name}): the drawer ${want.filled ? "must" : "need not"} be filled again`);
+  if ((drawer.dataset.os26Stale === "1") !== want.stale) fails.push(`back from another tab (${name}): ${want.stale ? "nobody knows what the cart holds: the cart page must take over" : "the drawer shows the cart and must not be marked stale"}`);
+  if (tryCheckout()) fails.push(`back from another tab (${name}): Check out must be free at the end`);
+}
+/* One of several options is in and the next one failed: the drawer takes in the first one, without opening. */
+cases += 1; delete drawer.dataset.os26Stale; waiting.length = 0; quietly.length = 0; shows.length = 0;
+onBehind?.(); await settle(); waiting.shift()?.(cartWith(9)); await settle();
+if (!quietly.includes("9 in the cart") || shows.some(([k]) => k === "open")) fails.push('after "os26:cart-behind" the drawer must be filled quietly');
+/* An older refill that answers after a newer one changes nothing. */
+cases += 1; waiting.length = 0; quietly.length = 0;
+onBehind?.(); await settle(); onBehind?.(); await settle(); waiting[1]?.(cartWith(11)); await settle(); waiting[0]?.(cartWith(10)); await settle();
+if (quietly.join() !== "11 in the cart") fails.push(`two refills, the newer answer first: the drawer was given ${JSON.stringify(quietly)}, expected only the newer one`);
+Object.defineProperty(inner, "innerHTML", was); drawnCart = null;
 if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
 console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

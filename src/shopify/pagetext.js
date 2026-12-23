@@ -154,7 +154,8 @@ export function translateOldPage() {
     const code = getLang();
     if (code === "en") { dict = null; sweep(root); return; }
     // the cart drawer is on every page: its words (the "cart" list) go with each page's own
-    Promise.all([...new Set(["cart", page])].map((p) => loadPageDict(p, code))).then((all) => { if (getLang() === code) { dict = Object.assign({}, ...all); sweep(root); } }, () => {});
+    // each list on its own: one that does not arrive leaves only its own words in English
+    Promise.allSettled([...new Set(["cart", page])].map((p) => loadPageDict(p, code))).then((all) => { const got = all.filter((x) => x.status === "fulfilled").map((x) => x.value); if (got.length && getLang() === code) { dict = Object.assign({}, ...got); sweep(root); } });
   };
   onLang(apply);
   apply();

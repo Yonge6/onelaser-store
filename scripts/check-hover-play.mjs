@@ -18,6 +18,10 @@ if (!/x\.box\.style\.borderRadius = round/.test(read("src/hoverPlay.js"))) fails
 // the team's kinds of video cards on buy pages, and the accessory pages' own
 const known = CARDS.map((c) => `${c.card} ${c.host || ""}`).join(" ");
 for (const x of [".Slide-introduction-absolute .video-popup-trigger", ".featured-media-video__card", ".video-local-ugc .video-item", ".su-video li", "[data-peek]"]) if (!known.includes(x)) fails.push(`src/hoverPlay.js: CARDS must know ${x}`);
+// the play marks are named one by one: "> span" also caught the film's own box (span.os26-peek), which then was round, small and invisible
+const marks = /const MARKS = "([^"]+)"/.exec(read("src/hoverPlay.js"))?.[1] || "";
+for (const x of marks.split(",")) if (!/\.[\w-]+( i)?$/.test(x.trim())) fails.push(`src/hoverPlay.js: the mark "${x.trim()}" must be a class of its own`);
+if (/\.is-video > span|\.is-video span/.test(read("src/styles.css") + marks) || !read("src/components/Story.jsx").includes('className="is-video-play"')) fails.push("the play mark of a story's video is .is-video-play: a rule for every span in .is-video also changes the film's box");
 // a card of ours with a YouTube still names its video (the dialog's own list switches the player above it: no preview there)
 for (const f of ["src/pages/Home.jsx", "src/components/Story.jsx"]) for (const [b] of read(f).matchAll(/<button\b(?:(?!<\/button>)[^])*?(?:i\.ytimg\.com|thumb\()[^]*?<\/button>/g)) if (!/data-peek=/.test(b) && !/setClip\(c\)/.test(b)) fails.push(`${f}: a video card without data-peek does not play under the mouse: ${b.slice(0, 90)}…`);
 for (const f of ["src/main.jsx", "src/shopify/entry.jsx"]) if (!/^\s*hoverPlay\(\);/m.test(read(f))) fails.push(`${f} must start hoverPlay()`);
