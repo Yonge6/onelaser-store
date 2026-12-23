@@ -8,7 +8,7 @@
 }
 :where(img, video):where([data-os26-wait~="on"], [data-os26-wait~="no"]) { border-radius: 10px; }
 [data-os26-wait~="dark"] { --os26-block: #1b1d23; --os26-glow: rgba(255, 255, 255, .14); }
-[data-os26-wait~="on"] { animation: os26-sweep 1.5s ease-in-out .2s infinite !important; }
+[data-os26-wait~="on"] { animation: os26-wait-light 1.5s ease-in-out .2s infinite !important; }
 img[data-os26-wait~="no"] { content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"); }
-@keyframes os26-sweep { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes os26-wait-light { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 @media (prefers-reduced-motion: reduce) { [data-os26-wait~="on"] { animation: none !important; } }

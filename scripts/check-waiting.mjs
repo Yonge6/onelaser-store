@@ -1,6 +1,6 @@
 /* A picture on its way shows as a moving block of colour, and never stays one (src/shopify/waiting.js and waiting.css; the user, 12-23).
    Run by npm run theme. */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const bad = []; const need = (ok, say) => { if (!ok) bad.push(say); };
 const code = readFileSync("src/shopify/waiting.js", "utf8"), css = readFileSync("src/shopify/waiting.css", "utf8"), read = (f) => readFileSync(f, "utf8");
@@ -40,7 +40,11 @@ const page = () => {
   const film = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(film); need(film.getAttribute(K) === "on", "waiting.js: a video's first picture waits as a block too.");
   p.win.posters[0].onload({ type: "load" }); need(film.getAttribute(K) === null, "waiting.js: and the block goes when that picture is there.");
 }
-need(/\[data-os26-wait~="on"\] \{ animation: os26-sweep/.test(css) && /prefers-reduced-motion: reduce/.test(css), "waiting.css: the block needs its moving light, and stillness for who asked for it.");
+need(/\[data-os26-wait~="on"\] \{ animation: os26-wait-light/.test(css) && /prefers-reduced-motion: reduce/.test(css), "waiting.css: the block needs its moving light, and stillness for who asked for it.");
+{ // a name used twice: the later stylesheet's movement wins and the light stands still
+  const all = ["src/styles.css", ...readdirSync("src/shopify").filter((f) => f.endsWith(".css")).map((f) => `src/shopify/${f}`)].flatMap((f) => [...read(f).matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]));
+  need(all.filter((n) => n === "os26-wait-light").length === 1, "waiting.css: the name of its movement (os26-wait-light) is used elsewhere too; the other one would win.");
+}
 need(!/background-position:[^;]*!important/.test(css), "waiting.css: background-position must not be !important: that stops the moving light.");
 for (const f of ["shopify-theme/snippets/os26-early.liquid", "shopify-theme/layout/os26.liquid"]) { const s = read(f), at = s.indexOf("{% render 'os26-waiting' %}"); need(at > 0 && (!f.includes("layout") || at < s.indexOf("</head>")), `${f}: {% render 'os26-waiting' %} must stand in <head>, ahead of the pictures.`); }
 need(/\.su-strip \{[^}]*width: 100%/.test(read("src/styles.css")), "src/styles.css: .su-strip needs width: 100%: without its picture the frame shrank to 32 px and jumped when it came.");
