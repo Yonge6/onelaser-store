@@ -142,7 +142,7 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp .lb-upsell-ppa-card-product:last-child { border-radius: 0 0 16px 16px; }
 .os26-pdp .lb-upsell-ppa-title-cont + .lb-upsell-ppa-card-product:last-child { border-radius: 16px; }
 .os26-pdp .lb-upsell-ppa-card-product:has(.lb-spc-details-checkbox:checked) { background: #f1f9fe; }
-.os26-pdp .lb-upsell-ppa-card-product .lb-spc-cont { width: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+.os26-pdp .lb-upsell-ppa-card-product .lb-spc-cont { z-index: 0 !important; width: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
 .os26-pdp .lb-upsell-ppa-card-product .lb-spc-body { display: grid !important; grid-template-columns: 20px 64px minmax(0, 1fr); align-items: center; gap: 14px; padding: 14px 16px !important; background: none !important; }
 .os26-pdp .lb-upsell-ppa-card-product .lb-spc-details-checkbox-cont { width: auto !important; height: auto !important; padding: 0 !important; }
 .os26-pdp input.lb-spc-details-checkbox { appearance: none; -webkit-appearance: none; flex: none; width: 20px !important; height: 20px !important; margin: 0 !important; border: 1.5px solid #b8b8bf !important; border-radius: 6px !important; background: #fff center / 14px no-repeat !important; cursor: pointer; transition: background-color .15s, border-color .15s; }

@@ -126,6 +126,7 @@ const expect = (what, got, want) => { if (String(got) !== String(want)) bad.push
   }
   const js = read("src/shopify/swap.js");
   if (!js.includes(".src = v[4] || p.img;") || !/\{% if v\.featured_image %\},\{\{ v\.featured_image \| image_url: width: 200 \| json \}\}/.test(read("shopify-theme/snippets/os26-picks.liquid"))) bad.push("swap.js / os26-picks.liquid: the picture must be of the color that is offered (v.featured_image)");
+  if (!/\.os26-pdp \.lb-upsell-ppa-card-product \.lb-spc-cont \{ z-index: 0 !important;/.test(read("src/shopify/pdp.css"))) bad.push("pdp.css: the app gives its rows z-index 400: without z-index 0 they lie over the top menu when the page scrolls");
   if (!/a\.href = `\$\{p\.url\}[^`]*variant=\$\{v\[0\]\}`/.test(js)) bad.push("swap.js: the links of an offered product must open the version that is offered (?variant=)");
   if (!js.includes("name: storeWords(") || !js.includes("if (!rows) choose();")) bad.push("swap.js: the app's rows are read when the button is pressed (it fills them late), by handle or the store's own words, never the translated ones");
 }
