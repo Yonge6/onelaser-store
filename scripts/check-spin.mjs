@@ -1,6 +1,6 @@
 // The two capsules of a machine page (src/shopify/spin.js): "360°" and the video move by themselves, on computers and phones,
 // and a tap opens either large in a popup (the user, 12-22). Every machine that has 360° has all its own pictures (36, or 79
-// when its lid opens too, and turn.webp, the capsule's small turn), and every word on it exists in all five languages.
+// when its lid or door opens too, and turn.webp, the capsule's small turn), and every word on it exists in all five languages.
 // Fix: render the missing picture into src/shopify/spin/<set>/ (turn.webp: 3d-models/tools/strip.py), add the word to WORDS.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
@@ -11,7 +11,7 @@ const liquid = readFileSync("shopify-theme/snippets/os26-spin.liquid", "utf8");
 const two = (n) => String(n).padStart(2, "0");
 const all = [...Array(36).keys()].map(two), shut = all.map((i) => `c${i}`);
 const open = all.map((i) => `o${i}`).concat([1, 2, 3, 4, 5, 6, 7].map((k) => `m${k}`));
-const machines = [...liquid.matchAll(/'os26-spin-([\w-]+)-c00\.webp'\n +assign spin_name = '[^']+'(\n +assign spin_opens = true)?/g)].map((m) => [m[1], !!m[2]]);
+const machines = [...liquid.matchAll(/'os26-spin-([\w-]+)-c00\.webp'\n +assign spin_name = '[^']+'(\n +assign spin_opens = '(?:lid|door)')?/g)].map((m) => [m[1], !!m[2]]);
 const sets = machines.map(([s]) => s);
 if (!sets.length) bad.push("os26-spin.liquid names no machine");
 if (new Set(sets).size !== sets.length) bad.push("os26-spin.liquid: two machines share one set of pictures; each shows its own model");
@@ -20,12 +20,17 @@ for (const [s, opens] of machines) {
   const turn = `src/shopify/spin/${s}/turn.webp`;
   if (!existsSync(turn)) bad.push(`${turn} is missing: the 360° capsule of this machine would be empty (3d-models/tools/strip.py)`);
   else { const b = readFileSync(turn), at = b.indexOf("VP8 ") + 14; if ((b.readUInt16LE(at) & 0x3fff) % 72) bad.push(`${turn}: its width must be 72 pictures side by side`); }
-  if (!opens && existsSync(`src/shopify/spin/${s}/o00.webp`)) bad.push(`${s} has pictures of its open lid: give it spin_opens in os26-spin.liquid`);
+  if (!opens && existsSync(`src/shopify/spin/${s}/o00.webp`)) bad.push(`${s} has pictures of its open lid: give it spin_opens ('lid' or 'door') in os26-spin.liquid`);
 }
+for (const what of ['xrf-gen2-c00.webp|lid|3', 'vertigo-c00.webp|door|35']) { // the button names what opens, and the machine is turned to where m1-m7 were taken
+  const [s, opens, at] = what.split("|"), part = (liquid.split(`'os26-spin-${s}'`)[1] || "").split(/\n +when/)[0];
+  if (!part.includes(`spin_opens = '${opens}'`) || Number(/spin_at = (\d+)/.exec(part)?.[1] ?? 3) !== Number(at)) bad.push(`os26-spin.liquid ${s}: spin_opens '${opens}' with spin_at ${at}, or the machine jumps when it opens`);
+}
+if (!js.includes("let to = at;") || !js.includes("pos = at;")) bad.push("spin.js swing(): turn to `at`, the picture m1-m7 were taken at, before they play");
 if (!js.includes("lidB.hidden = !opens")) bad.push("spin.js start(): a machine without lid pictures must not show the lid button");
 for (const s of readdirSync("src/shopify/spin")) if (!sets.includes(s)) bad.push(`src/shopify/spin/${s} belongs to no machine in os26-spin.liquid`);
 const words = new Function(`return ${js.match(/const WORDS = (\{[\s\S]*?\n {2}\});/)[1]}`)();
-const said = new Set([...js.matchAll(/\b(?:t|say)\("([^"]+)"\)/g)].map((m) => m[1]).concat("Drag to turn", "Open the lid", "Close the lid", "Try again"));
+const said = new Set([...js.matchAll(/\b(?:t|say)\("([^"]+)"\)/g)].map((m) => m[1]).concat("Drag to turn", "Open the lid", "Close the lid", "Open the door", "Close the door", "Try again"));
 for (const code of ["zh", "ja", "es", "fr", "de"]) for (const w of said) if (!words[code]?.[w]) bad.push(`spin.js WORDS.${code} has no "${w}"`);
 // both capsules move by themselves, everywhere, and a tap opens the popup, never the theme's video in the big picture's place
 if (!/\.os26-spin-strip img \{[^}]*animation: os26-turn [\d.]+s steps\(72\) infinite/.test(css)) bad.push("spin.css: the machine in the 360° capsule must turn by itself (os26-turn, 72 steps)");
@@ -71,4 +76,4 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   if (!/max-width: 1199px\) \{\n[^}]*os26-spin-row \{ flex-wrap: wrap; \}/.test(css)) bad.push("spin.css: on tablets the small pictures need a line of their own, or only one shows beside the two capsules");
 }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
-console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with the lid opening, 5 languages`);
+console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with a lid or door opening, 5 languages`);

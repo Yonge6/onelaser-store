@@ -3,24 +3,24 @@
    opens it large in one popup, with a switch between the two (the user, 12-22: "平时就自动播放，点击弹窗放大").
    The big picture itself stays as it is. The first-generation Hydras have the video only.
    The capsule's turn is one picture, turn.webp: 72 frames side by side (3d-models/tools/strip.py), moved by CSS. The large
-   pictures are fetched on the first tap: c00-c35 lid closed, one every 10°; a machine that opens (XRF Gen2) also has
-   m1-m7, the lid going up at 30°, and o00-o35 lid open. The others have no lid button. Drag, swipe or the arrow keys turn it. */
+   pictures are fetched on the first tap: c00-c35 lid closed, one every 10°; a machine that opens (XRF Gen2: its
+   lid, VertiGo: its door) also has m1-m7, the lid or door on its way at one angle, and o00-o35 open. The others have no such button. Drag, swipe or the arrow keys turn it. */
 (() => {
   const data = document.getElementById("os26-spin-data");
   const gallery = document.querySelector("media-gallery");
   const row = gallery?.querySelector(".product-thumbnail-has-video-wrapper"); // the small pictures, the theme's phone tabs, the video's capsule
   const chip = row?.querySelector(":scope > .product-thumbnail-video-wrapper");
   if (!data || !chip || typeof HTMLDialogElement !== "function") return; // the theme's own way stays: the video in the big picture's place
-  const { first, name, opens } = JSON.parse(data.textContent); // first: none for a machine without 360°; opens: it also has the pictures of its lid opening
+  const { first, name, opens, at } = JSON.parse(data.textContent); // first: none for a machine without 360°; opens: "lid" or "door", what its other pictures show opening; at: the picture m1-m7 were taken at
   const url = (k) => first.replace("-c00.webp", `-${k}.webp`);
 
   // the page's language is on <html lang>; it changes when the visitor picks another one
   const WORDS = {
-    zh: { "Official video": "官方视频", "See it in 360°": "360° 查看", "Drag to turn": "拖动旋转", "Open the lid": "打开上盖", "Close the lid": "合上上盖", "Video": "视频", "Close": "关闭", "Watch the video large": "放大看视频", "Loading…": "加载中…", "Try again": "重试", "Turn the {name}": "旋转 {name}" },
-    ja: { "Official video": "公式動画", "See it in 360°": "360°で見る", "Drag to turn": "ドラッグで回転", "Open the lid": "ふたを開ける", "Close the lid": "ふたを閉じる", "Video": "動画", "Close": "閉じる", "Watch the video large": "動画を大きく見る", "Loading…": "読み込み中…", "Try again": "もう一度", "Turn the {name}": "{name}を回す" },
-    es: { "Official video": "Vídeo oficial", "See it in 360°": "Ver en 360°", "Drag to turn": "Arrastra para girar", "Open the lid": "Abrir la tapa", "Close the lid": "Cerrar la tapa", "Video": "Vídeo", "Close": "Cerrar", "Watch the video large": "Ver el vídeo en grande", "Loading…": "Cargando…", "Try again": "Reintentar", "Turn the {name}": "Girar la {name}" },
-    fr: { "Official video": "Vidéo officielle", "See it in 360°": "Voir à 360°", "Drag to turn": "Glissez pour tourner", "Open the lid": "Ouvrir le capot", "Close the lid": "Fermer le capot", "Video": "Vidéo", "Close": "Fermer", "Watch the video large": "Voir la vidéo en grand", "Loading…": "Chargement…", "Try again": "Réessayer", "Turn the {name}": "Tourner la {name}" },
-    de: { "Official video": "Offizielles Video", "See it in 360°": "In 360° ansehen", "Drag to turn": "Zum Drehen ziehen", "Open the lid": "Deckel öffnen", "Close the lid": "Deckel schließen", "Video": "Video", "Close": "Schließen", "Watch the video large": "Video groß ansehen", "Loading…": "Wird geladen…", "Try again": "Erneut versuchen", "Turn the {name}": "{name} drehen" },
+    zh: { "Official video": "官方视频", "See it in 360°": "360° 查看", "Drag to turn": "拖动旋转", "Open the lid": "打开上盖", "Close the lid": "合上上盖", "Open the door": "开门", "Close the door": "关门", "Video": "视频", "Close": "关闭", "Watch the video large": "放大看视频", "Loading…": "加载中…", "Try again": "重试", "Turn the {name}": "旋转 {name}" },
+    ja: { "Official video": "公式動画", "See it in 360°": "360°で見る", "Drag to turn": "ドラッグで回転", "Open the lid": "ふたを開ける", "Close the lid": "ふたを閉じる", "Open the door": "ドアを開ける", "Close the door": "ドアを閉める", "Video": "動画", "Close": "閉じる", "Watch the video large": "動画を大きく見る", "Loading…": "読み込み中…", "Try again": "もう一度", "Turn the {name}": "{name}を回す" },
+    es: { "Official video": "Vídeo oficial", "See it in 360°": "Ver en 360°", "Drag to turn": "Arrastra para girar", "Open the lid": "Abrir la tapa", "Close the lid": "Cerrar la tapa", "Open the door": "Abrir la puerta", "Close the door": "Cerrar la puerta", "Video": "Vídeo", "Close": "Cerrar", "Watch the video large": "Ver el vídeo en grande", "Loading…": "Cargando…", "Try again": "Reintentar", "Turn the {name}": "Girar la {name}" },
+    fr: { "Official video": "Vidéo officielle", "See it in 360°": "Voir à 360°", "Drag to turn": "Glissez pour tourner", "Open the lid": "Ouvrir le capot", "Close the lid": "Fermer le capot", "Open the door": "Ouvrir la porte", "Close the door": "Fermer la porte", "Video": "Vidéo", "Close": "Fermer", "Watch the video large": "Voir la vidéo en grand", "Loading…": "Chargement…", "Try again": "Réessayer", "Turn the {name}": "Tourner la {name}" },
+    de: { "Official video": "Offizielles Video", "See it in 360°": "In 360° ansehen", "Drag to turn": "Zum Drehen ziehen", "Open the lid": "Deckel öffnen", "Close the lid": "Deckel schließen", "Open the door": "Tür öffnen", "Close the door": "Tür schließen", "Video": "Video", "Close": "Schließen", "Watch the video large": "Video groß ansehen", "Loading…": "Wird geladen…", "Try again": "Erneut versuchen", "Turn the {name}": "{name} drehen" },
   };
   const t = (s) => (WORDS[(document.documentElement.lang || "en").slice(0, 2)]?.[s] || s).replace("{name}", name);
 
@@ -109,7 +109,7 @@
     cv.setAttribute("aria-label", t("Turn the {name}"));
     heading();
     hint.textContent = t(state);
-    lidB.textContent = t(started ? (lid ? "Close the lid" : "Open the lid") : "Try again");
+    lidB.textContent = t(started ? `${lid ? "Close" : "Open"} the ${opens}` : "Try again");
   };
   const heading = () => { dlg.querySelector("p").textContent = talk && dlg.dataset.view === "film" ? `${t("Official video")} · ${talk}` : name; };
   const say = (s) => { state = s; words(); };
@@ -172,8 +172,8 @@
     try { await Promise.all([mid, round("c").slice(0, N / 3), round("o").slice(0, N / 3)].map(load)); } catch { lidB.disabled = false; busy = false; say("Try again"); return; }
     load(round("o").slice(N / 3)).then(draw, () => {});
     pos = mod(pos);
-    let to = HERO; if (to - pos > N / 2) to -= N; if (pos - to > N / 2) to += N;
-    await tween(to, Math.abs(to - pos) * 45); pos = HERO;
+    let to = at; if (to - pos > N / 2) to -= N; if (pos - to > N / 2) to += N;
+    await tween(to, Math.abs(to - pos) * 45); pos = at;
     for (const k of lid ? mid.reverse() : mid) { if (!live()) break; paint(ready(k)); await new Promise((r) => setTimeout(r, 75)); }
     lid = !lid; shown = ""; draw();
     lidB.disabled = false; busy = false; say("Drag to turn");
