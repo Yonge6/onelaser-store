@@ -13,7 +13,8 @@ import { soon } from "../data/site.js";
    store's own page. */
 let count = shopData().cart?.count ?? 0;
 const subs = new Set();
-const emit = () => subs.forEach((f) => f());
+let state = { count }; // new whenever the cart was read or changed: two items swapped in another tab leave the count as it was
+const emit = () => { state = { count }; subs.forEach((f) => f()); };
 const json = { Accept: "application/json", "Content-Type": "application/json" };
 const FAILED = "This item could not be added to the cart.";
 const DOUBLE = "This item may have gone into your cart twice. Please check the quantity before checkout.";
@@ -144,6 +145,7 @@ function settle() {
     if (q < d.keep + d.extra) continue;
     if (staleCartPage() && !d.again) { d.again = 1; redrawing = true; save(); location.reload(); return; } // the list and total below still show one: drawn anew first, the question comes then
     doubles.delete(id);
+    behind();
     toast(t(DOUBLE), [t("View cart"), "/cart"]); // once; the visitor decides
   }
   save();
@@ -152,17 +154,20 @@ function settle() {
 const drawn = lines;
 const staleCartPage = () => onCartPage() && lines !== drawn;
 const onCartPage = () => typeof location !== "undefined" && /(^|\/)cart\/?$/.test(location.pathname || "");
+/* The cart holds something the drawer does not show, and no "added" will tell it (part of an add went in, an earlier add turned
+   up, a second copy landed): the drawer takes it in without opening (oldtheme.js). */
+const behind = () => document.dispatchEvent(new CustomEvent("os26:cart-behind"));
 /* "more": one of several options added together; only the last one is announced, so Check out is not offered while the rest are on their way. */
 const landed = (handle, variantId, qty, cart, more) => {
   /* The drawer takes it in quietly at once: when a later one fails, nothing else would redraw it, and it would show the old
      items over a Check out that charges the new ones (gpt-review 12-23). */
-  if (more) { document.dispatchEvent(new CustomEvent("os26:cart-behind")); return true; }
+  if (more) { behind(); return true; }
   /* The store's cart drawer slides in instead (oldtheme.js), unless a popup of ours is open. */
   if (!oldDrawerAnswers()) toast(t("Added to your cart."), [t("View cart"), "/cart"]);
   document.dispatchEvent(new CustomEvent("os26:cart-added", { detail: { handle, variantId, qty, cart } }));
   return true;
 };
-const notKnown = (say = UNSURE) => { toast(t(say), [t("View cart"), "/cart"]); return null; };
+const notKnown = (say = UNSURE) => { if (say === EARLIER) behind(); toast(t(say), [t("View cart"), "/cart"]); return null; };
 /* A click is answered by an earlier add only when both ask for the same quantity. Otherwise the cart holds another
    number than the one just chosen: nothing more is sent, and the visitor looks before paying. */
 const answered = (entry, handle, variantId, qty, cart, more) => (entry.qty == null || entry.qty === qty ? landed(handle, variantId, qty, cart, more) : notKnown(EARLIER));
@@ -193,7 +198,7 @@ for (const [id, d] of doubles) if (Date.now() <= d.until) for (const ms of WATCH
    one lands, and the option can be added straight away again). */
 for (const [id, entry] of unsure) for (const ms of LOOKS) setTimeout(async () => {
   if (unsure.get(id) !== entry || adding || busy) return;
-  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { found(id, entry); if (staleCartPage()) location.reload(); }
+  if (await within(refresh(), LIMIT) && unsure.get(id) === entry && arrived(id, entry)) { found(id, entry); if (staleCartPage()) location.reload(); else behind(); }
 }, ms);
 }
 watchAll(); // and again when the Back button brings the page back (its own timers were for the entries it had then)
@@ -210,7 +215,9 @@ async function add(handle, variantId, qty = 1, more = false) {
   if (isBooked(handle)) { window.location.assign(bookingUrl(handle)); return null; } // never in the cart without a booked time
   if (soon(handle)) return false; // not for sale yet: its buttons say so
   busy += 1;
-  try { return await put(handle, variantId, qty, more); } finally { busy -= 1; settle(); }
+  const going = put(handle, variantId, qty, more);
+  document.dispatchEvent(new CustomEvent("os26:cart-adding", { detail: { done: going, more } })); // the drawer's Check out waits for it (oldtheme.js)
+  try { return await going; } finally { busy -= 1; settle(); }
 }
 async function put(handle, variantId, qty, more) {
   const id = String(variantId);
@@ -247,6 +254,7 @@ async function put(handle, variantId, qty, more) {
     /* Asked for more than is left, the store may put in what it has and still answer with an error: read what went in. */
     const now = await within(refresh(), LIMIT), got = now && had !== null ? (lines.get(id) || 0) - had : 0;
     done(); save(); if ((got > 0 && got < qty) || (answer.status === 422 && usedUp(`${e.description || ""} ${e.message || ""}`, lines?.get(id) || 0))) short.set(id, lines?.get(id) || 0);
+    if (got > 0) behind();
     if (got > 0 && got < qty) { toast(tf(SOME, { n: got, m: qty }), [t("View cart"), "/cart"]); return null; }
     toast(typeof e.description === "string" ? e.description : typeof e.message === "string" ? e.message : t(FAILED));
     return false;
@@ -269,7 +277,7 @@ async function put(handle, variantId, qty, more) {
   return landed(handle, variantId, qty, cart, more);
 }
 const gone = (id) => { const k = String(id); return short.has(k) && !(lines && (lines.get(k) || 0) < short.get(k)); }; // no more of this option to add
-export { add as addToShopCart, looked as cartLookedAt, gone, onArrival }; // for scripts/check-shop-cart.mjs
+export { add as addToShopCart, looked as cartLookedAt, gone, onArrival, holds as cartHolds, look as readCart }; // for scripts/check-shop-cart.mjs
 guardPreorders(); // every pre-order line goes out with its note; a refused one says why
 if (STORE_CART()) cartUx(add, { onArrival, refill: refillDrawer }); // says at once that an add or Check out is under way; before the next line, which presses another button
 if (OLD_PAGE()) document.addEventListener("click", preorderWithExtras, true); // the ticked "Frequently bought together" items go with a pre-order
@@ -286,7 +294,11 @@ if (shopData().cart?.planned || (shopData().cart?.lines || []).some(([id]) => st
 const noop = () => {};
 const api = { items: [], picked: [], subtotal: 0, savings: 0, add, setQty: noop, clear: noop, toggle: noop, toggleAll: noop, clearPicked: noop };
 const sub = (f) => { subs.add(f); return () => subs.delete(f); };
-const read = () => count;
+const read = () => state;
 /** How many of these options the cart holds (0 when the cart could not be read). */
 const held = (ids) => ids.reduce((n, id) => n + (lines?.get(String(id)) || 0), 0);
-export const useShopCart = () => ({ ...api, held, gone, onArrival, count: useSyncExternalStore(sub, read, read) });
+/** Of one option: null when what the cart holds is not known. */
+const holds = (id) => (lines ? lines.get(String(id)) || 0 : null);
+/** Reads the cart again now; false when it could not be read. */
+const look = async () => !!(await within(refresh(), LIMIT));
+export const useShopCart = () => ({ ...api, held, holds, look, gone, onArrival, count: useSyncExternalStore(sub, read, read).count });

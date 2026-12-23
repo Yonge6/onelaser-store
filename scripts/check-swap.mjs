@@ -75,21 +75,27 @@ if (!read("shopify-theme/snippets/os26-pdp.liquid").includes("{%- unless product
 function stand2(answer) {
   const on = {}, log = [], event = (target) => ({ target, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, stopImmediatePropagation() {} });
   const ticks = [11, 12].map((id) => ({ checked: true, disabled: false, dataset: { h: `h${id}`, id: String(id), name: `n${id}` } })), theirs = { checked: false };
-  let late, n = 0, said = null;
+  let late, n = 0, said = null, held = () => false;
   const choices = [{ inert: false }, { inert: false }]; // the machine's version and quantity, the app's list
   const node = () => ({ kids: [], append(...x) { this.kids.push(...x); }, setAttribute() {}, get text() { return this.textContent ?? this.kids.map((k) => (typeof k === "string" ? k : k.text)).join(""); } });
   globalThis.document = { createElement: node };
   const list = { after: (p) => { said = p; } };
   const b = { id: "", disabled: false, offsetParent: {}, getAttribute: () => null, closest: (q) => (q.includes("payment") ? null : b), click: () => { const e = event(b); const r = on.click(e); if (!e.defaultPrevented) log.push("machine"); return r; } };
   const pay = { closest: (q) => (q.includes("payment") ? pay : null) };
-  const root = { addEventListener: (t, f) => { on[t] = f; }, dispatchEvent: (e) => log.push(e.type), querySelector: (q) => (q === ".os26-picks" ? list : said && { remove: () => { said = null; } }),
+  const root = { addEventListener: (t, f) => { on[t] = f; }, dispatchEvent: (e) => { if (e.type === "os26:cart-adding") { let over = false; e.detail.done.then(() => { over = true; }); held = () => !over; } else log.push(e.type); }, querySelector: (q) => (q === ".os26-picks" ? list : said && { remove: () => { said = null; } }),
     querySelectorAll: (q) => (q.includes('name="add"') ? [b] : q.includes("quantity-input") && q.includes("variant-selects") && q.includes("selleasy") ? choices : q.includes(".os26-pick") ? ticks : [...ticks, theirs]) };
   withPicks(async (h, id) => { log.push(id); n += 1; return answer(n, ticks, choices); }, { onArrival: (f) => { late = f; }, refill: () => log.push("refill") }, root);
-  return { log, ticks, theirs, choices, said: () => said && said.kids.map((k) => k.text).join(" / "), press: async (x = b, isTrusted = true) => { const e = { ...event(x), isTrusted }; on.click(e); await new Promise((r) => setTimeout(r, 5)); return e; }, late: (id) => late(id), refused: () => on["os26:machine-refused"](), pay };
+  return { log, ticks, theirs, choices, said: () => said && said.kids.map((k) => k.text).join(" / "), press: async (x = b, isTrusted = true) => { const e = { ...event(x), isTrusted }; on.click(e); await new Promise((r) => setTimeout(r, 5)); return e; }, late: (id) => late(id), refused: () => on["os26:machine-refused"](), held: () => held(), pay };
 }
 const expect = (what, got, want) => { if (String(got) !== String(want)) bad.push(`withPicks, ${what}: ${got}, expected ${want}`); };
 {
-  let x = stand2(() => true); await x.press();
+  /* the drawer's Check out waits for the machine, not only for what was ticked (gpt-review 12-23) */
+  const heard = {}; globalThis.subscribe = (name, f) => { heard[name] = f; return () => { delete heard[name]; }; };
+  let x = stand2(() => true); await x.press(); expect("ticked ones in, the machine on its way: Check out is held", x.held(), true);
+  heard["cart-update"](); await new Promise((r) => setTimeout(r, 1)); expect("the machine is in: let go", [x.held(), Object.keys(heard).length], "false,0");
+  x = stand2(() => true); await x.press(); x.refused(); await new Promise((r) => setTimeout(r, 1)); expect("the machine is refused: let go", x.held(), false);
+  x = stand2(() => false); await x.press(); expect("a ticked one is refused: let go", x.held(), false);
+  x = stand2(() => true); await x.press();
   expect("both go in", x.log, "11,12,machine"); expect("both go in, ticks", x.ticks.map((t) => t.checked), "false,false");
   x.refused(); expect("the machine is refused after them: the drawer is drawn anew", x.log.at(-1), "refill"); expect("and it says what is in", x.said(), "In your cart now: n11, n12 / Not added yet: this machine");
   x = stand2(() => true); await x.press(); await x.press(undefined, false); x.refused(); expect("the app pressed once more, then the machine is refused", x.said(), "In your cart now: n11, n12 / Not added yet: this machine");
@@ -139,3 +145,4 @@ for (const [f, place] of [["src/shopify/pdp.css", ".os26-pdp"], ["src/shopify/ca
 if (!read("src/shopify/pdp.css").includes(".selleasy-block-product-addon:not(:has(.lb-spc-details-name)) > .os26-swap { display: none; }")) bad.push("pdp.css: the button must wait for the app's list (12-22: it stood there alone while the app was loading)");
 if (bad.length) { console.error(`show others:\n  ${bad.join("\n  ")}`); process.exit(1); }
 console.log(`show others: every offer comes up, on ${machines.length} machines' pages only what goes with the machine; ticked ones go in first`);
+process.exit(0); // the presses above that nobody answered still wait their 10 seconds

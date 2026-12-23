@@ -3,7 +3,7 @@ import { t, tf } from "../i18n.js";
 import { byHandle, go, img, money, monthlyText, popupLink } from "../lib.js";
 import { oncePerFile } from "../picurl.js";
 import { useCart } from "../cart.jsx";
-import { pairOutcome, pickList } from "../addPicked.js";
+import { pairBuy, pickList } from "../addPicked.js";
 import { FITS_ASK, MACHINE_FITS, fits, soon } from "../data/site.js";
 import { ACCESSORIES, CLOSER, ENGRAVE, FILTRA_FOR, FAMILIES, FREE_SHIP_OVER, MATERIALS, MODES, ROTARIES, ROTARY_SPECS, SHIPS_FREE, VERSION_FOR, companions, sisters, family, part, swatch, UP_TO } from "../data/supplies.js";
 import { SHIP_TEXT, SHIP_VARS } from "../data/shipping.js";
@@ -373,12 +373,12 @@ const fitOf = (handle, machine) => (!machine ? "" : FITS_ASK.includes(handle) ? 
 function Accessory({ product }) {
   const r = ROTARIES[product.handle];
   const name = r?.name || product.name;
-  const { add, gone = () => false, onArrival } = useCart();
+  const { add, gone = () => false, holds, look, onArrival } = useCart();
   const [machine, setMachine0] = useState(mine);
-  const setMachine = (k) => { fresh(); setNeedId(""); setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
+  const setMachine = (k) => { setLost(""); setNeedId(""); setMachine0(k); try { localStorage.setItem(MINE, k); } catch { /* only not remembered */ } };
   const [picked, setPicked0] = useState(askedVariant); // a version the address names (a search find, a shared link)
   // the address follows the choice, so a reload or a shared link shows the same version
-  const setPicked = (v) => { fresh(); setPicked0(v); if (SHOP) { const u = new URL(window.location.href); if (v) u.searchParams.set("variant", v); else u.searchParams.delete("variant"); window.history.replaceState(window.history.state, "", u); } };
+  const setPicked = (v) => { setLost(""); setPicked0(v); if (SHOP) { const u = new URL(window.location.href); if (v) u.searchParams.set("variant", v); else u.searchParams.delete("variant"); window.history.replaceState(window.history.state, "", u); } };
   const [qty, setQty] = useState(1);
   const [busy, setBusy] = useState(false);
   const btn = useRef(null);
@@ -393,39 +393,41 @@ function Accessory({ product }) {
   const label = MACHINE_FITS.find((m) => m[0] === machine)?.[1];
   const a = ACCESSORIES[product.handle] || {};
   /* What goes with it can be ticked and is bought with the same press (the user, 12-23); not ticked by itself. Both go
-     through the list of src/addPicked.js: when only the first one got in, pressing again sends the other one alone. */
+     through pairBuy (src/addPicked.js): it knows what is in the cart already, and a press sends only what is missing. */
   const need = a.needs && byHandle[a.needs[0]];
   const needs = need ? companions(product.handle, need, machine) : []; // the versions of it that go with this item (src/data/supplies.js)
   const [needId, setNeedId] = useState("");
-  const inStock = (v) => v.available && !gone(v.id); // gone: the store just refused it for lack of stock
+  const inStock = (v) => !!v && v.available && !gone(v.id); // gone: the store just refused it for lack of stock
   const needV = needs.find((v) => v.id === needId) || needs.find(inStock) || needs[0];
   const [withIt, setWithIt] = useState(false);
-  const [alone, setAlone] = useState(""); // the name of what sold out while the item itself went in: pressing again goes to the cart
-  const [rest, showRest] = useState({}); // option id → pieces still to be added after a failure
+  const [lost, setLost] = useState(""); // the name of what sold out while the item itself went in
+  const [, showInside] = useState(null);
   const keep = useRef(null);
-  const list = (keep.current ||= pickList(showRest));
-  useEffect(() => onArrival?.(list.arrived), [onArrival]);
-  const both = withIt && !!needV && inStock(needV);
-  const fresh = () => { list.edit({}); setAlone(""); }; // another choice: what was left of the earlier one is dropped
-  const left = Object.keys(rest).length && !busy ? rest : null;
-  const total = left ? Object.entries(left).reduce((s, [k, n]) => s + (k === String(needV?.id) ? needV.price : variant.price) * n, 0) : variant.price * qty + (both ? needV.price : 0);
-  const change = (f) => (v) => { fresh(); f(v); };
+  const buy = (keep.current ||= pairBuy(showInside));
+  useEffect(() => onArrival?.(buy.arrived), [onArrival]);
+  useEffect(() => { buy.check(holds); }); // drawn again whenever the cart changes: what was taken out of it is to be added again
+  const both = withIt && inStock(needV);
+  buy.wish([[variant.id, qty], ...(both ? [[needV.id, 1]] : [])]);
+  const rest = buy.rest();
+  const done = !busy && !rest.length; // all of it is in the cart: the buttons lead there
+  const left = !busy && !done && buy.begun() ? rest : null; // some of it is
+  const total = left ? left.reduce((s, [k, n]) => s + (k === String(needV?.id) ? needV.price : variant.price) * n, 0) : variant.price * qty + (both ? needV.price : 0);
+  const change = (f) => (v) => { setLost(""); f(v); };
   const commit = async (thenCheckout) => {
-    if (alone) { go(thenCheckout ? "/checkout" : "/cart"); return; } // the item is in already
+    if (done && !thenCheckout) { go("/cart"); return; }
     setBusy(true);
-    if (!Object.keys(list.now()).length) list.edit({ [variant.id]: qty, ...(both ? { [needV.id]: 1 } : {}) });
-    const all = await list.send({ add: async (k, n, more) => { const ok = await add(k === String(needV?.id) ? need.handle : product.handle, k, n, more); return ok !== false && ok !== null; }, gone });
-    const end = pairOutcome(list, all, variant.id, needV?.id, gone);
-    if (end === "out") list.edit({}); // never the other one alone
-    if (end === "alone") setAlone(need.name);
-    if (end) { setWithIt(false); setQty(1); }
+    const end = await buy.send({ add: (k, n, more) => add(k === String(needV?.id) ? need.handle : product.handle, k, n, more), gone, holds, look });
+    setLost(end === "alone" ? need.name : "");
+    if (end) setWithIt(false);
+    if (end && end !== "alone") setQty(1);
     setBusy(false);
-    if (end === "paid" && thenCheckout) go("/checkout");
+    if (thenCheckout && end === "paid") go("/checkout");
+    if (thenCheckout && end === "unread") go("/cart");
   };
   const wait = soon(product.handle); // not for sale yet, opened with this page's template: it says so, with no way to pay
-  const ready = !wait && inStock(variant) && !busy;
+  const ready = !wait && (done || inStock(variant)) && !busy;
   const button = a.booked ? <button type="button" className="buy-now" onClick={() => openBooking()}>{t("Schedule Your Time")}</button>
-    : <button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{wait ? t("Coming soon") : busy ? t("Adding…") : !inStock(variant) ? t("Sold Out") : alone ? t("View cart") : t("Add to Cart")}</button>;
+    : <button type="button" className="buy" disabled={!ready} onClick={() => commit(false)}>{wait ? t("Coming soon") : busy ? t("Adding…") : done ? t("View cart") : !inStock(variant) ? t("Sold Out") : t("Add to Cart")}</button>;
   const specs = [...(a.specs || []), ...(Object.entries(a.version || {}).find(([k]) => variant.title?.startsWith(k))?.[1] || [])];
   const filtra = FILTRA_FOR[product.handle] ? Object.keys(FILTRA_FOR).filter((h) => byHandle[h]) : [];
   const others = r ? Object.keys(ROTARIES).filter((h) => byHandle[h]) : [];
@@ -462,7 +464,7 @@ function Accessory({ product }) {
           </>}
 
           {!wait && <Shipping free={SHIPS_FREE.includes(product.handle) ? t("Ships free in the lower 48 states.") : t("Shipping is calculated at checkout.")} lead={a.lead} final={a.final} />}
-          {need && a.needs[1] && <>
+          {needV && a.needs[1] && <>
             <div className="ip-label"><span>{t("Goes with it")}</span></div>
             <label className={`su-need${both ? " on" : ""}`}>
               {!wait && inStock(variant) && inStock(needV) && <input type="checkbox" checked={withIt} disabled={busy} onChange={(e) => change(setWithIt)(e.target.checked)} />}
@@ -473,11 +475,11 @@ function Accessory({ product }) {
 
           {a.booked ? <div ref={btn}><BookButton handle={product.handle} /></div> : <>
           {(qty > 1 || both || left) && <p className="su-total"><span>{both || left ? t("Total") : tf("Quantity {n}", { n: qty })}{both && !left && <small>{money(variant.price * qty)} + {money(needV.price)}</small>}</span><b>{money(total)}</b></p>}
-          <p className="su-alone" role="status">{alone && tf("This item is in your cart. {name} just sold out, so we left it out.", { name: alone })}</p>
+          <p className="su-alone" role="status">{done && (lost ? tf("This item is in your cart. {name} just sold out, so we left it out.", { name: lost }) : t("Added to your cart."))}</p>
           <div className="su-add" ref={btn}>
             {!wait && <QtyStepper value={qty} min={1} disabled={busy} onChange={change(setQty)} />}
             {button}
-            {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{alone ? t("Check out") : t("Buy it now")}</button>}
+            {ready && <button type="button" className="buy-now" onClick={() => commit(true)}>{done ? t("Check out") : t("Buy it now")}</button>}
           </div></>}
           {variant.price > 0 && !wait && <Pay />}
           {a.trust && <ul className="su-trust">{a.trust.map(([icon, text, to]) => {

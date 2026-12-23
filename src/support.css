@@ -71,6 +71,7 @@
 .sup-form .btn-primary { margin-top: 20px; height: 48px; padding: 0 32px; font-size: 16px; line-height: 24px; }
 .sup-form .btn-primary[disabled] { opacity: .6; cursor: default; }
 .sup-form-msg { min-height: 20px; margin-top: 12px; font-size: 14px; line-height: 20px; font-weight: 500; }
+.tk-stop { min-height: 44px; padding: 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-ink); } .tk-stop:hover { text-decoration: underline; }
 .sup-form-msg.sup-ok { color: var(--green); }
 .sup-form-msg.sup-bad { color: #b42318; }
 

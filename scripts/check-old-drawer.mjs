@@ -24,13 +24,16 @@ const marks = []; // the drawer's heading: true = "Added to your cart", false = 
 const drawer = {
   classList: { held: false, add(n) { if (n === "os26-adding") this.held = true; }, remove(n) { if (n === "os26-adding") this.held = false; }, contains: () => false, toggle(name, on) { if (name === "os26-added") marks.push(on); } },
   dataset: {},
-  addEventListener(type, f, capture) { if (type === "click" && capture) onHold = f; else if (type === "click") onDrawerClick = f; },
-  querySelector: (sel) => (sel === "#CartDrawer" ? inner : sel === "[data-os26-cart]" && drawnCart !== null ? { dataset: { os26Cart: drawnCart } } : null),
+  addEventListener(type, f, capture) { if (type === "input") onInput = f; if (type === "click" && capture) onHold = f; else if (type === "click") onDrawerClick = f; },
+  querySelector: (sel) => (sel === "#CartDrawer" ? inner : sel === "[data-os26-cart]" && drawnCart !== null ? { dataset: { os26Cart: drawnCart } } : sel === 'textarea[name="note"]' ? box : null),
   renderContents({ sections }) { shows.push(["open", sections["cart-drawer"]]); if (publishWhileDrawing) subs.forEach((f) => f()); },
   getSectionsToRender: () => [{ id: "cart-drawer", selector: "#CartDrawer" }],
   getSectionInnerHTML: (html) => html,
 };
-let onAdded = null, onBack = null, onBehind = null;
+let onAdded = null, onBack = null, onBehind = null, onAdding = null, onInput = null;
+let box = null; // the order note's field; null: the theme shows none
+const saved = []; // notes sent to the store
+let noteFails = false;
 let drawnCart = null; // what the drawer was drawn with (snippets/os26-cart-pay.liquid): "key:quantity,…|total"; null: not there
 let storeCart = { items: [], total_price: 0 }; // /cart.js; null: it answers with an error
 const cartIs = (total, ...items) => { storeCart = { items: items.map(([key, quantity]) => ({ key, quantity })), total_price: total }; };
@@ -44,10 +47,10 @@ globalThis.document = {
   getElementById: (id) => (id === "os26-layer" ? {} : null),
   querySelector: (sel) => (sel === "cart-drawer" ? drawer : sel === "#CartDrawer" ? inner : null),
   visibilityState: "visible",
-  addEventListener: (type, f) => { if (type === "os26:cart-added") onAdded = f; if (type === "visibilitychange") onBack = f; if (type === "os26:cart-behind") onBehind = f; },
+  addEventListener: (type, f) => { if (type === "os26:cart-added") onAdded = f; if (type === "visibilitychange") onBack = f; if (type === "os26:cart-behind") onBehind = f; if (type === "os26:cart-adding") onAdding = f; },
 };
 const waiting = []; // drawer refreshes asked of the store and not answered yet, oldest first
-globalThis.fetch = (url) => (String(url).endsWith("cart.js") ? Promise.resolve(storeCart ? { ok: true, json: async () => storeCart } : { ok: false, json: async () => ({}) }) : new Promise((res) => { waiting.push(res); }));
+globalThis.fetch = (url, o) => (String(url).endsWith("cart/update.js") ? Promise.resolve().then(() => { if (noteFails) return { ok: false }; const { note } = JSON.parse(o.body); saved.push(note); if (storeCart) storeCart.note = note; return { ok: true, json: async () => ({}) }; }) : String(url).endsWith("cart.js") ? Promise.resolve(storeCart ? { ok: true, json: async () => storeCart } : { ok: false, json: async () => ({}) }) : new Promise((res) => { waiting.push(res); }));
 const cartWith = (n) => ({ ok: true, json: async () => ({ "cart-drawer": `${n} in the cart`, "cart-icon-bubble": "" }) });
 const settle = () => new Promise((r) => { setImmediate(r); });
 
@@ -157,6 +160,41 @@ if (!quietly.includes("9 in the cart") || shows.some(([k]) => k === "open")) fai
 cases += 1; waiting.length = 0; quietly.length = 0;
 onBehind?.(); await settle(); onBehind?.(); await settle(); waiting[1]?.(cartWith(11)); await settle(); waiting[0]?.(cartWith(10)); await settle();
 if (quietly.join() !== "11 in the cart") fails.push(`two refills, the newer answer first: the drawer was given ${JSON.stringify(quietly)}, expected only the newer one`);
+/* The drawer opened from the header while adds are on their way (gpt-review 12-23, blocked): one of two in, the other still going,
+   and Check out was free. Held from the first to the last, and until the drawer shows them all. */
+{
+  cases += 1; waiting.length = 0; quietly.length = 0; delete drawer.dataset.os26Stale; drawnCart = "|0"; cartIs(3, ["a", 1], ["b", 1]);
+  const turn = async () => { for (let i = 0; i < 5; i += 1) await settle(); };
+  let one, two; const ones = new Promise((f) => { one = f; }), twos = new Promise((f) => { two = f; });
+  onAdding?.({ detail: { done: ones, more: true } }); await turn();
+  if (!tryCheckout()) fails.push("the first of two is on its way: Check out must be held");
+  onBehind?.(); one(true); onAdding?.({ detail: { done: twos, more: false } }); waiting.shift()?.(cartWith(1)); await turn();
+  if (!tryCheckout()) fails.push("one of two is in, the other on its way: Check out must stay held");
+  onAdded({ detail: { variantId: 2 } }); two(true); await turn();
+  if (!tryCheckout()) fails.push("both are in, the drawer not drawn yet: Check out must stay held");
+  drawnCart = written(); waiting.shift()?.(cartWith(2)); await turn();
+  if (tryCheckout() || drawer.classList.held) fails.push("both are in and shown: Check out must be free again");
+  cases += 1; onAdding?.({ detail: { done: Promise.reject(new Error("x")), more: true } }); await turn();
+  if (tryCheckout()) fails.push("an add that broke off must not hold Check out for ever");
+  cases += 1; waiting.length = 0; onBehind?.(); await turn();
+  if (!tryCheckout()) fails.push('after "os26:cart-behind" Check out must wait until the drawer shows it'); waiting.shift()?.(cartWith(2)); await turn();
+  if (tryCheckout()) fails.push('after "os26:cart-behind" and the redraw Check out must be free');
+}
+/* The order note (gpt-review 12-23, blocked): changed in another tab only the note differs; what is being written here is never lost. */
+{
+  const write = (text) => { box.value = text; onInput?.({ target: box, stopPropagation() {} }); }, field = (value) => ({ name: "note", value, focus() {}, setSelectionRange() {} });
+  Object.defineProperty(inner, "innerHTML", { set(v) { quietly.push(v); drawnCart = written(); box = field(storeCart.note || ""); }, configurable: true });
+  const back = async (n) => { waiting.length = 0; quietly.length = 0; const b = onBack(); for (let i = 0; i < 6; i += 1) { await settle(); waiting.shift()?.(cartWith(n)); } await b; };
+  const same = () => { cartIs(4900, ["a", 1]); drawnCart = written(); delete drawer.dataset.os26Stale; };
+  cases += 1; same(); storeCart.note = "ring the bell"; box = field(""); await back(8);
+  if (box.value !== "ring the bell" || drawer.dataset.os26Stale) fails.push(`back from another tab where only the order note changed: the field says "${box.value}"`);
+  cases += 1; same(); storeCart.note = "a\nb"; box = field("a\r\nb"); await back(8); if (quietly.length) fails.push("the same note with other line ends is no change");
+  cases += 1; same(); storeCart.note = ""; box = field(""); write("mine"); await back(8);
+  if (box.value !== "mine" || saved.at(-1) !== "mine") fails.push("a note just written is saved before the drawer is compared, and stays");
+  cases += 1; same(); storeCart.note = "mine"; box = field("mine"); noteFails = true; write("mine, longer"); drawnCart = "a:9|1"; await back(8);
+  if (box.value !== "mine, longer") fails.push("a note that could not be saved must stay in the field when the drawer is drawn anew"); if (drawer.dataset.os26Stale) fails.push("a note that could not be saved is no reason to leave for the cart page");
+  noteFails = false; box = null;
+}
 Object.defineProperty(inner, "innerHTML", was); drawnCart = null;
 if (fails.length) { console.error(`src/shopify/oldtheme.js: the old cart drawer must end up showing the newest cart.\n  ${fails.join("\n  ")}\nEvery refresh asked of the store carries a number (bridgeOldTheme: asked / shown). Put an answer in the drawer only when its number is higher than the one the drawer shows, and count a change made by the old theme itself ("cart-update") as newer than every answer still on its way.`); process.exit(1); }
 console.log(`old cart drawer: the newest cart wins in all ${cases} cases`);

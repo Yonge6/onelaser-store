@@ -314,29 +314,55 @@ if ((supply.match(/disabled=\{busy/g) || []).length < 6) fails.push("src/pages/S
   let let2; const hold = new Promise((f) => { let2 = f; }); const first = list.send({ add: () => hold, gone: () => false });
   expect("pressed twice: the second press adds nothing", await list.send({ add: async () => { got.push("twice"); return true; }, gone: () => false }), false); let2(true); await first; expect("pressed twice", got.includes("twice"), false); }
 if (!/return true;\n    \};\n    const toggle/.test((await import("node:fs")).readFileSync("src/cart.jsx", "utf8"))) fails.push("src/cart.jsx: the preview's add() answers true like the store's, or a second colour is never added and Buy Now goes nowhere");
-/* An accessory with what goes with it (gpt-review 12-23, blocked): the feeder in and its base sold out → a second press added
-   the feeder again; the feeder sold out → a second press bought the base alone and went to checkout. */
+/* An accessory with what goes with it (gpt-review 12-23, blocked twice): the feeder in and its base sold out → a second press added
+   the feeder again; the feeder sold out → the base was bought alone; the filter unit in, its filters refused for now, the tick
+   taken off → the unit went in twice; the item taken out of the cart in the drawer → Check out without it. */
 {
-  const { pairOutcome } = await import("../src/addPicked.js");
-  const buyPair = async (answers) => { // answers: "in", "out" (sold out), "?" (no answer), item first
-    const list = pickList(), sold = new Set(), asked = [], gone = (id) => sold.has(String(id)); let i = 0;
-    const press = async () => {
-      if (!Object.keys(list.now()).length) list.edit({ 71: 1, 72: 1 });
-      const all = await list.send({ gone, add: async (id) => { asked.push(id); const a = answers[i]; i += 1; if (a === "out") sold.add(String(id)); return a === "in"; } });
-      return pairOutcome(list, all, 71, 72, gone);
-    };
-    const ends = [await press()]; if (!ends[0]) ends.push(await press());
-    return [ends, asked.join()];
+  const { pairBuy } = await import("../src/addPicked.js");
+  // a cart, and a page: steps are "buy", "untick", "tick", ["qty", n], ["remove", id] (in the drawer), ["late", id, n] (an unknown add turns up), "blind" (the cart can't be read)
+  const walk = async (answers, steps) => { // answers: "in", "out" (sold out), "?" (no answer), "429" (refused for now)
+    const cart = { 71: 0, 72: 0 }, sold = new Set(), ends = []; let i = 0, blind = false, qty = 1, tick = true;
+    const buy = pairBuy(), gone = (id) => sold.has(String(id)), holds = (id) => (blind ? null : cart[id]), draw = () => { buy.check(holds); buy.wish([[71, qty], ...(tick && !gone(72) ? [[72, 1]] : [])]); };
+    draw();
+    for (const s of steps) {
+      const [what, a, b] = [].concat(s);
+      if (what === "buy") {
+        const end = await buy.send({ gone, holds, look: async () => !blind, add: async (id, n) => { const x = answers[i]; i += 1; if (x === "out") sold.add(String(id)); if (x === "in") cart[id] += n; return x === "in" ? true : x === "?" ? null : false; } });
+        ends.push(end); if (end) tick = false; if (end && end !== "alone") qty = 1;
+      } else if (what === "untick") tick = false; else if (what === "tick") tick = true; else if (what === "qty") qty = a; else if (what === "blind") blind = true;
+      else if (what === "remove") cart[a] = 0; else if (what === "late") { cart[a] += b; ends.push(`more:${buy.arrived(String(a), b)}`); }
+      draw();
+    }
+    return [ends.join(), cart[71], cart[72], buy.rest().map(([id, n]) => `${id}x${n}`).join()];
   };
-  for (const [name, answers, want] of [
-    ["both in", ["in", "in"], [["paid"], "71,72"]],
-    ["the other one sold out", ["in", "out"], [["alone"], "71,72"]],
-    ["the item itself sold out: the other one is not bought", ["out"], [["out"], "71"]],
-    ["no answer for the other one: the next press sends only that", ["in", "?", "in"], [["", "paid"], "71,72,72"]],
-    ["no answer for the other one, then sold out", ["in", "?", "out"], [["", "alone"], "71,72,72"]],
-    ["no answer for the item: nothing else is sent before it", ["?", "in", "in"], [["", "paid"], "71,71,72"]],
-  ]) { cases += 1; expect(`with what goes with it: ${name}`, await buyPair(answers), want); }
-  if (!/pairOutcome\(/.test(supply) || !/if \(end === "paid" && thenCheckout\) go\("\/checkout"\)/.test(supply) || !/if \(end === "out"\) list\.edit\(\{\}\)/.test(supply)) fails.push("src/pages/Supply.jsx: what happens after the press is decided by pairOutcome (src/addPicked.js); checkout only when it says \"paid\"");
+  for (const [name, answers, steps, want] of [
+    ["both in", ["in", "in"], ["buy"], ["paid", 1, 1, "71x1"]],
+    ["bought once more afterwards: a new purchase", ["in", "in", "in"], ["buy", "buy"], ["paid,paid", 2, 1, "71x1"]],
+    ["the other one sold out: nothing left to add, on to checkout", ["in", "out"], ["buy", "buy"], ["alone,paid", 1, 0, "71x1"]],
+    ["the item itself sold out: the other one is not bought", ["out"], ["buy"], ["out", 0, 0, "71x1"]],
+    ["no answer for the other one: the next press sends only that", ["in", "?", "in"], ["buy", "buy"], [",paid", 1, 1, "71x1"]],
+    ["no answer for the item: nothing else is sent before it", ["?", "in", "in"], ["buy", "buy"], [",paid", 1, 1, "71x1"]],
+    ["the other one refused for now, its tick taken off: the item is not added again", ["in", "429"], ["buy", "untick", "buy"], [",paid", 1, 0, "71x1"]],
+    ["the other one refused for now, two of the item wanted: one more", ["in", "429", "in", "in"], ["buy", ["qty", 2], "buy"], [",paid", 2, 1, "71x1"]],
+    ["the other one sold out, the item taken out of the cart: it is to be added again", ["in", "out"], ["buy", ["remove", 71]], ["alone", 0, 0, "71x1"]],
+    ["the other one refused, the item taken out: both are added", ["in", "429", "in", "in"], ["buy", ["remove", 71], "buy"], [",paid", 1, 1, "71x1"]],
+    ["the item's unknown add turns up: only the other one is left", ["?", "in"], ["buy", ["late", 71, 1], "buy"], [",more:true,paid", 1, 1, "71x1"]],
+    ["the other one's unknown add turns up: nothing is left", ["in", "?"], ["buy", ["late", 72, 1]], [",more:false", 1, 1, ""]],
+    ["the cart can't be read before checkout: the cart page first", ["in", "out"], ["buy", "blind", "buy"], ["alone,unread", 1, 0, "71x1"]],
+  ]) { cases += 1; expect(`with what goes with it: ${name}`, await walk(answers, steps), want); }
+  { // taken out in the drawer at the very moment of the press that said "Check out"
+    const cart = { 71: 0 }; let adds = 0; const buy = pairBuy(), go = () => buy.send({ gone: (id) => id === "72", holds: (id) => cart[id] ?? 0, look: async () => true, add: async (id, n) => { adds += 1; if (id === "72") return false; cart[id] += n; return true; } });
+    buy.wish([[71, 1], [72, 1]]); await go(); buy.wish([[71, 1]]); cart[71] = 0;
+    cases += 1; expect("Check out pressed for an item just taken out: no checkout, nothing added", [await go(), adds, buy.rest().length], ["", 2, 1]);
+  }
+  { // the same moment, with the other one still to be added: the item goes in again first, then the other one
+    const cart = { 71: 0, 72: 0 }, sent = []; let no = true; const buy = pairBuy(), go = () => buy.send({ gone: () => false, holds: (id) => cart[id], look: async () => true, add: async (id, n) => { sent.push(id); if (id === "72" && no) { no = false; return false; } cart[id] += n; return true; } });
+    buy.wish([[71, 1], [72, 1]]); await go(); cart[71] = 0;
+    cases += 1; expect("the item just taken out, the other one still to be added", [await go(), sent.join()], ["paid", "71,72,71,72"]);
+  }
+  if (!/pairBuy\(/.test(supply) || !/if \(thenCheckout && end === "paid"\) go\("\/checkout"\)/.test(supply) || (supply.match(/go\("\/checkout"\)/g) || []).length !== 2) fails.push("src/pages/Supply.jsx: what happens after the press is decided by pairBuy (src/addPicked.js); checkout only when it says \"paid\"");
+  if (!/buy\.check\(holds\)/.test(supply)) fails.push("src/pages/Supply.jsx: what this purchase has in the cart is compared with the cart whenever it changes (buy.check(holds))");
+  if (!/\{needV && a\.needs\[1\] && <>/.test(supply) || !/const inStock = \(v\) => !!v &&/.test(supply)) fails.push("src/pages/Supply.jsx: \"Goes with it\" only when a version of it goes with this item (needV): with none left the page broke");
   /* Which version goes with it: the lens holder takes 2″ and 2.5″ lenses, the 1.5″ one was added with it. */
   const { ACCESSORIES, companions } = await import("../src/data/supplies.js");
   const cat = JSON.parse((await import("node:fs")).readFileSync("src/data/catalog.json", "utf8")), all = Array.isArray(cat) ? cat : cat.products || Object.values(cat);
@@ -357,7 +383,22 @@ if (!/return true;\n    \};\n    const toggle/.test((await import("node:fs")).re
   const told = document.dispatchEvent, got = []; document.dispatchEvent = (e) => { got.push(e.type); };
   plan = { add: answer(true, {}), cart: cartOf(1, 7) }; await m.addToShopCart("y", 7, 1, true);
   plan = { add: answer(false, { description: "Sold out." }), cart: cartOf(1, 7) }; await m.addToShopCart("z", 8, 1); document.dispatchEvent = told;
-  cases += 1; expect("one in, the next refused: what the page is told", got, ["os26:cart-behind"]);
+  cases += 1; expect("one in, the next refused: what the page is told", got, ["os26:cart-adding", "os26:cart-behind", "os26:cart-adding"]);
+}
+/* What went in without an "added" (gpt-review 12-23, blocked): the drawer would show the old items and total over a Check out that charges the new ones. */
+{
+  const told = document.dispatchEvent, hear = async (f) => { const got = []; document.dispatchEvent = (e) => { got.push(e.type); }; await f(); document.dispatchEvent = told; return got.includes("os26:cart-behind"); };
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 92);
+  cases += 1; expect("two asked for, one put in and refused (422): the drawer is told", await hear(async () => { plan = { add: answer(false, { description: "Only 1 left" }), cart: cartOf(1, 7) }; await m.addToShopCart("y", 7, 2); }), true);
+  cases += 1; expect("refused with nothing put in: it is not", await hear(async () => { plan = { add: answer(false, { description: "Sold out." }), cart: cartOf(1, 7) }; await m.addToShopCart("y", 7, 1); }), false);
+  kept.clear(); timers.length = 0; m = await page("/products/y", [], 93);
+  plan = { add: timeout, cart: cartOf(0, 7) }; await m.addToShopCart("y", 7, 1);
+  cases += 1; expect("an earlier add turned up, now another quantity is asked for: the drawer is told", await hear(async () => { plan = { cart: cartOf(1, 7) }; await m.addToShopCart("y", 7, 3); }), true);
+  // the add tells the page at once, with what it will come to
+  let going = null; document.dispatchEvent = (e) => { if (e.type === "os26:cart-adding") going = e.detail; };
+  kept.clear(); m = await page("/products/y", [], 94); plan = { add: answer(true, {}), cart: cartOf(1, 7) }; const first = m.addToShopCart("y", 7, 1, true);
+  cases += 1; expect("an add tells the page that it is on its way", [!!going, going?.more, await going?.done, await first], [true, true, true, true]); document.dispatchEvent = told;
+  cases += 1; expect("what the cart holds of an option", [m.cartHolds(7), m.cartHolds(8), await m.readCart()], [1, 0, true]);
 }
 // too many requests (429) says nothing about the stock; sold out (422) does
 kept.clear(); timers.length = 0;
@@ -385,7 +426,7 @@ delete window.addEventListener; delete document.addEventListener;
 {
   kept.clear(); timers.length = 0; m = await page("/products/y", [], 88);
   const wait = () => { let go; const p = new Promise((r) => { go = r; }); return [p, go]; }, turn = async () => { for (let i = 0; i < 4; i += 1) await new Promise((r) => { setImmediate(r); }); };
-  const told = document.dispatchEvent, carts = []; document.dispatchEvent = (e) => { carts.push(e.detail?.cart?.item_count); };
+  const told = document.dispatchEvent, carts = []; document.dispatchEvent = (e) => { if (e.type === "os26:cart-added") carts.push(e.detail?.cart?.item_count); };
   const [first, goFirst] = wait(), [second, goSecond] = wait(); plan = { add: answer(true, {}), cart: [first, second] };
   const one = m.addToShopCart("y", 7, 1); await turn(); const two = m.addToShopCart("z", 8, 1); await turn();
   goSecond(answer(true, { item_count: 2, items: [{ variant_id: 7, quantity: 1 }, { variant_id: 8, quantity: 1 }] })); await turn();

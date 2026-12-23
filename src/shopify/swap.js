@@ -149,6 +149,7 @@ const CHOICES = "variant-selects, variant-radios, product-form select, quantity-
 const PAY = ".shopify-payment-button", OURS = `.os26-pick ${TICK}`;
 export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {}, root = document) {
   let on = false, through = false, went = [];
+  let letGo = () => {}; // the drawer's Check out waits for the machine (below)
   const waiting = new Set(); // options whose add has no known result
   const all = (s) => [...root.querySelectorAll(s)];
   const lock = (yes) => all(CHOICES).forEach((x) => { x.inert = yes; }); // "inert" and not "disabled": the form still reads what is in them
@@ -175,7 +176,8 @@ export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {},
     if (!on) { note(); refill(); }
     return true; // the machine is still to be added: a message, not the cart with its Check out
   });
-  root.addEventListener("os26:machine-refused", () => { if (went.length) { refill(); note(went, [], []); } went = []; }); // cartux.js: ours are in, the machine is not
+  root.addEventListener("os26:cart-added", () => letGo());
+  root.addEventListener("os26:machine-refused", () => { letGo(); if (went.length) { refill(); note(went, [], []); } went = []; }); // cartux.js: ours are in, the machine is not
   root.addEventListener("click", async (e) => {
     if (through) return;
     const pay = e.target.closest?.(PAY), b = pay || e.target.closest?.(BUY);
@@ -198,6 +200,9 @@ export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {},
     e.preventDefault(); e.stopImmediatePropagation();
     on = true;
     lock(true);
+    /* The drawer's Check out waits until the machine itself is in too (oldtheme.js): the theme says so, or why not; 10 s without a word: let go. */
+    const whole = new Promise((r) => { letGo = r; });
+    root.dispatchEvent(new CustomEvent("os26:cart-adding", { detail: { done: whole, more: true } }));
     let unsure = false;
     for (const p of picked) {
       const ok = await Promise.resolve(add(p.h, Number(p.id), 1, true)).catch(() => null);
@@ -209,12 +214,15 @@ export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {},
     lock(false);
     on = false;
     if (went.length < picked.length) {
+      letGo();
       root.dispatchEvent(new CustomEvent("os26:add-stopped"));
       const rest = picked.slice(went.length).map((p) => p.name); // the first of them is the one it stopped at
       if (went.length) refill();
       note(went, unsure ? rest.slice(0, 1) : [], unsure ? rest.slice(1) : rest);
       return;
     }
+    const off = ["cart-update", "cart-error"].map((name) => globalThis.subscribe?.(name, letGo)); // assets/pubsub.js
+    const late = setTimeout(letGo, 10000); whole.then(() => { clearTimeout(late); off.forEach((f) => f?.()); });
     through = true;
     try { b.click(); } finally { through = false; }
   }, true);

@@ -45,19 +45,35 @@ export const TICKET_KEPT = ["Order Number", "Subject", "First Name", "Contact Na
 export const TICKET_MACHINES = ["XRF", "XT", "Hydra 7", "Hydra 9", "Hydra 13", "Hydra 16", "Hydra 7 Gen2", "Hydra 9 Gen2", "Hydra 13 Gen2", "Hydra 16 Gen2", "Cobra 8", "Cobra 10", "Cobra 14", "VertiGo"];
 /** The description as the team reads it: Zoho's form has no field for the machine, so it stands on top. */
 export const ticketText = (machine, text) => (machine ? `Machine: ${machine}\n\n${text}` : text);
-/* The ticket on its way to Zoho, kept for this tab: what was filled in (so a wrong code does not cost the visitor their
-   words) and when. Zoho leads to the home page only once the ticket is in; on a wrong code it shows a page of its own. The
-   home page therefore says "we got it" only when it was reached straight from our own form (the browser keeps the page the
-   form was on as the one that led here, through Zoho's redirect); from Zoho's error page, or typed in, it says nothing. */
-const SENT = "os26-ticket-sent";
-export const noteTicket = (draft) => { try { sessionStorage.setItem(SENT, JSON.stringify({ at: Date.now(), draft })); } catch { /* no message then */ } };
-const note = () => { try { return JSON.parse(sessionStorage.getItem(SENT) || "null"); } catch { return null; } };
+/* The ticket on its way to Zoho, kept for this tab (an hour at most): what was filled in, so neither a wrong code nor a stopped
+   upload costs the visitor their words. Zoho leads to the home page only once the ticket is in; on a wrong code it shows a page
+   of its own. It takes only the return address of its form, so no number of ours can come back with it. The home page knows it by
+   how it was reached: the browser tells a page it came to through another site only our address ("https://www.1laser.com/"), and
+   the whole address of the page when a link of ours was followed. A visitor who leaves the page while the files are still going
+   out, or stops them, makes the ticket "unsure": then nobody says that it is in, and the draft stays (gpt-review 12-23, twice). */
+const SENT = "os26-ticket-sent", KEEP = 3600000;
+const put = (n) => { try { sessionStorage.setItem(SENT, JSON.stringify(n)); } catch { /* no message then */ } };
+const note = () => { try { const n = JSON.parse(sessionStorage.getItem(SENT) || "null"); return n && Date.now() - n.at < KEEP ? n : null; } catch { return null; } };
 const drop = () => { try { sessionStorage.removeItem(SENT); } catch { /* nothing kept */ } };
-const fromUs = () => { try { return new URL(document.referrer).hostname.replace(/^www\./, "") === window.location.hostname.replace(/^www\./, ""); } catch { return false; } };
-/** The home page: did a ticket just get in? Asked once. */
-export const ticketJustSent = () => { const n = note(); drop(); return !!n && fromUs() && Date.now() - n.at < 180000; };
-/** Back on the ticket page without it: what was filled in, once. */
-export const ticketDraft = () => { const n = note(); drop(); return n?.draft || null; };
+export const noteTicket = (draft) => put({ at: Date.now(), draft });
+/** The page was left, or the sending stopped, before Zoho answered. */
+export const ticketUnsure = () => { const n = note(); if (n?.draft) put({ ...n, unsure: true }); };
+const throughZoho = () => {
+  try {
+    const from = new URL(document.referrer), site = (h) => h.replace(/^www\./, "");
+    return site(from.hostname) === site(window.location.hostname) && from.pathname === "/" && !from.search && (performance.getEntriesByType("navigation")[0]?.type ?? "navigate") === "navigate";
+  } catch { return false; }
+};
+/** The home page: did a ticket just get in? Said once; not known, the draft stays. */
+export const ticketJustSent = () => {
+  const n = note();
+  if (!n?.draft) return false;
+  if (n.unsure || !throughZoho()) { ticketUnsure(); return false; }
+  put({ at: Date.now(), done: true }); // for the ticket page, should the Back button lead there
+  return true;
+};
+/** The ticket page again: { done } it got in, { draft, unsure } what was filled in, null nothing known. Asked once. */
+export const ticketBack = () => { const n = note(); drop(); return n; };
 export const SMS_CONSENT = ["Yes, I agree to receive conversational text messages from OneLaser. Message types: one-to-one conversations with OneLaser sales and support staff about my inquiry, including product questions, quote follow-ups, order updates, call scheduling and technical support. No marketing messages. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. See our ", ["Privacy Policy", "/pages/privacy-policy"], " and ", ["SMS Terms", "/pages/sms-terms"], "."];
 export const smsConsentText = SMS_CONSENT.map((part) => (Array.isArray(part) ? part[0] : part)).join("");
 

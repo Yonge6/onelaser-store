@@ -2,6 +2,7 @@
    src/hoverPlay.js. Run by npm run theme. */
 import { readFileSync } from "node:fs";
 import { CARDS, cover, playerUrl } from "../src/hoverPlay.js";
+import { toTopRule } from "../src/toTop.js";
 
 const fails = [], read = (f) => readFileSync(f, "utf8");
 // the film covers the card, and YouTube's title and logo lie outside of it
@@ -10,6 +11,11 @@ for (const [w, h, x] of [[390, 219, 0.5], [292, 409, 0.62], [140, 79, 0.5], [120
   if (p.left > 0.01 || p.left + film[0] < w - 0.01 || p.top + bar > 0.01 || p.top + bar + film[1] < h - 0.01) fails.push(`cover(${w}, ${h}, ${x}): the film leaves a part of the card empty`);
   if (p.top > -60 * p.scale || p.top + p.height * p.scale < h + 60 * p.scale) fails.push(`cover(${w}, ${h}, ${x}): the player's title or logo is inside the card`);
   if (p.width < 480) fails.push(`cover(${w}, ${h}, ${x}): the player is drawn too small`);
+}
+/* "Back to top" on a phone (src/toTop.js): with a slow finger, 4 px an event, it never came and never went (gpt-review 12-23, blocked). */
+{
+  const rule = toTopRule(0); let on = false; const go = (from, to, step, phone = true) => { for (let y = from; step > 0 ? y <= to : y >= to; y += step) { const s = rule(y, phone); if (s !== null) on = s; } return on; };
+  for (const [name, got, want] of [["reading down, fast", go(0, 1500, 60), false], ["slowly back up", go(1500, 1460, -4), true], ["slowly down again", go(1460, 1500, 4), false], ["a tremble of 2 px", (go(1500, 1498, -2), go(1498, 1500, 2)), false], ["up, one pixel an event", go(1500, 1480, -1), true], ["near the top", go(1480, 600, -40), false], ["a computer, reading down", go(600, 1500, 60, false), true]]) if (got !== want) fails.push(`"Back to top", ${name}: ${got ? "shown" : "hidden"}`);
 }
 const url = playerUrl("CwMCGw1aPTA", 25);
 for (const x of ["youtube-nocookie.com/embed/CwMCGw1aPTA", "mute=1", "autoplay=1", "controls=0", "start=25", "enablejsapi=1"]) if (!url.includes(x)) fails.push(`the preview's address lacks ${x}`);

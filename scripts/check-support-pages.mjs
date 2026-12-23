@@ -15,7 +15,7 @@
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
 import { readFileSync, readdirSync } from "node:fs";
-import { noteTicket, ticketDraft, ticketJustSent, TICKET, TICKET_FORM, TICKET_TYPES, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
+import { noteTicket, ticketBack, ticketJustSent, ticketUnsure, TICKET, TICKET_FORM, TICKET_TYPES, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
@@ -87,13 +87,24 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
   if (!/if \(bad \|\| \(SHOP && !code\)\)/.test(page) || !/\{SHOP && <div className="sup-wide tk-code">/.test(page)) fails.push("src/pages/Ticket.jsx: the design preview has no code to type and must not ask for one");
   const kept = new Map(), said = { type: "hardware", machine: "XRF", said: "x", files: false, fields: {} }, at = (ref, host = "1laser.com") => { globalThis.document = { referrer: ref }; globalThis.window = { location: { hostname: host } }; };
   globalThis.sessionStorage = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) };
-  for (const [name, ref, want] of [["straight from our form", "https://www.1laser.com/", true], ["from Zoho's error page", "https://desk.zoho.com/", false], ["typed in or without a word", "", false]]) {
-    at(ref); noteTicket(said);
+  let opened = "navigate"; Object.defineProperty(globalThis, "performance", { value: { getEntriesByType: () => [{ type: opened }] }, configurable: true });
+  /* Through Zoho the browser tells only our address; a link of ours tells the whole address of the ticket page (gpt-review 12-23:
+     the logo pressed while the files were going out said "we got your ticket" and threw the draft away). */
+  const TICKET_PAGE = "https://www.1laser.com/pages/after-sales-service";
+  for (const [name, ref, want, how] of [["straight from our form", "https://www.1laser.com/", true], ["by a link on the ticket page", TICKET_PAGE, false], ["from Zoho's error page", "https://desk.zoho.com/", false], ["typed in or without a word", "", false], ["with the Back button", "https://www.1laser.com/", false, "back_forward"]]) {
+    kept.clear(); at(ref); opened = how || "navigate"; noteTicket(said);
     if (ticketJustSent() !== want) fails.push(`home page after a ticket, reached ${name}: it must ${want ? "" : "not "}say that the ticket is in`);
-    if (ticketJustSent()) fails.push(`home page after a ticket (${name}): said twice`);
+    at("https://www.1laser.com/"); opened = "navigate"; if (ticketJustSent()) fails.push(`home page after a ticket (${name}): said twice, or on the second visit`);
+    const back = ticketBack();
+    if (want ? !back?.done || back.draft : back?.draft?.said !== "x" || !back.unsure) fails.push(`ticket page after that (${name}): ${want ? "the ticket is in, nothing to send again" : "what was filled in is kept, and nobody knows whether it was sent"}`);
+    if (ticketBack()) fails.push("ticketBack answers once");
   }
   at("https://www.1laser.com/"); if (ticketJustSent()) fails.push("home page without a ticket must not say that one is in");
-  noteTicket(said); if (ticketDraft()?.said !== "x" || ticketDraft()) fails.push("back on the ticket page after a wrong code, what was filled in comes back, once");
+  noteTicket(said); ticketUnsure(); if (ticketJustSent()) fails.push("a ticket whose sending was left or stopped must not be said to be in");
+  kept.clear(); noteTicket(said); if (ticketBack()?.draft?.said !== "x" || ticketBack()) fails.push("back on the ticket page after a wrong code, what was filled in comes back, once");
+  { const real = Date.now; noteTicket(said); Date.now = () => real() + 3700000; if (ticketBack()) fails.push("a draft holds a name and a phone number: it is not kept longer than an hour"); Date.now = real; }
+  if (!/if \(!e\.persisted \|\| !sent\.current\) return;/.test(page) || !/if \(now\?\.done\)/.test(page)) fails.push("src/pages/Ticket.jsx: the Back button says something only about a ticket that was on its way, and never \"not sent\" about one that is in");
+  if (!/onClick=\{stop\}/.test(page) || !/e\.key === "Escape"\) stop\(\)/.test(page) || !/addEventListener\("click", leave\)/.test(page) || !/inert=\{busy\}/.test(page)) fails.push("src/pages/Ticket.jsx: while a ticket is going out the fields rest (inert), there is a way back (Stop and edit, Escape), and following a link makes it unsure");
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
   for (const f of [...walk("src"), ...walk("shopify-theme/snippets"), ...walk("shopify-theme/sections")]) if (readFileSync(f, "utf8").includes("zohodesk.1laser.com")) fails.push(`${f}: a link leads out to the help desk's site: use TICKET ("${TICKET}")`);
 }

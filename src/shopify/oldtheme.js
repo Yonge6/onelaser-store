@@ -36,6 +36,38 @@ export function openOldCart(e) {
   icon.click();
 }
 
+/* The order note of the drawer (theme setting "show cart note"). It is saved from here, not by the theme's <cart-note>, so we know
+   whether what stands in the field has reached the store: another tab's note replaces it only then (gpt-review 12-23). */
+let typed = null; // written here and not saved yet: { text, timer }
+let saving = Promise.resolve();
+const noteBox = (d) => d.querySelector('textarea[name="note"]');
+const sameNote = (a, b) => String(a ?? "").replace(/\r\n/g, "\n").trim() === String(b ?? "").replace(/\r\n/g, "\n").trim();
+function saveNote() {
+  if (typed) clearTimeout(typed.timer);
+  saving = saving.then(async () => { // one after the other: a slow, older save never lands on a newer one
+    const mine = typed;
+    if (mine && await ask("cart/update.js", { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ note: mine.text }) }) && typed === mine) typed = null;
+  });
+  return saving;
+}
+function ownNote(d) {
+  d.addEventListener("input", (e) => {
+    if (e.target?.name !== "note") return;
+    e.stopPropagation();
+    if (typed) clearTimeout(typed.timer);
+    typed = { text: e.target.value, timer: setTimeout(saveNote, 300) };
+  }, true);
+}
+/** Draws the drawer anew; a note that is not saved yet stays as typed, with the cursor in it. */
+function drawKeepingNote(d, draw) {
+  const was = typed && noteBox(d), at = was && document.activeElement === was ? [was.selectionStart, was.selectionEnd] : null;
+  draw();
+  const box = typed && noteBox(d);
+  if (!box) return;
+  box.value = typed.text;
+  if (at) { box.focus({ preventScroll: true }); box.setSelectionRange(...at); }
+}
+
 /* numbers of the drawer refreshes (bridgeOldTheme) */
 let asked = 0, shown = 0, drawing = false;
 
@@ -62,6 +94,7 @@ export function bridgeOldTheme(refresh, addToCart) {
     const d = drawer();
     if (typeof d?.renderContents !== "function") return;
     const quiet = dialogOpen(); // decided now, as the message was (oldDrawerAnswers): the popup may be closed by the time the store answers
+    if (typed) await saveNote();
     const mine = (asked += 1);
     /* The item is in the cart; a drawer that cannot be redrawn would show the old items and total next to Check out.
        One more try at once, then the drawer is marked stale: open, the cart page takes over; closed, the cart symbol goes
@@ -77,15 +110,19 @@ export function bridgeOldTheme(refresh, addToCart) {
       d.classList.remove("is-empty");
       drawing = true;
       try {
-        if (quiet) fillQuietly(d, sections);
-        else d.renderContents({ id: e.detail?.variantId, sections }); // the theme's own way of showing what was added
+        drawKeepingNote(d, () => {
+          if (quiet) fillQuietly(d, sections);
+          else d.renderContents({ id: e.detail?.variantId, sections }); // the theme's own way of showing what was added
+        });
       } finally { drawing = false; }
     } catch { if (mine > shown) staleDrawer(d); } // drawing it failed: the drawer may hold the old cart
   }
   // one of several options is in, the others are on their way: the drawer shows it without opening
   document.addEventListener("os26:cart-behind", () => {
     const d = drawer();
-    if (d) redrawn = refillDrawer().then(async (ok) => { if (!ok && !(await refillDrawer())) staleDrawer(d); });
+    if (!d) return;
+    redrawn = refillDrawer().then(async (ok) => { if (!ok && !(await refillDrawer())) staleDrawer(d); });
+    holdCheckout(drawnNow); // until then it shows fewer items than Check out would charge
   });
   drawerExtras(addToCart);
 }
@@ -94,6 +131,7 @@ export function bridgeOldTheme(refresh, addToCart) {
 export async function refillDrawer() {
   const d = drawer();
   if (!d) return false;
+  if (typed) await saveNote();
   const mine = (asked += 1); // before asking: an answer that comes back late never covers a newer one
   const sections = await askSections();
   if (!sections) return false;
@@ -101,17 +139,17 @@ export async function refillDrawer() {
   shown = mine;
   delete d.dataset.os26Stale;
   drawing = true;
-  try { fillQuietly(d, sections); } finally { drawing = false; }
+  try { drawKeepingNote(d, () => fillQuietly(d, sections)); } finally { drawing = false; }
   return true;
 }
 
 /* No answer in this time counts as none: Check out is held meanwhile and must not wait for ever. */
 const ANSWER = 8000;
-async function ask(path) {
+async function ask(path, options = { headers: { Accept: "application/json" }, cache: "no-store" }) {
   let timer = 0;
   try {
     return await Promise.race([
-      fetch(`${window.Shopify?.routes?.root || "/"}${path}`, { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${window.Shopify?.routes?.root || "/"}${path}`, options).then((r) => (r.ok ? r.json() : null)),
       new Promise((r) => { timer = setTimeout(() => r(null), ANSWER); }),
     ]);
   } catch { return null; } finally { clearTimeout(timer); }
@@ -123,22 +161,45 @@ async function askSections() {
 
 /* Does the drawer show the store's cart? Line by line (key: option, plan and notes; quantity) and the total, as the drawer was
    drawn with them (snippets/os26-cart-pay.liquid): two items of the same price swapped in another tab leave the total as it is.
-   null = can't tell. */
+   The order note too, unless it is being written here. null = can't tell. */
 async function drawerMatchesCart(d) {
   const drawn = d.querySelector("[data-os26-cart]")?.dataset.os26Cart;
   if (typeof drawn !== "string") return null;
   const cart = await ask("cart.js");
-  return Array.isArray(cart?.items) ? `${cart.items.map((i) => `${i.key}:${i.quantity}`).join(",")}|${cart.total_price}` === drawn : null;
+  if (!Array.isArray(cart?.items)) return null;
+  const box = noteBox(d);
+  return `${cart.items.map((i) => `${i.key}:${i.quantity}`).join(",")}|${cart.total_price}` === drawn && (!box || !!typed || sameNote(box.value, cart.note));
 }
 /* Check out is free only when the drawer is known to show the store's cart: when it does not, or nobody can tell, it is
    filled again; still not known, and the cart page takes over. */
 async function makeSure(d) {
+  if (typed) await saveNote();
   if ((await drawerMatchesCart(d)) === true) return;
   if (!(await refillDrawer()) || (await drawerMatchesCart(d)) !== true) staleDrawer(d);
 }
 
 /** The drawer's redraw after the latest add (done when the drawer shows the new cart, or was marked stale). */
 let redrawn = Promise.resolve();
+/* Waits for the latest one (another may start meanwhile); after 10 s without it the cart page takes over. */
+async function drawnNow() {
+  const d = drawer(), all = async () => { for (let r = null; r !== redrawn;) { r = redrawn; await r; } return true; };
+  let timer = 0;
+  const known = await Promise.race([all(), new Promise((f) => { timer = setTimeout(() => f(false), 10000); })]);
+  clearTimeout(timer);
+  if (!known && d) staleDrawer(d);
+}
+/** Check out, the quick-pay buttons, View cart and the item quantities of the drawer are held while job() runs. */
+let holding = 0;
+async function holdCheckout(job) {
+  const d = drawer();
+  if (!d) return;
+  holding += 1;
+  d.classList.add("os26-adding");
+  try { await job(); } finally {
+    holding -= 1;
+    if (!holding) d.classList.remove("os26-adding");
+  }
+}
 const CART_URL = () => window.Shopify?.routes?.cart_url || window.routes?.cart_url || "/cart";
 /* The drawer could not be redrawn after an add: it would show the old items and total. */
 function staleDrawer(d) {
@@ -176,45 +237,41 @@ function drawerExtras(addToShopCart) {
      Released once the store has answered and the drawer shows the store's cart (makeSure: compared with /cart.js; if
      not, the drawer is filled again, and if it still differs the cart page takes over), or the add is refused / not
      known. Kept by scripts/check-old-drawer.mjs. */
-  let adding = 0;
   const HELD = '[name="checkout"], .os26-cd-wallets, .cart__dynamic-checkout-buttons, .os26-cd-view, quantity-input, cart-remove-button';
   const hold = (e) => {
-    if (!adding || !e.target.closest?.(HELD) && !(e.type === "submit" && e.target.id === "CartDrawer-Form")) return;
+    if (!holding || !e.target.closest?.(HELD) && !(e.type === "submit" && e.target.id === "CartDrawer-Form")) return;
     e.preventDefault(); e.stopPropagation();
   };
   for (const type of ["click", "submit"]) d.addEventListener(type, hold, true);
-  d.addEventListener("click", async (e) => {
+  ownNote(d);
+  /* Any add of ours, wherever it was pressed: the drawer can be opened from the header while it is on its way. Of several added
+     one after the other each is on its way before the one before it is let go (that waits for a redraw), so Check out is held from
+     the first to the last; then the drawer is compared with the store's cart (gpt-review 12-23). swap.js tells of its adds, which
+     end with the theme's own add of the machine, in the same way. */
+  document.addEventListener("os26:cart-adding", (e) => {
+    const { done, more } = e.detail;
+    holdCheckout(async () => {
+      await Promise.resolve(done).catch(() => null);
+      await drawnNow();
+      if (more) await makeSure(d);
+    });
+  });
+  d.addEventListener("click", (e) => {
     const b = e.target.closest?.("[data-os26-pair]");
-    if (!b || b.getAttribute("aria-busy") === "true") return;
+    if (!b || b.getAttribute("aria-busy") === "true") return undefined;
     b.setAttribute("aria-busy", "true");
-    adding += 1;
-    d.classList.add("os26-adding");
-    try {
+    return holdCheckout(async () => {
       const ok = typeof addToShopCart === "function" ? await addToShopCart(b.dataset.os26Handle || "", Number(b.dataset.os26Pair), 1).catch(() => null) : null;
-      if (ok === true) { // wait for the redraw the "os26:cart-added" of this add started; a store that never answers sends the cart page instead
-        const late = await Promise.race([redrawn.then(() => false), new Promise((r) => setTimeout(() => r(true), 10000))]);
-        if (late) staleDrawer(d);
-        else await makeSure(d); // a quantity change of the theme may have crossed the add
+      if (ok === true) { // wait for the redraw the "os26:cart-added" of this add started
+        await drawnNow();
+        if (!d.dataset.os26Stale) await makeSure(d); // a quantity change of the theme may have crossed the add
       }
       else if (b.isConnected) b.removeAttribute("aria-busy");
-    } finally {
-      adding -= 1;
-      if (!adding) d.classList.remove("os26-adding");
-    }
+    });
   });
   /* The cart may have been changed in another tab: coming back to this one, the drawer is compared with the store's cart and
      filled again when it is behind. Check out waits for that (gpt-review 12-21). */
-  document.addEventListener("visibilitychange", async () => {
-    if (document.visibilityState !== "visible" || !d.querySelector("#CartDrawer")) return;
-    adding += 1;
-    d.classList.add("os26-adding");
-    try {
-      await makeSure(d);
-    } finally {
-      adding -= 1;
-      if (!adding) d.classList.remove("os26-adding");
-    }
-  });
+  document.addEventListener("visibilitychange", () => (document.visibilityState === "visible" && d.querySelector("#CartDrawer") ? holdCheckout(() => makeSure(d)) : undefined));
   /* The phone bar's total is drawn with the drawer; some of the theme's own redraws replace only the items and the
      footer, so it takes the footer's total whenever the drawer changes. */
   const sync = () => {

@@ -1,3 +1,4 @@
+import { toTopRule } from "../toTop.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
 import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg } from "../lib.js";
@@ -80,13 +81,11 @@ export function Header({ path }) {
     setOpen(null); setMobile(false); setSearch(false); setLangOpen(false);
   }, [path]);
   useEffect(() => {
-    let last = window.scrollY;
-    /* on a phone the button comes only on the way back up: reading down, it lay over prices and Add buttons (the user, 12-23) */
+    const rule = toTopRule(window.scrollY);
     const onScroll = () => {
-      const y = window.scrollY, phone = window.matchMedia("(max-width: 860px)").matches;
+      const y = window.scrollY, show = rule(y, window.matchMedia("(max-width: 860px)").matches);
       setTop(y < 8);
-      if (y <= 700) setFar(false); else if (!phone) setFar(true); else if (Math.abs(y - last) > 6) setFar(y < last);
-      last = y;
+      if (show !== null) setFar(show);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

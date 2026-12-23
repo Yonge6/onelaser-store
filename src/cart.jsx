@@ -54,7 +54,8 @@ function LocalCartProvider({ children }) {
       setLines((prev) => (qty <= 0 ? prev.filter((l) => l.variantId !== variantId) : prev.map((l) => (l.variantId === variantId ? { ...l, qty } : l))));
     const clear = () => setLines([]);
     const held = (ids) => lines.reduce((n, l) => (ids.includes(l.variantId) ? n + l.qty : n), 0);
-    return { held, items, picked, subtotal, savings, count, add, setQty, clear, toggle, toggleAll, clearPicked };
+    const holds = () => null, look = async () => true; // the demo cart always answers (src/addPicked.js, pairBuy)
+    return { held, holds, look, items, picked, subtotal, savings, count, add, setQty, clear, toggle, toggleAll, clearPicked };
   }, [lines]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
