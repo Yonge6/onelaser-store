@@ -89,7 +89,7 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-modal-content * { box-sizing: border-box; letter-spacing: normal; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; min-height: 0; height: auto !important; }
 /* opened a second time, or back from the details, the app writes "display: flex" on it: the days and the times stood squeezed side by side */
-:is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar[style*="flex"] { display: grid !important; }
+:is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar[style*="display: flex"] { display: grid !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar > .appointo-left { display: contents !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar .appointo-left-header { display: none !important; }
 :is(.cs-book-shop, :where(#appointo-modal)) #appointo-body-calendar > .appointo-left > .appointo-calendar-container { grid-area: 1 / 1; min-width: 0; width: 100%; overflow: visible; }
@@ -182,8 +182,8 @@ html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 .cs-ghost { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 48px repeat(5, 1fr) 96px; gap: 8px; height: 508px; padding: 12px; border: 1px solid #e1e1e6; border-radius: 12px; overflow: hidden; }
 .cs-ghost > :is(b, i) { border-radius: 8px; background: #e9ecf2; } .cs-ghost > b { grid-column: 1 / -1; }
 .cs-ghost::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .9) 50%, transparent 75%) 150% 0 / 200% 100% no-repeat; animation: os26-wait-light 1.5s ease-in-out .2s infinite; }
-.cs-ghost ~ .cs-appt:has(> .appointo-custom-btn), .cs-ghost ~ .cs-appt:has(.vanilla-calendar-loader-overlay--visible) { height: 0; overflow: hidden; visibility: hidden; }
-.cs-pre .cs-ghost:has(~ .cs-appt > :not(.appointo-custom-btn)):not(:has(~ .cs-appt .vanilla-calendar-loader-overlay--visible)) { display: none; }
+.cs-ghost ~ .cs-appt:not(:has(.vanilla-calendar-date--active, #apt-no-availability)), .cs-ghost ~ .cs-appt:has(.vanilla-calendar-loader-overlay--visible) { height: 0; overflow: hidden; visibility: hidden; }
+.cs-pre .cs-ghost:has(~ .cs-appt :is(.vanilla-calendar-date--active, #apt-no-availability)):not(:has(~ .cs-appt .vanilla-calendar-loader-overlay--visible)) { display: none; }
 @media (prefers-reduced-motion: reduce) { .cs-ghost::after { animation: none; } }
 .cs-bsteps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; min-width: 0; contain: inline-size; }
 .cs-bsteps li { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted, #6e6e73); transition: color .3s; }

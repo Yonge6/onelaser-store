@@ -353,15 +353,16 @@ function StoreBooking() {
     const pre = takePart("booking");
     if (pre) el.append(...pre.childNodes);
     else el.innerHTML = CALENDAR;
+    const before = !!pre?.dataset.os26Stood || !!pre?.os26Keeper?.stood(); // its days have been there: from then on it is the visitor's
     pre?.os26Keeper?.stop();
     /* Closing the card (the popup) keeps its calendar, still alive, for the next time a booking card opens on this page. */
-    const keepIt = () => { const held = document.createElement("div"); held.dataset.os26Asked = "1"; held.append(...el.childNodes); keepPart("booking", held); };
+    const keepIt = () => { const held = document.createElement("div"); held.dataset.os26Asked = "1"; if (keeper.current?.stood()) held.dataset.os26Stood = "1"; held.append(...el.childNodes); keepPart("booking", held); };
     /* Asked for by the page itself (the booking page's own calendar: the app draws it as it arrives) or ahead of time (entry.jsx)?
        Then not a second time now: it would only be fetched and drawn twice. */
     const alone = !/\/products\//.test(window.location.pathname);
     const asked = !!pre && !pre.os26Keeper?.given() && (framed(el) || !!pre.dataset.os26Asked || (pre.dataset.os26Keep === "booking" && alone));
     const ask = (again) => { if (again || !el.firstChild) el.innerHTML = CALENDAR; drawBookingCalendar(); }; // also on a machine page (src/shopify/shop.js)
-    const keep = keeper.current = keepAsking({ here: (stood) => hasDays(el, stood), ask, month: () => askMonth(el), tell: setLoad, asked, alone });
+    const keep = keeper.current = keepAsking({ here: (stood) => hasDays(el, stood), ask, month: () => askMonth(el), tell: setLoad, asked, alone, stood: before });
     const seen = new MutationObserver(keep.look);
     seen.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     return () => { seen.disconnect(); keep.stop(); keepIt(); };

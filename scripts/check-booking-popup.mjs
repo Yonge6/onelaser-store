@@ -34,7 +34,7 @@ for (const sel of rules) {
   }
 }
 const need = [
-  [/#appointo-body-calendar\[style\*="flex"\] \{ display: grid !important; \}/, "the one-column calendar when the popup is opened again: the app writes display: flex on it (#appointo-body-calendar[style*=\"flex\"])"],
+  [/#appointo-body-calendar\[style\*="display: flex"\] \{ display: grid !important; \}/, "the one-column calendar when the popup is opened again: the app writes display: flex on it (#appointo-body-calendar[style*=\"display: flex\"])"],
   [/#appointo-modal #appointo-modal-content \{[^}]*width: min\(calc\(100% - 48px\), 560px\)[^}]*border-radius: 22px/, "the popup card: 560px wide, rounded 22px (#appointo-modal #appointo-modal-content)"],
   [/#appointo-modal #appointo-body-calendar \.appointo-left-header \{ display: block !important;[^}]*background: #111113/, "the dark head with the product's name (#appointo-modal … .appointo-left-header)"],
   [/#appointo-modal #appointo-body-custom > \.appointo-left \{[^}]*background: #111113/, "the dark head on the details step (#appointo-modal #appointo-body-custom > .appointo-left)"],

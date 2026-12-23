@@ -2,26 +2,40 @@
    signal the free call's calendar stayed on "Loading…", or gray without a single open day, until the page was opened again (the user,
    12-23: "手机版 这个加载不出来"). This watches over its calendar and its button and asks again, until they are there.
    Checked by scripts/check-booking-load.mjs. */
-export const CALENDAR = '<div class="appointo-custom-btn" data-appointo-product-handle="sales-consultation-call" type="embed"></div>';
+export const CALL = "sales-consultation-call";
+export const CALENDAR = `<div class="appointo-custom-btn" data-appointo-product-handle="${CALL}" type="embed"></div>`;
 
 const ASKED = /appointo\.me\/scripttag\/(product|calendar_availability|next_availabile_timeslot)\b/;
 /* How the app's requests ended. Its errors are kept from us (a script of another site) and Safari's list of requests names no status, so the
    page's fetch is watched: handed on untouched, only what comes back is noted. days: the last request for a month was answered; false
    while it is on its way and after it failed. The calendar alone does not tell: the month before brings the first of the next one along,
-   which stays open to pick when that month's own answer is refused. */
+   which stays open to pick when that month's own answer is refused.
+   Noted for each product by itself (days[handle]): the training's page also opens the free call, and one refused answer is no fault of the
+   other's calendar. Which product a request is for the app's own lists tell; "" = they do not, then it counts for every calendar. */
+const productOf = (url, w, known) => {
+  const p = /product_uuid=(\d+)/.exec(url)?.[1], v = /(?:duration_uuid|variant_id)=(\d+)/.exec(url)?.[1], end = (gid) => String(gid ?? "").split("/").pop();
+  if (v && known[v]) return known[v];
+  const list = Array.isArray(w.appointments) ? w.appointments : [];
+  const id = p || (v && end(list.find((x) => end(x?.duration_uuid) === v)?.product_uuid));
+  const handle = (id && w.AppointoProductObject?.product_details?.find((x) => end(x?.id) === id)?.handle) || "";
+  if (v && handle) known[v] = handle; // the list only holds the product drawn last
+  return handle;
+};
+/** Did the last request for a month of this product's calendar end well? */
+const monthCame = (who, net = globalThis.__os26Answers) => (net?.days[who] ?? net?.days[""]) !== false;
 export function answers(w = window) {
   if (w.__os26Answers) return w.__os26Answers;
-  const net = w.__os26Answers = { days: true, failed: new Set() }, real = w.fetch;
+  const net = w.__os26Answers = { days: {}, failed: new Set() }, real = w.fetch;
   if (typeof real !== "function") return net;
-  let last = 0;
+  const last = {}, known = {};
   w.fetch = function (...a) {
     const got = real.apply(this, a), url = String(a[0]?.url ?? a[0]);
     if (ASKED.test(url)) {
-      const n = url.includes("/calendar_availability") ? ++last : 0;
-      if (n) net.days = false;
+      const who = productOf(url, w, known), n = url.includes("/calendar_availability") ? (last[who] = (last[who] || 0) + 1) : 0;
+      if (n) net.days[who] = false;
       got.then((r) => r.ok, () => false).then((ok) => {
-        if (n && n === last) net.days = ok;
-        if (!ok) for (const f of net.failed) f();
+        if (n && n === last[who]) net.days[who] = ok;
+        if (!ok) for (const f of net.failed) f(who);
       });
     }
     return got;
@@ -31,9 +45,10 @@ export function answers(w = window) {
 /** Something of the app's stands there (its calendar, with or without open days). */
 export const framed = (el) => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
 /** …and the days have come: open days, or the app's own words that this month has none. Days alone say nothing: after a refused answer the
-    app takes its cover away and leaves every day gray. stood = they have been there before: a page after the calendar has none, and is fine. */
-export const hasDays = (el, stood = false) => framed(el) && globalThis.__os26Answers?.days !== false && !el.querySelector(".vanilla-calendar-loader-overlay--visible")
-  && (el.querySelector(".vanilla-calendar-date") ? !!el.querySelector(".vanilla-calendar-date--active, #apt-no-availability") : stood && !el.querySelector('[class*="vanilla-calendar"]'));
+    app takes its cover away and leaves every day gray. stood = they have been there before: the page after the calendar
+    (the visitor's details) has none and is fine, whatever a month asked for before it came to. */
+export const hasDays = (el, stood = false, who = CALL) => framed(el) && ((stood && (!el.querySelector('[class*="vanilla-calendar"]') || !!el.querySelector("#appointo-body-custom")?.getClientRects?.().length))
+  || (monthCame(who) && !el.querySelector(".vanilla-calendar-loader-overlay--visible") && !!el.querySelector(".vanilla-calendar-date") && !!el.querySelector(".vanilla-calendar-date--active, #apt-no-availability")));
 /** Asks for the month in view again and leaves the month where it is (the app does that when a time zone is picked). false: it cannot be. */
 export function askMonth(el) {
   const zone = el.querySelector("#appointo-timezone-select");
@@ -52,10 +67,12 @@ const LATE = 20000; // the app's script itself: a weak line needs its time, aski
    drawn goes first. Once it has stood it is the visitor's: a later month that does not come is asked for with month() and never cleared
    by itself, only by the visitor's "Try again" when month() cannot. tell("wait" | "slow" | "ready" | "stuck"): stuck = the calendar stands,
    this month does not come. tries: gives up after so many (a calendar nobody has asked to see). asked: the app has been asked already (drawn ahead of time). alone: the app draws it by itself when
-   its script arrives (every page but a machine's, where it looks for that machine instead). Gives { again, look, stop, given }. */
-export function keepAsking({ here, ask, month = () => false, tell = () => {}, tries = Infinity, asked = false, alone = true, w = window, d = document }) {
+   its script arrives (every page but a machine's, where it looks for that machine instead). stood: it has been there before this watch began
+   (a popup closed and opened again: what was typed stays). redo: nothing of the visitor's is in it (a button), so it is made anew by itself also after
+   it has stood. who: the product; another one's lost answer is not its concern. Gives { again, look, stop, given, stood }. */
+export function keepAsking({ here, ask, month = () => false, tell = () => {}, tries = Infinity, asked = false, alone = true, stood = false, redo = false, who = CALL, w = window, d = document }) {
   const there = () => typeof w.onRefreshAppointoWidget === "function", clock = () => w.Date.now();
-  let n = 0, since = asked ? clock() : 0, from = clock(), said = "", over = 0, missing = false, stood = false;
+  let n = 0, since = asked ? clock() : 0, from = clock(), said = "", over = 0, missing = false;
   const say = (x) => { if (x !== said) { said = x; tell(x); } };
   const fetchApp = () => {
     const old = d.querySelector(SRC);
@@ -67,7 +84,7 @@ export function keepAsking({ here, ask, month = () => false, tell = () => {}, tr
   const go = (wanted) => {
     since = from = clock(); over = 0;
     if (!there()) return fetchApp();
-    if (stood && (month() || !wanted)) return undefined;
+    if (stood && !redo && (month() || !wanted)) return undefined;
     stood = false;
     return ask(true);
   };
@@ -90,15 +107,17 @@ export function keepAsking({ here, ask, month = () => false, tell = () => {}, tr
     go();
   };
   /* a request that failed for certain is asked for again sooner than one without an answer */
-  const net = answers(w), failed = () => { if (since && !over && !here(stood)) over = clock() + SOON[Math.min(n, SOON.length - 1)]; };
+  const net = answers(w), failed = (of) => { if (of && of !== who) return; if (since && !over && !here(stood)) over = clock() + SOON[Math.min(n, SOON.length - 1)]; };
   net.failed.add(failed);
-  const back = () => { if (!here(stood)) { n = 0; go(); } };
+  /* back online: asked at once; one that gives up after a few tries counts this as one of them and stays given up */
+  const back = () => { if (n >= tries || here(stood)) return; n = tries < Infinity ? n + 1 : 0; go(); };
   w.addEventListener("online", back);
   const timer = w.setInterval(look, 400);
   look();
   return {
     look,
     given: () => n >= tries,
+    stood: () => stood,
     again: () => { n = 0; say(stood ? "ready" : "wait"); go(true); },
     stop: () => { w.clearInterval(timer); net.failed.delete(failed); w.removeEventListener("online", back); },
   };

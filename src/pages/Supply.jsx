@@ -337,10 +337,15 @@ const bookingBox = () => document.getElementById("appointo-modal");
 const bookingOpen = () => (bookingBox()?.getClientRects().length || 0) > 0;
 /* The popup the app opens from that button asks for its days only then, and once. Lost or refused: asked for again (booking.js), with the
    words and the button of the free call's card on top. When the month cannot be asked for by itself, the popup is opened anew. */
-function watchPopup() {
-  let keep = null, note = null;
+function watchPopup(who) {
+  let keep = null, note = null, bad = false;
+  /* above the calendar; the app has not drawn one yet, or draws its popup again: in the popup's card meanwhile, and looked after below */
+  const place = () => {
+    const box = bookingBox(), cal = box?.querySelector("#appointo-calendar");
+    if (cal) { if (note.nextElementSibling !== cal) cal.before(note); } else if (box && !box.contains(note)) (box.querySelector("#appointo-modal-content") || box).append(note);
+  };
   const tell = (x) => {
-    const bad = x === "slow" || x === "stuck";
+    bad = x === "slow" || x === "stuck";
     if (!bad) { note?.remove(); return; }
     note ||= Object.assign(document.createElement("div"), { className: "cs-appt-wait" });
     note.setAttribute("role", "status");
@@ -348,13 +353,14 @@ function watchPopup() {
     p.textContent = t("That did not load. Check your connection and try again."); b.type = "button"; b.textContent = t("Try again");
     b.addEventListener("click", () => keep?.again());
     note.replaceChildren(p, b);
-    bookingBox()?.querySelector("#appointo-calendar")?.before(note);
+    place();
   };
-  const anew = () => { const shown = note?.isConnected; bookingBox()?.querySelector(".appointo-close")?.click(); document.getElementById("appointo-btn")?.click(); if (shown) tell("slow"); };
+  const anew = () => { const shown = bad; bookingBox()?.querySelector(".appointo-close")?.click(); document.getElementById("appointo-btn")?.click(); if (shown) tell("slow"); };
   const timer = setInterval(() => {
     const on = bookingOpen();
-    if (on && !keep) keep = keepAsking({ here: (stood) => !bookingOpen() || hasDays(bookingBox(), stood), ask: (again) => { if (again) anew(); }, month: () => askMonth(bookingBox()), tell, asked: true });
-    else if (!on && keep) { keep.stop(); keep = null; note?.remove(); }
+    if (on && !keep) keep = keepAsking({ who, here: (stood) => !bookingOpen() || hasDays(bookingBox(), stood, who), ask: (again) => { if (again) anew(); }, month: () => askMonth(bookingBox()), tell, asked: true });
+    else if (!on && keep) { keep.stop(); keep = null; bad = false; note?.remove(); }
+    else if (on && bad) place();
   }, 300);
   return () => { clearInterval(timer); keep?.stop(); note?.remove(); };
 }
@@ -375,10 +381,12 @@ function BookButton({ handle }) {
     const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
     /* came here to book (bookingUrl, src/data/supplies.js: cart suggestions, home, assistant): the calendar opens as soon
        as the app has made its button, once */
-    const usable = () => { const b = el.querySelector("#appointo-btn"); return b && b.style.opacity !== "0.5" ? b : null; };
+    /* the app may leave our place alone and make a button of its own elsewhere: that one opens the calendar too (openBooking) */
+    const usable = () => { const b = el.querySelector("#appointo-btn") || document.getElementById("appointo-btn"); return b && b.style.opacity !== "0.5" ? b : null; };
     let tapped = null, at = 0, opening = 0;
     /* wanted until the calendar really stands open: a first press can come to nothing (the app still on its way), then it is pressed again */
     const openIt = () => {
+      if (window.location.hash !== "#book") { clearInterval(opening); return; } // the visitor went on to another part of the page
       if (bookingOpen()) {
         clearInterval(opening);
         window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
@@ -397,8 +405,8 @@ function BookButton({ handle }) {
     el.addEventListener("keydown", key);
     /* the app's answer was refused or lost: asked again (booking.js), or the button would do nothing. Until its calendar is loaded the app
        keeps its button half faded. */
-    const keep = keepAsking({ here: () => !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
-    const paid = watchPopup();
+    const keep = keepAsking({ who: handle, redo: true, here: () => !!usable() || bookingOpen(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
+    const paid = watchPopup(handle);
     return () => { keep.stop(); paid(); clearInterval(opening); watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
   useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
