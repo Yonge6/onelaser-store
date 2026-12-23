@@ -173,6 +173,29 @@ GPT 审查两轮后还剩这 7 条，用户决定先放行。6 条助手的问�
 - [x] 助手："找客服代表谈折扣"给了促销商品，没转人工。
 - [ ] 法语：金额和英寸、年份同句时，千位写法会错（`src/i18n.js:75`）。
 
+## 用户已放行推送、上线前再修（2026-12-23，第三轮审查）
+
+审查读代码推出来的，还没有逐条重现。1、4、5、6 会直接影响客人预约，先修。
+
+- [ ] 1. **预约资料可能被清空。** 页面刚打开就填到资料那一步，当月又没有可约日期时，约 8 秒后日历重建，填的内容没了。改法：资料表单已经显示时，一律不自动重建。
+  位置：`src/shopify/booking.js`（hasDays / keepAsking）。
+- [ ] 2. **认不出是哪个商品的月份请求失败时，被当成成功。** 之前的成功结果还在，就不再重试。改法：给请求编号，按最新一次的结果判断。
+  位置：`src/shopify/booking.js`（answers）。
+- [ ] 3. **连续快速翻月份时多发一次请求。** 已被后一次替代的请求失败了，也会触发重试。改法：失败时也只认最新一次。
+  位置：`src/shopify/booking.js`（answers）。
+- [ ] 4. **培训按钮还没加载好时，点一下会丢。** 按钮还是半透明时，主按钮和底栏的点击都不会补上。改法：没准备好就先记住，好了再打开。
+  位置：`src/pages/Supply.jsx`（openBooking）。
+- [ ] 5. **培训按钮还没出来就先开了免费咨询，之后培训可能一直打不开。** 改法：主按钮和底栏统一先看预约工具现在管的是哪个商品，不对就带 `#book` 重新打开页面。
+  位置：`src/pages/Supply.jsx`（take / openIt）。
+- [ ] 6. **人已经在培训页，再点购物车推荐里的培训链接，日历不弹出。** 改法：监听地址里 `#book` 的变化。
+  位置：`src/pages/Supply.jsx`（BookButton）。
+- [ ] 7. **提前点预约，会清掉地址末尾别的页内定位。** 改法：只在是 `#book` 时才清。
+  位置：`src/pages/Supply.jsx`（openIt）。
+- [ ] 8. **只在草稿预览里：某个滚动位置上，购买按钮被 Shopify 的预览条挡住，底栏又没出来。** 改法：看按钮本身，不看它外面的框。
+  位置：`src/pages/Supply.jsx`（Bar）。
+- [ ] 9. **只在草稿预览里：手机筛选面板的确认按钮被预览条挡住。**
+  位置：`src/styles.css`（.il-filter）、`shopify-theme/snippets/os26-preview-bar.liquid`。
+
 ## 三、建议改（不挡上线，顺手能改就改）
 
 - [x] **页脚有 6 个链接要多跳一次**（12-14 核对）：/pages/faq → /pages/knowledge，/pages/privacy-policy、terms-of-service、refund-policy、shipping-policy、pre-order-backorder-policy → /policies/…。能打开，但直接写最终地址更快，也对搜索更友好。 **已处理（2026-12-21）**：页脚全部直接写最终地址；预订政策没有 /policies/ 地址（核对过是 404），/pages/pre-order-backorder-policy 就是最终地址。
