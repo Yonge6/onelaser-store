@@ -1,42 +1,59 @@
-/* The 360° view of a machine page's picture area (src/shopify/spin.js). Its capsule stands beside the video's and has its
-   size (the theme: 100px wide, 56px high, round ends); its phone tab copies the theme's Image and Video tabs. */
+/* The two capsules of a machine page's picture area and their popup (src/shopify/spin.js). The video's capsule is the theme's
+   (100px wide, 56px high, round ends); "360°" has its size. */
 .product--thumbnail_slider .os26-spin-row { gap: 12px; }
-.product--thumbnail_slider .os26-spin-row .thumbnail-slider { width: calc(100% - 224px); }
+.product--thumbnail_slider .os26-spin-row:has(.os26-spin-chip) .thumbnail-slider { width: calc(100% - 236px); }
 /* tablets and small windows: beside the two capsules only one small picture was left, so they stand on a line of their own */
 @media (min-width: 750px) and (max-width: 1199px) {
   .product--thumbnail_slider .os26-spin-row { flex-wrap: wrap; }
   .product--thumbnail_slider .os26-spin-row .thumbnail-slider { width: 100%; }
 }
-.os26-spin-chip { display: flex; flex: none; align-items: center; justify-content: center; gap: 4px; width: 100px; height: 56px; padding: 0 6px; border: 1px solid transparent; border-radius: 100px; background: #f5f5f7; color: #262629; font: 700 12px/16px Poppins, sans-serif; cursor: pointer; }
-.os26-spin-chip:hover { background: #ececef; }
-.os26-spin-chip img { display: block; width: 48px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
-.os26-spin-chip[aria-pressed="true"] { border-color: #fa4616; background: #fff; }
-:is(.os26-spin-chip, .os26-spin-tab, .os26-spin-pill):focus-visible, .os26-spin button:focus-visible { outline: 2px solid #0b62d6; outline-offset: 2px; }
-body media-gallery.os26-spinning .thumbnail-list__item .thumbnail[aria-current] { border-color: transparent; background: #f5f5f7; }
-.os26-spin-tab { box-sizing: border-box; display: flex; align-items: center; justify-content: center; height: 32px; margin: 0; padding: 5px 20px; border: 0; border-radius: 100px; background: none; color: #000; font: 700 12px/22px Poppins, sans-serif; cursor: pointer; }
-.os26-spin-tab[aria-pressed="true"] { background: #000; color: #fff; }
-body .os26-spinning .product-thumbnail-has-video-wrapper .product-thumbnail-tabs-wrapper .product-thumbnail-tabs-content .product-thumbnail-images-wrapper { background: none; color: #000; }
-.os26-spin-pill { position: absolute; z-index: 3; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid rgba(17, 17, 17, .14); border-radius: 999px; background: rgba(255, 255, 255, .94); color: #262629; font: 600 14px/20px Poppins, sans-serif; cursor: pointer; }
-.os26-spinning .os26-spin-pill { display: none; }
+.os26-spin-chip { display: flex; flex: none; align-items: center; justify-content: center; gap: 4px; width: 112px; height: 56px; padding: 0 6px; border: 1px solid #e5e6ea; border-radius: 100px; background: #fff; color: #262629; font: 700 12px/16px Poppins, sans-serif; cursor: pointer; transition: border-color .2s; }
+.os26-spin-row > .product-thumbnail-video-wrapper { height: 56px !important; cursor: pointer; }
+.os26-spin-row > .product-thumbnail-video-wrapper video { display: block; height: 56px !important; box-sizing: border-box; border: 1px solid #e5e6ea; object-fit: cover; transition: border-color .2s; }
+@media (hover: hover) { .os26-spin-chip:hover, .os26-spin-row > .product-thumbnail-video-wrapper:hover video { border-color: #fa4616; } }
+/* one full turn, 72 pictures side by side, one after the other */
+.os26-spin-strip { position: relative; display: block; flex: none; width: 58px; height: 42px; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.os26-spin-strip.os26-on { opacity: 1; }
+.os26-spin-strip img { position: absolute; top: 0; left: 0; display: block; width: 7200%; max-width: none; height: 100%; animation: os26-turn 7.2s steps(72) infinite; }
+@keyframes os26-turn { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .os26-spin-strip img { animation: none; } }
+:is(.os26-spin-chip, .os26-view-tabs button):focus-visible, .os26-spin button:focus-visible { outline: 2px solid #0b62d6; outline-offset: 2px; }
+/* phones: the capsules in place of the theme's "Image / Video" tabs */
+@media screen and (max-width: 750px) {
+  .product--thumbnail_slider .os26-spin-row { justify-content: center; margin-bottom: 15px; }
+  .os26-spin-row > .product-thumbnail-tabs-wrapper { display: none !important; }
+  .os26-spin-row > .product-thumbnail-video-wrapper.custom-hidden-mobile { display: flex !important; width: 100px !important; }
+}
 
-.os26-spin { position: absolute; z-index: 4; top: 0; right: 0; left: 0; overflow: hidden; border-radius: 24px; background: #fff; }
+/* the popup: the page's own (dialog.os26-sheet in pdp.css), as large as the machine or the video needs. Its top edge stays
+   where it is when the other view comes. */
+dialog.os26-sheet.os26-view.os26-view { --top: 64px; width: min(1120px, calc(100vw - 48px)); height: min(92vh, 900px); margin: max(4vh, calc((100vh - 900px) / 2)) auto auto; }
+dialog.os26-sheet.os26-view.os26-view[data-view="film"] { width: min(1120px, calc(100vw - 48px), calc((min(92vh, 900px) - var(--top)) * var(--ar, 1.7778))); height: auto; }
+.os26-view .os26-sheet-head { gap: 12px; }
+.os26-view .os26-sheet-head p { flex: 1; }
+.os26-view-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f3f3f5; }
+.os26-view-tabs[hidden] { display: none; }
+.os26-view-tabs button { height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: #3c3c43; font: 600 14px/20px Poppins, sans-serif; cursor: pointer; transition: background-color .2s, color .2s; }
+.os26-view-tabs button[aria-pressed="true"] { background: #111; color: #fff; }
+.os26-view-film { width: 100%; aspect-ratio: var(--ar, 1.7778); background: #000; }
+.os26-view-film[hidden] { display: none; }
+.os26-view-film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.os26-spin { position: relative; flex: 1; min-height: 0; background: #fff; }
 .os26-spin[hidden] { display: none; }
-.os26-spin canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: inherit; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.os26-spin canvas { position: absolute; top: 0; left: 0; display: block; width: 100%; height: calc(100% - 68px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .os26-spin canvas:active { cursor: grabbing; }
 .os26-spin canvas:focus { outline: none; }
 .os26-spin canvas:focus-visible { outline: 2px solid #0b62d6; outline-offset: -4px; }
-.os26-spin-bar { position: absolute; right: 18px; bottom: 18px; left: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; pointer-events: none; }
+.os26-spin-bar { position: absolute; right: 24px; bottom: 16px; left: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; pointer-events: none; }
 .os26-spin-hint { color: #5c5c63; font: 400 14px/20px Poppins, sans-serif; }
 .os26-spin-lid { height: 44px; margin-left: auto; padding: 0 20px; border: 1px solid #c9c9cf; border-radius: 999px; background: #fff; color: #262629; font: 600 14px/20px Poppins, sans-serif; white-space: nowrap; cursor: pointer; pointer-events: auto; }
 .os26-spin-lid:hover { border-color: #262629; }
 .os26-spin-lid[disabled] { opacity: .5; cursor: default; }
 .os26-spin-lid[hidden] { display: none; }
-.os26-spin-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: #f5f5f7; color: #262629; cursor: pointer; }
-/* the pictures step out of sight (their height stays): on phones the next one's edge showed beside the machine */
-.os26-spinning slider-component[id^='GalleryViewer'] .product__media-list { visibility: hidden; }
-.os26-spinning .os26-media-count, .os26-spinning .os26-media-arrow { visibility: hidden; }
-
-@media screen and (max-width: 749px) {
-  .os26-spin { border-radius: 16px; }
-  .os26-spin-bar { right: 12px; bottom: 12px; left: 16px; }
+@media (max-width: 749px) {
+  dialog.os26-sheet.os26-view.os26-view, dialog.os26-sheet.os26-view.os26-view[data-view="film"] { --top: 56px; width: 100vw; height: auto; max-height: calc(100dvh - 40px); margin: auto 0 0; }
+  .os26-spin { flex: none; height: min(calc(75vw + 84px), calc(100dvh - 100px)); }
+  .os26-view-film { flex: none; aspect-ratio: auto; height: min(calc(100vw / var(--ar, 1.7778)), calc(100dvh - 100px)); }
+  .os26-view-film video { background: #000; }
+  .os26-spin-bar { right: 12px; bottom: 16px; left: 16px; }
 }

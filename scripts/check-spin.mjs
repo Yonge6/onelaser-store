@@ -1,7 +1,7 @@
-// The 360° view (src/shopify/spin.js): every machine that has it has all its own pictures (36, or 79 when its lid opens too), every word on it exists
-// in all five languages, and its phone tab is as high as the theme's Image and Video tabs (32px; a higher one pushed the
-// other two out of line, 12-22). Fix: render the missing picture into src/shopify/spin/<set>/, add the word to WORDS, or
-// give .os26-spin-tab its height back.
+// The two capsules of a machine page (src/shopify/spin.js): "360°" and the video move by themselves, on computers and phones,
+// and a tap opens either large in a popup (the user, 12-22). Every machine that has 360° has all its own pictures (36, or 79
+// when its lid opens too, and turn.webp, the capsule's small turn), and every word on it exists in all five languages.
+// Fix: render the missing picture into src/shopify/spin/<set>/ (turn.webp: 3d-models/tools/strip.py), add the word to WORDS.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const bad = [];
@@ -17,6 +17,9 @@ if (!sets.length) bad.push("os26-spin.liquid names no machine");
 if (new Set(sets).size !== sets.length) bad.push("os26-spin.liquid: two machines share one set of pictures; each shows its own model");
 for (const [s, opens] of machines) {
   for (const k of opens ? [...shut, ...open] : shut) if (!existsSync(`src/shopify/spin/${s}/${k}.webp`)) bad.push(`src/shopify/spin/${s}/${k}.webp is missing`);
+  const turn = `src/shopify/spin/${s}/turn.webp`;
+  if (!existsSync(turn)) bad.push(`${turn} is missing: the 360° capsule of this machine would be empty (3d-models/tools/strip.py)`);
+  else { const b = readFileSync(turn), at = b.indexOf("VP8 ") + 14; if ((b.readUInt16LE(at) & 0x3fff) % 72) bad.push(`${turn}: its width must be 72 pictures side by side`); }
   if (!opens && existsSync(`src/shopify/spin/${s}/o00.webp`)) bad.push(`${s} has pictures of its open lid: give it spin_opens in os26-spin.liquid`);
 }
 if (!js.includes("lidB.hidden = !opens")) bad.push("spin.js start(): a machine without lid pictures must not show the lid button");
@@ -24,12 +27,15 @@ for (const s of readdirSync("src/shopify/spin")) if (!sets.includes(s)) bad.push
 const words = new Function(`return ${js.match(/const WORDS = (\{[\s\S]*?\n {2}\});/)[1]}`)();
 const said = new Set([...js.matchAll(/\b(?:t|say)\("([^"]+)"\)/g)].map((m) => m[1]).concat("Drag to turn", "Open the lid", "Close the lid", "Try again"));
 for (const code of ["zh", "ja", "es", "fr", "de"]) for (const w of said) if (!words[code]?.[w]) bad.push(`spin.js WORDS.${code} has no "${w}"`);
-if (!/^\.os26-spin-tab \{ box-sizing: border-box;[^}]* height: 32px;/m.test(css)) bad.push("spin.css: .os26-spin-tab must be 32px high (border-box), like the theme's two tabs beside it");
+// both capsules move by themselves, everywhere, and a tap opens the popup, never the theme's video in the big picture's place
+if (!/\.os26-spin-strip img \{[^}]*animation: os26-turn [\d.]+s steps\(72\) infinite/.test(css)) bad.push("spin.css: the machine in the 360° capsule must turn by itself (os26-turn, 72 steps)");
+if (!/turn\?\.addEventListener\("click", \(\) => open\("spin"\)\)/.test(js) || !/e\.stopPropagation\(\); open\("film"\); \}, true\)/.test(js) || !/dlg\.showModal\(\)/.test(js)) bad.push("spin.js: a tap on either capsule opens the popup (open(\"spin\"), open(\"film\") before the theme's own click)");
+if (!/max-width: 750px\) \{[^@]*product-thumbnail-tabs-wrapper \{ display: none !important; \}[^@]*custom-hidden-mobile \{ display: flex !important;/.test(css)) bad.push("spin.css: phones show the two capsules too, in place of the theme's Image / Video tabs");
 // three faults of the 12-22 review, each kept out by the shape of the code
 if (js.split("cancelAnimationFrame(").length !== 2) bad.push("spin.js: stop a turn with halt() only; cancelAnimationFrame anywhere else leaves the lid button locked when the view is closed mid-turn");
 if (!js.includes(".map(load))")) bad.push("spin.js swing(): load the lid-open, lid-closed and in-between pictures as sets of their own; in one count, lost open pictures go unnoticed");
 if (!js.includes("const deg = k.slice(1) * 10")) bad.push("spin.js draw(): the angle read out must be that of the picture on show (k), not the one asked for (i)");
-if (!js.includes("vel = 0; drag = null;\n    box.hidden = true")) bad.push("spin.js close(): drop the drag before hiding, or the angle becomes NaN when the pointer moves on");
+if (!/function still\(\) \{ halt\(\); vel = 0; drag = null; film\.pause\(\); \}/.test(js) || !/function show\(view\) \{\n +still\(\);/.test(js) || !/function rest\(\) \{\n +still\(\); small\(\);/.test(js)) bad.push("spin.js: still() comes first in show() and rest(): a drag kept while hidden makes the angle NaN, a video goes on unseen; and small() lets the capsule's video go on after the popup");
 if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call handOver() before the lid button is hidden or disabled, or the keyboard is lost");
 /* Every machine page has "360°" and the video side by side, as the XRF Gen2 page does (the user, 12-22: "360 度 和 视频 应该都要"). */
 {
@@ -39,14 +45,16 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   const sold = [...readFileSync("src/shopify/pagetext.js", "utf8").matchAll(/"([\w-]+)": "(?:xrf-gen2|hydra-gen[12]|cobra|vertigo)"/g)].map((m) => m[1]);
   if (sold.length < 11) bad.push("check-spin: could not read the machine pages from src/shopify/pagetext.js");
   for (const h of new Set([...sold, ...[...liquid.matchAll(/when '([\w-]+)'/g)].map((m) => m[1])])) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} is a machine page without a video: add its clip to os26-gallery-video.liquid`);
+  const said = (h) => (liquid.split(`when '${h}'`)[1] || "").split(/\n +(?:when|endcase)/)[0]; // what os26-spin.liquid says of a machine
   const NO_MODEL = ["onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"]; // the first-generation Hydras go without 360° (the user, 12-22: "1代的Hydra不用做了")
-  for (const h of sold) if (!NO_MODEL.includes(h) && !liquid.includes(`when '${h}'`)) bad.push(`${h} is a machine page without 360°: render its model (3d-models/README.md) and add it to os26-spin.liquid`);
-  for (const h of NO_MODEL) if (!sold.includes(h) || liquid.includes(`when '${h}'`)) bad.push(`check-spin NO_MODEL: ${h} has 360° now (or is no machine page any more), but the user wants none for the first-generation Hydras`);
+  for (const h of sold) if (!NO_MODEL.includes(h) && !/assign spin_first = /.test(said(h))) bad.push(`${h} is a machine page without 360°: render its model (3d-models/README.md) and add it to os26-spin.liquid`);
+  for (const h of NO_MODEL) if (!sold.includes(h) || /spin_first/.test(said(h))) bad.push(`check-spin NO_MODEL: ${h} has 360° now (or is no machine page any more), but the user wants none for the first-generation Hydras`);
+  for (const h of sold) if (!/assign spin_name = '[^']+'/.test(said(h))) bad.push(`${h}: no spin_name in os26-spin.liquid, so its video would not open in the popup`);
+  if (/<source media=/.test(film)) bad.push("os26-gallery-video.liquid: the capsule's video plays on phones too, no media on its source");
   if (new Set(has.values()).size !== has.size) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
   if (/file_img_url|file_url/.test(film)) bad.push("os26-gallery-video.liquid: Shopify's file filters do not know a video's cover (they print the grey no-image picture); write the cdn address");
   if ((gallery.match(/render 'os26-gallery-video'/g) || []).length !== 2 || !/if os26_clip != ''\n +assign custom_video_tab = true/.test(gallery)) bad.push("theme-patches/product-media-gallery.liquid lost the video of machines without one in the store");
   for (const m of gallery.matchAll(/<div [^>]*?onclick="show(?:Image|Video)Wrapper\(\)"/g)) if (!/role="button" tabindex="0" onkeydown=/.test(m[0])) bad.push("theme-patches/product-media-gallery.liquid: Image, Video and the video's capsule are plain boxes; without role, tabindex and onkeydown the keyboard cannot use them");
-  if (!/function close\(back\)[\s\S]*?video"\)\?\.play\(\)/.test(js)) bad.push("spin.js close(): the capsule's small video must go on after 360° is closed (open() stops it)");
   if (!/max-width: 1199px\) \{\n[^}]*os26-spin-row \{ flex-wrap: wrap; \}/.test(css)) bad.push("spin.css: on tablets the small pictures need a line of their own, or only one shows beside the two capsules");
 }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
