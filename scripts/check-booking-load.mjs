@@ -1,7 +1,7 @@
 /* The booking calendar comes in the end, also when the booking app's server refuses, loses or delays an answer (src/shopify/booking.js;
    the user, 12-23: on the phone it did not load). Run by npm run theme. */
 import { readFileSync } from "node:fs";
-import { hasDays, isLive, keepAsking } from "../src/shopify/booking.js";
+import { hasDays, isLive, keepAsking, onlyPressed } from "../src/shopify/booking.js";
 
 const bad = []; const need = (ok, say) => { if (!ok) bad.push(say); };
 /* a page with a clock of its own; here = the calendar with its days has come */
@@ -91,6 +91,11 @@ const page = (o = {}) => {
   const b = page({ redo: true }); b.here = true; b.run(1); b.here = false; b.run(30); need(b.asks.length >= 2 && b.asks.at(-1)[1], "booking.js: a button that was there and fails later is made anew (redo).");
   const o = page({ tries: 4 }); for (let i = 0; i < 40; i++) { o.on.online?.(); o.run(5); } need(o.asks.length <= 5 && o.keep.given(), "booking.js: a line that comes and goes does not make the calendar out of sight ask without end.");
 }
+{ // on an iPhone the app opens its popup by itself when its button is asked for again
+  const w = {}, got = [], g = onlyPressed(w), show = (e) => got.push(e.calendar_type); need(w.showAppointoModal === undefined, "booking.js: onlyPressed() must not pretend the app's calendar has loaded."); w.showAppointoModal = show;
+  w.showAppointoModal({ calendar_type: "popup" }); need(!got.length, "booking.js: no booking popup without a press (onlyPressed)."); w.showAppointoModal({ calendar_type: "embed" }); need(got.length === 1, "booking.js: a calendar that stands in the page is drawn without a press.");
+  g.press(); w.showAppointoModal({ calendar_type: "popup" }); w.showAppointoModal({ calendar_type: "popup" }); need(got.length === 2, "booking.js: one press opens the popup once."); g.stop(); need(w.showAppointoModal === show, "booking.js: the app's own function is given back.");
+}
 const read = (f) => readFileSync(f, "utf8"), consult = read("src/pages/Consult.jsx"), css = read("src/shopify/shop.css");
 const supply = read("src/pages/Supply.jsx");
 for (const f of ["src/pages/Consult.jsx", "src/shopify/entry.jsx", "src/pages/Supply.jsx"]) need(/keepAsking\(\{[^\n]*here:/.test(read(f)), `${f}: a calendar or button of the booking app needs keepAsking() (src/shopify/booking.js), or one lost answer leaves it empty for good.`);
@@ -99,7 +104,7 @@ need(/<div class="cs-ghost"[^\n]*\n\s*<div class="cs-appt" data-os26-keep="booki
 need(/\.cs-ghost::after \{[^}]*os26-wait-light/.test(css), "src/shopify/shop.css: the gray calendar needs its moving light.");
 need(/pre = isLive\(CALL\) \? kept : null/.test(consult), "src/pages/Consult.jsx: the app serves one product per page: a calendar left from the training is made anew before it is used, or the free call shows the training's days.");
 need(/const openBooking = \(e\) => \{[^}]*\n  wish\(\);\n\};/.test(supply) && /wish = \(link\) => \{\s*if \(!isLive\(handle\)\) \{\s*window\.history\.replaceState\([^\n]*"#book"\);\s*window\.location\.reload\(\);\s*return;\s*\}\s*start\(link === true\);/.test(supply), "src/pages/Supply.jsx: the button and the bottom bar open the calendar through wish(): kept while the button is not ready, and from a fresh page once the app has gone over to the free call.");
-need(/if \(!e\.target\.closest\?\.\("#appointo-btn"\) \|\| \(isLive\(handle\) && usable\(\)\)\) return;[^}]*wish\(\);/.test(supply), "src/pages/Supply.jsx: a press on the app's own button while it is half faded, or while the app serves the free call, is kept (wish), or nothing happens.");
+need(/if \(!e\.target\.closest\?\.\("#appointo-btn"\)\) return;\s*if \(isLive\(handle\) && usable\(\)\) \{ gate\.press\(\); return; \}[^}]*wish\(\);/.test(supply), "src/pages/Supply.jsx: a press on the app's own button while it is half faded, or while the app serves the free call, is kept (wish), or nothing happens.");
 need(/addEventListener\("hashchange", sent\)/.test(supply) && /removeEventListener\("hashchange", sent\)/.test(supply), "src/pages/Supply.jsx: a link to \"#book\" pressed on the training's own page (side cart) changes only the address: listened for, or no calendar opens.");
 need(/until = link \? 0 : /.test(supply) && /close\?\.\(\); wish\(true\); \}/.test(supply), "src/pages/Supply.jsx: a link to \"#book\" counts only while the address says so: after going back no calendar may pop up.");
 need(/if \(window\.location\.hash === "#book"\) window\.history\.replaceState/.test(supply), "src/pages/Supply.jsx: only \"#book\" is taken out of the address when the calendar opens, no other place in the page.");

@@ -11,7 +11,7 @@ import colors from "../data/swatches.json";
 import { Icon, Link, QtyStepper } from "../components/ui.jsx";
 import Lightbox, { two } from "../components/Lightbox.jsx";
 import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
-import { askMonth, hasDays, isLive, keepAsking } from "../shopify/booking.js";
+import { askMonth, hasDays, isLive, keepAsking, onlyPressed } from "../shopify/booking.js";
 import { previewBar } from "../shopify/preview.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
@@ -429,8 +429,10 @@ function BookButton({ handle }) {
       }
       start(link === true);
     };
-    const take = (e) => { // the app's own button, pressed while it can open nothing
-      if (!e.target.closest?.("#appointo-btn") || (isLive(handle) && usable())) return;
+    const gate = onlyPressed();
+    const take = (e) => { // the app's own button: pressed while it can open nothing, the press is kept
+      if (!e.target.closest?.("#appointo-btn")) return;
+      if (isLive(handle) && usable()) { gate.press(); return; }
       e.preventDefault(); e.stopImmediatePropagation();
       wish();
     };
@@ -439,7 +441,7 @@ function BookButton({ handle }) {
     window.addEventListener("hashchange", sent);
     if (window.location.hash === "#book") start(true); // never a new page from here: it could go round in circles
     const paid = watchPopup(handle);
-    return () => { keep.stop(); paid(); clearInterval(opening); document.removeEventListener("click", take, true); window.removeEventListener("hashchange", sent); wish = () => {}; watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
+    return () => { gate.stop(); keep.stop(); paid(); clearInterval(opening); document.removeEventListener("click", take, true); window.removeEventListener("hashchange", sent); wish = () => {}; watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
   useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
   if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;

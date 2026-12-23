@@ -60,6 +60,19 @@ export const framed = (el) => !!el.querySelector(":scope > :not(.appointo-custom
     have been there before: a page of the app without a calendar is fine too. */
 export const hasDays = (el, stood = false, who = CALL) => framed(el) && (!!el.querySelector("#appointo-body-custom")?.getClientRects?.().length || (stood && !el.querySelector('[class*="vanilla-calendar"]'))
   || (monthCame(who) && !el.querySelector(".vanilla-calendar-loader-overlay--visible") && !!el.querySelector(".vanilla-calendar-date") && !!el.querySelector(".vanilla-calendar-date--active, #apt-no-availability")));
+/** On an iPhone or iPad the app loads its calendar ahead of the first press, and asked for its button once more after that it opens the popup by
+    itself (its script calls showAppointoModal right away): a visitor on a slow line had a popup nobody asked for. While a button is watched the
+    popup opens only after press(); a calendar that stands in the page (embed) is drawn as ever. */
+export function onlyPressed(w = window) {
+  let real = w.showAppointoModal, may = false;
+  const put = (o) => Object.defineProperty(w, "showAppointoModal", { configurable: true, enumerable: true, ...o });
+  const open = (e, ...more) => {
+    if (e?.calendar_type !== "embed") { if (!may) return undefined; may = false; }
+    return real(e, ...more);
+  };
+  put({ get: () => real && open, set: (f) => { real = f; } }); // the app sets it when its calendar has loaded
+  return { press: () => { may = true; }, stop: () => put({ writable: true, value: real }) };
+}
 /** Asks for the month in view again and leaves the month where it is (the app does that when a time zone is picked). false: it cannot be. */
 export function askMonth(el) {
   const zone = el.querySelector("#appointo-timezone-select");
