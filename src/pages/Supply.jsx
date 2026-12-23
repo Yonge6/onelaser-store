@@ -386,7 +386,6 @@ function BookButton({ handle }) {
     /* the app may leave our place alone and make a button of its own elsewhere: that one opens the calendar too (openBooking) */
     const usable = () => { const b = el.querySelector("#appointo-btn") || document.getElementById("appointo-btn"); return b && b.style.opacity !== "0.5" ? b : null; };
     let tapped = null, at = 0, opening = 0, until = 0;
-    const callOpen = () => [...document.querySelectorAll(".cs-book-shop")].some((x) => x.getClientRects().length); // the free call's popup
     /* wanted until the calendar really stands open: a first press can come to nothing (the app still on its way), then it is pressed again */
     const openIt = () => {
       if (window.location.hash !== "#book" && Date.now() > until) { clearInterval(opening); return; } // the visitor went on to another part of the page
@@ -408,15 +407,16 @@ function BookButton({ handle }) {
     el.addEventListener("keydown", key);
     /* the app's answer was refused or lost: asked again (booking.js), or the button would do nothing. Until its calendar is loaded the app
        keeps its button half faded. */
-    const keep = keepAsking({ who: handle, redo: true, here: () => bookingOpen() || callOpen() || !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
+    const keep = keepAsking({ who: handle, redo: true, here: () => bookingOpen() || !isLive(handle) || !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
     /* a press before the button is ready is kept for half a minute. After the free call's popup was open on this page the app serves the call
-       (isLive, booking.js) and our button opens nothing: it is made anew first, only when it is pressed, so what was typed in the call's popup
-       stays as long as it can. */
+       (isLive, booking.js), our button opens nothing, and asked again the app would draw the training's calendar into the button's own place: the
+       page starts anew and opens it ("#book"). Only when the button is pressed, so what was typed in the call's popup stays until then. */
     wish = () => { until = Date.now() + 30000; tapped = null; clearInterval(opening); opening = setInterval(openIt, 250); };
     const take = (e) => {
       if (isLive(handle) || !e.target.closest?.("#appointo-btn")) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      wish(); keep.again();
+      window.location.hash = "#book";
+      window.location.reload();
     };
     document.addEventListener("click", take, true);
     const paid = watchPopup(handle);
