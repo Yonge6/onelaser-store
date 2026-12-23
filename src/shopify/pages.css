@@ -423,11 +423,20 @@
   /* phones: words under a full-width picture keep their own margin, the button never sits on the card's edge */
   #MainContent [class*="ai-image-text-section-"] [class*="ai-text-wrapper-"] { padding: 24px 24px 32px !important; }
   #MainContent [class*="ai-image-text-container-"] { height: auto !important; }
+  /* the training note was 11px beside half a picture: words on top, the whole picture below */
+  #MainContent .suppo__top { flex-direction: column; border-radius: 16px; overflow: hidden; }
+  #MainContent .suppo__left { width: 100%; padding: 24px; border-radius: 0; box-sizing: border-box; }
+  #MainContent .suppo__left img { width: 48px; height: 48px; }
+  #MainContent .suppo__left .suppo__left_boxContnet, #MainContent .suppo__left .suppo__left_boxContnet :is(p, span) { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+  #MainContent .sippo_right { width: 100%; height: auto; margin: 0; }
+  #MainContent .sippo_right img { display: block; height: auto; border-radius: 0; }
+  #MainContent .video-list-hor .main-container { padding: 0; }
+  #MainContent .video-list-hor:not(:has(.main-title, .sub-title)) { padding: 24px 0 !important; }
   /* three columns of very small words become three rows: picture left, words right */
   #MainContent .suppo_list { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
   #MainContent .suppo_item { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 16px; border-radius: 16px; background: var(--soft); text-align: left; }
   #MainContent .suppo_item img { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; object-fit: contain; }
-  #MainContent .suppo_item h3 { margin: 0; font-family: inherit; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
+  #MainContent .suppo_item h3 { margin: 0; text-align: left; font-family: inherit; font-size: 18px; line-height: 26px; font-weight: 600; color: var(--title); }
   #MainContent .suppo_item :is(div, p, span) { margin: 0; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--muted); text-align: left; }
   #MainContent .suppo_item > div { grid-column: 2; }
   #MainContent .suppo__bottom { margin-top: 24px; }

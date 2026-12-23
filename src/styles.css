@@ -1730,9 +1730,10 @@ ul { list-style: none; }
   .il-strip span, .il-strip img { width: 52px; height: 52px; }
   .il-strip b { font-size: 14px; line-height: 20px; }
   .il-body { display: block; }
-  .il-filter { display: none; position: fixed; inset: 0; z-index: 70; max-height: none; background: #fff; padding: 20px 24px; overflow-y: auto; }
+  /* align-self: the desktop's "flex-start" made the open panel only as tall as its list, the page showed below it */
+  .il-filter { display: none; position: fixed; inset: 0; z-index: 70; align-self: stretch; height: 100%; max-height: none; background: #fff; padding: 20px 24px; overflow-y: auto; }
   .il-filter.open { display: block; }
-  .il-filter > .il-pill { width: 100%; height: 44px; margin-top: 16px; }
+  .il-filter > .il-pill { position: sticky; bottom: 0; width: 100%; height: 44px; margin-top: 16px; line-height: 44px; }
   .il-main { padding: 16px 12px 24px; }
   .il-toolbar { margin-bottom: 12px; font-size: 14px; }
   .il-filter-open { display: inline-flex !important; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 100px; background: #fff; font-size: 14px; font-weight: 600; }
@@ -3796,7 +3797,8 @@ body:has(.ip-bar) .ai-nudge { bottom: 168px; }
   .ai-head { gap: 8px; }
   .ai-title small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 3px; }
 }
-@media (max-width: 380px) { .ai-head .ai-avatar.sm { display: none; } }
+/* phones: the name and the status need the picture's place ("OneLaser Assist…", "replies insta") */
+@media (max-width: 480px) { .ai-head .ai-avatar.sm { display: none; } .ai-title small i { flex: none; } }
 /* per-model front renders are cropped tight to the machine, so they need no enlarging (the series PNGs carry wide margins) */
 .ih-card:not(.fc) .ih-card-media img.front[src*="/front/"] { transform: scale(1.1); }
 .ih-card:not(.fc):hover .ih-card-media img.front[src*="/front/"] { transform: scale(1.15); }
