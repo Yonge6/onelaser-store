@@ -46,6 +46,14 @@ const PARTS = readdirSync(out).filter((f) => /^os26-(app|core|part-[\w-]+)\.js$/
     writeFileSync(join(out, "os26-app.js"), cut.join(JSON.stringify(lists)));
   }
   const at = (f) => `{{ '${f}' | asset_url | split: '?' | first }}?v=${mark}`;
+  const small = (f, loader) => transformSync(readFileSync(`src/shopify/${f}`, "utf8"), { loader, minify: true, target: ["es2017", "safari15"], legalComments: "none" }).code.trim();
+  writeFileSync("shopify-theme/snippets/os26-waiting.liquid", `{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from src/shopify/waiting.css and waiting.js. Do not edit by hand.
+  In <head> of every page: a picture on its way shows as a block of colour with a light passing over it, then fades in.
+{% enddoc %}
+<style>${small("waiting.css", "css")}</style>
+<script>${small("waiting.js", "js")}</script>
+`);
   writeFileSync("shopify-theme/snippets/os26-script.liquid", `{% doc %}
   Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
   The page script (src/shopify/boot.js) and, ahead of it, the part every page needs. "High", because the page answers to taps
