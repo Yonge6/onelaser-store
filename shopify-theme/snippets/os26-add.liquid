@@ -1,0 +1,9 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:
+  change the component in the onelaser-store repository and run the build again.
+{% enddoc %}
+{%- comment -%} p: product; box and look: the classes of the button's place and of the button (AddButton in src/components/ui.jsx) {%- endcomment -%}
+{%- capture os26_soon -%}{%- render 'os26-soon', p: p -%}{%- endcapture -%}{%- assign os26_h = ',' | append: p.handle | append: ',' -%}
+<span class="{{ box }}">{%- if os26_soon contains 'soon' -%}<button type="button" class="{{ look }} soon" disabled>Coming soon</button>
+{%- elsif p.available -%}<a class="{{ look }}" href="{{ p.url }}">{%- if ',engineer-1-on-1-training-support,' contains os26_h -%}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"></rect><path d="M16 2.5v4M8 2.5v4M3 10h18"></path><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" stroke-width="2.4"></path></svg>Schedule Your Time{%- else -%}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2.5 3h2.2l2.5 11.6a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.95-1.55L21.5 7H5.6"></path></svg>Add to cart{%- endif -%}</a>
+{%- else -%}<button type="button" class="{{ look }}" disabled>Sold Out</button>{%- endif -%}</span>

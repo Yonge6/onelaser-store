@@ -3,8 +3,12 @@
   the page script draws the page from that. Until it starts, the drawing made ahead shows (scripts/shopify-theme.mjs, "listing pages").
 {% endcomment %}
 {%- paginate collection.products by 100 -%}
+{%- assign os26_one = nil -%}
+{%- for p in collection.products -%}{%- unless p.type == 'Refurbished machine' -%}{%- assign os26_one = p -%}{%- break -%}{%- endunless -%}{%- endfor -%}
+{%- capture os26_kind -%}{%- render 'os26-list-kind', p: os26_one, other: section.settings.kind -%}{%- endcapture -%}{%- assign os26_kind = os26_kind | strip -%}
+{%- assign os26_shown = 0 -%}
 <script>
-  window.__OS26__.collection = { handle: {{ collection.handle | json }}, title: {{ collection.title | json }}, handles: {{ collection.products | map: 'handle' | json }}{% if collection.handle == 'limited-offers' %}, left: {
+  window.__OS26__.collection = { handle: {{ collection.handle | json }}, title: {{ collection.title | json }}, kind: {{ os26_kind | json }}, handles: {{ collection.products | map: 'handle' | json }}{% if collection.handle == 'limited-offers' %}, left: {
     {%- comment -%} Clearance: how many of a machine are left, for "Only n left" (only where the store stops selling at none) {%- endcomment -%}
     {%- for p in collection.products -%}{%- assign os26_left = 0 -%}{%- for v in p.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' -%}{%- if v.inventory_quantity > 0 -%}{%- assign os26_left = os26_left | plus: v.inventory_quantity -%}{%- endif -%}{%- elsif v.available -%}{%- assign os26_left = os26_left | plus: 999 -%}{%- endif -%}{%- endfor -%}{{ p.handle | json }}: {{ os26_left }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
   }{% endif %} };
@@ -20,6 +24,7 @@
   {%- for p in collection.products -%}
     {%- if p.type == 'Refurbished machine' -%}{%- continue -%}{%- endif -%}
     {%- if collection.handle == 'limited-offers' and p.available == false -%}{%- continue -%}{%- endif -%}
+    {%- assign os26_shown = os26_shown | plus: 1 -%}
     {%- capture os26_card -%}{% if collection.handle != 'limited-offers' %}{% render 'os26-pre-card-1', p: p %}{% render 'os26-pre-card-2', p: p %}{% endif %}{%- endcapture -%}
     {%- if os26_card contains '<article' -%}{{ os26_card }}
     {%- else -%}
@@ -37,7 +42,7 @@
   <div class="il-body"><div class="il-main"><div class="il-grid">{{ os26_cards }}</div></div></div>
 </section>
 {%- else -%}
-{% render 'os26-pre-list', collection: collection %}{{ os26_cards }}</div></div></div></section>
+{% render 'os26-pre-list', collection: collection, shown: os26_shown, kind: os26_kind %}{{ os26_cards }}</div></div></div></section>
 {%- endif -%}
 </div>
 {%- endpaginate -%}

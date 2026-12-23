@@ -222,7 +222,8 @@ function Listing({ handle, search, shop }) {
     if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
   }, [handle]);
   const kinds = { machine: 0, accessory: 1, material: 2 };
-  const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[(shop && kinds[products.find(col.filter)?.kind]) || 0];
+  // a collection the redesign has no category for: the theme says what it holds (sections/os26-collection.liquid), so the drawing made ahead and this page agree
+  const group = TREE.find(([, h, kids]) => h === handle || kids.some(([, k]) => k === handle)) || TREE[(shop && kinds[shop.kind || products.find(col.filter)?.kind]) || 0];
   const prices = PRICES[group[1]] || [];
   const base = useMemo(() => (col ? products.filter(col.filter) : []), [col]);
   const list = useMemo(() => {
@@ -248,9 +249,11 @@ function Listing({ handle, search, shop }) {
   const reset = () => { setPick({ job: [], size: [], budget: [], price: [], thick: [], fit: [] }); };
   const count = Object.values(pick).reduce((n, ids) => n + ids.length, 0);
   const machinesHere = group[1] === "machines";
-  const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
-  // price and thickness: only the options that have products here, each with how many (in the collection, before other filters)
-  const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n).map(([id, label, n]) => <label key={id}><input type="checkbox" checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span><small className="il-n">{n}</small></label>);
+  const opts = (k, list) => list.map(([id, label]) => <label key={id}><input type="checkbox" name={`os26-${k}`} value={id} checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span></label>);
+  // price and thickness: only the options that have products here, each with how many (in the collection, before other filters).
+  // Drawn ahead (PRERENDER) without numbers: how many there are is the store's to say. The names let a tick made before the page
+  // script is there be carried over (src/shopify/carry.js).
+  const counted = (k, list) => list.map(([id, label, f]) => [id, label, base.filter(f).length]).filter(([, , n]) => n).map(([id, label, n]) => <label key={id}><input type="checkbox" name={`os26-${k}`} value={id} checked={pick[k].includes(id)} onChange={() => flip(k, id)} /><span>{t(label)}</span>{!PRERENDER && <small className="il-n">{n}</small>}</label>);
   const priceOpts = counted("price", prices); // shown even with one range, so every accessory and material page has the same groups
   const thickOpts = counted("thick", THICK);
   const fitOpts = group[1] === "accessories" ? counted("fit", FIT) : [];
@@ -295,7 +298,7 @@ function Listing({ handle, search, shop }) {
           <Group title={group[0]}>
             {group[2].filter(real).map(([label, h]) => <Link key={h} to={`/collections/${h}`} className={h === handle ? "on" : ""}>{t(label)}</Link>)}
           </Group>
-          <button type="button" className="il-pill only-mobile" onClick={() => setFilterOpen(false)}>{t("Show")} {list.length} {t("items")}</button>
+          <button type="button" className="il-pill only-mobile" onClick={() => setFilterOpen(false)}>{t("Show")} {!PRERENDER && list.length} {t("items")}</button>
         </aside>
         <div className="il-main">
           {machinesHere && (
@@ -312,7 +315,7 @@ function Listing({ handle, search, shop }) {
           <div className="il-toolbar">
             <p>{list.length} {t("items found")}{search != null && ` for “${search}”`}</p>
             <button type="button" className="il-filter-open only-mobile" onClick={() => setFilterOpen(true)}><Icon name="filter" size={16} /> {t("Filter")}</button>
-            <label><span>{t("Sort by:")}</span><select value={sort} onChange={(e) => setSort(e.target.value)}>{Object.keys(SORTS).map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>
+            <label><span>{t("Sort by:")}</span><select name="os26-sort" value={sort} onChange={(e) => setSort(e.target.value)}>{Object.keys(SORTS).map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>
           </div>
           {list.length ? <div className="il-grid">{list.map((p) => <Card key={p.handle} product={p} />)}</div> : <p className="il-empty">{t("No products match.")}</p>}
         </div>

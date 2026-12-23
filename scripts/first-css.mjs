@@ -12,14 +12,14 @@ import { readFileSync } from "node:fs";
 /* Classes set on <html> or <body> by the layouts and by scripts, not printed in the page's own parts. */
 const DOC = ["os26", "js", "no-js", "has-promo", "os26-nopromo", "os26-on"];
 
-/** Every word in the theme files that print a page. A name put together from pieces ("ob-{{ kind }}") counts as every name that starts like it. */
+/** Every word in the theme files that print a page. A name put together from pieces ("ob-{{ kind }}", "tt_{{ template.suffix }}") counts as every name that starts like it. */
 export function wordsOf(files) {
   const words = new Set(DOC);
   const starts = new Set();
   for (const f of files) {
     const text = readFileSync(f, "utf8");
     for (const [w] of text.matchAll(/[\w-]+/g)) words.add(w);
-    for (const [, w] of text.matchAll(/([a-zA-Z][\w-]+-)\{[{%]/g)) starts.add(w);
+    for (const [, w] of text.matchAll(/([a-zA-Z][\w-]*[-_])\{[{%]/g)) starts.add(w);
   }
   return { has: (w) => words.has(w) || [...starts].some((s) => w.startsWith(s)) };
 }

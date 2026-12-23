@@ -35,14 +35,25 @@ const PARTS = readdirSync(out).filter((f) => /^os26-(app|core|part-[\w-]+)\.js$/
     });
     writeFileSync(join(out, f), code);
   }
+  {
+    // what boot.js fetches before it runs a part (FILES there): the part, and everything it imports at its top
+    const tops = (f) => [...text[f].matchAll(/(?:from|import)\s*["'`]\.\/(os26-[\w-]+\.js)["'`]/g)].map((m) => m[1]);
+    const all = (f, seen = new Set()) => { if (!seen.has(f)) { seen.add(f); tops(f).forEach((x) => all(x, seen)); } return [...seen]; };
+    const asked = [...text["os26-app.js"].matchAll(/import\(["'`]\.\/(os26-[\w-]+\.js)["'`]\)/g)].map((m) => m[1]);
+    const lists = JSON.stringify(Object.fromEntries([...new Set(asked)].map((f) => [f, all(f).map((x) => `${x}?v=${mark}`)])));
+    const app = readFileSync(join(out, "os26-app.js"), "utf8"), cut = app.split(/["'`]@@27@@["'`]/);
+    if (cut.length !== 2 || !asked.length) throw new Error("theme build: src/shopify/boot.js has no single place for its parts' files (FILES).");
+    writeFileSync(join(out, "os26-app.js"), cut.join(JSON.stringify(lists)));
+  }
   const at = (f) => `{{ '${f}' | asset_url | split: '?' | first }}?v=${mark}`;
   writeFileSync("shopify-theme/snippets/os26-script.liquid", `{% doc %}
   Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
   The page script (src/shopify/boot.js) and, ahead of it, the part every page needs. "High", because the page answers to taps
   only once they are there: the store's apps ask for some twenty files of their own at the same time.
 {% enddoc %}
-<link rel="modulepreload" href="${at("os26-core.js")}" fetchpriority="high">
-<script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high"></script>
+{%- comment -%} "preload", not "modulepreload": some browsers remember a module that failed there and never run it again (src/shopify/boot.js) {%- endcomment -%}
+<link rel="preload" as="script" crossorigin href="${at("os26-core.js")}" fetchpriority="high">
+<script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high" onerror="(function again(src,n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src=src+'&again='+n;s.onerror=function(){if(n<6)again(src,n+1)};document.head.appendChild(s)},n*1500)})(this.src,1)"></script>
 `);
 }
 
@@ -136,13 +147,15 @@ const raw = (html) => (/\{\{|\{%/.test(html) ? `{% raw %}${html}{% endraw %}` : 
 /* React writes a <link rel="preload"> for every picture that is not marked "lazy". In a drawing the picture itself stands a few
    lines below, so the link only pushes it in front of what the visitor sees first. */
 const liquid = (html) => html.replace(/<link rel="preload" as="image"[^>]*>/g, "")
-  .split(/(@@ASSET:[^@]+@@\??|<p class="ih-card-price" data-os26-price="[^"]+" data-os26-kind="[^"]+"><\/p>)/)
+  .split(/(@@ASSET:[^@]+@@\??|<p class="ih-card-price" data-os26-price="[^"]+" data-os26-kind="[^"]+"><\/p>|<span data-os26-add="[^"]+" class="[^"]*" title="[^"]*"><\/span>)/)
   .map((part) => {
     // asset_url already carries "?v=…", so a size added after it ("?width=700") continues with "&"
     const asset = /^@@ASSET:([^@]+)@@(\?)?$/.exec(part);
     if (asset) return `{{ '${asset[1]}' | asset_url }}${asset[2] ? "&amp;" : ""}`;
     const price = /data-os26-price="([^"]+)" data-os26-kind="([^"]+)"/.exec(part);
     if (price && part.startsWith("<p ")) return `{% render 'os26-card-price', p: all_products['${price[1]}'], machine: ${price[2] === "machine"} %}`;
+    const add = /^<span data-os26-add="([^"]+)" class="([^"]*)" title="([^"]*)">/.exec(part);
+    if (add) return `{% render 'os26-add', p: all_products['${add[1]}'], box: '${add[2]}', look: '${add[3]}' %}`;
     return raw(part);
   }).join("");
 const NOTE = "{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme) from the redesign's own components. Do not edit by hand:\n  change the component in the onelaser-store repository and run the build again.\n{% enddoc %}\n";
@@ -182,30 +195,39 @@ const listPics = {};
     const a = html.indexOf(GRID), b = html.lastIndexOf("</article>");
     if (a < 0 || b < a) throw new Error(`theme build: the listing page "${what}" has no ${GRID} with cards in it (src/pages/Collection.jsx).`);
     let top = html.slice(0, a + GRID.length);
+    if (/class="il-n"/.test(top)) throw new Error(`theme build: the listing page "${what}" is drawn with a number of products beside a filter; only the store knows it (PRERENDER in src/pages/Collection.jsx).`);
     const parts = top.split(lists.title);
     const count = parts.at(-1).split(/<p>\d+ (?=items found)/);
     if (parts.length !== 3 || count.length !== 2) throw new Error(`theme build: the listing page "${what}" no longer shows its title twice and "… items found" once before the list.`);
-    top = `${liquid(parts[0])}{{ list_title | escape }}${liquid(parts[1])}{{ list_title | escape }}${liquid(count[0])}<p>{{ collection.products_count }} ${liquid(count[1])}`;
+    top = `${liquid(parts[0])}{{ list_title | escape }}${liquid(parts[1])}{{ list_title | escape }}${liquid(count[0])}<p>{{ shown }} ${liquid(count[1])}`;
     return { top, end: html.slice(b + "</article>".length) };
   };
   const all = Object.entries(lists.keys).map(([h, html]) => [h, split(html, h)]);
-  const other = [split(lists.machine, "other machines"), split(lists.accessory, "other accessories")];
+  const other = [split(lists.machine, "other machines"), split(lists.accessory, "other accessories"), split(lists.material, "other materials")];
   const end = other[1].end;
   if ([...all.map(([, x]) => x), ...other].some((x) => x.end !== end)) throw new Error("theme build: something stands under the list of one listing page only; os26-collection.liquid prints one end for all.");
   if (end !== "</div></div></div></section>") throw new Error(`theme build: the listing page's end changed to ${end}; change it in sections/os26-collection.liquid too.`);
   const half = Math.ceil(all.length / 2);
-  const params = "{%- comment -%} list_title: the collection's own title {%- endcomment -%}\n";
+  const params = "{%- comment -%} list_title: the collection's own title; shown: how many products the page lists; kind: what they are (os26-list-kind) {%- endcomment -%}\n";
   const cases = (some) => `{%- case collection.handle -%}\n${some.map(([h, x]) => `{%- when '${h}' -%}${x.top}`).join("\n")}\n`;
   snip("os26-pre-list-1", `${params}${cases(all.slice(0, half))}{%- endcase -%}\n`);
   snip("os26-pre-list-2", `${params}${cases(all.slice(half))}{%- endcase -%}\n`);
-  snip("os26-pre-list-other", `${params}{%- if collection.products.first.type == 'Laser' -%}${other[0].top}{%- else -%}${other[1].top}{%- endif -%}\n`);
+  snip("os26-pre-list-other", `${params}{%- if kind == 'machine' -%}${other[0].top}{%- elsif kind == 'material' -%}${other[2].top}{%- else -%}${other[1].top}{%- endif -%}\n`);
   snip("os26-pre-list", `{%- assign os26_drawn = ',${all.map(([h]) => h).join(",")},' -%}{%- assign os26_this = ',' | append: collection.handle | append: ',' -%}
-{%- if os26_drawn contains os26_this -%}{% render 'os26-pre-list-1', list_title: collection.title, collection: collection %}{% render 'os26-pre-list-2', list_title: collection.title, collection: collection %}{%- else -%}{% render 'os26-pre-list-other', list_title: collection.title, collection: collection %}{%- endif -%}\n`);
+{%- if os26_drawn contains os26_this -%}{% render 'os26-pre-list-1', list_title: collection.title, collection: collection, shown: shown, kind: kind %}{% render 'os26-pre-list-2', list_title: collection.title, collection: collection, shown: shown, kind: kind %}{%- else -%}{% render 'os26-pre-list-other', list_title: collection.title, collection: collection, shown: shown, kind: kind %}{%- endif -%}\n`);
+  /* What a collection holds, from its first product: the redesign's own list, then the store's product type, then the section's setting. The
+     page script gets the same word (window.__OS26__.collection.kind), so both draw the same categories and filters. */
+  snip("os26-list-kind", `{%- comment -%} p: the first product listed; other: the kind of one the redesign does not know. Prints machine, accessory or material {%- endcomment -%}
+{%- assign os26_h = ',' | append: p.handle | append: ',' -%}
+{%- if p.handle == blank or p.type == 'Laser' or ',${lists.kinds.machine.join(",")},' contains os26_h -%}machine
+{%- elsif ',${lists.kinds.material.join(",")},' contains os26_h -%}material
+{%- elsif ',${lists.kinds.accessory.join(",")},' contains os26_h -%}accessory
+{%- else -%}{{ other }}{%- endif -%}\n`);
   for (const [h, html] of Object.entries(lists.keys)) listPics[h] = /<img class="ls-pic" src="@@ASSET:([^@]+)@@"/.exec(html)?.[1];
   const PRICE = '<span class="il-price" data-os26-listprice=""></span>';
   const cards = Object.entries(lists.cards).map(([h, html]) => {
     if (html.split(PRICE).length !== 2) throw new Error(`theme build: the card of ${h} has no place for its price (Card in src/pages/Collection.jsx).`);
-    return `{%- when '${h}' -%}${liquid(html).split(PRICE).join("{% render 'os26-list-price', p: p %}")}`;
+    return `{%- when '${h}' -%}${liquid(html).split(PRICE).join("{% render 'os26-list-price', p: p %}").replace(`all_products['${h}']`, "p")}`;
   });
   const third = Math.ceil(cards.length / 2);
   const card = (some) => `{%- case p.handle -%}\n${some.join("\n")}\n{%- endcase -%}\n`;
@@ -213,7 +235,8 @@ const listPics = {};
   snip("os26-pre-card-2", card(cards.slice(third)));
   snip("os26-list-price", `{%- comment -%} price and compare-at price of the same option: the cheapest one in stock, as the page script shows them {%- endcomment -%}
 {%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}
-<span class="il-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span>\n`);
+<span class="il-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+{%- if p.available == false -%}{%- capture os26_soon -%}{%- render 'os26-soon', p: p -%}{%- endcapture -%}<i class="ih-card-break" aria-hidden="true"></i><em class="out">{% if os26_soon contains 'soon' %}Coming soon{% else %}Out of stock{% endif %}</em>{%- elsif v.compare_at_price > v.price -%}<i class="ih-card-break" aria-hidden="true"></i><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{%- endif -%}</span>\n`);
 }
 /* The biggest picture of the first view, asked for in <head>: the page itself, with the apps' code in front, takes a second to get
    to it on a slow line. The home page's comes from its own drawing; a machine's is the first of its gallery, with the
@@ -268,6 +291,12 @@ writeFileSync("shopify-theme/snippets/os26-card-price.liquid", `{% doc %}
   {%- if machine -%}<p class="ih-card-monthly">or <b>{{ v.price | times: ${m.factor} | round | money }}</b>/mo for ${m.months} months (est. ${m.apr}% APR)</p>{%- endif -%}
 {%- endif -%}
 `);
+/* The first button of a card before the page script is there: today's stock, and a link that already leads somewhere. */
+snip("os26-add", `{%- comment -%} p: product; box and look: the classes of the button's place and of the button (AddButton in src/components/ui.jsx) {%- endcomment -%}
+{%- capture os26_soon -%}{%- render 'os26-soon', p: p -%}{%- endcapture -%}{%- assign os26_h = ',' | append: p.handle | append: ',' -%}
+<span class="{{ box }}">{%- if os26_soon contains 'soon' -%}<button type="button" class="{{ look }} soon" disabled>Coming soon</button>
+{%- elsif p.available -%}<a class="{{ look }}" href="{{ p.url }}">{%- if ',${during.add.booked.join(",")},' contains os26_h -%}${during.add.book}{%- else -%}${during.add.cart}{%- endif -%}</a>
+{%- else -%}<button type="button" class="{{ look }}" disabled>Sold Out</button>{%- endif -%}</span>\n`);
 /* Machines not for sale yet (COMING_SOON in src/data/site.js), for the theme's own product page. */
 writeFileSync("shopify-theme/snippets/os26-soon.liquid", `{% doc %}
   Written by scripts/shopify-theme.mjs (npm run theme) from COMING_SOON in src/data/site.js. Do not edit by hand.

@@ -10,10 +10,11 @@ import "../styles.css";
 import "./shop.css";
 import "./blog.css";
 import "./refurb.css";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Footer, Header } from "../components/Chrome.jsx";
+import { Icon } from "../components/ui.jsx";
 import { liftOverAppBars } from "./dock.js";
 import { homeReviews, reviewSeries } from "../data/site.js";
 import { hoverPlay } from "../hoverPlay.js";
@@ -31,38 +32,48 @@ import { keepHeadWords } from "./headwords.js";
 import { whenStyled } from "./styled.js";
 import { langReady, t, useLang } from "../i18n.js";
 
-/* A part of the page whose code comes after the page works (src/shopify/boot.js): nothing until then. */
-function Later({ code, draw }) {
+/* A part of the page whose code comes after the page works (src/shopify/boot.js): nothing until then. When it cannot be had, it is
+   tried again now and then. shown: called once it stands on the page. */
+function Later({ code, draw, shown }) {
   const [part, setPart] = useState(null);
   useEffect(() => {
-    let here = true;
-    code().then((m) => { if (here) setPart(m); }).catch(() => {});
-    return () => { here = false; };
+    let here = true, timer = 0;
+    const get = () => code().then((m) => { if (here) setPart(m); }).catch(() => { if (here) timer = setTimeout(get, 20000); });
+    get();
+    return () => { here = false; clearTimeout(timer); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { if (part) shown?.(); }, [part]); // eslint-disable-line react-hooks/exhaustive-deps
   return part ? draw(part) : null;
 }
 /* When nothing else is going on: after the page works, before anyone is likely to ask. */
 const quiet = (code) => () => new Promise((go) => { if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200); }).then(code);
 
 /* Popups over the page (src/shopify/Popup.jsx). Their code is fetched once the page is quiet. Somebody who asks for one earlier gets
-   a sign that it is coming, then the popup. */
+   a sign that it is coming, then the popup. The sign can be sent away (a tap anywhere, Esc) and goes by itself after 15 s: it lies
+   over the whole page. A popup sent away does not open when its code arrives after all. */
+const POPUP_WAIT = 15000;
 function Popups({ code }) {
   const [Body, setBody] = useState(null);
   const [asked, setAsked] = useState(null);
+  const waiting = useRef(0);
+  const drop = () => { clearTimeout(waiting.current); waiting.current = 0; setAsked(null); };
   useEffect(() => {
-    if (Body) return undefined;
+    if (Body) { clearTimeout(waiting.current); return undefined; }
     let here = true;
     const take = (m) => { if (here) setBody(() => m.default); };
-    const ask = (detail) => { setAsked(detail); code().then(take).catch(() => { if (here) { setAsked(null); toast(t("That did not load. Check your connection and try again.")); } }); };
+    const sorry = () => { if (!here || !waiting.current) return; drop(); toast(t("That did not load. Check your connection and try again.")); };
+    const ask = (detail) => { clearTimeout(waiting.current); waiting.current = setTimeout(sorry, POPUP_WAIT); setAsked(detail); code().then(take).catch(sorry); };
     const onPopup = (e) => ask(e.detail);
     const onFinder = () => ask({ kind: "finder" });
     window.addEventListener("onelaser:popup", onPopup);
     window.addEventListener("onelaser:finder-open", onFinder);
+    const onKey = (e) => { if (e.key === "Escape") drop(); };
+    window.addEventListener("keydown", onKey);
     quiet(code)().then(take).catch(() => {});
-    return () => { here = false; window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); };
+    return () => { here = false; window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); window.removeEventListener("keydown", onKey); };
   }, [Body]); // eslint-disable-line react-hooks/exhaustive-deps
   if (Body) return <Body first={asked} />;
-  return asked ? <div className="os26-coming" role="status" aria-label={t("Loading…")}><i /></div> : null;
+  return asked ? <div className="os26-coming" role="status" aria-label={t("Loading…")} onClick={drop}><i /><button type="button" aria-label={t("Close")} onClick={drop}><Icon name="close" size={20} /></button></div> : null;
 }
 
 /* Links between the new pages keep "?view=os26" during a theme preview, and only then (src/shopify/view.js). */
@@ -172,8 +183,9 @@ async function start(parts, key) {
     if (at) {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
-      if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) document.documentElement.classList.add("os26-revs-on");
-      mount("os26-revs", () => <Later code={quiet(parts.reviews)} draw={({ default: PdpReviews }) => <PdpReviews name={title} series={reviewSeries(handle)} />} />);
+      // the review app's own list goes, and the stars lead here (pdp.js), only once ours stands: without a signal the page keeps the list
+      const ours = () => { if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) { document.documentElement.classList.add("os26-revs-on"); window.dispatchEvent(new Event("onelaser:reviews-on")); } };
+      mount("os26-revs", () => <Later code={quiet(parts.reviews)} shown={ours} draw={({ default: PdpReviews }) => <PdpReviews name={title} series={reviewSeries(handle)} />} />);
     }
   }
   document.documentElement.classList.add("os26-on");

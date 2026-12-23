@@ -6,11 +6,47 @@
    Only this file knows the parts; entry.jsx gets them handed over. Nothing may import this file: the store adds a version to its
    address, so a second address of it would start the page twice (scripts/shopify-theme.mjs checks that). */
 
-/* A part is fetched once. When it fails (a weak signal), it is asked for twice more before giving up; the next request starts afresh. */
-export const part = (get, wait = (ms) => new Promise((r) => setTimeout(r, ms))) => {
+const rest = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* Which files each part needs, itself included: { "os26-part-popup.js": ["os26-part-popup.js", "os26-core.js", …] }. The theme build
+   writes it here (scripts/shopify-theme.mjs). */
+const FILES = "@@27@@";
+const filesOf = (get) => { // the part's own file, as the build wrote it into its import()
+  const own = /os26-[\w-]+\.js/.exec(String(get))?.[0];
+  return (own && FILES[0] !== "@" && JSON.parse(FILES)[own]) || [];
+};
+
+/* One file into the browser's store. A line that hangs is given up after a while and asked again. */
+export const store = async (file, base = import.meta.url, ask = fetch) => {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try {
+    const r = await ask(new URL(`./${file}`, base), { signal: stop.signal });
+    if (!r.ok) throw new Error(`${file}: ${r.status}`);
+    await r.arrayBuffer(); // to its end, or it is not kept
+  } finally { clearTimeout(timer); }
+};
+
+/* Several parts need the same files (all of them the core): each is fetched once. */
+const got = new Map();
+const kept = (file) => {
+  if (!got.has(file)) got.set(file, store(file).catch((e) => { got.delete(file); throw e; }));
+  return got.get(file);
+};
+
+/* A part is fetched once; when that fails (a weak signal), twice more before giving up, or for as long as it takes (keepOn: what the page
+   cannot work without). The next request starts afresh. Its files are fetched first and only then run: some browsers remember a
+   failed import() for the whole visit, so asking for the same part again never worked, even with the signal back (gpt-review 12-23). */
+export const part = (get, { wait = rest, keepOn = false, files = filesOf(get), load = kept } = {}) => {
   let on = null;
+  const once = () => Promise.all(files.map(load)).then(get);
+  const run = async () => {
+    for (let n = 1; ; n += 1) {
+      try { return await once(); } catch (e) { if (n >= 3 && !keepOn) throw e; }
+      await wait(n === 1 ? 800 : n === 2 ? 2500 : 8000);
+    }
+  };
   return () => {
-    on ||= get().catch(() => wait(800).then(get)).catch(() => wait(2500).then(get)).catch((e) => { on = null; throw e; });
+    on ||= run().catch((e) => { on = null; throw e; });
     return on;
   };
 };
@@ -50,5 +86,5 @@ if (typeof window !== "undefined" && typeof document !== "undefined" && document
     reviews: part(() => import("../components/PdpReviews.jsx")),
   };
   parts.page?.().catch(() => {}); // now, side by side with the core
-  part(() => import("./entry.jsx"))().then((m) => m.run(parts, key));
+  part(() => import("./entry.jsx"), { keepOn: true })().then((m) => m.run(parts, key));
 }

@@ -46,7 +46,7 @@ function HeroButtons({ s, tab }) {
     moving, and when it ends. Phones get the smaller copy (`small`). The page drawn ahead of time names no clip at all
     (it cannot tell a phone from a desktop): the slide's picture shows until the page starts and picks the right one. */
 /* `soon`: this is the next slide, so its clip starts loading now and plays at once when its turn comes. */
-function HeroVideo({ src, small, poster, posterSmall, posterMid, active, soon, run, onLength, onMoving, onEnd }) {
+function HeroVideo({ src, small, still, poster, posterSmall, posterMid, active, soon, run, onLength, onMoving, onEnd }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   const phone = small && typeof window !== "undefined" && window.matchMedia?.("(max-width: 860px)").matches;
@@ -62,7 +62,7 @@ function HeroVideo({ src, small, poster, posterSmall, posterMid, active, soon, r
   if (NO_MOTION) return null;
   const mine = (f) => (e) => { if (active) f(e); };
   return (
-    <video ref={ref} className={ready ? "ready" : ""} src={typeof window !== "undefined" && (active || soon || ready) ? (phone ? small : src) : undefined} poster={typeof window === "undefined" ? undefined : mid && posterMid ? posterMid : phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
+    <video ref={ref} className={ready ? "ready" : ""} src={typeof window !== "undefined" && (active || soon || ready) ? (phone ? small : src) : undefined} poster={typeof window === "undefined" || !still ? undefined /* fetched with its slide's picture, not before */ : mid && posterMid ? posterMid : phone && posterSmall ? posterSmall : poster} muted playsInline preload={active || soon ? "auto" : "none"} aria-hidden="true"
       onLoadedMetadata={mine((e) => onLength(Math.round(e.currentTarget.duration * 1000)))}
       onPlaying={(e) => { setReady(true); mine(() => onMoving(true))(e); }}
       onWaiting={mine(() => onMoving(false))} onPause={mine(() => onMoving(false))} onEnded={mine(onEnd)} />
@@ -127,7 +127,7 @@ function Hero() {
                   <img src={pic(s.image)} alt="" className={BAND.test(s.image) ? "ih-band" : undefined} fetchPriority={n === 0 ? "high" : undefined} />
                 </picture>
               ) : <img src={pic(s.image)} alt="" fetchPriority={n === 0 ? "high" : undefined} />) : null}
-              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} posterMid={s.imageTablet && pic(s.imageTablet)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
+              {s.video && <HeroVideo src={pic(s.video)} small={s.videoPhone || s.videoSmall} still={n === 0 || n === i || rest} poster={pic(s.image)} posterSmall={s.imagePhone && pic(s.imagePhone)} posterMid={s.imageTablet && pic(s.imageTablet)} active={n === i} soon={seen && n === (i + 1) % heroSlides.length} run={seen}
                 onLength={(l) => setClip((c) => ({ ...c, i: n, len: l }))} onMoving={(m) => setClip((c) => ({ ...c, i: n, len: c.i === n ? c.len : 0, moving: m }))} onEnd={next} />}
               <div className="ih-slide-copy">
                 <p className="ih-top">{t(s.eyebrow)}</p>

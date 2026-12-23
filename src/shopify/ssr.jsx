@@ -24,6 +24,8 @@ import { addOns, collections, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, 
 import { COLLECTION_URL, hasOwnCollection, ownPath, SHOP_COPY, shopUrl } from "./shop.js";
 import { LIST_PICS } from "../data/listPages.js";
 import { SHIP_DAYS } from "../data/shipping.js";
+import { isBooked } from "../data/supplies.js";
+import { Icon } from "../components/ui.jsx";
 
 /* Where the Support menu leads inside the store (for the build's "nothing of the live menu is missing" check). */
 const support = nav.find((n) => n.groups);
@@ -32,6 +34,7 @@ const menuLinks = [...support.groups.flatMap((g) => g.tiles.map((x) => x.to)), .
 /* The listing pages (sections/os26-collection.liquid): one drawing for each category of the redesign, and one for machines and one for
    accessories that the store files under another name. The cards are drawn one by one; which of them a page shows, and in what
    order, is the store's to say. */
+const words = (icon, text) => renderToStaticMarkup(<><Icon name={icon} size={16} />{text}</>);
 const listing = (key, handle = key) => renderToStaticMarkup(<Collection handle={handle} shop={{ title: LIST_TITLE, handles: products.filter(collections[key].filter).map((p) => p.handle) }} />);
 export const LIST_TITLE = "@@26@@";
 
@@ -41,8 +44,12 @@ export const draw = () => ({
     keys: Object.fromEntries(Object.keys(LIST_PICS).filter((k) => hasOwnCollection(k) && k !== "clearance" && /^\/collections\//.test(COLLECTION_URL[k])).map((k) => [COLLECTION_URL[k].replace("/collections/", ""), listing(k)])),
     machine: listing("machines", "os26-other"),
     accessory: listing("accessories", "os26-other"),
+    material: listing("materials", "os26-other"),
+    kinds: Object.fromEntries(["machine", "accessory", "material"].map((k) => [k, products.filter((p) => p.kind === k).map((p) => p.handle)])),
     cards: Object.fromEntries(products.map((p) => [p.handle, renderToStaticMarkup(<Card product={p} />)])),
   },
+  // "Add to cart" on a card before the page script is there (AddButton in src/components/ui.jsx)
+  add: { cart: words("cart", "Add to cart"), book: words("calendar", "Schedule Your Time"), booked: products.filter((p) => isBooked(p.handle)).map((p) => p.handle) },
   saleOn,
   menuLinks,
   endsAt: promo.endsAt,

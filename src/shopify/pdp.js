@@ -1400,6 +1400,7 @@
   // an old link to the reviews ("#judgeme_product_reviews") leads to the block that shows them now
   const toReviews = () => { if (location.hash === "#judgeme_product_reviews" && document.documentElement.classList.contains("os26-revs-on")) document.getElementById("os26-revs")?.scrollIntoView({ block: "start" }); };
   window.addEventListener("hashchange", toReviews);
+  window.addEventListener("onelaser:reviews-on", toReviews); // that block has just taken the old list's place (src/shopify/entry.jsx)
   afterLoad(toReviews);
 
   // a link to a card's part ("#Speed & Motion") opens it on arrival: last, once everything a popup uses is there

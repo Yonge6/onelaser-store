@@ -11,5 +11,5 @@
 {%- if name == 'os26-style' and request.page_type == 'index' -%}{%- assign os26_first = 'os26-style-home-first.css' -%}{%- endif -%}
 {%- assign os26_full = name | append: '.css' -%}
 {{ os26_first | asset_url | stylesheet_tag }}
-<link rel="stylesheet" href="{{ os26_full | asset_url }}" media="print" fetchpriority="high" data-os26-full onload="this.onload=null;this.media='all'">
+<link rel="stylesheet" href="{{ os26_full | asset_url }}" media="print" fetchpriority="high" data-os26-full onload="this.onload=null;this.media='all'" onerror="this.dataset.os26Failed=1">
 <noscript>{{ os26_full | asset_url | stylesheet_tag }}</noscript>

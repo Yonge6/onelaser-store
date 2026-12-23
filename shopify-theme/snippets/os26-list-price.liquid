@@ -4,4 +4,5 @@
 {% enddoc %}
 {%- comment -%} price and compare-at price of the same option: the cheapest one in stock, as the page script shows them {%- endcomment -%}
 {%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}
-<span class="il-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}</span>
+<span class="il-price">{% if p.price_varies %}<span>From</span>{% endif %}<b>{{ v.price | money_without_trailing_zeros }}</b>{% if v.compare_at_price > v.price %}<s>{{ v.compare_at_price | money_without_trailing_zeros }}</s>{% endif %}
+{%- if p.available == false -%}{%- capture os26_soon -%}{%- render 'os26-soon', p: p -%}{%- endcapture -%}<i class="ih-card-break" aria-hidden="true"></i><em class="out">{% if os26_soon contains 'soon' %}Coming soon{% else %}Out of stock{% endif %}</em>{%- elsif v.compare_at_price > v.price -%}<i class="ih-card-break" aria-hidden="true"></i><em>Save {{ v.compare_at_price | minus: v.price | money_without_trailing_zeros }}</em>{%- endif -%}</span>

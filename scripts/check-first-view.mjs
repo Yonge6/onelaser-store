@@ -4,7 +4,7 @@
    - the cut keeps every rule that can apply to what is printed, and only leaves rules out (scripts/first-css.mjs);
    - the page script starts once, after the full stylesheet, also when that one fails (src/shopify/styled.js);
    - pictures further down do not load in front of the first one. */
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -25,21 +25,23 @@ for (const dir of ["layout", "snippets", "sections"]) for (const f of readdirSyn
   if (/os26-(style|chrome)\.css'\s*\|\s*asset_url/.test(read(`${dir}/${f}`))) bad.push(`${dir}/${f} loads a full stylesheet of ours itself, so the page stays white until it is there. Use {% render 'os26-css', name: 'os26-style' %} (or 'os26-chrome').`);
 }
 const way = read("snippets/os26-css.liquid").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "");
-need(/media="print" fetchpriority="high" data-os26-full onload="this\.onload=null;this\.media='all'"/.test(way), "snippets/os26-css.liquid: the full stylesheet must come as media=\"print\" and switch to \"all\" when it is there, with data-os26-full for src/shopify/styled.js.");
+need(/media="print" fetchpriority="high" data-os26-full onload="this\.onload=null;this\.media='all'" onerror="this\.dataset\.os26Failed=1"/.test(way), "snippets/os26-css.liquid: the full stylesheet must come as media=\"print\" and switch to \"all\" when it is there, with data-os26-full for src/shopify/styled.js, and note its own failure (onerror) for a script that arrives later.");
 need(way.indexOf("os26_first | asset_url") >= 0 && way.indexOf("os26_first | asset_url") < way.indexOf("os26_full | asset_url"), "snippets/os26-css.liquid: the first part must stand before the full stylesheet, or its rules win over later ones.");
 need(/<noscript>[^<]*os26_full/.test(way), "snippets/os26-css.liquid: without scripts the full stylesheet needs its <noscript> copy.");
 
 /* ---- the cut ---- */
 {
   const dir = mkdtempSync(join(tmpdir(), "first-"));
-  writeFileSync(join(dir, "a.liquid"), '<div class="card ob-{{ kind }}"><b class="on">x</b></div>');
-  const css = ":root{--a:1}*{margin:0}.card{color:red}.card.gone{color:blue}.card:not(.gone){top:1px}.gone,.card .on{left:1px}.ob-wide{right:1px}.later:has(.card){top:2px}"
+  writeFileSync(join(dir, "a.liquid"), '<div class="card ob-{{ kind }} tt_{{ page }}"><b class="on">x</b></div>');
+  const css = ":root{--a:1}*{margin:0}.card{color:red}.card.gone{color:blue}.card:not(.gone){top:1px}.gone,.card .on{left:1px}.ob-wide{right:1px}.tt_os26-stories .on{left:2px}.later:has(.card){top:2px}"
     + ".card:is(.gone:nth-child(2),.on){top:3px}@media (max-width:9px){.gone{top:4px}}@media (max-width:8px){.on{top:5px}}@keyframes a{to{top:1px}}@keyframes b{to{top:1px}}.on{animation:a 1s}.w\\:x{top:6px}[data-x=\".gone\"]{top:7px}";
   const got = firstCss(css, wordsOf([join(dir, "a.liquid")]));
-  for (const keep of [":root{--a:1}", "*{margin:0}", ".card{color:red}", ".card:not(.gone){top:1px}", ".card .on{left:1px}", ".ob-wide{right:1px}", ".card:is(.gone:nth-child(2),.on){top:3px}", "@media (max-width:8px){.on{top:5px}}", "@keyframes a", '[data-x=".gone"]{top:7px}'])
+  rmSync(join(dir, "a.liquid")); // what was put there; the empty folder is the system's to clear
+  for (const keep of [":root{--a:1}", "*{margin:0}", ".card{color:red}", ".card:not(.gone){top:1px}", ".card .on{left:1px}", ".ob-wide{right:1px}", ".tt_os26-stories .on{left:2px}", ".card:is(.gone:nth-child(2),.on){top:3px}", "@media (max-width:8px){.on{top:5px}}", "@keyframes a", '[data-x=".gone"]{top:7px}'])
     need(got.includes(keep), `scripts/first-css.mjs drops "${keep}", which can apply to the page: it would jump when the full stylesheet arrives.`);
   for (const drop of [".card.gone{", ".gone,", ".later", "max-width:9px", "@keyframes b", "w\\:x"]) need(!got.includes(drop), `scripts/first-css.mjs keeps "${drop}", which nothing on the page can use.`);
 }
+need(read("assets/os26-style-first.css").includes(".tt_os26-stories"), "assets/os26-style-first.css has no rules for the form on the testimonials page (body class tt_{{ template.suffix }}): it would jump when the full stylesheet arrives.");
 /* the real cuts: the same rules in the same order as in the full stylesheet, nothing of their own */
 const flat = (css) => { const out = []; postcss.parse(css).walkRules((r) => { const at = r.parent.type === "atrule" ? r.parent.params : ""; for (const s of r.selectors) out.push(`${at}|${s}|${r.nodes.map(String).join(";")}`); }); return out; };
 for (const [cut, full] of [["os26-style-home-first.css", "os26-style.css"], ["os26-style-first.css", "os26-style.css"], ["os26-chrome-first.css", "os26-chrome.css"]]) {
@@ -49,10 +51,10 @@ for (const [cut, full] of [["os26-style-home-first.css", "os26-style.css"], ["os
 }
 
 /* ---- the start of the page script ---- */
-const fake = (media) => {
+const fake = (media, failed) => {
   const on = {}; const made = [];
   const el = () => { const h = {}; return { href: "s.css?v=1", media: "print", addEventListener: (t, f) => { h[t] = f; }, fire: (t) => h[t]?.(), after: (x) => made.push(x) }; };
-  const link = { ...el(), media };
+  const link = { ...el(), media, dataset: failed ? { os26Failed: "1" } : {} };
   const timers = []; let runs = 0;
   whenStyled(() => { runs += 1; }, { querySelector: () => (media ? link : null), createElement: el }, (f) => timers.push(f));
   return { link, made, timers, runs: () => runs, on };
@@ -63,6 +65,7 @@ const fake = (media) => {
   a.link.fire("load"); a.timers.forEach((f) => f()); need(a.runs() === 1, "src/shopify/styled.js must start the page script exactly once.");
   const b = fake("print"); b.link.fire("error"); need(b.runs() === 0 && b.made.length === 1 && b.made[0].href === "s.css?v=1&again=1", "src/shopify/styled.js: a stylesheet that failed is asked for once more.");
   b.made[0]?.fire("error"); need(b.runs() === 1, "src/shopify/styled.js: when the second try fails too, the page script must still start (menu and cart work without looks).");
+  const e = fake("print", true); need(e.made.length === 1 && e.runs() === 0, "src/shopify/styled.js: a stylesheet that failed before the page script was there must be asked for again at once; its error event is over.");
   const c = fake("print"); c.timers.forEach((f) => f()); need(c.runs() === 1, "src/shopify/styled.js: a stylesheet that never answers must not keep the page script waiting for ever.");
   need(/whenStyled\(\(\) => \{[^\n]*\n\s*start\(parts, key\)/.test(readFileSync("src/shopify/entry.jsx", "utf8")), "src/shopify/entry.jsx: start() must run inside whenStyled(…).");
 }
@@ -80,12 +83,25 @@ const fake = (media) => {
   for (const [, key] of laid.matchAll(/assign os26_page = '([\w-]+)'/g)) need(PAGES[key], `src/shopify/boot.js has no code for the page "${key}" (snippets/os26-data.liquid): it would stay as it was drawn, without working buttons.`);
   need(pageKey({ page: "home" }, true) === "home" && pageKey({ page: "home" }, null) === "" && pageKey({ collection: {} }, true) === "collection" && pageKey({ product: {} }, true) === "product" && pageKey({ page: "x" }, true) === "", "src/shopify/boot.js: pageKey takes the wrong part for a page.");
   let asked = 0; const waits = [];
-  const get = part(async () => { asked += 1; if (asked < 3) throw new Error("no signal"); return "code"; }, async (ms) => { waits.push(ms); });
+  const wait = async (ms) => { waits.push(ms); };
+  const get = part(async () => { asked += 1; if (asked < 3) throw new Error("no signal"); return "code"; }, { wait });
   const [one, two] = await Promise.all([get(), get()]);
   need(one === "code" && two === "code" && asked === 3 && waits.length === 2, "src/shopify/boot.js: a part that fails is asked for again, up to twice, and once for everybody who waits.");
-  let tries = 0; const never = part(async () => { tries += 1; throw new Error("no signal"); }, async () => {});
+  let tries = 0; const never = part(async () => { tries += 1; throw new Error("no signal"); }, { wait });
   await never().catch(() => {}); await never().catch(() => {});
   need(tries === 6, "src/shopify/boot.js: after giving up, the next request for a part must start afresh.");
+  /* some browsers remember a failed import() for the whole visit: the files come first, and nothing is run before all are there */
+  let ran = 0, calls = 0; const late = part(async () => { ran += 1; return "code"; }, { wait, files: ["a.js", "b.js"], load: async (f) => { calls += 1; if (f === "b.js" && calls < 9) throw new Error("no signal"); } });
+  await late().catch(() => {}); need(ran === 0, "src/shopify/boot.js runs a part whose files did not arrive: a browser that remembers the failure never opens that popup again.");
+  need(await late().catch(() => "") === "code" && ran === 1, "src/shopify/boot.js: once the signal is back the part must open.");
+  let long = 0; need(await part(async () => { long += 1; if (long < 12) throw new Error("no signal"); return "core"; }, { wait, keepOn: true })() === "core", "src/shopify/boot.js: the core is asked for until it is there; the page has no menu and no cart without it.");
+  need(/import\("\.\/entry\.jsx"\), \{ keepOn: true \}/.test(readFileSync("src/shopify/boot.js", "utf8")), "src/shopify/boot.js: entry.jsx (the core) must be fetched with keepOn.");
+  const app = read("assets/os26-app.js"), tag = read("snippets/os26-script.liquid");
+  for (const f of js.filter((x) => app.includes(`import("./${x}`))) need(app.includes(`\\"${f}\\":[\\"${f}?v=`), `assets/os26-app.js does not know which files ${f} needs (FILES in src/shopify/boot.js, written by scripts/shopify-theme.mjs).`);
+  need(!/rel="modulepreload"/.test(tag) && /<script type="module"[^>]*onerror="/.test(tag), "snippets/os26-script.liquid: no modulepreload (a failure there is remembered), and the first script asks for itself again when it fails.");
+  const entry = readFileSync("src/shopify/entry.jsx", "utf8");
+  need(/setTimeout\(sorry, POPUP_WAIT\)/.test(entry) && /"os26-coming"[^\n]*onClick=\{drop\}/.test(entry) && /"Escape"\) drop\(\)/.test(entry), "src/shopify/entry.jsx: the sign that a popup is coming lies over the whole page, so it must end by itself (POPUP_WAIT) and go on a tap or Esc.");
+  need(/shown=\{ours\}/.test(entry) && (entry.match(/classList\.add\("os26-revs-on"\)/g) || []).length === 1, "src/shopify/entry.jsx: the review app's list may be hidden (os26-revs-on) only once our own block stands (Later, shown); otherwise a page without a signal has no reviews at all.");
 }
 
 /* ---- the listing pages are drawn whole before the page script (sections/os26-collection.liquid) ---- */
@@ -99,6 +115,13 @@ const fake = (media) => {
   }
   need(/render 'os26-pre-list'/.test(read("sections/os26-collection.liquid")) && /render 'os26-pre-card-1'/.test(read("sections/os26-collection.liquid")), "sections/os26-collection.liquid must show the drawing made ahead (os26-pre-list, os26-pre-card-1 and -2).");
   for (const f of ["os26-pre-list-1", "os26-pre-list-2", "os26-pre-card-1", "os26-pre-card-2"]) need(!/\$\d/.test(read(`snippets/${f}.liquid`).replace(/<div class="il-group-body">.*?<\/div>/gs, "")), `snippets/${f}.liquid holds a price written down at build time; prices come from the store (snippets/os26-list-price.liquid).`);
+  const list = read("sections/os26-collection.liquid"), lists = drawn + read("snippets/os26-pre-list-other.liquid");
+  need(!/products_count/.test(lists + list) && /shown: os26_shown/.test(list), "the number over a listing must be the number of cards printed (os26_shown), not products_count: refurbished machines are left out of the list.");
+  need(!/class="il-n"/.test(lists), "a filter is drawn with a number of products from build time; only the store knows it.");
+  need(!/<input type="checkbox"(?![^>]*name="os26-)/.test(lists) && !/<select(?![^>]*name="os26-sort")/.test(lists), "a filter or the sorting of a drawn listing has no name: what a visitor picks before the page script is there gets lost (src/shopify/carry.js).");
+  need(/kind == 'material'/.test(read("snippets/os26-pre-list-other.liquid")) && /kind: \{\{ os26_kind \| json \}\}/.test(list), "sections/os26-collection.liquid: the drawing and the page script must get the same kind of products (os26-list-kind), or a new collection of acrylic is drawn as accessories first.");
+  for (const f of readdirSync(join(T, "snippets")).filter((x) => /^os26-pre-/.test(x))) need(!/<span class="addbtn/.test(read(`snippets/${f}`)), `snippets/${f} holds an "Add to cart" drawn from the catalog's stock: it must come from os26-add (AddButton in src/components/ui.jsx, PRERENDER).`);
+  need(/p\.available/.test(read("snippets/os26-add.liquid")) && /href="\{\{ p\.url \}\}"/.test(read("snippets/os26-add.liquid")), "snippets/os26-add.liquid: today's stock, and a link that works before the page script does.");
   need(/<nav class="os26-empty">/.test(readFileSync("theme-patches/main-cart-items.liquid", "utf8")), "theme-patches/main-cart-items.liquid must print the empty cart's links itself (nav.os26-empty): added by the page script, they pushed the page down.");
 }
 

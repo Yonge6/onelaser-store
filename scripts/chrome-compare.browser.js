@@ -41,9 +41,11 @@ async function inject(sha){
   main.insertAdjacentHTML('afterend','<div id="os26-footer">'+doc.getElementById('os26-footer').innerHTML+'</div><div id="os26-layer"></div>');
   const css=(await fetch('https://raw.githubusercontent.com/Yonge6/onelaser-store/'+sha+'/shopify-theme/assets/os26-chrome.css').then(r=>r.text())).replaceAll('url(./','url('+base);
   const st=document.createElement('style'); st.textContent=css; document.head.append(st);
-  (0,eval)(data); window.__OS26__.page=''; delete window.__OS26__.collection; window.__OS26__.view='';
-  await new Promise((res,rej)=>{const s=document.createElement('script'); s.src=app; s.onload=res; s.onerror=rej; document.head.append(s);});
-  await wait(2500);
+  (0,eval)(data); window.__OS26__.page=''; delete window.__OS26__.collection; window.__OS26__.view=''; document.documentElement.classList.remove('os26-on');
+  await new Promise((res,rej)=>{const s=document.createElement('script'); s.type='module'; s.src=app; s.onload=res; s.onerror=rej; document.head.append(s);});
+  for(let i=0;i<100&&!document.documentElement.classList.contains('os26-on');i++) await wait(100); // the page script comes in parts: it says so itself when it has drawn (src/shopify/entry.jsx)
+  if(!document.documentElement.classList.contains('os26-on')) throw Error('the page script did not start');
+  await wait(1500);
 }
 window.__t={snap,diff,states,inject,wait};
 })();

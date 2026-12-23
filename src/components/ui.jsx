@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { t, tf, tx } from "../i18n.js";
 import { img, lockScroll, money, useFocusTrap } from "../lib.js";
 import { useCart } from "../cart.jsx";
-import { SHOP, cur, layer, lowestOption, officialUrl, ownPath, shopUrl } from "../shopify/shop.js";
+import { PRERENDER, SHOP, cur, layer, lowestOption, officialUrl, ownPath, shopUrl } from "../shopify/shop.js";
 import { isBooked } from "../data/supplies.js";
 import { soon } from "../data/site.js";
 
@@ -300,6 +300,9 @@ export function AddButton({ product, option = null, className = "", drop = "up",
       ))}
     </span>
   );
+  /* Drawn ahead of the page script: the theme prints it, with today's stock, as a link to the product's page (snippets/os26-add.liquid,
+     scripts/shopify-theme.mjs). A button that does nothing yet, or offers what is sold out, is worse than none. */
+  if (PRERENDER) return <span data-os26-add={product.handle} className={`addbtn ${drop}`} title={className} />;
   return (
     <span className={`addbtn${open ? " open" : ""}${side || ` ${drop}`}`} ref={box}>
       <button type="button" className={`${className}${added ? " added" : ""}${soon(product.handle) ? " soon" : ""}`} disabled={soon(product.handle) || !product.available || busy || (option && option.available === false)} onClick={click} aria-haspopup={many ? "listbox" : undefined} aria-expanded={many ? open : undefined} aria-live="polite">

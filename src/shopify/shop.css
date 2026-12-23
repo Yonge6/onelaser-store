@@ -223,6 +223,7 @@ html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 /* A popup somebody asked for while its code is still on the way (Popups in entry.jsx) */
 .os26-coming { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: rgba(10, 12, 18, .38); animation: os26-coming-in .2s .15s both; }
 .os26-coming i { width: 40px; height: 40px; border: 3px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; animation: os26-coming-turn .8s linear infinite; }
+.os26-coming button { position: absolute; top: calc(50% + 44px); left: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #262629; cursor: pointer; }
 @keyframes os26-coming-in { from { opacity: 0; } }
 @keyframes os26-coming-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .os26-coming i { animation-duration: 3s; } }

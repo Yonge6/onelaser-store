@@ -3,5 +3,6 @@
   The page script (src/shopify/boot.js) and, ahead of it, the part every page needs. "High", because the page answers to taps
   only once they are there: the store's apps ask for some twenty files of their own at the same time.
 {% enddoc %}
-<link rel="modulepreload" href="{{ 'os26-core.js' | asset_url | split: '?' | first }}?v=58eb195ef380" fetchpriority="high">
-<script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high"></script>
+{%- comment -%} "preload", not "modulepreload": some browsers remember a module that failed there and never run it again (src/shopify/boot.js) {%- endcomment -%}
+<link rel="preload" as="script" crossorigin href="{{ 'os26-core.js' | asset_url | split: '?' | first }}?v=9d9aa606fbd6" fetchpriority="high">
+<script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high" onerror="(function again(src,n){setTimeout(function(){var s=document.createElement('script');s.type='module';s.src=src+'&again='+n;s.onerror=function(){if(n<6)again(src,n+1)};document.head.appendChild(s)},n*1500)})(this.src,1)"></script>
