@@ -81,6 +81,18 @@
 - [x] **翻新机：分类超过 50 台时，后面的不会出现在列表里。**（2026-12-21 复审，用户 12-21 拍板放行，不改） 目前共 23 台，卖掉的会自动离开分类。
   位置：`shopify-theme/sections/os26-refurb.liquid`、`shopify-theme/snippets/os26-data.liquid`。
 
+- [ ] **AI 助手还有 9 种问法会答错**（2026-12-22 第三轮审查拦截，用户同意先推送、上线前修完）。改法不再一句句补：没完全听懂问的是哪样东西时不报数字，给商品卡片和人工联系方式；切割速度、零件参数没有数据就直说没有。每条都写进 `scripts/check-soon.mjs`。
+  1. XRF Gen2 页问 "Can I finance this if I add a rotary?"：说可以分期，没说还不能下单。
+  2. 问 "How much is a 100W RF tube?"：报成玻璃管 C100 的 $799。
+  3. 问 "How much is a C150 for Hydra 16?"：报整机 $12,999 起，配件其实是 $1,199；在 XRF Gen2 页单问 C150 也报整机价。
+  4. 问 "How much is a 38W RF tube and a 150W glass tube?"：只报玻璃管，漏掉 $1,999 的射频管。
+  5. XRF Gen2 没放进商品分类时，在别的机器页问能不能买：说没有资料，没说还不能下单（检查里要补"页面没有它的数据"的情况）。
+  6. 问 "What is its cutting speed?"：答成雕刻速度。
+  7. 问"镜头的寿命是多少？""XRF Gen2 的镜头多重？"：答成激光管寿命、整机重量。
+  8. 问"XRF Gen2 的光斑大小是多少？"：没给出已有的 0.07 mm。
+  9. 问 "Can I get a real person to help me with financing?"：只介绍分期，没给人工联系方式。
+  位置：`src/components/Assistant.jsx`（spelledOut、tubeAsked、partPrice、asksLine、WORDS、PEOPLE）、`shopify-theme/snippets/os26-data.liquid`。
+
 ## 二、需要你或同事决定
 
 - [ ] **XRF 两款机器页的 RF 小字，只留一份（12-14 核对时发现）。** 团队 12-11 在正式店给 XRF 以外的 RF 机器（Hydra 7/9/13/16、VertiGo）加了一段功率小字（`snippets/rf-power-note.liquid`，在功率标签页下面），草稿已同步。XRF Gen1、Gen2 两页草稿里放的是我们的版本（`os26-rf-note`，在购买区，带"看真实功率"链接，用的是团队 12-10 的说法），所以没再打开团队那段，否则一页出现两次。请定一个：两页都用团队那段，还是保留我们这段。
