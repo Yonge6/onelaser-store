@@ -87,5 +87,11 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
     if (!keys.has(key)) bad.push(`${f}: "${plain.slice(0, 80)}" is not in src/locales/pages/${list}: add it to keys.json and to the five languages`);
   }
 }
+/* The cart drawer is the same on every page: its words read the same too ("购物车" here, "你的购物车" there, the user, 12-23) */
+const DRAWER = ["Your cart", "Your cart is empty", "Order special instructions", "Have an account?", "to check out faster.", "Check out", "Continue shopping", "View cart", "Added to your cart"];
+for (const code of LANGS) {
+  const words = (page) => JSON.parse(fs.readFileSync(new URL(`${page}/${code}.json`, root), "utf8")), cart = words("cart");
+  for (const page of dirs) for (const k of DRAWER) { const w = words(page)[k]; if (w && w !== cart[k]) bad.push(`${page}/${code}.json: "${k}" is "${w}" here and "${cart[k]}" in cart/${code}.json: the drawer must read the same on every page`); }
+}
 if (bad.length) { console.error(`page text:\n  - ${bad.slice(0, 30).join("\n  - ")}${bad.length > 30 ? `\n  … ${bad.length - 30} more` : ""}`); process.exit(1); }
 console.log(`page text: ${dirs.length} page(s), ${total} pieces, complete in ${LANGS.length} languages; ${words} lines of the machine pages have theirs`);

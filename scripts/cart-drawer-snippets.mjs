@@ -316,6 +316,7 @@ ${sheets}
   cart-drawer #CartDrawer .cart-item__details .product-option{display:inline;margin:0 4px 0 0;font-size:inherit;line-height:inherit;color:inherit}
   cart-drawer #CartDrawer .cart-item__details .product-option dt{display:none}
   cart-drawer #CartDrawer .cart-item__details .product-option dd{margin:0}
+  cart-drawer #CartDrawer .cart-item__details p.product-option:empty{display:none}
   cart-drawer #CartDrawer .cart-item__totals{grid-area:totals;text-align:right}
   cart-drawer #CartDrawer .cart-item__totals .price{font-size:14.5px;font-weight:700;color:#111;white-space:nowrap}
   cart-drawer #CartDrawer .cart-item__quantity{grid-area:qty;width:auto!important}

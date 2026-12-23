@@ -31,7 +31,9 @@ export function cover(w, h, x = 0.5) {
   const wide = Math.max(film, WIDE), scale = film / wide;
   return { width: wide, height: (wide * 9) / 16 + 2 * EDGE, scale, left: -(film - w) * x, top: -((film * 9) / 16 - h) / 2 - EDGE * scale };
 }
-export const playerUrl = (id, start = 0) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1${start ? `&start=${start}` : ""}`;
+/* No playlist in the address: with one, YouTube lays "previous" and "next" over the film for its first seconds. (Its pause mark in
+   the middle cannot be turned off; it takes the place of our play mark.) So the film is sent back to its start from here (again). */
+export const playerUrl = (id, start = 0) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1${start ? `&start=${start}` : ""}`;
 
 function find(el) {
   for (const k of CARDS) {
@@ -93,14 +95,24 @@ export function hoverPlay() {
     x.box.setAttribute("aria-hidden", "true");
     x.box.append(f);
     const pic = [...x.host.children].find((c) => c.matches("img, picture"));
+    // the corners of the picture it lies on: a lifted card shows square ones otherwise
+    const round = [pic?.matches("picture") ? pic.querySelector("img") : pic, x.host, x.card].filter(Boolean).map((e) => getComputedStyle(e).borderRadius).find((v) => /[1-9]/.test(v));
+    if (round) x.box.style.borderRadius = round;
     if (pic) pic.after(x.box); else x.host.prepend(x.box); // over the cover, under the words and the shade
     f.addEventListener("load", () => f.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', "*")); // the player then tells what it does
+  };
+  const again = (f) => {
+    const tell = (func, args) => f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+    tell("seekTo", [Number(now.card.dataset.peekStart) || 0, true]);
+    tell("playVideo", []);
   };
   window.addEventListener("message", (e) => {
     const f = now?.box?.firstChild;
     if (!f || e.source !== f.contentWindow || typeof e.data !== "string") return;
     let info = null;
     try { info = JSON.parse(e.data).info; } catch { return; }
+    if (info?.duration) now.long = info.duration;
+    if (info?.playerState === 0 || info === 0 || (now.long > 3 && info?.currentTime > now.long - 1)) return again(f); // before YouTube's end screen
     if (info?.playerState !== 1 && info !== 1) return;
     now.box.classList.add("on");
     now.host.classList.add("os26-peeking");

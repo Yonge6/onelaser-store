@@ -13,6 +13,8 @@ for (const [w, h, x] of [[390, 219, 0.5], [292, 409, 0.62], [140, 79, 0.5], [120
 }
 const url = playerUrl("CwMCGw1aPTA", 25);
 for (const x of ["youtube-nocookie.com/embed/CwMCGw1aPTA", "mute=1", "autoplay=1", "controls=0", "start=25", "enablejsapi=1"]) if (!url.includes(x)) fails.push(`the preview's address lacks ${x}`);
+if (/playlist=/.test(url)) fails.push("the preview's address has a playlist: YouTube then lays previous/next marks over the film");
+if (!/x\.box\.style\.borderRadius = round/.test(read("src/hoverPlay.js"))) fails.push("src/hoverPlay.js: the film must take the rounded corners of the picture under it");
 // the team's kinds of video cards on buy pages, and the accessory pages' own
 const known = CARDS.map((c) => `${c.card} ${c.host || ""}`).join(" ");
 for (const x of [".Slide-introduction-absolute .video-popup-trigger", ".featured-media-video__card", ".video-local-ugc .video-item", ".su-video li", "[data-peek]"]) if (!known.includes(x)) fails.push(`src/hoverPlay.js: CARDS must know ${x}`);
