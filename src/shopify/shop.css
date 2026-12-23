@@ -173,10 +173,16 @@ html.os26:has(.ip-bar) .to-top { bottom: 164px; }
 html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 /* Booking steps (Consult.jsx, StoreBooking): a bar that follows the visitor, and a hint on the step they are on. */
 /* contain: inline-size, so the labels can never make the card wider than the screen (they shorten instead) */
-/* the calendar comes a second after the page: its room is kept, so the text under it does not jump (its month view: 508px
-   stacked, 760px beside the times; "Loading…" stands in for the 40px of the steps) */
-.cs-appt-wait { padding: 8px 0; }
-.cs-appt-wait ~ .cs-appt { min-height: 508px; }
+/* The calendar comes after the page: its shape stands there in moving gray (Consult.jsx, sections/os26-consult.liquid), as high as the
+   calendar with its times, so the text under it does not jump. What the app has half drawn stays out of sight until its days are there. */
+.cs-appt-wait { display: grid; justify-items: center; gap: 12px; padding: 8px 0; }
+.cs-appt-wait button { min-height: 44px; padding: 0 24px; border: 0; border-radius: 22px; background: var(--brand); color: #fff; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; }
+.cs-ghost { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 48px repeat(5, 1fr) 96px; gap: 8px; height: 508px; padding: 12px; border: 1px solid #e1e1e6; border-radius: 12px; overflow: hidden; }
+.cs-ghost > :is(b, i) { border-radius: 8px; background: #e9ecf2; } .cs-ghost > b { grid-column: 1 / -1; }
+.cs-ghost::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .9) 50%, transparent 75%) 150% 0 / 200% 100% no-repeat; animation: os26-wait-light 1.5s ease-in-out .2s infinite; }
+.cs-ghost ~ .cs-appt:has(> .appointo-custom-btn), .cs-ghost ~ .cs-appt:has(.vanilla-calendar-loader-overlay--visible) { height: 0; overflow: hidden; visibility: hidden; }
+.cs-pre .cs-ghost:has(~ .cs-appt > :not(.appointo-custom-btn)):not(:has(~ .cs-appt .vanilla-calendar-loader-overlay--visible)) { display: none; }
+@media (prefers-reduced-motion: reduce) { .cs-ghost::after { animation: none; } }
 .cs-bsteps { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; min-width: 0; contain: inline-size; }
 .cs-bsteps li { display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--muted, #6e6e73); transition: color .3s; }
 .cs-bsteps li + li::before { content: ""; flex: 0 0 16px; height: 2px; border-radius: 2px; background: #e1e1e6; margin-right: 0; transition: background .4s; }

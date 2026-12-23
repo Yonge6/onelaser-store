@@ -121,7 +121,7 @@ if (bare.length) { console.error(`A booking calendar is drawn ahead of time outs
 {
   const consult = readFileSync("src/pages/Consult.jsx", "utf8");
   const sb = consult.slice(consult.indexOf("function StoreBooking"), consult.indexOf("export function Booking"));
-  if (!/keepPart\("booking"/.test(sb) || !/return \(\) => \{[^}]*keepIt\(\)/.test(sb) || !/return keepIt;/.test(sb)) { console.error("src/pages/Consult.jsx StoreBooking: when the card closes (every return of its effect), move the calendar's nodes into a detached element and keepPart(\"booking\", it), so a popup closed by mistake opens again with the time and details kept."); process.exit(1); }
+  if (!/keepPart\("booking"/.test(sb) || !(sb.slice(sb.indexOf('takePart("booking")')).match(/return (?:\(\) => \{[^}]*\}|\w+);/g) || [""]).every((r) => /keepIt/.test(r))) { console.error("src/pages/Consult.jsx StoreBooking: when the card closes (every return of its effect), move the calendar's nodes into a detached element and keepPart(\"booking\", it), so a popup closed by mistake opens again with the time and details kept."); process.exit(1); }
 }
 
 /* Messages from frames reach Google Tag Manager only from the store's own custom pixels (Shopify's sandbox frames on this

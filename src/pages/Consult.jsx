@@ -5,6 +5,7 @@ import { Icon, Link } from "../components/ui.jsx";
 import { ReviewsDialog, TrustDialog } from "./Home.jsx";
 import { contact, homeReviews, trustpilot } from "../data/site.js";
 import { SHOP, drawBookingCalendar, keepPart, takePart } from "../shopify/shop.js";
+import { CALENDAR, framed, hasDays, keepAsking } from "../shopify/booking.js";
 
 /* Free sales consultation, redesigned from 1laser.com/pages/sales-consultation.
    Content, team and opening hours are the live page's: a 30-minute phone call, Monday to Friday,
@@ -306,7 +307,6 @@ function DraftBooking() {
 
 /* Appointo draws its calendar into this element (the app's script is on every page of the store); told to look again
    whenever the card appears, as in the booking popup. Product and wording below are the live booking page's. */
-const APPOINTO_PRODUCT = "sales-consultation-call";
 /* Where the visitor is in the booking calendar, read from the app's own markup: 1 pick a day, 2 pick a time (3 once a
    time is picked and "Next" is waiting), 4 the details form. The app picks the first open day by itself, so step 1 is
    usually done on arrival and the hint starts on the times; the picked day keeps a ring to show it can be changed. The step bar follows it and the calendar gets a matching
@@ -320,7 +320,9 @@ function bookingStep(el) {
 const HINT = { 1: "day", 2: "time", 3: "next", 4: "details" };
 function StoreBooking() {
   const host = useRef(null);
-  const [ready, setReady] = useState(false);
+  const [load, setLoad] = useState("wait"); // "wait", "slow" (asked twice in vain, still asking), "ready"
+  const ready = load === "ready";
+  const keeper = useRef(null);
   const [step, setStep] = useState(1);
   useEffect(() => {
     const el = host.current;
@@ -350,17 +352,19 @@ function StoreBooking() {
     // time on the booking page, or the one of a booking popup that was closed (by a tap outside it, say) and opened again.
     const pre = takePart("booking");
     if (pre) el.append(...pre.childNodes);
-    else el.innerHTML = `<div class="appointo-custom-btn" data-appointo-product-handle="${APPOINTO_PRODUCT}" type="embed"></div>`;
+    else el.innerHTML = CALENDAR;
+    pre?.os26Keeper?.stop();
     /* Closing the card (the popup) keeps its calendar, still alive, for the next time a booking card opens on this page. */
-    const keepIt = () => { const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking", held); };
-    const drawn = () => !!el.querySelector(":scope > :not(.appointo-custom-btn), .appointo-custom-btn > *");
-    if (pre && drawn()) { setReady(true); return keepIt; } // already showing (and maybe in use): never drawn again
-    const seen = new MutationObserver(() => { if (drawn()) { setReady(true); seen.disconnect(); } });
-    seen.observe(el, { childList: true, subtree: true });
-    const draw = () => drawBookingCalendar(); // also on a machine page (src/shopify/shop.js)
-    draw();
-    const again = setTimeout(() => { if (!drawn()) draw(); }, 1500); // the app's script may still be arriving when the card first shows
-    return () => { seen.disconnect(); clearTimeout(again); keepIt(); };
+    const keepIt = () => { const held = document.createElement("div"); held.dataset.os26Asked = "1"; held.append(...el.childNodes); keepPart("booking", held); };
+    /* Asked for by the page itself (the booking page's own calendar: the app draws it as it arrives) or ahead of time (entry.jsx)?
+       Then not a second time now: it would only be fetched and drawn twice. */
+    const alone = !/\/products\//.test(window.location.pathname);
+    const asked = !!pre && (framed(el) || !!pre.dataset.os26Asked || (pre.dataset.os26Keep === "booking" && alone));
+    const ask = (again) => { if (again || !el.firstChild) el.innerHTML = CALENDAR; drawBookingCalendar(); }; // also on a machine page (src/shopify/shop.js)
+    const keep = keeper.current = keepAsking({ here: () => hasDays(el), ask, tell: setLoad, asked, alone });
+    const seen = new MutationObserver(keep.look);
+    seen.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    return () => { seen.disconnect(); keep.stop(); keepIt(); };
   }, []);
   return (
     <div className="cs-book cs-book-shop" id="book">
@@ -370,7 +374,11 @@ function StoreBooking() {
         <p className="cs-meta"><span><Icon name="clock" size={16} />{t("30 minutes")}</span><span><Icon name="phone" size={16} />{t("Phone call")}</span><span><Icon name="check" size={16} />{t("Free")}</span></p>
       </div>
       <div className="cs-book-body">
-        {!ready && <p className="cs-appt-wait" role="status">{t("Loading available dates and times…")}</p>}
+        {!ready && <div className="cs-appt-wait" role="status">
+          <p>{t(load === "slow" ? "That did not load. Check your connection and try again." : "Loading available dates and times…")}</p>
+          {load === "slow" && <button type="button" onClick={() => keeper.current?.again()}>{t("Try again")}</button>}
+        </div>}
+        {!ready && <CalendarGhost />}
         {ready && (
           <ol className="cs-bsteps" aria-label={t("Booking steps")}>
             {["Pick a day", "Pick a time", "Your details"].map((x, n) => {
@@ -387,6 +395,8 @@ function StoreBooking() {
     </div>
   );
 }
+/** The calendar's shape in moving gray while its days are on their way (the same light as on waiting pictures, waiting.css). */
+const CalendarGhost = () => <div className="cs-ghost" aria-hidden="true"><b />{Array.from({ length: 35 }, (_, i) => <i key={i} />)}<b /></div>;
 /** The booking card: the store's own calendar inside the theme, the draft form in the design preview. */
 export function Booking() {
   return SHOP ? <StoreBooking /> : <DraftBooking />;

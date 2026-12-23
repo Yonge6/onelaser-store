@@ -11,6 +11,7 @@ import colors from "../data/swatches.json";
 import { Icon, Link, QtyStepper } from "../components/ui.jsx";
 import Lightbox, { two } from "../components/Lightbox.jsx";
 import { SHOP, SHOP_COPY, keepPart, shopData, takePart } from "../shopify/shop.js";
+import { keepAsking } from "../shopify/booking.js";
 
 /* Product pages for what goes with a machine: a material (sheets in many colours) and an accessory (does it fit my
    machine?). The buy area is the Hydra page's (the user, 12-21: "头部样式应该要和Hydra购买页差不多…整体要看上去是一个网站的";
@@ -337,14 +338,14 @@ function BookButton({ handle }) {
     const el = host.current;
     if (!el || !SHOP) return undefined;
     const pre = takePart("booking-btn");
-    if (pre) el.append(...pre.childNodes);
-    else {
+    const plain = () => {
       const b = document.createElement("div");
       b.classList.add("appointo-custom-btn", "buy-now");
       b.dataset.appointoProductHandle = handle;
       b.textContent = t("Schedule Your Time");
-      el.append(b);
-    }
+      el.replaceChildren(b);
+    };
+    if (pre) el.append(...pre.childNodes); else plain();
     const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
     /* came here to book (bookingUrl, src/data/supplies.js: cart suggestions, home, assistant): the calendar opens as soon
        as the app has made its button, once */
@@ -361,7 +362,10 @@ function BookButton({ handle }) {
     watch.observe(el, { childList: true, subtree: true });
     ready();
     el.addEventListener("keydown", key);
-    return () => { watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
+    /* the app's answer was refused or lost: asked again (booking.js), or the button would do nothing. Until its calendar is loaded the app
+       keeps its button half faded. */
+    const keep = keepAsking({ here: () => { const b = el.querySelector("#appointo-btn"); return !!b && b.style.opacity !== "0.5"; }, ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
+    return () => { keep.stop(); watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
   useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
   if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;
