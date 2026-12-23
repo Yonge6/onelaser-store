@@ -101,7 +101,7 @@ export default function CartDrawer() {
           {cost ? (
             <>
               {ship.of.items_subtotal_price > ship.of.total_price && <p className="cd-cost"><span>{t("Discount")}</span><b>−{usd((ship.of.items_subtotal_price - ship.of.total_price) / 100)}</b></p>}
-              <p className="cd-cost"><span>{t("Shipping")}{cost.where && <small>{cost.where}</small>}</span><b>{cost.shipping}</b></p>
+              <p className="cd-cost"><span>{t("Shipping")}{cost.where && <small>{cost.where}</small>}</span><b className={cost.free ? "os26-free" : undefined}>{cost.shipping}</b></p>
               <p className="cd-cost"><span>{t("Sales tax")}</span><b>{cost.tax}</b></p>
               {cost.total && <p className="cd-sum cd-all"><span>{t("Total before tax")}</span><b>{cost.total}</b></p>}
               {cost.note && <p className="cd-tax">{cost.note}</p>}

@@ -590,7 +590,8 @@
       total.querySelector(".os26-total-note").append(more);
     }
     const paint = () => {
-      const c = count(paint);
+      const c = count(paint), card = freightShown();
+      card?.classList.toggle("os26-free", FREE.test(card.textContent)); // free shipping is said in green, wherever it stands (the user, 12-23)
       // nothing shown until every required price is known: never a subtotal that is short
       total.hidden = !c || !c.ready;
       // the freight is said once: with the total under it, the delivery card keeps only where it goes (12-21)
@@ -606,6 +607,7 @@
       const put = (k, v) => { const b = total.querySelector('[data-k="' + k + '"]'); if (b.textContent !== v) b.textContent = v; };
       put("m", (c.qty > 1 ? c.qty + " × " : "") + usd(c.machine / c.qty));
       put("s", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free");
+      total.querySelector('[data-k="s"]').classList.toggle("os26-free", c.freight === 0);
       total.querySelector('[data-row="c"]').hidden = !c.chiller;
       if (c.chiller) put("c", usd(c.chiller));
       put("tl", c.freight == null ? "Subtotal before freight" : "Subtotal");
@@ -738,6 +740,7 @@
         row.querySelector(".os26-needs-what").append(when);
       }
       row.querySelector(".os26-needs-price b").textContent = tag === "Optional" && buy ? usd(buy.each) : price;
+      if (price === "Free") row.querySelector(".os26-needs-price b").classList.add("os26-free");
       const em = row.querySelector("em");
       if (pickable) {
         const input = document.createElement("input");

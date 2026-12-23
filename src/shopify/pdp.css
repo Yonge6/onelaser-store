@@ -415,6 +415,7 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-total-head { margin-bottom: 8px !important; color: var(--pdp-soft); font: 700 12px/16px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .os26-total-row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-ink); }
 .os26-total-row b { font-weight: 600; }
+.os26-pdp .ol-shipping-cost__value.os26-free, .os26-total-row b.os26-free, .os26-needs-price b.os26-free { color: #1a7f45 !important; } /* free shipping is green (the user, 12-23) */
 .os26-total-sum { margin-top: 6px !important; padding-top: 10px; border-top: 1px solid var(--pdp-line); font-size: 16px; line-height: 24px; }
 .os26-total-sum b { font-size: 18px; line-height: 26px; font-weight: 700; }
 .os26-total-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px !important; color: var(--pdp-soft); font: 400 12px/16px Poppins, sans-serif; }

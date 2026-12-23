@@ -100,6 +100,7 @@ export function costLines(cart, ship, say = t, sayf = tf) {
   const digital = cart.requires_shipping === false;
   const at = say("Calculated at checkout");
   return {
+    free: ship === 0 && !digital, // said in green everywhere (the user, 12-23)
     shipping: ship === undefined ? "…" : digital ? say("No shipping needed") : ship == null ? at : ship ? money(ship) : say("Free"),
     where: digital || ship == null ? "" : say("Lower 48 states"),
     tax: at,
@@ -114,8 +115,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 function rows(cart, ship, say, sayf) {
   const l = costLines(cart, ship, say, sayf);
-  const row = (k, name, sub, v) => `<p class="os26-cost${k}"><span>${esc(name)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span><b>${esc(v)}</b></p>`;
-  return row("", say("Shipping"), l.where, l.shipping) + row("", say("Sales tax"), "", l.tax)
+  const row = (k, name, sub, v, green) => `<p class="os26-cost${k}"><span>${esc(name)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span><b${green ? ' class="os26-free"' : ""}>${esc(v)}</b></p>`;
+  return row("", say("Shipping"), l.where, l.shipping, l.free) + row("", say("Sales tax"), "", l.tax)
     + (l.total ? row(" os26-cost-total", say("Total before tax"), "", l.total) : "")
     + (l.note ? `<small class="os26-cost-note">${esc(l.note)}</small>` : "");
 }

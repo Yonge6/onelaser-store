@@ -58,5 +58,9 @@ const src = readFileSync("src/shopify/costs.js", "utf8");
 if (/totals__total-value"\)\s*\.(textContent|innerHTML|innerText)\s*=[^=]/.test(src) || /\bvalue\.(textContent|innerHTML)\s*=[^=]/.test(src)) fails.push("the theme's own total must not be rewritten (oldtheme.js compares it with the cart)");
 if (!/OLD_PAGE\(\)\) cartCosts\(\)/.test(readFileSync("src/shopify/cart.js", "utf8"))) fails.push("cart.js must start cartCosts() on the old theme's pages");
 if (!/costLines\(/.test(readFileSync("src/components/CartDrawer.jsx", "utf8"))) fails.push("the redesign's own cart drawer must show the same lines (costLines)");
+/* Free shipping is green wherever it stands at a price's place (the user, 12-23). */
+is("free is marked", [costLines(cart(10), 0, id, idf).free, costLines(cart(10), 49900, id, idf).free, costLines(cart(10), null, id, idf).free, costLines(cart(10), undefined, id, idf).free, costLines({ ...cart(10), requires_shipping: false }, 0, id, idf).free], [true, false, false, false, false]);
+for (const [f, re] of [["src/shopify/cart.css", /\.os26-cost b\.os26-free \{ color: #1a7f45/], ["scripts/cart-drawer-snippets.mjs", /\.os26-cost b\.os26-free\{color:#1a7f45/], ["src/styles.css", /\.cd-cost b\.os26-free \{ color: #1a7f45/], ["src/shopify/pdp.css", /\.ol-shipping-cost__value\.os26-free, \.os26-total-row b\.os26-free, \.os26-needs-price b\.os26-free \{ color: #1a7f45/],
+  ["src/shopify/pdp.js", /classList\.toggle\("os26-free", FREE\.test[^]*classList\.toggle\("os26-free", c\.freight === 0\)[^]*price === "Free"[^\n]*os26-free/], ["src/components/CartDrawer.jsx", /cost\.free \? "os26-free"/]]) if (!re.test(readFileSync(f, "utf8"))) fails.push(`${f}: free shipping must be green (.os26-free)`);
 if (fails.length) { console.error(`cart costs:\n  ${fails.join("\n  ")}\nSee src/shopify/costs.js.`); process.exit(1); }
 console.log("cart costs: shipping from the store, tax named, no total without an answer");

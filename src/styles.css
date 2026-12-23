@@ -5998,6 +5998,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .cd-list small { display: block; margin-top: 2px; font-size: 12px; line-height: 18px; color: var(--muted); } .cd-list em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--title); }
 .cd-foot { padding: 20px 24px 24px; border-top: 1px solid #e4e4e7; }
 .cd-sum { display: flex; justify-content: space-between; font-size: 16px; line-height: 24px; color: var(--title); } .cd-sum b { font-weight: 700; }
+.cd-cost b.os26-free { color: #1a7f45; font-weight: 600; }
 .cd-cost { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 14px; line-height: 20px; color: var(--title); } .cd-cost small { margin-left: 6px; font-size: 12px; line-height: 16px; color: var(--muted); } .cd-cost b { font-weight: 500; }
 .cd-all { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e4e4e7; font-weight: 600; } .cd-all b { font-size: 20px; line-height: 24px; }
 .cd-tax { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
