@@ -26,5 +26,8 @@ for (const file of files) {
       fails.push(`${file}:${css.slice(0, m.index + m[1].length).split("\n").length} ${sel}: ${c[1]} is too pale to read on a light page (${ratio.toFixed(1)} to 1): use var(--muted)`);
   }
 }
+/* One red for labels, prices and marks on dark cards (the user, 12-23: "这个颜色都换成品牌红"): no pale orange beside it. On the red band of .cs-fin red could not be read. */
+for (const file of files) for (const m of readFileSync(file, "utf8").matchAll(/([^{}]*)\{([^{}]*)\}/g)) for (const c of m[2].matchAll(/(?<![-\w])(?:color|background|outline):[^;]*?(#ffb48f|#ffb19f|#ff8a6e|#ff8a5c|#ffd3bf)\b/gi))
+  if (!/\.cs-fin|gradient/.test(m[1] + c[0])) fails.push(`${file}: ${m[1].trim().split("\n").pop()}: ${c[1]} is a pale orange: use var(--brand)`);
 if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
 console.log("check-greys: every grey word on a light page is readable");

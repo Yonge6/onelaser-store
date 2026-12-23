@@ -146,11 +146,30 @@ for (const open of [false, true]) {
       ["带旋转轴一起买能分期吗？", gen2, [/5,999/, /can't be ordered yet/]], ["带旋转轴一起买能分期吗？", cobra, [/pay monthly for the/, /Cobra 10/]], ["转轴和 LightBurn 一起多少钱？", gen2, [/LightBurn/], GEN2_PRICE],
       ...[null, cobra, gen2].map((on) => ["Can I finance a rotary for the 70W XRF Gen2?", on, [/pay over time/], GEN2_PRICE]), ["Can I finance the 70W XRF Gen2 with a rotary?", null, [/7,999/, /can't be ordered yet/]],
       ["70W版本和Cobra 10能一起分期吗？", null, [/pay monthly for the/, /Cobra 10/], /won't guess/],
+      /* eighth round (blocked): the thing is known before a figure is given, or none is: "this if I add…"; a tube's kind and power together; a model's code is a part;
+         cutting is not engraving; a part's life and weight are not the machine's; the spot in every language; a real person */
+      ...["Can I finance this if I add a rotary?", "Can I finance it if I also buy LightBurn?", "Can I pay monthly for this when I add a rotary?"].map((q) => [q, gen2, [/5,999/, /can't be ordered yet/]]),
+      ...["How much is a 100W RF tube?", "射频管100W多少钱？", "How much is a 38W glass tube?"].flatMap((q) => [null, cobra].map((on) => [q, on, [/don't list that spare tube|can't confirm/], /799|1,199|1,999/])),
+      ...["How much is a C150 for Hydra 16?", "Hydra 16 C150 price"].flatMap((q) => [null, cobra, gen2].map((on) => [q, on, [/1,199/], /12,999|won't guess/])), ["How much is the C150?", gen2, [/1,199/, /It isn't made for/], GEN2_PRICE], ["How much is a C150 for the Cobra 10?", null, [/1,199/, /It isn't made for/], /4,999/],
+      ...["How much is a 38W RF tube and a 150W glass tube?", "38W 射频管和 150W 玻璃管多少钱？"].map((q) => [q, null, [/1,999/, /1,199/], /799/]), ...["How much are the 100W and 150W tubes?", "100W和150W激光管多少钱？"].map((q) => [q, null, [/"?\$?799/, /1,199/]]),
+      ...["How much is a replacement power supply?", "How much is a motor?", "How much is a replacement laser head?", "How much is the red dot pointer?", "How much is a replacement lid?", "How much is a spare belt?", "激光头多少钱？", "电源多少钱？", "¿Cuánto cuesta un cabezal?"].flatMap((q) => [cobra, gen2, H9G, null].map((on) => [q, on, [/don't list that part/], /4,999|5,999|9,999|You save/])), ["How much is the Cobra 10 with a camera?", null, [/4,999/]],
+      ["Can I put it on a payment plan?", gen2, [/can't be ordered yet/]], ["Can I put it on a payment plan?", cobra, [/pay monthly for the/]], ["Do you sell a 150W tube?", null, [/1,199/]],
+      ...["我想找人聊聊价格", "Puis-je parler à quelqu'un du financement ?", "Kann ich mit jemandem über Finanzierung sprechen?", "誰かと話せますか？"].map((q) => [q, cobra, [/Happy to help/], /4,999|pay monthly/]), ["How long do the tubes last?", H9G, [/\["Tube life"/]],
+      ...["What is its cutting speed?", "How fast does it cut?", "切割速度多快？", "¿Cuál es la velocidad de corte?", "Wie hoch ist die Schneidgeschwindigkeit?"].flatMap((q) => [cobra, gen2].map((on) => [q, on, [/I don't have that detail/], /engraving speed/])),
+      ["What are the engraving and cutting speeds?", cobra, [/\["Max engraving speed"/, /isn't in its published specs/]], ["雕刻速度多少？", cobra, [/\["Max engraving speed"/]],
+      ...["镜头的寿命是多少？", "XRF Gen2 的镜头多重？", "How long does the lens last?", "激光头多大？", "Wie groß ist der Laserkopf?"].map((q) => [q, gen2, [/I don't have that detail/], /"Tube life"|"Weight"|"Size/]), ["激光管寿命多长？", gen2, [/\["Tube life"/]],
+      ...["XRF Gen2 的光斑大小是多少？", "What is the XRF Gen2 laser spot size?"].flatMap((q) => [null, cobra, gen2].map((on) => [q, on, [/\["Laser spot"/]])),
+      ...["Can I get a real person to help me with financing?", "Can I get someone on the phone about the price?", "Can someone call me about financing?"].flatMap((q) => [null, cobra, gen2].map((on) => [q, on, [/Happy to help/], /pay monthly|installment|5,999/])),
       ...["What is the XRF Gen2 engraving speed?", "XRF Gen2 雕刻速度是多少？"].flatMap((q) => [null, cobra, gen2].map((on) => [q, on, [/\["Max engraving speed"/], /engraves fine detail/])), ["What is the Cobra 10 engraving speed?", null, [/\["Max engraving speed"/]],
       ...["What is the laser head weight?", "How heavy is the laser head?", "How much does the laser tube weigh?", "激光头多重？"].flatMap((q) => [cobra, gen2].map((on) => [q, on, [/I don't have that detail/], /"Weight"/])), ["How heavy is it?", cobra, [/"Weight"/]], ["How big is the bed?", cobra, [/"Work area"/]],
     ]) {
       const r = ask(q, on)[1], x = T(r) + JSON.stringify([r.cards?.map((c) => c.name || c), r.links, r.specs?.map(([k]) => k), r.specs?.slice(0, 1)]), bad = no?.exec(x)?.[0], lost = yes.filter((y) => !y.test(x));
       if (bad || lost.length) fails.push(`"${q}" (${on?.name || "no product page"}): ${lost.length ? `must say ${lost.join(" ")}` : ""}${bad ? ` must not say "${bad}"` : ""}: ${x.slice(0, 240)}`);
+    }
+    { // a page that was not given XRF Gen2's data (it is in no collection yet): still said that it can't be ordered, no price made up
+      const kept = byHandle[gen2.handle]; delete byHandle[gen2.handle];
+      for (const q of ["Can I buy the XRF Gen2 today?", "How much is the XRF Gen2?", "Can I finance the XRF Gen2 with a rotary?", "How much is the XRF 70W?"]) for (const on of [cobra, null]) { const x = T(ask(q, on)[1]); if (!x.includes(NOT) || /5,999|7,999|installment/.test(x)) fails.push(`"${q}" (${on?.name || "no product page"}) without XRF Gen2's data on the page: must say it can't be ordered yet: ${x.slice(0, 220)}`); }
+      byHandle[gen2.handle] = kept;
     }
     for (const q of ["Talk to sales", "Contact sales", "Can I speak with a sales rep?", "Call your sales team"]) for (const on of [gen2, cobra, null]) { const [a] = ask(q, on); if (!/Happy to help/.test(a) || /on sale today|You save/.test(a)) fails.push(`"${q}" (${on?.name || "no product page"}) is for our team: ${a.slice(0, 200)}`); }
     for (const q of ["Is it ideal for wood?", "Please show me what it does"]) for (const on of [cobra, null]) { const [a] = ask(q, on); if (/on sale today|You save|ClickLease|biggest savings/.test(a)) fails.push(`"${q}" (${on?.name || "no product page"}) is no question about a deal or a lease: ${a.slice(0, 200)}`); }
