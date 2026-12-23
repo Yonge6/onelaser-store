@@ -4,6 +4,7 @@
   The viewport stands before it: without it a phone reckons with a 980 px page and fetches the picture in a size it then does not use.
 {% enddoc %}
 {% render 'os26-first-picture' %}
+<link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
 {%- comment -%} The stylesheets every one of these pages waits for. They stand in <head> behind two scripts and some thirty files of the store's own, which went first. {%- endcomment -%}
 {%- assign os26_css = 'base,new_theme,onelaser-swiper-8.4.7.min,component-cart-drawer,component-cart,component-totals,component-price,component-discounts,onelaser-mobile,onelaser-responsive-content,os26-chrome-first,component-list-payment' -%}
 {%- if request.page_type == 'product' and product.type == 'Laser' -%}

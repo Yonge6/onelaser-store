@@ -140,6 +140,7 @@
   /* less to read (the user, 12-21): the store's payment terms are on its checkout page, the only way on from here when it
      draws no express buttons; where to ship and returns wait in one line */
   cart-drawer #CartDrawer .os26-cd-wallets:has(shopify-accelerated-checkout-cart[wallet-configs="[]"]){display:none}
+  cart-drawer #CartDrawer .os26-cd-wallets:not(:has(shopify-accelerated-checkout-cart,.dynamic-checkout__content)){display:none}
   cart-drawer #CartDrawer .os26-or{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 8px;font-size:12px;line-height:16px;color:#6e6e73}
   cart-drawer #CartDrawer .os26-or::before,cart-drawer #CartDrawer .os26-or::after{content:"";flex:1;height:1px;background:#e5e6ea}
   cart-drawer #CartDrawer .os26-cost-note{display:none!important}

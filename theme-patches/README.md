@@ -155,3 +155,10 @@ them again without re-reading the draft theme first, since someone may have chan
   `snippets/os26-gallery-video.liquid`, shown the theme's own way, so every machine page has the small pictures, "360°" and
   the video in one row like the XRF Gen2 (the user: "360 度 和 视频 应该都要"). The products themselves are untouched: a video
   added there would show on the live store. The file as it was is in `before/`.
+- 2026-12-23 loading on a weak phone line ("确保在弱网环境下…加载速度都能保持非常流畅"). Go live together with `shopify-theme/`:
+  - `theme.liquid` (layout/): `charset` and `viewport` first, then `os26-early` (the first picture and the stylesheets the page waits
+    for, asked for before tracking and apps); the old fonts are no longer fetched ahead (these pages are set in Poppins).
+  - `product-thumbnail.liquid` (snippets/): the gallery's first picture loads at once and with priority, the others when needed.
+  - `cart-drawer.liquid`: two stylesheets of the closed drawer no longer hold up the page.
+  - `main-cart-items.liquid` (sections/): the empty cart's three links are in the page from the start.
+  Kept by `scripts/check-first-view.mjs`.

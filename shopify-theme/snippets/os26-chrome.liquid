@@ -20,7 +20,6 @@
 {%- assign os26_team_pages = 'troubleshooting,after-sales-service,demoroom,community-videos,find-demo-host,user-manual,machine-comparison,trade-up,customer-feedback,support-and-feedback,engineer-1-on-1-feedback,education,makerboost,sample-testing,wood-laser-engraving-cutting-ideas,questions,product-pricing-delivery-changes' | split: ',' -%}
 {%- case part -%}
   {%- when 'head' -%}
-    <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
     {% render 'os26-fonts', old: true %}
     {% render 'os26-css', name: 'os26-chrome' %}
     {%- comment -%} The old footer loaded the theme's payment-icon list styles; the product page's "Safe & secure checkout" row needs them too {%- endcomment -%}

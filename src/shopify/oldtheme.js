@@ -3,6 +3,7 @@
    telling the same story. */
 import { STORE_CART } from "./shop.js";
 import { dialogOpen } from "../dialogs.js";
+import { walletScript } from "./wallets.js";
 
 const drawer = () => (STORE_CART() ? document.querySelector("cart-drawer") : null);
 /* The old theme rewrites its cart icon after every change of the cart. On these pages that icon is a hidden stand-in
@@ -100,6 +101,7 @@ export function bridgeOldTheme(refresh, addToCart) {
        One more try at once, then the drawer is marked stale: open, the cart page takes over; closed, the cart symbol goes
        there. Kept by scripts/check-old-drawer.mjs. */
     const ask = askSections;
+    walletScript();
     try {
       let sections = await ask();
       if (!sections) sections = await ask();
@@ -140,12 +142,13 @@ export async function refillDrawer() {
   delete d.dataset.os26Stale;
   drawing = true;
   try { drawKeepingNote(d, () => fillQuietly(d, sections)); } finally { drawing = false; }
+  walletScript();
   return true;
 }
 
 /* No answer in this time counts as none: Check out is held meanwhile and must not wait for ever. */
 const ANSWER = 8000;
-async function ask(path, options = { headers: { Accept: "application/json" }, cache: "no-store" }) {
+async function ask(path, options) {
   let timer = 0;
   try {
     return await Promise.race([
@@ -154,8 +157,9 @@ async function ask(path, options = { headers: { Accept: "application/json" }, ca
     ]);
   } catch { return null; } finally { clearTimeout(timer); }
 }
+/* No "Accept: application/json" here: asked that way, the store leaves the quick-pay buttons out of the drawer (measured 12-23). */
 async function askSections() {
-  const sections = await ask("?sections=cart-drawer,cart-icon-bubble");
+  const sections = await ask("?sections=cart-drawer,cart-icon-bubble", { cache: "no-store" });
   return typeof sections?.["cart-drawer"] === "string" ? sections : null;
 }
 
@@ -165,7 +169,7 @@ async function askSections() {
 async function drawerMatchesCart(d) {
   const drawn = d.querySelector("[data-os26-cart]")?.dataset.os26Cart;
   if (typeof drawn !== "string") return null;
-  const cart = await ask("cart.js");
+  const cart = await ask("cart.js", { headers: { Accept: "application/json" }, cache: "no-store" });
   if (!Array.isArray(cart?.items)) return null;
   const box = noteBox(d);
   return `${cart.items.map((i) => `${i.key}:${i.quantity}`).join(",")}|${cart.total_price}` === drawn && (!box || !!typed || sameNote(box.value, cart.note));

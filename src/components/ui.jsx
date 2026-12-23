@@ -254,6 +254,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
   const menu = useRef(null);
   const sheetRef = useRef(null);
   const many = !option && product.variants.length > 1;
+  const looks = many && new Set(product.variants.map((v) => v.image).filter(Boolean)).size > 1; // 45 colors of acrylic by name alone say little: each with its own picture
   const sheet = open && typeof window !== "undefined" && (pop || window.matchMedia(PHONE).matches);
   useEffect(() => {
     if (!open) return undefined;
@@ -291,6 +292,7 @@ export function AddButton({ product, option = null, className = "", drop = "up",
       <b>{sheet ? product.name : t("Choose an option")}</b>
       {product.variants.map((v) => (
         <button key={v.id} type="button" role="option" aria-selected="false" disabled={!v.available} onClick={() => put(v)}>
+          {looks && (v.image ? <img src={img(v.image, 120)} alt="" width="40" height="40" loading="lazy" decoding="async" /> : <b className="addbtn-nopic" aria-hidden="true" />)}
           <span>{v.title || product.name}</span>
           <em>{v.available ? <>{usd(v.price).replace(".00", "")}{v.compareAt > v.price && <s>{usd(v.compareAt).replace(".00", "")}</s>}</> : t("Sold out")}</em>
           {v.available && <i aria-hidden="true"><Icon name="cart" size={15} /></i>}

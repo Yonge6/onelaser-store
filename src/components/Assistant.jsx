@@ -1083,8 +1083,16 @@ export default function Assistant({ product, guides }) {
   }, [product]);
   // the pill shrinks to its icon while scrolling down, grows back on the way up or when scrolling stops.
   // On a product's page, and on every page of a phone, it stays an icon after a few seconds or the first scroll: its words
-  // lay over options, prices and Add buttons (12-21, 12-23).
-  const [mini, setMini] = useState(false);
+  // lay over options, prices and Add buttons (12-21, 12-23). A phone sees the words once a visit, on the home page or a list; on
+  // every other page they lay over what people came for (the mail address on Contact, the reasons on Submit a ticket).
+  const [mini, setMini] = useState(() => {
+    if (typeof window === "undefined" || wide()) return false;
+    let seen = false;
+    try { seen = !!sessionStorage.getItem("onelaser-ai-words"); } catch { /* ignore */ }
+    if (seen || !/^\/(?:$|collections)/.test(window.location.pathname)) return true;
+    try { sessionStorage.setItem("onelaser-ai-words", "1"); } catch { /* ignore */ }
+    return false;
+  });
   useEffect(() => {
     const stay = product || !wide();
     let y = window.scrollY, idle = stay ? setTimeout(() => setMini(true), 5000) : 0;

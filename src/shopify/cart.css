@@ -35,7 +35,7 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 #main-cart-items .cart-item__details dl { margin: 0; }
 #main-cart-items .cart-item__details dl:empty, #main-cart-items .cart-item__details p:empty, #main-cart-items .cart-item__details ul:empty { display: none; }
 #main-cart-items .product-option { margin: 0; color: #6e6e73; font: 400 14px/20px Poppins, sans-serif !important; letter-spacing: 0; }
-#main-cart-items .cart-item__quantity-wrapper { display: flex; align-items: center; gap: 6px; }
+#main-cart-items .cart-item__quantity-wrapper { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; } /* the bin beside the quantity, never under it (a line with a gift: the prices leave 159 px) */
 #main-cart-items .cart-quantity { width: 112px; min-height: 40px; border: 1px solid #d2d2d7; border-radius: 999px; background: #fff; overflow: hidden; }
 #main-cart-items .cart-quantity::before, #main-cart-items .cart-quantity::after { display: none; }
 #main-cart-items .cart-quantity .quantity__button { width: 36px; }
