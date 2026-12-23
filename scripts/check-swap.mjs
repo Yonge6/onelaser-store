@@ -64,8 +64,8 @@ for (const h of machines) {
   if (/vertigo/.test(h) && picks.some((p) => /acrylic|rotary|piburn/.test(p.h))) bad.push(`os26-picks on ${h}: flat acrylic or a rotary is no use on VertiGo`);
   const omni = picks.find((p) => p.h === "piburn-omni-for-onelaser"), want = VERSION_FOR["piburn-omni-for-onelaser"][/xrf/.test(h) ? "x" : "cobra"][0];
   if (omni && (omni.v.length !== 1 || omni.v[0][1] !== want)) bad.push(`os26-picks on ${h}: PiBurn OMNI must be offered as "${want}" only`);
-  const pool = poolOf(picks, [{ name: picks[0].title.toUpperCase() }, { img: `${picks[1].img.replace(".webp", "_200x200.webp")}?v=1` }]);
-  if (pool.length !== picks.length - 2 || pool.includes(picks[0]) || pool.includes(picks[1])) bad.push(`os26-picks on ${h}: what the app already offers is offered twice (poolOf)`);
+  const pool = poolOf(picks, [{ name: picks[0].title.toUpperCase() }, { handle: picks[2].h }, { img: `${picks[1].img.replace(".webp", "_200x200.webp")}?v=1` }]);
+  if (pool.length !== picks.length - 3 || pool.includes(picks[2]) || pool.includes(picks[0]) || pool.includes(picks[1])) bad.push(`os26-picks on ${h}: what the app already offers is offered twice (poolOf)`);
   /* Liquid answers all_products for 20 products a page; a Hydra's page asks for up to 8 machines too (theme-patches/product-list-nav.liquid) */
   if (picks.length + 2 + (size ? 8 : 0) > 20) bad.push(`os26-picks on ${h}: ${picks.length} offers are more than a page can look up`);
 }
@@ -98,7 +98,8 @@ for (const answers of [[true, true], [true, false], [null, true]]) {
     const none = [...words].filter((w) => !keys.has(w));
     if (none.length) bad.push(`src/locales/pages/${PAGES[h]}: not in its list, so English in every language: ${none.slice(0, 6).join("; ")}`);
   }
-  if (!read("src/shopify/swap.js").includes("name: storeWords(n)")) bad.push("swap.js: the app's rows are compared by the store's own words (storeWords, pagetext.js), not by the translated ones");
+  const js = read("src/shopify/swap.js");
+  if (!js.includes("name: storeWords(") || !js.includes("if (!rows) choose();")) bad.push("swap.js: the app's rows are read when the button is pressed (it fills them late), by handle or the store's own words, never the translated ones");
 }
 const ux = read("src/shopify/cartux.js");
 if (!ux.includes('drawTurn(box, "page")') || !ux.includes("swaps(add)") || ux.lastIndexOf("addFeedback();") > ux.indexOf("swaps(add)")) bad.push("cartux.js: the cart page shows three of each kind (drawTurn), and swaps(add) runs after addFeedback()");

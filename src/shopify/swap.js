@@ -56,7 +56,8 @@ const fileOf = (u) => (u || "").split("?")[0].split("/").pop().replace(/_\d+x\d*
 /** What the button goes on with: ours without what the app already offers; an accessory, a sheet, an accessory… */
 export function poolOf(picks, shown) {
   const names = new Set(shown.map((x) => plain(x.name)).filter(Boolean)), files = new Set(shown.map((x) => fileOf(x.img)).filter(Boolean));
-  const rest = picks.filter((p) => !names.has(plain(p.title)) && !files.has(fileOf(p.img)));
+  const handles = new Set(shown.map((x) => x.handle).filter(Boolean));
+  const rest = picks.filter((p) => !handles.has(p.h) && !names.has(plain(p.title)) && !files.has(fileOf(p.img)));
   const parts = rest.filter((p) => !p.pack), sheets = rest.filter((p) => p.pack), out = [];
   while (parts.length || sheets.length) out.push(...parts.splice(0, 1), ...sheets.splice(0, 1));
   return out;
@@ -92,25 +93,34 @@ function rowOf(p) {
 
 const SWAP_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg>';
 
-/** The button and our rows, once the app has drawn its own. */
+/* An app's row as its product: by handle, which the app keeps on the row's own element; by the store's words and the picture
+   in case it stops doing so. */
+const productOf = (r) => { const i = r.querySelector("img"); return { handle: r.querySelector("lb-product-card")?.product?.handle, name: storeWords(r.querySelector(".lb-spc-details-name")), img: i?.src }; };
+
+/** The button, and our rows. They are chosen when it is first pressed: the app fills its rows some time after it has put them there
+    (12-22: read too early, three of its products came up a second time). */
 function swapAddons(box, picks) {
   const theirs = () => [...box.querySelectorAll(`${ROW}:not(.os26-pick)`)];
-  const pool = poolOf(picks, theirs().flatMap((r) => { const i = r.querySelector("img"); const n = r.querySelector(".lb-spc-details-name"); return [{ name: storeWords(n), img: i?.src }, { name: i?.alt }]; }));
-  if (!pool.length) return;
   const list = document.createElement("div");
   list.className = "os26-picks";
-  const rows = pool.map(rowOf);
-  rows.forEach((r) => r.classList.add(OFF));
-  list.append(...rows);
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "os26-swap";
   btn.innerHTML = `${SWAP_ICON}<span>Show others</span>`;
   box.append(list, btn);
-  const rounds = Math.ceil(pool.length / PER_PAGE) + 1; // the app's own rows are one of them
+  let rows = null, rounds = 1;
+  const choose = () => {
+    const pool = poolOf(picks, theirs().map(productOf));
+    rows = pool.map(rowOf);
+    rows.forEach((r) => r.classList.add(OFF));
+    list.append(...rows);
+    rounds = Math.ceil(pool.length / PER_PAGE) + 1; // the app's own rows are one of them
+  };
   let at = 0;
   const ticked = (r) => !!r.querySelector(TICK)?.checked;
   btn.addEventListener("click", () => {
+    if (!rows) choose();
+    if (!rows.length) { btn.hidden = true; return; }
     at = (at + 1) % rounds;
     const now = at ? turnOf(rows.length, PER_PAGE, at - 1) : [];
     theirs().forEach((r) => r.classList.toggle(OFF, at > 0 && !ticked(r)));
