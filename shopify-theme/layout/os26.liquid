@@ -98,6 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {{ content_for_header }}
 
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
+    {% render 'os26-fonts' %}
     {% render 'os26-css', name: 'os26-style' %}
     {% render 'os26-klaviyo' %}
     {% style %}
@@ -121,7 +122,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     {%- comment -%} before the page's own script: it listens to the store's "cart-update" (src/shopify/oldtheme.js) {%- endcomment -%}
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
-    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer" fetchpriority="high"></script>
+    {% render 'os26-script' %}
   </head>
 
   <body class="os26 tt_{{ template.suffix }}">

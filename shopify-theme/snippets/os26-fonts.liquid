@@ -1,10 +1,15 @@
 {% doc %}
-  Poppins on the old theme's pages from the first moment (docs/ui-spec.md: one font). The old theme asks for Archivo and for
-  six cuts of Certia by name; those names stand for Poppins here, so its text is drawn in Poppins at once. Before, it came in
-  Archivo and Certia (about 120 KB of fonts) and changed when the page script had started, seconds later on a slow line.
+  Poppins, the store's one font (docs/ui-spec.md), in the four weights of the scale. Named here and not in the stylesheet, so its
+  address is the one the pages ask for ahead.
+  "old": on the old theme's pages the names of the old theme's fonts stand for Poppins too (Archivo and six cuts of Certia). Its text
+  came in those fonts, about 120 KB of them, and changed when the page script had started, seconds later on a slow line.
   src/shopify/oldtype.js still sets the sizes. At the end of <head>: the last definition of a name wins.
+
+  @param {boolean} [old] - a page of the old theme
 {% enddoc %}
-{%- assign os26_names = 'Archivo,Certia,Certia-Medium,Certia-SemiBold,Certia-Bold,Certia-ExtraBold,Certia-Black' | split: ',' -%}
+{%- assign os26_names = 'Poppins' -%}
+{%- if old -%}{%- assign os26_names = 'Poppins,Archivo,Certia,Certia-Medium,Certia-SemiBold,Certia-Bold,Certia-ExtraBold,Certia-Black' -%}{%- endif -%}
+{%- assign os26_names = os26_names | split: ',' -%}
 {%- assign os26_weights = '400,500,600,700' | split: ',' -%}
 <style>
 {%- for os26_w in os26_weights -%}

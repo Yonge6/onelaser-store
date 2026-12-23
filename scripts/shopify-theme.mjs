@@ -1,6 +1,7 @@
 /* Builds the files of the redesign for the 1laser.com Shopify theme into shopify-theme/ (npm run theme):
    the page script and stylesheet (vite.shopify.config.mjs) plus the pictures in public/assets, all named "os26-…". */
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { transformSync } from "esbuild";
 import postcss from "postcss";
@@ -19,6 +20,36 @@ const out = "shopify-theme/assets";
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
 execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio: "inherit" });
 
+/* The page script's parts (src/shopify/boot.js). Shopify adds "?v=…" only to addresses written in Liquid, and visitors' browsers keep
+   a file without one: each part is asked for by the others with this build's own mark, so nobody mixes two builds. Every
+   request for a part must be the same address (the browser runs a second address as a second copy), hence one mark for all. */
+const PARTS = readdirSync(out).filter((f) => /^os26-(app|core|part-[\w-]+)\.js$/.test(f));
+{
+  const text = Object.fromEntries(PARTS.map((f) => [f, readFileSync(join(out, f), "utf8")]));
+  const mark = createHash("sha256").update(PARTS.map((f) => text[f]).join("\n")).digest("hex").slice(0, 12);
+  for (const f of PARTS) {
+    const code = text[f].replace(/(["'`])\.\/(os26-[\w-]+\.js)\1/g, (_, q, to) => {
+      if (to === "os26-app.js") throw new Error(`theme build: assets/${f} imports os26-app.js. Its address on the page carries Shopify's own version, so the page script would start twice. Move what ${f} needs out of src/shopify/boot.js.`);
+      if (!PARTS.includes(to)) throw new Error(`theme build: assets/${f} asks for ${to}, which the build did not make.`);
+      return `"./${to}?v=${mark}"`;
+    });
+    writeFileSync(join(out, f), code);
+  }
+  const at = (f) => `{{ '${f}' | asset_url | split: '?' | first }}?v=${mark}`;
+  writeFileSync("shopify-theme/snippets/os26-script.liquid", `{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
+  The page script (src/shopify/boot.js) and, ahead of it, the part every page needs. "High", because the page answers to taps
+  only once they are there: the store's apps ask for some twenty files of their own at the same time.
+{% enddoc %}
+<link rel="modulepreload" href="${at("os26-core.js")}" fetchpriority="high">
+<script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high"></script>
+`);
+}
+
+/* Poppins is named by snippets/os26-fonts.liquid, with the addresses the pages also ask for ahead. The stylesheet's own names lead to
+   the same files at other addresses: every weight was fetched twice. */
+writeFileSync(join(out, "os26-style.css"), readFileSync(join(out, "os26-style.css"), "utf8").replace(/@font-face\{font-family:Poppins;[^}]*\}/g, ""));
+
 /* The same stylesheet once more for the pages of the old theme that carry only the new menu and footer
    (snippets/os26-chrome.liquid): tied to our own places, so the two designs cannot restyle each other. */
 {
@@ -36,7 +67,7 @@ execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio:
 /* Prices come from the store in the visitor's currency, so the label next to them must too: cur() in src/shopify/shop.js
    (its "USD" is the only one allowed in the page script, as the fallback when the store's data is missing). */
 {
-  const fixed = (readFileSync(join(out, "os26-app.js"), "utf8").match(/USD/g) || []).length;
+  const fixed = (PARTS.map((f) => readFileSync(join(out, f), "utf8")).join("\n").match(/USD/g) || []).length;
   if (fixed !== 1) throw new Error(`theme build: the page script holds "USD" ${fixed} times, expected once (the fallback in cur()). A price label written by hand shows the wrong currency in another market: use cur() from src/shopify/shop.js.`);
 }
 
@@ -256,9 +287,9 @@ if (leaked.length) throw new Error(`theme build: the drawn pages still contain p
 /* The page script too: what the assistant, popups and the finder say in the store (they are not drawn ahead of time).
    The preview's demo notice and its return and Black Friday promises must not reach it. */
 const SCRIPT_BANNED = ["Design draft", "not a live AI", "easy returns", "Easy Returns", "Cyber Monday"];
-const script = readFileSync(join(out, "os26-app.js"), "utf8");
+const script = PARTS.map((f) => readFileSync(join(out, f), "utf8")).join("\n");
 const inScript = SCRIPT_BANNED.filter((w) => script.includes(w));
-if (inScript.length) throw new Error(`theme build: assets/os26-app.js still contains preview-only wording: ${inScript.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
+if (inScript.length) throw new Error(`theme build: the page script (assets/os26-app.js, os26-core.js, os26-part-….js) still contains preview-only wording: ${inScript.join(" | ")}. Give that text a store version (SHOP ? … : …, wording in SHOP_COPY in src/shopify/shop.js).`);
 /* Return fees: the store's own pages disagree (Refund Policy: 25% restocking fee; XRF product page: 3% payment processing
    fee plus round-trip shipping, both read 2026-12-08), so the new pages name no fee at all and send the reader to the
    Refund Policy. Take this check out only when the store states one figure everywhere. */

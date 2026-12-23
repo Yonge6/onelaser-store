@@ -34,7 +34,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
 {
   const owners = /export function OwnerReviews[\s\S]*?\n}\n/.exec(read("src/pages/Home.jsx"))?.[0] || "";
   if (!/<button [^\n]*className="irv-score"[^\n]*onClick=\{\(\) => openPopup\("reviews"/.test(owners)) fails.push('src/pages/Home.jsx, OwnerReviews: the score must be a button that opens the reviews popup (openPopup("reviews")) wherever the section stands');
-  for (const f of ["src/App.jsx", "src/shopify/entry.jsx"]) if (!/p\.kind === "trustpilot"\) return <ReviewsDialog/.test(read(f)) || !/onTrustpilot=/.test(read(f))) fails.push(`${f}: the reviews popup's Trustpilot button opens nothing (Popup: onTrustpilot, kind "trustpilot")`);
+  for (const f of ["src/App.jsx", "src/shopify/Popup.jsx"]) if (!/p\.kind === "trustpilot"\) return <ReviewsDialog/.test(read(f)) || !/onTrustpilot=/.test(read(f))) fails.push(`${f}: the reviews popup's Trustpilot button opens nothing (Popup: onTrustpilot, kind "trustpilot")`);
 }
 
 // the user (12-20): the reviews section of a Hydra page is Hydra owners only, no XRF, VertiGo or Cobra, in the section and its

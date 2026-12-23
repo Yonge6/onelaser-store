@@ -4,7 +4,7 @@ import { asset, frontImg, img, money, products } from "../lib.js";
 import { MACHINE_FITS, collections, fits, saleOn, soon } from "../data/site.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
-import { goToFinder } from "../components/Finder.jsx";
+import { goToFinder } from "../components/goToFinder.js";
 import CompareMachines, { comparable } from "../components/CompareMachines.jsx";
 import { jobFit } from "../data/compare.js";
 import { SHOP, hasOwnCollection } from "../shopify/shop.js";

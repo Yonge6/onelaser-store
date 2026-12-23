@@ -14,31 +14,8 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Footer, Header } from "../components/Chrome.jsx";
-import Home, { ReviewsDialog, TrustDialog } from "../pages/Home.jsx";
-import Collection from "../pages/Collection.jsx";
-import Supply from "../pages/Supply.jsx";
-import Consult, { Booking } from "../pages/Consult.jsx";
-import Settings from "../pages/Settings.jsx";
-import Contact from "../pages/Contact.jsx";
-import Community from "../pages/Community.jsx";
-import Stories from "../pages/Stories.jsx";
-import Rewards from "../pages/Rewards.jsx";
-import Partners from "../pages/Partners.jsx";
-import Finance from "../pages/Finance.jsx";
-import Payment from "../pages/Payment.jsx";
-import About from "../pages/About.jsx";
-import LoanForm from "../pages/LoanForm.jsx";
-import Ticket from "../pages/Ticket.jsx";
-import HelpChoose from "../pages/HelpChoose.jsx";
-import Reviews from "../pages/Reviews.jsx";
-import Catalog from "../pages/Catalog.jsx";
-import NotFound from "../pages/NotFound.jsx";
-import Search from "../pages/Search.jsx";
-import Assistant from "../components/Assistant.jsx";
 import { liftOverAppBars } from "./dock.js";
-import { CompareEntry } from "../components/CompareMachines.jsx";
 import { homeReviews, reviewSeries } from "../data/site.js";
-import PdpReviews from "../components/PdpReviews.jsx";
 import { hoverPlay } from "../hoverPlay.js";
 import { OLD_PAGE, STORE_CART, collectionKey, drawBookingCalendar, keepPart, layer, shopData, toast } from "./shop.js";
 import { byHandle } from "../lib.js";
@@ -54,28 +31,38 @@ import { keepHeadWords } from "./headwords.js";
 import { whenStyled } from "./styled.js";
 import { langReady, t, useLang } from "../i18n.js";
 
-/* Popups over the page: "finder" (Find my machine), "financing" (payment estimate), "book" (the store's own booking
-   calendar, as on the booking page), "reviews" (behind the owners' score) and "trustpilot" (from there). */
-function Popup() {
-  const [p, setP0] = useState(null);
-  /* On the booking page the calendar is already on the page (and may be in use): "book" goes there instead of opening
-     a second one in a popup. */
-  const setP = (next) => {
-    const card = next?.kind === "book" && document.querySelector("#os26-page #book");
-    if (!card) { setP0(next); return; }
-    setP0(null);
-    card.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+/* A part of the page whose code comes after the page works (src/shopify/boot.js): nothing until then. */
+function Later({ code, draw }) {
+  const [part, setPart] = useState(null);
   useEffect(() => {
-    const onPopup = (e) => setP(e.detail);
-    const onFinder = () => setP({ kind: "finder" });
+    let here = true;
+    code().then((m) => { if (here) setPart(m); }).catch(() => {});
+    return () => { here = false; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return part ? draw(part) : null;
+}
+/* When nothing else is going on: after the page works, before anyone is likely to ask. */
+const quiet = (code) => () => new Promise((go) => { if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200); }).then(code);
+
+/* Popups over the page (src/shopify/Popup.jsx). Their code is fetched once the page is quiet. Somebody who asks for one earlier gets
+   a sign that it is coming, then the popup. */
+function Popups({ code }) {
+  const [Body, setBody] = useState(null);
+  const [asked, setAsked] = useState(null);
+  useEffect(() => {
+    if (Body) return undefined;
+    let here = true;
+    const take = (m) => { if (here) setBody(() => m.default); };
+    const ask = (detail) => { setAsked(detail); code().then(take).catch(() => { if (here) { setAsked(null); toast(t("That did not load. Check your connection and try again.")); } }); };
+    const onPopup = (e) => ask(e.detail);
+    const onFinder = () => ask({ kind: "finder" });
     window.addEventListener("onelaser:popup", onPopup);
     window.addEventListener("onelaser:finder-open", onFinder);
-    return () => { window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); };
-  }, []);
-  if (!p) return null;
-  if (p.kind === "trustpilot") return <ReviewsDialog onClose={() => setP(null)} />;
-  return <TrustDialog key={p.kind} kind={p.kind} start={p} onClose={() => setP(null)} onTrustpilot={() => setP({ kind: "trustpilot" })} onBook={() => setP({ kind: "book" })}>{p.kind === "book" ? <div className="tdlg-book"><Booking /></div> : null}</TrustDialog>;
+    quiet(code)().then(take).catch(() => {});
+    return () => { here = false; window.removeEventListener("onelaser:popup", onPopup); window.removeEventListener("onelaser:finder-open", onFinder); };
+  }, [Body]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (Body) return <Body first={asked} />;
+  return asked ? <div className="os26-coming" role="status" aria-label={t("Loading…")}><i /></div> : null;
 }
 
 /* Links between the new pages keep "?view=os26" during a theme preview, and only then (src/shopify/view.js). */
@@ -148,14 +135,16 @@ function warmBooking() {
   else window.addEventListener("load", idle, { once: true });
 }
 
-function start() {
+async function start(parts, key) {
   const d = shopData();
   const home = d.page === "home" && !OLD_PAGE(); // the old home page keeps its own first screen: the menu is a plain bar there
   /* "/" tells the menu it floats over the new home page's banner. The old home page (old page, same address) gets the plain bar. */
   const path = home ? "/" : window.location.pathname === "/" ? "/index" : window.location.pathname;
-  mount("os26-header", () => <><Header path={path} /><Popup /></>); // the cart that slides in is the store's own on every page (snippets/cart-drawer.liquid)
+  mount("os26-header", () => <><Header path={path} /><Popups code={parts.popup} /></>); // the cart that slides in is the store's own on every page (snippets/cart-drawer.liquid)
   /* Only a page the redesign draws is taken over; any other page with this view keeps the text the theme printed. */
-  const page = home ? () => <Home /> : d.page === "consult" ? () => <Consult /> : d.page === "settings" ? () => <Settings /> : d.page === "financing" ? () => <Finance /> : d.page === "payment" ? () => <Payment /> : d.page === "about" ? () => <About /> : d.page === "loan" ? () => <LoanForm /> : d.page === "contact" ? () => <Contact /> : d.page === "ticket" ? () => <Ticket /> : d.page === "community" ? () => <Community /> : d.page === "stories" ? () => <Stories /> : d.page === "rewards" ? () => <Rewards /> : d.page === "partners" ? () => <Partners /> : d.page === "choose" ? () => <HelpChoose /> : d.page === "reviews" ? () => <Reviews /> : d.page === "catalog" ? () => <Catalog /> : d.page === "notfound" ? () => <NotFound /> : d.page === "search" ? () => <Search /> : d.collection ? () => <Collection handle={collectionKey(d.collection.handle)} shop={d.collection} /> : d.product && byHandle[d.product.handle] ? () => <Supply handle={d.product.handle} /> : null;
+  const code = parts.page && !(key === "home" && !home) ? await parts.page().catch(() => null) : null; // when it cannot be had, the page stays as it was drawn: readable, its links work
+  const Page = code?.default;
+  const page = !Page ? null : key === "collection" ? () => <Page handle={collectionKey(d.collection.handle)} shop={d.collection} /> : key === "product" ? (byHandle[d.product.handle] ? () => <Page handle={d.product.handle} /> : null) : () => <Page />;
   if (page) mount("os26-page", page);
   mount("os26-footer", () => <Footer />);
   /* The shopping assistant (pill at the bottom, chat panel) is on every page (scripts/check-assistant.mjs). On a product
@@ -169,10 +158,10 @@ function start() {
   }
   const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
   const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
-  mount("os26-assistant", () => <Assistant product={product} />);
+  mount("os26-assistant", () => <Later code={quiet(parts.assistant)} draw={(m) => <m.default product={product} />} />);
   /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
   const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
-  if (handle) mount("os26-compare", () => <CompareEntry handle={decodeURIComponent(handle)} talk={talks} />);
+  if (handle) mount("os26-compare", () => <Later code={quiet(parts.compare)} draw={(m) => <m.CompareEntry handle={decodeURIComponent(handle)} talk={talks} />} />);
   /* What owners say, after the videos and before the specs: this machine's owners, or the store's reviews said as they are
      (src/components/PdpReviews.jsx). The review app's own list is hidden on these pages (html.os26-revs-on, pdp.css), so nothing
      is told twice. */
@@ -184,7 +173,7 @@ function start() {
       at.before(revSpot);
       const title = (document.querySelector(".os26-pdp h1")?.textContent || "").split(" - ")[0].replace(/^OneLaser\s+/, "").replace(/^(XRF Gen2)\b.*/, "$1").replace(/™/g, "").trim();
       if (document.querySelector("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")) document.documentElement.classList.add("os26-revs-on");
-      mount("os26-revs", () => <PdpReviews name={title} series={reviewSeries(handle)} />);
+      mount("os26-revs", () => <Later code={quiet(parts.reviews)} draw={({ default: PdpReviews }) => <PdpReviews name={title} series={reviewSeries(handle)} />} />);
     }
   }
   document.documentElement.classList.add("os26-on");
@@ -197,8 +186,10 @@ function start() {
   hoverPlay(); // a video card plays while the mouse is over it (src/hoverPlay.js)
   keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }
-whenStyled(() => { // at once when the full stylesheet is there (src/shopify/styled.js)
-  start(); // the page works at once, in English
-  refurbPages();
-});
+/** Called by src/shopify/boot.js with the parts that come later. */
+export function run(parts, key) {
+  whenStyled(() => { // at once when the full stylesheet is there (src/shopify/styled.js)
+    start(parts, key).then(refurbPages); // the page works at once, in English
+  });
+}
 langReady(); // a visitor who chose another language gets it as soon as its dictionary has arrived

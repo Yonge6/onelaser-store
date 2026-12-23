@@ -3352,4 +3352,6 @@ export default {
   "Your ticket was not sent yet. Add your files again, type the new code and submit.": "チケットはまだ送信されていません。ファイルを追加し直し、新しい確認コードを入力して送信してください。",
   "An order number has up to 9 digits. Please check it.": "注文番号は最大 9 桁です。ご確認ください。",
   "This is a preview: nothing was sent.": "これはプレビューです。送信されていません。",
+  "Loading…": "読み込み中…",
+  "That did not load. Check your connection and try again.": "読み込めませんでした。接続を確認して、もう一度お試しください。",
 };

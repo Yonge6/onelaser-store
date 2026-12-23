@@ -3352,4 +3352,6 @@ export default {
   "Your ticket was not sent yet. Add your files again, type the new code and submit.": "Tu ticket aún no se ha enviado. Vuelve a añadir los archivos, escribe el nuevo código y envíalo.",
   "An order number has up to 9 digits. Please check it.": "El número de pedido tiene hasta 9 dígitos. Compruébalo.",
   "This is a preview: nothing was sent.": "Esto es una vista previa: no se ha enviado nada.",
+  "Loading…": "Cargando…",
+  "That did not load. Check your connection and try again.": "No se ha podido cargar. Comprueba tu conexión e inténtalo de nuevo.",
 };

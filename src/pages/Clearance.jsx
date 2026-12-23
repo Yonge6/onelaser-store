@@ -4,7 +4,7 @@ import { CONSULT_URL } from "../shopify/shop.js";
 import { RATES } from "../data/shipping.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { glanceRows } from "../components/Glance.jsx";
-import { goToFinder } from "../components/Finder.jsx";
+import { goToFinder } from "../components/goToFinder.js";
 import { Crumb } from "./supportParts.jsx";
 import "../list.css";
 

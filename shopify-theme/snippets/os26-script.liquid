@@ -1,0 +1,7 @@
+{% doc %}
+  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.
+  The page script (src/shopify/boot.js) and, ahead of it, the part every page needs. "High", because the page answers to taps
+  only once they are there: the store's apps ask for some twenty files of their own at the same time.
+{% enddoc %}
+<link rel="modulepreload" href="{{ 'os26-core.js' | asset_url | split: '?' | first }}?v=3f79cab45162" fetchpriority="high">
+<script type="module" src="{{ 'os26-app.js' | asset_url }}" fetchpriority="high"></script>

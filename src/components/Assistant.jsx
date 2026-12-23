@@ -15,7 +15,7 @@ import { DRAWER_FINAL_SALE, HIDDEN, MACHINE_FITS, contact, faq as storeFaq, fits
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
 import { TICKET } from "../data/supportPages.js";
 import { quickAnswers } from "./answers.js";
-import { goToFinder } from "./Finder.jsx";
+import { goToFinder } from "./goToFinder.js";
 
 /* Floating shopping assistant, after the "Shop with AI" agent on poolinstore.com (checked 2026-11-19):
    a black pill at the bottom centre whose label rotates; it opens a dark chat panel at the bottom right

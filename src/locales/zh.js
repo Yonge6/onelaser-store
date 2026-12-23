@@ -3352,4 +3352,6 @@ export default {
   "Your ticket was not sent yet. Add your files again, type the new code and submit.": "工单还没有提交成功。请重新添加文件，输入新的验证码后再提交。",
   "An order number has up to 9 digits. Please check it.": "订单号最多 9 位数字，请核对一下。",
   "This is a preview: nothing was sent.": "这是预览，没有真正提交。",
+  "Loading…": "加载中…",
+  "That did not load. Check your connection and try again.": "没加载出来。请检查网络，再试一次。",
 };

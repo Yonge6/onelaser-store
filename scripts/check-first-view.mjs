@@ -7,9 +7,11 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import postcss from "postcss";
 import { firstCss, wordsOf } from "./first-css.mjs";
 import { whenStyled } from "../src/shopify/styled.js";
+import { PAGES, pageKey, part } from "../src/shopify/boot.js";
 
 const bad = [];
 const need = (ok, text) => { if (!ok) bad.push(text); };
@@ -61,7 +63,28 @@ const fake = (media) => {
   const b = fake("print"); b.link.fire("error"); need(b.runs() === 0 && b.made.length === 1 && b.made[0].href === "s.css?v=1&again=1", "src/shopify/styled.js: a stylesheet that failed is asked for once more.");
   b.made[0]?.fire("error"); need(b.runs() === 1, "src/shopify/styled.js: when the second try fails too, the page script must still start (menu and cart work without looks).");
   const c = fake("print"); c.timers.forEach((f) => f()); need(c.runs() === 1, "src/shopify/styled.js: a stylesheet that never answers must not keep the page script waiting for ever.");
-  need(/whenStyled\(\(\) => \{[^\n]*\n\s*start\(\);/.test(readFileSync("src/shopify/entry.jsx", "utf8")), "src/shopify/entry.jsx: start() must run inside whenStyled(…).");
+  need(/whenStyled\(\(\) => \{[^\n]*\n\s*start\(parts, key\)/.test(readFileSync("src/shopify/entry.jsx", "utf8")), "src/shopify/entry.jsx: start() must run inside whenStyled(…).");
+}
+
+/* ---- the page script comes in parts (src/shopify/boot.js) ---- */
+{
+  const js = readdirSync(join(T, "assets")).filter((f) => /^os26-(app|core|part-.*)\.js$/.test(f));
+  const kb = (f) => gzipSync(read(`assets/${f}`)).length / 1024;
+  const most = { "os26-app.js": 3, "os26-core.js": 165 };
+  for (const [f, n] of Object.entries(most)) need(kb(f) <= n, `assets/${f} is ${kb(f).toFixed(0)} KB packed, at most ${n}: every page waits for it before it answers to taps. Code only some pages need belongs into a part of its own (src/shopify/boot.js).`);
+  const marks = new Set(js.flatMap((f) => [...read(`assets/${f}`).matchAll(/["'`]\.\/os26-(?:app|core|part-[\w-]+)\.js(\?v=\w+)?/g)].map((m) => m[1] || "none")));
+  need(marks.size === 1 && !marks.has("none") && read("snippets/os26-script.liquid").includes([...marks][0]), `the parts of the page script are asked for at different addresses (${[...marks].join(", ")}): the browser would run one part twice.`);
+  need(js.some((f) => f.startsWith("os26-part-finder")) && !read("assets/os26-core.js").includes("onelaser:finder\""), "the machine finder is in os26-core.js again: import goToFinder from components/goToFinder.js, not from Finder.jsx.");
+  const laid = readdirSync(join(T, "snippets")).filter((f) => f === "os26-data.liquid").map((f) => read(`snippets/${f}`)).join("");
+  for (const [, key] of laid.matchAll(/assign os26_page = '([\w-]+)'/g)) need(PAGES[key], `src/shopify/boot.js has no code for the page "${key}" (snippets/os26-data.liquid): it would stay as it was drawn, without working buttons.`);
+  need(pageKey({ page: "home" }, true) === "home" && pageKey({ page: "home" }, null) === "" && pageKey({ collection: {} }, true) === "collection" && pageKey({ product: {} }, true) === "product" && pageKey({ page: "x" }, true) === "", "src/shopify/boot.js: pageKey takes the wrong part for a page.");
+  let asked = 0; const waits = [];
+  const get = part(async () => { asked += 1; if (asked < 3) throw new Error("no signal"); return "code"; }, async (ms) => { waits.push(ms); });
+  const [one, two] = await Promise.all([get(), get()]);
+  need(one === "code" && two === "code" && asked === 3 && waits.length === 2, "src/shopify/boot.js: a part that fails is asked for again, up to twice, and once for everybody who waits.");
+  let tries = 0; const never = part(async () => { tries += 1; throw new Error("no signal"); }, async () => {});
+  await never().catch(() => {}); await never().catch(() => {});
+  need(tries === 6, "src/shopify/boot.js: after giving up, the next request for a part must start afresh.");
 }
 
 /* ---- pictures ---- */
@@ -91,7 +114,7 @@ need((read("snippets/os26-pre-home-sale.liquid").match(/fetchPriority="high"|fet
   }
   for (const f of ["layout/os26.liquid", "snippets/os26-chrome.liquid"]) {
     need(/render 'os26-first-picture'/.test(read(f)), `${f} must ask for the first picture ahead ({% render 'os26-first-picture' %}).`);
-    need(/'os26-app\.js' \| asset_url \}\}" defer="defer" fetchpriority="high"/.test(read(f)), `${f}: the page script needs fetchpriority="high"; without it the store's apps go first and the page does not answer to taps for over 14 s on a slow line.`);
+    need(/\{% render 'os26-script' %\}/.test(read(f)), `${f}: the page script comes through {% render 'os26-script' %}, which puts it ahead of the store's apps; without that the page did not answer to taps for over 12 s on a slow line.`);
   }
 }
 
@@ -99,7 +122,8 @@ need((read("snippets/os26-pre-home-sale.liquid").match(/fetchPriority="high"|fet
 {
   const theme = readFileSync("theme-patches/theme.liquid", "utf8");
   need(!/rel="preload" as="font"/.test(theme), "theme-patches/theme.liquid asks for the old theme's fonts ahead (90 KB nobody sees): these pages are set in Poppins (snippets/os26-fonts.liquid).");
-  need(/render 'os26-fonts'/.test(read("snippets/os26-chrome.liquid")), "snippets/os26-chrome.liquid must render 'os26-fonts', or the old pages start in another font and change when the page script runs.");
+  need(!/@font-face/.test(read("assets/os26-style.css")) && /render 'os26-fonts' %/.test(read("layout/os26.liquid")), "Poppins must be named by snippets/os26-fonts.liquid only: named in the stylesheet too, every weight is fetched twice.");
+  need(/render 'os26-fonts', old: true/.test(read("snippets/os26-chrome.liquid")), "snippets/os26-chrome.liquid must render 'os26-fonts', or the old pages start in another font and change when the page script runs.");
   const top = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
   need(!/stylesheet_tag/.test(top.slice(0, top.indexOf("<cart-drawer"))), "theme-patches/cart-drawer.liquid: a stylesheet in front of the closed drawer keeps the whole page white. Load it with media=\"print\" onload=\"this.media='all'\".");
   const box = readFileSync("theme-patches/main-product.liquid", "utf8"); const ahead = read("snippets/os26-chrome.liquid");

@@ -219,3 +219,10 @@ html.os26 #appointo-btn.appointo-check-avail { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .cs-bsteps li.on i, .cs-appt[data-hint] .vanilla-calendar-date, .cs-appt[data-hint] .appointo-time-div, .cs-appt[data-hint] .appointo-slot, .cs-appt[data-hint] #appointo-next { animation: none !important; }
 }
+
+/* A popup somebody asked for while its code is still on the way (Popups in entry.jsx) */
+.os26-coming { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; background: rgba(10, 12, 18, .38); animation: os26-coming-in .2s .15s both; }
+.os26-coming i { width: 40px; height: 40px; border: 3px solid rgba(255, 255, 255, .35); border-top-color: #fff; border-radius: 50%; animation: os26-coming-turn .8s linear infinite; }
+@keyframes os26-coming-in { from { opacity: 0; } }
+@keyframes os26-coming-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .os26-coming i { animation-duration: 3s; } }

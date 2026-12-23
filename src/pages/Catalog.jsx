@@ -4,7 +4,7 @@ import { collections } from "../data/site.js";
 import { LIST_LEAD, LIST_PICS, startPrice } from "../data/listPages.js";
 import { COLLECTION_URL, CONSULT_URL, PRERENDER, shopData } from "../shopify/shop.js";
 import { Icon, Link } from "../components/ui.jsx";
-import { goToFinder } from "../components/Finder.jsx";
+import { goToFinder } from "../components/goToFinder.js";
 import { Crumb } from "./supportParts.jsx";
 import "../list.css";
 

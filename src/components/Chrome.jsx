@@ -5,7 +5,7 @@ import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg } f
 import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer, soon } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
-import { goToFinder } from "./Finder.jsx";
+import { goToFinder } from "./goToFinder.js";
 import { fitHeader } from "./fitHeader.js";
 import { findProducts, kindWords } from "./findProducts.js";
 import { SHOP, cur } from "../shopify/shop.js";

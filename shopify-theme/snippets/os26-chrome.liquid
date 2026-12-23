@@ -22,7 +22,7 @@
   {%- when 'head' -%}
     {% render 'os26-first-picture' %}
     <link rel="preload" as="font" type="font/woff2" href="{{ 'os26-poppins-latin-600-normal.woff2' | asset_url }}" crossorigin>
-    {% render 'os26-fonts' %}
+    {% render 'os26-fonts', old: true %}
     {% render 'os26-css', name: 'os26-chrome' %}
     {%- comment -%} The old footer loaded the theme's payment-icon list styles; the product page's "Safe & secure checkout" row needs them too {%- endcomment -%}
     {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
@@ -59,7 +59,7 @@
     {%- endif %}
     {% render 'os26-seo' %}
     {% render 'os26-data' %}
-    <script src="{{ 'os26-app.js' | asset_url }}" defer="defer" fetchpriority="high"></script>
+    {% render 'os26-script' %}
   {%- when 'header' -%}
     <div id="os26-header">{%- render 'os26-pre-header', home: false -%}</div>
     <a id="cart-icon-bubble" href="{{ routes.cart_url }}" style="display:none!important" tabindex="-1" aria-hidden="true"></a>
