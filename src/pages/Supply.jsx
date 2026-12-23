@@ -89,12 +89,14 @@ function Cost({ variant, sheet }) {
   );
 }
 
-/** The bottom bar: only while the page's own button is out of view. */
+/** The bottom bar: only while the page's own button is out of view. The button itself, not the box around it: the booking app puts a button of
+    its own in there, so the box is watched, less what stands above the button in it and the button's upper part. */
 function Bar({ watch, price, line, button }) {
   const [on, setOn] = useState(false);
   useEffect(() => {
     if (!watch.current) return undefined;
-    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting), { rootMargin: `0px 0px -${previewBar()}px` });
+    const b = watch.current.querySelector(".buy, .buy-now, #appointo-btn"), above = b ? Math.max(0, Math.round(b.getBoundingClientRect().top - watch.current.getBoundingClientRect().top)) : 0;
+    const io = new IntersectionObserver(([e]) => setOn(!e.isIntersecting), { rootMargin: `0px 0px -${previewBar() + above + 20}px` });
     io.observe(watch.current);
     return () => io.disconnect();
   }, [watch]);
@@ -322,10 +324,9 @@ const mine = () => { try { const k = localStorage.getItem(MINE); return MACHINE_
    Kept by scripts/check-booking-popup.mjs. */
 const openBooking = (e) => {
   if (e?.target?.closest?.("#appointo-btn")) return; // the app's own button: it opens the calendar itself
-  const b = document.getElementById("appointo-btn");
-  if (b) b.click(); else wish(); // the app has not made it yet: opened as soon as it has
+  wish();
 };
-let wish = () => {}; // set by BookButton while it is on the page
+let wish = () => {}; // opens the calendar, now or as soon as it can: set by BookButton while it is on the page
 /* The app's button is a plain <div>: made reachable and usable from the keyboard like a button, and its English label
    (the app writes it again after loading its calendar) shown in the page's language, as the bottom bar's. */
 const labelBooking = (el) => {
@@ -380,7 +381,7 @@ function BookButton({ handle }) {
       el.replaceChildren(b);
     };
     if (pre) el.append(...pre.childNodes); else plain();
-    const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.id === "appointo-btn") { e.preventDefault(); e.target.click(); } };
+    const key = (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("#appointo-btn, .appointo-custom-btn")) { e.preventDefault(); e.target.click(); } };
     /* came here to book (bookingUrl, src/data/supplies.js: cart suggestions, home, assistant): the calendar opens as soon
        as the app has made its button, once */
     /* the app may leave our place alone and make a button of its own elsewhere: that one opens the calendar too (openBooking) */
@@ -391,7 +392,7 @@ function BookButton({ handle }) {
       if (window.location.hash !== "#book" && Date.now() > until) { clearInterval(opening); return; } // the visitor went on to another part of the page
       if (bookingOpen()) {
         clearInterval(opening);
-        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+        if (window.location.hash === "#book") window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
         return;
       }
       const b = usable();
@@ -399,7 +400,6 @@ function BookButton({ handle }) {
       tapped = b; at = Date.now();
       b.click();
     };
-    if (window.location.hash === "#book") opening = setInterval(openIt, 250);
     const ready = () => labelBooking(el);
     const watch = new MutationObserver(ready);
     watch.observe(el, { childList: true, subtree: true });
@@ -408,19 +408,30 @@ function BookButton({ handle }) {
     /* the app's answer was refused or lost: asked again (booking.js), or the button would do nothing. Until its calendar is loaded the app
        keeps its button half faded. */
     const keep = keepAsking({ who: handle, redo: true, here: () => bookingOpen() || !isLive(handle) || !!usable(), ask: (again) => { if (again) plain(); window.onRefreshAppointoWidget(); }, asked: !!pre });
-    /* a press before the button is ready is kept for half a minute. After the free call's popup was open on this page the app serves the call
-       (isLive, booking.js), our button opens nothing, and asked again the app would draw the training's calendar into the button's own place: the
-       page starts anew and opens it ("#book"). Only when the button is pressed, so what was typed in the call's popup stays until then. */
-    wish = () => { until = Date.now() + 30000; tapped = null; clearInterval(opening); opening = setInterval(openIt, 250); };
-    const take = (e) => {
-      if (isLive(handle) || !e.target.closest?.("#appointo-btn")) return;
+    /* Every way to the calendar (the button, the bottom bar, a link to "#book" from another page or from this one's side cart) comes through
+       here. A press before the button is ready is kept for half a minute. After the free call's popup was open on this page the app serves the
+       call (isLive, booking.js), our button opens nothing, and asked again the app would draw the training's calendar into the button's own
+       place: the page starts anew and opens it. Only when it is asked for, so what was typed in the call's popup stays until then. */
+    const start = () => { until = Date.now() + 30000; tapped = null; clearInterval(opening); opening = setInterval(openIt, 250); openIt(); };
+    wish = () => {
+      if (!isLive(handle)) {
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search + "#book");
+        window.location.reload();
+        return;
+      }
+      start();
+    };
+    const take = (e) => { // the app's own button, pressed while it can open nothing
+      if (!e.target.closest?.("#appointo-btn") || (isLive(handle) && usable())) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      window.location.hash = "#book";
-      window.location.reload();
+      wish();
     };
     document.addEventListener("click", take, true);
+    const sent = () => { if (window.location.hash !== "#book") return; document.querySelector("cart-drawer.active")?.close?.(); wish(); };
+    window.addEventListener("hashchange", sent);
+    if (window.location.hash === "#book") start(); // never a new page from here: it could go round in circles
     const paid = watchPopup(handle);
-    return () => { keep.stop(); paid(); clearInterval(opening); document.removeEventListener("click", take, true); wish = () => {}; watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
+    return () => { keep.stop(); paid(); clearInterval(opening); document.removeEventListener("click", take, true); window.removeEventListener("hashchange", sent); wish = () => {}; watch.disconnect(); el.removeEventListener("keydown", key); const held = document.createElement("div"); held.append(...el.childNodes); keepPart("booking-btn", held); };
   }, [handle]);
   useEffect(() => labelBooking(host.current)); // a language picked later: drawn again in it
   if (!SHOP) return <div className="su-add su-book"><button type="button" className="buy-now">{t("Schedule Your Time")}</button></div>;

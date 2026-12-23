@@ -8,6 +8,7 @@
 <style>
   html:has(#PBarNextFrameWrapper) :is(.os26-bar,.os26-paybar,.ip-bar,.cs-bar,.sticky-bar,.ic-bar,.ik-bar){bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
   html:has(#PBarNextFrameWrapper) :is(.ai-pill,.ai-nudge,.to-top){margin-bottom:68px!important}
+  @media (max-width: 860px) { html:has(#PBarNextFrameWrapper) .il-filter{height:calc(100% - 68px - env(safe-area-inset-bottom,0px))!important} }
   html:has(#PBarNextFrameWrapper) cart-drawer #CartDrawer .drawer__inner{height:calc(100% - 68px - env(safe-area-inset-bottom,0px))!important}
 </style>
 {%- endif -%}
