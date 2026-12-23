@@ -1,5 +1,5 @@
 /* The block a picture shows as while it is on its way (waiting.js). In the page itself, so it is there before any stylesheet. */
-:is(img, video)[data-os26-wait~="on"], img[data-os26-wait~="no"] {
+:is(img, video):is([data-os26-wait~="on"], [data-os26-wait~="no"]) {
   background-color: var(--os26-block, #e3e7ef) !important;
   background-image: linear-gradient(100deg, transparent 25%, var(--os26-glow, rgba(255, 255, 255, .95)) 50%, transparent 75%) !important;
   background-size: 200% 100% !important;

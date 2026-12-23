@@ -7,46 +7,54 @@
 (function (w, d) {
   if (!w.MutationObserver || !w.IntersectionObserver) return;
   var KEY = "data-os26-wait", OURS = "#MainContent,#os26-page,#os26-header,#os26-footer,#os26-assistant,#os26-layer,cart-drawer,dialog.os26-sheet";
-  var since = new WeakMap();
+  var since = new WeakMap(), watched = new WeakSet(); // not read from the mark: a copy of a picture (pdp.js puts copies in its popups) brings the mark along
   var state = function (el, v) { if (v === null) el.removeAttribute(KEY); else if (el.getAttribute(KEY) !== v) el.setAttribute(KEY, v); };
-  // light words around a picture mean a dark ground: a light block there would swallow them
-  var ground = function (el) { var c = (w.getComputedStyle(el.parentNode).color.match(/[\d.]+/g) || []).map(Number); return c.length > 2 && c[0] + c[1] + c[2] > 540 ? " dark" : ""; };
+  var light = function (el) { var c = (w.getComputedStyle(el).color.match(/[\d.]+/g) || []).map(Number); return c.length > 2 && c[0] + c[1] + c[2] > 540; };
+  // light words around a picture, or laid over it (beside it in the code), mean a dark ground: a light block there would swallow them
+  var over = function (el, wide) {
+    for (var x = el.nextElementSibling, i = 0; x && i < 3; x = x.nextElementSibling, i++)
+      if (x.tagName !== "BUTTON" && x.textContent.trim() && x.offsetWidth > wide * 0.4 && w.getComputedStyle(x).position === "absolute" && light(x)) return true;
+    return false;
+  };
+  var ground = function (el) { var up = el.parentElement; return up && (light(up) || over(el, el.offsetWidth) || over(up, el.offsetWidth)) ? " dark" : ""; };
+  var ours = function (el) { return el.closest(OURS) && !el.closest('[class*="os26-spin"]') && !/\.svg(\?|$)|^data:/.test(el.currentSrc || el.src || ""); }; // the turning machine has its own way of waiting (spin.css)
+  var drop = function (el) { near.unobserve(el); watched.delete(el); since.delete(el); };
   var near = new w.IntersectionObserver(function (list) {
     list.forEach(function (x) {
       var el = x.target, v = el.getAttribute(KEY);
-      if (v === null || /^no/.test(v)) { near.unobserve(el); return; }
+      if (v === null || /^no/.test(v) || !el.isConnected) { drop(el); return; } // moved elsewhere: start() has it again there
       if (!x.isIntersecting) { state(el, ""); return; }
-      if (v === "" && w.getComputedStyle(el).animationName !== "none") { near.unobserve(el); state(el, null); return; } // it has a movement of its own (the finder's scenes)
+      if (v === "" && w.getComputedStyle(el).animationName !== "none") { drop(el); state(el, null); return; } // it has a movement of its own (the finder's scenes)
       if (!since.has(el)) since.set(el, Date.now());
       state(el, "on" + ground(el));
     });
   }, { rootMargin: "200px" });
-  var start = function (el) {
-    if (el.hasAttribute(KEY) && !/^no/.test(el.getAttribute(KEY))) return;
-    state(el, ""); since.delete(el); near.observe(el);
-  };
+  var start = function (el) { if (watched.has(el)) return; state(el, ""); watched.add(el); near.observe(el); };
   var end = function (el, failed) {
     var was = el.getAttribute(KEY), at = since.get(el);
+    drop(el);
     if (was === null) return;
-    near.unobserve(el); since.delete(el); state(el, failed ? "no" + ground(el) : null);
+    state(el, failed ? "no" + ground(el) : null);
     // seen as a block long enough: the picture comes in softly. One that is hidden, or moves by itself, is left alone.
     if (failed || !at || Date.now() - at < 150 || !el.animate || w.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var s = w.getComputedStyle(el);
     if (s.opacity === "1" && s.animationName === "none") el.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
   };
   var look = function (el) {
-    if (!el.closest(OURS) || el.closest('[class*="os26-spin"]')) return; // the turning machine has its own way of waiting (spin.css)
+    if (!ours(el)) return;
     if (el.tagName === "VIDEO") {
-      if (!el.poster || el.readyState > 1 || el.__os26Poster === el.poster) return;
-      var pic = new w.Image(), from = el.__os26Poster = el.poster, done = function (e) { if (el.__os26Poster === from) end(el, e.type === "error"); };
-      pic.onload = pic.onerror = done; pic.src = from; // the same address the video asks for: one request
-      if (!pic.complete) start(el);
-    } else if (!el.complete && !/\.svg(\?|$)|^data:/.test(el.currentSrc || el.src)) start(el);
-    else if (el.complete && el.naturalWidth) end(el);
+      if (!el.poster || el.readyState > 1) { el.__os26Poster = ""; end(el); return; }
+      if (el.__os26Poster === el.poster && watched.has(el)) return;
+      var pic = new w.Image(), from = el.__os26Poster = el.poster;
+      pic.onload = pic.onerror = function (e) { if (el.__os26Poster === from) end(el, e.type === "error"); };
+      pic.src = from; // the same address the video asks for: one request
+      if (!pic.complete) start(el); else end(el);
+    } else if (!el.complete) start(el);
+    else if (el.naturalWidth) end(el);
   };
   d.addEventListener("load", function (e) { if (e.target.tagName === "IMG") end(e.target); }, true);
   d.addEventListener("loadeddata", function (e) { if (e.target.tagName === "VIDEO") end(e.target); }, true);
-  d.addEventListener("error", function (e) { var el = e.target; if (el.tagName === "IMG" && el.closest(OURS)) { if (!el.hasAttribute(KEY)) state(el, ""); end(el, true); } }, true);
+  d.addEventListener("error", function (e) { var el = e.target; if (el.tagName === "IMG" && ours(el)) { state(el, ""); end(el, true); } }, true);
   var all = function (el) { if (el.nodeType !== 1) return; if (/^(IMG|VIDEO)$/.test(el.tagName)) look(el); else if (el.firstElementChild) el.querySelectorAll("img,video[poster]").forEach(look); };
   new w.MutationObserver(function (list) {
     list.forEach(function (m) { if (m.type === "attributes") all(m.target); else m.addedNodes.forEach(all); });

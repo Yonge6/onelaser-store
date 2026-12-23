@@ -11,11 +11,11 @@ const page = () => {
   const win = {
     MutationObserver: class { constructor(f) { mo.f = f; } observe() {} },
     IntersectionObserver: class { constructor(f) { io.f = f; } observe(e) { seen.add(e); } unobserve(e) { seen.delete(e); } },
-    getComputedStyle: (e) => ({ color: e.words || "rgb(20, 20, 20)", opacity: e.op || "1", animationName: e.own || "none" }), matchMedia: () => ({ matches: false }), Image: class { set src(v) { win.posters.push(this); this.url = v; } }, posters: [],
+    getComputedStyle: (e) => ({ color: e.words || "rgb(20, 20, 20)", position: e.pos || "static", opacity: e.op || "1", animationName: e.own || "none" }), matchMedia: () => ({ matches: false }), Image: class { constructor() { win.posters.push(this); } }, posters: [],
   };
   const doc = { documentElement: { nodeType: 1, tagName: "HTML", firstElementChild: null }, addEventListener: (t, f) => { on[t] = f; } };
   new Function("window", "document", "Date", code)(win, doc, { now: () => clock });
-  const pic = (o = {}) => { const a = {}; const e = { nodeType: 1, tagName: "IMG", complete: false, src: "x.webp", parentNode: { words: o.words }, faded: 0, hasAttribute: (k) => k in a, getAttribute: (k) => a[k] ?? null, setAttribute: (k, v) => { a[k] = v; }, removeAttribute: (k) => { delete a[k]; }, closest: (q) => (q.includes("os26-spin") ? !!o.spin : !o.foreign), animate: () => { e.faded += 1; }, ...o }; return e; };
+  const pic = (o = {}) => { const a = {}; const e = { nodeType: 1, tagName: "IMG", complete: false, src: "x.webp", isConnected: true, offsetWidth: 300, nextElementSibling: null, parentElement: { words: o.words, nextElementSibling: null }, faded: 0, hasAttribute: (k) => k in a, getAttribute: (k) => a[k] ?? null, setAttribute: (k, v) => { a[k] = v; }, removeAttribute: (k) => { delete a[k]; }, closest: (q) => (q.includes("os26-spin") ? !!o.spin : !o.foreign), animate: () => { e.faded += 1; }, ...o }; return e; };
   const add = (e) => { mo.f([{ type: "childList", addedNodes: [e] }]); return e; };
   const show = (e, is = true) => { if (seen.has(e)) io.f([{ target: e, isIntersecting: is }]); };
   return { on, win, mo, pic, add, show, seen };
@@ -40,6 +40,15 @@ const page = () => {
   const film = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(film); need(film.getAttribute(K) === "on", "waiting.js: a video's first picture waits as a block too.");
   p.win.posters[0].onload({ type: "load" }); need(film.getAttribute(K) === null, "waiting.js: and the block goes when that picture is there.");
 }
+{
+  const p = page(), first = p.add(p.pic()), copy = p.pic(); copy.setAttribute(K, first.getAttribute(K)); p.add(copy); p.show(copy); need(copy.getAttribute(K) === "on", "waiting.js: a copy of a waiting picture (the popups of pdp.js) must move too, though it brings the mark along.");
+  const words = { tagName: "SPAN", textContent: "Tumblers", offsetWidth: 300, pos: "absolute", words: "rgb(255, 255, 255)", nextElementSibling: null }, under = p.add(p.pic({ nextElementSibling: words })); p.show(under); need(under.getAttribute(K) === "on dark", "waiting.js: light words laid over a picture need a dark block.");
+  const film = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(film); p.win.posters.at(-1).onerror({ type: "error" }); need(film.getAttribute(K) === "no", "waiting.js: a video whose first picture failed becomes a still block.");
+  const gone = p.add(p.pic({ tagName: "VIDEO", poster: "p.jpg", readyState: 0 })); p.show(gone); gone.poster = ""; p.mo.f([{ type: "attributes", target: gone }]); p.win.posters.at(-1).onerror({ type: "error" }); need(gone.getAttribute(K) === null, "waiting.js: without its first picture a video waits for nothing.");
+  const spin = p.pic({ spin: true }), svg = p.pic({ src: "a.svg" }); p.on.error({ target: spin }); p.on.error({ target: svg }); need(spin.getAttribute(K) === null && svg.getAttribute(K) === null, "waiting.js: what is left alone while it comes is left alone when it fails.");
+  const lost = p.add(p.pic({ isConnected: false })); p.show(lost); need(!p.seen.has(lost), "waiting.js: a picture taken off the page must not be watched on.");
+}
+need(/^:is\(img, video\):is\(\[data-os26-wait~="on"\], \[data-os26-wait~="no"\]\) \{/m.test(css), "waiting.css: pictures and videos, on their way or failed, all need the block's colour.");
 need(/\[data-os26-wait~="on"\] \{ animation: os26-wait-light/.test(css) && /prefers-reduced-motion: reduce/.test(css), "waiting.css: the block needs its moving light, and stillness for who asked for it.");
 { // a name used twice: the later stylesheet's movement wins and the light stands still
   const all = ["src/styles.css", ...readdirSync("src/shopify").filter((f) => f.endsWith(".css")).map((f) => `src/shopify/${f}`)].flatMap((f) => [...read(f).matchAll(/@keyframes ([\w-]+)/g)].map((m) => m[1]));
