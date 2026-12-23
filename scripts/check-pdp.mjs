@@ -9,6 +9,7 @@ import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 
 const fails = [];
+const LOOKALIKE = [["g6Dcglv9sxE", "ZQ_VhgOepXE"]]; // two films, one cover: never on one page
 // the team's pictures that show every feature of a machine at once
 // words printed in a team picture above the cards (lower case, CO2 with a plain 2)
 const BANNER_WORDS = {
@@ -85,7 +86,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
   if (/document\.querySelectorAll\("\.os26-doc/.test(js)) fails.push("src/shopify/pdp.js: closing a popup clears .os26-doc on the whole page and so empties the form's popup that waits ready: clear inside the sheet's body only");
   if (/os26-hl-proof/.test(js + css + read("shopify-theme/sections/os26-pdp-highlights.liquid"))) fails.push("a proof (owner's words, test video) lies over a tile's picture again (os26-hl-proof): the user wants it in the popup (12-20)");
   // the user (12-20): "按图的比例固定高度，图不能裁剪，图上下不能留空"
-  if (!/\.main-background-image img \{ width: 100% !important; height: auto !important;[^}]*object-fit: contain !important/.test(css) || !/\.product-card-img img \{[^}]*height: auto !important; object-fit: contain !important/.test(css)) fails.push("src/shopify/pdp.css: a card's picture must keep its own shape (height: auto, object-fit: contain): it is cut or leaves a band otherwise");
+  if (!/\.main-background-image img \{ position: static !important;[^}]*?width: 100% !important; height: auto !important;[^}]*object-fit: contain !important/.test(css) || !/\.product-card-img img \{[^}]*height: auto !important; object-fit: contain !important/.test(css)) fails.push("src/shopify/pdp.css: a card's picture must keep its own shape (height: auto, object-fit: contain): it is cut or leaves a band otherwise");
   if (!/\n    fitCards\(body\);/.test(js)) fails.push("src/shopify/pdp.js: popups must run fitCards(body) when they open: words taller than their picture leave an empty band under it");
   if (!/#MainContent a\[href\*="webforms\.pipedrive\.com"\]/.test(js) || !/#MainContent a\[href\*="\/pages\/sales-consultation"\]/.test(js)) fails.push("src/shopify/pdp.js: every brochure or advice form and every free-call link of a machine's page opens a popup, not a page (the user, 12-20)");
   if (!/const said = proof\(card\);/.test(js)) fails.push("src/shopify/pdp.js: the popups no longer show the card's proof (proof(card) in answer())");
@@ -280,6 +281,7 @@ for (const name of names) {
     const films = Object.values(sections).filter((s) => s.type === "Slide-introduction-imgs" && !s.disabled).flatMap((s) => s.block_order.map((k) => s.blocks[k].settings));
     const ids = films.map((f) => /v=([\w-]{11})/.exec(f.youtube_url)?.[1]);
     if (new Set(ids).size !== ids.length) say("a video stands on the page twice");
+    for (const pair of LOOKALIKE) if (pair.every((v) => ids.includes(v))) say(`the videos ${pair.join(" and ")} have the same cover but for a word and look like one film twice ("重复", the user 12-23): keep one of them (scripts/pdp-templates.py, pdp-plans.py)`);
     // six in each block; the Cobra has three videos in all (12-21)
     for (const s of Object.values(sections).filter((x) => x.type === "Slide-introduction-imgs" && !x.disabled)) if (s.block_order.length !== (family === "cobra" ? 3 : 6)) say(`"${s.settings.title}" shows ${s.block_order.length} videos: six in each tab (docs/machine-page-sample.md)`);
     // the sample for the other machine pages (the user, 12-21; docs/machine-page-sample.md)

@@ -64,6 +64,7 @@ PAIR = dict(size="top", claim="Pro or Hybrid", title="Pick the lasers your work 
 # (YouTube id, tag, title, channel, picture type); the picture is OneLaser-Hydra_Gen2-hydra-video-<id> in the shop's files.
 REVIEW = ("y0YUu-4rx7A", "HYDRA 9 GEN1 · FULL REVIEW", "Should you get an industrial-size laser?", "Make or Break Shop", "webp")
 ENGRAVE = ("g6Dcglv9sxE", "HYDRA 9 GEN1 · ENGRAVING TEST", "RF vs. glass tube: which engraves better?", "Wrico Goods", "jpg")
+# ENGRAVE and CUTS are two films with one and the same cover but for a word: a page shows one of them (the user, 12-23: "重复")
 CUTS = ("ZQ_VhgOepXE", "HYDRA 9 GEN1 · CUT TEST", "RF vs. glass tube: which cuts better?", "Wrico Goods", "webp")
 DOOR = ("PLChFiyF-hs", "HYDRA 9 GEN1 · DELIVERY", "Will a Hydra 9 fit through a door?", "Wrico Goods", "jpg")
 TUMBLERS = ("sk-OcNSGa1o", "HYDRA 7 · TUMBLERS", "A small tumbler run on the Hydra 7", "Woodwork by Allan", "jpg")
@@ -99,7 +100,7 @@ def hydra(n):
     heading="Why shops pick Hydra Gen2.",
     text="Five things that matter when orders start stacking up.",
     grid=True, more_heading="More Hydra features.", own_specs=n, number=str(n),
-    videos={TESTS: ([REVIEW, SETUP, TUMBLERS, KEYCHAINS, LONGBOARD, ENGRAVE] if seven else [REVIEW, SETUP, ENGRAVE, CUTS, HATS, DOOR if n == 9 else FIRSTJOB],
+    videos={TESTS: ([REVIEW, SETUP, TUMBLERS, KEYCHAINS, LONGBOARD, ENGRAVE] if seven else [REVIEW, SETUP, CUTS, FIRSTJOB, HATS, DOOR if n == 9 else KEYCHAINS],
                     "Hands-on reviews and side-by-side tests. Each card names the machine in the video."),
             STORIES: ([YEARTRUTH, *([POTTERY, INTERIORS, MAPS] if n == 13 else [INTERIORS, MAPS, POTTERY]), YEAR, SIXMONTHS],
                       "From custom car interiors to pottery tools and maps: see how owners put Hydra to work.")},
@@ -607,6 +608,15 @@ def follow(data, plan, sample):
         for old, new in [DOORS, *FEE]:
             raw = raw.replace(old, new)
         sections[key] = json.loads(raw)
+    # words and icons copied along from another machine's page (VertiGo's materials: a tree for glass, "large-format projects")
+    for key, fix in plan.get("reword", {}).items():
+        for name, value in fix.get("settings", {}).items():
+            sections[key]["settings"][name] = value
+        for tab, icon in fix.get("icons", {}).items():
+            hit = [b["settings"] for b in sections[key]["blocks"].values() if b["settings"].get("tab_title") == tab]
+            if len(hit) != 1:
+                raise SystemExit("%s: %s has no single tab \"%s\" for its icon" % (plan["name"], key, tab))
+            hit[0]["tab_icon"] = icon
     # the questions of the old folding list, word for word, in the list the newer pages use
     if plan.get("faq_from") in sections:
         rows = [b["settings"] for b in (sections[plan["faq_from"]]["blocks"][k] for k in sections[plan["faq_from"]]["block_order"]) if not b.get("disabled")]

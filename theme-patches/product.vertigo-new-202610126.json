@@ -2711,7 +2711,7 @@
           "type": "material",
           "settings": {
             "tab_title": "Coated Metal",
-            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M221.66,90.34h0l-56-56A8,8,0,0,0,160,32H40a8,8,0,0,0-8,8V160a8,8,0,0,0,2.3,5.61l56,56h0A8,8,0,0,0,96,224H216a8,8,0,0,0,8-8V96A8,8,0,0,0,221.66,90.34ZM168,59.31,196.69,88H168ZM88,196.69,59.31,168H88ZM88,152H48V59.31l40,40ZM59.31,48H152V88H99.31ZM152,104v48H104V104ZM104,208V168h52.69l40,40Zm104-11.31-40-40V104h40Z\"></path></svg>",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path style=\"fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round\" d=\"M56 40h144M68 40l16 176h88l16-176M73 96h110\"></path></svg>",
             "image": "shopify://shop_images/vertigo-material-metal-editorial-v3.webp",
             "subtitle": "Coated Metal",
             "title": "Crisp detail on compatible coatings.",
@@ -2724,7 +2724,7 @@
           "type": "material",
           "settings": {
             "tab_title": "Glass",
-            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z\"></path></svg>",
             "image": "shopify://shop_images/vertigo-material-glass-editorial-v3.webp",
             "subtitle": "Glass",
             "title": "Personalized glassware, kept upright.",
@@ -2737,7 +2737,7 @@
           "type": "material",
           "settings": {
             "tab_title": "Coated Mugs",
-            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M239.89,198.12l-14.26-120a16,16,0,0,0-16-14.12H176a48,48,0,0,0-96,0H46.33a16,16,0,0,0-16,14.12l-14.26,120A16,16,0,0,0,20,210.6a16.13,16.13,0,0,0,12,5.4H223.92A16.13,16.13,0,0,0,236,210.6,16,16,0,0,0,239.89,198.12ZM128,32a32,32,0,0,1,32,32H96A32,32,0,0,1,128,32ZM32,200,46.33,80H80v24a8,8,0,0,0,16,0V80h64v24a8,8,0,0,0,16,0V80h33.75l14.17,120Z\"></path></svg>",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path style=\"fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round\" d=\"M48 72h128v104a32 32 0 0 1-32 32H80a32 32 0 0 1-32-32ZM176 96h16a28 28 0 0 1 28 28v8a28 28 0 0 1-28 28h-16\"></path></svg>",
             "image": "shopify://shop_images/vertigo-material-mugs-editorial-v3.webp",
             "subtitle": "Coated Mugs",
             "title": "Personalized coated mugs, made your own.",
@@ -2750,7 +2750,7 @@
           "type": "material",
           "settings": {
             "tab_title": "Wood Cylinders",
-            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z\"></path></svg>",
+            "tab_icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>",
             "image": "shopify://shop_images/vertigo-material-wood-editorial-v3.webp",
             "subtitle": "Wood Cylinders",
             "title": "More than drinkware.",
@@ -2775,7 +2775,7 @@
         "title": "From material choice to sellable work.",
         "header_size": 48,
         "header_phone_size": 32,
-        "description": "Large-format projects. Repeatable batches. Fine engraving detail.",
+        "description": "Single gifts, repeat batches, fine engraved detail.",
         "text_row": "left",
         "section_background": "#ffffff",
         "card_background": "#fafafa",

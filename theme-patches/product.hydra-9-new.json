@@ -705,13 +705,13 @@
         "video_4": {
           "type": "Slide-introduction-imgs",
           "settings": {
-            "youtube_url": "https://www.youtube.com/watch?v=ZQ_VhgOepXE",
-            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-ZQ_VhgOepXE.webp",
-            "subtitle": "HYDRA 9 GEN1 · CUT TEST",
-            "content": "<p>RF vs. glass tube: which cuts better?</p>",
+            "youtube_url": "https://www.youtube.com/watch?v=uB9iavKPw44",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-uB9iavKPw44.jpg",
+            "subtitle": "HYDRA 13 · FIRST JOB",
+            "content": "<p>Connect to LightBurn and run a first project</p>",
             "head_title": "",
             "description": "",
-            "author": "Wrico Goods",
+            "author": "Bearded Builds Co",
             "video_tags": "04 / 06"
           }
         },

@@ -350,6 +350,12 @@ VERTIGO = dict(
           "product_specs_accordion_qmjcgg", "one_combination_blocks_JLgdhA", "product_feature_faq_EewpQy"],
     trust=("one_combination_blocks_JLgdhA", "vertigo"), specs="product_specs_accordion_qmjcgg", nav=NAV,
     spec_rows={"Limited warranty": ("Limited warranty", None)},
+    # the block came from the Hydra page with Hydra's words and icons (a tumbler, a wine glass, a mug, a tree)
+    reword={"one_material_showcase_tabs_9DHTic": dict(settings={"description": "Single gifts, repeat batches, fine engraved detail."}, icons={
+        "Coated Metal": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path style=\"fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round\" d=\"M56 40h144M68 40l16 176h88l16-176M73 96h110\"></path></svg>",
+        "Glass": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z\"></path></svg>",
+        "Coated Mugs": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path style=\"fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round\" d=\"M48 72h128v104a32 32 0 0 1-32 32H80a32 32 0 0 1-32-32ZM176 96h16a28 28 0 0 1 28 28v8a28 28 0 0 1-28 28h-16\"></path></svg>",
+        "Wood Cylinders": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" fill=\"currentColor\" viewbox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M198.1,62.59a76,76,0,0,0-140.2,0A71.71,71.71,0,0,0,16,127.8C15.9,166,48,199,86.14,200A72.09,72.09,0,0,0,120,192.47V232a8,8,0,0,0,16,0V192.47A72.17,72.17,0,0,0,168,200l1.82,0C208,199,240.11,166,240,127.8A71.71,71.71,0,0,0,198.1,62.59ZM169.45,184a56.08,56.08,0,0,1-33.45-10v-41l43.58-21.78a8,8,0,1,0-7.16-14.32L136,115.06V88a8,8,0,0,0-16,0v51.06L83.58,120.84a8,8,0,1,0-7.16,14.32L120,156.94v17a56,56,0,0,1-33.45,10C56.9,183.23,31.92,157.52,32,127.84A55.77,55.77,0,0,1,67.11,76a8,8,0,0,0,4.53-4.67,60,60,0,0,1,112.72,0A8,8,0,0,0,188.89,76,55.79,55.79,0,0,1,224,127.84C224.08,157.52,199.1,183.23,169.45,184Z\"></path></svg>"})},
     new_reel=("slide_introduction_imgs_os26s", "slide_introduction_imgs_mig8DG"),
     videos={"slide_introduction_imgs_mig8DG": (films("CwMCGw1aPTA", "G9fXsZAbUXs", "wlpuuP4DtHU", "tyvjqkY0ZF8", "j4eXCvOsSkg", "RwzgXkNNXC8"), "A trade show visit, a review, a batch test, full wraps and glass."),
             "slide_introduction_imgs_os26s": (films("Yhfbj7ujNXQ", "1WOh36-VBWs", "qAn4HhGjRDs", "PUctcoaOtiA", "4HJYrNMQaj4", "GvKcqmfL5Ls"), "Set it up, prepare the artwork and get more out of an upright laser.")},
@@ -462,7 +468,7 @@ def hydra1(n):
         popup_only="1743494324cf198a9c" if n == 9 else "1743495047906ea9ae",
         zoom="rich_text_BgHjDY",
         new_reel=("slide_introduction_imgs_os26t", "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ"),
-        reels={"slide_introduction_imgs_os26t": ["REVIEW", "SETUP", "ENGRAVE", "CUTS", "HATS", "DOOR"],
+        reels={"slide_introduction_imgs_os26t": ["REVIEW", "SETUP", "ENGRAVE", "FIRSTJOB", "HATS", "DOOR"],
                "slide_introduction_imgs_8akjPp" if n == 9 else "slide_introduction_imgs_k466cQ": ["YEARTRUTH", "YEAR", "POTTERY", "MAPS", "SIXMONTHS"] if n == 9 else ["MAPS", "POTTERY", "YEARTRUTH", "YEAR", "SIXMONTHS"]},
         more_films={"slide_introduction_imgs_8akjPp": films("77h3hifh4kM"), "slide_introduction_imgs_k466cQ": films("77h3hifh4kM")},
         lines={"slide_introduction_imgs_os26t": "Hands-on reviews and side-by-side tests. Each card names the machine in the video.",
