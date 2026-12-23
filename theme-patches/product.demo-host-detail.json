@@ -525,9 +525,10 @@
         "heading": "Why makers pick XRF Gen2.",
         "text": "Five things you notice from the first job.",
         "popup_only": "",
-        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/1ea432f9728844c3beaabd85a903c710.mp4",
-        "film_small": "https://www.1laser.com/cdn/shop/videos/c/o/v/49ef0e8e70b1437e8505f303ec60f7d4.mp4",
+        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/244598b863e5457799cc41686fa93257.mp4",
+        "film_small": "https://www.1laser.com/cdn/shop/videos/c/o/v/31963263307c4f8e97fc1b02d4f86ee7.mp4",
         "film_still": "os26-xrf-gen2-beam.webp",
+        "film_sound": true,
         "film_title": "Follow the beam.",
         "film_text": "Inside the XRF Gen2, from the laser tube to a finished engraving.",
         "film_parts": "RF metal tube | No water chiller. Rated up to 30,000 hours. | 5.8-10.1\nBeam path | Locked at the factory. No beam to align. | 10.1-19.2\nLaser head | Autofocus and a camera, built in. | 19.2-24.2\nEngraving | A 0.07 mm spot for fine detail. | 24.2-34"
