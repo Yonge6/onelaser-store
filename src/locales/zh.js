@@ -3335,6 +3335,7 @@ export default {
   "The verification code is still loading. Please try again in a moment.": "验证码还在加载，请稍等再试。",
   "This file is too large. The limit is {n} MB.": "文件太大，单个不能超过 {n} MB。",
   "This file type isn’t supported. Try a photo, video or PDF.": "不支持这种文件，请换成照片、视频或 PDF。",
+  "Show the problem or the error on the screen.": "拍下故障现象或屏幕上的报错。",
   "Up to {n} files, {m} MB each.": "最多 {n} 个文件，每个不超过 {m} MB。",
   "We got your ticket. Our support team will get back to you by email.": "工单已收到，支持团队会通过邮件回复你。",
   "What do you need help with?": "你遇到了哪类问题？",

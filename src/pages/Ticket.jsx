@@ -42,7 +42,7 @@ function Files({ locked }) {
           </label>
         ))}
       </div>
-      <small role="status" className={bad ? "bad" : ""}>{bad || tf("Up to {n} files, {m} MB each.", { n: TICKET_FORM.files, m: TICKET_FORM.fileMB })}</small>
+      <small role="status" className={bad ? "bad" : ""}>{bad || `${t("Show the problem or the error on the screen.")} ${tf("Up to {n} files, {m} MB each.", { n: TICKET_FORM.files, m: TICKET_FORM.fileMB })}`}</small>
     </div>
   );
 }
@@ -104,8 +104,8 @@ function TicketForm() {
         <label className="sup-wide"><span>{t("Subject")} *</span><input type="text" name="Subject" maxLength={255} autoComplete="off" placeholder={t("Example: Autofocus stops too early")} required /></label>
         <label className="sup-wide"><span>{t("What happened?")} *</span><textarea name="said" rows="6" maxLength={2900} value={said} onChange={(e) => setSaid(e.target.value)} placeholder={t("What happened, and what have you tried? Include any error message.")} required /></label>
         <Files locked={busy} />
-        <label><span>{t("First name")} *</span><input type="text" name="First Name" maxLength={120} autoComplete="given-name" required /></label>
-        <label><span>{t("Last name")} *</span><input type="text" name="Contact Name" maxLength={120} autoComplete="family-name" required /></label>
+        <label className="tk-half"><span>{t("First name")} *</span><input type="text" name="First Name" maxLength={120} autoComplete="given-name" required /></label>
+        <label className="tk-half"><span>{t("Last name")} *</span><input type="text" name="Contact Name" maxLength={120} autoComplete="family-name" required /></label>
         <label><span>{t("Email")} *</span><input type="email" name="Email" maxLength={120} autoComplete="email" required /></label>
         <label><span>{t("Phone")} *</span><input type="tel" name="Phone" maxLength={120} autoComplete="tel" required /></label>
         <div className="sup-wide tk-code">
@@ -121,13 +121,13 @@ function TicketForm() {
   );
 }
 
-const FAST = [
+const FAST = [ // people first: whoever is here has a machine that does not work
+  { icon: "phone", title: () => t("Call support"), text: () => t("Talk to our U.S.-based support team."), label: () => PHONE.text, href: PHONE.href },
+  { icon: "mail", title: () => t("Email support"), text: () => t("Write to us from your own inbox."), label: () => MAIL.support, href: `mailto:${MAIL.support}` },
   { icon: "help", title: () => t("Guides and fixes"), text: () => t("Setup guides, manuals and common fixes."), label: () => t("Open the Knowledge Center"), to: "/wiki" },
   { icon: "quote", title: () => t("Common questions"), text: () => t("Quick answers about support, buying and financing."), label: () => t("Read the FAQs"), href: "https://www.1laser.com/blogs/knowledge/faq" },
   { icon: "gauge", title: () => t("Laser settings"), text: () => t("Speed and power for each material."), label: () => t("Find your settings"), to: "/pages/laser-cutter-engraving-settings-for-different-materials" },
   { icon: "truck", title: () => t("Orders, shipping and returns"), text: () => t("Ask about an order you placed."), label: () => t("Send us a message"), to: "/pages/contact-us" },
-  { icon: "phone", title: () => t("Call support"), text: () => t("Talk to our U.S.-based support team."), label: () => PHONE.text, href: PHONE.href },
-  { icon: "mail", title: () => t("Email support"), text: () => t("Write to us from your own inbox."), label: () => MAIL.support, href: `mailto:${MAIL.support}` },
 ];
 
 export default function Ticket() {

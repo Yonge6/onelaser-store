@@ -23,6 +23,7 @@ for (const f of ["src/pages/Home.jsx", "src/components/Story.jsx"]) for (const [
 for (const f of ["src/main.jsx", "src/shopify/entry.jsx"]) if (!/^\s*hoverPlay\(\);/m.test(read(f))) fails.push(`${f} must start hoverPlay()`);
 const code = read("src/hoverPlay.js");
 if (!/pointerType !== "mouse"/.test(code) || !/prefers-reduced-motion/.test(code) || !/saveData/.test(code)) fails.push("src/hoverPlay.js: only for a mouse, and not for visitors who asked for less motion or data");
+if (!/\.iown-card\.os26-peeking::after \{/.test(read("src/styles.css"))) fails.push("src/styles.css: the owners' cards need a darker foot while the film runs (.iown-card.os26-peeking::after): its captions run through our words");
 // the working area in the comparison is run over again and again while it is on screen (the user, 12-23: "动画一直循环就行")
 const css = read("src/styles.css");
 for (const k of ["done", "down", "lit"]) if (!new RegExp(`\\.cm-bed\\.on [^}]*cm-bed-${k} 2\\.4s linear \\.7s infinite`).test(css)) fails.push(`src/styles.css: cm-bed-${k} must loop (infinite)`);

@@ -5691,6 +5691,7 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .iown-card img { position: absolute; left: 0; top: 0; width: 100%; height: 118%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .iown-card:hover img { transform: scale(1.05); }
 .iown-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.88) 100%); }
+.iown-card.os26-peeking::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0) 40%, rgba(12, 14, 18, 0.94) 66%, rgb(12, 14, 18) 100%); } /* the film's own captions lie where our words are */
 .iown-tag { position: absolute; z-index: 1; top: 16px; left: 16px; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 14px; font-weight: 600; }
 .iown-play { position: absolute; z-index: 1; top: 12px; right: 12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.92); color: #111; transition: transform .25s; }
 .iown-card:hover .iown-play { transform: scale(1.08); }

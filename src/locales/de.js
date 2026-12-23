@@ -3335,6 +3335,7 @@ export default {
   "The verification code is still loading. Please try again in a moment.": "Der Bestätigungscode wird noch geladen. Bitte versuchen Sie es gleich noch einmal.",
   "This file is too large. The limit is {n} MB.": "Diese Datei ist zu groß. Das Limit liegt bei {n} MB.",
   "This file type isn’t supported. Try a photo, video or PDF.": "Dieser Dateityp wird nicht unterstützt. Versuchen Sie es mit Foto, Video oder PDF.",
+  "Show the problem or the error on the screen.": "Zeigen Sie das Problem oder die Fehlermeldung auf dem Display.",
   "Up to {n} files, {m} MB each.": "Bis zu {n} Dateien mit je {m} MB.",
   "We got your ticket. Our support team will get back to you by email.": "Wir haben Ihr Ticket erhalten. Unser Support-Team meldet sich per E-Mail bei Ihnen.",
   "What do you need help with?": "Wobei brauchen Sie Hilfe?",

@@ -3335,6 +3335,7 @@ export default {
   "The verification code is still loading. Please try again in a moment.": "認証コードを読み込み中です。少し待ってからお試しください。",
   "This file is too large. The limit is {n} MB.": "ファイルが大きすぎます。上限は {n} MB です。",
   "This file type isn’t supported. Try a photo, video or PDF.": "このファイル形式には対応していません。写真、動画、PDF をお試しください。",
+  "Show the problem or the error on the screen.": "不具合の様子や画面のエラー表示がわかるものを。",
   "Up to {n} files, {m} MB each.": "最大 {n} ファイル、各 {m} MB まで。",
   "We got your ticket. Our support team will get back to you by email.": "チケットを受け付けました。サポートチームからメールでご連絡します。",
   "What do you need help with?": "どのようなことでお困りですか？",

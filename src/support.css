@@ -183,6 +183,8 @@
   .sup .sup-contact-grid { padding-top: 32px; }
   .sup-form { padding: 24px 16px; border-radius: 16px; }
   .sup-fields { grid-template-columns: minmax(0, 1fr); }
+  .tk-form .sup-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tk-form .sup-fields > :not(.tk-half) { grid-column: 1 / -1; }
+  html:has(.tk-form :is(input, textarea, select):focus) .to-top { opacity: 0; visibility: hidden; } /* it lay over the fields */
   .tk-types > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tk-types label { min-height: 92px; padding: 14px; } .tk-code { grid-template-columns: minmax(0, 1fr) auto; } .tk-code label { grid-column: 1 / -1; }
   .sup-form .btn-primary { width: 100%; }
   .cm-owners { display: flex; gap: 12px; margin: 16px -16px 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
