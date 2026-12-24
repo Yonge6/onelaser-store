@@ -6,7 +6,6 @@ export default {
   "F30 or M60: which one do I need?": "F30 ou M60 : laquelle me faut-il ?",
   "F30: a 30W fiber laser for logos, serial numbers and drawings in one tone.": "F30 : un laser à fibre de 30 W pour logos, numéros de série et dessins d’un seul ton.",
   "How large can one mark be?": "Quelle taille peut avoir un marquage ?",
-  "I don't have that detail, so I won't guess. Our team can help.": "Je n’ai pas cette information, donc je ne devine pas. Notre équipe peut vous aider.",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "Elle n’est pas encore en vente et son prix n’est pas fixé. Réservez un appel gratuit et nous vous dirons où en est le projet.",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "C’est un laser de classe 4. Toute personne présente doit porter des lunettes prévues pour un laser à fibre de 1064 nm, et les fumées doivent être évacuées ou filtrées. Le capot de protection et le ventilateur d’extraction sont vendus séparément.",
   "LightBurn or BSL, on Windows or macOS.": "LightBurn ou BSL, sous Windows ou macOS.",
@@ -24,4 +23,7 @@ export default {
   "Price announced at launch": "Prix annoncé au lancement",
   "Metal tags, tools and nameplates": "Plaques, outils et étiquettes en métal",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Série Cobra : le meilleur du laser à tube de verre, à votre portée. La Cobra Galvo marque le métal. Les Cobra 8, 10 et 14 sont des machines au sol CO₂ à tube de verre de 90 à 130 W pour découper le bois et l'acrylique.",
+  "You can order it on this page now.": "Vous pouvez la commander dès maintenant sur cette page.",
+  "On this page I can answer the questions below. For anything else, our team can help.": "Sur cette page, je peux répondre aux questions ci-dessous. Pour le reste, notre équipe peut vous aider.",
+  "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "Notre équipe peut vous répondre à ce sujet pour la Cobra Galvo. Sa page indique le prix et toutes les caractéristiques.",
 };

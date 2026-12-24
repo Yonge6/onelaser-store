@@ -6,7 +6,7 @@
   their addresses: when one is replaced, upload the whole set, c00 too. Script and look: src/shopify/spin.js, spin.css.
 
   A machine sold in two versions with a mark of their own (Cobra Galvo F30 / M60): spin_models names them, as they stand in
-  the options' titles; each has its own set of pictures, <set>-<version>, and its own clip. The page follows the option
+  the options' titles and the pictures' texts, in small letters here, capital or small there; each has its own set of pictures, <set>-<version>, and its own clip. The page follows the option
   picked: 360°, video, and the store pictures whose text names the other version stay out of sight.
 
   @param {product} product - The machine
@@ -17,6 +17,7 @@
   assign spin_at = 3
   assign spin_start = 3
   assign spin_models = ''
+  assign spin_drawn = ''
   case product.handle
     when 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
       assign spin_first = 'os26-spin-xrf-gen2-c00.webp'
@@ -65,9 +66,9 @@
 {%- if spin_models != blank -%}
   {%- assign spin_list = spin_models | split: ',' -%}
   {%- assign spin_mark = spin_list[0] | upcase -%}
-  {%- assign spin_picked = product.selected_or_first_available_variant.title -%}
+  {%- assign spin_picked = product.selected_or_first_available_variant.title | downcase -%}
   {%- assign spin_away = '' -%}
-  {%- assign spin_drawn = spin_list[0] -%}{%- for m in spin_list -%}{%- assign mark = m | upcase -%}{%- if spin_picked contains mark -%}{%- assign spin_drawn = m -%}{%- endif -%}{%- endfor -%}
+  {%- assign spin_drawn = spin_list[0] -%}{%- for m in spin_list -%}{%- if spin_picked contains m -%}{%- assign spin_drawn = m -%}{%- endif -%}{%- endfor -%}
   {%- capture spin_versions -%}[
     {%- for m in spin_list -%}
       {%- assign mark = m | upcase -%}
@@ -75,14 +76,15 @@
       {%- capture big -%}{%- render 'os26-gallery-video', product: product, place: 'big', model: m -%}{%- endcapture -%}
       {%- assign set = spin_first | replace: spin_list[0], m -%}
       {"key":{{ m | json }},"name":{{ spin_name | replace: spin_mark, mark | json }},"first":{{ set | asset_url | json }},"chip":{{ chip | strip | json }},"big":{{ big | strip | json }},"options":[
-        {%- assign more = false -%}{%- for v in product.variants -%}{%- if v.title contains mark -%}{%- if more -%},{%- endif -%}{{ v.title | json }}{%- assign more = true -%}{%- endif -%}{%- endfor -%}
+        {%- assign more = false -%}{%- for v in product.variants -%}{%- assign os26_title = v.title | downcase -%}{%- if os26_title contains m -%}{%- if more -%},{%- endif -%}{{ v.title | json }}{%- assign more = true -%}{%- endif -%}{%- endfor -%}
       ],"away":[
         {%- assign more = false -%}
         {%- for media in product.media -%}
-          {%- unless media.alt contains mark -%}
-            {%- assign other = false -%}{%- for o in spin_list -%}{%- assign o_mark = o | upcase -%}{%- if o != m and media.alt contains o_mark -%}{%- assign other = true -%}{%- endif -%}{%- endfor -%}
+          {%- assign os26_alt = media.alt | downcase -%}
+          {%- unless os26_alt contains m -%}
+            {%- assign other = false -%}{%- for o in spin_list -%}{%- if o != m and os26_alt contains o -%}{%- assign other = true -%}{%- endif -%}{%- endfor -%}
             {%- if other -%}{%- if more -%},{%- endif -%}{{ media.id }}{%- assign more = true -%}
-              {%- if spin_picked contains mark -%}{%- capture spin_away -%}{{ spin_away }},[data-media-id$="-{{ media.id }}"],[data-target$="-{{ media.id }}"]{%- endcapture -%}{%- endif -%}
+              {%- if spin_picked contains m -%}{%- capture spin_away -%}{{ spin_away }},[data-media-id$="-{{ media.id }}"],[data-target$="-{{ media.id }}"]{%- endcapture -%}{%- endif -%}
             {%- endif -%}
           {%- endunless -%}
         {%- endfor -%}

@@ -6,7 +6,6 @@ export default {
   "F30 or M60: which one do I need?": "F30 和 M60，我该选哪个？",
   "F30: a 30W fiber laser for logos, serial numbers and drawings in one tone.": "F30：30W 光纤激光，适合单色的标志、序列号和图案。",
   "How large can one mark be?": "一次最大能打多大？",
-  "I don't have that detail, so I won't guess. Our team can help.": "这一项我没有资料，不乱猜。可以问我们的团队。",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "它还没有开售，价格也还没定。预约一次免费通话，我们把最新进展告诉你。",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "这是 4 类激光。房间里每个人都要戴适用于 1064 nm 光纤激光的护目镜，烟尘要排出或过滤。防护罩和抽风机另购。",
   "LightBurn or BSL, on Windows or macOS.": "LightBurn 或 BSL，支持 Windows 和 macOS。",
@@ -24,4 +23,7 @@ export default {
   "Price announced at launch": "价格在开售时公布",
   "Metal tags, tools and nameplates": "金属吊牌、工具和铭牌",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Cobra 系列：顶级玻璃管激光，触手可及。Cobra Galvo 专打金属；Cobra 8、10、14 是 90–130W 玻璃管 CO₂ 落地机，切木板和亚克力。",
+  "You can order it on this page now.": "现在就可以在这一页下单。",
+  "On this page I can answer the questions below. For anything else, our team can help.": "在这一页，我可以回答下面这些问题。其他问题，我们的团队可以帮你。",
+  "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "关于 Cobra Galvo 的这个问题，我们的团队可以回答。商品页有价格和完整参数。",
 };

@@ -14,7 +14,7 @@ import { SPECS } from "../data/compare.js";
 import { DRAWER_FINAL_SALE, HIDDEN, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn, soon } from "../data/site.js";
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
 import { TICKET } from "../data/supportPages.js";
-import { GALVO, GALVO_CHIPS, GALVO_NAMED, GALVO_ORDER, GALVO_QUESTIONS, GALVO_REST, GALVO_SALE } from "./galvo.js";
+import { GALVO, GALVO_AWAY, GALVO_CHIPS, GALVO_NAMED, GALVO_OPEN, GALVO_ORDER, GALVO_QUESTIONS, GALVO_SALE, GALVO_TEAM, galvoNext } from "./galvo.js";
 import { productHandle } from "../shopify/handle.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./goToFinder.js";
@@ -41,6 +41,9 @@ const CATS = [
   ...(saleOn ? [["deals", SALE.deals, null]] : []),
   ["rotary", "Rotary attachments", "piburn-v-for-onelaser"],
 ];
+const catQuestion = ([k, name]) => (k === "deals" ? SALE.ask : k === "rotary" ? "Rotary attachments" : tx("Show me the {name}", { name: { tpl: name } }));
+/** What the buttons with a picture ask, in English (scripts/check-assistant-answers.mjs). */
+export const catQuestions = () => CATS.map((c) => en(catQuestion(c)));
 /** Suggestions that lead to the sale are dropped once it is over. */
 const liveChips = (list) => (saleOn ? list : list.filter((c) => c !== SALE.ask));
 const CHIPS = liveChips(["Which laser fits me?", SALE.ask, "Cobra or Hydra?", "What do owners say?", "Can I pay monthly?", "Talk to a person"]);
@@ -191,7 +194,7 @@ const isBare = (s) => says(BARE, s) || (says(UNCOATED, s) && (says(METAL, s) || 
 /* PVC and vinyl give off chlorine gas under a laser. This comes before every other answer, whatever else is asked. */
 const PVC = /pvc|\bpvdf\b|vin[iy]l|\bvini?lo\b|ptfe|teflon|t[eé]flon|fluoro?(?:ethylen|carbon|polymer|[eé]thyl[eè]ne|etilen)|\bsintra\b|\bnaugahyde\b|聚氯乙烯|氯乙烯|乙烯基|聚四氟乙烯|特氟龙|铁氟龙|ビニール|ビニル|塩ビ|テフロン|フッ素樹脂/i;
 /* Every other plastic, foam or fibre we have no checked answer for: some give off toxic fumes or catch fire, so our team is asked first. */
-const PLASTIC = /plasti|kunststoff|\babs\b|\bpla\b|\bpetg\b|\bpet\b(?! ?(?:'s|photo|portrait|picture|image|tag|name|memorial|urn|gift|bowl|id\b|owner|product|store|business|shop|suppl|lover|item|stuff|collar|silhouette|sign|face|design))|polycarb|policarb|lexan|makrolon|hdpe|ldpe|polyeth|poliet|polyprop|polipro|coroplast|polystyr|poliest|styro|\bfoams?\b|\beva\b|nylon|polyam|delrin|acetal|\bpom\b|polyur|kydex|fib(?:er|re) ?glass|fibra de|carbon fib|fibre de|kohlefaser|\bg-?10\b|\bfr-?4\b|epoxy|resin|rubber|silicone|neoprene|faux leather|fake leather|vegan leather|pleather|塑料|聚碳酸酯|泡沫|玻璃纤维|碳纤维|树脂|橡胶|硅胶|プラスチック|ポリ|発泡|樹脂|ゴム|シリコン/i;
+const PLASTIC = /plasti|kunststoff|\babs\b|\bpla\b|\bpetg\b|\bpet\b(?! ?(?:'s|photo|portrait|picture|image|tag|name|memorial|urn|gift|bowl|id\b|owner|product|store|business|shop|suppl|lover|item|stuff|collar|silhouette|sign|face|design))|polycarb|policarb|lexan|makrolon|hdpe|ldpe|polyeth|poliet|polyprop|polipro|coroplast|polystyr|poliest|styro|\bfoams?\b|\beva\b|nylon|polyam|delrin|acetal|\bpom\b|polyur|kydex|fib(?:er|re) ?glass|fibra de (?:vidrio|carbono|aramida)|carbon fib|fibre de (?:verre|carbone|aramide)|kohlefaser|\bg-?10\b|\bfr-?4\b|epoxy|resin|rubber|silicone|neoprene|faux leather|fake leather|vegan leather|pleather|塑料|聚碳酸酯|泡沫|玻璃纤维|碳纤维|树脂|橡胶|硅胶|プラスチック|ポリ|発泡|樹脂|ゴム|シリコン/i;
 const ASK_FIRST = "I don't have a checked answer for that material. Some give off toxic fumes or catch fire under a laser, so please ask our team before you engrave or cut it.";
 const PVC_NOTE = "No. Never cut or engrave PVC, vinyl or Teflon with a laser: the fumes are toxic and can damage the machine.";
 /* Questions about an order, a sample, a visit, or just a greeting: the page or the people who can help, never "Sorry, I didn't catch that". */
@@ -465,11 +468,12 @@ const pickReply = () => guide({}, ["Let's find your match in 3 quick taps.", ONL
 const SIZE_LAST = /\b(hydra|cobra)((?:[\s-]+(?:series|pro|hybrid|(?:first|second|1st|2nd)[\s-]gen(?:eration)?|gen(?:eration)?[\s.-]*(?:[1-3]|one|two|three|i{1,3})))+)[\s-]+(7|8|9|10|12|13|14|16)\b(?![\d.,]?\d|\s*(?:mm|cm|in\b|inch|["”%x×]|w\b|watt|k\b|years?|yrs?|days?|months?|weeks?|of\b|machines?|units?))/g;
 /** One spelling for the rules: decimals with a comma ("3.5 mm": its dot would end the sentence for them), curly quotes, "1 on 1", "one-on-one", "1:1". */
 const tidy = (raw) => raw.toLowerCase().replace(/(\d)\s*(?:瓦特?|ワット)/g, "$1w").replace(/[’‘]/g, "'").replace(/(^|[^\d])\.(?=\d)/g, "$10,").replace(/(\d)\.(?=\d)/g, "$1,").replace(/\b(in|mm|cm|ft|approx|max|min)\.(?=\s+\S)/g, "$1").replace(/(?<!\b(?:cobra|hydra|gen)[\s-]*\d*)(\d)\s*in\b(?!\s+(?:a|an|the|my|your|total|one|stock)\b)/g, "$1 inch").replace(/\b(?:1|one)\s*(?:-|–|\s)?\s*(?:on|to|:)\s*(?:-|–|\s)?\s*(?:1|one)\b/g, "1-on-1").replace(SIZE_LAST, "$1 $3$2");
-export function reply(raw, product, page = product?.handle) { // page: the product page it is asked on, also when the catalog has no such machine (no price yet)
+/* page: the product page it is asked on, also when the catalog has no such machine (no price yet); tapped: one of the chat's own buttons, not something typed */
+export function reply(raw, product, page = product?.handle, tapped = false) {
   let s = tidy(raw); const d = shopData(), cart = d.cart?.refurb || "";
-  if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
-  const galvo = galvoReply(s, page);
-  if (galvo === NOT_GALVO) { product = null; s = s.replace(EVERY_GALVO, "machine"); } // the usual answer, as on a page without a machine
+  if (PVC.test(s)) return usualReply(s, page === GALVO ? null : product); // the safety answer comes first, for a refurbished machine too
+  const galvo = galvoReply(s, page, tapped);
+  if (galvo === FROM_HOME) product = null;
   else if (galvo) return galvo;
   let a = usualReply(spelledOut(s.replace(AS_BUILT, "$1w"), product), product);
   if (finalSale(product) && !goodsIn(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
@@ -853,40 +857,33 @@ function usualReply(s, product) {
 }
 const personReply = () => ({ src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
 const supportReply = () => ({ text: faq("How does support"), links: withChat([["Contact support", TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
-/* The Cobra Galvo is a fiber laser: asked by its name, or on its page, it is never answered with what holds for the CO₂ machines. The chat says what
-   galvo.js holds, to exactly the questions listed there (in English and in the visitor's language), its price and when it can be ordered; anything else
-   goes to our team. NOT_GALVO: the question is not about this machine (an order, a person, LightBurn, another machine): the usual way. null: no Galvo in it. */
-const NOT_GALVO = Symbol(), EVERY_GALVO = new RegExp(GALVO_NAMED.source, "g");
+/* The Cobra Galvo is a fiber laser: what holds for the CO₂ machines is never said of it. The chat answers the questions listed in galvo.js, in English and in
+   the visitor's language, and when it can be ordered. Everything else typed on its page goes to our team, and so does whatever names it on another page.
+   FROM_HOME: a button of the chat that is not about this machine (Cobra, Rotary attachments, "Which laser fits me?"): answered as on the home page. null: no Galvo in it. */
+const FROM_HOME = Symbol();
 const bareWords = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-const WARRANTY = /warrant|garant|质保|保修|保証/, SENDS = /\bship(?!s? with\b|ped with\b|ping with\b)|deliver|freight|arriv|发货|运费|到货|送料|発送|envío|enviar|livr|liefer|versand/;
-const TO_ORDER = /注文でき|いつ.{0,8}注文|予約|\bpedir(?:la|lo)?\b|commander|bestellen/;
-const POINTS = /\b(?:it|its|this|these|than)\b|这|它|この|これ|\b(?:esta|este|cette|ce|celle-ci|diese[rs]?)\b/; // "Is it better than the Cobra 10?" is about this machine too
-function galvoReply(s, page) {
+function galvoReply(s, page, tapped) {
   const here = page === GALVO, named = GALVO_NAMED.exec(s), p = byHandle[GALVO];
   if (!named && !here) return null;
   const call = withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]);
   const say1 = (text, more = {}) => ({ text, links: [...(!here && p ? [["View details", `/products/${GALVO}`]] : []), ...call], src: ["Product page"], next: here ? GALVO_CHIPS.filter((q) => !text.includes(GALVO_QUESTIONS.find((x) => x.q === q)?.a[0])).slice(0, 3).concat("Talk to a person") : ["Which laser fits me?", "Talk to a person"], ...more });
-  if (PLASTIC.test(s)) return say1([ASK_FIRST]);
-  if (PEOPLE.test(s) || HELLO.test(s) || THANKS.test(s) || START.test(s)) return NOT_GALVO;
   const its = s.replace(/\b(?:the |a )?(?:cobra[\s-]+)?galvo\b/g, "it"), same = (q) => [q, say(q)].some((x) => [s, its].some((y) => bareWords(y) === bareWords(tidy(normalize(x)))));
-  const other = SERIES_NAME_ONE.test(s.replace(EVERY_GALVO, " ").replace(/\bcobra\b(?![\s-]*\d)/g, " ")); // "the Cobra" on its own page is this one
-  if (!here && !p && !PLACED.test(s)) return { text: [tx(NOT_HERE, { name: /galvo/.test(named[0]) ? "Cobra Galvo" : named[0].toUpperCase() }), "Our team can help."], links: call, src: [], next: ["Which laser fits me?", "Talk to a person"] };
-  const known = GALVO_QUESTIONS.find((x) => same(x.q) || [s, its].some((y) => x.also?.test(y.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim())));
-  if (known) return say1(known.a);
-  if (WARRANTY.test(s)) return say1([GALVO_REST]);
-  if (PLACED.test(s) || OWED.test(s) || (CANCEL.test(s) && /order|订单|注文|pedido|commande|bestell/.test(s))) return NOT_GALVO;
-  const buys = same(GALVO_ORDER) || [PRICE, MONTHLY, FINANCE, PAYS, SELLS, TO_ORDER].some((re) => re.test(s)), sends = SENDS.test(s) || SHIP_COST(s);
-  if (!named && !POINTS.test(s) && (other || (buys && /lightburn|piburn|filtrabox|makerdepot|training|1-on-1/.test(s) && !/includ|come with|comes with|包含|包括|付属|inclu|enthalten|dabei/.test(s)))) return NOT_GALVO;
-  if (RETURNS.test(s)) return say1([GALVO_REST], { links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"], ...call] });
-  if (other || (!buys && !sends) || (goodsNamed(s.replace(EVERY_GALVO, " ")) || NOT_OURS.test(s))) return say1([GALVO_REST]);
-  if (!p) return say1([GALVO_SALE]);
-  if (sends && !soon(GALVO)) return say1([GALVO_REST]);
-  // its price: of the version that was named, each by its own stock; a version without a price or out of stock gets none
-  const open = (v) => v.available !== false && v.price > 0, code = (v) => (/\b[fm]\d0\b/i.exec(v.title) || [""])[0], asked = p.variants.filter((v) => code(v) && new RegExp(`\\b${code(v)}\\b`, "i").test(s));
-  const waits = soon(GALVO), line = (name, price, tpl = "{name} is {price}.") => tx(tpl, { name, price: money(price) }), has1 = p.variants.filter((v) => v.price > 0 && (waits || open(v)));
-  const lines = asked.length ? asked.map((v) => (has1.includes(v) ? line(`${short(p)} ${code(v)}`, v.price) : waits ? null : tx(ASK_VERSION, { name: `${short(p)} ${code(v)}` }))).filter(Boolean)
-    : has1.length ? [line(short(p), Math.min(...has1.map((v) => v.price)), new Set(has1.map((v) => v.price)).size > 1 ? "{name} is from {price}." : undefined)] : waits ? [] : [tx(ASK_VERSION, { name: short(p) })];
-  return say1([...lines, waits && (lines.length ? NOT_YET : GALVO_SALE)].filter(Boolean), { options: !asked.length && has1.length > 1 ? has1.map((v) => [v.title, v.price, v.compareAt]) : null });
+  if (here || p) {
+    const known = GALVO_QUESTIONS.find((x) => same(x.q) || [s, its].some((y) => x.also?.test(y.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim())));
+    if (known) return say1(known.a);
+    if (same(GALVO_ORDER)) return say1(...galvoOrder(p));
+  }
+  if (here && tapped) return FROM_HOME;
+  if (PLASTIC.test(s)) return say1([ASK_FIRST]);
+  if (here) return say1([GALVO_TEAM], { src: [] });
+  return p ? say1([GALVO_AWAY], { src: [] }) : say1([tx(NOT_HERE, { name: /[fm][36]0/.test(named[0]) ? named[0].toUpperCase() : "Cobra Galvo" }), "Our team can help."], { src: [] });
+}
+/* "When can I order one?": both versions, each with its own price and stock; never one's price for the other. */
+function galvoOrder(p) {
+  if (!p) return [[GALVO_SALE]];
+  const code = (v) => `${short(p)} ${(/\b[fm]\d0\b/i.exec(v.title) || [v.title])[0].toUpperCase()}`, waits = soon(GALVO);
+  const line = (v) => (v.price > 0 && (waits || v.available !== false) ? tx("{name} is {price}.", { name: code(v), price: money(v.price) }) : waits ? null : tx(ASK_VERSION, { name: code(v) }));
+  return [[!waits && p.variants.some((v) => v.price > 0 && v.available !== false) && GALVO_OPEN, ...p.variants.map(line), waits && NOT_YET].filter(Boolean)];
 }
 /* These buttons answer for the machine of the page: not under an answer about another one (gpt-review 12-22, blocked). */
 const OF_THE_PAGE = ["Key specs", "Is it on sale?", "What do owners say?", "Which accessories fit?", "Monthly payments for this machine", "Compare the other sizes"];
@@ -1097,8 +1094,10 @@ export default function Assistant({ product, guides, words = false }) { // words
   const labels = guides ? GUIDE_LABELS : product ? [about, "Need help choosing?", product.compareAt > product.price ? "See today's deal" : "Find my machine"] : LABELS;
   const page = productHandle();
   const chips = guides ? GUIDE_CHIPS : page === GALVO ? GALVO_CHIPS : product ? productChips(product) : CHIPS;
-  const cats = guides ? GUIDE_CATS : product?.kind === "machine" && siblings(product).length > 1 ? siblings(product).map((p) => [p.handle, short(p), p.handle, true]) : CATS;
-  const ctx = guides ? "wiki" : product?.handle || "site";
+  const sizes = product && page !== GALVO ? siblings(product).length > 1 : false; // the Cobra Galvo is no size of the CO₂ Cobras
+  const cats = guides ? GUIDE_CATS : product?.kind === "machine" && sizes ? siblings(product).map((p) => [p.handle, short(p), p.handle, true]) : CATS;
+  // the page, also when the catalog has no such machine: a button that asks "What materials can it mark?" must not stay on the next page (gpt-review 12-24)
+  const ctx = guides ? "wiki" : page === GALVO ? GALVO : product?.handle || "site";
   const saved = useRef(load()).current;
   const [open, setOpen] = useState(() => !!saved.open && wide()); // a desktop chat stays open from page to page
   // in the store: while the panel is open, the store's own chat bubble and rewards button step aside (styles.css, .os26-ai-open)
@@ -1106,7 +1105,7 @@ export default function Assistant({ product, guides, words = false }) { // words
   const [label, setLabel] = useState(0);
   const [msgs, setMsgs] = useState(() => {
     const m = saved.msgs || [];
-    if (m.length && saved.ctx !== ctx) return [...m, { divider: guides ? "Now in the Knowledge Base" : product ? tx("Now viewing {name}", { name: product.name }) : "Back to browsing" }];
+    if (m.length && saved.ctx !== ctx) return [...m, { divider: guides ? "Now in the Knowledge Base" : product || ctx === GALVO ? tx("Now viewing {name}", { name: product?.name || "Cobra™ Galvo" }) : "Back to browsing" }];
     return m;
   });
   const [ans, setAns] = useState(saved.ans || {});
@@ -1192,6 +1191,7 @@ export default function Assistant({ product, guides, words = false }) { // words
   const answer = (r) => {
     const out = { ...r, cards: r.cards?.map((p) => (typeof p === "string" ? p : p.handle)) };
     out.next = liveChips(out.next || chips.slice(0, 3));
+    if (page === GALVO) out.next = galvoNext(out.next);
     if (!out.src && !out.quick) out.src = ["OneLaser product info"];
     setMsgs((m) => { setLive(m.length); return [...m, out]; });
     setTyping(false);
@@ -1209,7 +1209,7 @@ export default function Assistant({ product, guides, words = false }) { // words
     // every message goes through reply(): a shortcut here once skipped the PVC warning
     const done = (r) => { if (r.quick) setAns({}); answer(r); };
     if (guides) { Promise.all([guides.prepare?.(), new Promise((r) => setTimeout(r, 600))]).then(() => done(guideReply(v, guides))); return; }
-    setTimeout(() => done(reply(v, product, page)), 600);
+    setTimeout(() => done(reply(v, product, page, !typed)), 600);
   };
   const pick = (id, val, label) => {
     if (typing) return;
@@ -1223,7 +1223,7 @@ export default function Assistant({ product, guides, words = false }) { // words
   // A machine card in Knowledge Base mode: on phones the drawer's own history entry is replaced by the target page
   // (going back first would undo the jump); on desktop the panel stays open beside the page.
   const goTo = (to) => { if (SHOP) { go(to); return; } if (pushed.current) { pushed.current = false; setOpen(false); window.location.replace(`#${to}`); } else { if (!wide()) setOpen(false); window.location.hash = `#${to}`; } };
-  const cat = ([k, name, h, model, to]) => (to ? goTo(to) : model ? go(`/products/${h}`) : ask(k === "deals" ? SALE.ask : k === "rotary" ? "Rotary attachments" : tx("Show me the {name}", { name: { tpl: name } })));
+  const cat = ([k, name, h, model, to]) => (to ? goTo(to) : model ? go(`/products/${h}`) : ask(catQuestion([k, name])));
   const toFinder = () => { setOpen(false); goToFinder(); }; // the machine finder popup
 
   return (
@@ -1231,9 +1231,9 @@ export default function Assistant({ product, guides, words = false }) { // words
       {nudge && !open && (
         <div className="ai-nudge" role="status">
           <button type="button" className="ai-nudge-x" aria-label={t("Dismiss")} onClick={closeNudge}><Icon name="close" size={14} /></button>
-          <button type="button" className="ai-nudge-body" onClick={() => openWith(siblings(product).length > 1 ? "Compare the other sizes" : "Key specs")}>
-            <b>{say(siblings(product).length > 1 ? tx("Choosing a {series}?", { series: { tpl: product.seriesName || "size" } }) : tx("Questions about the {name}?", { name: short(product) }))}</b>
-            <span>{t(siblings(product).length > 1 ? "I can line up every size, side by side." : "Ask me about specs, price or what fits it.")}</span>
+          <button type="button" className="ai-nudge-body" onClick={() => openWith(sizes ? "Compare the other sizes" : "Key specs")}>
+            <b>{say(sizes ? tx("Choosing a {series}?", { series: { tpl: product.seriesName || "size" } }) : tx("Questions about the {name}?", { name: short(product) }))}</b>
+            <span>{t(sizes ? "I can line up every size, side by side." : "Ask me about specs, price or what fits it.")}</span>
           </button>
         </div>
       )}

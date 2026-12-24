@@ -6,7 +6,6 @@ export default {
   "F30 or M60: which one do I need?": "F30とM60、どちらを選べばよいですか？",
   "F30: a 30W fiber laser for logos, serial numbers and drawings in one tone.": "F30：30Wファイバーレーザー。単色のロゴ、シリアル番号、図柄に。",
   "How large can one mark be?": "一度に刻印できる大きさは？",
-  "I don't have that detail, so I won't guess. Our team can help.": "その情報は手元にないため、推測ではお答えしません。担当チームにお問い合わせください。",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "まだ販売前で、価格も決まっていません。無料通話をご予約いただければ、最新情報をお伝えします。",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "クラス4のレーザーです。部屋にいる全員が1064 nmファイバーレーザー対応のゴーグルを着用し、煙は排出するかフィルターで処理してください。保護カバーと排気ファンは別売りです。",
   "LightBurn or BSL, on Windows or macOS.": "LightBurnまたはBSLです。Windows・macOSに対応しています。",
@@ -24,4 +23,7 @@ export default {
   "Price announced at launch": "価格は発売時に発表",
   "Metal tags, tools and nameplates": "金属タグ、工具、銘板",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Cobra シリーズ：最高峰のガラス管レーザーを、手の届く価格で。Cobra Galvo は金属の刻印用。Cobra 8・10・14 は木材やアクリルを切る 90–130W ガラス管 CO₂ の床置き機。",
+  "You can order it on this page now.": "このページで今すぐご注文いただけます。",
+  "On this page I can answer the questions below. For anything else, our team can help.": "このページでは、下の質問にお答えできます。それ以外は担当チームがお手伝いします。",
+  "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "Cobra Galvo についてのこのご質問には、担当チームがお答えします。価格と全仕様は商品ページにあります。",
 };

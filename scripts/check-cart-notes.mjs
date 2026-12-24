@@ -55,6 +55,12 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
     if (/vertigo/.test(h) && got.some((x) => !/leatherette/.test(x.handle))) bad.push(`os26-cart-pairs with ${h}: a flat acrylic sheet is no use on a machine for round pieces`);
     for (const x of got) { const v = all()[x.handle].variants.find((y) => y.id === x.id); if (!v?.available || v.title.replace(/"/g, "&#34;") !== x.color) bad.push(`os26-cart-pairs with ${h}: ${x.handle} names "${x.color}" but adds "${v?.title}"`); }
   }
+  /* the Cobra Galvo marks metal, no sheet we sell; our software and training still go with it, and a CO₂ machine beside it keeps its sheets (gpt-review 12-24, blocked) */
+  {
+    const G = "cobra-galvo-fiber-laser-marking-machine", got = await drawn([[G, "Laser"]]), both = await drawn([[G, "Laser"], [products.find((p) => p.kind === "machine").handle, "Laser"]]);
+    if (got.some((x) => x.sheet) || !got.length) bad.push(`os26-cart-pairs with only the Cobra Galvo: ${got.map((x) => x.handle.slice(0, 40)) || "nothing"}; no sheet (DRAWER_MATERIALS.galvo in src/data/site.js), but LightBurn and training`);
+    if (!both.some((x) => x.sheet)) bad.push("os26-cart-pairs: next to a Cobra Galvo another machine lost its sheets");
+  }
   /* refurbished: sheets for the machine it is; one that does not say gets only what every machine can work with */
   for (const [handle, now, flat] of [["refurbished-a1", "vertigo-vertical-laser-engraver", false], ["refurbished-vertigo-a2", "", false], ["refurbished-a3", "", false], ["refurbished-a4", "onelaser-xrf-desktop-laser-machine", true]]) {
     const got = (await drawn([[handle, "Refurbished machine", now]])).filter((x) => x.sheet);

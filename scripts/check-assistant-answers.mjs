@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const out = join(mkdtempSync(join(tmpdir(), "os26-answers-")), "assistant.mjs");
-await build({ stdin: { contents: 'export { reply, normalize, headings } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js"; export * as qa from "./src/components/answers.js"; export * as i18n from "./src/i18n.js"; export * as site from "./src/data/site.js"; export { HIDDEN } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
+await build({ stdin: { contents: 'export { reply, normalize, headings, catQuestions } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js"; export * as qa from "./src/components/answers.js"; export * as i18n from "./src/i18n.js"; export * as site from "./src/data/site.js"; export { HIDDEN } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
   define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" },
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -18,7 +18,7 @@ const el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}
 globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {} }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
 globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
-const { reply, normalize, headings, byHandle, HIDDEN, qa, i18n, site } = await import(pathToFileURL(out).href);
+const { reply, normalize, headings, catQuestions, byHandle, HIDDEN, qa, i18n, site } = await import(pathToFileURL(out).href);
 rmSync(dirname(out), { recursive: true, force: true });
 
 const flat = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? flat(x.tpl) : String(x));
@@ -211,43 +211,55 @@ if (!/\(PVC\.test\(s\) \|\| START\.test\(s\)\) return reply\(raw, null\)/.test(r
     if (/^\/(account|pages\/(sample-testing|find-demo-host))/.test(to)) bad.push(`"${q}": ${to} falls back to the home page in the preview: use store("${to}")`);
   }
 }
-/* The Cobra Galvo, a fiber laser (gpt-review 12-24, blocked twice): it was taken for a Cobra 10, its price was "$0", and keyword answers were wrong ("Is it safe to
-   engrave ABS mugs?": "Yes, with a rotary"). Now a closed list (src/components/galvo.js): its questions, its price and when it can be ordered; the rest goes to our team.
-   Asked here in each stage of its life: no price typed in, a price but not for sale yet, for sale, and with one version sold out. */
+/* The Cobra Galvo, a fiber laser (gpt-review 12-24, blocked three times: keyword answers were wrong, "60W MOPA" got the F30's price, "the 90W Cobra" this machine's).
+   A closed list (src/components/galvo.js): its questions and when it can be ordered; whatever else is typed on its page, or names it on another one, goes to our team.
+   The chat's own buttons work on its page as everywhere. Asked in each stage of its life: no price typed in, a price but not for sale yet, for sale, one version sold out. */
 {
-  const G = "cobra-galvo-fiber-laser-marking-machine", { COMING_SOON } = site, { GALVO_QUESTIONS, GALVO_QA, GALVO_CHIPS, GALVO_ORDER, GALVO_SALE, GALVO_REST } = await import("../src/components/galvo.js");
+  const G = "cobra-galvo-fiber-laser-marking-machine", { COMING_SOON } = site, { GALVO_QUESTIONS, GALVO_QA, GALVO_CHIPS, GALVO_OPEN, GALVO_ORDER, GALVO_SALE, GALVO_TEAM, GALVO_AWAY, galvoNext } = await import("../src/components/galvo.js");
   const whole = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(whole).join(" ") : typeof x === "object" ? whole(x.tpl).replace(/\{(\w+)\}/g, (_, k) => whole(x.v?.[k])) : String(x));
-  const say = (q, page) => { const a = reply(normalize(q), page ? byHandle[page] || null : null, page) || {}; return { text: whole(a.text), a }; };
+  const say = (q, page, tapped = false) => { const a = reply(tapped ? q : normalize(q), page ? byHandle[page] || null : null, page, tapped) || {}; return { text: whole(a.text), a }; };
   const FALSE = /\$0(?!-)|\bRF\b|glass tube|\bIR\b|infrared|cut up to|Up to ,|water-cooled|Cobra (?:8|10|14)|marking spray|Affirm|ClickLease|undefined|1-year|3-year/i;
-  const want = (stage, q, page, re, more) => { const x = say(q, page); if (!re.test(x.text) || (!more && (FALSE.test(x.text) || x.a.cards?.length || x.a.table))) bad.push(`Cobra Galvo, ${stage}, "${q}" (${page === G ? "its page" : page || "elsewhere"}): expected ${re}, got "${x.text.slice(0, 140)}"${x.a.cards?.length ? " with cards" : ""}`); return x; };
-  const is = (x) => new RegExp(`^${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), REST = is(GALVO_REST), SOON = is(GALVO_SALE), NOT = /^I don't have the (?:Cobra Galvo|F30|M60) in this chat/;
-  const open = ["Can the Galvo engrave wooden rings?", "Can I cut steel with the rotary?", "Can the Galvo cut acrylic?", "整机尺寸是多少？", "How much does it weigh?", "Is the M60 air cooled?", "Is it an RF laser?", "What is the warranty on the Cobra Galvo?", "Cobra Galvo 可以退货吗？质保几年？", "Is my order under warranty?", "¿Qué garantía tiene?", "Compare the Cobra Galvo with the Cobra 10", "Is it better than the Hydra 9?", "Which rotary fits it?", "How much is the rotary for it?", "Does it come with LightBurn?", "Is LightBurn included in the price?", "How much does it cost to run?", "Can you test my material?", "Is it safe to engrave wood?"];
-  const buying = ["How much is the Cobra Galvo?", "How much is it?", "Cobra Galvo 多少钱", "¿Cuánto cuesta la Cobra Galvo?", "Can I buy the Cobra Galvo?", GALVO_ORDER, "When will the Cobra Galvo go on sale?", "いつ注文できますか？", "Is the galvo in stock?", "Can I get a discount?"];
-  const stage = (name, prices, soon) => {
-    if (prices) byHandle[G] = { handle: G, name: "Cobra™ Galvo", kind: "machine", series: "cobra", images: [], specs: {}, machines: [], price: Math.min(...prices.map(([p]) => p)), priceVaries: true, available: true, variants: prices.map(([price, available], i) => ({ id: `${i}`, title: `Cobra Galvo ${["F30 - 30W Fiber", "M60 - 60W MOPA"][i]}`, price, compareAt: null, available })) }; else delete byHandle[G];
+  const want = (stage, q, page, re, more, tapped) => { const x = say(q, page, tapped); if (!re.test(x.text) || (!more && (FALSE.test(x.text) || x.a.cards?.length || x.a.table))) bad.push(`Cobra Galvo, ${stage}, "${q}" (${tapped ? "tapped, " : ""}${page === G ? "its page" : page || "elsewhere"}): expected ${re}, got "${x.text.slice(0, 140)}"${x.a.cards?.length ? " with cards" : ""}`); return x; };
+  const is = (x) => new RegExp(`^${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), TEAM = is(GALVO_TEAM), AWAY = is(GALVO_AWAY), NOT = /^I don't have the (?:Cobra Galvo|F30|M60) in this chat/;
+  // typed on its page: about it, its price, its power, a part, another machine, an order, in any language
+  const typed = ["Can the Galvo engrave wooden rings?", "Can the Galvo cut acrylic?", "整机尺寸是多少？", "Is it an RF laser?", "What is the warranty on the Cobra Galvo?", "Cobra Galvo 可以退货吗？质保几年？", "¿Qué garantía tiene?", "Compare the Cobra Galvo with the Cobra 10", "How much is the rotary for it?", "Is LightBurn included in the price?",
+    "How much is the Cobra Galvo?", "How much is it?", "Cobra Galvo 多少钱", "60W MOPA 多少钱", "M60 多少钱", "How much is the 90W Cobra?", "How much is the protective cover for Cobra Galvo?", "I bought the Cobra Galvo. Can it mark bare metal?", "What is the warranty on the Hydra 9?", "Can I return LightBurn?", "¿Cuánto cuesta el láser de fibra de 30W F30?", "Quel est le prix du laser à fibre de 60W ?", "いつ注文できますか？", "Can I pay monthly?", "How fast does it ship?", "Where is my order?", "hello", "How much is the Hydra 9 Gen2?", "How much is the PiBurn Galvo Grip?"];
+  const named = ["How much is the Cobra Galvo?", "60W MOPA 多少钱", "How much is the M60?", "Can the Galvo engrave wood?", "How much is the protective cover for Cobra Galvo?", "I bought the Cobra Galvo. Can it mark bare metal?", "¿Cuánto cuesta el láser de fibra de 30W?", "Quel est le prix du laser à fibre de 60W ?", "Do you sell a fiber laser?", "Compare the Cobra Galvo with the Cobra 10"];
+  const machine = (prices) => ({ handle: G, name: "Cobra™ Galvo", kind: "machine", images: [], specs: {}, machines: [], price: Math.min(...prices.map(([p]) => p)), priceVaries: true, available: prices.some(([, a]) => a), variants: prices.map(([price, available], i) => ({ id: `${i}`, title: `Cobra Galvo ${["F30 - 30W Fiber", "M60 - 60W MOPA"][i]}`, price, compareAt: null, available })) }); // as mergeLive makes it: no series
+  const stage = (name, prices, soon, order) => {
+    if (prices) byHandle[G] = machine(prices); else delete byHandle[G];
     const at = COMING_SOON.indexOf(G); if (soon && at < 0) COMING_SOON.push(G); if (!soon && at >= 0) COMING_SOON.splice(at, 1);
-    for (const x of GALVO_QUESTIONS) { want(name, x.q, G, is(x.a.join(" "))); if (prices && /it\b/.test(x.q)) want(name, x.q.replace(/\bit\b/, "the Cobra Galvo"), "", is(x.a.join(" "))); }
+    for (const x of GALVO_QUESTIONS) { for (const tap of [true, false]) want(name, x.q, G, is(x.a.join(" ")), false, tap); if (prices && /it\b/.test(x.q)) want(name, x.q.replace(/\bit\b/, "the Cobra Galvo"), "", is(x.a.join(" "))); }
     for (const q of ["What are the specs of the Cobra Galvo?", "Cobra Galvo"]) want(name, q, G, is(GALVO_QUESTIONS.at(-1).a.join(" ")));
-    for (const q of open) want(name, q, G, REST);
-    for (const q of ["Is it safe to engrave ABS mugs?", "Can the galvo mark polycarbonate?"]) want(name, q, G, /ask our team before you engrave/);
-    // not about it: the usual answer, and never a word about this machine
-    for (const [q, re] of [["Where is my order?", /tracking number/], ["How do I cancel my order?", /can't be canceled/], ["Talk to a person", /Happy to help/], ["hello", /^Hi!/], ["How much is the Hydra 9 Gen2?", /Hydra 9/], ["How much is LightBurn?", /LightBurn/], ["Can I cut PVC?", /Never cut or engrave PVC/], ["Which laser fits me?", /./]]) { const x = want(name, q, G, re, true); if (/Galvo|won't guess|isn't on sale/.test(x.text)) bad.push(`Cobra Galvo, ${name}, "${q}" is not about it, it said "${x.text.slice(0, 120)}"`); }
-    for (const page of ["", G]) { const x = want(name, "How much is the PiBurn Galvo Grip?", page, /./, true); if (/this chat|isn't on sale/.test(x.text) || (!page && !/Galvo Grip/.test(x.text + (x.a.cards || []).map((c) => c.name || byHandle[c]?.name)))) bad.push(`Cobra Galvo, ${name}: the PiBurn Galvo Grip is an accessory we sell, it said "${x.text.slice(0, 120)}"`); }
-    if (!prices) for (const q of [...buying.filter((q) => /galvo/i.test(q)), "How much is the M60?", "Can the Galvo engrave wood?", "What are the specs of the Cobra Galvo?"]) want(name, q, "", NOT);
-    { const x = say("How much is the Cobra 10?"); if (/Galvo|won't guess/.test(x.text)) bad.push("the Cobra 10's own price is gone"); }
-    for (const q of say("Cobra Galvo", prices ? "" : G).a.next) { const x = say(q, prices ? "" : G); if (/didn't catch/.test(x.text)) bad.push(`Cobra Galvo, ${name}: it offers "${q}" and does not understand it`); }
+    for (const tap of [true, false]) want(name, GALVO_ORDER, G, order, false, tap);
+    for (const q of typed) { const x = want(name, q, G, TEAM); if (!x.a.links?.some(([, u]) => /^tel:/.test(u))) bad.push(`Cobra Galvo, ${name}, "${q}": sends to our team without a way to reach it`); }
+    for (const q of named) want(name, q, "", prices ? AWAY : NOT);
+    for (const page of ["", G]) { want(name, "Can I cut PVC?", page, /Never cut or engrave PVC/); want(name, page ? "Is it safe to engrave ABS mugs?" : "Can the galvo mark polycarbonate?", page, /ask our team before you engrave/); }
+    // the buttons: what they show at home they show here, and nothing about this machine
+    for (const q of [...catQuestions(), "Which laser fits me?", "Talk to a person"]) { const here = say(q, G, true), home = say(q, "", true); if (here.text !== home.text || String(here.a.cards?.map((c) => c.handle || c)) !== String(home.a.cards?.map((c) => c.handle || c)) || /Galvo|this chat|didn't catch/.test(here.text)) bad.push(`Cobra Galvo, ${name}: the button "${q}" says "${here.text.slice(0, 120)}" on its page, "${home.text.slice(0, 120)}" at home`); }
+    for (const q of catQuestions()) { const x = say(q, G, true); if (!x.a.cards?.length && !x.a.table) bad.push(`Cobra Galvo, ${name}: the button "${q}" shows no product`); }
+    for (const q of galvoNext(["What materials can it engrave or cut?", "Do I need a chiller?", "Can I pay monthly?"])) if (![...GALVO_CHIPS, "Which laser fits me?"].includes(q)) bad.push(`galvoNext lets "${q}" through`);
+    { const x = say("How much is the PiBurn Galvo Grip?"); if (/this chat|Our team can answer/.test(x.text) || !/Galvo Grip/.test(x.text + (x.a.cards || []).map((c) => c.name || byHandle[c]?.name))) bad.push(`Cobra Galvo, ${name}: the PiBurn Galvo Grip is an accessory we sell, it said "${x.text.slice(0, 120)}"`); }
+    for (const q of ["How much is the Cobra 10?", "How much is the 90W Cobra?"]) { const x = say(q); if (/Galvo/.test(x.text) || !/\$\d/.test(x.text + x.a.options + x.a.cards?.length)) bad.push(`Cobra Galvo, ${name}: "${q}" lost its own price ("${x.text.slice(0, 120)}")`); }
+    for (const q of say("Cobra Galvo", prices ? "" : G).a.next) { const x = say(q, prices ? "" : G, true); if (/didn't catch/.test(x.text)) bad.push(`Cobra Galvo, ${name}: it offers "${q}" and does not understand it`); }
     if (prices && say("What are the specs of the Cobra Galvo?").a.next.some((q) => GALVO_CHIPS.includes(q) && q !== "Talk to a person")) bad.push(`Cobra Galvo, ${name}: on another page it offers a question that only makes sense on its own page`);
   };
-  stage("no price yet", null, true); for (const q of [...buying, "How fast does it ship?", "Can I pay monthly?", "How much is shipping?"]) want("no price yet", q, G, SOON);
-  stage("a price, not for sale yet", [[4999, false], [6999, false]], true); for (const q of [...buying, "Can I pay monthly?"]) want("a price, not for sale yet", q, G, /^Cobra Galvo is from \$4,999.*can't be ordered yet\.$/); want("a price, not for sale yet", "How much is the M60?", G, /^Cobra Galvo M60 is \$6,999.*can't be ordered yet\.$/); want("a price, not for sale yet", "How much is the Cobra Galvo?", "", /\$4,999.*can't be ordered yet/);
-  stage("for sale", [[4999, true], [6999, true]], false); for (const page of [G, ""]) for (const q of page ? buying : buying.filter((x) => /galvo/i.test(x))) want("for sale", q, page, /^Cobra Galvo is from \$4,999[^.]*\.$/); want("for sale", "How fast does it ship?", G, REST);
-  stage("M60 sold out", [[4999, true], [6999, false]], false); want("M60 sold out", "M60 多少钱", G, /^Cobra Galvo M60: our team can tell you when/); want("M60 sold out", "How much is the F30?", G, /^Cobra Galvo F30 is \$4,999/); want("M60 sold out", "How much is it?", G, /^Cobra Galvo is \$4,999/);
-  stage("no price yet", null, true); // as it was
+  const F = "Cobra Galvo F30 is \\$4,999(?: USD)?\\.", M = "Cobra Galvo M60 is \\$6,999(?: USD)?\\.", NOW = GALVO_OPEN.replace(".", "\\.");
+  stage("no price yet", null, true, is(GALVO_SALE));
+  stage("a price, not for sale yet", [[4999, false], [6999, false]], true, new RegExp(`^${F} ${M} .*can't be ordered yet\\.$`));
+  stage("for sale", [[4999, true], [6999, true]], false, new RegExp(`^${NOW} ${F} ${M}$`));
+  stage("M60 sold out", [[4999, true], [6999, false]], false, new RegExp(`^${NOW} ${F} Cobra Galvo M60: our team can tell you when`));
+  stage("no price yet", null, true, is(GALVO_SALE)); // as it was
+  /* The page decides which questions may stay in the chat: this one's on another page would be answered for the CO₂ machines. */
+  const jsx = readFileSync("src/components/Assistant.jsx", "utf8");
+  for (const [re, why] of [[/const ctx = guides \? "wiki" : page === GALVO \? GALVO : /, "ctx must know its page by address, or its questions stay in the chat on the next page"], [/if \(page === GALVO\) out\.next = galvoNext\(out\.next\);/, "answer(): on its page every answer's next questions go through galvoNext"], [/done\(reply\(v, product, page, !typed\)\)/, "ask() must tell reply() whether it was typed or a button"]]) if (!re.test(jsx)) bad.push(`Assistant.jsx: ${why}`);
+  /* Glass and carbon fiber stay a material to ask about; a fiber laser is none. */
+  for (const q of ["¿Puedo cortar fibra de vidrio?", "Puis-je graver de la fibre de carbone ?"]) if (!/ask our team before you engrave/.test(say(q).text)) bad.push(`"${q}": must send to our team first ("${say(q).text.slice(0, 90)}")`);
   /* Its words in all five languages; and each question typed as it is offered there gets the same answer. */
   for (const code of ["zh", "ja", "es", "fr", "de"]) {
     const words = (await import(`../src/locales/${code}.js`)).default; i18n.setLang(code);
-    for (const x of [...GALVO_QUESTIONS.flatMap((y) => [y.q, ...y.a]), GALVO_ORDER, GALVO_SALE, GALVO_REST]) if (!words[x]) bad.push(`src/locales/galvo/${code}.js: "${x}" is not translated`);
-    for (const x of GALVO_QUESTIONS) want(code, words[x.q] || x.q, G, is(x.a.join(" "))); want(code, words[GALVO_ORDER], G, SOON);
+    for (const x of [...GALVO_QUESTIONS.flatMap((y) => [y.q, ...y.a]), GALVO_OPEN, GALVO_ORDER, GALVO_SALE, GALVO_TEAM, GALVO_AWAY]) if (!words[x]) bad.push(`src/locales/galvo/${code}.js: "${x}" is not translated`);
+    for (const x of GALVO_QUESTIONS) want(code, words[x.q] || x.q, G, is(x.a.join(" "))); want(code, words[GALVO_ORDER], G, is(GALVO_SALE));
   }
   i18n.setLang("en");
   const lines = whole(qa.quickAnswers({ kind: "machine", handle: G, name: "Cobra Galvo", series: "cobra", specs: {}, variants: [] }).map((x) => x.slice(0, 2)));

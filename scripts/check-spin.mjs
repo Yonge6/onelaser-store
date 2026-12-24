@@ -94,5 +94,32 @@ if (/querySelectorAll\(`img\[src\*="-\$/.test(js) || !/img\[src\*="\/os26-"\]\[s
     if (seen.size < 2) bad.push(`os26-gallery-video.liquid: ${m[1]} needs a clip for each of ${m[2]}`);
   }
 }
+// seen() run on a stand-in of the theme's list: its rows carry "<section>-<number>", the button inside each picture a bare number (gpt-review 12-24, blocked: it took that one)
+{
+  const src = /const seen = \(\) => \{\n[\s\S]*?\n {6}\};/.exec(js)?.[0];
+  const row = (n, hidden, on) => { const c = new Set(on ? ["is-active"] : []); return { dataset: { mediaId: `s-${n}` }, style: { display: hidden ? "none" : "" }, offsetLeft: n, classList: { contains: (x) => c.has(x), toggle: (x, y) => (y ? c.add(x) : c.delete(x)) } }; };
+  for (const [what, rows, want] of [["the picture in view is the hidden version's", [row(1, true, true), row(2, true), row(3), row(4)], "s-3"], ["the picture in view may stay", [row(1, true), row(2), row(3, false, true)], "s-3"]]) {
+    const inside = { dataset: { mediaId: "1" }, style: { display: "" } }, thumbs = rows.map((r) => { const b = { current: r.classList.contains("is-active"), closest: () => ({ dataset: { target: r.dataset.mediaId } }), setAttribute() { b.current = true; }, removeAttribute() { b.current = false; } }; return b; });
+    const list = { children: rows, scrollTo() {} }, gallery = { querySelector: (q) => (q === ".product__media-list" ? list : rows.find((r) => r.classList.contains("is-active")) || null), querySelectorAll: (q) => (q.includes("data-target") ? thumbs : [rows[0], inside, ...rows.slice(1)]) };
+    try { new Function("gallery", `${src}\nseen();`)(gallery); } catch (e) { bad.push(`spin.js seen(): ${e.message}`); continue; }
+    const on = rows.filter((r) => r.classList.contains("is-active")).map((r) => r.dataset.mediaId).join(), marked = thumbs.filter((b) => b.current).map((b) => b.closest().dataset.target).join();
+    if (on !== want || marked !== want) bad.push(`spin.js seen(): ${what}: shows "${on}", small picture "${marked}", expected ${want}; look at the list's own rows only`);
+  }
+}
+// os26-spin.liquid as the store draws it: what the script reads is whole for every machine, and "M60" is M60 however it is typed (gpt-review 12-24, blocked)
+{
+  const { Liquid } = await import("liquidjs"), engine = new Liquid(), src = liquid.replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render 'os26-gallery-video'[^%]*-%\}/g, "<video></video>");
+  engine.registerFilter("asset_url", (x) => `/${x}`); engine.registerFilter("stylesheet_tag", () => "");
+  const drawn = async (product) => { const html = await engine.parseAndRender(src, { product }), at = /id="os26-spin-data">([\s\S]*?)<\/script>/.exec(html)?.[1]; return at ? { ...JSON.parse(at), css: /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] || "" } : null; };
+  for (const h of new Set([...liquid.matchAll(/when '([\w-]+)'/g)].map((m) => m[1]))) try { if (!(await drawn({ handle: h, selected_or_first_available_variant: { title: "x" }, variants: [], media: [] }))) bad.push(`os26-spin.liquid: nothing for ${h}`); } catch (e) { bad.push(`os26-spin.liquid: the script cannot read what is written for ${h} (${e.message})`); }
+  for (const how of [(x) => x, (x) => x.toLowerCase(), (x) => x.toUpperCase()]) for (const v of ["F30", "M60"]) {
+    const titles = ["Cobra Galvo F30 - 30W Fiber", "Cobra Galvo M60 - 60W MOPA"].map(how), own = titles.find((x) => x.toUpperCase().includes(v)), other = v === "F30" ? 2 : 1;
+    const d = await drawn({ handle: "cobra-galvo-fiber-laser-marking-machine", selected_or_first_available_variant: { title: own }, variants: titles.map((title) => ({ title })), media: [{ id: 1, alt: how("Cobra Galvo F30, front") }, { id: 2, alt: how("Cobra Galvo M60, front") }, { id: 3, alt: "Both" }] });
+    const m = d.models.find((x) => x.key === v.toLowerCase());
+    if (d.drawn !== m.key || String(m.options) !== own || String(m.away) !== String(other) || !d.css.includes(`-${other}"]`) || d.css.includes(`-${3 - other}"]`)) bad.push(`os26-spin.liquid: with "${own}" picked: drawn ${d.drawn}, its options "${m.options}", put away ${m.away}`);
+  }
+}
+if (!/while \(q\.length && img === set\)/.test(js)) bad.push("spin.js load(): the pictures still waiting for one version must not be asked for after another was picked");
+if (!/\[\.\.\.mine\.querySelectorAll\("variant-selects input:checked/.test(js)) bad.push("spin.js picked(): read the choices of this product only (product-info), not of another one on the page");
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with a lid or door opening, 5 languages`);

@@ -342,10 +342,10 @@ export const DRAWER_FINAL_SALE = ["lightburn-software-pro-license-key", "onelase
 export const DRAWER_FIRST = ["multi-function-rotary-axis-57-motor", "lightburn-software-pro-license-key", "engineer-1-on-1-training-support"];
 /* After the add-ons, the same list offers sheets to work with, next to every machine (the user, 12-22: "所有机器 都可以搭配材料来卖"):
    up to three that are in stock and not in the cart yet. VertiGo turns round pieces, so it gets the leatherettes (they wrap
-   around a cup); the others get leatherette and acrylic. Names and pack sizes: MATERIALS in src/data/supplies.js. */
+   around a cup); the Cobra Galvo, a fiber laser for metal, gets none (gpt-review 12-24: clear acrylic was offered, which it can't mark); the others get leatherette and acrylic. Names and pack sizes: MATERIALS in src/data/supplies.js. */
 const HERITAGE = "makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting", NO_FOAM = "makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting";
 const SHEETS = [HERITAGE, "1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", "1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting", NO_FOAM, "1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting"];
-export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting"] };
+export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting"], galvo: [] };
 /* Machines shown but not for sale yet (the user, 12-22: "XRF gen2 不能加购不能下单 按钮上写敬请期待吧"): every buy button reads
    "Coming soon" and does nothing, on their own page (the build writes snippets/os26-soon.liquid from this list, main-product.liquid
    draws the button) and in the redesign's cards; src/shopify/cart.js refuses them. On sale: take the handle out here. */

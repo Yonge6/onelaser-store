@@ -66,7 +66,7 @@ export function cartSnippets(drawer, machines) {
     return !by.length ? [] : `        when '${h}'\n${by.map(([fam, v]) => `          if os26_fams contains ',${fam},'\n            assign os26_names = os26_names | append: '|${v.replace(/'/g, "’")}'\n          endif`).join("\n")}`;
   }).join("\n");
 
-  /* A machine not named in `when`: VertiGo turns round pieces, a flat sheet of acrylic is no use on it. A refurbished one says
+  /* A machine not named in `when`: VertiGo turns round pieces, a flat sheet of acrylic is no use on it; the Cobra Galvo has a list of its own (materials.galvo). A refurbished one says
      which new machine it is (metafield refurb.new_handle); while it does not, it gets what every machine can work with. */
   const pairs = `{%- liquid
   assign os26_fams = ','
@@ -86,6 +86,8 @@ ${when}
         endif
         if os26_kind contains 'vertigo'
           assign os26_mats = os26_mats | append: ',${materials.vertigo.join(",")}'
+        elsif os26_kind contains 'galvo'
+          assign os26_mats = os26_mats | append: '${materials.galvo.map((h) => `,${h}`).join("")}'
         else
           assign os26_mats = os26_mats | append: ',${materials.all.join(",")}'
         endif

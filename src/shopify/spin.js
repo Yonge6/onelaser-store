@@ -64,8 +64,9 @@
   const ready = (k) => img[k]?.im;
   const round = (p) => [...Array(N).keys()].sort((a, b) => (a % 3 ? 1 : 0) - (b % 3 ? 1 : 0)).map((i) => id(p, i)); // every 30° first
   const load = async (ks) => {
-    const q = [...ks];
-    await Promise.all([...Array(6)].map(async () => { while (q.length) await get(q.shift()); }));
+    const q = [...ks], set = img;
+    await Promise.all([...Array(6)].map(async () => { while (q.length && img === set) await get(q.shift()); }));
+    if (img !== set) return; // another version was picked meanwhile
     if (ks.filter(ready).length < ks.length / 2) throw Error("360° pictures");
   };
   const paint = (m) => {
@@ -237,11 +238,15 @@
       for (const li of items(m)) li.style.display = "none"; // the store pictures that name another version
       for (const s of gallery.querySelectorAll("slider-component")) s.resetPages?.();
       // the picture in view was the other version's: the theme brings the picked option's own; without one, the first that may show (gpt-review 12-24)
+      // Only the list's own rows: the button inside a picture carries a data-media-id too, a bare number (gpt-review 12-24).
       const seen = () => {
-        const on = gallery.querySelector(".product__media-list .is-active");
-        if (on && on.style.display !== "none") return;
-        const li = [...gallery.querySelectorAll(".product__media-list [data-media-id]")].find((x) => x.style.display !== "none");
-        if (li) gallery.querySelector(`[data-target="${li.dataset.mediaId}"] button`)?.click();
+        const list = gallery.querySelector(".product__media-list"), rows = [...list.children].filter((x) => x.dataset.mediaId), may = (x) => x.style.display !== "none";
+        if (rows.some((x) => may(x) && x.classList.contains("is-active"))) return;
+        const li = rows.find(may);
+        if (!li) return;
+        for (const x of rows) x.classList.toggle("is-active", x === li);
+        for (const b of gallery.querySelectorAll("[data-target] button")) if (b.closest("[data-target]").dataset.target === li.dataset.mediaId) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+        list.scrollTo({ left: li.offsetLeft });
       };
       if (start) seen(); else setTimeout(seen, 900);
       // the page's own pictures that carry the version's mark: os26-…-f30.webp and os26-…-m60.webp are the same view. Only the theme's files
@@ -257,10 +262,11 @@
       if (dlg) dress();
       words();
     };
-    const picked = () => [...document.querySelectorAll("variant-selects input:checked, variant-selects option:checked")].map((i) => i.value).join(" / ");
+    const mine = gallery.closest("product-info") || document; // another product's choices on the page are not this machine's
+    const picked = () => [...mine.querySelectorAll("variant-selects input:checked, variant-selects option:checked")].map((i) => i.value).join(" / ");
     const follow = () => { const p = picked(), m = models.find((x) => x.options.includes(p)); if (m) version(m); };
     follow();
-    document.addEventListener("change", (e) => { if (e.target.closest?.("variant-selects")) follow(); });
+    document.addEventListener("change", (e) => { if (e.target.closest?.("variant-selects") && mine.contains(e.target)) follow(); });
     window.addEventListener("pageshow", follow); // coming back, the browser may tick what was ticked before
   }
 })();

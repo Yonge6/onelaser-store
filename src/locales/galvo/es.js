@@ -6,7 +6,6 @@ export default {
   "F30 or M60: which one do I need?": "F30 o M60: ¿cuál necesito?",
   "F30: a 30W fiber laser for logos, serial numbers and drawings in one tone.": "F30: un láser de fibra de 30W para logos, números de serie y dibujos en un solo tono.",
   "How large can one mark be?": "¿Qué tamaño puede tener una marca?",
-  "I don't have that detail, so I won't guess. Our team can help.": "No tengo ese dato, así que no voy a adivinar. Nuestro equipo puede ayudarte.",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "Todavía no está a la venta y su precio no está fijado. Reserva una llamada gratuita y te contamos lo último.",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "Es un láser de clase 4. Todos en la sala necesitan gafas para láser de fibra de 1064 nm, y hay que extraer o filtrar los humos. La cubierta protectora y el extractor se venden por separado.",
   "LightBurn or BSL, on Windows or macOS.": "LightBurn o BSL, con Windows o macOS.",
@@ -24,4 +23,7 @@ export default {
   "Price announced at launch": "El precio se anunciará en el lanzamiento",
   "Metal tags, tools and nameplates": "Chapas, herramientas y placas de metal",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Serie Cobra: lo mejor del láser de tubo de vidrio, a tu alcance. La Cobra Galvo marca metal. Las Cobra 8, 10 y 14 son máquinas de suelo CO₂ de tubo de vidrio de 90–130 W para cortar madera y acrílico.",
+  "You can order it on this page now.": "Ya puedes pedirla en esta página.",
+  "On this page I can answer the questions below. For anything else, our team can help.": "En esta página puedo responder las preguntas de abajo. Para todo lo demás, nuestro equipo puede ayudarte.",
+  "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "Nuestro equipo puede responderte eso sobre la Cobra Galvo. En su página están el precio y todas las especificaciones.",
 };

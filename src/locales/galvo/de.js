@@ -6,7 +6,6 @@ export default {
   "F30 or M60: which one do I need?": "F30 oder M60: Welche brauche ich?",
   "F30: a 30W fiber laser for logos, serial numbers and drawings in one tone.": "F30: ein 30W-Faserlaser für Logos, Seriennummern und Motive in einem Ton.",
   "How large can one mark be?": "Wie groß kann eine Markierung sein?",
-  "I don't have that detail, so I won't guess. Our team can help.": "Dazu habe ich keine Angabe und rate deshalb nicht. Unser Team hilft Ihnen weiter.",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "Sie ist noch nicht im Verkauf, und der Preis steht noch nicht fest. Buchen Sie ein kostenloses Gespräch, dann erfahren Sie den neuesten Stand.",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "Es ist ein Laser der Klasse 4. Alle im Raum brauchen Schutzbrillen für 1064-nm-Faserlaser, und der Rauch muss abgeführt oder gefiltert werden. Schutzhaube und Abluftventilator sind separat erhältlich.",
   "LightBurn or BSL, on Windows or macOS.": "LightBurn oder BSL, unter Windows oder macOS.",
@@ -24,4 +23,7 @@ export default {
   "Price announced at launch": "Preis folgt zum Verkaufsstart",
   "Metal tags, tools and nameplates": "Metallanhänger, Werkzeuge und Typenschilder",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Cobra-Serie: Glasröhrenlaser der Spitzenklasse, in Reichweite. Die Cobra Galvo markiert Metall. Cobra 8, 10 und 14 sind 90–130 W Glasröhren-CO₂-Standgeräte zum Schneiden von Holz und Acryl.",
+  "You can order it on this page now.": "Sie können sie jetzt auf dieser Seite bestellen.",
+  "On this page I can answer the questions below. For anything else, our team can help.": "Auf dieser Seite kann ich die Fragen unten beantworten. Bei allem anderen hilft Ihnen unser Team.",
+  "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "Das beantwortet Ihnen unser Team zur Cobra Galvo. Auf ihrer Seite finden Sie den Preis und alle technischen Daten.",
 };

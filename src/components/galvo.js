@@ -1,12 +1,15 @@
 /* What the assistant says about the Cobra Galvo, a fiber laser: nothing it knows of the other machines (CO₂ light, glass and RF tubes,
-   beds) holds for it. It only answers the questions below, word for word as they are offered (or in the few wordings of "also": the whole question, its name read as "it"); any other question about the
-   machine goes to our team (the user, 12-24, after keywords kept giving the wrong answer: "Is it safe to engrave ABS mugs?" got "Yes, with a
-   rotary"). So: a new answer is a new question here, never a keyword. Every sentence stands on its page too (scripts/pdp-faq.py). */
+   beds) holds for it. It only answers the questions below, word for word as they are offered (or in the few wordings of "also": the whole question, its name read as "it").
+   Whatever else is typed on its page, about this machine or another, its price included, goes to our team; so does any other question that names it elsewhere (the user, 12-24,
+   after keywords kept giving wrong answers: "60W MOPA" got the F30's price, "the 90W Cobra" this machine's). The buttons work as on every page.
+   So: a new answer is a new question here, never a keyword. Every sentence stands on its page too (scripts/pdp-faq.py). */
 export const GALVO = "cobra-galvo-fiber-laser-marking-machine";
-/* The machine's names; the PiBurn Galvo Grip is an accessory we sell, and "galvo" is also a part of a laser. */
-export const GALVO_NAMED = /\bcobra[\s-]+galvo\b|(?<!piburn[\s-]+)\bgalvo\b(?![\s-]*(?:grip|chuck|rotary|controller|head|lens|mirror|motor))|\bf30\b|\bm60\b/;
+/* The machine's names, and what only it is: our one fiber laser. The PiBurn Galvo Grip is an accessory we sell, and "galvo" is also a part of a laser. */
+export const GALVO_NAMED = /\bcobra[\s-]+galvo\b|(?<!piburn[\s-]+)\bgalvo\b(?![\s-]*(?:grip|chuck|rotary|controller|head|lens|mirror|motor))|\bf30\b|\bm60\b|\bmopa\b|fib(?:er|re)[\s-]lasers?\b|l[aá]ser(?:es)?(?: \S+)? de fibra|laser(?:s)?(?: \S+)? (?:à|a) fibre|faserlaser|光纤激光|ファイバーレーザー/;
 export const GALVO_SALE = "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.";
-export const GALVO_REST = "I don't have that detail, so I won't guess. Our team can help.";
+/** Anything that is not one of the questions: typed on its page, and naming it on another one. */
+export const GALVO_TEAM = "On this page I can answer the questions below. For anything else, our team can help.";
+export const GALVO_AWAY = "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.";
 const PICK = ["F30: a 30W fiber laser for logos, serial numbers and drawings in one tone.", "M60: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals."];
 const FACTS = "It marks up to 6.9 × 6.9 in (175 × 175 mm) at a time. Both models are air-cooled and work with LightBurn or BSL, on Windows or macOS.";
 export const GALVO_QUESTIONS = [
@@ -21,7 +24,10 @@ export const GALVO_QUESTIONS = [
   { q: "Key specs", a: [...PICK, FACTS], also: /^(?:what are (?:the|its) )?(?:key |full )?(?:specs|specifications)(?: (?:of|for) it)?$|^it$/ }, // "it": only its name was typed
 ];
 export const GALVO_ORDER = "When can I order one?";
+export const GALVO_OPEN = "You can order it on this page now.";
 /** The questions offered in the chat on its page. */
 export const GALVO_CHIPS = [...GALVO_QUESTIONS.slice(0, 4).map((x) => x.q), GALVO_ORDER, "Talk to a person"];
+/** On its page only these may follow an answer: "What materials can it engrave or cut?" or "Do I need a chiller?" under it would be read as this machine's (gpt-review 12-24). */
+export const galvoNext = (next) => { const may = next.filter((q) => GALVO_CHIPS.includes(q) || q === "Which laser fits me?"); return may.length > 1 ? may : [GALVO_CHIPS[0], "Which laser fits me?", "Talk to a person"]; };
 /** The quick answers of its page once it is in the catalog (answers.js). */
 export const GALVO_QA = GALVO_QUESTIONS.filter((x) => x.a.length === 1).map((x) => [x.q, x.a[0]]);

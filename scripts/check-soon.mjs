@@ -48,6 +48,15 @@ if (!/return to && x && soon\(handle\) && !HIDDEN\.includes\(handle\) \?/.test(r
   const got = await new Liquid().parseAndRender(read("shopify-theme/snippets/os26-product-data.liquid").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render [^%]*-%\}/g, ""), { p: { id: "", handle: "", title: "", type: "", variants: [] }, kind: "machine" });
   if (got.trim()) fails.push(`snippets/os26-product-data.liquid writes a line for a product that is not there: ${got.trim()}; keep "or p.id == blank" in its unless`);
 }
+/* The listing page as the store draws it, before any script: the same rule there (gpt-review 12-24, blocked: "$0" until the script ran). Run for real,
+   with a machine without a price, one with a price, and a free product that is no machine. */
+{
+  const src = read("shopify-theme/sections/os26-collection.liquid"), cards = src.slice(src.indexOf("{%- capture os26_cards -%}"), src.indexOf("{%- endcapture -%}\n{%- if collection.handle") + "{%- endcapture -%}".length)
+    .replace(/\{%-? render 'os26-list-price', p: p -?%\}/g, "{{ p.price }}").replace(/\{%-? render [^%]*-?%\}/g, "");
+  const item = (handle, type, price) => ({ handle, type, price, title: handle, url: "/p", available: false }), engine = new Liquid(); for (const x of ["image_url", "money"]) engine.registerFilter(x, () => "");
+  const got = await engine.parseAndRender(`{%- assign os26_shown = 0 -%}{%- assign os26_has = ',' -%}${cards}{{ os26_cards }}|{{ os26_shown }}`, { collection: { handle: "machines", products: [item("unpriced", "Laser", 0), item("priced", "Laser", 100), item("free", "Consultation", 0)] } });
+  if (/unpriced/.test(got) || !/>priced</.test(got) || !/>free</.test(got) || !got.trim().endsWith("|2")) fails.push(`sections/os26-collection.liquid: a machine without a price must be left out of the cards and of their number, everything else stays: ${got.replace(/\s+/g, " ").slice(-300)}`);
+}
 /* A machine without a price is in no list, card or answer, and its choices show no "$0"; any other product keeps its price, 0 too (gpt-review 12-24, blocked). */
 if (!/const unpriced = \(p\) => p\.kind === "machine" && !\(p\.price > 0\);/.test(read("src/lib.js")) || !/\.filter\(\(p\) => !unpriced\(p\) && /.test(read("src/lib.js"))) fails.push('src/lib.js: a machine whose price is 0 must stay out of the catalog, every card would say "$0"');
 {
