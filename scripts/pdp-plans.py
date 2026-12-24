@@ -274,6 +274,14 @@ VG = "vertigo-"
 VERTIGO = dict(
     family="vertigo", grid=True, heading="Why drinkware shops pick VertiGo.", text="Five things that matter when most of your orders are round.", more_heading="More VertiGo features.",
     cards=[
+        # the user (12-23): the owner with her tumbler beside the machine is the largest picture; the wide tile is the only one that shows both whole
+        dict(size="top", claim="Sell on the spot", title="Engrave while your customer waits.", text="On a counter, at a market or at an event: names go on while people watch.",
+             lead="A small footprint and no chiller make it easier to work in front of customers.",
+             facts="No water chiller|Counter-size body|141 lb: plan how to move it", image_asset="os26-vertigo-owner.webp", sections="", items=[
+                 ("os26-vertigo-owner.webp", "At home on a shop counter", "VertiGo works right where you sell. Customers pick a design, watch it go on and leave with the finished cup."),
+                 (VG + "market-supplied-20261021.webp", "Take it to the market", "Bring personalized drinkware to markets, shows and live events. Plan a sturdy table, power and a way to vent or filter the smoke."),
+                 ("icon:weight", "Know the weight", "It weighs 141 lb (64 kg). Lift it with two people or a cart, and set it on a surface rated for the load.")],
+             proof="Makers try VertiGo at a trade show", proof_by="LensDigital", proof_video="CwMCGw1aPTA"),
         dict(size="top", claim="Built-in rotary", title="Load a tumbler. Press start.", text="The cup stands upright and centers itself. No rotary to unpack, level or line up.",
              lead="The rotary is part of the machine, so changing from one cup to the next is quick.",
              facts="Built-in Grip2 rotary|Self-centering jaws|Stands upright", image_asset="os26-hero-still-vertigo-work.webp", video=CLIP + "c/o/v/cbb929675f1442aa8daad8f588fc70aa.mp4",
@@ -282,12 +290,6 @@ VERTIGO = dict(
                  (VG + "vertical-rotary-light-20261222.webp", "Round, tapered, wide", "The jaws grip and center the piece. Short and extended jaws come with the machine."),
                  (VG + "vertical-motion-light-20261222.webp", "Gravity works for you", "Standing upright, the piece rests on its base and turns around its own center instead of rolling on its side.")],
              proof="If you sell tumblers, watch this first", proof_by="Make or Break Shop", proof_video="G9fXsZAbUXs"),
-        dict(size="top", claim="Sell where customers are", title="Engrave while your customer waits.", text="On a counter, at a market or at an event: names go on while people watch.",
-             lead="A small footprint and no chiller make it easier to work in front of customers.",
-             facts="No water chiller|Counter-size body|141 lb: plan how to move it", image_asset="os26-home-product-vertigo-scene.webp", sections="", items=[
-                 (VG + "market-supplied-20261021.webp", "Take it to the market", "Bring personalized drinkware to markets, shows and live events. Plan a sturdy table, power and a way to vent or filter the smoke."),
-                 ("icon:weight", "Know the weight", "It weighs 141 lb (64 kg). Lift it with two people or a cart, and set it on a surface rated for the load.")],
-             proof="Makers try VertiGo at a trade show", proof_by="LensDigital", proof_video="CwMCGw1aPTA"),
         dict(size="top", claim="800 mm/s · 3G", title="Keep up with bulk orders.", text="Corporate runs, team cups and restocks, one after another.",
              lead="A quick RF source and up to 800 mm/s keep each cup short, so batches keep moving.",
              facts="Up to 800 mm/s|3G acceleration|38W RF source", image_asset="os26-home-project-vertigo-corporate-tumbler-batch.webp", sections="", items=[

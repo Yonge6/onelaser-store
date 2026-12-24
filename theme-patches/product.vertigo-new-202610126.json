@@ -397,6 +397,23 @@
           "type": "card",
           "settings": {
             "size": "core",
+            "claim": "Sell on the spot",
+            "title": "Engrave while your customer waits.",
+            "text": "On a counter, at a market or at an event: names go on while people watch.",
+            "lead": "A small footprint and no chiller make it easier to work in front of customers.",
+            "facts": "No water chiller|Counter-size body|141 lb: plan how to move it",
+            "image_asset": "os26-vertigo-owner.webp",
+            "sections": "",
+            "items": "os26-vertigo-owner.webp | At home on a shop counter | VertiGo works right where you sell. Customers pick a design, watch it go on and leave with the finished cup.\nvertigo-market-supplied-20261021.webp | Take it to the market | Bring personalized drinkware to markets, shows and live events. Plan a sturdy table, power and a way to vent or filter the smoke.\nicon:weight | Know the weight | It weighs 141 lb (64 kg). Lift it with two people or a cart, and set it on a surface rated for the load.",
+            "proof": "Makers try VertiGo at a trade show",
+            "proof_by": "LensDigital",
+            "proof_video": "CwMCGw1aPTA"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "size": "core",
             "claim": "Built-in rotary",
             "title": "Load a tumbler. Press start.",
             "text": "The cup stands upright and centers itself. No rotary to unpack, level or line up.",
@@ -409,23 +426,6 @@
             "proof": "If you sell tumblers, watch this first",
             "proof_by": "Make or Break Shop",
             "proof_video": "G9fXsZAbUXs"
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "size": "core",
-            "claim": "Sell where customers are",
-            "title": "Engrave while your customer waits.",
-            "text": "On a counter, at a market or at an event: names go on while people watch.",
-            "lead": "A small footprint and no chiller make it easier to work in front of customers.",
-            "facts": "No water chiller|Counter-size body|141 lb: plan how to move it",
-            "image_asset": "os26-home-product-vertigo-scene.webp",
-            "sections": "",
-            "items": "vertigo-market-supplied-20261021.webp | Take it to the market | Bring personalized drinkware to markets, shows and live events. Plan a sturdy table, power and a way to vent or filter the smoke.\nicon:weight | Know the weight | It weighs 141 lb (64 kg). Lift it with two people or a cart, and set it on a surface rated for the load.",
-            "proof": "Makers try VertiGo at a trade show",
-            "proof_by": "LensDigital",
-            "proof_video": "CwMCGw1aPTA"
           }
         },
         "card_3": {
