@@ -6,9 +6,10 @@
    Run after scripts/shopify-theme.mjs. */
 import { readFileSync } from "node:fs";
 import { Liquid } from "liquidjs";
-import { poolOf, showTurn, tickedOf, turnOf, withPicks } from "../src/shopify/swap.js";
+import { hideTwins, poolOf, showTurn, tickedOf, turnOf, withPicks } from "../src/shopify/swap.js";
 import { ACCESSORIES, VERSION_FOR } from "../src/data/supplies.js";
-import { COMING_SOON, OWN_PICKS } from "../src/data/site.js";
+import { cartSnippets } from "./cart-drawer-snippets.mjs";
+import { addOns as ADD, COMING_SOON, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, DRAWER_MATERIALS, OWN_PICKS } from "../src/data/site.js";
 
 const bad = [], read = (f) => readFileSync(f, "utf8"), bare = (f) => read(f).replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
 for (let n = 1; n < 14; n += 1) for (const per of [2, 3]) {
@@ -82,7 +83,26 @@ for (const [h, list] of Object.entries(OWN_PICKS)) for (const x of list) if (!sh
 if (!/dataset\.own === undefined \? null : ownAddons\(picks\)/.test(read("src/shopify/swap.js")) || !/if \(box\) \{ const kept = tickedOf\(own\); own\?\.remove\(\); swapAddons\(box, picks, kept\); \}/.test(read("src/shopify/swap.js")) || !/list\.append\(\.\.\.kept\);[^]*rows = \[\.\.\.kept, \.\.\.more\];/.test(read("src/shopify/swap.js"))) bad.push("swap.js: our own list is drawn for data-own, and goes when the app draws one, which takes over the rows that are ticked");
 { // what is ticked in our own list is not lost when the app's list comes (gpt-review 12-24, blocked)
   const row = (checked) => ({ checked, querySelector: () => ({ checked }) }), all = [row(true), row(false), row(true)];
-  if (tickedOf(null).length || tickedOf({ querySelectorAll: () => all }).join() !== [all[0], all[2]].join() || tickedOf({ querySelectorAll: () => all }).length !== 2) bad.push("swap.js tickedOf: the ticked rows of our own list, all of them and only them");
+  if (tickedOf(null).length || tickedOf({ querySelectorAll: () => all }).length !== 2 || tickedOf({ querySelectorAll: () => all }).some((r, i) => r !== all[i * 2])) bad.push("swap.js tickedOf: the ticked rows of our own list, all of them and only them");
+}
+{ // and the app's row of the same product stays away, also when the app fills it late, and comes back when it becomes another (gpt-review 12-24, blocked)
+  const li = (x, checked = false) => { const c = new Set(), t = { checked, click() { t.checked = !t.checked; } }; return { x, t, querySelector: () => t, classList: { contains: (k) => c.has(k), toggle: (k, on) => (on ? c.add(k) : c.delete(k)) }, off: () => c.has("os26-off") }; };
+  const kept = [{ h: "lightburn", title: "LightBurn Pro", img: "https://x/lb.webp" }], rows = [li({ handle: "lightburn" }, true), li({ name: "lightburn pro" }), li({ img: "https://y/lb_200x200.webp?v=1" }), li({ handle: "other", name: "Other", img: "https://x/o.webp" }, true), li({})];
+  const seen = () => { hideTwins(rows, kept, (r) => r.x); return rows.map((r) => `${r.off() ? "-" : "+"}${r.t.checked ? "x" : ""}`).join(" "); };
+  if (seen() !== "- - - +x +") bad.push(`swap.js hideTwins: ${seen()}; the app's rows of what is ticked in ours must go, with their tick, and no other`);
+  rows[4].x = { handle: "lightburn" }; rows[1].x = { handle: "lens" };
+  if (seen() !== "- + - +x -") bad.push(`swap.js hideTwins, rows filled late: ${seen()}`);
+  if (!/new MutationObserver\(once\)\.observe\(box/.test(read("src/shopify/swap.js")) || !/hideTwins\(all\(\), mine\)/.test(read("src/shopify/swap.js"))) bad.push("swap.js swapAddons: hideTwins must run when the app's list is there and after each of its changes");
+}
+{ // once such a machine is in the catalog, in whatever family, its list stays its own on the page and in the cart (gpt-review 12-24, blocked: five sheets came with the Cobra Galvo)
+  const drawer = { addOns: ADD, first: DRAWER_FIRST, machines: DRAWER_MACHINES, returns: "", process: "", finalSale: DRAWER_FINAL_SALE, materials: DRAWER_MATERIALS, own: OWN_PICKS };
+  for (const [h, want] of Object.entries(OWN_PICKS)) for (const family of Object.keys(ADD)) {
+    const snips = cartSnippets(drawer, [...products.filter((p) => p.kind === "machine"), { handle: h, family }]);
+    for (const [name, body] of Object.entries(snips)) for (const m of body.matchAll(/^ *when (.*)$/gm)) if (m[1].includes(`'${h}'`) && m[1] !== `'${h}'`) bad.push(`${name}: ${h} in family "${family}" gets that family's add-ons on top of its own (own in scripts/cart-drawer-snippets.mjs)`);
+    const src = Object.values(snips).find((b) => b.includes('id="os26-picks"')).replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
+    const got = JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(await engine.parseAndRender(src, { product: { handle: h }, all_products: full }))[1]).map((p) => p.h);
+    if (got.join() !== want.join()) bad.push(`os26-picks on ${h} in family "${family}": ${got}`);
+  }
 }
 if (!read("shopify-theme/snippets/os26-pdp.liquid").includes("{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}")) bad.push("os26-pdp.liquid: the machine's page must carry os26-picks (not XT's: the user leaves that page as it is)");
 

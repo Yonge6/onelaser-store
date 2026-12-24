@@ -59,14 +59,20 @@ for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra", 
   const js = fs.readFileSync(new URL("../src/shopify/pdp.js", import.meta.url), "utf8"), NEEDS = new Function(`return ${/const NEEDS = (\[\n[\s\S]*?\n {2}\]);/.exec(js)[1]}`)();
   const keysOf = (page) => new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))), keyOf = (t) => { let n = 0; return t.replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().replace(NUM, () => `{${n++}}`); };
   const want = (page, text, from) => { if (/[A-Za-z]{2,}/.test(text.replace(/\$?x+(,xxx)?/g, "")) && !keysOf(page).has(keyOf(text))) bad.push(`${page}/keys.json: "${keyOf(text).slice(0, 110)}" is said by ${from} and has no translation there`); };
+  // the filter the list names is chosen by machine: the whole sentence, as pdp.js puts it together (gpt-review 12-24, blocked: only another filter's was there)
+  const FILTER_NAME = new Function(`return ${/const FILTER_NAME = (\{.*?\});/.exec(js)[1]}`)(), pick = /filter: (needs\?\.desk.*?),\n/.exec(js)[1], line = /"Indoor filtration", ("Can't.*? indoors\.")/.exec(js)[1];
+  for (const [h, page] of Object.entries(PAGES)) {
+    const needs = NEEDS.find(([re]) => re.test(h))?.[1];
+    if (needs) want(page, new Function("needs", "hydraSize", "FILTER_NAME", `const PARTS_OF = { filter: ${pick} }; return ${line};`)(needs, Number(/hydra-(\d+)-/.exec(h)?.[1] || 0), FILTER_NAME), "the list of what a machine needs in src/shopify/pdp.js");
+  }
   for (const [re, o] of NEEDS) for (const page of new Set(Object.keys(PAGES).filter((h) => re.test(h)).map((h) => PAGES[h])))
     for (const t of [o.cool, o.vent?.[0], o.vent?.[2], o.goggles && "Laser goggles", o.goggles && "Required", o.goggles, o.turn, o.soft && `${o.soft} LightBurn Pro license, final sale.`].filter(Boolean)) want(page, t, "NEEDS in src/shopify/pdp.js");
   const engine = new Liquid({ strictFilters: false });
   for (const x of ["money", "t", "payment_type_svg_tag"]) engine.registerFilter(x, () => "");
-  const src = fs.readFileSync(new URL("../shopify-theme/snippets/os26-pdp.liquid", import.meta.url), "utf8").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render 'os26-soon', p: product -%\}/g, "soon").replace(/\{%- render [^%]*-%\}/g, "");
+  const src = fs.readFileSync(new URL("../shopify-theme/snippets/os26-pdp.liquid", import.meta.url), "utf8").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render 'os26-soon', p: product -%\}/g, "{{ is_soon }}").replace(/\{%- render [^%]*-%\}/g, "");
   // the box and its popups on every machine's page (four pages had the support popup in English)
   for (const [page, handle, price] of [["cobra-galvo", "cobra-galvo-fiber-laser-marking-machine", 0], ...["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra"].map((p) => [p, Object.keys(PAGES).find((h) => PAGES[h] === p), 100])]) {
-    const html = await engine.parseAndRender(src.replace("soon", price ? "" : "soon"), { theme: { role: "unpublished" }, product: { handle, title: "Cobra Galvo", type: "Laser", price, variants: [{}, {}] }, shop: { enabled_payment_types: [] }, routes: { root_url: "/" } });
+    const html = await engine.parseAndRender(src, { is_soon: price ? "" : "soon", theme: { role: "unpublished" }, product: { handle, title: "Cobra Galvo", type: "Laser", price, variants: [{}, {}] }, shop: { enabled_payment_types: [] }, routes: { root_url: "/" } });
     if (html.includes("price-os26-draft") === price > 0) bad.push(`check-page-text.mjs: the buy box of ${page} is not the one its page has, so its words are not looked at`);
     for (const t of html.replace(/<(svg|style|script)[\s\S]*?<\/\1>/g, "<>").replace(/<!--[\s\S]*?-->/g, "").split(/<[^>]*>/)) if (!/^\s*(Cobra Galvo|\(626\).*)?\s*$/.test(t)) want(page, t, "snippets/os26-pdp.liquid");
   }

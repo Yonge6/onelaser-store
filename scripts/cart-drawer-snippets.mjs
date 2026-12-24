@@ -37,6 +37,8 @@ export function cartSnippets(drawer, machines) {
   const listOf = (h, fam) => { const size = fam === "hydra" ? Number(/hydra-(\d+)/.exec(h)?.[1] || 0) : 0; return lists[fam].filter((x) => size < 16 || !/focal-lens/.test(x)).map((x) => (size > 9 && x === "filtrabox-compact-x" ? "filtrabox-expand-x-2" : x)); };
   const byFamily = {}, groups = {};
   for (const [h, fam] of [...machines.map((m) => [m.handle, m.family]), ...Object.entries(drawer.machines)]) {
+    // a machine with a list of its own (OWN_PICKS) never gets its family's too: Liquid runs every "when" that fits (gpt-review 12-24, blocked: sheets for the Cobra Galvo)
+    if (own[h]) continue;
     if (!lists[fam]) throw new Error(`theme build: machine "${h}" is in family "${fam}", which has no add-on list in addOns (src/data/site.js).`);
     (byFamily[fam] ||= []).push(h);
     (groups[`${fam} ${listOf(h, fam)}`] ||= { fam, list: listOf(h, fam), hs: [] }).hs.push(h);

@@ -49,15 +49,16 @@ function swapPairs() {
 }
 
 /* ---------- a machine's page ---------- */
-const ROW = ".lb-upsell-ppa-card-product", TICK = "input.lb-spc-details-checkbox", OFF = "os26-off", PER_PAGE = 3;
+const ROW = ".lb-upsell-ppa-card-product", TICK = "input.lb-spc-details-checkbox", OFF = "os26-off", TWIN = "os26-twin", PER_PAGE = 3;
 const plain = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const fileOf = (u) => (u || "").split("?")[0].split("/").pop().replace(/_\d+x\d*(?=\.\w+$)/, "");
 
+/** One of ours (p) and an app's row (x, productOf): the same product? */
+const same = (p, x) => (!!x.handle && x.handle === p.h) || (!!plain(x.name) && plain(x.name) === plain(p.title)) || (!!fileOf(x.img) && fileOf(x.img) === fileOf(p.img));
+
 /** What the button goes on with: ours without what the app already offers; an accessory, a sheet, an accessory… */
 export function poolOf(picks, shown) {
-  const names = new Set(shown.map((x) => plain(x.name)).filter(Boolean)), files = new Set(shown.map((x) => fileOf(x.img)).filter(Boolean));
-  const handles = new Set(shown.map((x) => x.handle).filter(Boolean));
-  const rest = picks.filter((p) => !handles.has(p.h) && !names.has(plain(p.title)) && !files.has(fileOf(p.img)));
+  const rest = picks.filter((p) => !shown.some((x) => same(p, x)));
   const parts = rest.filter((p) => !p.pack), sheets = rest.filter((p) => p.pack), out = [];
   while (parts.length || sheets.length) out.push(...parts.splice(0, 1), ...sheets.splice(0, 1));
   return out;
@@ -105,10 +106,22 @@ const productOf = (r) => { const i = r.querySelector("img"); return { handle: r.
 /** The rows of our own list that are ticked: they move into the app's list when that comes (gpt-review 12-24, blocked: they were lost). */
 export const tickedOf = (own) => (own ? [...own.querySelectorAll(ROW)].filter((r) => r.querySelector(TICK).checked) : []);
 
+/** The app's row of a product that was ticked in our own list stays away: the visitor's row, with its tick and its version, is the one
+    that counts (gpt-review 12-24, blocked: LightBurn stood there twice). Read again whenever the app fills or changes its rows. */
+export function hideTwins(rows, kept, of = productOf) {
+  for (const r of rows) {
+    const twin = kept.some((p) => same(p, of(r)));
+    if (twin === r.classList.contains(TWIN)) continue;
+    r.classList.toggle(TWIN, twin);
+    r.classList.toggle(OFF, twin);
+  }
+  for (const r of rows) { const t = r.classList.contains(TWIN) && r.querySelector(TICK); if (t && t.checked) t.click(); } // the app would add it a second time
+}
+
 /** The button, and our rows. They are chosen when it is first pressed: the app fills its rows some time after it has put them there
     (12-22: read too early, three of its products came up a second time). */
 function swapAddons(box, picks, kept = []) {
-  const theirs = () => [...box.querySelectorAll(`${ROW}:not(.os26-pick)`)];
+  const all = () => [...box.querySelectorAll(`${ROW}:not(.os26-pick)`)], theirs = () => all().filter((r) => !r.classList.contains(TWIN));
   const list = document.createElement("div");
   list.className = "os26-picks";
   const btn = document.createElement("button");
@@ -120,7 +133,12 @@ function swapAddons(box, picks, kept = []) {
   const edges = () => { const every = [...box.querySelectorAll(ROW)], seen = every.filter((r) => !r.classList.contains(OFF)); every.forEach((r) => { r.classList.toggle("os26-first", r === seen[0]); r.classList.toggle("os26-last", r === seen[seen.length - 1]); }); };
   // what the visitor ticked in our own list before the app's came (ownAddons): the same rows, with their tick and their version
   list.append(...kept);
-  if (kept.length) { box.classList.add("os26-picks-on"); edges(); }
+  if (kept.length) {
+    const mine = picks.filter((p) => kept.some((r) => r.querySelector(TICK).dataset.h === p.h)), once = () => { hideTwins(all(), mine); edges(); };
+    box.classList.add("os26-picks-on");
+    once();
+    new MutationObserver(once).observe(box, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["src"] });
+  }
   const choose = () => {
     const have = new Set(kept.map((r) => r.querySelector(TICK).dataset.h));
     const more = poolOf(picks.filter((p) => !have.has(p.h)), theirs().map(productOf)).map(rowOf);
