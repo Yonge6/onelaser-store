@@ -54,11 +54,11 @@
       assign clip = '3201eae263b3430492e4f81a2c4bef8a/106261298'
       assign clip_name = 'OneLaser VertiGo'
     when 'cobra-galvo-fiber-laser-marking-machine'
-      assign clip = '2bd822ff39ce4f99a3c6a4e0fdbeff9c/106476215'
+      assign clip = '924810a68aef43208c1e8c1e7db43e23/106479127'
       assign clip_name = 'OneLaser Cobra Galvo F30'
       assign clip_of = model | default: product.selected_or_first_available_variant.title | downcase
       if clip_of contains 'm60'
-        assign clip = '0deaac25f2874a0b82f30bea182654d8/106476240'
+        assign clip = '888d0a8d4a384745aa13beb7d5e9fef1/106479128'
         assign clip_name = 'OneLaser Cobra Galvo M60'
       endif
   endcase
