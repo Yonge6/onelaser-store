@@ -111,7 +111,7 @@
 
 - [ ] **报价单（12-23 加）。** 顾客点“Create my quote”时，一份副本走联系页同一条通道发给销售，主题是“Quote request”。测试时没有真发过。上线前请团队知道会收到这种邮件，并一起试发一次。
   位置：`src/components/Quote.jsx`。
-- [ ] **博客文章里的机器卡片（12-23 加，只在草稿）。** 要不要放到正式店的博客，由用户决定。要放的话，两个文件一起上：`snippets/os26-article-offers.liquid`、`sections/main-article.liquid`；找机器卡片里的弹窗依赖新版页头。
+- [x] **博客文章里的机器卡片（12-23 加，只在草稿）。** 用户 12-23 定：随新版一起上，不单独先放到正式店。发布草稿时自动带上；检查步骤在 `docs/launch-steps.md` 的「博客」一节。
 
 - [x] **XRF 两款机器页的 RF 小字，只留一份。** 12-23 用户定：不放在购买按钮上方，移到参数表“RF metal tube”一行下面，链接仍打开功率计算器。团队那段（`snippets/rf-power-note.liquid`）在这两页保持不开。
 
@@ -376,4 +376,3 @@ GPT 审查两轮后还剩这 7 条，用户决定先放行。6 条助手的问�
 - `theme-patches/product-variant-options.liquid` 里选项的 `data-price` 都是最低价（没有代码在用）。
 - `scripts/pdp-templates.py` 只认得功率说明旧区块的一种写法。
 - 以后写金属、光纤类文章，标签要带 Metal 或 Buyer Guide，否则可能配上 XRF 卡片；现有文章都没配错。
-- 博客卡片如果先上线：`/pages/help-me-choose` 在线上版还是空页，要和新版选机页一起上。

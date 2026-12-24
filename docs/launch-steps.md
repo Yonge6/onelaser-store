@@ -66,6 +66,7 @@
 13. 6 个分类页（buyer-guide、business-ideas、user-story、inspiration、how-to、news）：模板已经设成 `page.os26-topic`，发布后自动生效。逐个去掉"不让搜索引擎收录"：后台页面里取消"隐藏此页面"（字段 `seo.hidden`），然后打开 `/pages/inspiration` 看源代码，确认没有 `noindex`。
 14. 打开 `/blogs/topic/tagged/inspiration`，源代码里的 canonical 要指向 `/pages/inspiration`。再打开 `/blogs/topic/tagged/inspiration?page=2`，canonical 要是它自己，页面上是 9 篇文章。
 15. 让 Trung 用谷歌的结构化数据测试看一遍博客首页、一个分类页、一篇文章：每种数据只出现一次。
+    - 文章里的机器卡片随草稿一起生效（用户 12-23 定，不提前单独上）。先确认 `/pages/help-me-choose` 已换成 `page.os26-finder`，再打开 `/blogs/topic/laser-engraving-projects`：有 3 张卡片，价格对，点 Find my laser 弹出选机，新标签页打开也进得去选机页。
 
 ## 回退
 
