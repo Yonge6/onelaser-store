@@ -238,14 +238,14 @@
       for (const other of models) for (const li of items(other)) li.style.display = "";
       for (const li of items(m)) li.style.display = "none"; // the store pictures that name another version
       for (const s of gallery.querySelectorAll("slider-component")) s.resetPages?.();
-      // the picture in view was the other version's: one that names this version, or else the first that may show; the theme then brings the option's own, if it has one (gpt-review 12-24)
+      // the picture in view was the other version's: the option's own (hero), as the theme does a moment later; without one, a picture that names this version, or else the first that may show (gpt-review 12-24)
       // Only the list's own rows: the button inside a picture carries a data-media-id too, a bare number (gpt-review 12-24).
       const seen = () => {
         if (gallery.dataset.os26Version !== m.key) return; // asked for before another one was picked
         const list = gallery.querySelector(".product__media-list"), rows = [...list.children].filter((x) => x.dataset.mediaId), may = (x) => x.style.display !== "none";
         if (rows.some((x) => may(x) && x.classList.contains("is-active"))) return;
         const own = models.filter((o) => o !== m).flatMap(items);
-        let li = rows.find((x) => may(x) && own.includes(x)) || rows.find(may);
+        let li = rows.find((x) => may(x) && x.dataset.mediaId.endsWith(`-${m.hero}`)) || rows.find((x) => may(x) && own.includes(x)) || rows.find(may);
         for (const x of rows) x.classList.toggle("is-active", x === li);
         if (!li) { // the store has pictures of the other version only: this one's first view of the 360° (gpt-review 12-24)
           if (list.querySelector(".os26-spin-still")) return;

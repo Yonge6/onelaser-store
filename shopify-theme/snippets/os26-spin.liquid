@@ -75,7 +75,8 @@
       {%- capture chip -%}{%- render 'os26-gallery-video', product: product, place: 'chip', model: m -%}{%- endcapture -%}
       {%- capture big -%}{%- render 'os26-gallery-video', product: product, place: 'big', model: m -%}{%- endcapture -%}
       {%- assign set = spin_first | replace: spin_list[0], m -%}
-      {"key":{{ m | json }},"name":{{ spin_name | replace: spin_mark, mark | json }},"first":{{ set | asset_url | json }},"chip":{{ chip | strip | json }},"big":{{ big | strip | json }},"options":[
+      {%- assign hero = 0 -%}{%- for v in product.variants -%}{%- assign os26_title = v.title | downcase -%}{%- if hero == 0 and os26_title contains m and v.featured_media -%}{%- assign hero = v.featured_media.id -%}{%- endif -%}{%- endfor -%}
+      {"key":{{ m | json }},"name":{{ spin_name | replace: spin_mark, mark | json }},"first":{{ set | asset_url | json }},"hero":{{ hero }},"chip":{{ chip | strip | json }},"big":{{ big | strip | json }},"options":[
         {%- assign more = false -%}{%- for v in product.variants -%}{%- assign os26_title = v.title | downcase -%}{%- if os26_title contains m -%}{%- if more -%},{%- endif -%}{{ v.title | json }}{%- assign more = true -%}{%- endif -%}{%- endfor -%}
       ],"away":[
         {%- assign more = false -%}
