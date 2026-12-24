@@ -21,6 +21,7 @@ const BANNER_WORDS = {
 const FILMS = {
   xrf2: ["OneLaser-XRF-Gen2-V13-4K60", "244598b863e5457799cc41686fa93257", "31963263307c4f8e97fc1b02d4f86ee7", 38.1],
   vertigo: ["VertiGo-V8-1080p60", "7c3c95f82708476e9de85ca1c85ce6e6", "bad20ab10b884fe5a727e327eab01df0", 38.1],
+  galvo: ["OneLaser-Cobra-Galvo-M60-1080p60", "8cd95f3f49244347b5156bebb45d53b0", "d363c122cf25403d907a0373c27bcaeb", 38.1],
 };
 const FAMILY = (name) => (/hydra-\d+-gen2/.test(name) ? "hydra2" : /hydra-(9|16)-new/.test(name) ? "hydra1" : /xrf-model/.test(name) ? "xrf" : /demo-host/.test(name) ? "xrf2" : /xt-model/.test(name) ? "xt" : /vertigo/.test(name) ? "vertigo" : /cobra-galvo/.test(name) ? "galvo" : /cobra/.test(name) ? "cobra" : "");
 // what must not be said about a machine, and why
@@ -246,7 +247,7 @@ for (const name of names) {
   if (hl.settings.film) {
     for (const film of [hl.settings.film, hl.settings.film_small].filter(Boolean)) if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(film)) say(`the film under the core tiles is not the shop's own file: ${film}`);
     if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").length === 3 && l.split("|").every((x) => x.trim()) && /^\d+(\.\d+)?-\d+(\.\d+)?$/.test(l.split("|")[2].trim()))) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts: one a line, name | what it does | its seconds in the film, as 5.8-10.1)");
-  } else if (FILMS[family]) say("the team's film of the machine is gone from the feature section (the user, 12-22 and 12-23)");
+  } else if (FILMS[family]) say("the team's film of the machine is gone from the feature section (the user, 12-22 to 12-24)");
   if (FILMS[family] && hl.settings.film) {
     const [name, big, small, length] = FILMS[family];
     const at = (id) => `https://www.1laser.com/cdn/shop/videos/c/o/v/${id}.mp4`;

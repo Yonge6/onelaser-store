@@ -73,7 +73,7 @@ if (!(keys.indexOf("os26-hl-full") > 0 && keys.indexOf("os26-hl-full") < keys.in
 const words = [...button.matchAll(/<span[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]);
 if (words.length !== 2) fails.push("os26-pdp-highlights.liquid: the sound button needs its two texts, on and off");
 if (!/<video data-os26-film=[^>]* muted /.test(liquid)) fails.push("os26-pdp-highlights.liquid: the film has to start without sound (muted), or browsers do not start it at all");
-for (const page of ["xrf-gen2", "vertigo"]) for (const code of ["zh", "ja", "es", "fr", "de"]) { const has = JSON.parse(read(`src/locales/pages/${page}/${code}.json`)); for (const w of ["Full screen", ...words]) if (!has[w]) fails.push(`src/locales/pages/${page}/${code}.json: "${w}" is missing`); }
+for (const page of ["xrf-gen2", "vertigo", "cobra-galvo"]) for (const code of ["zh", "ja", "es", "fr", "de"]) { const has = JSON.parse(read(`src/locales/pages/${page}/${code}.json`)); for (const w of ["Full screen", ...words]) if (!has[w]) fails.push(`src/locales/pages/${page}/${code}.json: "${w}" is missing`); }
 if (/\.os26-hl-film button/.test(read("src/shopify/pdp.css"))) fails.push("src/shopify/pdp.css: the parts' buttons are .os26-hl-film li button; without the li the sound button takes their look");
 if (fails.length) { console.error(fails.map((f) => "  " + f).join("\n")); process.exit(1); }
 console.log("the film's keys: the whole screen and back, and sound: silent at first, on by a press, never follows the reader");

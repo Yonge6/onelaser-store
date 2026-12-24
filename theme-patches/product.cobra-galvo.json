@@ -368,7 +368,14 @@
       "settings": {
         "heading": "What Cobra Galvo does for your shop.",
         "text": "Five things that matter when you mark metal for a living.",
-        "popup_only": ""
+        "popup_only": "",
+        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/8cd95f3f49244347b5156bebb45d53b0.mp4",
+        "film_small": "https://www.1laser.com/cdn/shop/videos/c/o/v/d363c122cf25403d907a0373c27bcaeb.mp4",
+        "film_still": "os26-galvo-beam.webp",
+        "film_sound": true,
+        "film_title": "From beam to mark.",
+        "film_text": "See how the M60 turns light into a mark. Shown in red here, the real beam is invisible.",
+        "film_parts": "MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light from the base up to the laser head. | 11.2-17.6\nMirrors and lens | Two small mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more on certain metals. No ink. | 24.6-33"
       },
       "name": "Core features"
     },

@@ -92,6 +92,8 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
     const blocks = Object.values(x.blocks || {}).filter((b) => !b.disabled).map((b) => b.settings || {});
     if (x.type === "os26-pdp-highlights") {
       say.push(x.settings.heading, x.settings.text);
+      // the film under the core tiles: its title, its line, the name and line of each part, and the words on its keys
+      if (x.settings.film) say.push(x.settings.film_title, x.settings.film_text, "Full screen", "Turn on sound", "Turn off sound", ...(x.settings.film_parts || "").split("\n").flatMap((l) => l.split("|").slice(0, 2).map((t) => t.trim())));
       for (const c of blocks) say.push(c.title, c.text, c.lead, c.group, c.claim, ...(c.facts || "").split("|"), ...(c.items || "").split("\n").flatMap((l) => l.split("|").slice(1, 3)));
     }
     if (x.type === "Slide-introduction-imgs") say.push(x.settings.title, x.settings.description, ...blocks.flatMap((c) => [c.subtitle, c.content]));
