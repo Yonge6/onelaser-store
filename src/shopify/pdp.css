@@ -625,7 +625,7 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 /* the picture fills the tile and may reach under the words; only a black gradient lies between them (the user, 12-23: "可以稍微被文字遮盖，
    叠加一个黑色渐变就行"): no picture with an empty black part of its own */
 .os26-hl-core > li:nth-child(n+2) .os26-hl-pic img { object-position: 50% 0; }
-/* the owner beside her VertiGo: the wide tile shows the whole machine and her, a phone the side with its name, her face and the tumbler */
+/* the owner beside her VertiGo: the tile shows both whole */
 .os26-hl-core .os26-hl-pic img[src*="vertigo-owner"] { object-position: 20% 50%; }
 .os26-hl-core .os26-hl-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
 .os26-hl-core .os26-hl-pic video.os26-on { opacity: 1; }
@@ -831,6 +831,8 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   /* the tube is long: in a phone's narrow tile it keeps nearly its whole length and fades out under the words */
   .os26-hl-core > li:not(:last-child) .os26-hl-pic:has(img:is([src*="xrf-cover-tube"], [src*="hydra-tile-tube"])) { background: #060608; }
   .os26-hl-core > li:not(:last-child) .os26-hl-pic img:is([src*="xrf-cover-tube"], [src*="hydra-tile-tube"]) { height: 68%; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  /* a phone's tile is tall: the picture keeps to its upper part, so the words stand under the tumbler, not on it */
+  .os26-hl-core .os26-hl-pic img[src*="vertigo-owner"] { height: 72%; object-position: 32% 50%; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .os26-hl-worded:not(:has(video.os26-on)) .os26-hl-text > :not(.os26-hl-more) { opacity: 1; } /* on a phone the words stand under the picture, not on it */
   .os26-hl-claim { font-size: 20px; line-height: 28px; }
   .os26-hl-core .os26-hl-text h3 { font-size: 16px; line-height: 24px; }
@@ -1045,7 +1047,6 @@ details[open] > .spec-accordion-header .os26-spec-peek { visibility: hidden; }
   body:has(.os26-pdp) .Slide-introduction-buttons { display: none; }
   /* the two team pictures follow each other without a white strip */
   body:has(.os26-pdp) #MainContent [class*="one_grid_video_images"]:has(> .main-container.overall-width .os26-zoomable) { padding-top: 0 !important; }
-  .os26-hl-core .os26-hl-pic img[src*="vertigo-owner"] { object-position: 56% 50%; }
   .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 32px; line-height: 40px; white-space: nowrap; }
   /* a longer language wraps instead of running out of the tile */
   html:not([lang="en"]) .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 24px; line-height: 32px; white-space: normal; }
