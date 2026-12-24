@@ -5,12 +5,18 @@
   ('lid' or 'door') and, when m1-m7 are not at 30°, spin_at, the number of that picture) and its line here. The pictures share c00's version in
   their addresses: when one is replaced, upload the whole set, c00 too. Script and look: src/shopify/spin.js, spin.css.
 
+  A machine sold in two versions with a mark of their own (Cobra Galvo F30 / M60): spin_models names them, as they stand in
+  the options' titles; each has its own set of pictures, <set>-<version>, and its own clip. The page follows the option
+  picked: 360°, video, and the store pictures whose text names the other version stay out of sight.
+
   @param {product} product - The machine
 {% enddoc %}
 {%- liquid
   assign spin_first = ''
   assign spin_opens = false
   assign spin_at = 3
+  assign spin_start = 3
+  assign spin_models = ''
   case product.handle
     when 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
       assign spin_first = 'os26-spin-xrf-gen2-c00.webp'
@@ -45,14 +51,48 @@
     when 'cobra-14-130w-co2-laser-engraver-cutter'
       assign spin_first = 'os26-spin-cobra-14-c00.webp'
       assign spin_name = 'Cobra 14'
+    when 'cobra-galvo-fiber-laser-marking-machine'
+      assign spin_first = 'os26-spin-cobra-galvo-f30-c00.webp'
+      assign spin_name = 'Cobra Galvo F30'
+      assign spin_models = 'f30,m60'
+      assign spin_start = 33
     when 'onelaser-hydra-9-laser-engraving-machine'
       assign spin_name = 'Hydra 9 Gen1'
     when 'onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube'
       assign spin_name = 'Hydra 16 Gen1'
   endcase
 -%}
+{%- if spin_models != blank -%}
+  {%- assign spin_list = spin_models | split: ',' -%}
+  {%- assign spin_mark = spin_list[0] | upcase -%}
+  {%- assign spin_picked = product.selected_or_first_available_variant.title -%}
+  {%- assign spin_away = '' -%}
+  {%- capture spin_versions -%}[
+    {%- for m in spin_list -%}
+      {%- assign mark = m | upcase -%}
+      {%- capture chip -%}{%- render 'os26-gallery-video', product: product, place: 'chip', model: m -%}{%- endcapture -%}
+      {%- capture big -%}{%- render 'os26-gallery-video', product: product, place: 'big', model: m -%}{%- endcapture -%}
+      {%- assign set = spin_first | replace: spin_list[0], m -%}
+      {"key":{{ m | json }},"name":{{ spin_name | replace: spin_mark, mark | json }},"first":{{ set | asset_url | json }},"chip":{{ chip | strip | json }},"big":{{ big | strip | json }},"options":[
+        {%- assign more = false -%}{%- for v in product.variants -%}{%- if v.title contains mark -%}{%- if more -%},{%- endif -%}{{ v.title | json }}{%- assign more = true -%}{%- endif -%}{%- endfor -%}
+      ],"away":[
+        {%- assign more = false -%}
+        {%- for media in product.media -%}
+          {%- unless media.alt contains mark -%}
+            {%- assign other = false -%}{%- for o in spin_list -%}{%- assign o_mark = o | upcase -%}{%- if o != m and media.alt contains o_mark -%}{%- assign other = true -%}{%- endif -%}{%- endfor -%}
+            {%- if other -%}{%- if more -%},{%- endif -%}{{ media.id }}{%- assign more = true -%}
+              {%- if spin_picked contains mark -%}{%- capture spin_away -%}{{ spin_away }},[data-media-id$="-{{ media.id }}"],[data-target$="-{{ media.id }}"]{%- endcapture -%}{%- endif -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      ]}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]{%- endcapture -%}
+  {%- comment -%} until the script has read the picked option {%- endcomment -%}
+  {%- if spin_away != '' -%}<style>media-gallery:not([data-os26-version]) :is({{ spin_away | remove_first: ',' }}){display:none}</style>{%- endif -%}
+{%- endif -%}
 {%- if spin_name != blank -%}
   {{ 'os26-spin.css' | asset_url | stylesheet_tag }}
-  <script type="application/json" id="os26-spin-data">{"first":{% if spin_first != '' %}{{ spin_first | asset_url | json }}{% else %}null{% endif %},"name":{{ spin_name | json }},"opens":{{ spin_opens | json }},"at":{{ spin_at }}}</script>
+  <script type="application/json" id="os26-spin-data">{"first":{% if spin_first != '' %}{{ spin_first | asset_url | json }}{% else %}null{% endif %},"name":{{ spin_name | json }},"opens":{{ spin_opens | json }},"at":{{ spin_at }},"start":{{ spin_start }},"models":{{ spin_versions | default: '[]' }}}</script>
   <script src="{{ 'os26-spin.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}

@@ -11,7 +11,8 @@
   const row = gallery?.querySelector(".product-thumbnail-has-video-wrapper"); // the small pictures, the theme's phone tabs, the video's capsule
   const chip = row?.querySelector(":scope > .product-thumbnail-video-wrapper");
   if (!data || !chip || typeof HTMLDialogElement !== "function") return; // the theme's own way stays: the video in the big picture's place
-  const { first, name, opens, at } = JSON.parse(data.textContent); // first: none for a machine without 360°; opens: "lid" or "door", what its other pictures show opening; at: the picture m1-m7 were taken at
+  const { opens, at, start: HERO = 3, models = [], ...base } = JSON.parse(data.textContent);
+  let { first, name } = base; // first: none for a machine without 360°; opens: "lid" or "door", what its other pictures show opening; at: the picture m1-m7 were taken at; HERO: the picture it starts on; models: a machine sold in two versions, each with its own pictures and clip (version() below)
   const url = (k) => first.replace("-c00.webp", `-${k}.webp`);
 
   // the page's language is on <html lang>; it changes when the visitor picks another one
@@ -42,20 +43,24 @@
     pic.src = url("turn");
     row.insertBefore(turn, chip);
   }
-  const mini = chip.querySelector("video");
-  if (calm) { mini?.removeAttribute("autoplay"); mini?.pause(); }
+  let mini;
   const small = () => { if (!calm) mini?.play().catch(() => {}); };
+  const settle = () => { mini = chip.querySelector("video"); if (calm) { mini?.removeAttribute("autoplay"); mini?.pause(); } };
+  settle();
 
   /* ---------- the view itself, made on the first tap ---------- */
-  const N = 36, HERO = 3;
-  const img = {};
+  const N = 36;
+  let img = {}; // of the version on show; another version starts a new one, and what still arrives for the old one stays there
   let dlg, box, cv, cx, lidB, hint, film, talk = "";
-  let pos = HERO, lid = false, busy = false, vel = 0, raf = 0, shown = "", started = false, state = "Drag to turn";
+  let pos = HERO, lid = false, busy = false, vel = 0, raf = 0, shown = "", started = false, hinted = false, state = "Drag to turn";
   const id = (p, i) => p + String(i).padStart(2, "0");
   const mod = (n) => ((n % N) + N) % N;
-  const one = async (k) => { const m = new Image(); m.src = url(k); await m.decode(); return m; };
+  const one = async (src) => { const m = new Image(); m.src = src; await m.decode(); return m; };
   // a picture lost on the way is asked for once more; still missing, the nearest angle stands in for it
-  const get = (k) => (img[k] ??= (async () => { try { const m = await one(k).catch(async () => { await new Promise((r) => setTimeout(r, 400)); return one(k); }); img[k].im = m; } catch { delete img[k]; } })());
+  const get = (k) => {
+    const set = img, src = url(k);
+    return (set[k] ??= (async () => { try { const m = await one(src).catch(async () => { await new Promise((r) => setTimeout(r, 400)); return one(src); }); set[k].im = m; } catch { delete set[k]; } })());
+  };
   const ready = (k) => img[k]?.im;
   const round = (p) => [...Array(N).keys()].sort((a, b) => (a % 3 ? 1 : 0) - (b % 3 ? 1 : 0)).map((i) => id(p, i)); // every 30° first
   const load = async (ks) => {
@@ -114,20 +119,27 @@
   const heading = () => { dlg.querySelector("p").textContent = talk && dlg.dataset.view === "film" ? `${t("Official video")} · ${talk}` : name; };
   const say = (s) => { state = s; words(); };
 
+  const bigFilm = () => gallery.querySelector(".galleryViewer-video-wrapper video");
+  // the popup's name and film: the machine's, or those of the version picked
+  const dress = () => {
+    const big = bigFilm();
+    dlg.setAttribute("aria-label", name); heading();
+    film.src = big.querySelector("source").src; film.poster = big.poster.replace("_small.", ".");
+    film.setAttribute("aria-label", big.getAttribute("aria-label") || name);
+  };
+
   function build() {
     dlg = make("dialog", "os26-sheet os26-view", '<div class="os26-sheet-head"><p></p><div class="os26-view-tabs"><button type="button" data-view="spin">360°</button><button type="button" data-view="film"></button></div><button type="button" class="os26-sheet-x"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
       + '<div class="os26-spin" hidden><canvas tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="350" aria-valuenow="30"></canvas><div class="os26-spin-bar"><span class="os26-spin-hint" role="status"></span><button type="button" class="os26-spin-lid"></button></div></div>'
       + '<div class="os26-view-film" hidden></div>');
     dlg.dataset.os26Typed = ""; // its words are WORDS above: src/shopify/pagetext.js leaves it alone
-    dlg.setAttribute("aria-label", name);
-    dlg.querySelector("p").textContent = name;
     dlg.querySelector(".os26-view-tabs").hidden = !first;
     // the large video: the file the theme would show in the big picture's place
-    const big = gallery.querySelector(".galleryViewer-video-wrapper video");
+    const big = bigFilm();
     talk = big.dataset.os26Talk || ""; // someone explains the machine: with the sound, once; the heading says which machine is shown
     film = document.createElement("video");
-    Object.assign(film, { controls: true, muted: !talk, loop: !talk, playsInline: true, preload: "none", src: big.querySelector("source").src, poster: big.poster.replace("_small.", ".") });
-    film.setAttribute("aria-label", big.getAttribute("aria-label") || name);
+    Object.assign(film, { controls: true, muted: !talk, loop: !talk, playsInline: true, preload: "none" });
+    dress();
     const shape = (w, h) => w && h && dlg.style.setProperty("--ar", (w / h).toFixed(4));
     shape(+big.getAttribute("width") || 16, +big.getAttribute("height") || 9);
     film.addEventListener("loadedmetadata", () => shape(film.videoWidth, film.videoHeight));
@@ -157,11 +169,13 @@
   async function start() {
     handOver();
     lidB.hidden = true; say("Loading…");
-    get("c03").then(size);
-    try { await load(round("c").slice(0, N / 3)); } catch { lidB.hidden = false; say(""); return; }
+    get(id("c", HERO)).then(size);
+    const mine = img;
+    try { await load(round("c").slice(0, N / 3)); } catch { if (img !== mine) return; lidB.hidden = false; say(""); return; }
+    if (img !== mine) return; // another version was picked meanwhile: it loads its own
     started = true; lidB.hidden = !opens; say("Drag to turn"); size();
     load(round("c").slice(N / 3)).then(draw, () => {});
-    if (live()) tween(HERO + (calm ? 0 : N), 2600); // the first turn is a hint: a finger or a key takes over at once
+    if (live() && !hinted) { hinted = true; tween(HERO + (calm ? 0 : N), 2600); } // the first turn is a hint: a finger or a key takes over at once
   }
 
   async function swing() {
@@ -211,4 +225,33 @@
   for (const b of [turn, chip]) b?.setAttribute("aria-haspopup", "dialog");
   new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   words();
+
+  /* ---------- a machine sold in two versions (Cobra Galvo F30 / M60): the page shows the one picked ---------- */
+  if (models.length) {
+    const items = (on) => on.away.flatMap((n) => [...gallery.querySelectorAll(`[data-media-id$="-${n}"], [data-target$="-${n}"]`)]);
+    const version = (m) => {
+      if (gallery.dataset.os26Version === m.key) return;
+      const fresh = !gallery.dataset.os26Version && m.first === first; // the version the theme drew the page with
+      gallery.dataset.os26Version = m.key;
+      for (const other of models) for (const li of items(other)) li.style.display = "";
+      for (const li of items(m)) li.style.display = "none"; // the store pictures that name another version
+      for (const s of gallery.querySelectorAll("slider-component")) s.resetPages?.();
+      // pictures on the page itself that carry the version's mark: os26-…-f30.webp and os26-…-m60.webp are the same view
+      for (const other of models) if (other !== m) for (const i of document.querySelectorAll(`img[src*="-${other.key}.webp"]`)) i.src = i.src.replace(`-${other.key}.webp`, `-${m.key}.webp`);
+      if (fresh) return;
+      ({ first, name } = m);
+      halt(); img = {}; shown = ""; started = false; state = "Drag to turn"; // the angle stays
+      turn.querySelector("img").src = url("turn");
+      chip.querySelector("video").outerHTML = m.chip;
+      bigFilm().outerHTML = m.big;
+      settle(); small();
+      if (dlg) dress();
+      words();
+    };
+    const picked = () => [...document.querySelectorAll("variant-selects input:checked, variant-selects option:checked")].map((i) => i.value).join(" / ");
+    const follow = () => { const p = picked(), m = models.find((x) => x.options.includes(p)); if (m) version(m); };
+    follow();
+    document.addEventListener("change", (e) => { if (e.target.closest?.("variant-selects")) follow(); });
+    window.addEventListener("pageshow", follow); // coming back, the browser may tick what was ticked before
+  }
 })();

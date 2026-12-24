@@ -20,4 +20,8 @@ export default {
   "Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.": "Oui, avec un rotatif. Le port est sur la machine et le rotatif est vendu séparément. Demandez-nous quel modèle convient.",
   "It marks up to 6.9 × 6.9 in (175 × 175 mm) at a time. Both models are air-cooled and work with LightBurn or BSL, on Windows or macOS.": "Elle marque jusqu’à 6.9 × 6.9 in (175 × 175 mm) à la fois. Les deux modèles sont refroidis par air et fonctionnent avec LightBurn ou BSL, sous Windows ou macOS.",
   "M60: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.": "M60 : un laser MOPA de 60 W. Il fait le même travail avec plus de puissance et un contrôle plus fin, et ajoute de la couleur sur certains métaux.",
+  "30W fiber or 60W MOPA, made for metal.": "Fibre 30 W ou MOPA 60 W, faite pour le métal.",
+  "Price announced at launch": "Prix annoncé au lancement",
+  "Metal tags, tools and nameplates": "Plaques, outils et étiquettes en métal",
+  "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Série Cobra : le meilleur du laser à tube de verre, à votre portée. La Cobra Galvo marque le métal. Les Cobra 8, 10 et 14 sont des machines au sol CO₂ à tube de verre de 90 à 130 W pour découper le bois et l'acrylique.",
 };

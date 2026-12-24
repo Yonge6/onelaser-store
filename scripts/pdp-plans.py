@@ -635,20 +635,23 @@ GALVO = dict(
         dict(size="top", claim="360° tower", title="Mark the top and the sides.", text="Turn the laser to the work instead of turning the work over.",
              lead="The tower turns 360° and marks vertical surfaces too, so odd shapes need fewer setups.",
              facts="360° rotation|Marks vertical surfaces|Fewer setups per piece", image_asset=GV + "sides.webp", sections="", items=[
-                 (GV + "sides.webp", "More than one side, one setup", "Mark the top, then swing the tower to the side. The piece stays where it is.")]),
+                 (GV + "sides.webp", "More than one side, one setup", "Mark the top, then swing the tower to the side. The piece stays where it is."),
+                 (GV + "tower-f30.webp", "Swing it out of the way", "Turn the tower aside to load a large piece on the open plate.")]),
         dict(size="top", claim="Handheld marking", title="Too big to move? Bring the laser.", text="Use it by hand on pieces that won't fit under the tower.",
              lead="Vises, tool chests and machine frames get marked right where they stand.",
-             facts="Handheld or on the tower|For large, heavy pieces|Goes where the piece is", image_asset=GV + "heavy.webp", sections="", items=[
+             facts="Handheld or on the tower|For large, heavy pieces|Goes where the piece is", image_asset=GV + "handheld-f30.webp", sections="", items=[
+                 (GV + "handheld-f30.webp", "The laser head lifts off the tower", "Take it by the handle. The base and the tower stay on the bench."),
                  (GV + "heavy.webp", "Mark it where it stands", "Put a logo or a serial number on equipment you can't lift onto a bench."),
                  ("icon:target", "Set up the area first", "By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles.")]),
         dict(size="top", claim="One-tap focus", title="Change pieces without a ruler.", text="Press one button and the laser finds its focus height.",
              lead="Go from a thin tag to a tall flask and keep the mark sharp.",
-             facts="One button|No measuring by hand|Quick piece-to-piece changes", image_asset=GV + "heights.webp", sections="", items=[
-                 (GV + "heights.webp", "Thin tag, tall flask, same sharp mark", "Tap the button after each change of height and the focus is set."),
-                 ("icon:chip", "The button is on the machine", "Focus is set there, not from the software.")]),
+             facts="One button|No measuring by hand|Quick piece-to-piece changes", image_asset=GV + "focus-button.webp", sections="", items=[
+                 (GV + "focus-button.webp", "Look for AF on the front panel", "Focus is set right there, not from the software."),
+                 (GV + "heights.webp", "Thin tag, tall flask, same sharp mark", "Tap the button after each change of height and the focus is set.")]),
         dict(size="top", claim="F30 or M60", title="Pick the laser your work needs.", text="F30 for clean marks in one tone. M60 for more power and color.",
              lead="Same tower, same marking area, same controls. The laser is what changes.",
-             facts="F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in marking area", image_asset=GV + "pair.webp", sections="product_comparison_table_galvo", items=[
+             facts="F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in marking area", image_asset=GV + "both.webp", sections="product_comparison_table_galvo", items=[
+                 (GV + "both.webp", "Same build, different laser", "F30 on the left, M60 on the right. The red mark on the head tells them apart."),
                  (GV + "pair.webp", "One drawing, two lasers", "The F30 marks in shades of gray. The M60 can do that and add color on the right metal.")]),
         dict(title="Steel, brass, aluminum and more", group=MP, text="Made for metal, and it marks ceramic too.",
              lead="One machine for the metals your customers bring in.",
@@ -675,19 +678,21 @@ GALVO = dict(
         dict(title="Quick from mark to mark", group=EU, text="Mirrors steer the beam, so there's no heavy head to move.",
              lead="That is why a tray of tags goes fast.",
              facts="Mirror-steered beam|Up to 10,000 mm/s positioning|Good for batches", image_asset=GV + "batch.webp", sections="", items=[
-                 (GV + "batch.webp", "Made for trays of small parts", "The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth.")]),
+                 (GV + "batch.webp", "Made for trays of small parts", "The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth."),
+                 (GV + "optics.webp", "The part that does the work", "The mirrors sit right above this lens and aim the beam at the piece below.")]),
         dict(title="Know the safety basics", group=SR, text="A Class 4 laser: goggles on, area clear, every time.",
              lead="A fiber laser is strong and its beam can't be seen. Plan your space before the first job.",
              facts="Class 4 laser|Stop button on the machine|Optional protective cover", image_asset=GV + "safety.webp", sections="", items=[
                  (GV + "safety.webp", "Goggles made for this laser", "Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it."),
+                 (GV + "estop.webp", "The Stop button is in front", "It sits on the front panel, next to the power button."),
                  ("icon:box", "Add the cover for bench work", "The optional cover keeps hands out and helps block stray light."),
                  ("icon:air", "Clear the fumes", "Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter.")]),
         dict(title="Slim body, 6.9 in marking area", group=SS, text="An all-in-one body that leaves room on the bench. No water chiller.",
              lead="Laser, controls and tower are one unit, cooled by air.",
-             facts="6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller", image_asset=GV + "field.webp", sections="", items=[
+             facts="6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller", image_asset=GV + "body-f30.webp", sections="", items=[
                  (GV + "field.webp", "How big a mark can be", "Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area."),
                  ("icon:no-water", "No water to maintain", "Both lasers are cooled by air. Nothing to fill, drain or freeze."),
-                 ("icon:plug", "Ports for what you add", "Power, computer, foot pedal, rotary and USB key each have their own.")]),
+                 (GV + "ports.webp", "Ports for what you add", "Power, computer, foot pedal, rotary and USB key each have their own.")]),
     ],
     off=[], flow=["main", "sticky_tab_nav_os26", "os26_highlights", "os26_more", "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26"],
     trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",

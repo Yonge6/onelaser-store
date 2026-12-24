@@ -240,7 +240,7 @@
             "facts": "360° rotation|Marks vertical surfaces|Fewer setups per piece",
             "image_asset": "os26-galvo-sides.webp",
             "sections": "",
-            "items": "os26-galvo-sides.webp | More than one side, one setup | Mark the top, then swing the tower to the side. The piece stays where it is."
+            "items": "os26-galvo-sides.webp | More than one side, one setup | Mark the top, then swing the tower to the side. The piece stays where it is.\nos26-galvo-tower-f30.webp | Swing it out of the way | Turn the tower aside to load a large piece on the open plate."
           }
         },
         "card_3": {
@@ -252,9 +252,9 @@
             "text": "Use it by hand on pieces that won't fit under the tower.",
             "lead": "Vises, tool chests and machine frames get marked right where they stand.",
             "facts": "Handheld or on the tower|For large, heavy pieces|Goes where the piece is",
-            "image_asset": "os26-galvo-heavy.webp",
+            "image_asset": "os26-galvo-handheld-f30.webp",
             "sections": "",
-            "items": "os26-galvo-heavy.webp | Mark it where it stands | Put a logo or a serial number on equipment you can't lift onto a bench.\nicon:target | Set up the area first | By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles."
+            "items": "os26-galvo-handheld-f30.webp | The laser head lifts off the tower | Take it by the handle. The base and the tower stay on the bench.\nos26-galvo-heavy.webp | Mark it where it stands | Put a logo or a serial number on equipment you can't lift onto a bench.\nicon:target | Set up the area first | By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles."
           }
         },
         "card_4": {
@@ -266,9 +266,9 @@
             "text": "Press one button and the laser finds its focus height.",
             "lead": "Go from a thin tag to a tall flask and keep the mark sharp.",
             "facts": "One button|No measuring by hand|Quick piece-to-piece changes",
-            "image_asset": "os26-galvo-heights.webp",
+            "image_asset": "os26-galvo-focus-button.webp",
             "sections": "",
-            "items": "os26-galvo-heights.webp | Thin tag, tall flask, same sharp mark | Tap the button after each change of height and the focus is set.\nicon:chip | The button is on the machine | Focus is set there, not from the software."
+            "items": "os26-galvo-focus-button.webp | Look for AF on the front panel | Focus is set right there, not from the software.\nos26-galvo-heights.webp | Thin tag, tall flask, same sharp mark | Tap the button after each change of height and the focus is set."
           }
         },
         "card_5": {
@@ -280,9 +280,9 @@
             "text": "F30 for clean marks in one tone. M60 for more power and color.",
             "lead": "Same tower, same marking area, same controls. The laser is what changes.",
             "facts": "F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in marking area",
-            "image_asset": "os26-galvo-pair.webp",
+            "image_asset": "os26-galvo-both.webp",
             "sections": "product_comparison_table_galvo",
-            "items": "os26-galvo-pair.webp | One drawing, two lasers | The F30 marks in shades of gray. The M60 can do that and add color on the right metal."
+            "items": "os26-galvo-both.webp | Same build, different laser | F30 on the left, M60 on the right. The red mark on the head tells them apart.\nos26-galvo-pair.webp | One drawing, two lasers | The F30 marks in shades of gray. The M60 can do that and add color on the right metal."
           }
         }
       },
@@ -377,7 +377,7 @@
             "facts": "Mirror-steered beam|Up to 10,000 mm/s positioning|Good for batches",
             "image_asset": "os26-galvo-batch.webp",
             "sections": "",
-            "items": "os26-galvo-batch.webp | Made for trays of small parts | The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth."
+            "items": "os26-galvo-batch.webp | Made for trays of small parts | The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth.\nos26-galvo-optics.webp | The part that does the work | The mirrors sit right above this lens and aim the beam at the piece below."
           }
         },
         "card_12": {
@@ -390,7 +390,7 @@
             "facts": "Class 4 laser|Stop button on the machine|Optional protective cover",
             "image_asset": "os26-galvo-safety.webp",
             "sections": "",
-            "items": "os26-galvo-safety.webp | Goggles made for this laser | Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it.\nicon:box | Add the cover for bench work | The optional cover keeps hands out and helps block stray light.\nicon:air | Clear the fumes | Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter."
+            "items": "os26-galvo-safety.webp | Goggles made for this laser | Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it.\nos26-galvo-estop.webp | The Stop button is in front | It sits on the front panel, next to the power button.\nicon:box | Add the cover for bench work | The optional cover keeps hands out and helps block stray light.\nicon:air | Clear the fumes | Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter."
           }
         },
         "card_13": {
@@ -401,9 +401,9 @@
             "text": "An all-in-one body that leaves room on the bench. No water chiller.",
             "lead": "Laser, controls and tower are one unit, cooled by air.",
             "facts": "6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller",
-            "image_asset": "os26-galvo-field.webp",
+            "image_asset": "os26-galvo-body-f30.webp",
             "sections": "",
-            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area.\nicon:no-water | No water to maintain | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nicon:plug | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
+            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area.\nicon:no-water | No water to maintain | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nos26-galvo-ports.webp | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
           }
         }
       },

@@ -20,4 +20,8 @@ export default {
   "Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.": "はい、ロータリーを使えば可能です。ポートは本体にあり、ロータリーは別売りです。対応機種はお問い合わせください。",
   "It marks up to 6.9 × 6.9 in (175 × 175 mm) at a time. Both models are air-cooled and work with LightBurn or BSL, on Windows or macOS.": "一度に刻印できる範囲は最大6.9 × 6.9 in（175 × 175 mm）です。どちらも空冷で、LightBurnとBSLに対応し、WindowsとmacOSで使えます。",
   "M60: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.": "M60：60W MOPAレーザー。同じ作業をより高い出力と細かな調整でこなし、一部の金属にはカラーも出せます。",
+  "30W fiber or 60W MOPA, made for metal.": "30Wファイバーまたは60W MOPA。金属のための1台。",
+  "Price announced at launch": "価格は発売時に発表",
+  "Metal tags, tools and nameplates": "金属タグ、工具、銘板",
+  "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Cobra シリーズ：最高峰のガラス管レーザーを、手の届く価格で。Cobra Galvo は金属の刻印用。Cobra 8・10・14 は木材やアクリルを切る 90–130W ガラス管 CO₂ の床置き機。",
 };

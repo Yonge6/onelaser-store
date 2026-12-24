@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { t, tf } from "../i18n.js";
-import { asset, byHandle, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth, useHeld } from "../lib.js";
+import { asset, byHandle, teaser, img, lockScroll, money, openPopup, popupLink, products, frontImg, useFocusTrap, isTopDialog, FIN_APR, monthlyText, perMonth, useHeld } from "../lib.js";
 import { buildQuality, cardVideo, contact, footer, heroSlides, ownerVideos, homeFaq, homeReviews, homeStandard, homeTabs, reviewSet, trustpilot, shortSlogans, soon, wallMoreFilms } from "../data/site.js";
 import { AddButton, Icon, Link, useDragScroll } from "../components/ui.jsx";
 import { TICKET } from "../data/supportPages.js";
@@ -164,16 +164,17 @@ function Hero() {
 
 function HomeCard({ p }) {
   const turn = useCardClip(p.kind === "machine" ? cardVideo[p.handle] : null);
+  const to = p.to || `/products/${p.handle}`;
   return (
     <article className={`ih-card${turn.cls}`} {...turn.card}>
       {turn.clip}
       <div className="ih-card-info">
-        <h3><Link to={`/products/${p.handle}`}>{p.name}</Link></h3>
+        <h3><Link to={to}>{p.name}</Link></h3>
         <p>{t(shortSlogans[p.handle] || p.tagline)}</p>
       </div>
-      <Link to={`/products/${p.handle}`} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} /></Link>
+      <Link to={to} className="ih-card-media" tabIndex={-1} aria-hidden="true"><img src={img(frontImg(p), 700)} alt="" loading="lazy" className={p.kind === "machine" ? "front" : undefined} /></Link>
       {/* drawn ahead of time by the theme build: the theme prints today's price here (snippets/os26-card-price.liquid) */}
-      {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={soon(p.handle) ? "soon" : p.kind} /> : <><p className="ih-card-price">
+      {PRERENDER ? <p className="ih-card-price" data-os26-price={p.handle} data-os26-kind={soon(p.handle) ? "soon" : p.kind} /> : p.teaser ? <p className="ih-card-price">{t("Price announced at launch")}</p> : <><p className="ih-card-price">
         {p.priceVaries && <span>{t("From")}</span>}
         <b>{money(p.price)}</b>
         {p.compareAt > p.price && <s>{money(p.compareAt)}</s>}
@@ -184,7 +185,7 @@ function HomeCard({ p }) {
       )}</>}
       <div className="ih-card-btns">
         <AddButton product={p} className="ih-btn line sm" />
-        <Link to={`/products/${p.handle}`} className="ih-btn dark sm">{t("Learn more")}</Link>
+        <Link to={to} className="ih-btn dark sm">{t("Learn more")}</Link>
       </div>
     </article>
   );
@@ -200,7 +201,9 @@ function ProductBlock() {
     window.addEventListener("onelaser:finder", back);
     return () => window.removeEventListener("onelaser:finder", back);
   }, []);
-  const list = (tab.picks ? tab.picks.map((h) => byHandle[h]) : products.filter((p) => p.category === tab.collection || (tab.collection === "materials" && p.kind === "material"))).filter(Boolean).slice(0, 6);
+  const list = (tab.picks ? tab.picks.map((h) => byHandle[h] || teaser(h)) : products.filter((p) => p.category === tab.collection || (tab.collection === "materials" && p.kind === "material"))).filter(Boolean).slice(0, 6);
+  const priced = list.filter((p) => !p.teaser).map((p) => p.price);
+  const note = list.some((p) => p.handle === tab.noteWith?.[0]) ? tab.noteWith[1] : tab.note;
   return (
     <section className="ih-products">
       <div className="ih-wrap"><h2 className="ih-h2 narrow">{t("Find the laser that fits your work.")}</h2></div>
@@ -212,7 +215,7 @@ function ProductBlock() {
         </div>
       </div>
       <div className="ih-wrap">
-        {tab.note && <p className="ih-tab-note" key={`n${ti}`}>{t(tab.note)} · {t("from")} <b>{money(Math.min(...list.map((p) => p.price)))}</b></p>}
+        {note && <p className="ih-tab-note" key={`n${ti}`}>{t(note)}{priced.length > 0 && <> · {t("from")} <b>{money(Math.min(...priced))}</b></>}</p>}
         <div className="ih-grid" key={ti}>
           <div className="ih-row">
             {list.slice(0, machines ? 4 : 6).map((p) => (

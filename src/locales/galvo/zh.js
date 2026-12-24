@@ -20,4 +20,8 @@ export default {
   "Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.": "能，需要旋转轴。机器上有接口，旋转轴另购。该配哪一款，请先问我们。",
   "It marks up to 6.9 × 6.9 in (175 × 175 mm) at a time. Both models are air-cooled and work with LightBurn or BSL, on Windows or macOS.": "一次最大打 6.9 × 6.9 in（175 × 175 mm）。两款都是风冷，支持 LightBurn 和 BSL，Windows 和 macOS 都能用。",
   "M60: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.": "M60：60W MOPA 激光。F 款能做的它都能做，功率更大、控制更细，在部分金属上还能打彩色。",
+  "30W fiber or 60W MOPA, made for metal.": "30W 光纤或 60W MOPA，专打金属。",
+  "Price announced at launch": "价格在开售时公布",
+  "Metal tags, tools and nameplates": "金属吊牌、工具和铭牌",
+  "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Cobra 系列：顶级玻璃管激光，触手可及。Cobra Galvo 专打金属；Cobra 8、10、14 是 90–130W 玻璃管 CO₂ 落地机，切木板和亚克力。",
 };

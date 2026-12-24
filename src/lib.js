@@ -2,11 +2,11 @@ import { sized } from "./picurl.js";
 import { useEffect, useState } from "react";
 import catalog from "./data/catalog.json";
 
-import { COMPARE_EXTRA, HIDDEN, saleOn } from "./data/site.js";
+import { COMPARE_EXTRA, HIDDEN, saleOn, soon } from "./data/site.js";
 import { SPECS } from "./data/compare.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
 import { productHandle } from "./shopify/handle.js";
-import { SHOP, cur, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
+import { SHOP, cur, mergeLive, shopAsset, shopData, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
 const regular = (v) => (v.compareAt > v.price ? { ...v, price: v.compareAt, compareAt: null } : v);
@@ -25,6 +25,12 @@ export const products = SHOP ? mergeLive(catalog.products).map(known).filter((p)
   const prices = variants.map((v) => v.price);
   return { ...p, variants, price: Math.min(...prices), compareAt: null, priceVaries: new Set(prices).size > 1 };
 });
+/* The home card of a machine that has no price yet: name, clip and "Coming soon", nothing else. The theme says which machines may show and where
+   the card leads (teasers in snippets/os26-data.liquid): on the live store only once the product itself can be opened there. */
+export const teaser = (handle) => {
+  const to = shopData().teasers?.[handle], x = COMPARE_EXTRA[handle];
+  return to && x && soon(handle) ? { handle, ...x, kind: "machine", to, teaser: true, variants: [], images: [], available: false } : null;
+};
 export const byHandle = Object.fromEntries(products.map((p) => [p.handle, p]));
 export const machines = products.filter((p) => p.kind === "machine");
 export const accessories = products.filter((p) => p.kind === "accessory");
@@ -66,6 +72,7 @@ const MODEL_FRONT = {
   "hydra-13-gen-2-70w-rf-co2-dual-laser-machine": "hydra-13-gen2-front",
   "hydra-16-gen-2-70w-rf-co2-dual-laser-machine": "hydra-16-gen2-front",
   "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf-gen2-front", // our own render of the 3D model, straight from the front, without the riser base
+  "cobra-galvo-fiber-laser-marking-machine": "cobra-galvo-front", // Codex's render of the F30, from the front left: its name is on that side
   /* XT's catalog photo has "XT Standalone" printed above the machine, which ran into the card subtitle; this is that photo cut to the machine. */
   "onelaser-xt-desktop-laser-machine": "xt-front.png",
 };

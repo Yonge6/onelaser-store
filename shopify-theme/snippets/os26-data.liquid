@@ -102,6 +102,13 @@ window.__OS26__ = {
   currency: {{ cart.currency.iso_code | json }},
   signedIn: {% if customer %}true{% else %}false{% endif %},
   cart: { planned: {{ os26_cart_planned }}, refurb: {{ os26_cart_refurb | json }}, count: {{ cart.item_count }}, lines: [{% for i in cart.items %}[{{ i.variant_id }},{{ i.quantity }}]{% unless forloop.last %},{% endunless %}{% endfor %}] },
+  {%- comment -%} Home cards of machines without a price yet (teaser in src/lib.js) and where they lead. On the live store: only once
+    the product can be opened there. In a draft theme: its preview, kept in the store's own field shop.metafields.os26.galvo_preview {%- endcomment -%}
+  {%- if os26_page == 'home' -%}
+    {%- assign os26_p = all_products['cobra-galvo-fiber-laser-marking-machine'] -%}{%- assign os26_to = os26_p.url -%}
+    {%- if os26_p.id == blank and theme.role != 'main' -%}{%- assign os26_to = shop.metafields.os26.galvo_preview.value -%}{%- endif %}
+  teasers: { {{ 'cobra-galvo-fiber-laser-marking-machine' | json }}: {{ os26_to | json }} },
+  {%- endif %}
   live: {
     {%- for os26_set in os26_sets -%}
       {%- assign os26_pair = os26_set | split: ':' -%}
@@ -117,6 +124,7 @@ window.__OS26__ = {
     {%- endfor -%}
     {%- comment -%} XRF Gen2 is in no collection yet (unlisted), but has a card on the home page (homeTabs in src/data/site.js) {%- endcomment -%}
     {%- if os26_page == 'home' -%}{%- assign os26_p = all_products['xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'] -%}{%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'machine' -%}{%- endif -%}{%- endif -%}
+    {%- if os26_page == 'home' -%}{%- assign os26_p = all_products['cobra-galvo-fiber-laser-marking-machine'] -%}{%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'machine' -%}{%- endif -%}{%- endif -%}
     {%- comment -%} a machine's own page always knows its machine (Compare models), even one no collection above lists yet {%- endcomment -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}{%- render 'os26-product-data', p: product, kind: 'machine' -%}{%- endif -%}
   }

@@ -366,10 +366,11 @@ export const COMPARE_LINES = [
   ["Hydra Gen2", ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"]],
   ["Hydra Gen1", ["onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"]],
 ];
-/* Machines the bundled catalog does not hold yet: the short name and "best for" line (specs: src/data/compare.js).
+/* Machines the bundled catalog does not hold yet: the short name and "best for" line (specs: src/data/compare.js; none yet for the Cobra Galvo, so it is in no comparison).
    Price and picture come from the store; the GitHub preview has none, so it leaves them out. */
 export const COMPARE_EXTRA = {
   "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": { name: "XRF™ Gen2", bestFor: "Personalized gifts, photos and small spaces" },
+  "cobra-galvo-fiber-laser-marking-machine": { name: "Cobra Galvo", bestFor: "Metal tags, tools and nameplates" },
 };
 export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf" };
 
@@ -382,7 +383,8 @@ export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube":
 export const homeTabs = [
   { label: "Most popular", all: "/collections/machines", picks: ["onelaser-xrf-desktop-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "cobra-10-100w-co2-laser-engraver-cutter", "vertigo-vertical-laser-engraver", "hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "cobra-8-90w-co2-laser-engraver-cutter"] },
   { label: "XRF & VertiGo · Desktop", note: "X Series: The King of RF Desktop Lasers. VertiGo: World’s First Rotary Laser for Drinkware. 38W RF; XRF Gen2 also comes in 70W.", all: "/collections/machines", picks: ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "onelaser-xrf-desktop-laser-machine", "vertigo-vertical-laser-engraver"] },
-  { label: "Cobra · Value CO₂", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
+  { label: "Cobra · Value CO₂", note: "Cobra Series: Peak Glass Laser Within Reach. 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.", all: "/collections/cobra-series", picks: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter", "cobra-galvo-fiber-laser-marking-machine"],
+    noteWith: ["cobra-galvo-fiber-laser-marking-machine", "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic."] /* said while that card shows */ },
   { label: "Hydra · Industrial", note: "Hydra Gen2: The Endgame of Industrial CO₂ Lasers. 70W RF floor machines; Hydra 9 and up also come as an RF + glass-tube Hybrid that cuts.", all: "/collections/hydra-gen2", picks: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
 ];
 /* Home product cards: the clip a card plays by itself while it is on screen (Home.jsx, useCardClip). Each clip is one full
@@ -402,6 +404,7 @@ export const cardVideo = {
   "cobra-8-90w-co2-laser-engraver-cutter": { src: "https://cdn.shopify.com/videos/c/o/v/90bc8becf56e4a57b24acb1b05b1bea1.mp4" },
   "cobra-10-100w-co2-laser-engraver-cutter": { src: "https://cdn.shopify.com/videos/c/o/v/1e761f75648c41468538b59c4c1678f1.mp4" },
   "cobra-14-130w-co2-laser-engraver-cutter": { src: "https://cdn.shopify.com/videos/c/o/v/2efbead09b554246beba48d297811164.mp4" },
+  "cobra-galvo-fiber-laser-marking-machine": { src: "https://cdn.shopify.com/videos/c/o/v/66b61326bc6e4790bfa8e05228f97c14.mp4" }, // the F30, the option its page opens on
 };
 export const homeFeature = { title: "Hydra 9 Gen2", text: ["70W RF, or RF + glass-tube hybrid.", SHOP ? "Holiday pricing through Dec 31." : "Save up to $3,000 this Black Friday."], image: "promo-hydra9.jpg", to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine" };
 export const interests = [
@@ -425,6 +428,7 @@ export const homeStories = [
 // One-line card slogans (Insta360 cards carry a single short line). Facts come from the product names and specs.
 export const shortSlogans = {
   "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "Second-generation XRF, 38W or 70W.",
+  "cobra-galvo-fiber-laser-marking-machine": "30W fiber or 60W MOPA, made for metal.",
   "onelaser-xrf-desktop-laser-machine": SERIES_COPY.xrf.slogan,
   "vertigo-vertical-laser-engraver": SERIES_COPY.vertigo.slogan,
   "cobra-8-90w-co2-laser-engraver-cutter": "90W CO₂, the entry Cobra.",
