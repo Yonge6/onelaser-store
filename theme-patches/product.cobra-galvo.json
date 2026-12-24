@@ -234,13 +234,13 @@
           "settings": {
             "size": "core",
             "claim": "360° tower",
-            "title": "Mark the top and the sides.",
-            "text": "Turn the laser to the work instead of turning the work over.",
-            "lead": "The tower turns 360° and marks vertical surfaces too, so odd shapes need fewer setups.",
-            "facts": "360° rotation|Marks vertical surfaces|Fewer setups per piece",
-            "image_asset": "os26-galvo-sides.webp",
+            "title": "Swing it aside. Load big pieces.",
+            "text": "The tower turns, so the plate is clear while you set up.",
+            "lead": "Place large or heavy parts straight onto the plate, with nothing in the way.",
+            "facts": "360° rotation|Clear plate for loading|Height buttons in front",
+            "image_asset": "os26-galvo-load-f30.webp",
             "sections": "",
-            "items": "os26-galvo-sides.webp | More than one side, one setup | Mark the top, then swing the tower to the side. The piece stays where it is.\nos26-galvo-tower-f30.webp | Swing it out of the way | Turn the tower aside to load a large piece on the open plate."
+            "items": "os26-galvo-load-f30.webp | Nothing above the plate | Set the piece down and line it up with both hands.\nos26-galvo-tower-f30.webp | Turn it away, turn it back | Swing the tower aside to load, then bring it back over the piece to mark."
           }
         },
         "card_3": {
@@ -252,7 +252,7 @@
             "text": "Use it by hand on pieces that won't fit under the tower.",
             "lead": "Vises, tool chests and machine frames get marked right where they stand.",
             "facts": "Handheld or on the tower|For large, heavy pieces|Goes where the piece is",
-            "image_asset": "os26-galvo-handheld-f30.webp",
+            "image_asset": "os26-galvo-heavy.webp",
             "sections": "",
             "items": "os26-galvo-handheld-f30.webp | The laser head lifts off the tower | Take it by the handle. The base and the tower stay on the bench.\nos26-galvo-heavy.webp | Mark it where it stands | Put a logo or a serial number on equipment you can't lift onto a bench.\nicon:target | Set up the area first | By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles."
           }
@@ -401,7 +401,7 @@
             "text": "An all-in-one body that leaves room on the bench. No water chiller.",
             "lead": "Laser, controls and tower are one unit, cooled by air.",
             "facts": "6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller",
-            "image_asset": "os26-galvo-body-f30.webp",
+            "image_asset": "os26-galvo-bench-f30.webp",
             "sections": "",
             "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area.\nicon:no-water | No water to maintain | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nos26-galvo-ports.webp | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
           }
@@ -539,7 +539,7 @@
           "type": "row",
           "settings": {
             "label": "Tower",
-            "value": "360° rotation, marks vertical surfaces",
+            "value": "360° rotation",
             "value_note": ""
           }
         },

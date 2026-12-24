@@ -620,8 +620,10 @@ def cobra(n):
 # ---------- Cobra Galvo (F30, M60) ----------
 # From the team's workbook "Cobra+Galvo+产品资料.xlsx" (the user, 12-24). Not for sale yet, so no price, freight or ship date.
 # Left out on purpose: ±0.01 mm (their own test over the whole field: 0.5 mm), the measured values marked "do not publish", 10,000 mm/s
-# as a marking speed (it is the galvo maker's positioning speed), "emergency stop" (the sheet: not an industrial one).
-# The pictures show finished work only; the machine's own come from its 3D model.
+# as a marking speed (it is the galvo maker's positioning speed), "emergency stop" (the sheet: not an industrial one),
+# and marking the sides of a piece (the user, 12-24: "侧面打标暂不处理"; check-pdp.mjs watches the words).
+# The machine's own pictures are its 3D renders (*-f30 / *-m60 follow the version picked); finished work and the workshop scenes with the
+# machine (heavy, focus-button, both, bench) were drawn by ChatGPT from those renders, until there are photos.
 GV = "os26-galvo-"
 WARRANTY["galvo"] = ("Limited Warranty", "The terms for this machine will be listed here before it goes on sale.", "The terms for this machine will be listed before it goes on sale.")
 GALVO = dict(
@@ -632,14 +634,14 @@ GALVO = dict(
              facts="60W MOPA laser (M60)|No ink, no coating|On certain metals", image_asset=GV + "color.webp", sections="", items=[
                  (GV + "color.webp", "How the color gets there", "The M60 lets you set how long and how often the laser pulses. The right mix turns the surface of the steel gold, blue or violet."),
                  ("icon:tested", "Try it on your metal first", "Color works on certain metals, such as stainless steel, and shifts with the alloy and the settings. Run a sample before a customer order.")]),
-        dict(size="top", claim="360° tower", title="Mark the top and the sides.", text="Turn the laser to the work instead of turning the work over.",
-             lead="The tower turns 360° and marks vertical surfaces too, so odd shapes need fewer setups.",
-             facts="360° rotation|Marks vertical surfaces|Fewer setups per piece", image_asset=GV + "sides.webp", sections="", items=[
-                 (GV + "sides.webp", "More than one side, one setup", "Mark the top, then swing the tower to the side. The piece stays where it is."),
-                 (GV + "tower-f30.webp", "Swing it out of the way", "Turn the tower aside to load a large piece on the open plate.")]),
+        dict(size="top", claim="360° tower", title="Swing it aside. Load big pieces.", text="The tower turns, so the plate is clear while you set up.",
+             lead="Place large or heavy parts straight onto the plate, with nothing in the way.",
+             facts="360° rotation|Clear plate for loading|Height buttons in front", image_asset=GV + "load-f30.webp", sections="", items=[
+                 (GV + "load-f30.webp", "Nothing above the plate", "Set the piece down and line it up with both hands."),
+                 (GV + "tower-f30.webp", "Turn it away, turn it back", "Swing the tower aside to load, then bring it back over the piece to mark.")]),
         dict(size="top", claim="Handheld marking", title="Too big to move? Bring the laser.", text="Use it by hand on pieces that won't fit under the tower.",
              lead="Vises, tool chests and machine frames get marked right where they stand.",
-             facts="Handheld or on the tower|For large, heavy pieces|Goes where the piece is", image_asset=GV + "handheld-f30.webp", sections="", items=[
+             facts="Handheld or on the tower|For large, heavy pieces|Goes where the piece is", image_asset=GV + "heavy.webp", sections="", items=[
                  (GV + "handheld-f30.webp", "The laser head lifts off the tower", "Take it by the handle. The base and the tower stay on the bench."),
                  (GV + "heavy.webp", "Mark it where it stands", "Put a logo or a serial number on equipment you can't lift onto a bench."),
                  ("icon:target", "Set up the area first", "By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles.")]),
@@ -689,7 +691,7 @@ GALVO = dict(
                  ("icon:air", "Clear the fumes", "Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter.")]),
         dict(title="Slim body, 6.9 in marking area", group=SS, text="An all-in-one body that leaves room on the bench. No water chiller.",
              lead="Laser, controls and tower are one unit, cooled by air.",
-             facts="6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller", image_asset=GV + "body-f30.webp", sections="", items=[
+             facts="6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller", image_asset=GV + "bench-f30.webp", sections="", items=[
                  (GV + "field.webp", "How big a mark can be", "Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area."),
                  ("icon:no-water", "No water to maintain", "Both lasers are cooled by air. Nothing to fill, drain or freeze."),
                  (GV + "ports.webp", "Ports for what you add", "Power, computer, foot pedal, rotary and USB key each have their own.")]),
@@ -705,7 +707,7 @@ GALVO = dict(
             ("Power range", "1–100%"), ("Wavelength", "1064 nm"), ("Color marking", "M60, on certain metals"), ("Cooling", "Air-cooled, no water chiller"), ("Laser safety", "Class 4", "Laser goggles required")]),
         ("Marking", [
             ("Marking area", "6.9 × 6.9 in (175 × 175 mm)"), ("Positioning speed", "Up to 10,000 mm/s", "The galvo maker's rating. Marking speed depends on the material and the depth."),
-            ("Galvo aperture", "10 mm"), ("Tower", "360° rotation, marks vertical surfaces"), ("Handheld marking", "Yes"), ("Engraving inside glass or crystal", "Not supported")]),
+            ("Galvo aperture", "10 mm"), ("Tower", "360° rotation"), ("Handheld marking", "Yes"), ("Engraving inside glass or crystal", "Not supported")]),
         ("Controls and software", [
             ("Focus", "One-tap autofocus, button on the machine"), ("Start", "Foot pedal"), ("Positioning", "Red pointer light"), ("Stop", "Stop button on the machine"),
             ("Software", "LightBurn, BSL"), ("Computer", "Windows, macOS"), ("After a power outage", "Start the job again")]),

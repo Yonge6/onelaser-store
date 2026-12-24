@@ -370,7 +370,7 @@ export const COMPARE_LINES = [
    Price and picture come from the store; the GitHub preview has none, so it leaves them out. */
 export const COMPARE_EXTRA = {
   "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": { name: "XRF™ Gen2", bestFor: "Personalized gifts, photos and small spaces" },
-  "cobra-galvo-fiber-laser-marking-machine": { name: "Cobra Galvo", bestFor: "Metal tags, tools and nameplates" },
+  "cobra-galvo-fiber-laser-marking-machine": { name: "Cobra™ Galvo", bestFor: "Metal tags, tools and nameplates" },
 };
 export const DRAWER_MACHINES = { "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": "xrf" };
 
