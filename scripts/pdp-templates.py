@@ -595,10 +595,13 @@ def faq_look():
     return json.loads(json.dumps(load(HERE + "/../theme-patches/product.xrf-model.json")["sections"]["product_feature_faq_RjWAgE"]["settings"]))
 
 
+WIDE_SEEN = "Core features"
+
+
 def rebuilt(plan):
     """Sections written anew from the plan at every run: an edit made to them in the theme editor would be lost, so the
     script stops when the draft's copy differs from ours (gpt-review 12-21, blocked: only "videos" was looked at)."""
-    keys = ["os26_highlights", "os26_more", *plan.get("videos", {}), *plan.get("reels", {})]
+    keys = ["os26_highlights", "os26_more", *plan.get("videos", {}), *plan.get("reels", {}), *plan.get("wide", {})]
     if plan.get("faq"):
         keys.append(FAQS.KEY)
     if plan.get("flow"):
@@ -731,6 +734,9 @@ def follow(data, plan, sample):
             nav["settings"]["self_label"] = plan["self_label"]
     for key, wide in plan.get("wide", {}).items():  # our own wide pictures, where the Hydra's page has the team's banner and overview
         sections[key] = {"type": "os26-wide", "settings": wide}
+        # its name in the theme editor, and the sign that this page has had its wide pictures: without them AND without the name it is a
+        # draft from before them, with the name somebody took them out (gpt-review 12-24, blocked)
+        sections["os26_highlights"]["name"] = WIDE_SEEN
     for key in plan["off"]:
         if key in sections:
             sections[key]["disabled"] = True
@@ -868,6 +874,10 @@ elif __name__ == "__main__":
         theirs = parts(data, plan)
         if any(k in data["sections"] for k in plan.get("room", {})) and "product_list_nav_os26" not in data["sections"]:
             theirs.pop("product_list_nav_os26", None)  # a draft from before the bar of machines: what it replaces is still there
+        first = ["product_list_nav_os26", *plan.get("wide", {})]
+        if plan.get("wide") and not any(k in data["sections"] for k in first) and data["sections"].get("os26_highlights", {}).get("name") != WIDE_SEEN:
+            for k in first:  # a draft from before the bar and the wide pictures
+                theirs.pop(k, None)
         if plan.get("faq") and FAQS.KEY not in data["sections"]:
             # only a template from before the question list (it still has an EARLIER wording) may come without one
             if not older and "os26_highlights" in data["sections"]:

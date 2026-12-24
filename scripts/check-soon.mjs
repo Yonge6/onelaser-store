@@ -49,6 +49,8 @@ try {
   for (const f of ["money", "payment_type_svg_tag", "t"]) engine.registerFilter(f, (x) => (f === "money" ? `$${x / 100}` : String(x)));
   const box = (soon, role, price, handle = GALVO) => engine.parseAndRender(src, { soon, theme: { role }, product: { handle, title: "OneLaser Cobra™ Galvo - Desktop", price, variants: [{}, {}], selected_or_first_available_variant: { price } }, routes: { root_url: "/" }, shop: { enabled_payment_types: ["visa"] } });
   if (!/elsif os26_unpriced and theme\.role != 'main' and product\.handle contains 'cobra-galvo' -%\}\s*\{%- comment[^\n]*\n\s*<span class="os26-opt-price">\$x,xxx/.test(read("theme-patches/product-variant-options.liquid")) || (read("theme-patches/product-variant-options.liquid").match(/x,xxx/g) || []).length !== 1) fails.push("product-variant-options.liquid: the x beside a version stands only in the draft, for the Cobra Galvo without a price");
+  // its price of 0 is no gift: "free" on the page hides the cards that are taken and the loans (gpt-review 12-24, blocked: "Safe & Secure Checkout" was there and could not be seen)
+  if (!/price_max == 0 and product\.type != 'Laser' %\} os26-free/.test(read("theme-patches/main-product.liquid"))) fails.push("main-product.liquid: a machine without a price is not a free product (os26-free)");
   const X = /x,xxx|\$xxx|\bxx\b/;
   const now = await box("soon", "unpublished", 0);
   for (const part of ["Final Price", "$x,xxx", "MSRP", "Shipping &amp; delivery", "Cost to get up and running", "/mo. for 24 months", "Safe &amp; Secure Checkout", 'class="os26-bar"', "disabled>Coming soon"]) if (!now.includes(part)) fails.push(`snippets/os26-pdp.liquid: the Cobra Galvo's buy box in the draft lacks "${part}"`);

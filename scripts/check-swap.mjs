@@ -6,7 +6,7 @@
    Run after scripts/shopify-theme.mjs. */
 import { readFileSync } from "node:fs";
 import { Liquid } from "liquidjs";
-import { poolOf, showTurn, turnOf, withPicks } from "../src/shopify/swap.js";
+import { poolOf, showTurn, tickedOf, turnOf, withPicks } from "../src/shopify/swap.js";
 import { ACCESSORIES, VERSION_FOR } from "../src/data/supplies.js";
 import { COMING_SOON, OWN_PICKS } from "../src/data/site.js";
 
@@ -50,6 +50,7 @@ const stand = (p) => ({
   variants: p.variants.map((v, i) => ({ id: i + 1, title: v.title, available: i > 0 || p.variants.length < 2, price: 100 })), // the first version of each is sold out
 });
 const shop = Object.fromEntries(products.filter((p) => p.kind !== "machine").map((p) => [p.handle, stand(p)]));
+const full = Object.fromEntries(Object.entries(shop).map(([h, p]) => [h, { ...p, available: true, variants: p.variants.map((v) => ({ ...v, available: true })) }]));
 const machines = products.filter((p) => p.kind === "machine").map((p) => p.handle).filter((h) => !h.includes("onelaser-xt"));
 // a machine not for sale yet is checked once the page offers something beside it; one that is sold must offer something
 for (const h of COMING_SOON) if (!machines.includes(h) && /<script/.test(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }))) machines.push(h);
@@ -78,7 +79,11 @@ for (const h of machines) {
   if (want && JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(html)[1]).map((p) => p.h).join() !== want.join()) bad.push(`os26-picks on ${h}: not the list of OWN_PICKS`);
 }
 for (const [h, list] of Object.entries(OWN_PICKS)) for (const x of list) if (!shop[x] || ACCESSORIES[x]?.booked) bad.push(`OWN_PICKS of ${h}: "${x}" is no product of the shop, or one that is booked`);
-if (!/dataset\.own === undefined \? null : ownAddons\(picks\)/.test(read("src/shopify/swap.js")) || !/if \(box\) \{ own\?\.remove\(\); swapAddons/.test(read("src/shopify/swap.js"))) bad.push("swap.js: our own list is drawn for data-own, and goes when the app draws one");
+if (!/dataset\.own === undefined \? null : ownAddons\(picks\)/.test(read("src/shopify/swap.js")) || !/if \(box\) \{ const kept = tickedOf\(own\); own\?\.remove\(\); swapAddons\(box, picks, kept\); \}/.test(read("src/shopify/swap.js")) || !/list\.append\(\.\.\.kept\);[^]*rows = \[\.\.\.kept, \.\.\.more\];/.test(read("src/shopify/swap.js"))) bad.push("swap.js: our own list is drawn for data-own, and goes when the app draws one, which takes over the rows that are ticked");
+{ // what is ticked in our own list is not lost when the app's list comes (gpt-review 12-24, blocked)
+  const row = (checked) => ({ checked, querySelector: () => ({ checked }) }), all = [row(true), row(false), row(true)];
+  if (tickedOf(null).length || tickedOf({ querySelectorAll: () => all }).join() !== [all[0], all[2]].join() || tickedOf({ querySelectorAll: () => all }).length !== 2) bad.push("swap.js tickedOf: the ticked rows of our own list, all of them and only them");
+}
 if (!read("shopify-theme/snippets/os26-pdp.liquid").includes("{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}")) bad.push("os26-pdp.liquid: the machine's page must carry os26-picks (not XT's: the user leaves that page as it is)");
 
 /* the ticked ones and the machine (gpt-review 12-22: late answers, a part that went in, changes on the way, the fast buttons) */
@@ -135,7 +140,8 @@ const expect = (what, got, want) => { if (String(got) !== String(want)) bad.push
   for (const h of machines) {
     if (!PAGES[h]) continue;
     const keys = new Set(JSON.parse(read(`src/locales/pages/${PAGES[h]}/keys.json`)));
-    const picks = JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }))[1]);
+    // nothing sold out here: a version that is back in stock has its words too (gpt-review 12-24: "Micro Pre-Filter" was not in the list)
+    const picks = JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: full }))[1]);
     const words = new Set(["Show others", "In your cart now:", "Not added yet:", "We couldn't confirm, please check your cart:", "this machine", ...picks.flatMap((p) => [p.name, p.pack, ...(p.one ? [] : p.v.map((v) => v[1]))])].filter(Boolean).map(listed));
     const none = [...words].filter((w) => !keys.has(w));
     if (none.length) bad.push(`src/locales/pages/${PAGES[h]}: not in its list, so English in every language: ${none.slice(0, 6).join("; ")}`);

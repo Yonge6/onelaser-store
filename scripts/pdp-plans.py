@@ -703,8 +703,8 @@ GALVO = dict(
     wide={
         "os26_banner": dict(asset=GV + "banner-f30.webp", width=1800, height=900, asset_phone=GV + "banner-phone-f30.webp", width_phone=900, height_phone=1410, dark=False,
                             alt="Metal marking, made for your bench. Logos, serial numbers, and gifts on steel, brass, aluminum, and more. 30W fiber or 60W MOPA, 360° tower, handheld marking, one-tap focus, air-cooled, U.S.-based support."),
-        "os26_overview": dict(asset=GV + "overview-f30.webp", width=1800, height=940, asset_phone=GV + "overview-phone-f30.webp", width_phone=900, height_phone=2100, dark=True,
-                              alt="Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, rotary ready, no water chiller."),
+        "os26_overview": dict(asset=GV + "overview-f30.webp", width=1800, height=940, asset_phone=GV + "overview-phone-f30.webp", width_phone=900, height_phone=2262, dark=True,
+                              alt="Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, round pieces with a rotary (sold separately), positioning at up to 10,000 mm/s (marking speed depends on the job), no water chiller."),
     },
     trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",
     nav=[n for n in NAV if n[0] != "Reviews"],  # no videos and no owners yet

@@ -5,9 +5,9 @@
   checked by scripts/check-pdp.mjs.
 {%- endcomment -%}
 {%- if section.settings.asset != blank -%}
-<div class="os26-wide{% if section.settings.dark %} os26-wide-dark{% endif %}">
+<div class="os26-wide{% if section.settings.dark %} os26-wide-dark{% endif %}{% if section.settings.asset_phone == blank %} os26-wide-one{% endif %}">
   <img class="os26-wide-d" src="{{ section.settings.asset | asset_url }}" width="{{ section.settings.width }}" height="{{ section.settings.height }}" alt="{{ section.settings.alt | escape }}" loading="lazy">
-  <img class="os26-wide-p" src="{{ section.settings.asset_phone | asset_url }}" width="{{ section.settings.width_phone }}" height="{{ section.settings.height_phone }}" alt="{{ section.settings.alt | escape }}" loading="lazy">
+  {%- if section.settings.asset_phone != blank -%}<img class="os26-wide-p" src="{{ section.settings.asset_phone | asset_url }}" width="{{ section.settings.width_phone }}" height="{{ section.settings.height_phone }}" alt="{{ section.settings.alt | escape }}" loading="lazy">{%- endif -%}
 </div>
 <style>
   .os26-wide { background: #0a0a0b; }
@@ -16,7 +16,7 @@
   .os26-wide-dark img { max-width: 1440px; }
   .os26-wide .os26-wide-p { display: none; }
   @media (max-width: 749px) {
-    .os26-wide .os26-wide-d { display: none; }
+    .os26-wide:not(.os26-wide-one) .os26-wide-d { display: none; }
     .os26-wide .os26-wide-p { display: block; }
     .os26-wide-dark { padding: 24px 0; }
   }

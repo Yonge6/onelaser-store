@@ -688,5 +688,13 @@
  "Too hot? It stops": "温度过高？自动停止",
  "Tables": "工作平台",
  "Safety": "安全防护",
- "Interlocks": "安全联锁"
+ "Interlocks": "安全联锁",
+ "Our U.S.-based support team answers questions about your machine, your order and your warranty.": "我们的美国本土支持团队解答关于机器、订单和保修的问题。",
+ "Call support": "致电支持",
+ "Email support": "邮件联系支持",
+ "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com：订单、物流、保修、技术帮助",
+ "Email sales": "邮件联系销售",
+ "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com：产品信息、价格、下单",
+ "Send us a message": "给我们留言",
+ "Our U.S. team replies within one business day.": "我们的美国团队会在一个工作日内回复。"
 }

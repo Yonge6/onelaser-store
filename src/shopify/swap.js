@@ -102,9 +102,12 @@ const SWAP_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" s
    in case it stops doing so. */
 const productOf = (r) => { const i = r.querySelector("img"); return { handle: r.querySelector("lb-product-card")?.product?.handle, name: storeWords(r.querySelector(".lb-spc-details-name")), img: i?.src }; };
 
+/** The rows of our own list that are ticked: they move into the app's list when that comes (gpt-review 12-24, blocked: they were lost). */
+export const tickedOf = (own) => (own ? [...own.querySelectorAll(ROW)].filter((r) => r.querySelector(TICK).checked) : []);
+
 /** The button, and our rows. They are chosen when it is first pressed: the app fills its rows some time after it has put them there
     (12-22: read too early, three of its products came up a second time). */
-function swapAddons(box, picks) {
+function swapAddons(box, picks, kept = []) {
   const theirs = () => [...box.querySelectorAll(`${ROW}:not(.os26-pick)`)];
   const list = document.createElement("div");
   list.className = "os26-picks";
@@ -114,12 +117,17 @@ function swapAddons(box, picks) {
   btn.innerHTML = `${SWAP_ICON}<span>Show others</span>`;
   box.append(list, btn);
   let rows = null, rounds = 1;
+  const edges = () => { const every = [...box.querySelectorAll(ROW)], seen = every.filter((r) => !r.classList.contains(OFF)); every.forEach((r) => { r.classList.toggle("os26-first", r === seen[0]); r.classList.toggle("os26-last", r === seen[seen.length - 1]); }); };
+  // what the visitor ticked in our own list before the app's came (ownAddons): the same rows, with their tick and their version
+  list.append(...kept);
+  if (kept.length) { box.classList.add("os26-picks-on"); edges(); }
   const choose = () => {
-    const pool = poolOf(picks, theirs().map(productOf));
-    rows = pool.map(rowOf);
-    rows.forEach((r) => r.classList.add(OFF));
-    list.append(...rows);
-    rounds = Math.ceil(pool.length / PER_PAGE) + 1; // the app's own rows are one of them
+    const have = new Set(kept.map((r) => r.querySelector(TICK).dataset.h));
+    const more = poolOf(picks.filter((p) => !have.has(p.h)), theirs().map(productOf)).map(rowOf);
+    more.forEach((r) => r.classList.add(OFF));
+    list.append(...more);
+    rows = [...kept, ...more];
+    rounds = Math.ceil(rows.length / PER_PAGE) + 1; // the app's own rows are one of them
   };
   let at = 0;
   const ticked = (r) => !!r.querySelector(TICK)?.checked;
@@ -130,9 +138,8 @@ function swapAddons(box, picks) {
     const now = at ? turnOf(rows.length, PER_PAGE, at - 1) : [];
     theirs().forEach((r) => r.classList.toggle(OFF, at > 0 && !ticked(r)));
     rows.forEach((r, i) => r.classList.toggle(OFF, !now.includes(i) && !ticked(r)));
-    const seen = [...box.querySelectorAll(`${ROW}:not(.${OFF})`)];
     box.classList.toggle("os26-picks-on", rows.some((r) => !r.classList.contains(OFF)));
-    [...theirs(), ...rows].forEach((r) => { r.classList.toggle("os26-first", r === seen[0]); r.classList.toggle("os26-last", r === seen[seen.length - 1]); });
+    edges();
   });
 }
 
@@ -143,7 +150,7 @@ function ownAddons(picks) {
   const box = document.createElement("div"), head = document.createElement("div"), list = document.createElement("div"), rows = picks.map(rowOf);
   box.className = "selleasy-block-product-addon os26-own os26-picks-on";
   head.className = "lb-upsell-ppa-title-cont";
-  head.textContent = "Frequently bought together";
+  head.textContent = "Frequently Bought Together"; // the app's own words, which every page's list has
   list.className = "os26-picks";
   rows[0].classList.add("os26-first");
   rows[rows.length - 1].classList.add("os26-last");
@@ -253,7 +260,7 @@ export function swaps(add, cart) {
   if (!picks?.length) return;
   withPicks(add, cart);
   const own = data.dataset.own === undefined ? null : ownAddons(picks); // it makes room once the app has a list after all
-  const ready = () => { const row = document.querySelector(`.os26-pdp ${ROW}:not(.os26-pick)`), box = row?.closest(".selleasy-block-product-addon"); if (box) { own?.remove(); swapAddons(box, picks); } return !!box; };
+  const ready = () => { const row = document.querySelector(`.os26-pdp ${ROW}:not(.os26-pick)`), box = row?.closest(".selleasy-block-product-addon"); if (box) { const kept = tickedOf(own); own?.remove(); swapAddons(box, picks, kept); } return !!box; };
   if (ready()) return;
   const mo = new MutationObserver(() => { if (ready()) mo.disconnect(); }); // the app draws its rows when it is loaded
   mo.observe(document.querySelector(".os26-pdp") || document.body, { childList: true, subtree: true });

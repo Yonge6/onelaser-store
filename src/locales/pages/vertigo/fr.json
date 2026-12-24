@@ -794,5 +794,13 @@
  "No mirrors to adjust": "Aucun miroir à régler",
  "Leveling": "Mise à niveau",
  "Noise": "Bruit",
- "About {0} dB": "Environ {0} dB"
+ "About {0} dB": "Environ {0} dB",
+ "Our U.S.-based support team answers questions about your machine, your order and your warranty.": "Notre équipe d'assistance basée aux États-Unis répond à vos questions sur votre machine, votre commande et votre garantie.",
+ "Call support": "Appeler l'assistance",
+ "Email support": "Écrire à l'assistance",
+ "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com : commandes, expédition, garantie, aide technique",
+ "Email sales": "Écrire aux ventes",
+ "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com : infos produits, prix, commandes",
+ "Send us a message": "Envoyez-nous un message",
+ "Our U.S. team replies within one business day.": "Notre équipe aux États-Unis répond sous un jour ouvré."
 }

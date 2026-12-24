@@ -1240,5 +1240,12 @@
  "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.": "Controla el nivel de humo dentro de la máquina cerrada mientras trabajas. Aun así, debes ventilar al exterior o usar un filtro.",
  "Motion": "Movimiento",
  "Current": "Corriente",
- "XRF GEN1 · OWNER STORY": "XRF GEN1 · HISTORIA DE UN PROPIETARIO"
+ "XRF GEN1 · OWNER STORY": "XRF GEN1 · HISTORIA DE UN PROPIETARIO",
+ "Our U.S.-based support team answers questions about your machine, your order and your warranty.": "Nuestro equipo de soporte en EE. UU. responde preguntas sobre tu máquina, tu pedido y tu garantía.",
+ "Call support": "Llamar a soporte",
+ "Email support": "Escribir a soporte",
+ "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com: pedidos, envíos, garantía, ayuda técnica",
+ "Email sales": "Escribir a ventas",
+ "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com: información de productos, precios, pedidos",
+ "Send us a message": "Envíanos un mensaje"
 }

@@ -1240,5 +1240,12 @@
  "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.",
  "Motion",
  "Current",
- "XRF GEN1 · OWNER STORY"
+ "XRF GEN1 · OWNER STORY",
+ "Our U.S.-based support team answers questions about your machine, your order and your warranty.",
+ "Call support",
+ "Email support",
+ "cs@{0}laser.com: orders, shipping, warranty, technical help",
+ "Email sales",
+ "sales@{0}laser.com: product info, pricing, ordering",
+ "Send us a message"
 ]

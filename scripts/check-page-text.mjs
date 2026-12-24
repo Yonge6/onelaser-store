@@ -52,6 +52,25 @@ for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra", 
   const own = JSON.parse(fs.readFileSync(new URL("hydra-gen2/keys.json", root), "utf8")).filter((k) => /[a-z]{3}/.test(k) && k.length > 3 && !k.startsWith("{") && js.includes(`"${k}"`));
   for (const page of ["xrf-gen2", "vertigo", "hydra-gen1", "cobra", "cobra-galvo"]) { const has = new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))); for (const k of own) if (!has.has(k)) bad.push(`${page}/keys.json: "${k}" is said by src/shopify/pdp.js and has no translation there: copy it from hydra-gen2`); }
 }
+/* What pdp.js says of one machine alone (NEEDS: cooling, ventilation, goggles, rotary, software), and the Cobra Galvo's buy box while it has
+   no price (snippets/os26-pdp.liquid, run for real): in that page's list too (gpt-review 12-24, blocked: they stayed English in every language). */
+{
+  const { PAGES } = await import("../src/shopify/pagetext.js"), { Liquid } = await import("liquidjs");
+  const js = fs.readFileSync(new URL("../src/shopify/pdp.js", import.meta.url), "utf8"), NEEDS = new Function(`return ${/const NEEDS = (\[\n[\s\S]*?\n {2}\]);/.exec(js)[1]}`)();
+  const keysOf = (page) => new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))), keyOf = (t) => { let n = 0; return t.replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim().replace(NUM, () => `{${n++}}`); };
+  const want = (page, text, from) => { if (/[A-Za-z]{2,}/.test(text.replace(/\$?x+(,xxx)?/g, "")) && !keysOf(page).has(keyOf(text))) bad.push(`${page}/keys.json: "${keyOf(text).slice(0, 110)}" is said by ${from} and has no translation there`); };
+  for (const [re, o] of NEEDS) for (const page of new Set(Object.keys(PAGES).filter((h) => re.test(h)).map((h) => PAGES[h])))
+    for (const t of [o.cool, o.vent?.[0], o.vent?.[2], o.goggles && "Laser goggles", o.goggles && "Required", o.goggles, o.turn, o.soft && `${o.soft} LightBurn Pro license, final sale.`].filter(Boolean)) want(page, t, "NEEDS in src/shopify/pdp.js");
+  const engine = new Liquid({ strictFilters: false });
+  for (const x of ["money", "t", "payment_type_svg_tag"]) engine.registerFilter(x, () => "");
+  const src = fs.readFileSync(new URL("../shopify-theme/snippets/os26-pdp.liquid", import.meta.url), "utf8").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render 'os26-soon', p: product -%\}/g, "soon").replace(/\{%- render [^%]*-%\}/g, "");
+  // the box and its popups on every machine's page (four pages had the support popup in English)
+  for (const [page, handle, price] of [["cobra-galvo", "cobra-galvo-fiber-laser-marking-machine", 0], ...["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra"].map((p) => [p, Object.keys(PAGES).find((h) => PAGES[h] === p), 100])]) {
+    const html = await engine.parseAndRender(src.replace("soon", price ? "" : "soon"), { theme: { role: "unpublished" }, product: { handle, title: "Cobra Galvo", type: "Laser", price, variants: [{}, {}] }, shop: { enabled_payment_types: [] }, routes: { root_url: "/" } });
+    if (html.includes("price-os26-draft") === price > 0) bad.push(`check-page-text.mjs: the buy box of ${page} is not the one its page has, so its words are not looked at`);
+    for (const t of html.replace(/<(svg|style|script)[\s\S]*?<\/\1>/g, "<>").replace(/<!--[\s\S]*?-->/g, "").split(/<[^>]*>/)) if (!/^\s*(Cobra Galvo|\(626\).*)?\s*$/.test(t)) want(page, t, "snippets/os26-pdp.liquid");
+  }
+}
 const SAME = /(?<![A-Za-z])(?:mm|in|lb|kg|dB|GB|Hz|DPI|dpi|MP|RF|USB|Wi-Fi|GT5c?|macOS|Windows|LightBurn|MakerBoost|AI|RDWorks|FumeGuard™|XFocus™|XRF|Hydra|Cobra|VertiGo|Gen2|Pro)(?![A-Za-z])/g;
 // a unit may stand right behind its number ("16MP"), and a word that only begins like a unit still counts
 for (const [t, left] of [["16 MP", false], ["16MP", false], ["70dB", false], ["Noise", true], ["Interlocks", true]]) if (/[A-Za-z]{2,}/.test(t.replace(SAME, " ")) !== left) bad.push(`SAME in scripts/check-page-text.mjs takes "${t}" for ${left ? "a unit" : "a word"}`);

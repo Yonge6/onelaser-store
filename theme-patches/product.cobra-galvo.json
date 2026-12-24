@@ -279,9 +279,9 @@
         "height": 940,
         "asset_phone": "os26-galvo-overview-phone-f30.webp",
         "width_phone": 900,
-        "height_phone": 2100,
+        "height_phone": 2262,
         "dark": true,
-        "alt": "Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, rotary ready, no water chiller."
+        "alt": "Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, round pieces with a rotary (sold separately), positioning at up to 10,000 mm/s (marking speed depends on the job), no water chiller."
       }
     },
     "os26_highlights": {
@@ -369,7 +369,8 @@
         "heading": "What Cobra Galvo does for your shop.",
         "text": "Five things that matter when you mark metal for a living.",
         "popup_only": ""
-      }
+      },
+      "name": "Core features"
     },
     "os26_more": {
       "type": "os26-pdp-highlights",

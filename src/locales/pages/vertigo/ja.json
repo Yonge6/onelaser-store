@@ -794,5 +794,13 @@
  "No mirrors to adjust": "ミラー調整は不要",
  "Leveling": "水平調整",
  "Noise": "騒音",
- "About {0} dB": "約{0} dB"
+ "About {0} dB": "約{0} dB",
+ "Our U.S.-based support team answers questions about your machine, your order and your warranty.": "米国拠点のサポートチームが、マシン、ご注文、保証に関するご質問にお答えします。",
+ "Call support": "電話でサポートに問い合わせ",
+ "Email support": "メールでサポートに問い合わせ",
+ "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com：ご注文、配送、保証、技術サポート",
+ "Email sales": "メールで営業に問い合わせ",
+ "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com：製品情報、価格、ご注文",
+ "Send us a message": "メッセージを送る",
+ "Our U.S. team replies within one business day.": "米国チームが1営業日以内に返信します。"
 }

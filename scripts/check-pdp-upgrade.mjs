@@ -92,6 +92,13 @@ try {
   const G1 = "product.xrf-model.json", REL = "related-products", rel = () => JSON.parse(readFileSync("theme-patches/before/xrf-related.section.json", "utf8"));
   draft("the first XRF's page before the bar", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); d.order.push(REL); });
   draft("the first XRF's page with \"You may also like\" in use", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); delete d.sections[REL].disabled; d.order.push(REL); }, /related-products or switched it on again/);
+  // the Cobra Galvo's page from before its bar and its two wide pictures comes up to date; what was changed or taken out in today's stops the run (gpt-review 12-24, blocked)
+  const CG = "product.cobra-galvo.json", WIDE = [BAR, "os26_banner", "os26_overview"];
+  draft("the Cobra Galvo before its wide pictures", CG, (d) => { WIDE.forEach((k) => without(d, k)); delete d.sections.os26_highlights.name; });
+  draft("the Cobra Galvo's bar and wide pictures all taken out", CG, (d) => WIDE.forEach((k) => without(d, k)), /product_list_nav_os26.* edited/);
+  draft("one wide picture taken out", CG, (d) => without(d, "os26_overview"), /os26_overview edited/);
+  draft("another banner chosen by the team", CG, (d) => { d.sections.os26_banner.settings.asset = "os26-galvo-both.webp"; }, /os26_banner edited/);
+  draft("a wide picture switched off", CG, (d) => { d.sections.os26_overview.disabled = true; }, /os26_overview edited/);
   draft("the bar of machines taken out", G2, (d) => without(d, BAR), /product_list_nav_os26 edited/);
   draft("the poster switched on again", G2, (d) => { unbar(d); delete d.sections[POSTER].disabled; }, /one_grid_video_images_rypbe6 or switched it on again/);
   draft("another freight set by the team", G2, (d) => { d.sections.main.blocks.shipping_cost.settings.rate_usd = 499; }, /the freight on the page is 499/);
