@@ -1,7 +1,6 @@
 /* What the assistant says about the Cobra Galvo (src/components/galvo.js). */
 export default {
   "Can I mark tumblers and rings?": "タンブラーや指輪に刻印できますか？",
-  "Cobra Galvo is a desktop fiber laser that marks metal. The F30 has a 30W fiber laser, the M60 a 60W MOPA laser.": "Cobra Galvoは金属に刻印するデスクトップ型ファイバーレーザーです。F30は30Wファイバーレーザー、M60は60W MOPAレーザーを搭載しています。",
   "Color marking needs the M60 and a suitable metal, such as stainless steel. The colors depend on the alloy and the settings, so run a sample before you promise one to a customer.": "カラー刻印にはM60と、ステンレスなどの適した金属が必要です。色は合金と設定で変わるので、お客様に約束する前にサンプルを作ってください。",
   "Does it need a water chiller?": "チラーは必要ですか？",
   "F30 or M60: which one do I need?": "F30とM60、どちらを選べばよいですか？",
@@ -10,12 +9,9 @@ export default {
   "I don't have that detail, so I won't guess. Our team can help.": "その情報は手元にないため、推測ではお答えしません。担当チームにお問い合わせください。",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "まだ販売前で、価格も決まっていません。無料通話をご予約いただければ、最新情報をお伝えします。",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "クラス4のレーザーです。部屋にいる全員が1064 nmファイバーレーザー対応のゴーグルを着用し、煙は排出するかフィルターで処理してください。保護カバーと排気ファンは別売りです。",
-  "Its warranty terms will be on its page before it goes on sale.": "保証条件は、販売開始前に製品ページに掲載します。",
   "LightBurn or BSL, on Windows or macOS.": "LightBurnまたはBSLです。Windows・macOSに対応しています。",
   "Metal first of all: steel, brass, aluminum and more. It also marks ceramic. Results change with the alloy and the finish, so test a scrap first.": "まずは金属です。鋼、真鍮、アルミなど。セラミックにも刻印できます。仕上がりは合金や表面処理で変わるので、先に端材で試してください。",
   "No. Both models are air-cooled.": "いいえ。どちらのレーザーも空冷式です。",
-  "No. Wood, leather and acrylic are a job for a CO₂ laser. This one is made for metal.": "いいえ。木材、革、アクリルにはCO₂レーザーが向いています。この機種は金属用です。",
-  "The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth.": "ミラーの定格位置決め速度は最大10,000 mm/sです。実際の刻印はこれより遅く、金属と深さによって変わります。",
   "Up to 6.9 × 6.9 in (175 × 175 mm). For a larger piece, move it or the laser and mark the next area.": "最大6.9 × 6.9 in（175 × 175 mm）です。大きなワークは、ワークかレーザーを動かして次の範囲に刻印します。",
   "What do I need to work safely?": "安全に使うには何が必要ですか？",
   "What materials can it mark?": "どんな材料に刻印できますか？",

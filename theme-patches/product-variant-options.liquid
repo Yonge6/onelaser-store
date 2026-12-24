@@ -208,6 +208,9 @@
 -%}
 
 <div class="options__list options_list__variant{% if option.name == 'Package' %} options__list-package{% endif %} {% if option.name == 'Color' %} options__list--colors{% endif %}">
+  {%- comment -%} a machine not for sale yet whose price nobody typed in: "$0" would read as one {%- endcomment -%}
+  {%- assign os26_unpriced = false -%}
+  {%- if product.price == 0 -%}{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}{%- if os26_soon contains 'soon' -%}{%- assign os26_unpriced = true -%}{%- endif -%}{%- endif -%}
   {%- for value in option.values -%}
     {%- liquid
       assign swatch_focal_point = null
@@ -316,7 +319,7 @@
                   {% assign variant_title_last = variant.title | split: '/' | last | strip %}
                   {% if value == variant_title_last %}
                     <div class="package-price-box" data-variant-name="{{ variant_title_first }}">
-                      <div class="package-price-current">{{ variant.price | money }}</div>
+                      {%- unless os26_unpriced -%}<div class="package-price-current">{{ variant.price | money }}</div>{%- endunless %}
                       {% comment %}
                         {% if variant.compare_at_price and variant.compare_at_price > variant.price %}
                           <div class="package-price-compare">{{ variant.compare_at_price | money }}</div>
@@ -336,9 +339,6 @@
           {% endif %}
           <div class="normal-name customs-normal-name {% if option.position == 2 %}customs-normal-name__grid{% endif %}">
             <span class="customs-normal-name__text">{{ value }}</span>
-            {%- comment -%} a machine not for sale yet whose price nobody typed in: "$0" would read as one {%- endcomment -%}
-            {%- assign os26_unpriced = false -%}
-            {%- if product.price == 0 -%}{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}{%- if os26_soon contains 'soon' -%}{%- assign os26_unpriced = true -%}{%- endif -%}{%- endif -%}
             {%- comment -%} one choice only: what each costs stands on it (12-23); with two choices the price blocks below do it {%- endcomment -%}
             {%- if product.options.size == 1 and product.variants.size > 1 and value.variant and os26_unpriced == false -%}
               <span class="os26-opt-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
@@ -360,11 +360,13 @@
                           <div class="package-price-compare">{{ variant.compare_at_price | money }}</div>
                         {% endif %}
                       {% endcomment %}
+                      {%- unless os26_unpriced -%}
                       <div class="package-installment-banner">
                         {% assign monthly_price = variant.price | divided_by: 24.0 %}
                         <span class="official-package__monthly"> {{ monthly_price | money }}/mo. for 24 months </span>
                       </div>
-                      {% if variant.compare_at_price > variant.price %}
+                      {%- endunless %}
+                      {% if variant.compare_at_price > variant.price and os26_unpriced == false %}
                         {% assign price_difference = variant.compare_at_price | minus: variant.price %}
                         <span class="badge custom_save_badge__price price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
                           Save {{ price_difference | money }}

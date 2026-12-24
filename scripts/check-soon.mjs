@@ -44,6 +44,10 @@ try {
 /* A machine without a price is in no list, card or answer, and its choices show no "$0"; any other product keeps its price, 0 too (gpt-review 12-24, blocked). */
 if (!/const unpriced = \(p\) => p\.kind === "machine" && !\(p\.price > 0\);/.test(read("src/lib.js")) || !/\.filter\(\(p\) => !unpriced\(p\) && /.test(read("src/lib.js"))) fails.push('src/lib.js: a machine whose price is 0 must stay out of the catalog, every card would say "$0"');
 {
+  // every price the choices can print, the package prices of a second option too, waits for it (gpt-review 12-24, blocked)
+  const opts = read("theme-patches/product-variant-options.liquid"), bare = opts.replace(/\{%-? comment -?%\}[\s\S]*?\{%-? endcomment -?%\}/g, "").replace(/\{%- unless os26_unpriced -%\}[\s\S]*?\{%- endunless %\}/g, "").replace(/\{%-? if [^%]*os26_unpriced == false -?%\}[\s\S]*?\{%-? endif -?%\}/g, "").replace(/data-price="[^"]*"/g, "");
+  if (/\| money/.test(bare)) fails.push(`product-variant-options.liquid prints a price without asking os26_unpriced: ${/[^\n]*\| money[^\n]*/.exec(bare)[0].trim()}`);
+  if (opts.indexOf("assign os26_unpriced = false") > opts.indexOf("for value in option.values")) fails.push("product-variant-options.liquid: os26_unpriced is worked out before the choices, not inside one of them");
   const lines = (/\{%- assign os26_unpriced = false -%\}\n[^\n]*/.exec(read("theme-patches/product-variant-options.liquid")) || [""])[0].replace("render 'os26-soon', p: product", "echo soon");
   for (const [price, soon, want] of [[0, "soon", "true"], [0, "", "false"], [100, "soon", "false"], [100, "", "false"]]) { const got = (await new Liquid().parseAndRender(`${lines}{{ os26_unpriced }}`, { product: { price }, soon })).trim(); if (!lines || got !== want) fails.push(`product-variant-options.liquid: price ${price}, ${soon || "for sale"}: hidden "${got}", expected "${want}"`); }
 }

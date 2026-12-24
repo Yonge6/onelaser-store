@@ -14,7 +14,7 @@ import { SPECS } from "../data/compare.js";
 import { DRAWER_FINAL_SALE, HIDDEN, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn, soon } from "../data/site.js";
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
 import { TICKET } from "../data/supportPages.js";
-import { GALVO, GALVO_CHIPS, GALVO_NAMED, galvoText } from "./galvo.js";
+import { GALVO, GALVO_CHIPS, GALVO_NAMED, GALVO_ORDER, GALVO_QUESTIONS, GALVO_REST, GALVO_SALE } from "./galvo.js";
 import { productHandle } from "../shopify/handle.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./goToFinder.js";
@@ -466,10 +466,11 @@ const SIZE_LAST = /\b(hydra|cobra)((?:[\s-]+(?:series|pro|hybrid|(?:first|second
 /** One spelling for the rules: decimals with a comma ("3.5 mm": its dot would end the sentence for them), curly quotes, "1 on 1", "one-on-one", "1:1". */
 const tidy = (raw) => raw.toLowerCase().replace(/(\d)\s*(?:瓦特?|ワット)/g, "$1w").replace(/[’‘]/g, "'").replace(/(^|[^\d])\.(?=\d)/g, "$10,").replace(/(\d)\.(?=\d)/g, "$1,").replace(/\b(in|mm|cm|ft|approx|max|min)\.(?=\s+\S)/g, "$1").replace(/(?<!\b(?:cobra|hydra|gen)[\s-]*\d*)(\d)\s*in\b(?!\s+(?:a|an|the|my|your|total|one|stock)\b)/g, "$1 inch").replace(/\b(?:1|one)\s*(?:-|–|\s)?\s*(?:on|to|:)\s*(?:-|–|\s)?\s*(?:1|one)\b/g, "1-on-1").replace(SIZE_LAST, "$1 $3$2");
 export function reply(raw, product, page = product?.handle) { // page: the product page it is asked on, also when the catalog has no such machine (no price yet)
-  const s = tidy(raw), d = shopData(), cart = d.cart?.refurb || "";
+  let s = tidy(raw); const d = shopData(), cart = d.cart?.refurb || "";
   if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
   const galvo = galvoReply(s, page);
-  if (galvo) return galvo;
+  if (galvo === NOT_GALVO) { product = null; s = s.replace(EVERY_GALVO, "machine"); } // the usual answer, as on a page without a machine
+  else if (galvo) return galvo;
   let a = usualReply(spelledOut(s.replace(AS_BUILT, "$1w"), product), product);
   if (finalSale(product) && !goodsIn(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
   const named = s.includes("refurb"), terms = TERMS.test(s), delivery = !terms && has(s, ["ship", "deliver"]);
@@ -852,17 +853,40 @@ function usualReply(s, product) {
 }
 const personReply = () => ({ src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
 const supportReply = () => ({ text: faq("How does support"), links: withChat([["Contact support", TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
-/* The Cobra Galvo is a fiber laser: asked by its name, or on its page, it is never answered with the figures of a CO₂ Cobra. On other pages, as long
-   as it is not in the catalog, the chat does not know it. Orders, returns, samples and our people are the same for every machine: null, the usual way. */
+/* The Cobra Galvo is a fiber laser: asked by its name, or on its page, it is never answered with what holds for the CO₂ machines. The chat says what
+   galvo.js holds, to exactly the questions listed there (in English and in the visitor's language), its price and when it can be ordered; anything else
+   goes to our team. NOT_GALVO: the question is not about this machine (an order, a person, LightBurn, another machine): the usual way. null: no Galvo in it. */
+const NOT_GALVO = Symbol(), EVERY_GALVO = new RegExp(GALVO_NAMED.source, "g");
+const bareWords = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const WARRANTY = /warrant|garant|质保|保修|保証/, SENDS = /\bship(?!s? with\b|ped with\b|ping with\b)|deliver|freight|arriv|发货|运费|到货|送料|発送|envío|enviar|livr|liefer|versand/;
+const TO_ORDER = /注文でき|いつ.{0,8}注文|予約|\bpedir(?:la|lo)?\b|commander|bestellen/;
+const POINTS = /\b(?:it|its|this|these|than)\b|这|它|この|これ|\b(?:esta|este|cette|ce|celle-ci|diese[rs]?)\b/; // "Is it better than the Cobra 10?" is about this machine too
 function galvoReply(s, page) {
   const here = page === GALVO, named = GALVO_NAMED.exec(s), p = byHandle[GALVO];
-  if (!named && !(here && !SERIES_NAME_ONE.test(s) && !START.test(s))) return null;
-  const call = { links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) };
-  if (!here && !p) return { text: [tx(NOT_HERE, { name: /galvo/.test(named[0]) ? "Cobra Galvo" : named[0].toUpperCase() }), "Our team can help."], ...call, src: [], next: ["Which laser fits me?", "Talk to a person"] };
-  if ([HELLO, THANKS, CANCEL, PLACED, OWED, ORDER, RETURNS, SAMPLE, VISIT, PEOPLE].some((re) => re.test(s)) || DEALS.test(s) || /review|owners say/.test(s)) return named ? usualReply(s.replace(new RegExp(GALVO_NAMED.source, "g"), " machine "), null) : null;
-  const sells = SHIP_COST(s) || [PRICE, MONTHLY, FINANCE, PAYS, SELLS].some((re) => re.test(s));
-  if (sells && p && !soon(GALVO)) return productReply(s.replace(new RegExp(GALVO_NAMED.source, "g"), " "), p); // on sale: its price as for every machine
-  return { text: galvoText(s, sells, SERIES_NAME_ONE.test(s.replace(new RegExp(GALVO_NAMED.source, "g"), " "))), ...call, src: ["Product page"], next: GALVO_CHIPS.slice(0, 3).concat("Talk to a person") };
+  if (!named && !here) return null;
+  const call = withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]);
+  const say1 = (text, more = {}) => ({ text, links: [...(!here && p ? [["View details", `/products/${GALVO}`]] : []), ...call], src: ["Product page"], next: here ? GALVO_CHIPS.filter((q) => !text.includes(GALVO_QUESTIONS.find((x) => x.q === q)?.a[0])).slice(0, 3).concat("Talk to a person") : ["Which laser fits me?", "Talk to a person"], ...more });
+  if (PLASTIC.test(s)) return say1([ASK_FIRST]);
+  if (PEOPLE.test(s) || HELLO.test(s) || THANKS.test(s) || START.test(s)) return NOT_GALVO;
+  const its = s.replace(/\b(?:the |a )?(?:cobra[\s-]+)?galvo\b/g, "it"), same = (q) => [q, say(q)].some((x) => [s, its].some((y) => bareWords(y) === bareWords(tidy(normalize(x)))));
+  const other = SERIES_NAME_ONE.test(s.replace(EVERY_GALVO, " ").replace(/\bcobra\b(?![\s-]*\d)/g, " ")); // "the Cobra" on its own page is this one
+  if (!here && !p && !PLACED.test(s)) return { text: [tx(NOT_HERE, { name: /galvo/.test(named[0]) ? "Cobra Galvo" : named[0].toUpperCase() }), "Our team can help."], links: call, src: [], next: ["Which laser fits me?", "Talk to a person"] };
+  const known = GALVO_QUESTIONS.find((x) => same(x.q) || [s, its].some((y) => x.also?.test(y.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim())));
+  if (known) return say1(known.a);
+  if (WARRANTY.test(s)) return say1([GALVO_REST]);
+  if (PLACED.test(s) || OWED.test(s) || (CANCEL.test(s) && /order|订单|注文|pedido|commande|bestell/.test(s))) return NOT_GALVO;
+  const buys = same(GALVO_ORDER) || [PRICE, MONTHLY, FINANCE, PAYS, SELLS, TO_ORDER].some((re) => re.test(s)), sends = SENDS.test(s) || SHIP_COST(s);
+  if (!named && !POINTS.test(s) && (other || (buys && /lightburn|piburn|filtrabox|makerdepot|training|1-on-1/.test(s) && !/includ|come with|comes with|包含|包括|付属|inclu|enthalten|dabei/.test(s)))) return NOT_GALVO;
+  if (RETURNS.test(s)) return say1([GALVO_REST], { links: [["Refund Policy", "https://www.1laser.com/policies/refund-policy"], ...call] });
+  if (other || (!buys && !sends) || (goodsNamed(s.replace(EVERY_GALVO, " ")) || NOT_OURS.test(s))) return say1([GALVO_REST]);
+  if (!p) return say1([GALVO_SALE]);
+  if (sends && !soon(GALVO)) return say1([GALVO_REST]);
+  // its price: of the version that was named, each by its own stock; a version without a price or out of stock gets none
+  const open = (v) => v.available !== false && v.price > 0, code = (v) => (/\b[fm]\d0\b/i.exec(v.title) || [""])[0], asked = p.variants.filter((v) => code(v) && new RegExp(`\\b${code(v)}\\b`, "i").test(s));
+  const waits = soon(GALVO), line = (name, price, tpl = "{name} is {price}.") => tx(tpl, { name, price: money(price) }), has1 = p.variants.filter((v) => v.price > 0 && (waits || open(v)));
+  const lines = asked.length ? asked.map((v) => (has1.includes(v) ? line(`${short(p)} ${code(v)}`, v.price) : waits ? null : tx(ASK_VERSION, { name: `${short(p)} ${code(v)}` }))).filter(Boolean)
+    : has1.length ? [line(short(p), Math.min(...has1.map((v) => v.price)), new Set(has1.map((v) => v.price)).size > 1 ? "{name} is from {price}." : undefined)] : waits ? [] : [tx(ASK_VERSION, { name: short(p) })];
+  return say1([...lines, waits && (lines.length ? NOT_YET : GALVO_SALE)].filter(Boolean), { options: !asked.length && has1.length > 1 ? has1.map((v) => [v.title, v.price, v.compareAt]) : null });
 }
 /* These buttons answer for the machine of the page: not under an answer about another one (gpt-review 12-22, blocked). */
 const OF_THE_PAGE = ["Key specs", "Is it on sale?", "What do owners say?", "Which accessories fit?", "Monthly payments for this machine", "Compare the other sizes"];

@@ -1,7 +1,6 @@
 /* What the assistant says about the Cobra Galvo (src/components/galvo.js). */
 export default {
   "Can I mark tumblers and rings?": "¿Puedo marcar vasos y anillos?",
-  "Cobra Galvo is a desktop fiber laser that marks metal. The F30 has a 30W fiber laser, the M60 a 60W MOPA laser.": "Cobra Galvo es un láser de fibra de escritorio que marca metal. La F30 lleva un láser de fibra de 30W y la M60, un láser MOPA de 60W.",
   "Color marking needs the M60 and a suitable metal, such as stainless steel. The colors depend on the alloy and the settings, so run a sample before you promise one to a customer.": "El marcado en color necesita la M60 y un metal adecuado, como el acero inoxidable. Los colores dependen de la aleación y los ajustes: haz una muestra antes de prometer uno a un cliente.",
   "Does it need a water chiller?": "¿Necesita un enfriador de agua?",
   "F30 or M60: which one do I need?": "F30 o M60: ¿cuál necesito?",
@@ -10,12 +9,9 @@ export default {
   "I don't have that detail, so I won't guess. Our team can help.": "No tengo ese dato, así que no voy a adivinar. Nuestro equipo puede ayudarte.",
   "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.": "Todavía no está a la venta y su precio no está fijado. Reserva una llamada gratuita y te contamos lo último.",
   "It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.": "Es un láser de clase 4. Todos en la sala necesitan gafas para láser de fibra de 1064 nm, y hay que extraer o filtrar los humos. La cubierta protectora y el extractor se venden por separado.",
-  "Its warranty terms will be on its page before it goes on sale.": "Las condiciones de la garantía estarán en su página antes de que salga a la venta.",
   "LightBurn or BSL, on Windows or macOS.": "LightBurn o BSL, con Windows o macOS.",
   "Metal first of all: steel, brass, aluminum and more. It also marks ceramic. Results change with the alloy and the finish, so test a scrap first.": "Sobre todo metal: acero, latón, aluminio y más. También marca cerámica. El resultado cambia con la aleación y el acabado, así que prueba antes en un retal.",
   "No. Both models are air-cooled.": "No. Los dos láseres se refrigeran por aire.",
-  "No. Wood, leather and acrylic are a job for a CO₂ laser. This one is made for metal.": "No. La madera, el cuero y el acrílico son trabajo para un láser de CO₂. Esta máquina está hecha para metal.",
-  "The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth.": "Los espejos tienen una velocidad nominal de posicionado de hasta 10 000 mm/s. El marcado en sí es más lento y depende del metal y la profundidad.",
   "Up to 6.9 × 6.9 in (175 × 175 mm). For a larger piece, move it or the laser and mark the next area.": "Hasta 6.9 × 6.9 in (175 × 175 mm). En una pieza mayor, muévela o mueve el láser y marca la siguiente zona.",
   "What do I need to work safely?": "¿Qué necesito para trabajar con seguridad?",
   "What materials can it mark?": "¿Qué materiales puede marcar?",
