@@ -3,14 +3,16 @@ import { money } from "../lib.js";
 
 export const today = () => new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
+/** A line's product with its option. */
+export const lineName = (l) => [l.name, l.option].filter(Boolean).join(" · ");
 /** The quote as plain English text: it goes to the U.S. sales team. */
-export function quoteText(no, f, q, ship) {
+export function quoteText(no, f, q, ship, date = today()) {
   const usd = (n) => money(n / 100);
   return [
-    `OneLaser quote ${no} · ${today()}`,
+    `OneLaser quote ${no} · ${date}`,
     `For: ${f.name}${f.org ? `, ${f.org}` : ""} (${[f.email, f.phone, f.zip && `ZIP ${f.zip}`].filter(Boolean).join(", ")})`,
     "",
-    ...q.lines.map((l) => `- ${l.name} × ${l.qty}: ${usd(l.total)}${l.note ? ` (Pre-order. ${l.note})` : ""}`),
+    ...q.lines.map((l) => `- ${lineName(l)} × ${l.qty}: ${usd(l.total)}${l.note ? ` (Pre-order. ${l.note})` : ""}`),
     "",
     ...(q.off > 0 ? [`Discount: -${usd(q.off)}`] : []),
     `Subtotal: ${usd(q.total)}`,

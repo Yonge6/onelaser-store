@@ -14,6 +14,9 @@ list=$(git diff --name-status --no-renames $BASE -- shopify-theme) || { echo "gi
 # a new file git does not follow yet is part of the change too
 new=$(git ls-files --others --exclude-standard -- shopify-theme) || { echo "git ls-files failed; nothing was uploaded"; exit 1; }
 for f in ${(f)new}; do list+=$'\nA\t'"$f"; done
+# a build that stopped half way leaves the theme folder with hundreds of files gone (12-23: it was sent like that once)
+gone=$(print -r -- "$list" | grep -c '^D')
+[ "$gone" -gt 20 ] && { echo "$gone theme files are gone here: the build did not finish. Run scripts/theme-par.sh until it says all steps passed; nothing was uploaded"; exit 1; }
 W=$(mktemp -d) && [ -n "$W" ] || exit 1
 trap 'rm -rf "$W"' EXIT
 mkdir -p $W/draft $W/after $W/up/{assets,snippets,sections,templates,layout,config,locales} || exit 1

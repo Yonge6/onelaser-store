@@ -5,9 +5,9 @@ import { footer } from "../data/site.js";
 import { shipRegion } from "../data/shipping.js";
 import { MAIL, MESSAGE_HOOK, PHONE } from "../data/supportPages.js";
 import { shippingOf } from "../shopify/costs.js";
-import { noteOf } from "../shopify/preorder.js";
+import { NOTE, notedLines } from "../shopify/preorder.js";
 import { cur } from "../shopify/shop.js";
-import { quoteDoc, quoteText, today } from "./quoteDoc.js";
+import { lineName, quoteDoc, quoteText, today } from "./quoteDoc.js";
 import { Icon } from "./ui.jsx";
 
 /* "Get a PDF quote" (the user, 12-23): from a machine's page ({ from: "product", items: [{ handle, id, qty }] }) or from the
@@ -22,19 +22,26 @@ const root = () => window.Shopify?.routes?.root || "/";
 const get = (url) => fetch(root() + url, { headers: { Accept: "application/json" }, cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
 const optionName = (v) => (v && v !== "Default Title" ? v : "");
 
-/** What the quote is for, in cents: { lines: [{ name, qty, each, total, note }], off, total, cart } (cart: what shippingOf asks about). */
+/** What cannot be quoted here (sold out, another currency): the team is asked instead. */
+class Ask extends Error {}
+const usdOnly = (currency) => { if (!/^usd$/i.test(currency)) throw new Ask(currency); };
+
+/** What the quote is for, in cents: { lines: [{ name, option, qty, each, total, note }], off, total, cart } (cart: what shippingOf
+    asks about). Each × number is the line's total to the cent: what a discount takes off is a line of its own. */
 export async function quoteLines(start) {
   if (start.from === "cart") {
     const c = await get("cart.js");
-    const lines = c.items.map((i) => ({ name: [i.product_title, optionName(i.variant_title)].filter(Boolean).join(" · "), qty: i.quantity, each: Math.round(i.final_line_price / i.quantity), total: i.final_line_price, note: i.properties?.["Pre-order"] || "" }));
+    if (c.items.length) usdOnly(c.currency);
+    const lines = notedLines(c.items.map((i) => ({ id: i.variant_id, name: i.product_title, option: optionName(i.variant_title), qty: i.quantity, each: i.original_price, total: i.original_line_price, note: i.properties?.[NOTE] || "" })));
     return { lines, off: lines.reduce((n, l) => n + l.total, 0) - c.total_price, total: c.total_price, cart: c };
   }
-  const lines = await Promise.all(start.items.map(async ({ handle, id, qty }) => {
+  usdOnly(cur());
+  const lines = notedLines(await Promise.all(start.items.map(async ({ handle, id, qty }) => {
     const p = await get(`products/${handle}.js`);
-    const v = id ? p.variants.find((x) => String(x.id) === String(id)) : p.variants[0];
-    if (!v) throw new Error(`${handle}: no such option`);
-    return { id: v.id, name: [p.title, optionName(v.title)].filter(Boolean).join(" · "), qty, each: v.price, total: v.price * qty, note: noteOf(v.id) || "" };
-  }));
+    const v = id ? p.variants.find((x) => String(x.id) === String(id)) : p.variants.find((x) => x.available);
+    if (!v?.available) throw new Ask(handle);
+    return { id: v.id, name: p.title, option: optionName(v.title), qty, each: v.price, total: v.price * qty };
+  })));
   const total = lines.reduce((n, l) => n + l.total, 0);
   return { lines, off: 0, total, cart: { items: lines.map((l) => ({ variant_id: l.id, quantity: l.qty })), total_price: total, currency: cur(), requires_shipping: true, discount_codes: [] } };
 }
@@ -42,7 +49,7 @@ export async function quoteLines(start) {
 const kept = { name: "", email: "", org: "", phone: "", zip: "" }; // a form closed by mistake comes back as it was, on this page
 
 export default function Quote({ start }) {
-  const [q, setQ] = useState(null); // null: loading; "bad": could not be read
+  const [q, setQ] = useState(null); // null: loading; "bad": could not be read; "ask": only the team can price it
   const [rate, setRate] = useState(undefined); // shipping to the lower 48, cents; null: the store does not say
   const [f, setF] = useState({ ...kept });
   const [bad, setBad] = useState({});
@@ -57,12 +64,14 @@ export default function Quote({ start }) {
       if (!x.lines.length) throw new Error("empty");
       setQ(x);
       shippingOf(x.cart).then(setRate, () => setRate(null));
-    }).catch(() => setQ("bad"));
+    }).catch((e) => setQ(e instanceof Ask ? "ask" : "bad"));
   };
   useEffect(load, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (done) { head.current?.focus({ preventScroll: true }); head.current?.closest(".tdlg")?.scrollTo({ top: 0 }); } }, [done]);
   const set = (k) => (e) => { kept[k] = e.target.value; setF((x) => ({ ...x, [k]: e.target.value })); setBad((b) => ({ ...b, [k]: false })); };
   const usd = (n) => money(n / 100);
+  const far = shipRegion(f.zip) === "akhi"; // Alaska and Hawaii: the team works the shipping out
+  const ship = far ? null : rate ?? null;
   const make = (e) => {
     e.preventDefault();
     const b = {};
@@ -72,15 +81,14 @@ export default function Quote({ start }) {
     setBad(b);
     if (Object.keys(b).length) { e.currentTarget.querySelector(`[name="${Object.keys(b)[0]}"]`)?.focus(); return; }
     const who = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.trim()]));
-    const no = `OL-Q-${new Date().toLocaleDateString("en-CA").slice(2).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const ship = shipRegion(who.zip) === "akhi" ? null : rate ?? null; // Alaska and Hawaii: the team works it out
-    setDone({ no, ship, who });
-    const body = new URLSearchParams({ name: who.name, email: who.email, phone: who.phone, topic: "Quote request", message: quoteText(no, who, q, ship), sms_consent: "no", consent_text: "", page_url: window.location.href.split(/[?#]/)[0], website: trap.current?.value || "" });
+    const no = `OL-Q-${new Date().toLocaleDateString("en-CA").slice(2).replace(/-/g, "")}-${Array.from(crypto.getRandomValues(new Uint8Array(5)), (n) => (n % 36).toString(36)).join("").toUpperCase()}`;
+    setDone({ no, ship, who, date: today() });
+    const body = new URLSearchParams({ name: who.name, email: who.email, phone: who.phone, topic: "Quote request", message: quoteText(no, who, q, ship, today()), sms_consent: "no", consent_text: "", page_url: window.location.href.split(/[?#]/)[0], website: trap.current?.value || "" });
     setSent("busy");
-    fetch(MESSAGE_HOOK, { method: "POST", body }).then((r) => setSent(r.ok ? "ok" : "bad"), () => setSent("bad"));
+    fetch(MESSAGE_HOOK, { method: "POST", body, signal: AbortSignal.timeout?.(20000) }).then((r) => { setSent(r.ok ? "ok" : "bad"); if (r.ok) for (const k of Object.keys(kept)) kept[k] = ""; }, () => setSent("bad"));
   };
   const mail = (subject, text) => `mailto:${MAIL.sales}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  const items = q && q !== "bad" ? q.lines.map((l) => `- ${l.name} × ${l.qty}: ${usd(l.total)}`).join("\n") : "";
+  const items = q?.lines ? q.lines.map((l) => `- ${lineName(l)} × ${l.qty}: ${usd(l.total)}`).join("\n") : "";
 
   if (q === "bad") return (
     <div className="qt">
@@ -89,28 +97,35 @@ export default function Quote({ start }) {
       <button type="button" className="qx-btn primary" onClick={load}>{t("Try again")}</button>
     </div>
   );
-  const sums = (ship, asking) => (
+  if (q === "ask") return (
+    <div className="qt">
+      <h3>{t("Get a quote")}</h3>
+      <p className="qt-sub">{t("We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.")}</p>
+      <a className="qx-btn primary qt-go" href={mail("Quote request", `Please send me a quote for:\n${window.location.href.split(/[?#]/)[0]}\n`)}>{t("Email sales")}</a>
+    </div>
+  );
+  const sums = (zip, asking) => (
     <dl className="qx-sums">
       {q.off > 0 && <div><dt>{t("Discount")}</dt><dd>−{usd(q.off)}</dd></div>}
-      <div><dt>{t("Shipping")}</dt><dd className={ship === 0 ? "qt-free" : ""}>{asking ? "…" : ship == null ? t("Confirmed with your order") : ship ? usd(ship) : t("Free")}</dd></div>
+      <div><dt>{t("Shipping")}{ship != null && !zip && <small>{t("Lower 48 states")}</small>}</dt><dd className={ship === 0 ? "qt-free" : ""}>{asking ? "…" : ship == null ? t("Confirmed with your order") : ship ? usd(ship) : t("Free")}</dd></div>
       <div><dt>{t("Sales tax")}</dt><dd>{t("By delivery address; none with a tax-exempt certificate")}</dd></div>
       <div className="tot"><dt>{ship == null ? t("Total before shipping and tax") : t("Total before tax")}</dt><dd>{usd(q.total + (ship || 0))}</dd></div>
     </dl>
   );
-  const list = q && <ul className="qx-lines">{q.lines.map((l, n) => <li key={n}><span>{l.name}<small>× {l.qty}</small>{l.note && <em>{t("Pre-order")}: {l.note}</em>}</span><b>{usd(l.total)}</b></li>)}</ul>;
+  const list = q && <ul className="qx-lines">{q.lines.map((l, n) => <li key={n}><span><span className="qt-name">{l.name}</span>{l.option && <span>{l.option}</span>}<small>× {l.qty}</small>{l.note && <em>{t("Pre-order")}: {l.note}</em>}</span><b>{usd(l.total)}</b></li>)}</ul>;
 
   if (done) {
-    const { no, ship, who } = done;
-    const text = quoteText(no, who, q, ship);
+    const { no, ship: shipped, who, date } = done;
+    const text = quoteText(no, who, q, shipped, date);
     const save = () => {
       const w = window.open("", "_blank");
       setBlocked(!w);
       if (!w) return;
       w.document.write(quoteDoc({
-        no, date: today(), address: footer.address, contact: `${MAIL.sales} · ${PHONE.text}`, who: [who.org, who.name, who.email, who.phone, who.zip && `ZIP ${who.zip}`],
-        rows: q.lines.map((l) => [l.note ? `${l.name} (${t("Pre-order")}: ${l.note})` : l.name, l.qty, usd(l.each), usd(l.total)]),
-        sums: [...(q.off > 0 ? [[t("Discount"), `−${usd(q.off)}`]] : []), [t("Subtotal"), usd(q.total)], [t("Shipping"), ship == null ? t("Confirmed with your order") : ship ? usd(ship) : t("Free")], [t("Sales tax"), t("By delivery address; none with a tax-exempt certificate")]],
-        total: [ship == null ? t("Total before shipping and tax") : t("Total before tax"), usd(q.total + (ship || 0))],
+        no, date, address: footer.address, contact: `${MAIL.sales} · ${PHONE.text}`, who: [who.org, who.name, who.email, who.phone, who.zip && `ZIP ${who.zip}`],
+        rows: q.lines.map((l) => [l.note ? `${lineName(l)} (${t("Pre-order")}: ${l.note})` : lineName(l), l.qty, usd(l.each), usd(l.total)]),
+        sums: [...(q.off > 0 ? [[t("Discount"), `−${usd(q.off)}`]] : []), [t("Subtotal"), usd(q.total)], [who.zip || shipped == null ? t("Shipping") : `${t("Shipping")} (${t("Lower 48 states")})`, shipped == null ? t("Confirmed with your order") : shipped ? usd(shipped) : t("Free")], [t("Sales tax"), t("By delivery address; none with a tax-exempt certificate")]],
+        total: [shipped == null ? t("Total before shipping and tax") : t("Total before tax"), usd(q.total + (shipped || 0))],
         notes: [t("These are today's prices and may change."), t("To order, reply to sales@1laser.com with this quote number, or send a purchase order.")],
       }));
       w.document.close();
@@ -125,7 +140,7 @@ export default function Quote({ start }) {
           <div className="qx-quote-head"><span>{t("Quote number")}<b>{no}</b></span><span>{t("Date")}<b>{new Date().toLocaleDateString(localeTag(), { year: "numeric", month: "long", day: "numeric" })}</b></span></div>
           <p className="qx-for">{t("Prepared for")} <b>{who.org || who.name}</b>{who.org && ` · ${who.name}`}</p>
           {list}
-          {sums(ship)}
+          {sums(who.zip)}
         </div>
         <button type="button" className="qx-btn primary qt-go" onClick={save}><Icon name="download" size={16} />{t("Save as PDF or print")}</button>
         {blocked && <p className="qt-fine qt-warn" role="alert">{t("Your browser blocked the page. Allow pop-ups for this site and try again.")}</p>}
@@ -142,7 +157,7 @@ export default function Quote({ start }) {
     <div className="qt">
       <h3>{t("Get your PDF quote")}</h3>
       <p className="qt-sub">{t("Check your price with shipping, then save or print the quote.")}</p>
-      <div className="qx-quote">{q ? <>{list}{sums(rate, rate === undefined)}</> : <div className="qt-wait" role="status" aria-label={t("Loading…")}><i /><i /><i /></div>}</div>
+      <div className="qx-quote">{q ? <>{list}{sums(f.zip.trim(), rate === undefined && !far)}</> : <div className="qt-wait" role="status" aria-label={t("Loading…")}><i /><i /><i /></div>}</div>
       <form onSubmit={make} noValidate>
         <div className="qx-form">
           {field("name", <>{t("Your name")} <i>*</i></>, { autoComplete: "name", required: true })}
@@ -155,10 +170,10 @@ export default function Quote({ start }) {
         <p className="qt-fine">{t("Our sales team gets a copy and may email or call you about it.")}</p>
         <button type="submit" className="qx-btn primary qt-go" disabled={!q || rate === undefined}>{t("Create my quote")}</button>
       </form>
-      <ul className="qt-biz">
+      {q && <ul className="qt-biz">
         <li><b>{t("Paying by purchase order?")}</b><a href={mail("Purchase order", `Please find our purchase order attached.\n\nItems:\n${items}\n`)}>{t("Email your PO to sales")}</a></li>
         <li><b>{t("Tax-exempt?")}</b><a href={mail("Tax-exempt account application", `We'd like to buy tax-exempt. Our exemption or resale certificate is attached.\n\nItems:\n${items}\n`)}>{t("Email your certificate and skip sales tax")}</a></li>
-      </ul>
+      </ul>}
     </div>
   );
 }

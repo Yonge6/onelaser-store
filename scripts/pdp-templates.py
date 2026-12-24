@@ -392,6 +392,25 @@ def bring_up(data, rules=None):
     return json.loads(raw), had
 
 
+def power_note(data):
+    """The sentence about the 10-12% power loss (XRF Gen1 and Gen2): in the specs under "RF metal tube", no longer above the buy
+    buttons (the user, 12-23). A draft from before that day has it as a block of the buy box."""
+    main = data["sections"].get("main", {})
+    if (main.get("blocks", {}).get("os26_rf_note", {}).get("settings", {}).get("custom_liquid") or "").strip() != "{% render 'os26-rf-note' %}":
+        return data
+    rows = [b["settings"] for s in data["sections"].values() if s["type"] == "Product-specs-accordion" for b in s["blocks"].values() if b["type"] == "row" and b["settings"].get("label") == "RF metal tube"]
+    if len(rows) != 1:
+        raise SystemExit("the power note has no single \"RF metal tube\" line in the specs to go to")
+    if not rows[0].get("value_note"):
+        rows[0]["value_note"] = POWER_NOTE
+    elif rows[0]["value_note"] != POWER_NOTE:
+        raise SystemExit("the \"RF metal tube\" line already has a note of the team's: put the power note with it by hand")
+    del main["blocks"]["os26_rf_note"]
+    main["block_order"].remove("os26_rf_note")
+    return data
+
+
+POWER_NOTE = "Every RF laser source exceeds its rated output at acceptance testing. Expect roughly 10–12% loss through the beam expander, combiner and mirrors."
 DOORS = ("Practical through-feed door design (front and rear feeding, up to 45mm thickness)", "Practical pass-through doors (front and rear, material up to 1.77 in (45 mm) thick)")
 
 
@@ -816,7 +835,7 @@ elif __name__ == "__main__":
     for name, plan in PAGES.items():
         if plan:
             plan["name"] = name
-        raw = load("%s/%s" % (src, name))
+        raw = power_note(load("%s/%s" % (src, name)))
         data, older = bring_up(raw)
         if plan is None:  # a page that stays as it is
             ready[name] = data

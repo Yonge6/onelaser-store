@@ -135,6 +135,13 @@ export function wrongNote(cart) {
   return null;
 }
 
+/** The lines of a written quote ({ id, qty, note }) with the note each would carry in a cart, by the same rule. Nothing is sent. */
+export function notedLines(items) {
+  const cart = { items: items.map((i) => ({ variant_id: i.id, quantity: i.qty, properties: { [NOTE]: i.note || noteOf(i.id) || "" } })) };
+  for (let n = 0; n < items.length; n += 1) { const w = wrongNote(cart); if (!w) break; w.item.properties[NOTE] = w.note || ""; }
+  return items.map((i, n) => ({ ...i, note: cart.items[n].properties[NOTE] }));
+}
+
 /** Puts the notes of a cart right, one line at a time, each on the cart the store has just answered with. Same items,
     quantities and prices. Resolves to { cart, changed }; a line the store will not change ends it, with nothing lost. */
 export async function settleNotes(cart, ask = (url, o) => window.fetch(url, o)) {

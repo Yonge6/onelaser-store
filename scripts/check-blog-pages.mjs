@@ -34,17 +34,21 @@ if (!/request\.page_type != 'index'[\s\S]*"Organization"[\s\S]*\{%-? else -?%\}[
   const { Liquid } = await import("liquidjs"), e = new Liquid();
   e.registerFilter("asset_url", (x) => x); e.registerFilter("money_without_trailing_zeros", (c) => `$${c / 100}`);
   const tpl = e.parse(read(T + "snippets/os26-article-offers.liquid").replace(/\{% doc %\}[^]*?\{% enddoc %\}/, ""));
-  const all = (available) => ({ "onelaser-xrf-desktop-laser-machine": { available, title: "XRF", price_min: 449900, price_varies: true, url: "/products/xrf" }, "vertigo-vertical-laser-engraver": { available, title: "VertiGo", price_min: 499900, url: "/products/vertigo" } });
+  const all = (available) => ({ // the cheapest XRF is sold out: its price is not the one to show (gpt-review 12-23, blocked)
+    "onelaser-xrf-desktop-laser-machine": { available, title: "XRF", price_min: 439900, price_varies: true, url: "/products/xrf", variants: [{ available: false, price: 439900 }, { available, price: 499900 }, { available, price: 449900 }] },
+    "vertigo-vertical-laser-engraver": { available, title: "VertiGo", price_min: 499900, url: "/products/vertigo", variants: [{ available, price: 499900 }] } });
   const body = (n, size, h = "h2") => "<p>intro</p>" + Array.from({ length: n }, (_, i) => `<${i ? h : "h2"}>Part ${i}</${i ? h : "h2"}><p>${"x".repeat(size)}</p>`).join("");
   const cards = async (handle, tags, html = body(8, 3500), sold = true) => {
     const out = await e.render(tpl, { html, article: { handle, tags }, all_products: all(sold), routes: { root_url: "/" } }), found = [...out.matchAll(/<aside class="os26-offer[^]*?<\/aside>/g)].map((m) => m[0]);
     if (out.replace(/<aside class="os26-offer[^]*?<\/aside>/g, "").replace(/<style>[^]*$/, "").replace(/\s+/g, "") !== html.replace(/\s+/g, "")) fails.push(`os26-article-offers.liquid changes the words of an article (${handle})`);
+    if (handle === "headings-in-boxes" && !/<\/aside>\s*<h2>free/.test(out)) fails.push("os26-article-offers.liquid: a card inside a folded part, a quote, a table or a list; it belongs before a heading of the text itself");
     if (found.some((c) => /<h[1-6]/.test(c))) fails.push("os26-article-offers.liquid: no heading in a card, or it lands in the list of contents");
     return found.map((c) => (c.includes("data-os26-finder") ? "finder" : c.includes("/products/vertigo") ? "vertigo" : /From \$4499/.test(c) ? "xrf" : "?")).join(",");
   };
   for (const [want, ...args] of [["xrf", "laser-cutting-wood", ["How-To"]], ["xrf", "christmas-laser-engraving-ideas", ["Ideas", "Business Ideas"]], ["vertigo", "laser-engrave-stanley-tumbler", ["Tumblers"]], ["vertigo", "how-to-engrave-cups", []],
     ["finder", "aluminum-laser-engraving", ["How-To", "Tumblers"]], ["finder", "laser-marking-on-metal", ["How-To"]], ["finder", "used-laser-engraver", ["Buyer Guide"]], ["finder", "laser-cutting-wood", [], undefined, false],
-    ["", "co2-laser-tube-arcing", ["How-To"]], ["", "fume-extractor", ["Accessories"]], ["", "spring-sale", ["News"]], ["", "short", [], body(2, 9000)], ["", "sale-page", [], `<article>${body(8, 3500)}</article>`],
+    ["", "co2-laser-tube-arcing", ["How-To"]], ["", "fume-extractor", ["Accessories"]], ["", "spring-sale", ["News"]], ["", "short", [], body(2, 9000)], ["xrf", "headings-in-boxes", [], `<p>${"x".repeat(4000)}</p><details><h2>a</h2></details><blockquote><h2>b</h2></blockquote><table><tr><td><h2>c</h2></td></tr></table><div><ul><li><h2>d</h2></li></ul></div><h2>free</h2><p>x</p><h2>end</h2>`],
+    ["xrf,finder", "many-headings", ["How-To"], body(90, 700)], ["", "sale-page", [], `<article>${body(8, 3500)}</article>`],
     ["xrf,finder,xrf", "laser-engraving-projects", ["Laser Projects"], body(40, 3500)], ["xrf", "one-long-chapter", ["Ideas"], body(8, 3500, "h3")]]) {
     const got = await cards(...args);
     if (got !== want) fails.push(`os26-article-offers.liquid: "${args[0]}" [${args[1]}] should show "${want}", shows "${got}"`);

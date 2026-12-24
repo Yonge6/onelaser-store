@@ -3373,4 +3373,6 @@ export default {
   "Email your certificate and skip sales tax": "Zertifikat senden und keine Sales Tax zahlen",
   "Sending…": "Wird gesendet…",
   "Added at checkout": "Wird an der Kasse berechnet",
+  "We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.": "Diesen Artikel können wir gerade nicht online kalkulieren. Schreiben Sie an sales@1laser.com oder rufen Sie (626) 800-4130 an, und wir erstellen Ihnen ein Angebot.",
+  "Email sales": "Vertrieb per E-Mail kontaktieren",
 };

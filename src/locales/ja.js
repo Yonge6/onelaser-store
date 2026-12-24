@@ -3373,4 +3373,6 @@ export default {
   "Email your certificate and skip sales tax": "証明書をメールで送ると売上税がかかりません",
   "Sending…": "送信中…",
   "Added at checkout": "チェックアウト時に加算",
+  "We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.": "こちらは現在オンラインで見積もりできません。sales@1laser.com にメールするか、(626) 800-4130 にお電話ください。お見積もりします。",
+  "Email sales": "営業にメールする",
 };

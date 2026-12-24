@@ -3373,4 +3373,6 @@ export default {
   "Email your certificate and skip sales tax": "发来免税证明，免收销售税",
   "Sending…": "发送中…",
   "Added at checkout": "结账时加收",
+  "We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.": "这一款现在没法在线报价。请发邮件到 sales@1laser.com 或致电 (626) 800-4130，我们来给你报价。",
+  "Email sales": "发邮件给销售",
 };

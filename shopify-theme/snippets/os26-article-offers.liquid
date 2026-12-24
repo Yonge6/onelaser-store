@@ -5,6 +5,9 @@
     chapter that runs on for more than 6,000 is parted at one of its own headings (h3). None before the last heading, none when the article is a sale page of its own (it starts with <article).
   - Which card: drinkware → VertiGo; metal, plastic, large formats and buying questions → the finder (the
     XRF is no metal laser); everything else → the XRF. Of several cards the second is the finder's.
+  - The price is that of the cheapest option that can be bought. An h2 inside a box, a list, a quote or a table is no place.
+  - Articles with 85 and more headings come out whole (looked at in the draft, 12-23): the store's limit of 50 is for lists it
+    pages, not for the pieces of a split text.
   - None in articles for people who already own a machine (repairs, accessories) and in news.
   - Name, price and link come from the product. Not to be bought now: the finder's card.
   Checked by scripts/check-blog-pages.mjs. Rendered by theme-patches/main-article.liquid.
@@ -71,19 +74,32 @@
     assign kind = 'finder'
   endif
   assign passed = parts.first.size
+  assign boxes = 'div|section|article|details|blockquote|table|ul|ol|aside|figure|script|template' | split: '|'
+  assign deep = 0
   assign wait = 3000
   assign shown = 0
 -%}
 {{- parts.first -}}
+{%- assign last = parts.first -%}
 {%- for part in parts offset: 1 -%}
   {%- liquid
+    if kind != '' and shown < 3
+      for x in boxes
+        assign open = '<' | append: x
+        assign close = '</' | append: x
+        assign opened = last | split: open | size
+        assign closed = last | split: close | size
+        assign deep = deep | plus: opened | minus: closed
+      endfor
+      assign last = part
+    endif
     assign from = wait
     assign level = part | slice: 0, 3
     if level == '<h3'
       assign from = wait | plus: 6000
     endif
   -%}
-  {%- if kind != '' and shown < 3 and passed >= from and forloop.last == false -%}
+  {%- if kind != '' and shown < 3 and passed >= from and deep <= 0 and forloop.last == false -%}
     {%- liquid
       assign shown = shown | plus: 1
       assign wait = passed | plus: 40000
@@ -101,12 +117,13 @@
     {%- else -%}
       {%- assign p = xrf -%}{%- assign pic = 'os26-list-xrf.webp' -%}
       {%- if now == 'vertigo' -%}{%- assign p = vertigo -%}{%- assign pic = 'os26-list-vertigo.webp' -%}{%- endif -%}
+      {%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}
       <aside class="os26-offer" aria-label="OneLaser">
         <img src="{{ pic | asset_url }}" alt="{{ p.title | escape }}" width="1200" height="800" loading="lazy">
         <div class="os26-offer-words"><p class="os26-offer-kicker">{% if now == 'vertigo' %}Built for tumblers{% else %}A desktop laser for your projects{% endif %}</p>
         <p class="os26-offer-title">{% if now == 'vertigo' %}VertiGo™{% else %}OneLaser XRF{% endif %}</p>
         <p>{% if now == 'vertigo' %}World’s First Rotary Laser for Drinkware.{% else %}The King of RF Desktop Lasers. Engrave and cut wood, acrylic, leather and more, right from your desktop.{% endif %}</p>
-        <p class="os26-offer-act"><b>{% if p.price_varies %}From {% endif %}{{ p.price_min | money_without_trailing_zeros }}</b><small>Free shipping in the lower 48 states</small><a href="{{ p.url }}">See the {% if now == 'vertigo' %}VertiGo{% else %}XRF{% endif %}</a></p></div>
+        <p class="os26-offer-act"><b>{% if p.price_varies %}From {% endif %}{{ v.price | default: p.price | money_without_trailing_zeros }}</b><small>Free shipping in the lower 48 states</small><a href="{{ p.url }}">See the {% if now == 'vertigo' %}VertiGo{% else %}XRF{% endif %}</a></p></div>
       </aside>
     {%- endif -%}
   {%- endif -%}

@@ -763,10 +763,14 @@
     const row = e.target.closest?.('[data-os26-quote="product"]');
     if (!row || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    const id = variantId(), qty = quantity(), title = (product?.variants || []).find((v) => String(v.id) === String(id))?.title || box.querySelector("variant-selects input:checked")?.value || "";
-    const items = [{ handle: handleNow, id, qty }];
-    if (glassTube(title) && PARTS_OF.chiller) items.push({ handle: PARTS_OF.chiller, qty });
-    window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "quote", from: "product", items } }));
+    // the option ticked now, as in count(): the form's own id follows a moment after the click
+    productOnce().then(() => {
+      const v = pickVariant(product?.variants, [...box.querySelectorAll("variant-selects input:checked")].map((i) => i.value), variantId());
+      if (!v) return (location.href = row.href); // the store did not give the product, or has no such option: ask the team
+      const qty = quantity(), items = [{ handle: handleNow, id: v.id, qty }];
+      if (glassTube(v.title) && PARTS_OF.chiller) items.push({ handle: PARTS_OF.chiller, qty });
+      window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "quote", from: "product", items } }));
+    });
   });
   function needsPanel(panel, c, { chillerInfo, filter, rotary, lightburn }, items, ticked, message) {
     const heldIn = (list) => heldFrom(list, chillerInfo?.id, c.id);

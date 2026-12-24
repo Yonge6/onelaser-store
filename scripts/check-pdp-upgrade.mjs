@@ -55,6 +55,11 @@ try {
   draft("the picture changed", H7, (d) => { older(d); d.sections[SPARE].settings = { ...d.sections[SPARE].settings, title: "New" }; }, /the team changed one_grid_video_images_prA8hE/, true);
   draft("a new section of the team's in its place", H7, (d) => { older(d); without(d, SPARE); d.sections.new_1 = { type: "custom-html", settings: {} }; d.order.push("new_1"); }, /none of SPARE is left/, true);
   // the XRF Gen2 page from before its bar of machines and its delivery card, and what the team may have set there (gpt-review 12-22, blocked)
+  // both XRF pages from before the power note went from the buy box to the specs (gpt-review 12-23, blocked)
+  const specLine = (d) => Object.values(d.sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).find((b) => b.settings.label === "RF metal tube").settings;
+  const noted = (own) => (d) => { const m = d.sections.main; m.blocks.os26_rf_note = { type: "custom_liquid", settings: { custom_liquid: "{% render 'os26-rf-note' %}" } }; m.block_order.splice(3, 0, "os26_rf_note"); specLine(d).value_note = own; };
+  for (const f of ["product.xrf-model.json", "product.demo-host-detail.json"]) draft(`${f} with the power note in the buy box`, f, noted(""));
+  draft("a note of the team's in the power line", "product.xrf-model.json", noted("Ours."), /already has a note of the team's/);
   const G2 = "product.demo-host-detail.json", BAR = "product_list_nav_os26", POSTER = "one_grid_video_images_rypbe6";
   const unbar = (d) => { without(d, BAR); d.sections[POSTER] = JSON.parse(readFileSync("theme-patches/before/xrf-gen2-poster.section.json", "utf8")); d.order.push(POSTER); };
   const KINDS = ["shipping_cost", "delivery_estimate"], main = () => parse(readFileSync(join(tmp, `out${n}`, G2), "utf8")).sections.main;

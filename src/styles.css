@@ -5463,7 +5463,13 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .qt .qx-lines em { display: block; font-style: normal; font-size: 12px; line-height: 16px; color: var(--muted); }
 .qt .qx-lines b { white-space: nowrap; }
 .qt .qx-sums { padding-top: 10px; border-top: 1px solid var(--line); }
-.qt .qx-sums dt { white-space: nowrap; }
+.qt .qx-sums div:not(.tot) dt { flex: none; }
+.qt .qx-sums dt small { margin-left: 4px; font-size: 12px; line-height: 16px; }
+.qt .qx-sums .tot dd { flex: none; white-space: nowrap; }
+.qt .qx-lines li > span > span { display: block; }
+.qt .qx-lines li > span > small { margin: 0; }
+/* above the form the long product names keep two lines; the quote itself has them whole */
+.qt .qx-quote:not(:has(.qx-quote-head)) .qt-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .qt .qx-sums div:not(.tot) dd { font-size: 14px; line-height: 20px; }
 .qt .qt-free { color: #1a7f45; font-weight: 600; }
 .qt .qx-btn { width: 100%; }
