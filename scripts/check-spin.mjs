@@ -79,5 +79,7 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   }
   if (!/max-width: 1199px\) \{\n[^}]*os26-spin-row \{ flex-wrap: wrap; \}/.test(css)) bad.push("spin.css: on tablets the small pictures need a line of their own, or only one shows beside the two capsules");
 }
+// a machine in two versions: the count, the arrows and the full-screen pictures go through the shown version's only
+{ const pdp = readFileSync("src/shopify/pdp.js", "utf8"); if (!/const on = \(\) => thumbs\.filter\(\(b\) => shown\(b\.parentElement\)\)/.test(pdp) || /thumbs\[\(at|pad\(thumbs\.length\)/.test(pdp) || !/const list = shots\.filter\(shown\), i = list\.indexOf\(li\)/.test(pdp) || !/attributeFilter: \["data-os26-version"\]/.test(pdp)) bad.push("pdp.js: the gallery's count, arrows and full-screen pictures must leave out the hidden version's (shown)"); }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with a lid or door opening, 5 languages`);

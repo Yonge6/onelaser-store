@@ -164,7 +164,7 @@ if (!/v\.inventory_quantity < 20 and/.test(data)) fails.push("os26-product-data.
     ["another app's plan only", [plan(100, "Every month")], null],
   ]) {
     const v = { id: 11, title: "Pro", price: 1, available: true, inventory_management: "shopify", inventory_policy: "continue", inventory_quantity: 0, selling_plan_allocations: plans };
-    const p = { handle: "m", title: "M", available: true, type: "Laser", variants: [v] };
+    const p = { id: 1, handle: "m", title: "M", available: true, type: "Laser", variants: [v] };
     const row = new Function(`return ({${await engine.renderFile("data", { p, kind: "machine" })}})`)().m.v[0]; // the data of the menu, the listings and the cart
     is(`${name} → the site's data`, row[5] ?? null, want && want[1]);
     for (const [where, given] of [["the product page", { guard_product: p }], ["the campaign page", { collections: { all: { products: [p] } } }]]) {

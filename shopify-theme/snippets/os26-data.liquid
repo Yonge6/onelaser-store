@@ -120,11 +120,11 @@ window.__OS26__ = {
     {%- assign os26_extra = 'lightburn-software-pro-license-key,engineer-1-on-1-training-support' | split: ',' -%}
     {%- for os26_handle in os26_extra -%}
       {%- assign os26_p = all_products[os26_handle] -%}
-      {%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'accessory' -%}{%- endif -%}
+      {%- if os26_p.id != blank -%}{%- render 'os26-product-data', p: os26_p, kind: 'accessory' -%}{%- endif -%}
     {%- endfor -%}
     {%- comment -%} XRF Gen2 is in no collection yet (unlisted), but has a card on the home page (homeTabs in src/data/site.js) {%- endcomment -%}
-    {%- if os26_page == 'home' -%}{%- assign os26_p = all_products['xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'] -%}{%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'machine' -%}{%- endif -%}{%- endif -%}
-    {%- if os26_page == 'home' -%}{%- assign os26_p = all_products['cobra-galvo-fiber-laser-marking-machine'] -%}{%- if os26_p.id -%}{%- render 'os26-product-data', p: os26_p, kind: 'machine' -%}{%- endif -%}{%- endif -%}
+    {%- if os26_page == 'home' -%}{%- assign os26_p = all_products['xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'] -%}{%- if os26_p.id != blank -%}{%- render 'os26-product-data', p: os26_p, kind: 'machine' -%}{%- endif -%}{%- endif -%}
+    {%- if os26_page == 'home' -%}{%- assign os26_p = all_products['cobra-galvo-fiber-laser-marking-machine'] -%}{%- if os26_p.id != blank -%}{%- render 'os26-product-data', p: os26_p, kind: 'machine' -%}{%- endif -%}{%- endif -%}
     {%- comment -%} a machine's own page always knows its machine (Compare models), even one no collection above lists yet {%- endcomment -%}
     {%- if request.page_type == 'product' and product.type == 'Laser' -%}{%- render 'os26-product-data', p: product, kind: 'machine' -%}{%- endif -%}
   }

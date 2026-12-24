@@ -1267,17 +1267,19 @@
 
   /* ---------- the big picture: arrows and a count, as in the design draft (desktop; phones swipe) ---------- */
   const gallery = $("media-gallery");
+  const shown = (li) => getComputedStyle(li).display !== "none";
   const thumbs = gallery ? [...gallery.querySelectorAll(".thumbnail-list__item button.thumbnail")] : [];
   const viewer = gallery && $("slider-component[id^='GalleryViewer']", gallery);
   if (viewer && thumbs.length > 1) {
     const rail = thumbs[0].closest("ul");
-    const at = () => Math.max(0, thumbs.findIndex((b) => b.hasAttribute("aria-current")));
+    const on = () => thumbs.filter((b) => shown(b.parentElement)); // a machine in two versions hides the other one's pictures (spin.js)
+    const at = () => Math.max(0, on().findIndex((b) => b.hasAttribute("aria-current")));
     const pad = (n) => String(n).padStart(2, "0");
     const count = document.createElement("span");
     count.className = "os26-media-count";
-    const paint = () => { count.textContent = `${pad(at() + 1)} / ${pad(thumbs.length)}`; };
+    const paint = () => { count.textContent = `${pad(at() + 1)} / ${pad(on().length)}`; };
     const step = (d) => {
-      const b = thumbs[(at() + d + thumbs.length) % thumbs.length];
+      const list = on(), b = list[(at() + d + list.length) % list.length];
       b.click();
       rail?.scrollTo({ left: b.parentElement.offsetLeft - rail.offsetLeft - 80, behavior: "smooth" });
     };
@@ -1295,6 +1297,7 @@
       arrow(-1, "Previous picture", "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"),
       arrow(1, "Next picture", "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"));
     new MutationObserver(paint).observe(rail || gallery, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    new MutationObserver(paint).observe(gallery, { attributes: true, attributeFilter: ["data-os26-version"] });
     paint();
   }
 
@@ -1359,7 +1362,7 @@
       if (Math.abs(dx) > 50 && !stage.classList.contains("os26-lb-zoomed")) { moved = true; x0 = null; step(dx < 0 ? 1 : -1); }
     }, { passive: true });
     stage.addEventListener("touchend", () => setTimeout(() => (moved = false), 50));
-    const openAt = (i, list = shots) => {
+    const openAt = (i, list) => {
       if (box.open) return;
       set = list;
       box.classList.toggle("os26-lb-one", set.length < 2);
@@ -1383,11 +1386,11 @@
     gallery.addEventListener("click", (e) => {
       const li = e.target.closest(".product__media-list .product__media-item");
       if (!li || e.target.closest("button, a, video, deferred-media, .os26-media-arrow") || Math.abs(e.clientX - downX) > 8) return;
-      const i = shots.indexOf(li);
+      const list = shots.filter(shown), i = list.indexOf(li);
       if (i < 0) return;
       e.preventDefault();
       e.stopPropagation();
-      openAt(i);
+      openAt(i, list);
     }, true);
     for (const li of shots) {
       li.classList.add("os26-zoom-in");

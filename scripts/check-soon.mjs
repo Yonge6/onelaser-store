@@ -41,6 +41,11 @@ try {
   [globalThis.window, globalThis.document] = was;
   for (const f of ["src/shopify/entry.jsx", "src/shopify/pagetext.js", "src/lib.js", "src/components/Assistant.jsx"]) if (/pathname\.(?:match|endsWith)\([^\n]*products/.test(read(f)) || !/productHandle\(\)/.test(read(f))) fails.push(`${f}: ask productHandle() (src/shopify/handle.js) which product the page is about`);
 }
+/* A product that cannot be found (a draft) is an empty one in Liquid: it must leave nothing behind, or the page's whole script stops (12-24). */
+{
+  const got = await new Liquid().parseAndRender(read("shopify-theme/snippets/os26-product-data.liquid").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render [^%]*-%\}/g, ""), { p: { id: "", handle: "", title: "", type: "", variants: [] }, kind: "machine" });
+  if (got.trim()) fails.push(`snippets/os26-product-data.liquid writes a line for a product that is not there: ${got.trim()}; keep "or p.id == blank" in its unless`);
+}
 /* A machine without a price is in no list, card or answer, and its choices show no "$0"; any other product keeps its price, 0 too (gpt-review 12-24, blocked). */
 if (!/const unpriced = \(p\) => p\.kind === "machine" && !\(p\.price > 0\);/.test(read("src/lib.js")) || !/\.filter\(\(p\) => !unpriced\(p\) && /.test(read("src/lib.js"))) fails.push('src/lib.js: a machine whose price is 0 must stay out of the catalog, every card would say "$0"');
 {
