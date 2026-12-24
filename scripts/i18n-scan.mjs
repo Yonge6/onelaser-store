@@ -17,7 +17,7 @@ const CODE_CALLS = new Set(["querySelector", "querySelectorAll", "addEventListen
 const SITE_TEXT = new Set(["promo", "homeFaq", "homeStandard", "heroSlides", "homeTabs", "shortSlogans", "faq"]);
 const looksLikeCode = (s) =>
   /^\s/.test(s) || // className fragments like " open"
-  /^[Mm][\d.\s-]/.test(s) || // SVG paths
+  (/^[Mm][\d.\s-]/.test(s) && !/[A-Za-z]{3}/.test(s)) || // SVG paths, not "M60: a 60W MOPA laser"
   (!/\s/.test(s) && (/^[\w-]{11}$/.test(s) && /\d/.test(s) || /^[a-z]+[A-Z]\w*$/.test(s) || /^[a-z]{2}-[A-Z]{2}$/.test(s) || /^[A-Z]{2,4}$/.test(s))) || // video ids, camelCase, locale tags, codes
   /^[.(]/.test(s) || /\d(px|ms|s)\b/.test(s) || /^(BEGIN|END|VERSION|PRODID|SUMMARY|DESCRIPTION):/.test(s) || s === "currentColor";
 const looksLikeText = (s) => !looksLikeCode(s) && /[A-Za-z]{2}/.test(s) && !/^(https?:|mailto:|tel:|\/|#|\.\.?\/|data:)/.test(s) && !/^[a-z0-9_.:\/-]+$/.test(s) && !/[{}<>=`]|\$\{/.test(s) && !(/;/.test(s) && !/\w \w/.test(s)) && !/^[\w-]+\.(jpe?g|png|webp|svg|gif|mp4|js|jsx|css)(\?.*)?$/i.test(s) && !/^[A-Z][a-z]+\/[A-Z]/.test(s);
