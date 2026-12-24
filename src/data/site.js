@@ -94,7 +94,7 @@ export const nav = [
     tiles: [
       { title: "Acrylic Sheets", to: "/collections/acrylic", desc: "Frosted, translucent, glitter and mirror", image: "material-acrylic.webp", from: "acrylic" },
       { title: "Leatherette", to: "/collections/leatherette", desc: "Heat-activated sheets for patches and gifts", image: "material-leather.webp", from: "leatherette" },
-      { title: "Material settings", to: "/wiki/materials", desc: "Speed and power guides for each material", image: "home-project-walnut-mountain-wall.webp" },
+      { title: "Material settings", to: "/wiki/materials", desc: "Speed and power guides for each material", image: "material-settings.webp" },
     ],
     more: [["All materials", "/collections/materials"], ["Accessories", "/collections/accessories"]],
     action: ["Shop all materials", "/collections/materials"],
