@@ -220,7 +220,7 @@
           "settings": {
             "size": "core",
             "claim": "Color on metal",
-            "title": "Mark steel in color, no ink.",
+            "title": "Color on steel with the M60.",
             "text": "The M60 brings out gold, blue, violet and more on bare metal.",
             "lead": "The color comes from the metal itself, so there is no ink or coating to buy.",
             "facts": "60W MOPA laser (M60)|No ink, no coating|On certain metals",
@@ -234,10 +234,10 @@
           "settings": {
             "size": "core",
             "claim": "360° tower",
-            "title": "Mark the top, sides and all around.",
+            "title": "Mark the top and the sides.",
             "text": "Turn the laser to the work instead of turning the work over.",
-            "lead": "The tower turns 360° and marks upright faces too, so odd shapes need fewer setups.",
-            "facts": "360° rotation|Marks upright faces|Fewer setups per piece",
+            "lead": "The tower turns 360° and marks vertical surfaces too, so odd shapes need fewer setups.",
+            "facts": "360° rotation|Marks vertical surfaces|Fewer setups per piece",
             "image_asset": "os26-galvo-sides.webp",
             "sections": "",
             "items": "os26-galvo-sides.webp | More than one side, one setup | Mark the top, then swing the tower to the side. The piece stays where it is."
@@ -277,9 +277,9 @@
             "size": "core",
             "claim": "F30 or M60",
             "title": "Pick the laser your work needs.",
-            "text": "F30 for clean marks in one tone. M60 when you want color.",
-            "lead": "Same tower, same field, same controls. The laser is what changes.",
-            "facts": "F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in field",
+            "text": "F30 for clean marks in one tone. M60 for more power and color.",
+            "lead": "Same tower, same marking area, same controls. The laser is what changes.",
+            "facts": "F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in marking area",
             "image_asset": "os26-galvo-pair.webp",
             "sections": "product_comparison_table_galvo",
             "items": "os26-galvo-pair.webp | One drawing, two lasers | The F30 marks in shades of gray. The M60 can do that and add color on the right metal."
@@ -294,7 +294,7 @@
         "card_5"
       ],
       "settings": {
-        "heading": "Why shops pick Cobra Galvo.",
+        "heading": "What Cobra Galvo does for your shop.",
         "text": "Five things that matter when you mark metal for a living.",
         "popup_only": ""
       }
@@ -338,7 +338,7 @@
             "facts": "Rotary port included|Rotary sold separately|For round pieces",
             "image_asset": "os26-galvo-round.webp",
             "sections": "",
-            "items": "os26-galvo-round.webp | A mark that goes all the way round | The rotary turns the piece while the laser marks. Ask us which model fits before you order one."
+            "items": "os26-galvo-round.webp | A mark that goes all the way around | The rotary turns the piece while the laser marks. Ask us which model fits before you order one."
           }
         },
         "card_9": {
@@ -390,20 +390,20 @@
             "facts": "Class 4 laser|Stop button on the machine|Optional protective cover",
             "image_asset": "os26-galvo-safety.webp",
             "sections": "",
-            "items": "os26-galvo-safety.webp | Goggles made for this laser | Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it.\nicon:box | Add the cover for bench work | The optional cover helps keep hands and stray light away from the beam.\nicon:air | Clear the fumes | Marking metal makes fine dust and fumes. Use an exhaust fan (optional) or a filter."
+            "items": "os26-galvo-safety.webp | Goggles made for this laser | Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it.\nicon:box | Add the cover for bench work | The optional cover keeps hands out and helps block stray light.\nicon:air | Clear the fumes | Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter."
           }
         },
         "card_13": {
           "type": "card",
           "settings": {
-            "title": "Slim body, 6.9 in field",
+            "title": "Slim body, 6.9 in marking area",
             "group": "Size and setup",
             "text": "An all-in-one body that leaves room on the bench. No water chiller.",
             "lead": "Laser, controls and tower are one unit, cooled by air.",
             "facts": "6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller",
             "image_asset": "os26-galvo-field.webp",
             "sections": "",
-            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) in one go. Move the piece or the laser for the next area.\nicon:no-water | No water to look after | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nicon:plug | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
+            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area.\nicon:no-water | No water to maintain | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nicon:plug | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
           }
         }
       },
@@ -539,7 +539,7 @@
           "type": "row",
           "settings": {
             "label": "Tower",
-            "value": "360° rotation, marks upright faces",
+            "value": "360° rotation, marks vertical surfaces",
             "value_note": ""
           }
         },
@@ -616,7 +616,7 @@
         "row_3_7": {
           "type": "row",
           "settings": {
-            "label": "After a power cut",
+            "label": "After a power outage",
             "value": "Start the job again",
             "value_note": ""
           }
@@ -833,7 +833,7 @@
           "type": "faq_item",
           "settings": {
             "question": "F30 or M60: which one do I need?",
-            "answer": "<p><strong>F30</strong>: a 30W fiber laser for logos, serial numbers and drawings in one tone.</p><p><strong>M60</strong>: a 60W MOPA laser. It does the same work, gives you finer control of each mark and adds color on certain metals.</p>"
+            "answer": "<p><strong>F30</strong>: a 30W fiber laser for logos, serial numbers and drawings in one tone.</p><p><strong>M60</strong>: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.</p>"
           }
         },
         "faq_item_2": {
@@ -847,7 +847,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Can it mark wood, leather or clear acrylic?",
-            "answer": "<p>That is work for a CO₂ laser. See <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\">all OneLaser machines</a>.</p>"
+            "answer": "<p>No. Those materials are a job for a CO₂ laser. See <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\">all OneLaser machines</a>.</p>"
           }
         },
         "faq_item_4": {
@@ -882,21 +882,21 @@
           "type": "faq_item",
           "settings": {
             "question": "Does it need a water chiller?",
-            "answer": "<p>No. Both lasers are cooled by air.</p>"
+            "answer": "<p>No. Both models are air-cooled.</p>"
           }
         },
         "faq_item_9": {
           "type": "faq_item",
           "settings": {
             "question": "What do I need to work safely?",
-            "answer": "<p>It is a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes have to be taken away. A protective cover and an exhaust fan are optional.</p>"
+            "answer": "<p>It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.</p>"
           }
         },
         "faq_item_10": {
           "type": "faq_item",
           "settings": {
             "question": "When can I order one?",
-            "answer": "<p>It isn't on sale yet. <a href=\"https://www.1laser.com/pages/sales-consultation\">Book a free call</a> and we'll tell you what we know and look at your samples.</p>"
+            "answer": "<p>It isn't on sale yet. <a href=\"https://www.1laser.com/pages/sales-consultation\">Book a free call</a> and we'll share the latest and talk through your work.</p>"
           }
         }
       },

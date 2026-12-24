@@ -50,7 +50,9 @@ const stand = (p) => ({
   variants: p.variants.map((v, i) => ({ id: i + 1, title: v.title, available: i > 0 || p.variants.length < 2, price: 100 })), // the first version of each is sold out
 });
 const shop = Object.fromEntries(products.filter((p) => p.kind !== "machine").map((p) => [p.handle, stand(p)]));
-const machines = [...products.filter((p) => p.kind === "machine").map((p) => p.handle), ...COMING_SOON].filter((h) => !h.includes("onelaser-xt"));
+const machines = products.filter((p) => p.kind === "machine").map((p) => p.handle).filter((h) => !h.includes("onelaser-xt"));
+// a machine not for sale yet is checked once the page offers something beside it; one that is sold must offer something
+for (const h of COMING_SOON) if (!machines.includes(h) && /<script/.test(await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }))) machines.push(h);
 for (const h of machines) {
   const html = await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop });
   let picks = [];

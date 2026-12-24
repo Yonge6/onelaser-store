@@ -337,7 +337,7 @@
           <div class="normal-name customs-normal-name {% if option.position == 2 %}customs-normal-name__grid{% endif %}">
             <span class="customs-normal-name__text">{{ value }}</span>
             {%- comment -%} one choice only: what each costs stands on it (12-23); with two choices the price blocks below do it {%- endcomment -%}
-            {%- if product.options.size == 1 and product.variants.size > 1 and value.variant -%}
+            {%- if product.options.size == 1 and product.variants.size > 1 and value.variant.price > 0 and value.variant -%}
               <span class="os26-opt-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
             {%- endif -%}
 

@@ -72,16 +72,16 @@ def cobra(n):
 GALVO = [  # from the team's workbook of the Cobra Galvo (12-24); what it does not say (outlet, box, warranty) is not answered here
     ("F30 or M60: which one do I need?", p(
         "<strong>F30</strong>: a 30W fiber laser for logos, serial numbers and drawings in one tone.",
-        "<strong>M60</strong>: a 60W MOPA laser. It does the same work, gives you finer control of each mark and adds color on certain metals.")),
+        "<strong>M60</strong>: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.")),
     ("What materials can it mark?", p("Metal first of all: steel, brass, aluminum and more. It also marks ceramic. Results change with the alloy and the finish, so test a scrap first.")),
-    ("Can it mark wood, leather or clear acrylic?", p("That is work for a CO₂ laser. See %s." % A("/collections/laser-engraving-cutting-marking-machines", "all OneLaser machines"))),
+    ("Can it mark wood, leather or clear acrylic?", p("No. Those materials are a job for a CO₂ laser. See %s." % A("/collections/laser-engraving-cutting-marking-machines", "all OneLaser machines"))),
     ("Which metals take color?", p("Color marking needs the M60 and a suitable metal, such as stainless steel. The colors depend on the alloy and the settings, so run a sample before you promise one to a customer.")),
     ("How large can one mark be?", p("Up to 6.9 × 6.9 in (175 × 175 mm). For a larger piece, move it or the laser and mark the next area.")),
     ("Can I mark tumblers and rings?", p("Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.")),
     ("What software does it use?", p("LightBurn or BSL, on Windows or macOS.")),
-    ("Does it need a water chiller?", p("No. Both lasers are cooled by air.")),
-    ("What do I need to work safely?", p("It is a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes have to be taken away. A protective cover and an exhaust fan are optional.")),
-    ("When can I order one?", p("It isn't on sale yet. %s and we'll tell you what we know and look at your samples." % A("/pages/sales-consultation", "Book a free call"))),
+    ("Does it need a water chiller?", p("No. Both models are air-cooled.")),
+    ("What do I need to work safely?", p("It's a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes need to be vented or filtered. A protective cover and an exhaust fan are sold separately.")),
+    ("When can I order one?", p("It isn't on sale yet. %s and we'll share the latest and talk through your work." % A("/pages/sales-consultation", "Book a free call"))),
 ]
 
 
