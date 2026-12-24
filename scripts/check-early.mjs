@@ -14,7 +14,7 @@ const page = (on = false) => {
 const link = (handle) => { const a = { href: `/products/${handle}`, isConnected: true, busy: "", getAttribute: () => handle, setAttribute: (k, v) => { a.busy = `${k}=${v}`; }, querySelector: () => null }; a.closest = (q) => (q.startsWith("a[") ? a : null); return a; };
 /* a button (or a tick) in a part of the page that is only drawn, or taken over by the page script already (live) */
 const inside = (live, all) => { const root = { id: "os26-page", querySelectorAll: (q) => (q === "button" ? all : all.filter((x) => x.name)) }; all.forEach((x) => { x.closest = (q) => (q === "button" ? (x.name ? null : x) : q.startsWith("#os26-") ? (live ? null : root) : null); }); return root; };
-const button = (look, attrs = []) => ({ type: "button", className: look, style: {}, busy: false, hasAttribute: (k) => attrs.includes(k), setAttribute() { this.busy = true; }, removeAttribute() { this.busy = false; } });
+const button = (look, attrs = []) => ({ type: "button", className: look, style: {}, busy: false, hasAttribute: (k) => attrs.includes(k), getAttribute: (k) => null, setAttribute() { this.busy = true; }, removeAttribute() { this.busy = false; } });
 const tap = (a, more = {}) => { const e = { target: a, button: 0, stopped: false, preventDefault: () => { e.stopped = true; }, ...more }; return e; };
 {
   const p = page(), a = link("x"), e = tap(a); p.d.click(e);
@@ -42,6 +42,18 @@ const tap = (a, more = {}) => { const e = { target: a, button: 0, stopped: false
 {
   const p = page(); p.w["onelaser:finder-open"]({ type: "onelaser:finder-open" }); need(p.win.__os26Ask?.kind === "finder", "early.js: a popup asked for early must be kept for the page script.");
   const q = page(true); q.w["onelaser:popup"]({ type: "onelaser:popup", detail: { kind: "book" } }); need(!q.win.__os26Ask, "early.js: once the page script works, it opens popups itself.");
+}
+{ // the laser settings: the live page has other buttons than the drawn one (a bar of its own, the machine picked last time), so a button counts by its name (gpt-review 12-23, blocked: Rubber brought Cherry Wood's numbers)
+  const p = page(), b = button(""); b.getAttribute = (k) => (k === "data-os26-tap" ? "material rubber" : null); inside(false, [button(""), b]); p.d.click({ target: b });
+  need(p.win.__os26Tap?.name === "material rubber", "early.js: a button with a name (data-os26-tap) is noted by it.");
+  const code2 = entry.slice(entry.indexOf("function replay(el)")), body = code2.slice(0, code2.indexOf("\n}\n") + 2), pressed = [];
+  const live = ["", "", "material cherry-wood", "material rubber"].map((name) => ({ className: "", dataset: { os26Tap: name }, click: () => pressed.push(name || "bar") }));
+  const run = (tap, all) => { pressed.length = 0; new Function("window", `${body}; return replay;`)({ __os26Tap: { root: "x", at: Date.now(), ...tap } })({ id: "x", querySelectorAll: (q) => (q === "button" ? all : all.filter((y) => y.dataset.os26Tap)) }); return pressed.join(); };
+  need(run({ name: "material rubber", look: "", n: 1 }, live) === "material rubber", "entry.jsx, replay: a named button is found by its name, wherever it stands.");
+  need(run({ name: "material gone", look: "", n: 1 }, live) === "", "entry.jsx, replay: a named button that is not there any more presses nothing else.");
+  need(run({ name: null, look: "", n: 1 }, live) === "bar", "entry.jsx, replay: a button without a name is found by class and place.");
+  const picks = readFileSync("src/pages/Settings.jsx", "utf8").match(/<button [^\n]*?aria-pressed/g) || [];
+  need(picks.length === 5 && picks.every((x) => /data-os26-tap=|className="lset-bar-b"/.test(x)), "Settings.jsx: every machine, laser and material button needs a data-os26-tap (those of the slim bar, which is never drawn ahead, the class lset-bar-b).");
 }
 need(/<script>[^\n]*__os26Want/.test(readFileSync("shopify-theme/snippets/os26-script.liquid", "utf8")), "snippets/os26-script.liquid must hold early.js in the page itself.");
 need(/earlyAdd\(\);/.test(entry) && /data-os26-adds=\{product\.handle\}/.test(readFileSync("src/components/ui.jsx", "utf8")), "entry.jsx must do the add that was tapped early (earlyAdd, data-os26-adds on AddButton).");

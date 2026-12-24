@@ -92,8 +92,8 @@ function MachineBar({ show, machine, laser, onMachine, onLaser }) {
     <div className={`lset-bar${show ? " show" : ""}`} aria-hidden={!show} inert={!show}>
       <div>
         <div className="container lset-bar-row" ref={row}>
-          <div role="group" aria-label={t("1. Pick your machine")}>{MACHINES.map((m) => <button key={m.id} type="button" aria-pressed={m === machine} onClick={() => onMachine(m.id)}>{m.name}</button>)}</div>
-          {lasers.length > 0 && <div className="lset-bar-lasers" role="group" aria-label={which}>{lasers.map((l, i) => <button key={l[0]} type="button" aria-pressed={i === laser} onClick={() => onLaser(i)}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>}
+          <div role="group" aria-label={t("1. Pick your machine")}>{MACHINES.map((m) => <button key={m.id} type="button" className="lset-bar-b" aria-pressed={m === machine} onClick={() => onMachine(m.id)}>{m.name}</button>)}</div>
+          {lasers.length > 0 && <div className="lset-bar-lasers" role="group" aria-label={which}>{lasers.map((l, i) => <button key={l[0]} type="button" className="lset-bar-b" aria-pressed={i === laser} onClick={() => onLaser(i)}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>}
         </div>
         <div className="container lset-bar-lists">
           <label><select aria-label={t("1. Pick your machine")} value={machine.id} onChange={(e) => onMachine(e.target.value)}>{MACHINES.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select><Icon name="chevron" size={16} /></label>
@@ -158,7 +158,7 @@ export default function Settings() {
     window.addEventListener("scroll", soon, { passive: true });
     window.addEventListener("resize", soon);
     return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon); };
-  }, []);
+  }, [at.machine]); // another machine has more or fewer lasers to pick from: the block is another height
   useEffect(() => {
     const was = fromSaved(saved());
     if (was) setAt((now) => ({ ...now, ...was }));
@@ -173,7 +173,7 @@ export default function Settings() {
   const named = tab && nameAt(tab, at.material); // the button that is pressed
   const material = named && !blank(tab, named) ? named : null; // the table that shows
   // picked in the bar, and there are no numbers for it: the page gets short, so show the message that says so
-  useEffect(() => { if (stuck && !tab) first.current?.scrollIntoView({ block: "start" }); }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (stuck && !tab) first.current?.scrollIntoView({ block: "start" }); }, [machine.id, laser[0]]); // eslint-disable-line react-hooks/exhaustive-deps
   const names = tab ? [...new Set(tab.materials.map((m) => m.name))] : [];
   const buys = material ? jobShop(products, { machineId: machine.id, laserId: laser[0], material, rows: tab.materials.find((m) => m.name === material).rows }) : [];
   const { found, best } = findMaterials(names, query);
@@ -200,7 +200,7 @@ export default function Settings() {
           </div>
           <div className="lset-machines">
             {MACHINES.map((m) => (
-              <button key={m.id} type="button" aria-pressed={m.id === machine.id} onClick={() => toMachine(m.id)}>
+              <button key={m.id} type="button" data-os26-tap={`machine ${m.id}`} aria-pressed={m.id === machine.id} onClick={() => toMachine(m.id)}>
                 <img src={asset(`settings/${m.id}.webp`)} alt="" width="224" height="128" />
                 <b>{m.name}</b>
               </button>
@@ -208,7 +208,7 @@ export default function Settings() {
           </div>
           {machine.lasers.length > 1 && <div className="lset-lasers" role="group" aria-labelledby="lset-laser">
             <p id="lset-laser">{tf("Which laser on your {machine}?", { machine: machine.name })}</p>
-            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" aria-pressed={i === at.laser} onClick={() => toLaser(i)}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>
+            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" data-os26-tap={`laser ${l[0]}`} aria-pressed={i === at.laser} onClick={() => toLaser(i)}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>
           </div>}
         </section>
 
@@ -228,7 +228,7 @@ export default function Settings() {
             {GROUPS.map(([g, title]) => [g, title, found.filter((n) => GROUP_OF[n] === g)]).filter(([, , list]) => list.length).map(([g, title, list]) => (
               <div key={g} className="lset-group" role="group" aria-label={title()}>
                 <h3>{title()}</h3>
-                <div>{list.map((n) => <button key={n} type="button" aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" loading="lazy" />{materialName(n)}</button>)}</div>
+                <div>{list.map((n) => <button key={n} type="button" data-os26-tap={`material ${materialPic(n)}`} aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" loading="lazy" />{materialName(n)}</button>)}</div>
               </div>
             ))}
             {found.length === 0 && <div className="lset-nohit">

@@ -25,7 +25,7 @@
     if (!root || b.type === "submit" || b.hasAttribute("onclick") || b.closest("[data-os26-keep]")) return;
     if (b.hasAttribute("data-os26-reset")) { root.querySelectorAll('input[name^="os26-"]').forEach(function (x) { x.checked = false; }); return; }
     var same = [].filter.call(root.querySelectorAll("button"), function (x) { return x.className === b.className; });
-    var tap = w.__os26Tap = { root: root.id, look: b.className, n: same.indexOf(b), at: Date.now() };
+    var tap = w.__os26Tap = { root: root.id, name: b.getAttribute("data-os26-tap"), look: b.className, n: same.indexOf(b), at: Date.now() };
     b.setAttribute("aria-busy", "true"); b.style.opacity = ".55";
     setTimeout(function () { b.removeAttribute("aria-busy"); b.style.opacity = ""; if (w.__os26Tap === tap) w.__os26Tap = null; }, 12000);
   });
