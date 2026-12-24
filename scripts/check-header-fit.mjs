@@ -42,6 +42,8 @@ for (const cls of ["finder-pill", "store-btn"]) if (!new RegExp(`className="${cl
   for (const rule of [".brand img { height: 14px; }", ".site-actions { gap: 3px; }", ".site-actions > * { margin-left: 0; margin-right: 0; }"]) if (!part.includes(rule)) fails.push(`src/styles.css: the top bar of phones up to 359px wide must keep "${rule}" (last block for .site-header-bar), or the booking button is cut off at 320px`);
 }
 
+if (!/@media \(max-width: 860px\) \{ :is\([^)]*\) :is\(\.fx-quote, \.fx-call\) \{ height: auto;[^}]*white-space: normal;/.test(css)) fails.push("src/styles.css: the contact buttons (.fx-quote, .fx-call) must wrap on phones, or a longer language stretches the page (German at 320px: +19px)");
+
 /* The menus keep to their own subject (the user, 12-22): no Accessories under Lasers, no knowledge base under Accessories or
    Materials (it is under Support and in the footer). */
 {

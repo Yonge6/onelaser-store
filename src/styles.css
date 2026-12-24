@@ -6140,3 +6140,5 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
   .site-header > .site-header-bar .site-actions { gap: 3px; }
   .site-header > .site-header-bar .site-actions > * { margin-left: 0; margin-right: 0; }
 }
+/* the two contact buttons in a longer language: German on one line was wider than a 320px phone and stretched the page */
+@media (max-width: 860px) { :is(.fx-cta, .fr-lead-btns, body) :is(.fx-quote, .fx-call) { height: auto; min-height: 44px; padding-top: 8px; padding-bottom: 8px; line-height: 20px; white-space: normal; text-align: center; } .fx-quote svg, .fx-call svg { flex: none; } }
