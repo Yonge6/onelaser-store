@@ -10,6 +10,7 @@ import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { PLACES, scopeChromeCss, tied } from "./scope-chrome-css.mjs";
 import { firstCss, wordsOf } from "./first-css.mjs";
+import { stopOnStrays, themePictures } from "./theme-pictures.mjs";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
 import { COMING_SOON } from "../src/data/site.js";
 import { SISTERS } from "../src/data/supplies.js";
@@ -17,8 +18,8 @@ import { ROW_GROUPS, SPEC_WORDS } from "../src/data/compare.js";
 import { REFURB_LIST_POINTS, REFURB_NOT, REFURB_MODELS, REFURB_POINTS, REFURB_WORDS } from "../src/data/refurb.js";
 
 const out = "shopify-theme/assets";
-// a picture put straight into the theme's folder is lost here, and the page that names it stays without: it is told at the end
-const dropped = execFileSync("git", ["ls-files", "--others", "--", out], { encoding: "utf8" }).split("\n").map((f) => f.split("/").pop()).filter((f) => /^os26-.*\.(jpe?g|png|webp|svg|mp4)$/.test(f));
+const PICTURES = themePictures();
+stopOnStrays(out, PICTURES); // before anything is deleted
 for (const f of readdirSync(out)) if (f.startsWith("os26-")) rmSync(join(out, f));
 execFileSync("npx", ["vite", "build", "-c", "vite.shopify.config.mjs"], { stdio: "inherit" });
 
@@ -94,24 +95,14 @@ writeFileSync(join(out, "os26-style.css"), readFileSync(join(out, "os26-style.cs
 }
 
 /* Theme assets are one flat folder: "front/cobra-8-front.webp" → "os26-front-cobra-8-front.webp" (shopAssetName in src/shopify/shop.js).
-   "pay" (payment icons) belongs to the preview's cart; the store draws its own express buttons. */
-const SKIP = new Set(["pay", "wiki-hero-lineup.jpg"]);
-const walk = (dir, prefix = "") => {
-  for (const f of readdirSync(dir)) {
-    if (!prefix && SKIP.has(f)) continue;
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) walk(p, `${prefix}${f}-`);
-    else cpSync(p, join(out, `os26-${prefix}${f}`));
-  }
-};
-walk("public/assets");
+   The list, with each machine's turning pictures for the 360° view, is made in scripts/theme-pictures.mjs. */
+for (const [name, from] of PICTURES) cpSync(from, join(out, name));
 /* Files written by hand, sent without their comments and spaces: a visitor waits for every byte of them. */
 const slim = (from, to) => writeFileSync(join(out, to), transformSync(readFileSync(from, "utf8"), { loader: from.endsWith(".css") ? "css" : "js", minify: true, target: "es2020", legalComments: "none" }).code);
 /* The old theme's machine pages (snippets/os26-chrome.liquid loads both there only). */
 for (const f of ["pdp.css", "pdp.js"]) slim(join("src/shopify", f), `os26-${f}`);
-/* The 360° view of a machine's picture area (snippets/os26-spin.liquid) and each machine's turning pictures. */
+/* The 360° view of a machine's picture area (snippets/os26-spin.liquid). */
 for (const f of ["spin.css", "spin.js"]) slim(join("src/shopify", f), `os26-${f}`);
-for (const set of readdirSync("src/shopify/spin")) for (const f of readdirSync(join("src/shopify/spin", set))) cpSync(join("src/shopify/spin", set, f), join(out, `os26-spin-${set}-${f}`));
 /* Policies and terms (snippets/ol-shipping-policy.liquid), and the Help Center under the name the team's kb- sections load. */
 slim("src/shopify/doc.css", "os26-doc.css");
 slim("src/shopify/kb.css", "kb-help-center.css");
@@ -138,8 +129,6 @@ for (const page of readdirSync("src/locales/pages")) {
 const pics = readdirSync(out).filter((f) => !f.startsWith("os26-spin-")).filter((f) => /\.(jpe?g|png|webp|svg)$/.test(f) || /^os26-(locale|pagetext)-[\w-]+\.js$/.test(f)).sort();
 writeFileSync("shopify-theme/snippets/os26-assets.liquid", `{% doc %}\n  Written by scripts/shopify-theme.mjs (npm run theme). Do not edit by hand.\n{% enddoc %}\n{${pics.map((f) => `${JSON.stringify(f)}:{{ '${f}' | asset_url | json }}`).join(",")}}\n`);
 console.log(`${readdirSync(out).length} theme assets in ${out}`);
-const cleared = dropped.filter((f) => !readdirSync(out).includes(f));
-if (cleared.length) { console.error(`put into ${out} by hand and cleared by this build: ${cleared.join(", ")}. A picture belongs in public/assets/<folder>/<name>, from where it comes here as os26-<folder>-<name>`); process.exitCode = 1; }
 
 /* ---------- pages drawn ahead of time ----------
    The same components are drawn here, without a browser, into theme snippets, so a visitor sees the page before the

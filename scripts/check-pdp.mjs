@@ -230,12 +230,13 @@ for (const name of names) {
   }
   // the film under the core tiles: from the shop's own files, with a still for readers who asked for less motion, and its parts named in text
   if (hl.settings.film) {
-    if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(hl.settings.film)) say("the film under the core tiles is not the shop's own file");
+    for (const film of [hl.settings.film, hl.settings.film_small].filter(Boolean)) if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(film)) say(`the film under the core tiles is not the shop's own file: ${film}`);
     if (!/^os26-/.test(hl.settings.film_still || "") || !hl.settings.film_title || !existsSync(`shopify-theme/assets/${hl.settings.film_still}`) || !(hl.settings.film_parts || "").trim().split("\n").every((l) => l.split("|").length === 3 && l.split("|").every((x) => x.trim()) && /^\d+(\.\d+)?-\d+(\.\d+)?$/.test(l.split("|")[2].trim()))) say("the film under the core tiles needs its still picture, a title and its parts (film_still, film_title, film_parts: one a line, name | what it does | its seconds in the film, as 5.8-10.1)");
   } else if (FILMS[family]) say("the team's film of the machine is gone from the feature section (the user, 12-22 and 12-23)");
   if (FILMS[family] && hl.settings.film) {
     const [name, big, small, length] = FILMS[family];
-    if (!hl.settings.film.endsWith(`/cdn/shop/videos/c/o/v/${big}.mp4`) || !(hl.settings.film_small || "").endsWith(`/cdn/shop/videos/c/o/v/${small}.mp4`)) say(`the film under the core tiles is not the one the user gave (Drive, ${name}), or its smaller copy for phones is missing`);
+    const at = (id) => `https://www.1laser.com/cdn/shop/videos/c/o/v/${id}.mp4`;
+    if (hl.settings.film !== at(big) || hl.settings.film_small !== at(small)) say(`the film under the core tiles is not the one the user gave (Drive, ${name}), or its smaller copy for phones is missing`);
     if (hl.settings.film_sound !== true) say("the film has sound, but its sound button is off (film_sound; the user, 12-23)");
     const spans = (hl.settings.film_parts || "").split("\n").map((l) => (l.split("|")[2] || "").trim().split("-").map(Number));
     if (spans.length !== 4) say("the film is told in four parts (film_parts)");

@@ -26,7 +26,7 @@ function page({ refuse = false, button = true, full = "" } = {}) {
   const doc = node({ hidden: false, querySelectorAll: () => [box] });
   const Observer = class { constructor(f) { this.f = f; seen.push(f); } observe() { if (inView !== null) this.f([{ isIntersecting: inView, intersectionRatio: inView ? 1 : 0 }], this); } unobserve() {} disconnect() {} };
   new Function("document", "window", "matchMedia", "IntersectionObserver", js.slice(from, to))(doc, { IntersectionObserver: Observer }, () => ({ matches: false }), Observer);
-  const view = (yes) => { inView = yes; if (v.webkitDisplayingFullscreen || doc.fullscreenElement) return; seen[1]([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }], { disconnect() {} }); };
+  const view = (yes) => { inView = yes; seen[1]([{ isIntersecting: yes, intersectionRatio: yes ? 1 : 0 }], { disconnect() {} }); };
   const press = (x) => { doc.fire("click", { target: x }); x.fire?.("click", { target: x }); };
   return { v, b, w, part, doc, view, press, back };
 }
@@ -47,13 +47,22 @@ else {
   for (const full of ["all", "iphone"]) {
     p = await loud({ full }); if (p.w.hidden) fails.push(`${full}: the full-screen button stays hidden`);
     p.press(p.w); await wait(); if (!p.v.controls) fails.push(`${full}: on the whole screen the film needs the browser's controls`); is(`${full}: whole screen`, p, true);
-    p.view(false); is(`${full}: the page behind turned with the phone`, p, true); p.view(true); p.back(); await wait(); if (p.v.controls) fails.push(`${full}: back in the page the controls go`); is(`${full}: back in the page`, p, true);
+    p.view(false); is(`${full}: the page behind turned with the phone`, p, true); p.view(true); is(`${full}: and turned back`, p, true); p.back(); await wait(); if (p.v.controls) fails.push(`${full}: back in the page the controls go`);
+    // an iPhone stops the film on the way out: it stands, the button says so, and one press starts it with sound
+    if (full === "iphone") { if (!p.v.paused || p.b.classes.has("os26-loud")) fails.push("iphone: back in the page the film stands and the sound button must not say it is heard"); p.press(p.b); await wait(); }
+    is(`${full}: back in the page`, p, true);
     p = await loud({ full }); p.press(p.w); await wait(); p.view(false); p.back(); await wait(); is(`${full}: back in a page that shows another part`, p, false, false);
     p = await loud({ full }); p.press(p.w); await wait(); p.v.volume = 0; p.back(); await wait(); if (p.b.classes.has("os26-loud")) fails.push(`${full}: turned down to nothing, the sound button still says it is on`);
     p.press(p.b); await wait(); if (p.v.muted || !p.v.volume) fails.push(`${full}: turned down to nothing, the sound button does not bring the sound back`);
-    p = await loud({ full }); p.press(p.w); await wait(); p.v.pause(); const now = Date.now; Date.now = () => now() + 5000; p.back(); await wait(); Date.now = now; if (!p.v.paused) fails.push(`${full}: the reader stopped the film there, and leaving starts it again`);
+    p = await loud({ full }); p.press(p.w); await wait(); p.v.pause(); p.back(); await wait(); if (!p.v.paused) fails.push(`${full}: the reader stopped the film there, and leaving at once starts it again`); p.view(true); await wait(); if (!p.v.paused) fails.push(`${full}: a film stopped there starts again while it is still in view`);
     p.view(false); p.view(true); await wait(); if (p.v.paused) fails.push(`${full}: a film stopped there has to start again when it comes back into view`);
     p = page({ full }); p.v.readyState = 0; p.press(p.w); await wait(); p.v.readyState = 1; p.v.fire("loadedmetadata"); await wait(); if (!p.v.controls || p.v.paused) fails.push(`${full}: pressed before the film arrived: it opens as soon as it can`);
+  }
+  for (const full of ["all", "iphone"]) { // no sound button: the browser's controls can still turn the film up
+    const up = async () => { const q = page({ full, button: false }); q.view(true); await wait(); q.press(q.w); await wait(); q.v.muted = false; q.back(); await wait(); return q; };
+    p = await up(); p.doc.hidden = true; p.doc.fire("visibilitychange"); if (!p.v.muted) fails.push(`${full}: without a sound button, turned up on the whole screen: still heard in another tab`);
+    p = await up(); p.view(false); if (!p.v.muted) fails.push(`${full}: without a sound button, turned up on the whole screen: still loud once it is out of view`);
+    p = await up(); p.press(node()); if (!p.v.muted) fails.push(`${full}: without a sound button, turned up on the whole screen: still loud when something else is pressed`);
   }
   p = page({ full: "no" }); p.press(p.w); await wait(); if (p.v.controls || p.v.paused) fails.push("a browser that refuses the whole screen: the film runs on in its place");
   p = page({ button: false }); p.view(true); await wait(); if (p.v.paused || !p.v.muted) fails.push("a film without a sound button does not run silently");

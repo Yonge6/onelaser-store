@@ -282,22 +282,27 @@
   // it shows lights up beside it with a line that fills, and a click on a part jumps there. Readers who asked for less
   // motion see the still picture until they click a part. Phones get the smaller file.
   /* Its sound (the user, 12-23) is off until the reader presses the button, and never follows them: it goes off again when the
-     film leaves the view, the tab is left, or anything else on the page is pressed (a popup with a video of its own). */
+     film leaves the view, the tab is left, or anything else on the page is pressed (a popup with a video of its own). Every film is
+     kept to this, also one without the button: on the whole screen the browser's own controls can turn any film up. */
   function filmSound(v, button, inside, play, doc) {
     const hush = () => { v.muted = true; };
-    const heard = () => !v.muted && v.volume > 0; // on the whole screen the reader can also turn it down to nothing
+    const heard = () => !v.muted && v.volume > 0 && !v.paused; // on the whole screen the reader can also turn it down to nothing, or stop it
+    const show = () => button?.classList.toggle("os26-loud", heard());
     let volume = 1;
-    v.addEventListener("volumechange", () => { if (v.volume > 0) volume = v.volume; button.classList.toggle("os26-loud", heard()); });
-    button.addEventListener("click", () => { if (heard()) return hush(); if (!v.volume) v.volume = volume; v.muted = false; play(); });
+    v.addEventListener("volumechange", () => { if (v.volume > 0) volume = v.volume; show(); });
+    v.addEventListener("play", show);
+    v.addEventListener("pause", show);
+    button?.addEventListener("click", () => { if (heard()) return hush(); if (!v.volume) v.volume = volume; v.muted = false; play(); });
     doc.addEventListener("click", (e) => { if (!inside(e.target)) hush(); }, true);
     doc.addEventListener("visibilitychange", () => { if (doc.hidden) hush(); });
     v.addEventListener("error", hush); // a film that did not load is not heard
-    button.hidden = false;
+    if (button) button.hidden = false;
     return hush;
   }
   /* The film on the whole screen (the user, 12-23), with the browser's own controls while it lasts. An iPhone has its own way for that,
-     only for a video whose beginning has arrived, and stops the film when the reader leaves; "back" then starts it again. A film the
-     reader stopped there stays stopped (whole.stopped, until it is started or leaves the view). Gives: is it on the whole screen now? */
+     only for a video whose beginning has arrived, and stops the film when the reader leaves. A film stopped there, by the reader or by
+     the iPhone (the page cannot tell which), stays stopped until it is started or leaves the view (whole.stopped). "back": the page
+     looks again whether the film is in view. Gives: is it on the whole screen now? */
   function filmFull(v, button, load, play, doc, back) {
     const whole = () => (doc.fullscreenElement || doc.webkitFullscreenElement) === v || !!v.webkitDisplayingFullscreen;
     const ask = v.requestFullscreen || v.webkitRequestFullscreen;
@@ -308,14 +313,13 @@
       if (ask || v.readyState) enter(); else v.addEventListener("loadedmetadata", enter, { once: true });
       play();
     });
-    v.addEventListener("pause", () => { if (whole()) whole.stopped = Date.now(); });
-    v.addEventListener("play", () => { whole.stopped = 0; });
+    v.addEventListener("pause", () => { if (whole()) whole.stopped = true; });
+    v.addEventListener("play", () => { whole.stopped = false; });
     const turned = () => {
       const on = whole();
       v.controls = on;
       if (on) return v.removeAttribute("aria-hidden");
       v.setAttribute("aria-hidden", "true");
-      if (!ask && Date.now() - whole.stopped < 1000) whole.stopped = 0; // stopped by the iPhone on the way out, not by the reader
       back();
     };
     for (const k of ["fullscreenchange", "webkitfullscreenchange", "webkitbeginfullscreen", "webkitendfullscreen"]) v.addEventListener(k, turned);
@@ -330,7 +334,7 @@
     // a browser that refuses to start it with sound gets it without
     const play = () => { load(); v.play().then(() => v.classList.add("os26-on"), (e) => { if (e.name === "NotAllowedError" && !v.muted) { v.muted = true; play(); } }); };
     const button = box.querySelector(".os26-hl-sound");
-    const hush = button ? filmSound(v, button, (el) => box.contains(el), play, document) : () => {};
+    const hush = filmSound(v, button, (el) => box.contains(el), play, document);
     const wide = box.querySelector(".os26-hl-full");
     let watch; // looks again whether the film is in view, once it is back in the page
     const whole = wide ? filmFull(v, wide, load, play, document, () => { if (watch) { watch.unobserve(v); watch.observe(v); } }) : () => false;
@@ -355,7 +359,7 @@
     watch = new IntersectionObserver((seen) => {
       const e = seen[seen.length - 1];
       if (whole()) return;
-      if (!e.isIntersecting) { v.pause(); hush(); whole.stopped = 0; } else if (e.intersectionRatio >= 0.4 && !calm && !whole.stopped) play();
+      if (!e.isIntersecting) { v.pause(); hush(); whole.stopped = false; } else if (e.intersectionRatio >= 0.4 && !calm && !whole.stopped) play();
     }, { threshold: [0, 0.4] });
     watch.observe(v);
   }
