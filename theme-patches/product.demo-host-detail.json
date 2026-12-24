@@ -441,7 +441,7 @@
             "title": "Finish orders in less time.",
             "text": "Desktop size, 1,200 mm/s, and the detail stays sharp.",
             "lead": "Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
-            "facts": "1,200 mm/s engraving|True 3.5G acceleration|Timed on four materials",
+            "facts": "1,200 mm/s engraving|True 3.5G acceleration|8–15% less time than Gen1",
             "image_asset": "os26-xrf-cover-speed-gen2.webp",
             "video": "https://www.1laser.com/cdn/shop/videos/c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4",
             "sections": "one_tab_feature_CVRTer",
@@ -624,12 +624,12 @@
           "settings": {
             "title": "Easy to share a room with",
             "group": "Safety and reliability",
-            "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
+            "text": "Runs under 65 dB, with extraction built in and FumeGuard™ watching the air.",
             "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
-            "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "facts": "Under 65 dB|FumeGuard™ monitoring|Pull-out debris drawer",
             "image_asset": "os26-xrf-quiet.webp",
             "sections": "",
-            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct. Gen2 pulls three times as much as the first XRF.\nicon:tested | FumeGuard™ keeps watch | It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
           }
         },
         "card_14": {
@@ -637,12 +637,12 @@
           "settings": {
             "title": "Accurate week after week",
             "group": "Safety and reliability",
-            "text": "No beam to align at home, and electronics kept away from the smoke.",
-            "lead": "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
-            "facts": "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning",
+            "text": "Hydra-style steel wheels, a dust-sealed head and no beam to align.",
+            "lead": "The parts that move, aim and focus are built to stay put, so you spend your time on orders.",
+            "facts": "All-steel motion from the Hydra|Dust-sealed laser head|No beam alignment",
             "image_asset": "os26-xrf-steady.webp",
             "sections": "",
-            "items": "os26-xrf-steady.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life."
+            "items": "os26-xrf-steady.webp | No beam to align | The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there.\nicon:chip | Electronics kept separate | The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life.\nicon:level | Steel wheels on steel shafts | It rides on the same low-friction steel wheels as our industrial Hydra. The motors report their position, and the controller corrects it at full speed.\nicon:lens | Dust stays off the lens | The laser head is closed up tight, and its steep nozzle lets smoke slide past instead of settling."
           }
         },
         "card_15": {
@@ -1300,6 +1300,78 @@
             "label": "Beam expander",
             "value": "3× beam expander"
           }
+        },
+        "row_os26_Motion": {
+          "type": "row",
+          "settings": {
+            "label": "Motion",
+            "value": "All-steel wheels on X and Y",
+            "value_note": ""
+          }
+        },
+        "row_os26_Toptravelspeed": {
+          "type": "row",
+          "settings": {
+            "label": "Top travel speed",
+            "value": "3,600 mm/s",
+            "value_note": ""
+          }
+        },
+        "row_os26_Maxworkpieceweight": {
+          "type": "row",
+          "settings": {
+            "label": "Max workpiece weight",
+            "value": "55 lb (25 kg)",
+            "value_note": ""
+          }
+        },
+        "row_os26_Fileformats": {
+          "type": "row",
+          "settings": {
+            "label": "File formats",
+            "value": "AI, PDF, DXF, SVG, JPG, PNG and more",
+            "value_note": ""
+          }
+        },
+        "row_os26_SizewithRiserBase": {
+          "type": "row",
+          "settings": {
+            "label": "Size with Riser Base",
+            "value": "42.7 × 28.5 × 17.4 in (1085 × 725 × 441 mm)",
+            "value_note": ""
+          }
+        },
+        "row_os26_Shippingbox": {
+          "type": "row",
+          "settings": {
+            "label": "Shipping box",
+            "value": "46.9 × 32.3 × 16.9 in · 172 lb",
+            "value_note": ""
+          }
+        },
+        "row_os26_Current": {
+          "type": "row",
+          "settings": {
+            "label": "Current",
+            "value": "5.96 A at 115V / 3.08 A at 225V",
+            "value_note": ""
+          }
+        },
+        "row_os26_Firesuppression": {
+          "type": "row",
+          "settings": {
+            "label": "Fire suppression",
+            "value": "In the electronics bay",
+            "value_note": ""
+          }
+        },
+        "row_os26_Rotaryport": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary port",
+            "value": "4-pin",
+            "value_note": ""
+          }
         }
       },
       "block_order": [
@@ -1311,11 +1383,14 @@
         "group_G6mbhK",
         "row_a6dBqh",
         "row_H4ggVF",
+        "row_os26_Toptravelspeed",
+        "row_os26_Motion",
         "row_Ut8bTt",
         "row_kaMy8q",
         "group_RnE4FM",
         "row_XKBwYm",
         "row_aV4BaE",
+        "row_os26_Maxworkpieceweight",
         "row_F3MriR",
         "row_MbY6mk",
         "group_8Fy8Yx",
@@ -1323,12 +1398,16 @@
         "row_J3RXWY",
         "row_6ci8nE",
         "row_wGGNc8",
+        "row_os26_Fileformats",
         "row_dKaQA4",
         "group_h4RdmA",
         "row_Kjpxic",
+        "row_os26_SizewithRiserBase",
         "row_VJGATa",
+        "row_os26_Shippingbox",
         "row_VfhMir",
         "row_LUfjJJ",
+        "row_os26_Current",
         "group_8wXzaF",
         "row_ghNEJX",
         "row_os26MgSw",
@@ -1336,12 +1415,14 @@
         "row_os26Expd",
         "row_jDARww",
         "row_cfNzCJ",
+        "row_os26_Firesuppression",
         "row_6LLdec",
         "group_WQpcUy",
         "row_rtD4qH",
         "row_UiVKJ9",
         "row_Ja6VcL",
-        "row_4UekcM"
+        "row_4UekcM",
+        "row_os26_Rotaryport"
       ],
       "name": "Product-specs-accordion",
       "settings": {

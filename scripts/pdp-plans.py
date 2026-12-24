@@ -159,7 +159,7 @@ def xrf(two):
         cards=[
             dict(size="top", claim="1,200 mm/s · True %s" % g, title="Finish orders in less time.", text="Desktop size, 1,200 mm/s, and the detail stays sharp.",
                  lead="Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
-                 facts="1,200 mm/s engraving|True %s acceleration|Timed on four materials" % g, image_asset="os26-hero-still-xrf-maker.webp",
+                 facts="1,200 mm/s engraving|True %s acceleration|%s" % (g, "8–15% less time than Gen1" if two else "Timed on four materials"), image_asset="os26-hero-still-xrf-maker.webp",
                  video=CLIP + "c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", sections=k["speed"],
                  **(dict(proof="Speed test on the first XRF", proof_by="OneLaser", proof_video="r5m8As2oOJ4") if two else said("“I can finish detailed engravings in half the time compared to my old CO2.”", "Ryan Am, XRF owner"))),
             dict(size="top", claim="38W or 70W RF", title="Pick the power your work needs.", text="38W for fine everyday work. 70W for deeper relief and more cutting headroom.",
@@ -217,17 +217,20 @@ def xrf(two):
                      (XG + "SafetyClass1_EN_v2.webp" if two else "os26-xrf-cover-lid.webp", "Closed while it works", "The enclosure is a Class 1 design, and the interlock holds the laser off until the lid is shut."),
                      ("icon:heat", "Too hot? It stops", "A heat alarm watches the machine and stops the laser.")]
                      + ([(XG + "SafetyFireProtection_EN_v2.webp", "Fire protection in the electronics", "Heat-sensing nozzles in the electronics bay respond to flame or to heat of 338°F (170°C).")] if two else [])),
-            dict(title="Easy to share a room with", group=SR, text="Runs under 65 dB, with extraction built in and a drawer for the scraps.",
+            dict(title="Easy to share a room with", group=SR, text="Runs under 65 dB, with extraction built in and FumeGuard™ watching the air.",
                  lead="Less noise, less smoke and less sweeping up at the end of the day.",
-                 facts="Under 65 dB|Extraction built in|Pull-out debris drawer", image_asset="os26-xrf-quiet.webp", sections="", items=[
+                 facts="Under 65 dB|FumeGuard™ monitoring|Pull-out debris drawer", image_asset="os26-xrf-quiet.webp", sections="", items=[
                      ("os26-xrf-quiet.webp", "Quieter while you work", "The fans follow the load, so the machine stays under 65 dB."),
                      ("icon:air", "Smoke goes out, not up", "Built-in extraction pulls smoke off the bed and out through the duct." + (" Gen2 pulls three times as much as the first XRF." if two else "")),
+                     ("icon:tested", "FumeGuard™ keeps watch", "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter."),
                      ("icon:box", "Scraps in a drawer", "Small cut-outs fall into a drawer. Slide it out, empty it, and go on.")]),
-            dict(title="Accurate week after week", group=SR, text="No beam to align at home, and electronics kept away from the smoke.",
-                 lead="The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
-                 facts="No beam alignment|Separate electronics bay|≤ 0.01 mm positioning", image_asset="os26-xrf-steady.webp", sections="", items=[
+            dict(title="Accurate week after week", group=SR, text="Hydra-style steel wheels, a dust-sealed head and no beam to align." if two else "No beam to align at home, and electronics kept away from the smoke.",
+                 lead="The parts that move, aim and focus are built to stay put, so you spend your time on orders." if two else "The optics are set at the factory and stay put, so you spend your time on orders, not on alignment.",
+                 facts="All-steel motion from the Hydra|Dust-sealed laser head|No beam alignment" if two else "No beam alignment|Separate electronics bay|≤ 0.01 mm positioning", image_asset="os26-xrf-steady.webp", sections="", items=[
                      ("os26-xrf-steady.webp", "No beam to align", "The optical path is set and locked at the factory. The laser mount is anchored at two points so it stays there."),
-                     ("icon:chip", "Electronics kept separate", "The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life.")]),
+                     ("icon:chip", "Electronics kept separate", "The electronics sit in their own compartment, away from smoke and dust. That means less cleaning and a longer life.")] + ([
+                     ("icon:level", "Steel wheels on steel shafts", "It rides on the same low-friction steel wheels as our industrial Hydra. The motors report their position, and the controller corrects it at full speed."),
+                     ("icon:lens", "Dust stays off the lens", "The laser head is closed up tight, and its steep nozzle lets smoke slide past instead of settling.")] if two else [])),
             dict(title="Full sheets fit without trimming", group=SS, text="A true 24 × 12 in work area, the size most sheet stock is sold in.",
                  lead="Load a standard 24 × 12 in sheet and run it whole.",
                  facts="24 × 12 in work area|25.6 × 13.7 in table|No trimming first", image=SHOP + XG + "BusinessExpansionMainstreamStock_EN_v3.webp", sections="", items=[
@@ -252,7 +255,12 @@ def xrf(two):
              + ["os26_highlights", "os26_more", k["fox"], k["tests"], k["stories"], k["specs"], k["trust"], k["faq"]],
         trust=(k["trust"], "3/2/1"), specs=k["specs"], brochure=BROCHURE["x2"] if two else None, nav=NAV,
         spec_rows=dict({"Positioning": ("Positioning", "Top-cover camera / head camera / RedDot™" if two else "Top-cover camera / RedDot™"),
-                        "Protection": ("Protection", "Lid interlock / heat alarm")}, **({} if two else {})),
+                        "Protection": ("Protection", "Lid interlock / heat alarm")}),
+        # the team's workbook, sheet "XRF Gen2 Specs-1", the rows marked "Show Data" that the page did not have yet (12-23)
+        spec_add={"Real working acceleration": [("Top travel speed", "3,600 mm/s"), ("Motion", "All-steel wheels on X and Y")], "Honeycomb table": [("Max workpiece weight", "55 lb (25 kg)")],
+                  "Control panel": [("File formats", "AI, PDF, DXF, SVG, JPG, PNG and more")], "Standalone size": [("Size with Riser Base", "42.7 × 28.5 × 17.4 in (1085 × 725 × 441 mm)")],
+                  "Standalone weight": [("Shipping box", "46.9 × 32.3 × 16.9 in · 172 lb")], "Rated power draw": [("Current", "5.96 A at 115V / 3.08 A at 225V")],
+                  "Protection": [("Fire suppression", "In the electronics bay")], "Rotary / Fume Extractor / 2 in lens": [("Rotary port", "4-pin")]} if two else {},
         videos={k["tests"]: (([("film", "XRF GEN2 · OFFICIAL FILM", "Tour the XRF Gen2 desktop laser", "OneLaser", "")] if two else []) + films(*(["r5m8As2oOJ4", "hwtVOBUCGxw", "jNaj50MkKiE", "87PrP4Vigzo", "zHtW_nGm19U"] if two else
                                  # the user's top videos in the user's order (12-21); the first of them, FOX, plays large in the section right above
                                  ["RxgWwJg5kAk", "jNaj50MkKiE", "zHtW_nGm19U", "r5m8As2oOJ4", "j0WL-yfH3wE", "hwtVOBUCGxw"])),
@@ -310,7 +318,7 @@ VERTIGO = dict(
              lead="See what you can make from each material, plus product ideas with sample price and margin estimates.",
              facts="Coated metal, glass, wood & more|Product ideas by category|A sample price for every idea", image=SHOP + "home-project-vertigo-wildflower-handled-tumbler.webp",
              sections="one_material_showcase_tabs_9DHTic,product_opportunities_KPpEnW"),
-        dict(title="Pens to pet bowls", group=MP, text="Holds round pieces from 0.62 in up to 9.05 in across.",
+        dict(title="Pens to pet bowls", group=MP, text="Tumblers with handles, bottles and bowls, from 0.62 to 9.05 in across.",
              lead="From slim cylinders to wide bowls, on one machine.",
              facts="0.62–9.05 in across|Autofocus from 3.5 in|11.81 in of travel", image=SHOP + VG + "mixed-range-editorial-v3.webp", sections="", items=[
                  (VG + "mixed-range-editorial-v3.webp", "Cups, bottles, mugs and more", "It takes pieces from 0.62 to 9.05 in (16–230 mm) across. Check the height, the handle and how it clamps before a big order."),
@@ -336,10 +344,11 @@ VERTIGO = dict(
              facts="Slide-out lens|Separate electronics bay|Quick to clean", image_asset="os26-vertigo-lens.webp", sections="", items=[
                  ("os26-vertigo-lens.webp", "The lens slides out", "Turn the machine off, loosen the two thumb screws and pull the red plate straight out. The lens comes with it."),
                  ("os26-vertigo-chamber.webp", "Electronics kept separate", "The electronics sit in their own compartment, away from the work area.")]),
-        dict(title="Ready in about 15 minutes", group=SS, text="It arrives 99% assembled. Unpack, connect, load a cup.",
+        dict(title="Ready in about 15 minutes", group=SS, text="It arrives 99% assembled, with no beam to align. Unpack, connect and load a cup.",
              lead="Most of the work is done before it reaches you.",
              facts="99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included", image=SHOP + VG + "workflow-ready-light-20261222.webp", sections="", items=[
                  (VG + "workflow-ready-light-20261222.webp", "Out of the box and working", "Check your power, venting, clamping and focus, then run a first cup."),
+                 ("icon:target", "No mirrors to adjust", "The beam path is set before it ships, so there's nothing to align when it arrives."),
                  ("icon:box", "What comes in the box", "Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive.")]),
         dict(title="Takes up little counter space", group=SS, text="24.8 × 21.65 in on the counter and 27.95 in tall.",
              lead="About as wide as a microwave, and sized for a shop counter.",
@@ -356,6 +365,7 @@ VERTIGO = dict(
               film_text="Inside VertiGo, from the laser tube to a finished tumbler.",
               film_parts="RF metal tube | Cooled by air. No water, no chiller. | 5.8-11.6\nBeam path | Off the mirrors, up the column, to your tumbler. | 11.6-19\nLaser head | Autofocus built in. The lens slides out to clean. | 19-24.2\nEngraving | The tumbler turns upright. Up to 1,000 DPI. | 24.2-33.9"),
     spec_rows={"Limited warranty": ("Limited warranty", None)},
+    spec_add={"Machine weight": [("Leveling", "Built-in bubble level")], "Maximum scanning precision": [("Noise", "About 70 dB")], "Lens / mirror diameter": [("Laser safety", "Class 1 design")]},
     # the block came from the Hydra page with Hydra's words and icons (a tumbler, a wine glass, a mug, a tree)
     reword={"one_material_showcase_tabs_9DHTic": dict(settings={"description": ("4467b73e4cc2", "Single gifts, repeat batches, fine engraved detail.")}, icons={
         "Coated Metal": ("cb322e4feb86", "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path style=\"fill:none;stroke:currentColor;stroke-width:16;stroke-linecap:round;stroke-linejoin:round\" d=\"M56 40h144M68 40l16 176h88l16-176M73 96h110\"></path></svg>"),
@@ -499,10 +509,10 @@ def hydra1(n):
 
 # ---------- Cobra ----------
 def cobra(n):
-    watts, bed, mm, z, load, size, sizemm, weight, amps, draw = {
-        8: ("90W", "31.5 × 19.7 in", "800 × 500 mm", "5.91 in (150 mm)", "44 lb (20 kg)", "58 × 41 × 26 in", "1,470 × 1,040 × 670 mm", "397 lb (180 kg)", "11 A", "1,200W"),
-        10: ("100W", "39.4 × 23.6 in", "1,000 × 600 mm", "11.02 in (280 mm)", "66 lb (30 kg)", "66 × 43 × 37 in", "1,680 × 1,090 × 940 mm", "595 lb (270 kg)", "11.5 A", "1,250W"),
-        14: ("130W", "55.1 × 35.4 in", "1,400 × 900 mm", "11.02 in (280 mm)", "110 lb (50 kg)", "76 × 54 × 37 in", "1,930 × 1,380 × 940 mm", "772 lb (350 kg)", "13.5 A", "1,450W"),
+    watts, bed, mm, z, load, size, sizemm, weight, amps, draw, box = {  # box: the workbook has the Cobra 8's still to be checked (待复核)
+        8: ("90W", "31.5 × 19.7 in", "800 × 500 mm", "5.91 in (150 mm)", "44 lb (20 kg)", "58 × 41 × 26 in", "1,470 × 1,040 × 670 mm", "397 lb (180 kg)", "11 A", "1,200W", None),
+        10: ("100W", "39.4 × 23.6 in", "1,000 × 600 mm", "11.02 in (280 mm)", "66 lb (30 kg)", "66 × 43 × 37 in", "1,680 × 1,090 × 940 mm", "595 lb (270 kg)", "11.5 A", "1,250W", "71 × 48 × 45 in · 805 lb"),
+        14: ("130W", "55.1 × 35.4 in", "1,400 × 900 mm", "11.02 in (280 mm)", "110 lb (50 kg)", "76 × 54 × 37 in", "1,930 × 1,380 × 940 mm", "772 lb (350 kg)", "13.5 A", "1,450W", "76 × 59 × 45 in · 1,168 lb"),
     }[n]
     flow_keys = {8: ("one_image_grid_text_iGz8mD", "one_banner_column_X4ARDj", "one_banner_column_DcXgwc", "slide_introduction_imgs_hwAdKP", "blocks_rzyqiz", "178226500207c6207d"),
                  10: ("one_image_grid_text_PVKUMe", "one_banner_column_DcXgwc", "one_banner_column_FHUnNc", "slide_introduction_imgs_MB8Kdi", "blocks_NYJJ6g", "178226468971717bbd"),
@@ -520,6 +530,11 @@ def cobra(n):
                  video=CLIP + ("c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4" if n == 10 else "c/vp/0bb41c33620c49619ad4a83a40f05ae4/0bb41c33620c49619ad4a83a40f05ae4.HD-720p-4.5Mbps-80116598.mp4"), sections="", items=[
                      ("DSP_5f57c37d-209d-444f-a0cf-31f47dafc10c.webp", "Where the time goes", "Less overshoot and faster recovery after each turn. The figures here are the team's own, next to a standard machine.")],
                  proof="Why he chose the Cobra after 10 years", proof_by="OneLaser", proof_video="UxN-bVOpAKg"),
+            dict(size="top", claim="3W / 5W infrared option", title="Mark bare metal, too.", text="Add an infrared module to mark aluminum, brass, copper and more.",
+                 lead="A CO₂ laser can't mark bare metal. The infrared module can, right on the same machine.",
+                 facts="3W or 5W module|Aluminum, brass, copper|Sold separately", image=SHOP + PIC["ir"], sections="", items=[
+                     (PIC["ir"], "Add it when you need it", "The 3W and 5W infrared modules are sold separately. They mount beside the CO₂ head and run from LightBurn."),
+                     ("icon:ruler", "Plan your layout", "With the module on, the work area gets smaller, and the two lasers take turns, never both at once.")]),
             dict(size="top", claim="%s glass tube" % watts, title="Power to cut, detail to engrave.", text="Wood, acrylic, leather and glass on one bed, at up to 1,000 DPI.",
                  lead="A %s CO₂ tube cuts the materials shops sell every day and engraves them, too." % watts,
                  facts="%s CO₂ glass tube|Up to 1,000 DPI|Wood, acrylic, leather, glass" % watts, image=SHOP + ("CO2_Laser_99b7f656-b33c-41a1-a38b-dbd891ef7c4a." + ("png" if n == 8 else "webp")), sections="product_outdoor_swiper_te4Mjc",
@@ -531,19 +546,15 @@ def cobra(n):
             dict(size="top", claim="Autofocus + red dot", title="Set it down and press start.", text="It finds the focus and shows you where the laser will land.",
                  lead="Place the material, press autofocus, check the red dot, and go.",
                  facts="Autofocus|Red-dot positioning|Tool-free lens change", image=SHOP + PIC["camera"], video=CLIP + "c/vp/3c358b3af0db43979541e8293ed489ce/3c358b3af0db43979541e8293ed489ce.HD-720p-4.5Mbps-81776550.mp4", sections="one_image_grid_text_ncQRbb"),
-            dict(size="top", claim="1.77 in pass-through", title="Long boards slide right through.", text="Doors front and back, so the bed doesn't limit the length.",
-                 lead="Feed a long board through the front and out the back, and work it section by section.",
-                 facts="1.77 in (45 mm) high opening|Front and rear doors|Longer than the bed", image=SHOP + PIC["through"], sections="", items=[
-                     (PIC["through"], "Longer than the bed? Feed it through", "The pass-through takes stock up to 1.77 in (45 mm) thick, so signs, planks and long panels go through in sections.")]),
             dict(title="Thicker and heavier pieces", group=MP, text="The bed travels %s and lifts up to %s." % (z.split(" (")[0], load.split(" (")[0]),
                  lead="Boxes, slabs and stacked parts fit under the head.",
                  facts="%s of bed travel|Lifts up to %s|Ball-screw lift" % (z, load), image=SHOP + PIC["screw"], sections="", items=[
                      (PIC["screw"], "A lift that repeats", "A ball screw moves the bed and repeats to ±0.01 mm, so the focal height stays the same from piece to piece."),
                      ("icon:weight", "Heavy stock", "The bed lifts up to %s." % load)]),
-            dict(title="Mark metal with one add-on", group=MP, text="An optional infrared module marks aluminum, brass, copper and more.",
-                 lead="CO₂ light can't mark bare metal. The infrared module can, on the same machine.",
-                 facts="3W or 5W module|Aluminum, brass, copper|Sold separately", image=SHOP + PIC["ir"], sections="", items=[
-                     (PIC["ir"], "Plug it in when you need it", "The 3W and 5W infrared modules are sold separately. They mount beside the CO₂ head and run from LightBurn.")]),
+            dict(title="Long boards slide right through", group=MP, text="Doors front and back, so the bed doesn't limit the length.",
+                 lead="Feed a long board through the front and out the back, and work it section by section.",
+                 facts="1.77 in (45 mm) high opening|Front and rear doors|Longer than the bed", image=SHOP + PIC["through"], sections="", items=[
+                     (PIC["through"], "Longer than the bed? Feed it through", "The pass-through takes stock up to 1.77 in (45 mm) thick, so signs, planks and long panels go through in sections.")]),
             dict(title="Run jobs from the touchscreen", group=EU, text="A flush panel that shrugs off dust and bumps.",
                  lead="Preview the file, adjust it and start the job at the machine.",
                  facts="GT5c touch panel|1 GB of memory|Wi-Fi", image=SHOP + PIC["screen"], sections="", items=[
@@ -555,6 +566,12 @@ def cobra(n):
                      ("os26-hydra-camera.webp", "Line it up on screen", "Preview the job over the real material, move the design, and use up scraps you'd otherwise throw away.")]),
             dict(SOFTWARE, text="LightBurn and RDWorks both run it, on Windows and macOS.", lead="Keep the software and the files you already have.", facts="LightBurn|RDWorks|Windows and macOS",
                  image=SHOP + "Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp", items=[("Software_Compatibility_72096ffd-7367-41c4-9490-be9497d23c38.webp", "Open the files you have", "It works with any program that exports AI, PDF, DXF, SVG, PLT, BMP, JPG, PNG or TIFF: CorelDRAW, Photoshop, AutoCAD, Inkscape.")]),
+            dict(title="Open the lid and the laser stops", group=SR, text="A Class 1 machine with switches on the lid, side panels and scrap door.",
+                 lead="The beam stays inside: the laser won't fire while the machine is open.",
+                 facts="Class 1 machine|Lid and door switches|Stops when it runs too hot", image_asset="os26-cobra-side-%d.webp" % n, sections="", items=[
+                     ("os26-cobra-side-%d.webp" % n, "Closed while it works", "Switches on the lid, the side panels and the scrap door keep the laser from firing until everything is shut."),
+                     ("icon:heat", "Too hot? It stops", "A heat alarm watches the machine, stops the job and warns you."),
+                     ("icon:power", "Power outage? Pick up where you stopped", "When the power comes back, the machine goes on with the job it was on.")]),
             dict(title="Steady at full speed", group=SR, text="An aluminum gantry and synchronized belts keep the motion smooth.",
                  lead="Less shake means the last piece of the run looks like the first.",
                  facts="Aerospace-grade aluminum|Tested for vibration|Synchronized belts", image=SHOP + PIC["belt"], sections="", items=[
@@ -587,10 +604,11 @@ def cobra(n):
         trust=("one_combination_blocks_os26", "cobra"), specs="product_specs_accordion_os26", nav=NAV, plain=[], button=("Download Brochure", BROCHURE["cobra"]),
         spec_table=[
             ("Laser source", [("Glass CO₂ tube", watts), ("Cooling", "Water"), ("Water chiller", "Required, sold separately"), ("Infrared module", "Optional, 3W or 5W")]),
-            ("Performance", [("Engraving speed", "Up to 1,200 mm/s"), ("Acceleration", "2G"), ("Vector speed", "Up to 1,500 mm/s"), ("Resolution", "Up to 1,000 DPI"), ("Positioning accuracy", "±0.02 mm"), ("Smallest letter", "0.04 × 0.04 in (1 × 1 mm)"), ("Motors", "Hybrid stepper")]),
-            ("Workspace", [("Work area", "%s (%s)" % (bed, mm)), ("Bed travel", z), ("Pass-through", "1.77 in (45 mm)"), ("Max workpiece weight", load)]),
-            ("Control & software", [("Control panel", "GT5c touchscreen"), ("Software", "LightBurn / RDWorks"), ("Operating systems", "Windows / macOS"), ("Connectivity", "Wi-Fi"), ("Memory", "1 GB"), ("Camera", "16 MP"), ("Autofocus", "Included"), ("Positioning", "Red dot")]),
-            ("Machine & electrical", [("Machine size", "%s (%s)" % (size, sizemm)), ("Machine weight", weight), ("Voltage / frequency", "110V, 60 Hz"), ("Current", amps), ("Rated power draw", draw)]),
+            ("Performance", [("Engraving speed", "Up to 1,200 mm/s"), ("Acceleration", "2G"), ("Vector speed", "Up to 1,500 mm/s"), ("Resolution", "Up to 1,000 DPI"), ("Positioning accuracy", "±0.02 mm"), ("Smallest letter", "0.04 × 0.04 in (1 × 1 mm)"), ("Motors", "Hybrid stepper"), ("Focal lenses", "2 in and 2.5 in, magnetic holder")]),
+            ("Workspace", [("Work area", "%s (%s)" % (bed, mm)), ("Bed travel", z), ("Pass-through", "1.77 in (45 mm)"), ("Max workpiece weight", load), ("Tables", "Honeycomb and blade table"), ("Scrap drawer", "Included")]),
+            ("Control & software", [("Control panel", "GT5c touchscreen"), ("Software", "LightBurn / RDWorks"), ("Operating systems", "Windows / macOS"), ("Connectivity", "Wi-Fi / USB"), ("Memory", "1 GB"), ("Camera", "16 MP"), ("Autofocus", "Included"), ("Positioning", "Red dot")]),
+            ("Machine & electrical", [("Machine size", "%s (%s)" % (size, sizemm)), ("Machine weight", weight), ("Voltage / frequency", "110V, 60 Hz"), ("Current", amps), ("Rated power draw", draw), ("Rotary port", "4-pin")] + ([("Shipping box", box)] if box else [])),
+            ("Safety", [("Laser safety", "Class 1 machine"), ("Interlocks", "Lid, side panels and scrap door"), ("Heat alarm", "Included"), ("Status light", "On the front door")]),
             ("Air & exhaust", [("Air assist", "Smart Dual Air-Assist, built in"), ("Exhaust fan", "Optional")]),
         ],
         tiles=tiles("cobra", (BROCHURE["cobra"], "Download Brochure")),

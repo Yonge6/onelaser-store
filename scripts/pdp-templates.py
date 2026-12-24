@@ -786,6 +786,22 @@ def follow(data, plan, sample):
         v = b["settings"]
         if b["type"] == "row" and v.get("label") in plan.get("spec_rows", {}):
             v["value"] = plan["spec_rows"][v["label"]][1] or v["value"]
+    # rows of the team's workbook that their list did not have yet, each right after the row it belongs to
+    ours = [k for k in spec["blocks"] if k.startswith("row_os26_")]
+    for k in ours:
+        del spec["blocks"][k]
+    spec["block_order"] = [k for k in spec["block_order"] if k not in ours]
+    for after, rows in plan.get("spec_add", {}).items():
+        at = [k for k in spec["block_order"] if spec["blocks"][k]["settings"].get("label") == after]
+        if len(at) != 1:
+            raise SystemExit("%s: the list of numbers has %d rows \"%s\"; spec_add in scripts/pdp-plans.py puts rows after it" % (plan["name"], len(at), after))
+        for label, value in reversed(rows):
+            if any(b["settings"].get("label") == label for b in spec["blocks"].values()):
+                raise SystemExit("%s: the team's list has \"%s\" itself now: take it out of spec_add in scripts/pdp-plans.py" % (plan["name"], label))
+            key = "row_os26_%s" % PLAIN(label)
+            spec["blocks"][key] = {"type": "row", "settings": {"label": label, "value": value, "value_note": ""}}
+            spec["block_order"].insert(spec["block_order"].index(at[0]) + 1, key)
+    assert len(spec["block_order"]) <= 50, plan["name"]
     nav = sections[next(k for k in plan["flow"] if k.startswith("sticky_tab_nav"))]
     nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan["nav"]}
     nav["block_order"] = list(nav["blocks"])

@@ -784,5 +784,12 @@
  "Added at checkout": "Se añade al pagar",
  "Total before tax": "Total antes de impuestos",
  "Total before freight and tax": "Total antes de envío e impuestos",
- "Get a quote": "Pedir presupuesto"
+ "Get a quote": "Pedir presupuesto",
+ "The beam path is set before it ships, so there's nothing to align when it arrives.": "La trayectoria del haz se ajusta antes del envío, así que no hay nada que alinear cuando llega.",
+ "Laser safety": "Seguridad láser",
+ "Class {0} design": "Diseño Class {0}",
+ "Built-in bubble level": "Nivel de burbuja integrado",
+ "It arrives {0}% assembled, with no beam to align. Unpack, connect and load a cup.": "Llega montada al {0}% y sin haz que alinear. Desembala, conecta y coloca un vaso.",
+ "Tumblers with handles, bottles and bowls, from {0} to {1} in across.": "Vasos con asa, botellas y cuencos, de {0} a {1} in de diámetro.",
+ "No mirrors to adjust": "Sin espejos que ajustar"
 }

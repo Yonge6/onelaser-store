@@ -416,6 +416,20 @@
         "card_2": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/2A81C3FB-2816-4CCF-90D0-1FFC24A65710.jpg",
+            "size": "core",
+            "claim": "3W / 5W infrared option",
+            "title": "Mark bare metal, too.",
+            "text": "Add an infrared module to mark aluminum, brass, copper and more.",
+            "lead": "A CO₂ laser can't mark bare metal. The infrared module can, right on the same machine.",
+            "facts": "3W or 5W module|Aluminum, brass, copper|Sold separately",
+            "sections": "",
+            "items": "2A81C3FB-2816-4CCF-90D0-1FFC24A65710.jpg | Add it when you need it | The 3W and 5W infrared modules are sold separately. They mount beside the CO₂ head and run from LightBurn.\nicon:ruler | Plan your layout | With the module on, the work area gets smaller, and the two lasers take turns, never both at once."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
             "image": "shopify://shop_images/CO2_Laser_99b7f656-b33c-41a1-a38b-dbd891ef7c4a.png",
             "size": "core",
             "claim": "90W glass tube",
@@ -429,7 +443,7 @@
             "proof_video": "fdmr7l_crhI"
           }
         },
-        "card_3": {
+        "card_4": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/lQLPJwXh-MRt8knNArzNBJywhEFHNP2QhJMJpQlShJ3ZAg_1180_700.png",
@@ -443,7 +457,7 @@
             "items": "767762bfc00d23242d6c2e361bf9ec0f_5f8093a7-b0df-477d-9064-568a1fd44b6d.webp | Built in, not an add-on | Low air keeps corners and fine engraving clean. High air clears the cut. The switch follows the job your software sends. | wide"
           }
         },
-        "card_4": {
+        "card_5": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/More_features-4_7ece4b70-b9ea-44d2-8f5b-056badaa9cb7.png",
@@ -455,20 +469,6 @@
             "facts": "Autofocus|Red-dot positioning|Tool-free lens change",
             "video": "https://www.1laser.com/cdn/shop/videos/c/vp/3c358b3af0db43979541e8293ed489ce/3c358b3af0db43979541e8293ed489ce.HD-720p-4.5Mbps-81776550.mp4",
             "sections": "one_image_grid_text_ncQRbb"
-          }
-        },
-        "card_5": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/More_features-1_c19d9231-17b8-40ef-9ac6-099d31faca5d.png",
-            "size": "core",
-            "claim": "1.77 in pass-through",
-            "title": "Long boards slide right through.",
-            "text": "Doors front and back, so the bed doesn't limit the length.",
-            "lead": "Feed a long board through the front and out the back, and work it section by section.",
-            "facts": "1.77 in (45 mm) high opening|Front and rear doors|Longer than the bed",
-            "sections": "",
-            "items": "More_features-1_c19d9231-17b8-40ef-9ac6-099d31faca5d.png | Longer than the bed? Feed it through | The pass-through takes stock up to 1.77 in (45 mm) thick, so signs, planks and long panels go through in sections."
           }
         }
       },
@@ -504,14 +504,14 @@
         "card_7": {
           "type": "card",
           "settings": {
-            "image": "shopify://shop_images/2A81C3FB-2816-4CCF-90D0-1FFC24A65710.jpg",
-            "title": "Mark metal with one add-on",
+            "image": "shopify://shop_images/More_features-1_c19d9231-17b8-40ef-9ac6-099d31faca5d.png",
+            "title": "Long boards slide right through",
             "group": "Materials and projects",
-            "text": "An optional infrared module marks aluminum, brass, copper and more.",
-            "lead": "CO₂ light can't mark bare metal. The infrared module can, on the same machine.",
-            "facts": "3W or 5W module|Aluminum, brass, copper|Sold separately",
+            "text": "Doors front and back, so the bed doesn't limit the length.",
+            "lead": "Feed a long board through the front and out the back, and work it section by section.",
+            "facts": "1.77 in (45 mm) high opening|Front and rear doors|Longer than the bed",
             "sections": "",
-            "items": "2A81C3FB-2816-4CCF-90D0-1FFC24A65710.jpg | Plug it in when you need it | The 3W and 5W infrared modules are sold separately. They mount beside the CO₂ head and run from LightBurn."
+            "items": "More_features-1_c19d9231-17b8-40ef-9ac6-099d31faca5d.png | Longer than the bed? Feed it through | The pass-through takes stock up to 1.77 in (45 mm) thick, so signs, planks and long panels go through in sections."
           }
         },
         "card_8": {
@@ -556,6 +556,19 @@
         "card_11": {
           "type": "card",
           "settings": {
+            "title": "Open the lid and the laser stops",
+            "group": "Safety and reliability",
+            "text": "A Class 1 machine with switches on the lid, side panels and scrap door.",
+            "lead": "The beam stays inside: the laser won't fire while the machine is open.",
+            "facts": "Class 1 machine|Lid and door switches|Stops when it runs too hot",
+            "image_asset": "os26-cobra-side-8.webp",
+            "sections": "",
+            "items": "os26-cobra-side-8.webp | Closed while it works | Switches on the lid, the side panels and the scrap door keep the laser from firing until everything is shut.\nicon:heat | Too hot? It stops | A heat alarm watches the machine, stops the job and warns you.\nicon:power | Power outage? Pick up where you stopped | When the power comes back, the machine goes on with the job it was on."
+          }
+        },
+        "card_12": {
+          "type": "card",
+          "settings": {
             "image": "shopify://shop_images/lQLPJwGnrE0lkknNArzNBJywix_ajoxTUYsJpQlShJ3ZAQ_1180_700.png",
             "title": "Steady at full speed",
             "group": "Safety and reliability",
@@ -566,7 +579,7 @@
             "items": "lQLPJwGnrE0lkknNArzNBJywix_ajoxTUYsJpQlShJ3ZAQ_1180_700.png | The bed moves as one | Synchronized belts take the slack out of the lift, so the bed stays even as it moves.\nicon:tested | A gantry that doesn't flex | It is extruded in one piece from aerospace-grade aluminum and tested for noise, vibration and harshness."
           }
         },
-        "card_12": {
+        "card_13": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png",
@@ -579,7 +592,7 @@
             "items": "1698FAB1FAD-47C3-4F4C-9641-ECBDFEC6B283.png | Checked before it leaves | Each unit is put together and run through its tests at our factory.\nlQLPJxhQbiN4_SnNA8DNCWCwm-i4f9JrNxYJpKyBaZhEAA_2400_960.webp | People who pick up the phone | From setup and training to repairs, you talk to a real team. On-site service is offered across the U.S."
           }
         },
-        "card_13": {
+        "card_14": {
           "type": "card",
           "settings": {
             "title": "Room for full-size work",
@@ -592,7 +605,7 @@
             "items": "os26-cobra-full-8.webp | Measure the doorway first | The machine is 58 × 41 × 26 in (1,470 × 1,040 × 670 mm) and weighs 397 lb (180 kg). Check the door, the floor and the turning space."
           }
         },
-        "card_14": {
+        "card_15": {
           "type": "card",
           "settings": {
             "title": "Know what it needs",
@@ -615,7 +628,8 @@
         "card_11",
         "card_12",
         "card_13",
-        "card_14"
+        "card_14",
+        "card_15"
       ],
       "settings": {
         "heading": "More Cobra 8 features.",
@@ -861,6 +875,14 @@
             "value_note": ""
           }
         },
+        "row_2_8": {
+          "type": "row",
+          "settings": {
+            "label": "Focal lenses",
+            "value": "2 in and 2.5 in, magnetic holder",
+            "value_note": ""
+          }
+        },
         "group_3": {
           "type": "group",
           "settings": {
@@ -899,6 +921,22 @@
             "value_note": ""
           }
         },
+        "row_3_5": {
+          "type": "row",
+          "settings": {
+            "label": "Tables",
+            "value": "Honeycomb and blade table",
+            "value_note": ""
+          }
+        },
+        "row_3_6": {
+          "type": "row",
+          "settings": {
+            "label": "Scrap drawer",
+            "value": "Included",
+            "value_note": ""
+          }
+        },
         "group_4": {
           "type": "group",
           "settings": {
@@ -933,7 +971,7 @@
           "type": "row",
           "settings": {
             "label": "Connectivity",
-            "value": "Wi-Fi",
+            "value": "Wi-Fi / USB",
             "value_note": ""
           }
         },
@@ -1015,13 +1053,59 @@
             "value_note": ""
           }
         },
+        "row_5_6": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary port",
+            "value": "4-pin",
+            "value_note": ""
+          }
+        },
         "group_6": {
+          "type": "group",
+          "settings": {
+            "group_title": "Safety"
+          }
+        },
+        "row_6_1": {
+          "type": "row",
+          "settings": {
+            "label": "Laser safety",
+            "value": "Class 1 machine",
+            "value_note": ""
+          }
+        },
+        "row_6_2": {
+          "type": "row",
+          "settings": {
+            "label": "Interlocks",
+            "value": "Lid, side panels and scrap door",
+            "value_note": ""
+          }
+        },
+        "row_6_3": {
+          "type": "row",
+          "settings": {
+            "label": "Heat alarm",
+            "value": "Included",
+            "value_note": ""
+          }
+        },
+        "row_6_4": {
+          "type": "row",
+          "settings": {
+            "label": "Status light",
+            "value": "On the front door",
+            "value_note": ""
+          }
+        },
+        "group_7": {
           "type": "group",
           "settings": {
             "group_title": "Air & exhaust"
           }
         },
-        "row_6_1": {
+        "row_7_1": {
           "type": "row",
           "settings": {
             "label": "Air assist",
@@ -1029,7 +1113,7 @@
             "value_note": ""
           }
         },
-        "row_6_2": {
+        "row_7_2": {
           "type": "row",
           "settings": {
             "label": "Exhaust fan",
@@ -1052,11 +1136,14 @@
         "row_2_5",
         "row_2_6",
         "row_2_7",
+        "row_2_8",
         "group_3",
         "row_3_1",
         "row_3_2",
         "row_3_3",
         "row_3_4",
+        "row_3_5",
+        "row_3_6",
         "group_4",
         "row_4_1",
         "row_4_2",
@@ -1072,9 +1159,15 @@
         "row_5_3",
         "row_5_4",
         "row_5_5",
+        "row_5_6",
         "group_6",
         "row_6_1",
-        "row_6_2"
+        "row_6_2",
+        "row_6_3",
+        "row_6_4",
+        "group_7",
+        "row_7_1",
+        "row_7_2"
       ],
       "name": "Product-specs-accordion",
       "settings": {

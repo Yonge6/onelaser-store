@@ -784,5 +784,12 @@
  "Added at checkout": "チェックアウト時に加算",
  "Total before tax": "税抜合計",
  "Total before freight and tax": "送料・税抜きの合計",
- "Get a quote": "見積もり"
+ "Get a quote": "見積もり",
+ "The beam path is set before it ships, so there's nothing to align when it arrives.": "光路は出荷前に調整済み。届いてからの調整は不要です。",
+ "Laser safety": "レーザーの安全性",
+ "Class {0} design": "Class {0} 設計",
+ "Built-in bubble level": "水準器を内蔵",
+ "It arrives {0}% assembled, with no beam to align. Unpack, connect and load a cup.": "{0}%組み立て済みで届き、光軸調整も不要。開梱して接続し、カップをセットするだけです。",
+ "Tumblers with handles, bottles and bowls, from {0} to {1} in across.": "取っ手付きタンブラー、ボトル、ボウルに対応。直径{0}～{1} in。",
+ "No mirrors to adjust": "ミラー調整は不要"
 }

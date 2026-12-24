@@ -784,5 +784,12 @@
  "Added at checkout": "结账时加收",
  "Total before tax": "税前合计",
  "Total before freight and tax": "运费和税前合计",
- "Get a quote": "获取报价"
+ "Get a quote": "获取报价",
+ "The beam path is set before it ships, so there's nothing to align when it arrives.": "光路在出厂前已调好，到货后无需再调。",
+ "Laser safety": "激光安全",
+ "Class {0} design": "Class {0} 设计",
+ "Built-in bubble level": "内置水平仪",
+ "It arrives {0}% assembled, with no beam to align. Unpack, connect and load a cup.": "到货时已装好 {0}%，无需调光路。拆箱、接线、放上杯子就能用。",
+ "Tumblers with handles, bottles and bowls, from {0} to {1} in across.": "带把手的保温杯、瓶子和碗都能放，直径 {0} 至 {1} in。",
+ "No mirrors to adjust": "不用调镜片"
 }

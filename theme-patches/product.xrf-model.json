@@ -628,12 +628,12 @@
           "settings": {
             "title": "Easy to share a room with",
             "group": "Safety and reliability",
-            "text": "Runs under 65 dB, with extraction built in and a drawer for the scraps.",
+            "text": "Runs under 65 dB, with extraction built in and FumeGuard™ watching the air.",
             "lead": "Less noise, less smoke and less sweeping up at the end of the day.",
-            "facts": "Under 65 dB|Extraction built in|Pull-out debris drawer",
+            "facts": "Under 65 dB|FumeGuard™ monitoring|Pull-out debris drawer",
             "image_asset": "os26-xrf-quiet.webp",
             "sections": "",
-            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
+            "items": "os26-xrf-quiet.webp | Quieter while you work | The fans follow the load, so the machine stays under 65 dB.\nicon:air | Smoke goes out, not up | Built-in extraction pulls smoke off the bed and out through the duct.\nicon:tested | FumeGuard™ keeps watch | It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.\nicon:box | Scraps in a drawer | Small cut-outs fall into a drawer. Slide it out, empty it, and go on."
           }
         },
         "card_14": {

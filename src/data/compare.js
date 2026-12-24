@@ -46,8 +46,8 @@ const COBRA_COMMON = {
   "Autofocus": "✓",
   "Camera": "16 MP",
   "Red dot positioning": "✓",
-  "Connectivity": "Wi-Fi",
-  "Software": "LightBurn",
+  "Connectivity": "Wi-Fi / USB",
+  "Software": "LightBurn / RDWorks",
   "Control panel": "GT5c",
 };
 const HYDRA2_COMMON = {

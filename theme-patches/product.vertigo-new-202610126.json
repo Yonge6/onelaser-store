@@ -521,7 +521,7 @@
             "image": "shopify://shop_images/vertigo-mixed-range-editorial-v3.webp",
             "title": "Pens to pet bowls",
             "group": "Materials and projects",
-            "text": "Holds round pieces from 0.62 in up to 9.05 in across.",
+            "text": "Tumblers with handles, bottles and bowls, from 0.62 to 9.05 in across.",
             "lead": "From slim cylinders to wide bowls, on one machine.",
             "facts": "0.62–9.05 in across|Autofocus from 3.5 in|11.81 in of travel",
             "sections": "",
@@ -599,11 +599,11 @@
             "image": "shopify://shop_images/vertigo-workflow-ready-light-20261222.webp",
             "title": "Ready in about 15 minutes",
             "group": "Size and setup",
-            "text": "It arrives 99% assembled. Unpack, connect, load a cup.",
+            "text": "It arrives 99% assembled, with no beam to align. Unpack, connect and load a cup.",
             "lead": "Most of the work is done before it reaches you.",
             "facts": "99% pre-assembled|About 15 minutes to set up|Hose, cables and tools included",
             "sections": "",
-            "items": "vertigo-workflow-ready-light-20261222.webp | Out of the box and working | Check your power, venting, clamping and focus, then run a first cup.\nicon:box | What comes in the box | Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive."
+            "items": "vertigo-workflow-ready-light-20261222.webp | Out of the box and working | Check your power, venting, clamping and focus, then run a first cup.\nicon:target | No mirrors to adjust | The beam path is set before it ships, so there's nothing to align when it arrives.\nicon:box | What comes in the box | Power and USB cables, a 4 in exhaust hose, short and extended jaws, hex keys and a USB drive."
           }
         },
         "card_14": {
@@ -1170,12 +1170,37 @@
             "value": "USB drive / labels / stickers",
             "value_note": "Confirm final bundle contents at checkout"
           }
+        },
+        "row_os26_Leveling": {
+          "type": "row",
+          "settings": {
+            "label": "Leveling",
+            "value": "Built-in bubble level",
+            "value_note": ""
+          }
+        },
+        "row_os26_Noise": {
+          "type": "row",
+          "settings": {
+            "label": "Noise",
+            "value": "About 70 dB",
+            "value_note": ""
+          }
+        },
+        "row_os26_Lasersafety": {
+          "type": "row",
+          "settings": {
+            "label": "Laser safety",
+            "value": "Class 1 design",
+            "value_note": ""
+          }
         }
       },
       "block_order": [
         "group_pc4pJD",
         "row_MCmcVh",
         "row_Caf746",
+        "row_os26_Leveling",
         "row_FHawcU",
         "group_G6mbhK",
         "row_a6dBqh",
@@ -1184,6 +1209,7 @@
         "row_kaMy8q",
         "row_YhqQC7",
         "row_yPhyJy",
+        "row_os26_Noise",
         "group_RnE4FM",
         "row_XKBwYm",
         "row_epDGQ7",
@@ -1193,6 +1219,7 @@
         "row_6ci8nE",
         "row_wGGNc8",
         "row_dKaQA4",
+        "row_os26_Lasersafety",
         "group_h4RdmA",
         "row_Kjpxic",
         "row_VJGATa",
