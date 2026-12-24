@@ -607,6 +607,7 @@ export default {
   "Specs and good to know": "Daten und Wissenswertes",
   "{name} at a glance": "{name} im Überblick",
   "See full specs and reviews": "Alle Daten und Bewertungen",
+  "Questions before it goes on sale?": "Fragen vor dem Verkaufsstart?",
   "Not ready to order yet?": "Noch nicht bereit zu bestellen?",
   "Get a written quote for the {name} with your answers attached, or talk it through with a laser expert.": "Erhalten Sie ein schriftliches Angebot für die {name} mit Ihren Antworten oder sprechen Sie mit einem Laserexperten.",
   "Shop with AI": "Mit KI einkaufen",

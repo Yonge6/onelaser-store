@@ -47,9 +47,9 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4"/></svg>
     <span>30-day returns<small>See return terms and fees</small></span>{{ go }}
   </a>
-  <a class="os26-pdp-row" href="{{ routes.root_url | append: '/pages/warranty-policy' | replace: '//', '/' }}" data-os26-doc=".shopify-section[id$='__main'] .rte" data-os26-title="Limited warranty">
+  <a class="os26-pdp-row" href="{{ routes.root_url | append: '/pages/warranty-policy' | replace: '//', '/' }}" data-os26-doc=".shopify-section[id$='__main'] .rte" data-os26-title="Limited warranty"{% if product.handle contains 'cobra-galvo' %} data-os26-note="The terms for this machine aren't on this page yet. We'll add them before it goes on sale."{% endif %}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
-    <span>Limited warranty<small>See what is covered and for how long</small></span>{{ go }}
+    <span>Limited warranty<small>{% if product.handle contains 'cobra-galvo' %}Terms will be posted before it goes on sale{% else %}See what is covered and for how long{% endif %}</small></span>{{ go }}
   </a>
   <a class="os26-pdp-row" href="{{ routes.root_url | append: '/pages/contact-us' | replace: '//', '/' }}" data-os26-help data-os26-title="U.S.-based support">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2zM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2zM18 18c0 2-2 3-5 3"/></svg>

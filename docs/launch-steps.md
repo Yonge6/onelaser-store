@@ -68,7 +68,7 @@
 - [ ] 拿量产样机核对渲染图：外壳颜色、丝印、按键、背面接口、铭牌。Codex 的背面渲染带着样品铭牌（Class 2、CE、AC 110 V，和资料表的 Class 4 对不上），图库背面图和接口图上已经擦掉（`3d-models/cobra-galvo/work/plate.py`）；拿到真实铭牌后再补。两个型号的 360° 背面几帧和短片也要一起核对。
 - [ ] 成品图（彩色金属、杯子、吊牌等）和场景图是 ChatGPT 出的，有实拍后换掉。
 - [ ] 清掉草稿主题里没人用的 `assets/os26-tmp-galvo-*`（18 个，在后台的代码编辑器里删）。
-- [ ] 质保条款写进 `scripts/pdp-plans.py` 的 `WARRANTY["galvo"]`，购物车的质保标记（`scripts/cart-drawer-snippets.mjs`）一起改。
+- [ ] 质保条款写进质保政策页和 `scripts/pdp-plans.py` 的 `WARRANTY["galvo"]`，再去掉 `snippets/os26-pdp.liquid` 里"条款稍后公布"的两句（`check-pdp.mjs` 会提醒），购物车的质保标记（`scripts/cart-drawer-snippets.mjs`）一起改。
 - [ ] 问答里的"什么时候能买"换掉；购买区加回运费和发货时间（方案里的 `delivery=`，现在是占位的 xx）。
 - [ ] 从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，再决定放进哪个菜单、分类和对比。
 - [ ] 购物车里只有它时，推荐的只有 LightBurn 和培训，没有板材（`DRAWER_MATERIALS.galvo`）。团队确认它能打哪些材料、配哪个旋转轴后再加。

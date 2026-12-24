@@ -792,7 +792,7 @@ def follow(data, plan, sample):
     us_units(sections)
     copy_errors(sections)
     spec = sections[plan["specs"]]
-    spec["settings"].update(section_id="Specs", subheading="", heading="Specifications.", description=NOTE)
+    spec["settings"].update(section_id="Specs", subheading="", heading="Specifications.", description=plan.get("specs_note", NOTE))
     for b in spec["blocks"].values():
         v = b["settings"]
         if b["type"] == "row" and v.get("label") in plan.get("spec_rows", {}):

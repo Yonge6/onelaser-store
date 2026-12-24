@@ -244,7 +244,7 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
   // a machine that is in no line of the comparison (Cobra Galvo, a fiber laser among CO₂ ones): the call alone
-  if (talk && !COMPARE_LINES.some(([, l]) => l.includes(handle))) return <section className="cm-entry"><TalkBand /></section>;
+  if (talk && !COMPARE_LINES.some(([, l]) => l.includes(handle))) return <section className="cm-entry"><TalkBand handle={handle} /></section>;
   if (!here || list.length < 2) return null;
   const start = startSet(list, handle);
   const show = bandSet(list, handle);
@@ -281,7 +281,7 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
           return <Turning key={m.handle} tag="li" m={m} dark={dark}>{(picture) => at ? <div className="cm-entry-m here">{card(picture)}</div> : <button type="button" className="cm-entry-m" aria-haspopup="dialog" aria-label={tf("Compare {a} with {b}", { a: plain(here), b: plain(m) })} onClick={() => go(m.handle)}>{card(picture)}</button>}</Turning>;
         })}
       </ul>
-      {talk && <TalkBand />}
+      {talk && <TalkBand handle={handle} />}
       {picks && <CompareSheet handle={handle} picks={picks} onPicks={setPicks} onClose={() => setPicks(null)} />}
     </section>
   );

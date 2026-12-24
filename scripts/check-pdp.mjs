@@ -446,6 +446,26 @@ if ((script.match(/os26-pdp-off/g) || []).length < 2 || !section.includes("html:
   if (!/\.os26-group \.os26-group-item:not\(\.os26-group-item--wide\):has\(\.os26-group-pic\) \{[^}]*grid-template-columns: minmax\(0, 2fr\) minmax\(0, 1fr\)/.test(css)) fails.push("pdp.css: every picture of a feature popup takes two thirds of the width, so it is two thirds as high without being cut");
 }
 
+/* The section bar marks the part the page stands at, however fast the visitor swiped there: the theme's own script only marks a part while its
+   top crosses a thin band, and the questions and the footer still read "Specs" (all machine pages, 12-24). */
+{
+  const js = read("src/shopify/pdp.js"), src = /const partAt = (.*);/.exec(js)?.[1];
+  if (!src) fails.push("pdp.js: partAt is gone, so the section bar is back to the theme's own marking, which skips parts on a quick swipe");
+  else {
+    const partAt = new Function(`return ${src}`)();
+    for (const [tops, want, when] of [[[900, 1800, 2700], -1, "above the first part"], [[300, 1200, 2100], 0, "in the first part"], [[-3000, -900, -200], 2, "in the last part or the footer, after a jump"], [[-900, 200, 1500], 1, "in the middle"]])
+      if (partAt(tops, 340) !== want) fails.push(`pdp.js: ${when} the section bar marks part ${partAt(tops, 340)}, not ${want}`);
+    if (!/addEventListener\("scroll", \(\) => \{ mark\(\); clearTimeout\(rest\); rest = setTimeout\(mark, /.test(js)) fails.push("pdp.js: the section bar must be marked on every scroll and once more at rest (the theme's script speaks after ours)");
+  }
+}
+/* The warranty page has no terms for the Cobra Galvo, but does say "Cobra Series: 1-Year": while its terms are open, its card and the popup say so. */
+{
+  const open = /WARRANTY\["galvo"\] = \([^\n]*will be listed/.test(read("scripts/pdp-plans.py")), box = read("shopify-theme/snippets/os26-pdp.liquid");
+  const said = /contains 'cobra-galvo' %\} data-os26-note="/.test(box) && /contains 'cobra-galvo' %\}Terms will be posted/.test(box), shown = /replaceChildren\(\.\.\.note\(row\), part/.test(read("src/shopify/pdp.js"));
+  if (open && !(said && shown)) fails.push("Cobra Galvo: its warranty terms are open, and its warranty card or popup (os26-pdp.liquid, note() in pdp.js) does not say so: the Cobra Series terms read as its own");
+  if (!open && /data-os26-note=|Terms will be posted/.test(box)) fails.push("Cobra Galvo: its warranty terms are set now: take \"Terms will be posted\" and data-os26-note out of snippets/os26-pdp.liquid");
+}
+
 const dir = mkdtempSync(join(tmpdir(), "os26-pdp-"));
 try {
   execFileSync("python3", ["-I", "scripts/pdp-templates.py", "theme-patches", dir], { stdio: "pipe" });

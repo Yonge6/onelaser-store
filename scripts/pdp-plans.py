@@ -627,6 +627,7 @@ def cobra(n):
 GV = "os26-galvo-"
 WARRANTY["galvo"] = ("Limited Warranty", "The terms for this machine will be listed here before it goes on sale.", "The terms for this machine will be listed before it goes on sale.")
 GALVO = dict(
+    specs_note="The numbers for both versions. Check your power outlet and ventilation with us before you order.",  # it stands on a bench: no doorway to measure
     family="galvo", grid=True, heading="What Cobra Galvo does for your shop.", text="Five things that matter when you mark metal for a living.", more_heading="More Cobra Galvo features.",
     cards=[
         dict(size="top", claim="Color on metal", title="Color on steel with the M60.", text="The M60 brings out gold, blue, violet and more on bare metal.",

@@ -453,12 +453,22 @@
     } else {
       panel.innerHTML = '<div class="os26-doc-wait" role="status" aria-label="Loading…"><i></i><i></i><i></i><i></i><i></i></div>';
       readPage(row.href, row.dataset.os26Doc).then(
-        (part) => panel.replaceChildren(part, more(row)),
+        (part) => panel.replaceChildren(...note(row), part, more(row)),
         () => { if (sheet.open) location.href = row.href; } // the page could not be read: go to it instead
       );
     }
     if (openPanel(row.dataset.os26Title, panel, row.hasAttribute("data-os26-help") ? "compact" : "read")) e.preventDefault();
   });
+  // a machine the warranty page does not list yet says so before that page's words (os26-pdp.liquid): under "Cobra Series:
+  // 1-Year" the Cobra Galvo's visitor took those terms for its own
+  const note = (row) => {
+    const text = /warranty/.test(row.dataset.os26Doc + row.getAttribute("href")) && box.querySelector("[data-os26-note]")?.dataset.os26Note;
+    if (!text) return [];
+    const p = document.createElement("p");
+    p.className = "os26-doc-note";
+    p.textContent = text;
+    return [p];
+  };
   const more = (row) => {
     const a = document.createElement("a");
     a.className = "os26-doc-more";
@@ -983,13 +993,26 @@
     if (!row || e.defaultPrevented || e.target.closest("input, select, option, label, a, button, .lb-spc-image-cont, .lb-spc-details-name, .lb-spc-details-btm")) return;
     row.querySelector("input.lb-spc-details-checkbox:not(:disabled)")?.click();
   });
-  // the page's section bar marks the part being read: above the first part (the buy area) none, where it kept the last one
+  // the page's section bar marks the part being read. The section's own script marks a part only while its top crosses a thin
+  // band, so a quick swipe skipped parts (the questions and the footer still said "Specs", every machine page, 12-24):
+  // counted from where the page stands instead, and once more when it has come to rest, after that script has spoken.
   {
-    const tabs = document.querySelector(".sticky-tab-nav"), first = document.getElementById("Highlights");
-    if (tabs && first) {
-      const clear = () => { if (first.getBoundingClientRect().top > window.innerHeight * 0.4) tabs.querySelector(".sticky-tab-nav__item.is-active")?.classList.remove("is-active"); };
-      window.addEventListener("scroll", clear, { passive: true });
-      clear();
+    const bar = document.querySelector(".sticky-tab-nav"), at = bar?.querySelector(".js-current-index");
+    const parts = [...(bar?.querySelectorAll(".sticky-tab-nav__item") || [])].map((tab) => ({ tab, part: document.getElementById(tab.dataset.target) })).filter((x) => x.part);
+    // the last part whose top has passed the line; -1 above the first one (the buy area): none is marked there
+    const partAt = (tops, line) => tops.reduce((now, top, i) => (top <= line ? i : now), -1);
+    if (parts.length) {
+      let rest = 0;
+      const mark = () => {
+        const now = partAt(parts.map((x) => x.part.getBoundingClientRect().top), window.innerHeight * 0.4);
+        parts.forEach(({ tab }, i) => {
+          if (tab.classList.contains("is-active") !== (i === now)) tab.classList.toggle("is-active", i === now);
+          if (i === now) tab.setAttribute("aria-current", "true"); else tab.removeAttribute("aria-current");
+        });
+        if (at && now >= 0 && at.textContent !== parts[now].tab.dataset.index) at.textContent = parts[now].tab.dataset.index;
+      };
+      window.addEventListener("scroll", () => { mark(); clearTimeout(rest); rest = setTimeout(mark, 140); }, { passive: true });
+      mark();
     }
   }
   // a video's card plays it wherever it is clicked, its words too, not only the picture

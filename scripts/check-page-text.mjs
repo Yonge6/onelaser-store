@@ -75,6 +75,7 @@ for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra", 
     const html = await engine.parseAndRender(src, { is_soon: price ? "" : "soon", theme: { role: "unpublished" }, product: { handle, title: "Cobra Galvo", type: "Laser", price, variants: [{}, {}] }, shop: { enabled_payment_types: [] }, routes: { root_url: "/" } });
     if (html.includes("price-os26-draft") === price > 0) bad.push(`check-page-text.mjs: the buy box of ${page} is not the one its page has, so its words are not looked at`);
     for (const t of html.replace(/<(svg|style|script)[\s\S]*?<\/\1>/g, "<>").replace(/<!--[\s\S]*?-->/g, "").split(/<[^>]*>/)) if (!/^\s*(Cobra Galvo|\(626\).*)?\s*$/.test(t)) want(page, t, "snippets/os26-pdp.liquid");
+    for (const [, t] of html.matchAll(/data-os26-note="([^"]*)"/g)) want(page, t, "the warranty popup's note in snippets/os26-pdp.liquid");
   }
 }
 const SAME = /(?<![A-Za-z])(?:mm|in|lb|kg|dB|GB|Hz|DPI|dpi|MP|RF|USB|Wi-Fi|GT5c?|macOS|Windows|LightBurn|MakerBoost|AI|RDWorks|FumeGuard™|XFocus™|XRF|Hydra|Cobra|VertiGo|Gen2|Pro)(?![A-Za-z])/g;
@@ -97,7 +98,7 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
     // the question list: a link or bold word cuts an answer into pieces, and each piece is looked up on its own
     if (x.type === "product-feature-faq") say.push(x.settings.title, ...blocks.flatMap((c) => [c.question, ...(c.answer || "").split(/<[^>]+>/)]));
     if (x.type === "one-combination-blocks") say.push(...blocks.flatMap((c) => [c.title, ...(c.description || "").split(/<[^>]+>/)]));
-    if (x.type === "Product-specs-accordion") say.push(...blocks.flatMap((c) => [c.group_title, c.label, c.value, c.value_note]));
+    if (x.type === "Product-specs-accordion") say.push(x.settings.description, ...blocks.flatMap((c) => [c.group_title, c.label, c.value, c.value_note]));
   }
   const html = [...say, ...Object.values(sections).filter((x) => x.type === "product-feature-faq" && !x.disabled).flatMap((x) => Object.values(x.blocks || {}).filter((b) => !b.disabled).map((b) => b.settings?.answer || ""))];
   // "See the <a>Refund Policy</a>.": the page adds the full stop, so the link's own words must not end with one (gpt-review 12-21)
