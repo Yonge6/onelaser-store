@@ -1302,8 +1302,9 @@
   }
 
   /* ---------- a tap on the big picture shows it full screen (the user, 12-17): arrows, swipe, a tap to look closer ---------- */
-  const shots = gallery ? [...gallery.querySelectorAll(".product__media-list .product__media-item")].filter((li) => li.querySelector("img")) : [];
-  if (shots.length) {
+  // asked anew each time: picking another option makes the theme put in a picture that was not there at the start
+  const shots = () => (gallery ? [...gallery.querySelectorAll(".product__media-list .product__media-item")].filter((li) => li.querySelector("img")) : []);
+  if (shots().length) {
     const full = (li) => {
       const img = li.querySelector("img");
       const best = (img.getAttribute("srcset") || "").split(",").map((s) => s.trim().split(/\s+/)).filter((x) => x[1]).sort((a, b) => parseInt(b[1]) - parseInt(a[1]))[0];
@@ -1319,7 +1320,7 @@
     document.body.append(box);
     const stage = $(".os26-lb-stage", box);
     const pic = $("img", box);
-    let at = 0, set = shots; // the pictures it goes through: the machine's, or those of an open popup
+    let at = 0, set = []; // the pictures it goes through: the machine's, or those of an open popup
     const pad = (n) => String(n).padStart(2, "0");
     const show = (i) => {
       at = (i + set.length) % set.length;
@@ -1386,16 +1387,21 @@
     gallery.addEventListener("click", (e) => {
       const li = e.target.closest(".product__media-list .product__media-item");
       if (!li || e.target.closest("button, a, video, deferred-media, .os26-media-arrow") || Math.abs(e.clientX - downX) > 8) return;
-      const list = shots.filter(shown), i = list.indexOf(li);
+      const list = shots().filter(shown), i = list.indexOf(li);
       if (i < 0) return;
       e.preventDefault();
       e.stopPropagation();
       openAt(i, list);
     }, true);
-    for (const li of shots) {
-      li.classList.add("os26-zoom-in");
-      (li.querySelector(".product-media-container") || li).insertAdjacentHTML("beforeend", LENS);
-    }
+    const dress = () => {
+      for (const li of shots()) {
+        if (li.classList.contains("os26-zoom-in")) continue;
+        li.classList.add("os26-zoom-in");
+        (li.querySelector(".product-media-container") || li).insertAdjacentHTML("beforeend", LENS);
+      }
+    };
+    dress();
+    new MutationObserver(dress).observe(gallery, { childList: true, subtree: true });
   }
 
   /* ---------- the older pages' spec table: first rows, then a button ---------- */
