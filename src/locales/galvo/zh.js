@@ -24,6 +24,8 @@ export default {
   "Metal tags, tools and nameplates": "金属吊牌、工具和铭牌",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Cobra 系列：顶级玻璃管激光，触手可及。Cobra Galvo 专打金属；Cobra 8、10、14 是 90–130W 玻璃管 CO₂ 落地机，切木板和亚克力。",
   "You can order it on this page now.": "现在就可以在这一页下单。",
+  "Tap a question below. For anything else, our team can help.": "点下面的问题就有答案。其他问题，我们的团队可以帮你。",
+  "Type your question…": "输入你的问题…",
   "On this page I can answer the questions below. For anything else, our team can help.": "在这一页，我可以回答下面这些问题。其他问题，我们的团队可以帮你。",
   "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "关于 Cobra Galvo 的这个问题，我们的团队可以回答。商品页有价格和完整参数。",
 };

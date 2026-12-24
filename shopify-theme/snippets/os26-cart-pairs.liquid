@@ -41,10 +41,10 @@
         if item.product.type == 'Refurbished machine'
           assign os26_kind = item.product.metafields.refurb.new_handle.value | default: 'vertigo' | append: ' ' | append: item.product.handle
         endif
-        if os26_kind contains 'vertigo'
-          assign os26_mats = os26_mats | append: ',makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
-        elsif os26_kind contains 'galvo'
+        if os26_kind contains 'galvo'
           assign os26_mats = os26_mats | append: ''
+        elsif os26_kind contains 'vertigo'
+          assign os26_mats = os26_mats | append: ',makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
         else
           assign os26_mats = os26_mats | append: ',makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-frosted-matte-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,1-8-glitter-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting,makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,1-8-translucent-acrylic-sheets-12-12-4-pack-for-laser-engraving-cutting'
         endif

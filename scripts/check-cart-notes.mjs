@@ -58,7 +58,8 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
   /* the Cobra Galvo marks metal, no sheet we sell; our software and training still go with it, and a CO₂ machine beside it keeps its sheets (gpt-review 12-24, blocked) */
   {
     const G = "cobra-galvo-fiber-laser-marking-machine", got = await drawn([[G, "Laser"]]), both = await drawn([[G, "Laser"], [products.find((p) => p.kind === "machine").handle, "Laser"]]);
-    if (got.some((x) => x.sheet) || !got.length) bad.push(`os26-cart-pairs with only the Cobra Galvo: ${got.map((x) => x.handle.slice(0, 40)) || "nothing"}; no sheet (DRAWER_MATERIALS.galvo in src/data/site.js), but LightBurn and training`);
+    const OURS = "engineer-1-on-1-training-support,lightburn-software-pro-license-key", used = await drawn([["refurbished-cobra-galvo-f30", "Refurbished machine", ""]]);
+    for (const list of [got, used]) if (list.map((x) => x.handle).sort().join() !== OURS) bad.push(`os26-cart-pairs with only the Cobra Galvo, new or refurbished: ${list.map((x) => x.handle.slice(0, 40)) || "nothing"}; no sheet (DRAWER_MATERIALS.galvo in src/data/site.js), but LightBurn and training`);
     if (!both.some((x) => x.sheet)) bad.push("os26-cart-pairs: next to a Cobra Galvo another machine lost its sheets");
   }
   /* refurbished: sheets for the machine it is; one that does not say gets only what every machine can work with */

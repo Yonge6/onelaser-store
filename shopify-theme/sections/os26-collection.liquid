@@ -24,7 +24,7 @@
   {%- for p in collection.products -%}
     {%- if p.type == 'Refurbished machine' -%}{%- continue -%}{%- endif -%}
     {%- if collection.handle == 'limited-offers' and p.available == false -%}{%- continue -%}{%- endif -%}
-    {%- if p.type == 'Laser' and p.price <= 0 -%}{%- continue -%}{%- endif -%}{%- comment -%} no price typed in yet: the page script leaves it out too (unpriced, src/lib.js), or "$0" shows until it runs {%- endcomment -%}
+    {%- if p.type == 'Laser' -%}{%- assign v = p.variants | where: 'available' | sort: 'price' | first -%}{%- unless v -%}{%- assign v = p.variants | sort: 'price' | first -%}{%- endunless -%}{%- if v.price <= 0 -%}{%- continue -%}{%- endif -%}{%- endif -%}{%- comment -%} no price typed in yet, of the option whose price would show (os26-list-price): the page script leaves it out too (unpriced, src/lib.js), or "$0" shows until it runs {%- endcomment -%}
     {%- assign os26_shown = os26_shown | plus: 1 -%}{%- capture os26_opts -%}{%- render 'os26-list-opts', p: p -%}{%- endcapture -%}{%- assign os26_opts = os26_opts | strip -%}{%- assign os26_has = os26_has | append: os26_opts -%}
     {%- capture os26_card -%}{% if collection.handle != 'limited-offers' %}{% render 'os26-pre-card-1', p: p %}{% render 'os26-pre-card-2', p: p %}{% endif %}{%- endcapture -%}
     {%- if os26_card contains '<article' -%}{{ os26_card }}

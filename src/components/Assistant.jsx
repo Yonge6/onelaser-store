@@ -194,7 +194,7 @@ const isBare = (s) => says(BARE, s) || (says(UNCOATED, s) && (says(METAL, s) || 
 /* PVC and vinyl give off chlorine gas under a laser. This comes before every other answer, whatever else is asked. */
 const PVC = /pvc|\bpvdf\b|vin[iy]l|\bvini?lo\b|ptfe|teflon|t[eé]flon|fluoro?(?:ethylen|carbon|polymer|[eé]thyl[eè]ne|etilen)|\bsintra\b|\bnaugahyde\b|聚氯乙烯|氯乙烯|乙烯基|聚四氟乙烯|特氟龙|铁氟龙|ビニール|ビニル|塩ビ|テフロン|フッ素樹脂/i;
 /* Every other plastic, foam or fibre we have no checked answer for: some give off toxic fumes or catch fire, so our team is asked first. */
-const PLASTIC = /plasti|kunststoff|\babs\b|\bpla\b|\bpetg\b|\bpet\b(?! ?(?:'s|photo|portrait|picture|image|tag|name|memorial|urn|gift|bowl|id\b|owner|product|store|business|shop|suppl|lover|item|stuff|collar|silhouette|sign|face|design))|polycarb|policarb|lexan|makrolon|hdpe|ldpe|polyeth|poliet|polyprop|polipro|coroplast|polystyr|poliest|styro|\bfoams?\b|\beva\b|nylon|polyam|delrin|acetal|\bpom\b|polyur|kydex|fib(?:er|re) ?glass|fibra de (?:vidrio|carbono|aramida)|carbon fib|fibre de (?:verre|carbone|aramide)|kohlefaser|\bg-?10\b|\bfr-?4\b|epoxy|resin|rubber|silicone|neoprene|faux leather|fake leather|vegan leather|pleather|塑料|聚碳酸酯|泡沫|玻璃纤维|碳纤维|树脂|橡胶|硅胶|プラスチック|ポリ|発泡|樹脂|ゴム|シリコン/i;
+const PLASTIC = /plasti|kunststoff|\babs\b|\bpla\b|\bpetg\b|\bpet\b(?! ?(?:'s|photo|portrait|picture|image|tag|name|memorial|urn|gift|bowl|id\b|owner|product|store|business|shop|suppl|lover|item|stuff|collar|silhouette|sign|face|design))|polycarb|policarb|lexan|makrolon|hdpe|ldpe|polyeth|poliet|polyprop|polipro|coroplast|polystyr|poliest|styro|\bfoams?\b|\beva\b|nylon|polyam|delrin|acetal|\bpom\b|polyur|kydex|fib(?:er|re) ?glass|fibra de (?!\d+\s*(?:w|v?watt|vatio|watio)|onelaser|cobra|mopa)|carbon fib|fibre de (?!\d+\s*(?:w|watt)|onelaser|cobra|mopa)|kohlefaser|\bg-?10\b|\bfr-?4\b|epoxy|resin|rubber|silicone|neoprene|faux leather|fake leather|vegan leather|pleather|塑料|聚碳酸酯|泡沫|玻璃纤维|碳纤维|树脂|橡胶|硅胶|プラスチック|ポリ|発泡|樹脂|ゴム|シリコン/i;
 const ASK_FIRST = "I don't have a checked answer for that material. Some give off toxic fumes or catch fire under a laser, so please ask our team before you engrave or cut it.";
 const PVC_NOTE = "No. Never cut or engrave PVC, vinyl or Teflon with a laser: the fumes are toxic and can damage the machine.";
 /* Questions about an order, a sample, a visit, or just a greeting: the page or the people who can help, never "Sorry, I didn't catch that". */
@@ -868,13 +868,13 @@ function galvoReply(s, page, tapped) {
   const call = withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]);
   const say1 = (text, more = {}) => ({ text, links: [...(!here && p ? [["View details", `/products/${GALVO}`]] : []), ...call], src: ["Product page"], next: here ? GALVO_CHIPS.filter((q) => !text.includes(GALVO_QUESTIONS.find((x) => x.q === q)?.a[0])).slice(0, 3).concat("Talk to a person") : ["Which laser fits me?", "Talk to a person"], ...more });
   const its = s.replace(/\b(?:the |a )?(?:cobra[\s-]+)?galvo\b/g, "it"), same = (q) => [q, say(q)].some((x) => [s, its].some((y) => bareWords(y) === bareWords(tidy(normalize(x)))));
+  if (PLASTIC.test(s)) return say1([ASK_FIRST]); // before any answer: what a material gives off comes first
   if (here || p) {
-    const known = GALVO_QUESTIONS.find((x) => same(x.q) || [s, its].some((y) => x.also?.test(y.replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim())));
+    const known = GALVO_QUESTIONS.find((x) => same(x.q) || [s, its].some((y) => x.also?.test(y.replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim())));
     if (known) return say1(known.a);
     if (same(GALVO_ORDER)) return say1(...galvoOrder(p));
   }
   if (here && tapped) return FROM_HOME;
-  if (PLASTIC.test(s)) return say1([ASK_FIRST]);
   if (here) return say1([GALVO_TEAM], { src: [], next: [...GALVO_CHIPS.slice(0, 2), GALVO_ORDER, "Talk to a person"] });
   return p ? say1([GALVO_AWAY], { src: [] }) : say1([tx(NOT_HERE, { name: /[fm][36]0/.test(named[0]) ? named[0].toUpperCase() : "Cobra Galvo" }), "Our team can help."], { src: [] });
 }
@@ -1259,6 +1259,11 @@ export default function Assistant({ product, guides, words = false }) { // words
                   <h2>{t("Need a hand with your machine?")}</h2>
                   <p>{t("Type what's happening, like “autofocus stops early”, to find a guide, or pick your machine below.")}</p>
                 </>
+              ) : page === GALVO ? (
+                <>
+                  <h2>{t("Questions about this one?")}</h2>
+                  <p>{t("Tap a question below. For anything else, our team can help.")}</p>
+                </>
               ) : product ? (
                 <>
                   <h2>{t("Questions about this one?")}</h2>
@@ -1342,7 +1347,7 @@ export default function Assistant({ product, guides, words = false }) { // words
           </div>
           <form className="ai-input" onSubmit={(e) => { e.preventDefault(); ask(text, true); }}>
             <span className="ai-input-ico" aria-hidden="true"><Icon name="sparkle" size={18} /></span>
-            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("Ask me anything…")} aria-label={t("Message")} />
+            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} placeholder={t(page === GALVO ? "Type your question…" : "Ask me anything…")} aria-label={t("Message")} />
             <button type="submit" disabled={!text.trim() || typing} aria-label={t("Send")}><Icon name="arrow" size={18} /></button>
           </form>
           <p className="ai-fine">{SHOP ? t("Instant answers from our catalog and store info. For anything else, talk to a person.") : t("Design draft: replies come from preset rules over the real catalog, not a live AI.")}</p>

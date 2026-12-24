@@ -4,8 +4,8 @@
    after keywords kept giving wrong answers: "60W MOPA" got the F30's price, "the 90W Cobra" this machine's). The buttons work as on every page.
    So: a new answer is a new question here, never a keyword. Every sentence stands on its page too (scripts/pdp-faq.py). */
 export const GALVO = "cobra-galvo-fiber-laser-marking-machine";
-/* The machine's names, and what only it is: our one fiber laser. The PiBurn Galvo Grip is an accessory we sell, and "galvo" is also a part of a laser. */
-export const GALVO_NAMED = /\bcobra[\s-]+galvo\b|(?<!piburn[\s-]+)\bgalvo\b(?![\s-]*(?:grip|chuck|rotary|controller|head|lens|mirror|motor))|\bf30\b|\bm60\b|\bmopa\b|fib(?:er|re)[\s-]lasers?\b|l[aá]ser(?:es)?(?: \S+)? de fibra|laser(?:s)?(?: \S+)? (?:à|a) fibre|faserlaser|光纤激光|ファイバーレーザー/;
+/* The machine's names, and MOPA, which only it is ("60瓦MOPA" is read as "60wmopa"). The PiBurn Galvo Grip is an accessory we sell, and "galvo" is also a part of a laser. */
+export const GALVO_NAMED = /\bcobra[\s-]+galvo\b|(?<!piburn[\s-]+)\bgalvo\b(?![\s-]*(?:grip|chuck|rotary|controller|head|lens|mirror|motor))|\bf30\b|\bm60\b|(?:(?<![a-z])|\dw)mopa(?![a-z])/;
 export const GALVO_SALE = "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.";
 /** Anything that is not one of the questions: typed on its page, and naming it on another one. */
 export const GALVO_TEAM = "On this page I can answer the questions below. For anything else, our team can help.";

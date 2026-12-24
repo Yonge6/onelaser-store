@@ -84,7 +84,7 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   if (!/const shown = \(li\) => li\.style\.display !== "none";/.test(pdp)) bad.push("pdp.js: shown() reads the inline style spin.js sets; the computed one is none for every picture but one on a desktop, and the enlarged view then holds a single picture");
   if (!/const shots = \(\) => /.test(pdp) || !/new MutationObserver\(dress\)\.observe\(gallery/.test(pdp)) bad.push("pdp.js: the pictures to enlarge must be asked anew at each tap (shots()): picking an option brings a picture that was not there at the start, and a tap on it opened nothing of ours"); }
 // the version picked (gpt-review 12-24, blocked): never an empty picture area, no change to a picture that is not the page's own, a clip for each version
-if (!/if \(start\) seen\(\); else setTimeout\(seen, \d+\);/.test(js)) bad.push("spin.js version(): after hiding the other version's pictures, seen() must bring one that may show, or the picture area stays white");
+if (!/^ +seen\(\); if \(!start\) setTimeout\(seen, \d+\);/m.test(js)) bad.push("spin.js version(): after hiding the other version's pictures, seen() must bring one that may show, or the picture area stays white");
 if (/querySelectorAll\(`img\[src\*="-\$/.test(js) || !/img\[src\*="\/os26-"\]\[src\*="-\$\{other\.key\}\.webp"\]/.test(js)) bad.push("spin.js version(): swap only the theme's own pictures (/os26-…); the cart's picture says which version was bought");
 {
   const { Liquid } = await import("liquidjs"), src = readFileSync("shopify-theme/snippets/os26-gallery-video.liquid", "utf8").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "");
@@ -98,12 +98,14 @@ if (/querySelectorAll\(`img\[src\*="-\$/.test(js) || !/img\[src\*="\/os26-"\]\[s
 {
   const src = /const seen = \(\) => \{\n[\s\S]*?\n {6}\};/.exec(js)?.[0];
   const row = (n, hidden, on) => { const c = new Set(on ? ["is-active"] : []); return { dataset: { mediaId: `s-${n}` }, style: { display: hidden ? "none" : "" }, offsetLeft: n, classList: { contains: (x) => c.has(x), toggle: (x, y) => (y ? c.add(x) : c.delete(x)) } }; };
-  for (const [what, rows, want] of [["the picture in view is the hidden version's", [row(1, true, true), row(2, true), row(3), row(4)], "s-3"], ["the picture in view may stay", [row(1, true), row(2), row(3, false, true)], "s-3"]]) {
+  for (const [what, rows, own, want, now = "m60"] of [["the picture in view is the hidden version's", [row(1, true, true), row(2, true), row(3), row(4)], [], "s-3"], ["the same, and a later picture names this version", [row(1, true, true), row(3), row(4)], [4], "s-4"], ["the picture in view may stay", [row(1, true), row(2), row(3, false, true)], [2], "s-3"],
+    ["no picture may show (gpt-review 12-24, blocked: an empty picture area)", [row(1, true, true)], [], "still /x-m60-c33.webp M60"], ["another version was picked meanwhile", [row(1, false, true), row(2)], [2], "s-1", "f30"]]) {
     const inside = { dataset: { mediaId: "1" }, style: { display: "" } }, thumbs = rows.map((r) => { const b = { current: r.classList.contains("is-active"), closest: () => ({ dataset: { target: r.dataset.mediaId } }), setAttribute() { b.current = true; }, removeAttribute() { b.current = false; } }; return b; });
-    const list = { children: rows, scrollTo() {} }, gallery = { querySelector: (q) => (q === ".product__media-list" ? list : rows.find((r) => r.classList.contains("is-active")) || null), querySelectorAll: (q) => (q.includes("data-target") ? thumbs : [rows[0], inside, ...rows.slice(1)]) };
-    try { new Function("gallery", `${src}\nseen();`)(gallery); } catch (e) { bad.push(`spin.js seen(): ${e.message}`); continue; }
-    const on = rows.filter((r) => r.classList.contains("is-active")).map((r) => r.dataset.mediaId).join(), marked = thumbs.filter((b) => b.current).map((b) => b.closest().dataset.target).join();
-    if (on !== want || marked !== want) bad.push(`spin.js seen(): ${what}: shows "${on}", small picture "${marked}", expected ${want}; look at the list's own rows only`);
+    let still = null; const list = { children: rows, scrollTo() {}, append: (x) => { still = x; }, querySelector: () => still };
+    const gallery = { dataset: { os26Version: now }, querySelector: (q) => (q === ".product__media-list" ? list : null), querySelectorAll: (q) => (q.includes("data-target") ? thumbs : [rows[0], inside, ...rows.slice(1)]) }, m = { key: "m60", name: "M60", first: "/x-m60-c00.webp" }, other = { key: "f30" };
+    try { new Function("gallery", "models", "m", "items", "make", "id", "HERO", `${src}\nseen(); seen();`)(gallery, [other, m], m, (o) => (o === other ? rows.filter((r) => own.includes(r.offsetLeft)) : []), () => ({ firstChild: {}, dataset: {}, offsetLeft: 0 }), (p, i) => p + i, 33); } catch (e) { bad.push(`spin.js seen(), ${what}: ${e.message}`); continue; }
+    const on = still ? `still ${still.firstChild.src} ${still.firstChild.alt}` : rows.filter((r) => r.classList.contains("is-active")).map((r) => r.dataset.mediaId).join(), marked = thumbs.filter((b) => b.current).map((b) => b.closest().dataset.target).join();
+    if (on !== want || marked !== (still ? "" : want)) bad.push(`spin.js seen(): ${what}: shows "${on}", small picture "${marked}", expected ${want}`);
   }
 }
 // os26-spin.liquid as the store draws it: what the script reads is whole for every machine, and "M60" is M60 however it is typed (gpt-review 12-24, blocked)

@@ -234,21 +234,29 @@
       if (gallery.dataset.os26Version === m.key) return;
       const start = !gallery.dataset.os26Version, fresh = start && m.key === drawn && m.first === first; // the version the theme drew the page with
       gallery.dataset.os26Version = m.key;
+      gallery.querySelector(".os26-spin-still")?.remove();
       for (const other of models) for (const li of items(other)) li.style.display = "";
       for (const li of items(m)) li.style.display = "none"; // the store pictures that name another version
       for (const s of gallery.querySelectorAll("slider-component")) s.resetPages?.();
-      // the picture in view was the other version's: the theme brings the picked option's own; without one, the first that may show (gpt-review 12-24)
+      // the picture in view was the other version's: one that names this version, or else the first that may show; the theme then brings the option's own, if it has one (gpt-review 12-24)
       // Only the list's own rows: the button inside a picture carries a data-media-id too, a bare number (gpt-review 12-24).
       const seen = () => {
+        if (gallery.dataset.os26Version !== m.key) return; // asked for before another one was picked
         const list = gallery.querySelector(".product__media-list"), rows = [...list.children].filter((x) => x.dataset.mediaId), may = (x) => x.style.display !== "none";
         if (rows.some((x) => may(x) && x.classList.contains("is-active"))) return;
-        const li = rows.find(may);
-        if (!li) return;
+        const own = models.filter((o) => o !== m).flatMap(items);
+        let li = rows.find((x) => may(x) && own.includes(x)) || rows.find(may);
         for (const x of rows) x.classList.toggle("is-active", x === li);
+        if (!li) { // the store has pictures of the other version only: this one's first view of the 360° (gpt-review 12-24)
+          if (list.querySelector(".os26-spin-still")) return;
+          li = make("li", "product__media-item grid__item slider__slide is-active os26-spin-still", '<img width="1000" height="1000">');
+          Object.assign(li.firstChild, { src: m.first.replace("-c00.webp", `-${id("c", HERO)}.webp`), alt: m.name });
+          list.append(li);
+        }
         for (const b of gallery.querySelectorAll("[data-target] button")) if (b.closest("[data-target]").dataset.target === li.dataset.mediaId) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
         list.scrollTo({ left: li.offsetLeft });
       };
-      if (start) seen(); else setTimeout(seen, 900);
+      seen(); if (!start) setTimeout(seen, 900);
       // the page's own pictures that carry the version's mark: os26-…-f30.webp and os26-…-m60.webp are the same view. Only the theme's files
       // (os26-): a picture of the product itself, in the cart for one, says what was bought and stays (gpt-review 12-24)
       for (const other of models) if (other !== m) for (const i of document.querySelectorAll(`img[src*="/os26-"][src*="-${other.key}.webp"]`)) i.src = i.src.replace(`-${other.key}.webp`, `-${m.key}.webp`);

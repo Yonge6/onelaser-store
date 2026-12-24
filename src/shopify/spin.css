@@ -12,6 +12,9 @@
   .product--thumbnail_slider .os26-spin-row { flex-wrap: wrap; }
   .product--thumbnail_slider .os26-spin-row .thumbnail-slider { width: 100%; }
 }
+/* the store has no picture of the picked version: the first view of its 360° stands in the big picture's place */
+.os26-spin-still { display: block !important; }
+.os26-spin-still img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .os26-spin-chip { display: flex; flex: none; align-items: center; justify-content: center; gap: 0; width: 112px; height: 56px; padding: 0 8px 0 4px; border: 1px solid #e5e6ea; border-radius: 100px; background: #fff; color: #262629; font: 700 12px/16px Poppins, sans-serif; cursor: pointer; transition: border-color .2s; }
 .os26-spin-row > .product-thumbnail-video-wrapper { height: 56px !important; cursor: pointer; }
 .os26-spin-row > .product-thumbnail-video-wrapper video { display: block; height: 56px !important; box-sizing: border-box; border: 1px solid #e5e6ea; object-fit: cover; transition: border-color .2s; }

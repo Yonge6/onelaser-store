@@ -24,6 +24,8 @@ export default {
   "Metal tags, tools and nameplates": "Plaques, outils et étiquettes en métal",
   "Cobra Series: Peak Glass Laser Within Reach. Cobra Galvo marks metal. Cobra 8, 10 and 14 are 90–130W glass-tube CO₂ floor machines for cutting wood and acrylic.": "Série Cobra : le meilleur du laser à tube de verre, à votre portée. La Cobra Galvo marque le métal. Les Cobra 8, 10 et 14 sont des machines au sol CO₂ à tube de verre de 90 à 130 W pour découper le bois et l'acrylique.",
   "You can order it on this page now.": "Vous pouvez la commander dès maintenant sur cette page.",
+  "Tap a question below. For anything else, our team can help.": "Touchez une question ci-dessous. Pour le reste, notre équipe peut vous aider.",
+  "Type your question…": "Écrivez votre question…",
   "On this page I can answer the questions below. For anything else, our team can help.": "Sur cette page, je peux répondre aux questions ci-dessous. Pour le reste, notre équipe peut vous aider.",
   "Our team can answer that about the Cobra Galvo. Its page has the price and the full specs.": "Notre équipe peut vous répondre à ce sujet pour la Cobra Galvo. Sa page indique le prix et toutes les caractéristiques.",
 };
