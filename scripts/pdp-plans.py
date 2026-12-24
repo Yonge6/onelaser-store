@@ -712,7 +712,7 @@ GALVO = dict(
     # picked, so its words name the M60; the red beam is drawn, the real one can't be seen
     film=dict(film=CLIP + "c/o/v/8cd95f3f49244347b5156bebb45d53b0.mp4", film_small=CLIP + "c/o/v/d363c122cf25403d907a0373c27bcaeb.mp4", film_still=GV + "beam.webp", film_sound=True, film_title="From beam to mark.",
               film_text="See how the M60 turns light into a mark. Shown in red here, the real beam is invisible.",
-              film_parts="MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light from the base up to the laser head. | 11.2-17.6\nMirrors and lens | Two small mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more on certain metals. No ink. | 24.6-33"),
+              film_parts="MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light up to the laser head. | 11.2-17.6\nMirrors and lens | Two mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more, on certain metals. | 24.6-33"),
     trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",
     nav=[n for n in NAV if n[0] != "Reviews"],  # no videos and no owners yet
     button=("Book A Free Call", "/pages/sales-consultation"),  # no brochure yet

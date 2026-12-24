@@ -375,7 +375,7 @@
         "film_sound": true,
         "film_title": "From beam to mark.",
         "film_text": "See how the M60 turns light into a mark. Shown in red here, the real beam is invisible.",
-        "film_parts": "MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light from the base up to the laser head. | 11.2-17.6\nMirrors and lens | Two small mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more on certain metals. No ink. | 24.6-33"
+        "film_parts": "MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light up to the laser head. | 11.2-17.6\nMirrors and lens | Two mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more, on certain metals. | 24.6-33"
       },
       "name": "Core features"
     },

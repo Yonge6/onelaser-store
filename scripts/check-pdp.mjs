@@ -254,6 +254,8 @@ for (const name of names) {
     if (hl.settings.film !== at(big) || hl.settings.film_small !== at(small)) say(`the film under the core tiles is not the one the user gave (Drive, ${name}), or its smaller copy for phones is missing`);
     if (hl.settings.film_sound !== true) say("the film has sound, but its sound button is off (film_sound; the user, 12-23)");
     const spans = (hl.settings.film_parts || "").split("\n").map((l) => (l.split("|")[2] || "").trim().split("-").map(Number));
+    // the Galvo's film is the M60, and the page opens on the F30: its line and its color part have to say so, and the red beam is a drawing
+    if (family === "galvo" && !(/\bM60\b/.test(hl.settings.film_text) && /invisible|can't be seen/.test(hl.settings.film_text) && (hl.settings.film_parts || "").split("\n").every((l) => !/colou?r|gold|blue/i.test(l) || /\bM60\b/.test(l)))) say("the film shows the M60: its line and every part about color name the M60, and its line says the real beam is invisible (scripts/pdp-plans.py, film)");
     if (spans.length !== 4) say("the film is told in four parts (film_parts)");
     if (!spans.every(([a, b], i) => a < b && b <= length && (!i || a >= spans[i - 1][1]))) say(`the parts of the film do not follow each other within its ${Math.floor(length)} seconds`);
   }
