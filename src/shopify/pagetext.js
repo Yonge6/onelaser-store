@@ -51,7 +51,9 @@ export const PAGES = {
 export const spoken = () => !!document.getElementById("os26-root") || !!PAGES[oldPageKey()];
 
 /** This page's place in PAGES: a product's handle, "/cart" or "/pages/<handle>". */
-export const oldPageKey = () => decodeURIComponent((window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/(cart|pages\/[^/]+)\/?$/.exec(window.location.pathname) || [""])[0].replace(/\/$/, ""));
+// a product that is still a draft is previewed at /products_preview: its own address stands in the canonical link
+const productPath = () => (/\/products_preview\/?$/.test(window.location.pathname) && document.querySelector('link[rel="canonical"]')?.href) || window.location.pathname;
+export const oldPageKey = () => decodeURIComponent((productPath().match(/\/products\/([^/?#]+)/) || [])[1] || (/^\/(cart|pages\/[^/]+)\/?$/.exec(window.location.pathname) || [""])[0].replace(/\/$/, ""));
 
 /* Our own blocks translate themselves: read once more here, a review word by word became "cuts 和 engraves" (12-21). */
 /* [data-os26-typed]: what a customer wrote (the message on a gift card), shown in the cart as they wrote it. */
