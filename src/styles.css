@@ -6130,3 +6130,13 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 /* two cards a row on phones: the struck price and the saving share the second line on every card, so the lines of
    neighbours stand level */
 @media (max-width: 760px) { .il-price .ih-card-break { order: 1; } .il-price s { order: 2; } .il-price em { order: 3; } }
+/* the narrowest phones (320-359px): menu, logo and four buttons need 357px at their usual spacing, and half of the
+   booking button was cut off (12-24) */
+@media (max-width: 359px) {
+  .site-header > .site-header-bar { padding: 0 10px; }
+  .site-header > .site-header-bar > .only-mobile { flex: none; }
+  .site-header > .site-header-bar > .brand { margin: 0 auto 0 2px; }
+  .site-header > .site-header-bar > .brand img { height: 14px; }
+  .site-header > .site-header-bar .site-actions { gap: 3px; }
+  .site-header > .site-header-bar .site-actions > * { margin-left: 0; margin-right: 0; }
+}

@@ -35,6 +35,13 @@ if (!/addEventListener\("resize", again\)/.test(chrome) || !/document\.fonts\?\.
 /* A button whose words can be hidden needs its name said another way. */
 for (const cls of ["finder-pill", "store-btn"]) if (!new RegExp(`className="${cls}" aria-label=|className="${cls}" onClick=\\{openFinder\\} aria-label=`).test(chrome)) fails.push(`Chrome.jsx: the header's .${cls} loses its words when the bar is tight, so it needs an aria-label.`);
 
+/* Phones of 320-359px: menu 30 + logo 109 + buttons 36 + 30 + 30 + 32 with the spacing below fit 320; with the usual spacing
+   they need 357 and the booking button is cut off (12-24). */
+{
+  const at = css.lastIndexOf("@media (max-width: 359px) {\n  .site-header > .site-header-bar { padding: 0 10px; }"), part = at < 0 ? "" : css.slice(at, css.indexOf("\n}", at));
+  for (const rule of [".brand img { height: 14px; }", ".site-actions { gap: 3px; }", ".site-actions > * { margin-left: 0; margin-right: 0; }"]) if (!part.includes(rule)) fails.push(`src/styles.css: the top bar of phones up to 359px wide must keep "${rule}" (last block for .site-header-bar), or the booking button is cut off at 320px`);
+}
+
 /* The menus keep to their own subject (the user, 12-22): no Accessories under Lasers, no knowledge base under Accessories or
    Materials (it is under Support and in the footer). */
 {
