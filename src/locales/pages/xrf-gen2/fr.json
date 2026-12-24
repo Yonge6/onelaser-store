@@ -638,7 +638,6 @@
  "Machine": "Machine",
  "Freight shipping": "Livraison par fret",
  "Free": "Gratuit",
- "Tax is calculated at checkout.": "Les taxes sont calculées au paiement.",
  "Pre-order": "Précommande",
  "Ships within {0} business days": "Expédition sous {0} jours ouvrés",
  "Shipping and returns": "Livraison et retours",
@@ -1089,7 +1088,6 @@
  "An exhaust fan and duct come with the machine for venting outdoors.": "Un ventilateur d'extraction et une gaine sont fournis pour évacuer à l'extérieur.",
  "Included": "Inclus",
  "Calculated at checkout": "Calculé au paiement",
- "Subtotal before freight": "Sous-total hors fret",
  "Your selected machine × {0}.": "La machine choisie × {0}.",
  "The chiller price didn't load. Close this and try again, or ask us.": "Le prix du refroidisseur n'a pas pu se charger. Fermez et réessayez, ou contactez-nous.",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.": "Le tube en verre CO₂ nécessite un refroidisseur à eau, vendu séparément. Le refroidisseur OneLaser est en rupture pour le moment : demandez-nous quand il reviendra.",
@@ -1206,5 +1204,13 @@
  "We couldn't confirm, please check your cart:": "Ajout non confirmé, vérifiez votre panier :",
  "Full screen": "Plein écran",
  "Turn on sound": "Activer le son",
- "Turn off sound": "Couper le son"
+ "Turn off sound": "Couper le son",
+ "Get a PDF quote": "Obtenir un devis PDF",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "Pour votre entreprise, votre école ou votre organisme de financement. Bons de commande et acheteurs exonérés de taxe acceptés.",
+ "Sales tax": "Taxe de vente",
+ "varies by state": "varie selon l’État",
+ "Added at checkout": "Ajoutée au paiement",
+ "Total before tax": "Total hors taxes",
+ "Total before freight and tax": "Total avant livraison et taxes",
+ "Get a quote": "Obtenir un devis"
 }

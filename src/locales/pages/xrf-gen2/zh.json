@@ -638,7 +638,6 @@
  "Machine": "机器",
  "Freight shipping": "货运运费",
  "Free": "免费",
- "Tax is calculated at checkout.": "税费在结账时计算。",
  "Pre-order": "预订",
  "Ships within {0} business days": "{0} 个工作日内发货",
  "Shipping and returns": "配送与退货说明",
@@ -1089,7 +1088,6 @@
  "An exhaust fan and duct come with the machine for venting outdoors.": "随机附带抽风机和抽风管，可直接排到室外。",
  "Included": "随机附带",
  "Calculated at checkout": "结账时计算",
- "Subtotal before freight": "小计（不含运费）",
  "Your selected machine × {0}.": "你选的机器 × {0}。",
  "The chiller price didn't load. Close this and try again, or ask us.": "水冷机价格没有加载出来。请关闭后重试，或直接问我们。",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.": "玻璃 CO₂ 管需要水冷机，需另购。OneLaser 水冷机暂时缺货，可以问我们什么时候到货。",
@@ -1206,5 +1204,13 @@
  "We couldn't confirm, please check your cart:": "不确定是否已加入，请查看购物车：",
  "Full screen": "全屏播放",
  "Turn on sound": "打开声音",
- "Turn off sound": "关闭声音"
+ "Turn off sound": "关闭声音",
+ "Get a PDF quote": "获取 PDF 报价单",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "可用于公司、学校或贷款机构。支持采购订单和免税采购。",
+ "Sales tax": "销售税",
+ "varies by state": "各州不同",
+ "Added at checkout": "结账时加收",
+ "Total before tax": "税前合计",
+ "Total before freight and tax": "运费和税前合计",
+ "Get a quote": "获取报价"
 }

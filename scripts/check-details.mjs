@@ -37,8 +37,13 @@ need(!wrong.length, `${wrong.join(", ")}: Cobra's infrared option is 3W / 5W (li
 
 /* 9. The countdown's digits stand there from the start; only one that changes turns over (the bar opened with four empty boxes). */
 need(/\.countdown strong i\.turn \{ animation: cd-flip/.test(css) && !/\.countdown strong i \{[^}]*animation: cd-/.test(css) && /className=\{turned\(/.test(read("src/components/ui.jsx")), "countdown: the first digits must show at once, without the flip");
-/* 10. "See real power" in the buying column is a link too. */
-need(/\.os26-rf-note a \{ color: #0a70aa;/.test(read("shopify-theme/snippets/os26-rf-note.liquid")), "os26-rf-note.liquid: links are blue (#0a70aa)");
+/* 10. The 10–12% power note stands in the specs with its blue link to the calculator, never above the buy buttons (the user, 12-23). */
+need(/\.os26-spec-link \{ color: #0a70aa;/.test(read("src/shopify/pdp.css")), "pdp.css: .os26-spec-link is blue (#0a70aa)");
+for (const f of ["product.xrf-model.json", "product.demo-host-detail.json"]) {
+  const s = Object.values(JSON.parse(read(`theme-patches/${f}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections);
+  need(!/10–12%|os26-rf-note/.test(JSON.stringify(s.find((x) => x.type === "main-product"))), `${f}: the power note is back in the buy box; it belongs in the specs`);
+  need(s.some((x) => x.type === "Product-specs-accordion" && /10–12% loss/.test(JSON.stringify(x))), `${f}: the specs lost the power note under "RF metal tube"`);
+}
 
 if (fails.length) { console.error(`details: ${fails.length} problem(s)\n- ${fails.join("\n- ")}`); process.exit(1); }
 console.log("details: headings, cards, links and the first screen are as decided");

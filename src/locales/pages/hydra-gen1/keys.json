@@ -69,7 +69,6 @@
  "lower {0} states",
  "Water chiller",
  "Subtotal",
- "Tax is calculated at checkout.",
  "See what you need to run it",
  "{0}% APR",
  "or as low as",
@@ -660,7 +659,6 @@
  "Water chiller (Hybrid)",
  "An exhaust fan and duct come with the machine for venting outdoors.",
  "Calculated at checkout",
- "Subtotal before freight",
  "Your selected machine × {0}.",
  "The chiller price didn't load. Close this and try again, or ask us.",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.",
@@ -735,5 +733,13 @@
  "Not added yet:",
  "this machine",
  "We couldn't confirm, please check your cart:",
- "Connect to LightBurn and run a first project"
+ "Connect to LightBurn and run a first project",
+ "Get a PDF quote",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.",
+ "Sales tax",
+ "varies by state",
+ "Added at checkout",
+ "Total before tax",
+ "Total before freight and tax",
+ "Get a quote"
 ]

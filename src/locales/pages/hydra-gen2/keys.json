@@ -686,7 +686,6 @@
  "Freight shipping",
  "Subtotal",
  "Free",
- "Tax is calculated at checkout.",
  "See what you need to run it",
  "What you need to run it",
  "Everything this machine needs on day one, priced upfront so there are no surprises.",
@@ -719,7 +718,6 @@
  "“Smooth, solid, relatively quiet, accurate.”",
  "James Kirk, OneLaser XRF owner",
  "Calculated at checkout",
- "Subtotal before freight",
  "Your selected machine × {0}.",
  "The chiller price didn't load. Close this and try again, or ask us.",
  "All",
@@ -1147,5 +1145,13 @@
  "In your cart now:",
  "Not added yet:",
  "this machine",
- "We couldn't confirm, please check your cart:"
+ "We couldn't confirm, please check your cart:",
+ "Get a PDF quote",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.",
+ "Sales tax",
+ "varies by state",
+ "Added at checkout",
+ "Total before tax",
+ "Total before freight and tax",
+ "Get a quote"
 ]

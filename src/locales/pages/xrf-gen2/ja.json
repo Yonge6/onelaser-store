@@ -638,7 +638,6 @@
  "Machine": "本体",
  "Freight shipping": "貨物配送料",
  "Free": "無料",
- "Tax is calculated at checkout.": "税金はチェックアウト時に計算されます。",
  "Pre-order": "予約注文",
  "Ships within {0} business days": "{0}営業日以内に発送",
  "Shipping and returns": "配送と返品について",
@@ -1089,7 +1088,6 @@
  "An exhaust fan and duct come with the machine for venting outdoors.": "屋外へ排気するための排気ファンとダクトが付属します。",
  "Included": "付属",
  "Calculated at checkout": "チェックアウト時に計算",
- "Subtotal before freight": "小計（配送料別）",
  "Your selected machine × {0}.": "選択した本体 × {0}。",
  "The chiller price didn't load. Close this and try again, or ask us.": "チラーの価格を読み込めませんでした。閉じてもう一度お試しいただくか、お問い合わせください。",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.": "ガラスCO₂管には水冷チラーが必要です（別売）。OneLaserチラーは現在在庫切れです。入荷時期はお問い合わせください。",
@@ -1206,5 +1204,13 @@
  "We couldn't confirm, please check your cart:": "追加を確認できませんでした。カートをご確認ください：",
  "Full screen": "全画面で見る",
  "Turn on sound": "音声をオンにする",
- "Turn off sound": "音声をオフにする"
+ "Turn off sound": "音声をオフにする",
+ "Get a PDF quote": "PDF見積書を取得",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "会社、学校、融資会社への提出に。注文書でのご購入、免税でのご購入にも対応しています。",
+ "Sales tax": "売上税",
+ "varies by state": "州により異なります",
+ "Added at checkout": "チェックアウト時に加算",
+ "Total before tax": "税抜合計",
+ "Total before freight and tax": "送料・税抜きの合計",
+ "Get a quote": "見積もり"
 }

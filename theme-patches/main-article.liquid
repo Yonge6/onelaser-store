@@ -213,7 +213,8 @@
               class="article-template__content   rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
               {{ block.shopify_attributes }}
             >
-              {% render 'onelaser-article-content', content: article.content %}
+              {%- capture os26_article -%}{% render 'onelaser-article-content', content: article.content %}{%- endcapture -%}
+              {% render 'os26-article-offers', html: os26_article, article: article %}
             </div>
 
           {%- when 'share' -%}

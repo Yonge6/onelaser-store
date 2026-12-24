@@ -184,12 +184,6 @@
           "type": "sticky-add-cart",
           "settings": {}
         },
-        "os26_rf_note": {
-          "type": "custom_liquid",
-          "settings": {
-            "custom_liquid": "{% render 'os26-rf-note' %}"
-          }
-        },
         "os26_hide_review_popup": {
           "type": "custom_liquid",
           "settings": {
@@ -249,7 +243,6 @@
         "custom_liquid_ErCUXw",
         "text_r98bj7",
         "variant_picker",
-        "os26_rf_note",
         "quantity_selector",
         "selleasy_lb_upsell_addon_block_XTrG7L",
         "product_configuration_eTJNmz",
@@ -1051,7 +1044,8 @@
           "type": "row",
           "settings": {
             "label": "RF metal tube",
-            "value": "38W / 70W"
+            "value": "38W / 70W",
+            "value_note": "Every RF laser source exceeds its rated output at acceptance testing. Expect roughly 10–12% loss through the beam expander, combiner and mirrors."
           }
         },
         "row_Caf746": {

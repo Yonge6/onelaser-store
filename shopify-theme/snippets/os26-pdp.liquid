@@ -14,6 +14,8 @@
   <button type="button" class="os26-pdp-which" aria-haspopup="dialog" data-os26-anchor="Compare" data-os26-title="Pro or Hybrid?">Pro or Hybrid? See the difference</button>
 {%- endif -%}
 {%- capture go -%}<svg class="os26-pdp-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
+{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}
+{%- if os26_soon == blank -%}{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-quote-row', from: 'product' -%}{%- endunless -%}{%- endif -%}
 <div class="os26-pdp-rows">
   <a class="os26-pdp-row" href="{{ routes.root_url | append: '/policies/refund-policy' | replace: '//', '/' }}" data-os26-doc=".shopify-policy__body" data-os26-title="30-day returns">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4"/></svg>
@@ -38,7 +40,6 @@
     </div>
   </template>
 </div>
-{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}
 {%- if os26_soon == blank -%}
 {%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}{%- endunless -%}
 {%- assign v = product.selected_or_first_available_variant -%}

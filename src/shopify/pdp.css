@@ -15,10 +15,10 @@
 .os26-pdp .product__info-container > .feature-description-wrapper { order: 2; margin-top: 16px; }
 .os26-pdp .product__info-container > variant-selects { order: 6; margin-top: 18px; }
 .os26-pdp .product__info-container > .os26-pdp-which { order: 7; }
-.os26-pdp .product__info-container > .os26-rf-note { order: 8; margin-top: 10px; }
 .os26-pdp .product__info-container > .ol-delivery,
 .os26-pdp .product__info-container > .ol-shipping-cost { order: 9; margin-top: 16px; }
 .os26-pdp .product__info-container > :is(div:has(> product-form), .os26-soon) { order: 11; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--pdp-line); }
+.os26-pdp .product__info-container > .os26-quote-row { order: 11; margin-top: 14px; }
 .os26-pdp .product__info-container > .ol-mobile-product-actions { order: 12; margin-top: 10px; }
 .os26-pdp .product__info-container > .os26-pdp-rows { order: 13; margin-top: 18px; }
 .os26-pdp .product__info-container > [id*="selleasy_lb_upsell"] { order: 10; margin-top: 16px; }
@@ -76,6 +76,9 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 .os26-pdp variant-selects .options__list > div > label { flex: 1; }
 .os26-pdp variant-selects label { min-height: 0 !important; padding: 14px 16px !important; gap: 4px !important; }
 .os26-pdp variant-selects label .customs-normal-name__text { font-size: 16px !important; line-height: 24px !important; }
+/* what each choice costs, on the choice (theme-patches/product-variant-options.liquid) */
+.os26-pdp variant-selects label .customs-normal-name:has(.os26-opt-price) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.os26-pdp variant-selects label .os26-opt-price { flex: none; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--pdp-ink); }
 .os26-pdp variant-selects label .customs_variant-describe:not(:has(li, p, img, span, strong, b, br)) { display: none; }
 
 /* one Add to Cart, in one color: the pre-order app's plans are no choice (the cart takes a note, no plan; an old
@@ -414,10 +417,13 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 .os26-total-head { margin-bottom: 8px !important; color: var(--pdp-soft); font: 700 12px/16px Poppins, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .os26-total-row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; font: 400 14px/20px Poppins, sans-serif; color: var(--pdp-ink); }
 .os26-total-row b { font-weight: 600; }
+.os26-total-row b.os26-total-later { font-weight: 400; color: var(--pdp-soft); }
 .os26-pdp .ol-shipping-cost__value.os26-free, .os26-total-row b.os26-free, .os26-needs-price b.os26-free { color: #1a7f45 !important; } /* free shipping is green (the user, 12-23) */
 .os26-total-sum { margin-top: 6px !important; padding-top: 10px; border-top: 1px solid var(--pdp-line); font-size: 16px; line-height: 24px; }
 .os26-total-sum b { font-size: 18px; line-height: 26px; font-weight: 700; }
 .os26-total-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px !important; color: var(--pdp-soft); font: 400 12px/16px Poppins, sans-serif; }
+.os26-spec-link { color: #0a70aa; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.os26-spec-link:hover { text-decoration: underline; }
 .os26-total-more { padding: 0; border: 0; background: none; color: #0a70aa; font: 600 12px/16px Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .os26-needs-lead { margin: 0 0 20px !important; color: var(--pdp-soft); }
 .os26-needs-list { margin: 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--pdp-line); }

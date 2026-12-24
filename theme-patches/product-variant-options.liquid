@@ -1,0 +1,473 @@
+{% comment %}
+  Renders product variant options
+
+  Accepts:
+  - product: {Object} product object.
+  - option: {Object} current product_option object.
+  - block: {Object} block object.
+  - picker_type: {String} type of picker to dispay
+
+
+  Usage:
+  {% render 'product-variant-options',
+    product: product,
+    option: option,
+    block: block
+    picker_type: picker_type
+  %}
+{% endcomment %}
+<style>
+    .options__list.options__list-package{
+      grid-template-columns: repeat(1,1fr);
+    }
+    .options__list.options__list--colors{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+    .product-form__input--pill input[type=radio]+label{
+      border-width: 2px;
+    }
+    .product-form__input--pill .options__list.options__list-package input[type=radio]+label{
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 16px;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .package-price{
+      display: none;
+    }
+    .options__list.options__list-package .package-price{
+      display: flex;
+    }
+    .package-price-box{
+      {% comment %} display: none; {% endcomment %}
+      gap: 4px;
+    }
+    .package-price-box.package-price-box_active{
+      display: flex;
+      align-items: center;
+      font-size:18px;
+      font-weight:800;
+      color:#e7310e;
+    }
+    .package-price-box.custom-package-price_item{
+      text-align: right;
+    }
+    .package-price-box .package-price-compare{
+      color: #a6a6a6;
+      text-decoration: line-through;
+    }
+    .package-price-box {
+      display: block;
+    }
+
+    .package-price:has(.package-price-box:nth-of-type(2)) .package-price-box {
+      display: none;
+    }
+
+    .package-price:has(.package-price-box:nth-of-type(2)) .package-price-box_active {
+      display: block;
+    }
+    .customs-normal-name{
+      font-size: 18px;
+      font-weight: 800;
+      line-height:normal;
+      font-family: Certia;
+    }
+    .customs-normal-name .customs-normal-name__text{
+      font-size: 18px;
+      font-weight: 800;
+      line-height:normal;
+      font-family: Certia;
+    }
+    .package-variant-des-box{
+      width: 100%;
+    }
+    .customs_variant-describe .package-variant-des{
+      min-height: 17px;
+      margin: 8px 0 0;
+      color: #6b6b70;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      display:flex;
+      align-items: center;
+      gap:8px;
+    }
+    .package-variant-des-box.package-variant-des-box_active{
+      display: flex;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 12px;
+      border-top: 1px solid #d2d2d7;
+    }
+    .package-tag-box .package-tag-item{
+      padding: 2px 10px;
+      font-size: 12px;
+      background: #f5f5f7;
+      padding:4px 7px;
+      border-radius:4px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color:#e7310e;
+    }
+    .product-form__input--pill input[type=radio]:checked+label .package-tag-box .package-tag-item{
+      background: #e7310e;
+      color:#fff;
+    }
+    .package-price_tags{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .package-tag-item:empty{
+      display: none;
+    }
+    .package-tag-box.package-tag-box_active{
+      display: flex;
+    }
+    .custom-variant-box .variant-description{
+      display: none;
+    }
+    .options__list.options__list-package .package-tag{
+      display: block;
+    }
+    .options__list.options__list-package input:checked~.variant-description{
+      display: flex;
+      flex-direction: column;
+    }
+    .options__list.options__list-package .variant-description .package-variant-des{
+      width: 100%;
+      border-radius: 0 0 8px 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: #000000;
+      padding-top: 12px;
+      border-top: 1px solid #d2d2d7;
+    }
+    .options__list.options__list-package .variant-description .package-variant-des p{
+      margin: 0;
+    }
+    .options__list.options__list-package .variant-description .package-variant-des ul{
+      padding-left: 16px;
+    }
+    .options__list.options__list-package .variant-description .package-variant-des:empty{
+      display: none;
+    }
+    .options__list.options__list-package .normal-name{
+      {% comment %} display: none; {% endcomment %}
+       font-size:16px;
+       font-weight:800;
+    }
+    .options__list.options__list-package .customs-normal-name__grid{
+       display:flex;
+       justify-content: space-between;
+       align-items: flex-start;
+    }
+    .package-name-item{
+      display: none;
+    }
+    .package-installment-banner{
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+      color:#6b6b70;
+      margin-bottom:5px;
+    }
+    .custom-package-price_item .custom_save_badge__price{
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: #e7310e;
+      color: #fff;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 800;
+    }
+    .package-tag:has(.package-tag-box:nth-of-type(2)) .package-tag-box{
+    display: none;
+  }
+  .package-tag:has(.package-tag-box:nth-of-type(2)) .package-tag-box.package-tag-box_active{
+    display: flex;
+  }
+    @media screen and (max-width:768px){
+    .options__list.options_list__variant{
+      grid-template-columns: repeat(1,1fr);
+    }
+    .product-form__input--pill .options__list.options_list__variant input[type=radio]+label{
+      max-width: 100%;
+    }
+    }
+</style>
+{%- liquid
+  assign product_form_id = 'product-form-' | append: section.id
+-%}
+
+<div class="options__list options_list__variant{% if option.name == 'Package' %} options__list-package{% endif %} {% if option.name == 'Color' %} options__list--colors{% endif %}">
+  {%- for value in option.values -%}
+    {%- liquid
+      assign swatch_focal_point = null
+      if value.swatch.image
+        assign image_url = value.swatch.image | image_url: width: 50
+        assign swatch_value = 'url(' | append: image_url | append: ')'
+        assign swatch_focal_point = value.swatch.image.presentation.focal_point
+      elsif value.swatch.color
+        assign swatch_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+      else
+        assign swatch_value = null
+      endif
+
+      assign option_disabled = true
+      if value.available
+        assign option_disabled = false
+      endif
+    -%}
+
+    {%- capture input_id -%}
+    {{ section.id }}-{{ option.position }}-{{ forloop.index0 -}}
+  {%- endcapture -%}
+
+    {%- capture input_name -%}
+    {{ option.name }}-{{ option.position }}
+  {%- endcapture -%}
+
+    {%- capture input_dataset -%}
+    data-product-url="{{ value.product_url }}"
+    data-option-value-id="{{ value.id }}"
+  {%- endcapture -%}
+
+    {%- capture label_unavailable -%}
+    <span class="visually-hidden label-unavailable">
+      {{- 'products.product.variant_sold_out_or_unavailable' | t -}}
+    </span>
+  {%- endcapture -%}
+
+    {%- if picker_type == 'swatch' -%}
+      {%- capture help_text -%}
+      <span class="visually-hidden">{{ value | escape }}</span>
+      {{ label_unavailable }}
+    {%- endcapture -%}
+      {% render 'swatch-input', id: input_id, name: input_name, value: value, swatch: value.swatch, product_form_id: product_form_id, checked: value.selected, visually_disabled: option_disabled, shape: block.settings.swatch_shape, help_text: help_text, additional_props: input_dataset %}
+    {%- elsif picker_type == 'button' -%}
+      <div clas="custom-variant-box">
+        <input
+          type="radio"
+          id="{{ input_id }}"
+          name="{{ input_name | escape }}"
+          value="{{ value | escape }}"
+          data-price="{{ product.price | money }}"
+          form="{{ product_form_id }}"
+          {% if value.selected %}
+            checked
+          {% endif %}
+          {% if option_disabled %}
+            class="disabled"
+          {% endif %}
+          {{ input_dataset }}
+        >
+        <label for="{{ input_id }}">
+          <div class="package-name">
+            {% comment %}
+              {% for variant in product.variants %}
+                {% assign variant_title_first = variant.title | split: '/' | first | strip %}
+                {% assign variant_title_last = variant.title | split: '/' | last | strip %}
+                {% if value == variant_title_last %}
+                  <div class="package-name-box" data-variant-name="{{ variant_title_first }}">
+                    <div class="package-name-item" data-name="package-name-item_xt_55w">
+                      {{ variant.metafields.custom.xt_55w }}
+                    </div>
+                    <div class="package-name-item" data-name="package-name-item_xrf_38w">
+                      {{ variant.metafields.custom.xrf_38w }}
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% endcomment %}
+            {% liquid
+              assign last_value = product.selected_or_first_available_variant.options.last
+            %}
+            {% if value == last_value %}
+              {{ product.selected_or_first_available_variant.metafields.custom.xt_55w }}
+            {% endif %}
+          </div>
+          {{ label_unavailable }}
+
+          {% if option.position == 2 %}
+            <div class="package-price_tags">
+              <div class="package-tag">
+                {% for variant in product.variants %}
+                  {% if variant.options[1] == value %}
+                    {% assign variant_title_first = variant.title | split: '/' | first | strip %}
+                    <div class="package-tag-box" data-variant-name="{{ variant_title_first }}">
+                      <div class="package-tag-item">
+                        {{ variant.metafields.custom.variant_tags.value }}
+                      </div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+              <div class="package-price">
+                {% for variant in product.variants %}
+                  {% assign variant_title_first = variant.title | split: '/' | first | strip %}
+                  {% assign variant_title_last = variant.title | split: '/' | last | strip %}
+                  {% if value == variant_title_last %}
+                    <div class="package-price-box" data-variant-name="{{ variant_title_first }}">
+                      <div class="package-price-current">{{ variant.price | money }}</div>
+                      {% comment %}
+                        {% if variant.compare_at_price and variant.compare_at_price > variant.price %}
+                          <div class="package-price-compare">{{ variant.compare_at_price | money }}</div>
+                        {% endif %}
+                      {% endcomment %}
+                      {% comment %}
+                        <div class="package-installment-banner">
+                          {% assign monthly_price = variant.price | divided_by: 24.0 %}
+                          <span class="official-package__monthly"> {{ monthly_price | money }}/mo. for 24 months </span>
+                        </div>
+                      {% endcomment %}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+          <div class="normal-name customs-normal-name {% if option.position == 2 %}customs-normal-name__grid{% endif %}">
+            <span class="customs-normal-name__text">{{ value }}</span>
+            {%- comment -%} one choice only: what each costs stands on it (12-23); with two choices the price blocks below do it {%- endcomment -%}
+            {%- if product.options.size == 1 and product.variants.size > 1 and value.variant -%}
+              <span class="os26-opt-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+
+            {% if option.position == 2 %}
+              <div class="package-price">
+                {% for variant in product.variants %}
+                  {% assign variant_title_first = variant.title | split: '/' | first | strip %}
+                  {% assign variant_title_last = variant.title | split: '/' | last | strip %}
+                  {% if value == variant_title_last %}
+                    <div
+                      class="package-price-box custom-package-price_item"
+                      data-variant-name="{{ variant_title_first }}"
+                    >
+                      {% comment %} <div class="package-price-current">{{ variant.price | money }}</div> {% endcomment %}
+                      {% comment %}
+                        {% if variant.compare_at_price and variant.compare_at_price > variant.price %}
+                          <div class="package-price-compare">{{ variant.compare_at_price | money }}</div>
+                        {% endif %}
+                      {% endcomment %}
+                      <div class="package-installment-banner">
+                        {% assign monthly_price = variant.price | divided_by: 24.0 %}
+                        <span class="official-package__monthly"> {{ monthly_price | money }}/mo. for 24 months </span>
+                      </div>
+                      {% if variant.compare_at_price > variant.price %}
+                        {% assign price_difference = variant.compare_at_price | minus: variant.price %}
+                        <span class="badge custom_save_badge__price price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
+                          Save {{ price_difference | money }}
+                        </span>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="variant-description customs_variant-describe">
+            {% if option.position == 1 %}
+              {% for variant in product.variants %}
+                {% if variant.options[0] == value %}
+                  <div class="package-variant-des-box">
+                    <div class="package-variant-des">
+                      {{ variant.metafields.custom.variant_description_frist.value }}
+                    </div>
+                  </div>
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% elsif option.position == 2 %}
+              {% for variant in product.variants %}
+                {% if variant.options[1] == value %}
+                  <div class="package-variant-des-box">
+                    <div class="package-variant-des">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="17"
+                        height="17"
+                        fill="#e7310e"
+                        viewBox="0 0 256 256"
+                      >
+                        <path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"></path>
+                      </svg>
+                      {{ variant.metafields.custom.variant_description.value }}
+                    </div>
+                  </div>
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+            {% comment %}
+              {% for variant in product.variants %}
+                {% assign variant_title_first = variant.title | split: '/' | first | strip %}
+                {% assign variant_title_last = variant.title | split: '/' | last | strip %}
+                {% if value == variant_title_last %}
+                  <div class="package-variant-des-box" data-variant-name="{{ variant_title_first }}">
+                    <div class="package-variant-des">{{ variant.metafields.custom.variant_description }}</div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% endcomment %}
+          </div>
+        </label>
+      </div>
+    {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}
+      <option
+        id="{{ input_id }}"
+        value="{{ value | escape }}"
+        {% if value.selected %}
+          selected="selected"
+        {% endif %}
+        {% if swatch_value and picker_type == 'swatch_dropdown' %}
+          data-option-swatch-value="{{ swatch_value }}"
+          {% if swatch_focal_point %}
+            data-option-swatch-focal-point="{{ swatch_focal_point }}"
+          {% endif %}
+        {% endif %}
+        {{ input_dataset }}
+      >
+        {% if option_disabled -%}
+          {{- 'products.product.value_unavailable' | t: option_value: value -}}
+        {%- else -%}
+          {{- value -}}
+        {%- endif %}
+      </option>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+            render 'swatch-input',
+            id: input_id,
+            name: input_name,
+            value: value | escape,
+            swatch: value.swatch,
+            product_form_id: product_form_id,
+            checked: value.selected,
+            visually_disabled: option_disabled,
+            shape: block.settings.swatch_shape,
+            help_text: help_text,
+            additional_props: input_dataset
+          %}
+  to: "{% render 'swatch-input', id: input_id, name: input_name, value: value, swatch:
+    value.swatch, product_form_id: product_form_id, checked: value.selected, visually_disabled:
+    option_disabled, shape: block.settings.swatch_shape, help_text: help_text, additional_props:
+    input_dataset %}"
+  position: 6926..7207
+{% endcomment %}

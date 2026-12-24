@@ -116,7 +116,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 function rows(cart, ship, say, sayf) {
   const l = costLines(cart, ship, say, sayf);
   const row = (k, name, sub, v, green) => `<p class="os26-cost${k}"><span>${esc(name)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span><b${green ? ' class="os26-free"' : ""}>${esc(v)}</b></p>`;
-  return row("", say("Shipping"), l.where, l.shipping, l.free) + row("", say("Sales tax"), "", l.tax)
+  return row("", say("Shipping"), l.where, l.shipping, l.free) + row("", say("Sales tax"), say("varies by state"), l.tax)
     + (l.total ? row(" os26-cost-total", say("Total before tax"), "", l.total) : "")
     + (l.note ? `<small class="os26-cost-note">${esc(l.note)}</small>` : "");
 }

@@ -71,7 +71,6 @@
  "Free": "Kostenlos",
  "Water chiller (Hybrid)": "Wasserkühler (Hybrid)",
  "Subtotal": "Zwischensumme",
- "Tax is calculated at checkout.": "Steuern werden an der Kasse berechnet.",
  "See what you need to run it": "Sehen, was Sie für den Betrieb brauchen",
  "{0}% APR": "{0}% EFFEKTIVER JAHRESZINS",
  "or as low as": "oder schon ab",
@@ -616,7 +615,6 @@
  "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:": "Die CO₂-Glasröhre braucht einen Wasserkühler, separat erhältlich. OneLaser-Kühler:",
  "An exhaust fan and duct come with the machine for venting outdoors.": "Ein Abluftventilator und ein Schlauch zum Ableiten nach draußen sind dabei.",
  "Calculated at checkout": "Wird an der Kasse berechnet",
- "Subtotal before freight": "Zwischensumme ohne Fracht",
  "Your selected machine × {0}.": "Ihre gewählte Maschine × {0}.",
  "The chiller price didn't load. Close this and try again, or ask us.": "Der Preis des Kühlers wurde nicht geladen. Schließen und erneut versuchen oder uns fragen.",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.": "Die CO₂-Glasröhre braucht einen Wasserkühler, separat erhältlich. Der OneLaser-Kühler ist gerade ausverkauft: Fragen Sie uns, wann er wieder da ist.",
@@ -778,5 +776,13 @@
  "Laser head": "Laserkopf",
  "Autofocus built in. The lens slides out to clean.": "Autofokus eingebaut. Die Linse lässt sich zum Reinigen herausziehen.",
  "Engraving": "Gravur",
- "The tumbler turns upright. Up to {0} DPI.": "Der Becher dreht sich stehend. Bis zu {0} DPI."
+ "The tumbler turns upright. Up to {0} DPI.": "Der Becher dreht sich stehend. Bis zu {0} DPI.",
+ "Get a PDF quote": "PDF-Angebot erhalten",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "Für Ihr Unternehmen, Ihre Schule oder Ihren Kreditgeber. Bestellformulare (Purchase Orders) und steuerbefreite Käufer sind willkommen.",
+ "Sales tax": "Umsatzsteuer",
+ "varies by state": "je nach Bundesstaat",
+ "Added at checkout": "Wird an der Kasse berechnet",
+ "Total before tax": "Summe vor Steuern",
+ "Total before freight and tax": "Summe vor Versand und Steuern",
+ "Get a quote": "Angebot anfordern"
 }

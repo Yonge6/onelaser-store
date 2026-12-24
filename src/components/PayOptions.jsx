@@ -3,6 +3,7 @@ import { localeTag, t, tf } from "../i18n.js";
 import { asset, lockScroll, money, monthlyText, popupLink, useFocusTrap, isTopDialog } from "../lib.js";
 import { footer, now, promo, saleOn } from "../data/site.js";
 import { shipQuote, shipRegion } from "../data/shipping.js";
+import { quoteDoc } from "./quoteDoc.js";
 import { Icon, Link } from "./ui.jsx";
 import { TermsBox } from "./Terms.jsx";
 
@@ -24,7 +25,6 @@ const LENDERS = [
 
 const lineName = (i) => [i.product.name, i.variant.title && i.variant.title !== "Default Title" ? i.variant.title : ""].filter(Boolean).join(" · ");
 const today = () => new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 /** The cart as a CSV a lender can read (ClickLease builds its contract from an itemized invoice). */
 function downloadItems(lines, shipping, partial) {
@@ -174,23 +174,13 @@ export function QuoteDialog({ lines, subtotal, cartQuote, onClose }) {
     if (ended || pricesExpired()) { setEnded(true); return; }
     const w = window.open("", "_blank");
     if (!w) return;
-    const rows = lines.map((i) => `<tr><td>${esc(lineName(i))}</td><td class="n">${i.qty}</td><td class="n">${esc(money(i.variant.price))}</td><td class="n">${esc(money(i.total))}</td></tr>`).join("");
-    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>OneLaser quote ${no}</title><style>
-      body{font:14px/1.5 Poppins,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;margin:40px}h1{font-size:24px;margin:0}
-      .top{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #e7310e;padding-bottom:14px;margin-bottom:18px}
-      table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:8px 6px;border-bottom:1px solid #e5e5ea;text-align:left}.n{text-align:right}
-      .tot td{font-weight:700;border-bottom:0}small{color:#6e6e73}p{margin:4px 0}</style></head><body>
-      <div class="top"><div><h1>OneLaser · ${esc(t("Quote"))}</h1><p>${esc(footer.address)}</p><p>${esc(SALES)} · ${esc(footer.contact[0][1])}</p></div>
-      <div><p><b>${esc(t("Quote number"))}:</b> ${no}</p><p><b>${esc(t("Date"))}:</b> ${esc(today())}</p></div></div>
-      <p><b>${esc(t("Prepared for"))}:</b> ${esc(f.org)} · ${esc(f.name)} · ${esc(f.email)}${f.phone ? " · " + esc(f.phone) : ""}${f.zip ? " · ZIP " + esc(f.zip) : ""}</p>
-      <table><thead><tr><th>${esc(t("Item"))}</th><th class="n">${esc(t("Qty"))}</th><th class="n">${esc(t("Unit price"))}</th><th class="n">${esc(t("Amount"))}</th></tr></thead><tbody>${rows}</tbody>
-      <tfoot><tr><td colspan="3" class="n">${esc(t("Subtotal"))}</td><td class="n">${esc(money(subtotal))}</td></tr>
-      <tr><td colspan="3" class="n">${esc(t("Shipping"))}</td><td class="n">${esc(shipText)}</td></tr>
-      <tr><td colspan="3" class="n">${esc(t("Sales tax"))}</td><td class="n">${esc(t("By delivery address; none with a tax-exempt certificate"))}</td></tr>
-      <tr class="tot"><td colspan="3" class="n">${esc(totalLabel)}</td><td class="n">${esc(money(total))}</td></tr></tfoot></table>
-      ${valid ? `<p><small>${esc(t("Prices shown are today's sale prices"))} (${esc(valid)}).</small></p>` : ""}
-      <p><small>${esc(t("To order, reply to sales@1laser.com with this quote number, or send a purchase order."))}</small></p>
-      <script>window.onload=()=>window.print()</` + `script></body></html>`);
+    w.document.write(quoteDoc({
+      no, date: today(), address: footer.address, contact: `${SALES} · ${footer.contact[0][1]}`, who: [f.org, f.name, f.email, f.phone, f.zip && `ZIP ${f.zip}`],
+      rows: lines.map((i) => [lineName(i), i.qty, money(i.variant.price), money(i.total)]),
+      sums: [[t("Subtotal"), money(subtotal)], [t("Shipping"), shipText], [t("Sales tax"), t("By delivery address; none with a tax-exempt certificate")]],
+      total: [totalLabel, money(total)],
+      notes: [valid && `${t("Prices shown are today's sale prices")} (${valid}).`, t("To order, reply to sales@1laser.com with this quote number, or send a purchase order.")],
+    }));
     w.document.close();
   };
   const STEPS = ["Organization", "Your details", "Your quote"];

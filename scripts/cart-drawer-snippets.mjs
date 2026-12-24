@@ -257,7 +257,7 @@ ${sheets}
 
   const pay = `{%- if cart != empty -%}
   {%- if additional_checkout_buttons -%}<div class="os26-cd-wallets additional-checkout-buttons"><p class="os26-or">Or pay faster with</p>{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
-  <a class="os26-cd-view" href="{{ routes.cart_url }}">View cart</a>
+  <p class="os26-cd-links"><a class="os26-cd-view" href="{{ routes.cart_url }}">View cart</a><a class="os26-cd-view" href="/pages/contact-us" data-os26-quote="cart">Get a quote</a></p>
 {%- endif -%}
 {%- comment -%} what this drawer was drawn with, line by line: compared with the store's cart before Check out is offered (src/shopify/oldtheme.js) {%- endcomment -%}
 <span hidden data-os26-cart="{% for item in cart.items %}{{ item.key | escape }}:{{ item.quantity }}{% unless forloop.last %},{% endunless %}{% endfor %}|{{ cart.total_price }}"></span>
@@ -443,7 +443,8 @@ ${sheets}
   cart-drawer #CartDrawer .cart__ctas{margin-top:10px}
   cart-drawer #CartDrawer #CartDrawer-Checkout,cart-drawer #CartDrawer .os26-cd-bar .button{min-height:48px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:.01em}
   cart-drawer #CartDrawer .os26-cd-wallets{margin-top:8px}
-  cart-drawer #CartDrawer .os26-cd-view{margin:8px auto 0;font-size:13px;color:#555}
+  cart-drawer #CartDrawer .os26-cd-links{display:flex;justify-content:center;gap:28px;margin:8px 0 0}
+  cart-drawer #CartDrawer .os26-cd-view{margin:0;font-size:13px;color:#555}
   cart-drawer .os26-cd-bar{display:none}
   /* Phones: Shopify stacks the quick-pay buttons one per row, so the footer would leave the items almost no room. The
      whole drawer scrolls instead, and a bar with the total and Check out stays at the bottom (the footer's own button is

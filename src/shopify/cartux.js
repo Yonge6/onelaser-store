@@ -220,9 +220,18 @@ export function payOverTime(e) {
   window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "financing", amount: Number(line.dataset.os26Fin) / 100 } }));
 }
 
+/** "Get a quote" in the drawer and on the cart page: the written quote for what is in the cart (src/components/Quote.jsx). Asked for before
+    the page script works, it is kept and opens then (early.js). */
+export function quoteCart(e) {
+  if (!e.target.closest?.('[data-os26-quote="cart"]') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  window.dispatchEvent(new CustomEvent("onelaser:popup", { detail: { kind: "quote", from: "cart" } }));
+}
+
 /** cart: { onArrival, refill }, how cart.js tells of a late add and draws the drawer anew. */
 export function cartUx(add, cart) {
   document.addEventListener("click", payOverTime);
+  document.addEventListener("click", quoteCart);
   addFeedback();
   checkoutFeedback();
   if (document.getElementById("main-cart-footer")) { payBar(); emptyCart(); expressWords(); pairsOnPage(add); }

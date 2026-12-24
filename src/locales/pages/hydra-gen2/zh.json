@@ -686,7 +686,6 @@
  "Freight shipping": "货运运费",
  "Subtotal": "小计",
  "Free": "免费",
- "Tax is calculated at checkout.": "税费在结账时计算。",
  "See what you need to run it": "看看开机还需要什么",
  "What you need to run it": "开机需要什么",
  "Everything this machine needs on day one, priced upfront so there are no surprises.": "这台机器第一天开机所需的一切，价格提前列清，不会有意外。",
@@ -719,7 +718,6 @@
  "“Smooth, solid, relatively quiet, accurate.”": "“顺滑、扎实、比较安静、精准。”",
  "James Kirk, OneLaser XRF owner": "James Kirk，OneLaser XRF 机主",
  "Calculated at checkout": "结账时计算",
- "Subtotal before freight": "小计（不含运费）",
  "Your selected machine × {0}.": "你选的机器 × {0}。",
  "The chiller price didn't load. Close this and try again, or ask us.": "水冷机价格没有加载出来。请关闭后重试，或直接问我们。",
  "All": "全部",
@@ -1147,5 +1145,13 @@
  "In your cart now:": "已在购物车：",
  "Not added yet:": "还没加入：",
  "this machine": "这台机器",
- "We couldn't confirm, please check your cart:": "不确定是否已加入，请查看购物车："
+ "We couldn't confirm, please check your cart:": "不确定是否已加入，请查看购物车：",
+ "Get a PDF quote": "获取 PDF 报价单",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "可用于公司、学校或贷款机构。支持采购订单和免税采购。",
+ "Sales tax": "销售税",
+ "varies by state": "各州不同",
+ "Added at checkout": "结账时加收",
+ "Total before tax": "税前合计",
+ "Total before freight and tax": "运费和税前合计",
+ "Get a quote": "获取报价"
 }

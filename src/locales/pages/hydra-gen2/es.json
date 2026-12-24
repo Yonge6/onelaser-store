@@ -686,7 +686,6 @@
  "Freight shipping": "Envío de carga",
  "Subtotal": "Subtotal",
  "Free": "Gratis",
- "Tax is calculated at checkout.": "Los impuestos se calculan al pagar.",
  "See what you need to run it": "Mira lo que necesitas para usarla",
  "What you need to run it": "Lo que necesitas para usarla",
  "Everything this machine needs on day one, priced upfront so there are no surprises.": "Todo lo que esta máquina necesita desde el primer día, con precios por adelantado para que no haya sorpresas.",
@@ -719,7 +718,6 @@
  "“Smooth, solid, relatively quiet, accurate.”": "“Suave, sólida, relativamente silenciosa, precisa.”",
  "James Kirk, OneLaser XRF owner": "James Kirk, OneLaser XRF",
  "Calculated at checkout": "Se calcula al pagar",
- "Subtotal before freight": "Subtotal sin envío",
  "Your selected machine × {0}.": "La máquina elegida × {0}.",
  "The chiller price didn't load. Close this and try again, or ask us.": "No se pudo cargar el precio del enfriador. Cierra y vuelve a intentarlo, o pregúntanos.",
  "All": "Todas",
@@ -1147,5 +1145,13 @@
  "In your cart now:": "Ya en tu carrito:",
  "Not added yet:": "Aún sin añadir:",
  "this machine": "esta máquina",
- "We couldn't confirm, please check your cart:": "No pudimos confirmarlo, revisa tu carrito:"
+ "We couldn't confirm, please check your cart:": "No pudimos confirmarlo, revisa tu carrito:",
+ "Get a PDF quote": "Obtén un presupuesto en PDF",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "Para tu empresa, escuela o entidad financiera. Aceptamos órdenes de compra y compradores exentos de impuestos.",
+ "Sales tax": "Impuesto sobre las ventas",
+ "varies by state": "varía según el estado",
+ "Added at checkout": "Se añade al pagar",
+ "Total before tax": "Total antes de impuestos",
+ "Total before freight and tax": "Total antes de envío e impuestos",
+ "Get a quote": "Pedir presupuesto"
 }

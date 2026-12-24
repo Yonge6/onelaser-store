@@ -638,7 +638,6 @@
  "Machine",
  "Freight shipping",
  "Free",
- "Tax is calculated at checkout.",
  "Pre-order",
  "Ships within {0} business days",
  "Shipping and returns",
@@ -1089,7 +1088,6 @@
  "An exhaust fan and duct come with the machine for venting outdoors.",
  "Included",
  "Calculated at checkout",
- "Subtotal before freight",
  "Your selected machine × {0}.",
  "The chiller price didn't load. Close this and try again, or ask us.",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.",
@@ -1206,5 +1204,13 @@
  "We couldn't confirm, please check your cart:",
  "Full screen",
  "Turn on sound",
- "Turn off sound"
+ "Turn off sound",
+ "Get a PDF quote",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.",
+ "Sales tax",
+ "varies by state",
+ "Added at checkout",
+ "Total before tax",
+ "Total before freight and tax",
+ "Get a quote"
 ]

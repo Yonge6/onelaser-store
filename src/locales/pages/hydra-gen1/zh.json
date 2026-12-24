@@ -69,7 +69,6 @@
  "lower {0} states": "美国本土 {0} 州",
  "Water chiller": "冷水机",
  "Subtotal": "小计",
- "Tax is calculated at checkout.": "税费在结账时计算。",
  "See what you need to run it": "看看开机还需要什么",
  "{0}% APR": "年化利率（APR）{0}%",
  "or as low as": "或低至",
@@ -660,7 +659,6 @@
  "Water chiller (Hybrid)": "水冷机（Hybrid）",
  "An exhaust fan and duct come with the machine for venting outdoors.": "随机附带抽风机和抽风管，可直接排到室外。",
  "Calculated at checkout": "结账时计算",
- "Subtotal before freight": "小计（不含运费）",
  "Your selected machine × {0}.": "你选的机器 × {0}。",
  "The chiller price didn't load. Close this and try again, or ask us.": "水冷机价格没有加载出来。请关闭后重试，或直接问我们。",
  "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back.": "玻璃 CO₂ 管需要水冷机，需另购。OneLaser 水冷机暂时缺货，可以问我们什么时候到货。",
@@ -735,5 +733,13 @@
  "Not added yet:": "还没加入：",
  "this machine": "这台机器",
  "We couldn't confirm, please check your cart:": "不确定是否已加入，请查看购物车：",
- "Connect to LightBurn and run a first project": "连上 LightBurn，做第一个作品"
+ "Connect to LightBurn and run a first project": "连上 LightBurn，做第一个作品",
+ "Get a PDF quote": "获取 PDF 报价单",
+ "For your business, school, or lender. Purchase orders and tax-exempt buyers welcome.": "可用于公司、学校或贷款机构。支持采购订单和免税采购。",
+ "Sales tax": "销售税",
+ "varies by state": "各州不同",
+ "Added at checkout": "结账时加收",
+ "Total before tax": "税前合计",
+ "Total before freight and tax": "运费和税前合计",
+ "Get a quote": "获取报价"
 }
