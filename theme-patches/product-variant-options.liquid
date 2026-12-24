@@ -336,8 +336,11 @@
           {% endif %}
           <div class="normal-name customs-normal-name {% if option.position == 2 %}customs-normal-name__grid{% endif %}">
             <span class="customs-normal-name__text">{{ value }}</span>
+            {%- comment -%} a machine not for sale yet whose price nobody typed in: "$0" would read as one {%- endcomment -%}
+            {%- assign os26_unpriced = false -%}
+            {%- if product.price == 0 -%}{%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}{%- if os26_soon contains 'soon' -%}{%- assign os26_unpriced = true -%}{%- endif -%}{%- endif -%}
             {%- comment -%} one choice only: what each costs stands on it (12-23); with two choices the price blocks below do it {%- endcomment -%}
-            {%- if product.options.size == 1 and product.variants.size > 1 and value.variant.price > 0 and value.variant -%}
+            {%- if product.options.size == 1 and product.variants.size > 1 and value.variant and os26_unpriced == false -%}
               <span class="os26-opt-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
             {%- endif -%}
 

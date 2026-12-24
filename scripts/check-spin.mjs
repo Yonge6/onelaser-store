@@ -49,20 +49,17 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   const has = new Map([...film.matchAll(/when '([\w-]+)'\n +assign clip = '([0-9a-f]{32}\/\d+)'/g)].map((m) => [m[1], m[2]]));
   const OWN = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]; // its product holds a video in the store
   const sold = [...readFileSync("src/shopify/pagetext.js", "utf8").matchAll(/"([\w-]+)": "(?:xrf-gen2|hydra-gen[12]|cobra|vertigo)"/g)].map((m) => m[1]);
+  // a new machine waits for its pictures only as long as it cannot be ordered (Cobra Galvo, 12-24: its 3D model is on another computer)
+  { const { COMING_SOON } = await import("../src/data/site.js"), h = "cobra-galvo-fiber-laser-marking-machine"; if (!COMING_SOON.includes(h)) sold.push(h); }
   if (sold.length < 11) bad.push("check-spin: could not read the machine pages from src/shopify/pagetext.js");
   for (const h of new Set([...sold, ...[...liquid.matchAll(/when '([\w-]+)'/g)].map((m) => m[1])])) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} is a machine page without a video: add its clip to os26-gallery-video.liquid`);
-  // a new machine waits for its pictures only as long as it cannot be ordered (Cobra Galvo, 12-24: its 3D model is on another computer)
-  {
-    const { COMING_SOON } = await import("../src/data/site.js"), h = "cobra-galvo-fiber-laser-marking-machine";
-    if (!COMING_SOON.includes(h) && (!has.has(h) || !liquid.includes(`when '${h}'`))) bad.push(`${h} is for sale without its 360° or its video: add both (os26-spin.liquid, os26-gallery-video.liquid) before it leaves COMING_SOON`);
-  }
   const said = (h) => (liquid.split(`when '${h}'`)[1] || "").split(/\n +(?:when|endcase)/)[0]; // what os26-spin.liquid says of a machine
   const NO_MODEL = ["onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"]; // the first-generation Hydras go without 360° (the user, 12-22: "1代的Hydra不用做了")
   for (const h of sold) if (!NO_MODEL.includes(h) && !/assign spin_first = /.test(said(h))) bad.push(`${h} is a machine page without 360°: render its model (3d-models/README.md) and add it to os26-spin.liquid`);
   for (const h of NO_MODEL) if (!sold.includes(h) || /spin_first/.test(said(h))) bad.push(`check-spin NO_MODEL: ${h} has 360° now (or is no machine page any more), but the user wants none for the first-generation Hydras`);
   for (const h of sold) if (!/assign spin_name = '[^']+'/.test(said(h))) bad.push(`${h}: no spin_name in os26-spin.liquid, so its video would not open in the popup`);
   if (/<source media=/.test(film)) bad.push("os26-gallery-video.liquid: the capsule's video plays on phones too, no media on its source");
-  const cobras = [...has].filter(([h]) => h.startsWith("cobra-")), rest = [...has].filter(([h]) => !h.startsWith("cobra-")).map(([, c]) => c);
+  const cobras = [...has].filter(([h]) => /^cobra-\d/.test(h)), rest = [...has].filter(([h]) => !/^cobra-\d/.test(h)).map(([, c]) => c);
   if (new Set(rest).size !== rest.length) bad.push("os26-gallery-video.liquid: two machines share one clip; each shows its own model first");
   if (cobras.length !== 3 || cobras.some(([h, c]) => c !== cobras[0][1] || rest.includes(c) || !film.split(`when '${h}'`)[1].split(/\n +(?:when|endcase)/)[0].includes("assign clip_talk = true"))) bad.push("os26-gallery-video.liquid: the three Cobra pages show the official film, the host with a Cobra 10 (the user, 12-22), with clip_talk");
   if (!/data-os26-talk="Cobra 10"/.test(film) || !/muted: !talk, loop: !talk/.test(readFileSync("src/shopify/spin.js", "utf8"))) bad.push("the Cobra pages' official film plays with its sound in the popup, and the heading says it shows the Cobra 10 (data-os26-talk, src/shopify/spin.js)");

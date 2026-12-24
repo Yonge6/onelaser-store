@@ -1,9 +1,11 @@
+import galvo from "./galvo/es.js"; // the assistant on the Cobra Galvo
 import laserSettings from "./laser-settings/es.js"; // the laser settings page
 import supportPages from "./support-pages/es.js"; // contact, community and testimonials pages
 
 export default {
   ...laserSettings,
   ...supportPages,
+  ...galvo,
   "Menu": "Menú",
   "OneLaser Store home": "Inicio de OneLaser Store",
   "Primary": "Principal",

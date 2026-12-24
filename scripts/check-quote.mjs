@@ -71,7 +71,7 @@ need(/if cart != empty -%\}\{% render 'os26-quote-row', from: 'cart' %\}/.test(r
 need(/data-os26-quote="cart">Get a quote</.test(read("scripts/cart-drawer-snippets.mjs")) && /addEventListener\("click", quoteCart\)/.test(read("src/shopify/cartux.js")), "the side cart's \"Get a quote\" link must open the quote");
 need(/glassTube\(v\.title\) && PARTS_OF\.chiller\) items\.push/.test(read("src/shopify/pdp.js")), "pdp.js: a machine with a glass tube is quoted with the chiller it cannot run without");
 /* Fewer surprises before paying: the price on each choice, and tax named in the cost box. */
-need(/product\.options\.size == 1 and product\.variants\.size > 1[\s\S]{0,120}os26-opt-price">\{\{ value\.variant\.price \| money_without_trailing_zeros \}\}/.test(read("theme-patches/product-variant-options.liquid")), "product-variant-options.liquid: each choice shows its price");
+need(/product\.options\.size == 1 and product\.variants\.size > 1 and value\.variant and os26_unpriced == false -%\}\s*<[^>]*os26-opt-price">\{\{ value\.variant\.price \| money_without_trailing_zeros \}\}/.test(read("theme-patches/product-variant-options.liquid")), "product-variant-options.liquid: each choice shows its price");
 need(/Sales tax <small>varies by state<\/small>/.test(read("src/shopify/pdp.js")) && /say\("varies by state"\)/.test(read("src/shopify/costs.js")), "the cost box and the cart say that sales tax varies by state");
 if (fails.length) { console.error("quote:\n  " + fails.join("\n  ")); process.exit(1); }
 console.log("quote: adds up, says who gets a copy, and stands wherever a machine can be bought");

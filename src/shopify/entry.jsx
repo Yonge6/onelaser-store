@@ -1,5 +1,6 @@
 /* Entry of the redesign inside the 1laser.com theme (layout "os26"). Menu, page and footer as in App.jsx, each in its own place of the theme's layout, minus what the theme does not carry yet (product, cart, comparison, booking, knowledge base). The shopping assistant
    comes on the new home and listing pages, as in App.jsx; the old pages keep the store's own chat. */
+import { productHandle } from "./handle.js";
 import { CALENDAR, hasDays, keepAsking } from "./booking.js";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
@@ -203,12 +204,12 @@ async function start(parts, key) {
     spot.id = "os26-assistant";
     layer().append(spot);
   }
-  const handle = (window.location.pathname.match(/\/products\/([^/?#]+)/) || [])[1];
-  const product = (handle && byHandle[decodeURIComponent(handle)]) || null;
+  const handle = productHandle();
+  const product = (handle && byHandle[handle]) || null;
   mount("os26-assistant", () => <Later code={quiet(parts.assistant)} draw={(m) => <m.default product={product} words={home || key === "collection"} />} />);
   /* "Compare models" above the footer of a machine's page (snippets/os26-chrome.liquid): a button that opens the table. */
   const talks = !document.querySelector('#MainContent > .shopify-section[id*="feature_card_product"]');
-  if (handle) mount("os26-compare", () => <Later code={quiet(parts.compare)} draw={(m) => <m.CompareEntry handle={decodeURIComponent(handle)} talk={talks} />} />);
+  if (handle) mount("os26-compare", () => <Later code={quiet(parts.compare)} draw={(m) => <m.CompareEntry handle={handle} talk={talks} />} />);
   /* What owners say, after the videos and before the specs: this machine's owners, or the store's reviews said as they are
      (src/components/PdpReviews.jsx). The review app's own list is hidden on these pages (html.os26-revs-on, pdp.css), so nothing
      is told twice. */

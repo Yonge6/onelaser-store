@@ -1,10 +1,12 @@
 import { DRAWER_MACHINES, homeFaq, soon } from "../data/site.js";
+import { GALVO, GALVO_QA } from "./galvo.js";
 import { shortArea } from "./Glance.jsx";
 
 /* Plain answers to what buyers ask most, built from the catalog specs and the store FAQ (no claims beyond those). */
 const faqText = (q) => homeFaq.find(([k]) => k.startsWith(q))?.[1] || "";
 export function quickAnswers(p) {
   if (p.kind !== "machine") return [];
+  if (p.handle === GALVO) return GALVO_QA.map(([q, a]) => [q, a, p.name.replace(/™/g, "")]); // a fiber laser: none of the lines below holds for it
   const family = p.series || DRAWER_MACHINES[p.handle]; // a machine only the store knows comes without its series
   const src = p.specs?.["Laser source"] || "";
   const glass = /glass/i.test(src);

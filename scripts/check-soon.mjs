@@ -28,6 +28,26 @@ try {
   for (const f of ["src/components/ui.jsx", "src/pages/Collection.jsx"]) for (const l of read(f).split("\n")) if (/!(product|sale)\.available/.test(l) && /"(Sold [Oo]ut|Out of stock)"/.test(l) && !/soon\(product\.handle\) \? (t\()?"Coming soon"/.test(l)) fails.push(`${f}: a machine not for sale yet would be called sold out: ${l.trim().slice(0, 120)}`);
 } finally { rmSync(out, { force: true }); }
 
+/* Which product a page is about: read in one place (src/shopify/handle.js; pdp.js, a plain script, carries the same line), so that a draft product
+   previewed at /products_preview is that product everywhere: its assistant, comparison and words (gpt-review 12-24, blocked). */
+{
+  const { productHandle } = await import("../src/shopify/handle.js"), pdp = read("src/shopify/pdp.js"), from = pdp.indexOf("  const pageAt = "), to = pdp.indexOf("\n  const needs = ", from);
+  const inPdp = from < 0 || to < 0 ? () => "" : new Function("location", "document", `${pdp.slice(from, to)}\nreturn handleNow;`), was = [globalThis.window, globalThis.document];
+  for (const [path, canonical, want] of [["/products/cobra-10", "", "cobra-10"], ["/en-ca/collections/all/products/cobra-10", "", "cobra-10"], ["/products_preview", "https://www.1laser.com/products/cobra-galvo", "cobra-galvo"], ["/products_preview", "", ""], ["/collections/machines", "https://www.1laser.com/products/x", ""], ["/", "", ""]]) {
+    const loc = { pathname: path }, doc = { querySelector: () => (canonical ? { href: canonical } : null) };
+    globalThis.window = { location: loc }; globalThis.document = doc;
+    for (const [where, got] of [["src/shopify/handle.js", productHandle()], ["src/shopify/pdp.js", inPdp(loc, doc)]]) if (got !== want) fails.push(`${where}: at ${path} the product is "${want}", it said "${got}"`);
+  }
+  [globalThis.window, globalThis.document] = was;
+  for (const f of ["src/shopify/entry.jsx", "src/shopify/pagetext.js", "src/lib.js", "src/components/Assistant.jsx"]) if (/pathname\.(?:match|endsWith)\([^\n]*products/.test(read(f)) || !/productHandle\(\)/.test(read(f))) fails.push(`${f}: ask productHandle() (src/shopify/handle.js) which product the page is about`);
+}
+/* A machine without a price is in no list, card or answer, and its choices show no "$0"; any other product keeps its price, 0 too (gpt-review 12-24, blocked). */
+if (!/const unpriced = \(p\) => p\.kind === "machine" && !\(p\.price > 0\);/.test(read("src/lib.js")) || !/\.filter\(\(p\) => !unpriced\(p\) && /.test(read("src/lib.js"))) fails.push('src/lib.js: a machine whose price is 0 must stay out of the catalog, every card would say "$0"');
+{
+  const lines = (/\{%- assign os26_unpriced = false -%\}\n[^\n]*/.exec(read("theme-patches/product-variant-options.liquid")) || [""])[0].replace("render 'os26-soon', p: product", "echo soon");
+  for (const [price, soon, want] of [[0, "soon", "true"], [0, "", "false"], [100, "soon", "false"], [100, "", "false"]]) { const got = (await new Liquid().parseAndRender(`${lines}{{ os26_unpriced }}`, { product: { price }, soon })).trim(); if (!lines || got !== want) fails.push(`product-variant-options.liquid: price ${price}, ${soon || "for sale"}: hidden "${got}", expected "${want}"`); }
+}
+if (!/act\(papers \|\| tileLink\(\/#Specs\$\/\)/.test(read("src/shopify/pdp.js"))) fails.push('src/shopify/pdp.js: a machine without a brochure loses its "See All Specs" button in the buy area');
 if (!/findProducts\(products\.filter\(\(p\) => !soon\(p\.handle\)\)/.test(read("src/components/Chrome.jsx"))) fails.push("src/components/Chrome.jsx: the search box never suggests a machine not for sale yet (it is unlisted: the store's own search has it not)");
 /* The home page's card, in the browser and as the theme draws it ahead of time: its price, no payment plan (gpt-review 12-22). */
 {

@@ -14,6 +14,8 @@ import { SPECS } from "../data/compare.js";
 import { DRAWER_FINAL_SALE, HIDDEN, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn, soon } from "../data/site.js";
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
 import { TICKET } from "../data/supportPages.js";
+import { GALVO, GALVO_CHIPS, GALVO_NAMED, galvoText } from "./galvo.js";
+import { productHandle } from "../shopify/handle.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./goToFinder.js";
 
@@ -463,9 +465,11 @@ const pickReply = () => guide({}, ["Let's find your match in 3 quick taps.", ONL
 const SIZE_LAST = /\b(hydra|cobra)((?:[\s-]+(?:series|pro|hybrid|(?:first|second|1st|2nd)[\s-]gen(?:eration)?|gen(?:eration)?[\s.-]*(?:[1-3]|one|two|three|i{1,3})))+)[\s-]+(7|8|9|10|12|13|14|16)\b(?![\d.,]?\d|\s*(?:mm|cm|in\b|inch|["”%x×]|w\b|watt|k\b|years?|yrs?|days?|months?|weeks?|of\b|machines?|units?))/g;
 /** One spelling for the rules: decimals with a comma ("3.5 mm": its dot would end the sentence for them), curly quotes, "1 on 1", "one-on-one", "1:1". */
 const tidy = (raw) => raw.toLowerCase().replace(/(\d)\s*(?:瓦特?|ワット)/g, "$1w").replace(/[’‘]/g, "'").replace(/(^|[^\d])\.(?=\d)/g, "$10,").replace(/(\d)\.(?=\d)/g, "$1,").replace(/\b(in|mm|cm|ft|approx|max|min)\.(?=\s+\S)/g, "$1").replace(/(?<!\b(?:cobra|hydra|gen)[\s-]*\d*)(\d)\s*in\b(?!\s+(?:a|an|the|my|your|total|one|stock)\b)/g, "$1 inch").replace(/\b(?:1|one)\s*(?:-|–|\s)?\s*(?:on|to|:)\s*(?:-|–|\s)?\s*(?:1|one)\b/g, "1-on-1").replace(SIZE_LAST, "$1 $3$2");
-export function reply(raw, product) {
+export function reply(raw, product, page = product?.handle) { // page: the product page it is asked on, also when the catalog has no such machine (no price yet)
   const s = tidy(raw), d = shopData(), cart = d.cart?.refurb || "";
   if (PVC.test(s)) return usualReply(s, product); // the safety answer comes first, for a refurbished machine too
+  const galvo = galvoReply(s, page);
+  if (galvo) return galvo;
   let a = usualReply(spelledOut(s.replace(AS_BUILT, "$1w"), product), product);
   if (finalSale(product) && !goodsIn(s) && /30[- ]days?\b/i.test(plain(a.text))) a = finalReply(s); // however it was asked: no 30-day returns on a page that is final sale
   const named = s.includes("refurb"), terms = TERMS.test(s), delivery = !terms && has(s, ["ship", "deliver"]);
@@ -848,6 +852,18 @@ function usualReply(s, product) {
 }
 const personReply = () => ({ src: ["OneLaser contact details"], next: ["Shipping and returns", "Can I pay monthly?"], text: liveChatOn() ? tx("Happy to help. Chat with our team right here, call {phone}, or pick a time for a free 30-minute call. No obligation to buy.", { phone }) : tx("Happy to help. Call {phone} to talk to someone now, or pick a time for a free 30-minute call with our team. No obligation to buy.", { phone }), links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
 const supportReply = () => ({ text: faq("How does support"), links: withChat([["Contact support", TICKET], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) });
+/* The Cobra Galvo is a fiber laser: asked by its name, or on its page, it is never answered with the figures of a CO₂ Cobra. On other pages, as long
+   as it is not in the catalog, the chat does not know it. Orders, returns, samples and our people are the same for every machine: null, the usual way. */
+function galvoReply(s, page) {
+  const here = page === GALVO, named = GALVO_NAMED.exec(s), p = byHandle[GALVO];
+  if (!named && !(here && !SERIES_NAME_ONE.test(s) && !START.test(s))) return null;
+  const call = { links: withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]) };
+  if (!here && !p) return { text: [tx(NOT_HERE, { name: /galvo/.test(named[0]) ? "Cobra Galvo" : named[0].toUpperCase() }), "Our team can help."], ...call, src: [], next: ["Which laser fits me?", "Talk to a person"] };
+  if ([HELLO, THANKS, CANCEL, PLACED, OWED, ORDER, RETURNS, SAMPLE, VISIT, PEOPLE].some((re) => re.test(s)) || DEALS.test(s) || /review|owners say/.test(s)) return named ? usualReply(s.replace(new RegExp(GALVO_NAMED.source, "g"), " machine "), null) : null;
+  const sells = SHIP_COST(s) || [PRICE, MONTHLY, FINANCE, PAYS, SELLS].some((re) => re.test(s));
+  if (sells && p && !soon(GALVO)) return productReply(s.replace(new RegExp(GALVO_NAMED.source, "g"), " "), p); // on sale: its price as for every machine
+  return { text: galvoText(s, sells, SERIES_NAME_ONE.test(s.replace(new RegExp(GALVO_NAMED.source, "g"), " "))), ...call, src: ["Product page"], next: GALVO_CHIPS.slice(0, 3).concat("Talk to a person") };
+}
 /* These buttons answer for the machine of the page: not under an answer about another one (gpt-review 12-22, blocked). */
 const OF_THE_PAGE = ["Key specs", "Is it on sale?", "What do owners say?", "Which accessories fit?", "Monthly payments for this machine", "Compare the other sizes"];
 const away = (a) => ({ ...a, next: [...new Set([...(a.next || []).filter((q) => !OF_THE_PAGE.includes(q)), "Which laser fits me?", "Talk to a person"])] });
@@ -1055,7 +1071,8 @@ export default function Assistant({ product, guides, words = false }) { // words
   // a machine's name is short ("Hydra 9 Gen2"); an accessory's or material's is a whole line, so the button says "this item"
   const about = product && (short(product).length <= 16 ? tx("Questions about the {name}?", { name: short(product) }) : "Questions about this item?");
   const labels = guides ? GUIDE_LABELS : product ? [about, "Need help choosing?", product.compareAt > product.price ? "See today's deal" : "Find my machine"] : LABELS;
-  const chips = guides ? GUIDE_CHIPS : product ? productChips(product) : CHIPS;
+  const page = productHandle();
+  const chips = guides ? GUIDE_CHIPS : page === GALVO ? GALVO_CHIPS : product ? productChips(product) : CHIPS;
   const cats = guides ? GUIDE_CATS : product?.kind === "machine" && siblings(product).length > 1 ? siblings(product).map((p) => [p.handle, short(p), p.handle, true]) : CATS;
   const ctx = guides ? "wiki" : product?.handle || "site";
   const saved = useRef(load()).current;
@@ -1168,7 +1185,7 @@ export default function Assistant({ product, guides, words = false }) { // words
     // every message goes through reply(): a shortcut here once skipped the PVC warning
     const done = (r) => { if (r.quick) setAns({}); answer(r); };
     if (guides) { Promise.all([guides.prepare?.(), new Promise((r) => setTimeout(r, 600))]).then(() => done(guideReply(v, guides))); return; }
-    setTimeout(() => done(reply(v, product)), 600);
+    setTimeout(() => done(reply(v, product, page)), 600);
   };
   const pick = (id, val, label) => {
     if (typing) return;

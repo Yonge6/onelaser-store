@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 
 const out = join(mkdtempSync(join(tmpdir(), "os26-answers-")), "assistant.mjs");
-await build({ stdin: { contents: 'export { reply, normalize, headings } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js"; export { HIDDEN } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
+await build({ stdin: { contents: 'export { reply, normalize, headings } from "./src/components/Assistant.jsx"; export { byHandle } from "./src/lib.js"; export * as qa from "./src/components/answers.js"; export { HIDDEN } from "./src/data/site.js";', resolveDir: process.cwd(), loader: "js" }, bundle: true, format: "esm", platform: "node", outfile: out, jsx: "automatic", logLevel: "error",
   define: { __OS26_SHOP__: "true", "import.meta.env": '{"BASE_URL":"/"}' }, loader: { ".webp": "empty", ".jpg": "empty", ".png": "empty", ".svg": "empty", ".css": "empty" },
   banner: { js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);' } });
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
@@ -18,7 +18,7 @@ const el = () => ({ classList: { add() {}, remove() {}, toggle() {} }, style: {}
 globalThis.window = Object.assign(globalThis, { __OS26__: { cart: {} }, history: {}, location: { pathname: "/", search: "", hostname: "x", href: "https://x/" }, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
 for (const k of ["localStorage", "sessionStorage"]) Object.defineProperty(globalThis, k, { value: store, configurable: true });
 globalThis.document = { documentElement: { ...el(), lang: "en" }, body: el(), head: el(), createElement: el, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, removeEventListener() {} };
-const { reply, normalize, headings, byHandle, HIDDEN } = await import(pathToFileURL(out).href);
+const { reply, normalize, headings, byHandle, HIDDEN, qa } = await import(pathToFileURL(out).href);
 rmSync(dirname(out), { recursive: true, force: true });
 
 const flat = (x) => (x == null || x === false ? "" : Array.isArray(x) ? x.map(flat).join(" ") : typeof x === "object" ? flat(x.tpl) : String(x));
@@ -210,6 +210,24 @@ if (!/\(PVC\.test\(s\) \|\| START\.test\(s\)\) return reply\(raw, null\)/.test(r
     if (parts.length && !app.includes(`"/${parts.join("/")}"`) && !app.includes(`"${parts.join("/")}"`) && !app.includes(`"${parts[parts.length - 1]}"`) && !app.includes(`"${parts[0]}"`)) bad.push(`"${q}": its link ${to} is no page of the preview: use store("${to}")`);
     if (/^\/(account|pages\/(sample-testing|find-demo-host))/.test(to)) bad.push(`"${q}": ${to} falls back to the home page in the preview: use store("${to}")`);
   }
+}
+/* The Cobra Galvo, a fiber laser (gpt-review 12-24, blocked): asked by name it was taken for a Cobra 10, on its own page it was "an RF laser", and its
+   price was "$0". Its own facts only (src/components/galvo.js), or "I won't guess" and our team; on other pages, while it has no price, the chat does not know it. */
+{
+  const G = "cobra-galvo-fiber-laser-marking-machine", say = (q, page) => { const a = reply(normalize(q), null, page) || {}; return { text: flat(a.text), a }; };
+  const FALSE = /\$0|\bRF\b|glass tube|\bIR\b|infrared|cut up to|Up to ,|water-cooled|Cobra (?:8|10|14)|marking spray|Affirm|ClickLease|undefined/i;
+  const asks = [["What are the specs of the Cobra Galvo?", /30W fiber.*60W MOPA(?!.*No\\. Both)/], ["Can the Cobra Galvo engrave metal?", /Metal first of all/], ["Does the galvo need a chiller?", /air-cooled/], ["How much is the Cobra Galvo?", /isn't on sale yet/], ["How much is the M60?", /isn't on sale yet/], ["Can I finance the F30?", /isn't on sale yet/],
+    ["What is the difference between the F30 and the M60?", /MOPA/], ["Can the M60 mark in color?", /needs the M60/], ["Can the Galvo cut acrylic?", /won't guess/], ["Can the Galvo engrave wood?", /CO₂ laser/], ["How big is the Cobra Galvo work area?", /175 × 175 mm/], ["What software does the galvo use?", /LightBurn or BSL/], ["What is the warranty on the Cobra Galvo?", /before it goes on sale/], ["Can the Galvo do tumblers?", /With a rotary|with a rotary/], ["Is the galvo safe?", /Class 4/], ["How much does the Cobra Galvo weigh?", /won't guess/], ["When will the galvo ship?", /isn't on sale yet/], ["Cobra Galvo", /desktop fiber laser/], ["Compare the Cobra Galvo with the Cobra 10", /desktop fiber laser.*won't guess/],
+    ["Cobra Galvo 多少钱", /isn't on sale yet/], ["Cobra Galvo 能雕金属吗", /Metal first of all/], ["¿Cuánto cuesta la Cobra Galvo?", /isn't on sale yet/]];
+  for (const [q, re] of asks) {
+    const on = say(q, G); if (!re.test(on.text) || FALSE.test(on.text) || on.a.cards?.length || on.a.options?.length || on.a.table) bad.push(`"${q}" (on the Cobra Galvo's page): expected ${re}, got "${on.text.slice(0, 120)}"`);
+    const off = say(q); if (!byHandle[G] && (!/don't have the .* in this chat/.test(off.text) || FALSE.test(off.text))) bad.push(`"${q}" (elsewhere): the chat does not know this machine yet, it said "${off.text.slice(0, 120)}"`);
+  }
+  for (const [q, re] of [["How much is it?", /isn't on sale yet/], ["Can I pay monthly?", /isn't on sale yet/], ["Does it need a chiller?", /No\. Both/], ["Can it engrave steel?", /Metal first of all/], ["Is it an RF laser?", /30W fiber|desktop fiber/], ["Key specs", /MOPA.*175 × 175 mm.*air-cooled/]]) { const x = say(q, G); if (!re.test(x.text) || FALSE.test(x.text)) bad.push(`"${q}" (on the Cobra Galvo's page): expected ${re}, got "${x.text.slice(0, 120)}"`); }
+  for (const [q, re] of [["Where is my order?", /tracking number/], ["Talk to a person", /Happy to help/], ["How much is the Hydra 9 Gen2?", /\{price\}/], ["Can I cut PVC?", /Never cut or engrave PVC/], ["Which laser fits me?", /./]]) { const x = say(q, G); if (!re.test(x.text) || /Galvo|isn't on sale yet/.test(x.text)) bad.push(`"${q}" (on the Cobra Galvo's page) is not about it: expected ${re}, got "${x.text.slice(0, 120)}"`); }
+  { const x = say("How much is the Cobra 10?"); if (/Galvo|won't guess/.test(x.text)) bad.push("the Cobra 10's own price is gone"); }
+  const { quickAnswers } = qa, lines = flat(quickAnswers({ kind: "machine", handle: G, name: "Cobra Galvo", series: "cobra", specs: {}, variants: [] }).map((x) => x.slice(0, 2)));
+  if (!/6\.9 × 6\.9 in/.test(lines) || FALSE.test(lines.replace(/CO₂/g, ""))) bad.push(`answers.js quickAnswers: the Cobra Galvo gets the lines of a CO₂ machine ("${lines.slice(0, 160)}")`);
 }
 if (bad.length) { console.error(`assistant answers: ${bad.length} problem(s)\n  - ${bad.join("\n  - ")}\nFix in src/components/Assistant.jsx (BARE, NAKED, finalSale, PVC, ORDER, SAMPLE, VISIT…).`); process.exit(1); }
 console.log("assistant answers: bare metal and final sale are right, and everyday questions get their answer");

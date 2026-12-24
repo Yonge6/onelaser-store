@@ -5,6 +5,7 @@ import catalog from "./data/catalog.json";
 import { COMPARE_EXTRA, HIDDEN, saleOn } from "./data/site.js";
 import { SPECS } from "./data/compare.js";
 import { dialogs, isTopDialog, dialogOpen } from "./dialogs.js";
+import { productHandle } from "./shopify/handle.js";
 import { SHOP, cur, mergeLive, shopAsset, shopUrl } from "./shopify/shop.js";
 
 /* After Black Friday every item goes back to its regular (compare-at) price, so no page can show an expired discount. */
@@ -16,8 +17,10 @@ const LEAD = ["Laser source", "Work area", "Max engraving speed", "Acceleration"
 const lead = (specs) => ({ ...Object.fromEntries(LEAD.filter((k) => k in specs).map((k) => [k, specs[k]])), ...specs });
 export const known = (p) => (COMPARE_EXTRA[p.handle] ? { ...p, ...COMPARE_EXTRA[p.handle], specs: lead(SPECS[p.handle] || {}) } : p);
 /* A machine of HIDDEN is known on its own page only: no card, comparison or answer can lead to it from anywhere else. */
-const ownPage = (handle) => typeof window !== "undefined" && window.location.pathname.endsWith(`/products/${handle}`);
-export const products = SHOP ? mergeLive(catalog.products).map(known).filter((p) => !HIDDEN.includes(p.handle) || ownPage(p.handle)) : saleOn ? catalog.products : catalog.products.map((p) => {
+const ownPage = (handle) => productHandle() === handle;
+/* A machine whose price nobody has typed in yet (0) is not in the catalog at all: every card, table and answer would say "$0". */
+const unpriced = (p) => p.kind === "machine" && !(p.price > 0);
+export const products = SHOP ? mergeLive(catalog.products).map(known).filter((p) => !unpriced(p) && (!HIDDEN.includes(p.handle) || ownPage(p.handle))) : saleOn ? catalog.products : catalog.products.map((p) => {
   const variants = p.variants.map(regular);
   const prices = variants.map((v) => v.price);
   return { ...p, variants, price: Math.min(...prices), compareAt: null, priceVaries: new Set(prices).size > 1 };

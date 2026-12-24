@@ -519,7 +519,9 @@
     [/^(onelaser-xrf-desktop|xrf-gen2)-/, { desk: true, vent: ["An exhaust fan is built in. Run its duct outdoors.", "$0", "Built in"], riser: true, soft: "Works with LightBurn, RDWorks, and MakerBoost AI." }],
     [/^vertigo-/, { desk: true, vent: ["Smoke extraction is built in, and a 4 in exhaust hose comes with it.", "$0", "Included"], round: true, soft: "Works with LightBurn, RDWorks, and MakerBoost." }],
   ];
-  const handleNow = (location.pathname.match(/\/products\/([^/?#]+)/) || [])[1] || "";
+  // as in handle.js (this is a plain script and imports nothing): a draft product is previewed at /products_preview, its address stands in the canonical link
+  const pageAt = (/\/products_preview\/?$/.test(location.pathname) && document.querySelector('link[rel="canonical"]')?.href) || location.pathname;
+  const handleNow = decodeURIComponent((pageAt.match(/\/products\/([^/?#]+)/) || [])[1] || "");
   const needs = (NEEDS.find(([re]) => re.test(handleNow)) || [])[1] || null;
   const glassTube = (title) => needs?.glass === "always" || (needs?.glass === "hybrid" && /hybrid/i.test(title || ""));
   // the filter each unit's own page names for the size (FILTRA_FOR, src/data/supplies.js): the Micro is for desktop lasers
@@ -932,7 +934,8 @@
       acts.append(b);
     };
     act(tileLink(/sales-consultation/), "os26-assure-btn--main", "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2");
-    act(tileLink(/pipedrive|brochure|manual/i), "", "M12 4v11m0 0-4-4m4 4 4-4M5 19h14");
+    const papers = tileLink(/pipedrive|brochure|manual/i);
+    act(papers || tileLink(/#Specs$/), "", papers ? "M12 4v11m0 0-4-4m4 4 4-4M5 19h14" : "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"); // a machine without a brochure yet leads to its specs
     const list = document.createElement("div");
     list.className = "os26-assure-list";
     const card = (a, title, sub) => {
