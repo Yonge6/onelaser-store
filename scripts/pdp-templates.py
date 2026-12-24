@@ -727,6 +727,10 @@ def follow(data, plan, sample):
         nav["blocks"] = {"product_%d" % i: {"type": "product", "settings": {"product_item": h, "label": name}} for i, (h, name) in enumerate(plan["series"], 1)}
         nav["block_order"] = list(nav["blocks"])
         nav["settings"]["show_btn"] = False  # names only, no price button, whatever the sample has
+        if plan.get("self_label"):  # a draft product is not found by the blocks (theme-patches/product-list-nav.liquid)
+            nav["settings"]["self_label"] = plan["self_label"]
+    for key, wide in plan.get("wide", {}).items():  # our own wide pictures, where the Hydra's page has the team's banner and overview
+        sections[key] = {"type": "os26-wide", "settings": wide}
     for key in plan["off"]:
         if key in sections:
             sections[key]["disabled"] = True

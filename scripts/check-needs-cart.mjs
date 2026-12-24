@@ -105,7 +105,7 @@ else for (const size of [7, 9, 13, 16]) { const h = size > Number(filter[1]) ? f
   const list = /const NEEDS = (\[[\s\S]*?\n  \]);/.exec(js);
   const NEEDS = list ? new Function(`return ${list[1]}`)() : [];
   const WANT = { "hydra-9-gen-2-70w-rf-co2-dual-laser-machine": "hybrid", "onelaser-hydra-9-laser-engraving-machine": "always", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube": "always", "cobra-8-90w-co2-laser-engraver-cutter": "always", "cobra-10-100w-co2-laser-engraver-cutter": "always", "cobra-14-130w-co2-laser-engraver-cutter": "always",
-    "onelaser-xrf-desktop-laser-machine": undefined, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": undefined, "vertigo-vertical-laser-engraver": undefined };
+    "onelaser-xrf-desktop-laser-machine": undefined, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube": undefined, "vertigo-vertical-laser-engraver": undefined, "cobra-galvo-fiber-laser-marking-machine": undefined };
   for (const [handle, glass] of Object.entries(WANT)) {
     const hits = NEEDS.filter(([re]) => re.test(handle));
     if (hits.length !== 1) fails.push(`src/shopify/pdp.js, NEEDS: ${handle} matches ${hits.length} entries, it must be one`);

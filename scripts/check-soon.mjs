@@ -41,6 +41,20 @@ try {
   [globalThis.window, globalThis.document] = was;
   for (const f of ["src/shopify/entry.jsx", "src/shopify/pagetext.js", "src/lib.js", "src/components/Assistant.jsx"]) if (/pathname\.(?:match|endsWith)\([^\n]*products/.test(read(f)) || !/productHandle\(\)/.test(read(f))) fails.push(`${f}: ask productHandle() (src/shopify/handle.js) which product the page is about`);
 }
+/* The Cobra Galvo's buy box with x for the numbers the team owes (the user, 12-24: "售价 你用 xxxx 代替"): in the draft only, only while it is not for
+   sale and has no price; the live theme and a machine with a price never show an x. The snippet is run for real. */
+{
+  const engine = new Liquid({ strictFilters: false }), GALVO = "cobra-galvo-fiber-laser-marking-machine", src = read("shopify-theme/snippets/os26-pdp.liquid").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "")
+    .replace(/\{%- render 'os26-soon', p: product -%\}/g, "{{ soon }}").replace(/\{%- render [^%]*-%\}/g, "");
+  for (const f of ["money", "payment_type_svg_tag", "t"]) engine.registerFilter(f, (x) => (f === "money" ? `$${x / 100}` : String(x)));
+  const box = (soon, role, price, handle = GALVO) => engine.parseAndRender(src, { soon, theme: { role }, product: { handle, title: "OneLaser Cobra™ Galvo - Desktop", price, variants: [{}, {}], selected_or_first_available_variant: { price } }, routes: { root_url: "/" }, shop: { enabled_payment_types: ["visa"] } });
+  if (!/elsif os26_unpriced and theme\.role != 'main' and product\.handle contains 'cobra-galvo' -%\}\s*\{%- comment[^\n]*\n\s*<span class="os26-opt-price">\$x,xxx/.test(read("theme-patches/product-variant-options.liquid")) || (read("theme-patches/product-variant-options.liquid").match(/x,xxx/g) || []).length !== 1) fails.push("product-variant-options.liquid: the x beside a version stands only in the draft, for the Cobra Galvo without a price");
+  const X = /x,xxx|\$xxx|\bxx\b/;
+  const now = await box("soon", "unpublished", 0);
+  for (const part of ["Final Price", "$x,xxx", "MSRP", "Shipping &amp; delivery", "Cost to get up and running", "/mo. for 24 months", "Safe &amp; Secure Checkout", 'class="os26-bar"', "disabled>Coming soon"]) if (!now.includes(part)) fails.push(`snippets/os26-pdp.liquid: the Cobra Galvo's buy box in the draft lacks "${part}"`);
+  for (const [why, args] of [["the live theme", ["soon", "main", 0]], ["a machine with a price", ["soon", "unpublished", 299900]], ["a machine for sale", ["", "unpublished", 299900]], ["a machine for sale in the live theme", ["", "main", 0]], ["another machine", ["soon", "unpublished", 0, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]]])
+    if (X.test(await box(...args))) fails.push(`snippets/os26-pdp.liquid: ${why} shows an x for a number (os26_draft)`);
+}
 /* A machine of HIDDEN has no card anywhere, the one without a price (teaser) neither (gpt-review 12-24, blocked). */
 if (!/return to && x && soon\(handle\) && !HIDDEN\.includes\(handle\) \?/.test(read("src/lib.js"))) fails.push("src/lib.js teaser(): a machine of HIDDEN must have no card on the home page either (!HIDDEN.includes(handle))");
 /* A product that cannot be found (a draft) is an empty one in Liquid: it must leave nothing behind, or the page's whole script stops (12-24). */

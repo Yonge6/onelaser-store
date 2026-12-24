@@ -21,7 +21,7 @@
 .os26-pdp .product__info-container > .os26-quote-row { order: 11; margin-top: 14px; }
 .os26-pdp .product__info-container > .ol-mobile-product-actions { order: 12; margin-top: 10px; }
 .os26-pdp .product__info-container > .os26-pdp-rows { order: 13; margin-top: 18px; }
-.os26-pdp .product__info-container > [id*="selleasy_lb_upsell"] { order: 10; margin-top: 16px; }
+.os26-pdp .product__info-container > :is([id*="selleasy_lb_upsell"], .os26-own) { order: 10; margin-top: 16px; }
 .os26-pdp .product__info-container > .activities-top-box { order: 14; margin-top: 18px; }
 .os26-pdp .product__info-container > .pro_footer__payment { order: 15; margin-top: 18px; }
 .os26-pdp .product-Ecomgle__separator,
@@ -163,6 +163,7 @@ body .os26-pdp :is(.product__view-details, .affirm-modal-trigger, .ol-installmen
 /* "Show others" (src/shopify/swap.js): the button stands at the end of the heading's line, our rows carry on the app's card.
    .os26-off: a row that was swapped for others; it comes back, and one that is ticked is never put away. */
 .os26-pdp .selleasy-block-product-addon { position: relative; }
+.os26-pdp .os26-own .lb-upsell-ppa-title-cont { color: var(--pdp-ink); font: 600 16px/24px Poppins, sans-serif; } /* our own list: swap.js, ownAddons() */
 .os26-pdp .selleasy-block-product-addon:has(> .os26-swap) .lb-upsell-ppa-title-cont { padding-right: 132px !important; }
 .os26-pdp .selleasy-block-product-addon > .os26-swap { position: absolute; inset: -3px 0 auto auto; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: var(--pdp-link); font: 600 14px/20px Poppins, sans-serif !important; cursor: pointer; }
 .os26-pdp .selleasy-block-product-addon:not(:has(.lb-spc-details-name)) > .os26-swap { display: none; } /* not before the app has drawn the list it is for */
@@ -413,6 +414,17 @@ html.os26-assured media-gallery .icontext__list, html.os26-assured .os26-pdp .os
 
 /* the total to get running (under the delivery box) and the list of what the machine needs (a popup) */
 .os26-pdp .product__info-container > .os26-total { order: 9; margin-top: 12px; }
+/* the Cobra Galvo's buy box while its numbers are missing (snippets/os26-pdp.liquid, os26_draft): the look of the other machines' */
+.os26-pdp .product__info-container > .os26-draft-pay { order: 4; margin-top: 14px; }
+.os26-pdp .product__info-container > .os26-draft-ship { order: 9; margin-top: 16px; }
+.os26-draft-pay b { display: block; color: var(--pdp-ink); font: 700 18px/26px Poppins, sans-serif; }
+.os26-draft-pay a { color: var(--pdp-link); font: 600 14px/20px Poppins, sans-serif; }
+.os26-draft-ship { display: flex; gap: 14px; padding: 16px 20px; border: 1px solid #e3e7ed; border-radius: 16px; background: #f8f9fd; color: var(--pdp-ink); }
+.os26-draft-ship svg { flex: none; color: #23804a; }
+.os26-draft-ship b { font: 600 14px/20px Poppins, sans-serif; }
+.os26-draft-ship p { margin: 2px 0 8px; font: 400 14px/20px Poppins, sans-serif; }
+.os26-draft-ship small { color: var(--pdp-soft); font: 400 12px/18px Poppins, sans-serif; }
+.os26-draft-ship small a { color: var(--pdp-link); }
 .os26-total { padding: 16px 20px; border: 1px solid var(--pdp-line); border-radius: 16px; background: #fff; }
 .os26-total[hidden] { display: none; }
 .os26-total p { margin: 0; }
@@ -748,6 +760,9 @@ html.os26-sheet-open { overflow: hidden; }
 .os26-bar-buy { flex: none; min-width: 220px; height: 48px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--pdp-brand); color: #fff; font: 600 16px/24px Poppins, sans-serif; cursor: pointer; }
 .os26-bar-buy:hover { background: #c9280a; }
 .os26-bar-buy:disabled { background: #b9b9bf; cursor: default; }
+/* a machine that is not for sale yet: the bar's button is the page's own grey one, and its versions can be read as well as any */
+body:has(.os26-soon) .os26-bar-buy:disabled { background: #e8e8ed !important; color: #515154 !important; }
+.os26-pdp:has(.os26-soon) variant-selects label :is(.customs-normal-name, .customs-normal-name__text) { color: var(--pdp-ink) !important; }
 /* translate: the store lifts the button over bottom bars by itself; here its place is already above the bar */
 body:has(.os26-bar.on) #os26-layer .ai-pill { bottom: calc(88px + env(safe-area-inset-bottom)); translate: none !important; }
 /* no speech bubble over the price and the specs, and no words that would cover Add to Cart; the round button stays */

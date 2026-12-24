@@ -136,6 +136,23 @@ function swapAddons(box, picks) {
   });
 }
 
+/** A machine the app has no list for (data-own, OWN_PICKS in src/data/site.js): ours alone in the app's look, all of it in view. */
+function ownAddons(picks) {
+  const at = document.querySelector(".os26-pdp .product__info-container");
+  if (!at) return null;
+  const box = document.createElement("div"), head = document.createElement("div"), list = document.createElement("div"), rows = picks.map(rowOf);
+  box.className = "selleasy-block-product-addon os26-own os26-picks-on";
+  head.className = "lb-upsell-ppa-title-cont";
+  head.textContent = "Frequently bought together";
+  list.className = "os26-picks";
+  rows[0].classList.add("os26-first");
+  rows[rows.length - 1].classList.add("os26-last");
+  list.append(...rows);
+  box.append(head, list);
+  at.append(box);
+  return box;
+}
+
 /* Ours go in first, one after the other, each looked after by the store's add (cart.js: a lost answer never puts one in
    twice, a refused one says why); then the button that was pressed goes on with the app's ticks and the machine. One that
    does not go in stops it: the machine is not sent without what was ticked, the drawer is drawn anew with what did go in,
@@ -231,10 +248,12 @@ export function withPicks(add, { onArrival = () => {}, refill = () => {} } = {},
 export function swaps(add, cart) {
   swapPairs();
   let picks = null;
-  try { picks = JSON.parse(document.getElementById("os26-picks")?.textContent || "null"); } catch { /* the app's rows stay as they are */ }
+  const data = document.getElementById("os26-picks");
+  try { picks = JSON.parse(data?.textContent || "null"); } catch { /* the app's rows stay as they are */ }
   if (!picks?.length) return;
   withPicks(add, cart);
-  const ready = () => { const row = document.querySelector(`.os26-pdp ${ROW}`), box = row?.closest(".selleasy-block-product-addon"); if (box) swapAddons(box, picks); return !!box; };
+  const own = data.dataset.own === undefined ? null : ownAddons(picks); // it makes room once the app has a list after all
+  const ready = () => { const row = document.querySelector(`.os26-pdp ${ROW}:not(.os26-pick)`), box = row?.closest(".selleasy-block-product-addon"); if (box) { own?.remove(); swapAddons(box, picks); } return !!box; };
   if (ready()) return;
   const mo = new MutationObserver(() => { if (ready()) mo.disconnect(); }); // the app draws its rows when it is loaded
   mo.observe(document.querySelector(".os26-pdp") || document.body, { childList: true, subtree: true });

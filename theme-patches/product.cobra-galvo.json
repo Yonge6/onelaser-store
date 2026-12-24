@@ -9,6 +9,52 @@
  */
 {
   "sections": {
+    "product_list_nav_os26": {
+      "type": "product-list-nav",
+      "blocks": {
+        "product_1": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-8-90w-co2-laser-engraver-cutter",
+            "label": "Cobra 8"
+          }
+        },
+        "product_2": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-10-100w-co2-laser-engraver-cutter",
+            "label": "Cobra 10"
+          }
+        },
+        "product_3": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-14-130w-co2-laser-engraver-cutter",
+            "label": "Cobra 14"
+          }
+        },
+        "product_4": {
+          "type": "product",
+          "settings": {
+            "product_item": "cobra-galvo-fiber-laser-marking-machine",
+            "label": "Cobra Galvo"
+          }
+        }
+      },
+      "block_order": [
+        "product_1",
+        "product_2",
+        "product_3",
+        "product_4"
+      ],
+      "name": "Product List Nav",
+      "settings": {
+        "show_btn": false,
+        "btn_text": "Request Quote",
+        "btn_url": "shopify://pages/sales-consultation",
+        "self_label": "Cobra Galvo"
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -210,6 +256,32 @@
         "bg_color": "#f3f3f3",
         "text_color": "#7d7d7d",
         "active_color": "#ff3b00"
+      }
+    },
+    "os26_banner": {
+      "type": "os26-wide",
+      "settings": {
+        "asset": "os26-galvo-banner-f30.webp",
+        "width": 1800,
+        "height": 900,
+        "asset_phone": "os26-galvo-banner-phone-f30.webp",
+        "width_phone": 900,
+        "height_phone": 1410,
+        "dark": false,
+        "alt": "Metal marking, made for your bench. Logos, serial numbers, and gifts on steel, brass, aluminum, and more. 30W fiber or 60W MOPA, 360° tower, handheld marking, one-tap focus, air-cooled, U.S.-based support."
+      }
+    },
+    "os26_overview": {
+      "type": "os26-wide",
+      "settings": {
+        "asset": "os26-galvo-overview-f30.webp",
+        "width": 1800,
+        "height": 940,
+        "asset_phone": "os26-galvo-overview-phone-f30.webp",
+        "width_phone": 900,
+        "height_phone": 2100,
+        "dark": true,
+        "alt": "Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, rotary ready, no water chiller."
       }
     },
     "os26_highlights": {
@@ -1018,8 +1090,11 @@
     }
   },
   "order": [
+    "product_list_nav_os26",
     "main",
     "sticky_tab_nav_os26",
+    "os26_banner",
+    "os26_overview",
     "os26_highlights",
     "os26_more",
     "product_specs_accordion_os26",

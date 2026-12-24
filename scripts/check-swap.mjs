@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { Liquid } from "liquidjs";
 import { poolOf, showTurn, turnOf, withPicks } from "../src/shopify/swap.js";
 import { ACCESSORIES, VERSION_FOR } from "../src/data/supplies.js";
-import { COMING_SOON } from "../src/data/site.js";
+import { COMING_SOON, OWN_PICKS } from "../src/data/site.js";
 
 const bad = [], read = (f) => readFileSync(f, "utf8"), bare = (f) => read(f).replace(/\{%-? doc -?%\}[^]*?\{%-? enddoc -?%\}/, "");
 for (let n = 1; n < 14; n += 1) for (const per of [2, 3]) {
@@ -71,6 +71,14 @@ for (const h of machines) {
   /* Liquid answers all_products for 20 products a page; a Hydra's page asks for up to 8 machines too (theme-patches/product-list-nav.liquid) */
   if (picks.length + 2 + (size ? 8 : 0) > 20) bad.push(`os26-picks on ${h}: ${picks.length} offers are more than a page can look up`);
 }
+/* a machine the app has no list for (the user, 12-24: "随手买 你添加一些"): our list in its order, marked so that the page draws all of it */
+for (const h of machines) {
+  const html = await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }), own = / data-own>/.test(html), want = OWN_PICKS[h];
+  if (own !== !!want) bad.push(`os26-picks on ${h}: data-own must stand there only for a machine of OWN_PICKS (src/data/site.js)`);
+  if (want && JSON.parse(/<script[^>]*>([^]*)<\/script>/.exec(html)[1]).map((p) => p.h).join() !== want.join()) bad.push(`os26-picks on ${h}: not the list of OWN_PICKS`);
+}
+for (const [h, list] of Object.entries(OWN_PICKS)) for (const x of list) if (!shop[x] || ACCESSORIES[x]?.booked) bad.push(`OWN_PICKS of ${h}: "${x}" is no product of the shop, or one that is booked`);
+if (!/dataset\.own === undefined \? null : ownAddons\(picks\)/.test(read("src/shopify/swap.js")) || !/if \(box\) \{ own\?\.remove\(\); swapAddons/.test(read("src/shopify/swap.js"))) bad.push("swap.js: our own list is drawn for data-own, and goes when the app draws one");
 if (!read("shopify-theme/snippets/os26-pdp.liquid").includes("{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}")) bad.push("os26-pdp.liquid: the machine's page must carry os26-picks (not XT's: the user leaves that page as it is)");
 
 /* the ticked ones and the machine (gpt-review 12-22: late answers, a part that went in, changes on the way, the fast buttons) */

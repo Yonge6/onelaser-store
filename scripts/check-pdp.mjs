@@ -9,7 +9,7 @@ import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 
 const fails = [];
-const NO_OVERVIEW = ["xrf", "galvo"]; // the team made no all-features picture of these two (Cobra Galvo: none yet, 12-24)
+const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one
 const LOOKALIKE = [["g6Dcglv9sxE", "ZQ_VhgOepXE"]]; // two films, one cover: never on one page
 // the team's pictures that show every feature of a machine at once
 // words printed in a team picture above the cards (lower case, CO2 with a plain 2)
@@ -32,7 +32,7 @@ const NEVER = {
   cobra: [[/\bRF\b/, "the Cobra has a glass tube"], [/300\+ materials/, "300+ counts the optional infrared module"], [/2,000 DPI|0\.07 mm/, "that is an RF machine's figure"]],
   hydra1: [[/2,000 mm\/s|\b4G\b/, "that is Hydra Gen2's speed"], [/MakerBoost/, "the first Hydra's page names LightBurn and RDWorks only"]],
 };
-const OVERVIEWS = /web\.webp"|Hydra_core_advantage|feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738/;
+const OVERVIEWS = /web\.webp"|Hydra_core_advantage|feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738|os26-galvo-overview/;
 const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
 if (names.length < 14) fails.push(`theme-patches holds ${names.length} machine templates, expected 14: run scripts/pdp-templates.py`);
@@ -230,6 +230,17 @@ for (const name of names) {
     const buy = sections.main, has = (kind) => buy.block_order.some((k) => buy.blocks[k].type === kind && !buy.blocks[k].disabled && buy.blocks[k].settings.enabled !== false);
     if (!has("delivery_estimate") || !has("shipping_cost")) say("the buy box does not say when the machine ships and what freight costs (blocks delivery_estimate, shipping_cost), and without them there is no cost box: plan[\"delivery\"] in scripts/pdp-plans.py");
     if ((sections[order[0]]?.type !== "product-list-nav" || sections[order[0]].disabled)) say("the bar of the machines of the series is not at the top of the page: plan[\"series\"] in scripts/pdp-plans.py");
+  }
+  // the Cobra Galvo's page is complete like the Hydra's (the user, 12-24: "页面要完整 不要缺东西"): the bar on top, the banner, the all-features picture
+  if (family === "galvo") {
+    if (sections[order[0]]?.type !== "product-list-nav" || !sections[order[0]].settings.self_label) say("the bar of the Cobra machines is not at the top of the page: plan[\"series\"] and plan[\"self_label\"] in scripts/pdp-plans.py");
+    if (!/"os26-galvo-banner-f30\.webp"/.test(JSON.stringify(sections[order[order.indexOf("os26_highlights") - 2]]))) say("the wide banner comes before the all-features picture, as on the Hydra's page");
+  }
+  // our own wide pictures: there for both screens, and in both versions when the machine's mark is on them; the alt text says what the picture says
+  for (const [id, s] of Object.entries(sections)) if (s.type === "os26-wide") for (const [k, w] of [["asset", "width"], ["asset_phone", "width_phone"]]) {
+    const f = s.settings[k] || "", twins = /-f30\.webp$/.test(f) ? [f, f.replace("-f30.", "-m60.")] : [f];
+    for (const t of twins) if (!/^os26-/.test(t) || !themePic(t)) say(`${id}: the picture ${t || k} is not in public/assets`);
+    if (!(s.settings[w] > 0) || (s.settings.alt || "").length < 40) say(`${id}: a wide picture needs its size and an alt text with the words that are in it`);
   }
   // the film under the core tiles: from the shop's own files, with a still for readers who asked for less motion, and its parts named in text
   if (hl.settings.film) {

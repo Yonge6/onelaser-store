@@ -342,6 +342,9 @@
             {%- comment -%} one choice only: what each costs stands on it (12-23); with two choices the price blocks below do it {%- endcomment -%}
             {%- if product.options.size == 1 and product.variants.size > 1 and value.variant and os26_unpriced == false -%}
               <span class="os26-opt-price">{{ value.variant.price | money_without_trailing_zeros }}</span>
+            {%- elsif os26_unpriced and theme.role != 'main' and product.handle contains 'cobra-galvo' -%}
+              {%- comment -%} no price yet: an x stands for it, in the draft only (12-24, os26_draft in snippets/os26-pdp.liquid) {%- endcomment -%}
+              <span class="os26-opt-price">$x,xxx</span>
             {%- endif -%}
 
             {% if option.position == 2 %}

@@ -202,8 +202,9 @@
     {% endcomment %}
     {%- assign g1_list = 'onelaser-hydra-9-laser-engraving-machine,onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube' | split: ',' -%}{%- assign g2_list = 'hydra-7-gen-2-70w-rf-co2-dual-laser-machine,hydra-9-gen-2-70w-rf-co2-dual-laser-machine,hydra-13-gen-2-70w-rf-co2-dual-laser-machine,hydra-16-gen-2-70w-rf-co2-dual-laser-machine' | split: ',' -%}{%- assign is_g1 = false -%}{%- assign is_hy = false -%}{%- if g1_list contains currentProduct.handle -%}{%- assign is_g1 = true -%}{%- endif -%}{%- if is_g1 or currentProduct.title contains 'Hydra' and currentProduct.title contains 'Gen2' -%}{%- assign is_hy = true -%}<script>(function(){function f(){var a=document.querySelector(".product-list-nav .product-item-active"),l=a&&a.closest(".product-list");if(l&&l.scrollWidth>l.clientWidth)l.scrollLeft+=a.getBoundingClientRect().left-l.getBoundingClientRect().left-(l.clientWidth-a.offsetWidth)/2}addEventListener("DOMContentLoaded",f);addEventListener("load",f);if(document.fonts)document.fonts.ready.then(f);setTimeout(f,1500)})()</script><style>.product-list-nav .main-container{justify-content:flex-start}.product-list-nav .product-list{width:auto;max-width:100%;min-width:0}.product-list-nav .product-list .product-list-grid_between{flex:0 0 auto}.hy-sep{flex:0 0 auto;width:1px;height:20px;background:#c3c6d1}@media (max-width:990px){.product-list-nav .main-container{justify-content:flex-start}.hy-sep{height:16px}}</style>{%- endif -%}<script>(function(){var s=document.currentScript,box=s.closest(".product-list-nav-box");function fit(){var h=document.querySelector("sticky-header.header-wrapper")||document.querySelector(".header-wrapper");if(box&&h){var t=Math.round(h.getBoundingClientRect().height);if(t>20){box.style.top=t+"px";var tb=document.querySelector(".sticky-tab-nav");if(tb)tb.style.top=t+"px"}}}fit();addEventListener("load",fit);addEventListener("resize",fit);function watch(){var tn=document.querySelector(".sticky-tab-nav");if(!tn||!box)return;var sync=function(){box.style.position=tn.classList.contains("is-visible")?"relative":""};sync();new MutationObserver(sync).observe(tn,{attributes:true,attributeFilter:["class"]});var tg=document.getElementById(tn.getAttribute("data-trigger-target")||"");if(tg){var raf=0,chk=function(){raf=0;var on=tg.getBoundingClientRect().bottom<=innerHeight;if(on!==tn.classList.contains("is-visible"))tn.classList.toggle("is-visible",on)};addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);setTimeout(chk,400)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch()})();</script><div class="product-list">
       <div class="product-list-grid_between">{%- if is_hy -%}{%- assign hy_all = g2_list | concat: g1_list -%}{%- for h in hy_all -%}{%- assign hp = all_products[h] -%}{%- if hp == blank or hp.available == false -%}{%- continue -%}{%- endif -%}{%- if forloop.index == 5 -%}<span class="hy-sep" aria-hidden="true"></span>{%- endif -%}<a href="{{ hp.url }}" class="product-item{% if currentProduct.id == hp.id %} product-item-active{% endif %}" data-id="{{ hp.id }}">{%- assign hl = '' -%}{%- for b in section.blocks -%}{%- if b.settings.product_item.id == hp.id -%}{%- assign hl = b.settings.label -%}{%- endif -%}{%- endfor -%}{%- if hl != blank -%}{{ hl | escape }}{%- elsif forloop.index == 5 -%}Hydra 9 Gen1{%- elsif forloop.index == 6 -%}Hydra 16 Gen1{%- else -%}{{ hp.metafields.custom.product_title_simple | default: hp.title }}{%- endif -%}</a>{%- endfor -%}{%- endif -%}
+        {%- assign os26_here = false -%}
         {% for block in section.blocks %}
-          {% if is_hy or block.settings.product_item == blank %}{% continue %}{% endif %}{% assign pro_title_r = block.settings.product_item.metafields.custom.product_title_simple %}{% if block.settings.label != blank %}{% assign pro_title_r = block.settings.label | escape %}{% endif %}{% if is_g1 %}{% if block.settings.product_item.handle == g1_list[0] %}{% assign pro_title_r = 'Hydra 9 Gen1' %}{% elsif block.settings.product_item.handle == g1_list[1] %}{% assign pro_title_r = 'Hydra 16 Gen1' %}{% endif %}{% endif %}
+          {% if is_hy or block.settings.product_item == blank %}{% continue %}{% endif %}{% if currentProduct.id == block.settings.product_item.id %}{% assign os26_here = true %}{% endif %}{% assign pro_title_r = block.settings.product_item.metafields.custom.product_title_simple %}{% if block.settings.label != blank %}{% assign pro_title_r = block.settings.label | escape %}{% endif %}{% if is_g1 %}{% if block.settings.product_item.handle == g1_list[0] %}{% assign pro_title_r = 'Hydra 9 Gen1' %}{% elsif block.settings.product_item.handle == g1_list[1] %}{% assign pro_title_r = 'Hydra 16 Gen1' %}{% endif %}{% endif %}
           <a
             href="{{ block.settings.product_item.url }}"
             class="product-item {% if currentProduct.id == block.settings.product_item.id %}product-item-active{% endif %}"
@@ -212,6 +213,8 @@
             {% if pro_title_r != blank %}{{ pro_title_r }}{% else %}{{ block.settings.product_item.title }}{% endif %}
           </a>
         {% endfor %}
+        {%- comment -%} a machine that is still a draft product is not found by the blocks: on its own page it stands here by its label {%- endcomment -%}
+        {%- if is_hy == false and os26_here == false and section.settings.self_label != blank -%}<a href="{{ currentProduct.url }}" class="product-item product-item-active" data-id="{{ currentProduct.id }}">{{ section.settings.self_label | escape }}</a>{%- endif -%}
       </div>
       {% if section.settings.show_btn and is_hy == false %}
         <a href="{{ section.settings.btn_url }}" class="product-item product-item-active product-item-btns-active">
@@ -232,6 +235,11 @@
       "id": "show_btn",
       "label": "Show Btn",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "self_label",
+      "label": "Name of this page's own machine while its product is a draft"
     },
     {
       "type": "text",

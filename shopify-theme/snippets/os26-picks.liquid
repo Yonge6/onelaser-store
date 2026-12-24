@@ -6,6 +6,7 @@
   assign os26_fams = ','
   assign os26_want = ''
   assign os26_mats = ''
+  assign os26_own = false
   case product.handle
     when 'onelaser-xrf-desktop-laser-machine', 'onelaser-xt-desktop-laser-machine', 'xrf-gen2-desktop-laser-38w-70w-rf-metal-tube'
       assign os26_want = os26_want | append: ',multi-function-rotary-axis-57-motor,lightburn-software-pro-license-key,engineer-1-on-1-training-support,onelaser-x-series-riser-base,filtrabox-micro'
@@ -31,13 +32,16 @@
       assign os26_want = os26_want | append: ',lightburn-software-pro-license-key,engineer-1-on-1-training-support,filtrabox-micro'
       assign os26_fams = os26_fams | append: 'vertigo,'
       assign os26_mats = os26_mats | append: ',makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
+    when 'cobra-galvo-fiber-laser-marking-machine'
+      assign os26_own = true
+      assign os26_want = ',piburn-galvo-grip-a-chuck-rotary-for-onelaser,lightburn-software-pro-license-key,filtrabox-micro,micro-filtrabox-replacement-filters'
   endcase
   assign os26_list = os26_want | append: os26_mats | remove_first: ',' | split: ','
   assign os26_booked = ',engineer-1-on-1-training-support,'
   assign os26_n = 0
 -%}
 {%- if os26_want != blank -%}
-<script type="application/json" id="os26-picks">[
+<script type="application/json" id="os26-picks"{% if os26_own %} data-own{% endif %}>[
 {%- for h in os26_list -%}
   {%- assign os26_key = h | prepend: ',' | append: ',' -%}
   {%- if os26_booked contains os26_key -%}{%- continue -%}{%- endif -%}

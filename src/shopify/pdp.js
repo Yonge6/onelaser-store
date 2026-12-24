@@ -518,6 +518,7 @@
     [/^cobra-(8|10|14)-/, { glass: "always", vent: ["Vent outdoors with an exhaust fan (not included), or filter indoors.", "", "Plan ahead"], soft: "Works with LightBurn and RDWorks." }],
     [/^(onelaser-xrf-desktop|xrf-gen2)-/, { desk: true, vent: ["An exhaust fan is built in. Run its duct outdoors.", "$0", "Built in"], riser: true, soft: "Works with LightBurn, RDWorks, and MakerBoost AI." }],
     [/^vertigo-/, { desk: true, vent: ["Smoke extraction is built in, and a 4 in exhaust hose comes with it.", "$0", "Included"], round: true, soft: "Works with LightBurn, RDWorks, and MakerBoost." }],
+    [/^cobra-galvo-/, { desk: true, cool: "The fiber laser is air-cooled. Nothing to add.", vent: ["Marking metal makes fine dust and fumes. Vent them outdoors, or filter indoors.", "", "Plan ahead"], goggles: "Everyone in the room needs laser goggles rated for a 1064 nm fiber laser.", turn: "For tumblers, cups, and rings. Ask us which model fits before you order one.", soft: "Works with LightBurn and BSL." }],
   ];
   // as in handle.js (this is a plain script and imports nothing): a draft product is previewed at /products_preview, its address stands in the canonical link
   const pageAt = (/\/products_preview\/?$/.test(location.pathname) && document.querySelector('link[rel="canonical"]')?.href) || location.pathname;
@@ -529,7 +530,7 @@
   const PARTS_OF = {
     chiller: needs?.glass ? "onelaser-industrial-chiller-for-hydra-laser-engraver" : "",
     filter: needs?.desk ? "filtrabox-micro" : hydraSize > 9 ? "filtrabox-expand-x-2" : "filtrabox-compact-x",
-    rotary: needs?.round ? "" : "multi-function-rotary-axis-57-motor",
+    rotary: needs?.round ? "" : needs?.turn ? "piburn-galvo-grip-a-chuck-rotary-for-onelaser" : "multi-function-rotary-axis-57-motor",
     lightburn: "lightburn-software-pro-license-key",
   };
   const FILTER_NAME = { "filtrabox-micro": "FiltraBox Micro", "filtrabox-compact-x": "FiltraBox Compact X", "filtrabox-expand-x-2": "FiltraBox Expand X-2" };
@@ -791,10 +792,11 @@
         ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", cooling != null ? usd(cooling) : "", "Required", chillerInfo?.pic || COOL, chiller]
         : ["Cooling", needs.cool || "The RF tube is air-cooled. Nothing to add.", "$0", "Built in", COOL],
       ["Ventilation", ...needs.vent, AIR],
+      ...(needs.goggles ? [["Laser goggles", needs.goggles, "", "Required", "M3 10h7v4a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM14 10h7v4a3 3 0 0 1-3 3h-1a3 3 0 0 1-3-3zM10 11.5c1-1 3-1 4 0"]] : []),
       ["Indoor filtration", "Can't vent outdoors? The " + FILTER_NAME[PARTS_OF.filter] + " filters fumes indoors.", filter ? usd(filter.price) : "", "Optional", filter?.pic || AIR, part(filter)],
       needs.round
         ? ["Rotary", "The rotary is part of the machine. Nothing to add.", "$0", "Built in", "M6 4h12M8 4v13a4 4 0 0 0 8 0V4M4 21h16"]
-        : ["Rotary", needs.riser ? "For tumblers, cups, and bottles. Use it with the Riser Base." : "For tumblers, cups, and bottles via the 4-pin rotary port.", rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
+        : ["Rotary", needs.turn || (needs.riser ? "For tumblers, cups, and bottles. Use it with the Riser Base." : "For tumblers, cups, and bottles via the 4-pin rotary port."), rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
       ["Software", needs.soft + " LightBurn Pro license, final sale.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
       ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
     ];
@@ -1451,7 +1453,7 @@
     const name = $("span", bar);
     const own = buy.textContent.trim(); // "Add to Cart" in the store's language
     // the preorder app swaps the theme's button for its own; whichever the buyer can see is the real one
-    const real = () => [$("#spb__pre-order-button", box), $('button[name="add"]', box)].find(seen);
+    const real = () => [$("#spb__pre-order-button", box), $('button[name="add"]', box), $(".os26-soon-button", box)].find(seen);
     const refresh = () => {
       if (buy.classList.contains("os26-busy")) return; // "Adding…" is on it (cartux.js)
       const now = box.querySelector('[id^="price-"] .price--on-sale .price-item--last') || box.querySelector('[id^="price-"] .price__regular .price-item');

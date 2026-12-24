@@ -22,7 +22,7 @@ const SWAP = '<button type="button" class="os26-swap" data-os26-swap><svg viewBo
 
 /** { snippet name: Liquid } for the drawer. drawer = draw().drawer (src/shopify/ssr.jsx); machines = the catalog's machines. */
 export function cartSnippets(drawer, machines) {
-  const { addOns, first, returns, process, finalSale, materials } = drawer;
+  const { addOns, first, returns, process, finalSale, materials, own } = drawer;
   const finalList = finalSale.join(",");
   // each family's list: the rotary, LightBurn and training first (when the family has them), then the rest in order
   // Not offered as a one-tap add next to a lone machine: the conveyor feeder needs the Base Boost riser installed first
@@ -178,15 +178,17 @@ ${sheets}
   assign os26_fams = ','
   assign os26_want = ''
   assign os26_mats = ''
+  assign os26_own = false
   case product.handle
 ${when}
+${Object.entries(own).map(([h, list]) => `    when '${h}'\n      assign os26_own = true\n      assign os26_want = ',${list.join(",")}'`).join("\n")}
   endcase
   assign os26_list = os26_want | append: os26_mats | remove_first: ',' | split: ','
   assign os26_booked = ',${BOOKED.join(",")},'
   assign os26_n = 0
 -%}
 {%- if os26_want != blank -%}
-<script type="application/json" id="os26-picks">[
+<script type="application/json" id="os26-picks"{% if os26_own %} data-own{% endif %}>[
 {%- for h in os26_list -%}
   {%- assign os26_key = h | prepend: ',' | append: ',' -%}
   {%- if os26_booked contains os26_key -%}{%- continue -%}{%- endif -%}

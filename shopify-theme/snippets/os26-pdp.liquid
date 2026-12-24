@@ -17,6 +17,30 @@
 {%- endif -%}
 {%- capture go -%}<svg class="os26-pdp-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
 {%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}
+{%- comment -%}
+  The Cobra Galvo has no price yet (the user, 12-24: "售价 你用 xxxx 代替 … 页面要完整 不要缺东西"): the draft shows the buy box as it will
+  stand, with x for every number the team still owes. Never in the live theme, and gone as soon as a price is typed in
+  (scripts/check-soon.mjs). What ships and what freight costs then come from the page's own blocks (docs/launch-steps.md).
+{%- endcomment -%}
+{%- assign os26_draft = false -%}
+{%- if os26_soon contains 'soon' and theme.role != 'main' and product.price == 0 and product.handle contains 'cobra-galvo' -%}{%- assign os26_draft = true -%}{%- endif -%}
+{%- if os26_draft -%}
+<div id="price-os26-draft">
+  <div class="price price--large price--on-sale">
+    <div class="price__container"><div class="price__sale custom_final_msrp_price">
+      <div class="price-block-left"><div class="price-block-label">Final Price</div><span class="price-item price-item--sale price-item--last">$x,xxx</span><span class="badge custom_save_badge__price price__badge-sale color-scheme-3">Save $xxx</span></div>
+      <div class="price-block-right"><div class="price-block-label">MSRP</div><span><s class="price-item price-item--regular">$x,xxx</s></span></div>
+    </div></div>
+  </div>
+</div>
+<div class="os26-draft-pay"><b>or $xxx/mo. for 24 months</b><a href="{{ routes.root_url | append: '/pages/financing' | replace: '//', '/' }}">See financing options</a></div>
+<div class="os26-draft-ship">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v12H3zM14 10h4l3 4v4h-7M3 10h11"/><circle cx="6.5" cy="18.5" r="2" fill="#f8f9fd"/><circle cx="17.5" cy="18.5" r="2" fill="#f8f9fd"/></svg>
+  <div><b>Shipping &amp; delivery</b><p>Ships within xx business days.</p><small>Outside the lower 48? Call <a href="tel:+16268004130">(626) 800-4130</a> for a shipping quote.</small></div>
+</div>
+<div class="os26-total"><p class="os26-total-head">Cost to get up and running</p><p class="os26-total-row"><span>Machine</span><b>$x,xxx</b></p><p class="os26-total-row"><span>Freight shipping <small>lower 48 states</small></span><b>$xxx</b></p><p class="os26-total-row"><span>Sales tax <small>varies by state</small></span><b class="os26-total-later">Added at checkout</b></p><p class="os26-total-row os26-total-sum"><span>Total before tax</span><b>$x,xxx</b></p></div>
+<div class="pro_footer__payment"><p>Safe &amp; Secure Checkout</p><ul class="list list-payment" role="list">{%- for type in shop.enabled_payment_types -%}<li class="list-payment__item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>{%- endfor -%}</ul></div>
+{%- endif -%}
 {%- if os26_soon == blank -%}{%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-quote-row', from: 'product' -%}{%- endunless -%}{%- endif -%}
 <div class="os26-pdp-rows">
   <a class="os26-pdp-row" href="{{ routes.root_url | append: '/policies/refund-policy' | replace: '//', '/' }}" data-os26-doc=".shopify-policy__body" data-os26-title="30-day returns">
@@ -42,13 +66,13 @@
     </div>
   </template>
 </div>
-{%- if os26_soon == blank -%}
+{%- if os26_soon == blank or os26_draft -%}
 {%- unless product.handle contains 'onelaser-xt' -%}{%- render 'os26-picks', product: product -%}{%- endunless -%}
 {%- assign v = product.selected_or_first_available_variant -%}
 <div class="os26-bar" data-name="{{ product.title | split: ' - ' | first | escape }}">
   <div class="os26-bar-in">
-    <button type="button" class="os26-bar-text"><b>{{ v.price | money }}</b><span>{{ product.title | split: ' - ' | first | escape }}</span></button>
-    <button type="button" class="os26-bar-buy">{{ 'products.product.add_to_cart' | t }}</button>
+    <button type="button" class="os26-bar-text"><b>{% if os26_draft %}$x,xxx{% else %}{{ v.price | money }}{% endif %}</b><span>{{ product.title | split: ' - ' | first | escape }}</span></button>
+    <button type="button" class="os26-bar-buy"{% if os26_draft %} disabled{% endif %}>{% if os26_draft %}Coming soon{% else %}{{ 'products.product.add_to_cart' | t }}{% endif %}</button>
   </div>
 </div>
 {%- endif -%}

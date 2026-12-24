@@ -60,7 +60,7 @@
 
 ## Cobra Galvo 商品页（开售前先定）
 
-购买页在草稿里做好了（12-24）：商品 `cobra-galvo-fiber-laser-marking-machine`，状态是"草稿"，外面看不到；模板 `product.cobra-galvo`；按钮写 Coming soon，价格填好之前不显示价格。白底图、360° 和短片用的是 Codex 交的渲染，跟着 F30 / M60 切换。首页 Cobra 分页有它的卡片，不写价格：草稿里点开的是商品预览（地址在店铺字段 `os26.galvo_preview`），正式店里要等商品"上架"后卡片才出现。菜单和机器对比里还没有它。
+购买页在草稿里做好了（12-24）：商品 `cobra-galvo-fiber-laser-marking-machine`，状态是"草稿"，外面看不到；模板 `product.cobra-galvo`；按钮写 Coming soon。价格填好之前，草稿里的价格、省多少、月供、发货天数写成 `$x,xxx`、`xx`（用户 12-24 定的占位；`snippets/os26-pdp.liquid` 的 `os26_draft`，正式主题里永远不出现，填了价格就自动消失，`check-soon.mjs` 守着）。方形宣传图、横幅和卖点合集是 ChatGPT 出底图、代码排字（`3d-models/cobra-galvo/promo/`，不在公开仓库里）。白底图、360° 和短片用的是 Codex 交的渲染，跟着 F30 / M60 切换。首页 Cobra 分页有它的卡片，不写价格：草稿里点开的是商品预览（地址在店铺字段 `os26.galvo_preview`），正式店里要等商品"上架"后卡片才出现。菜单和机器对比里还没有它。
 
 开售前：
 
@@ -69,9 +69,11 @@
 - [ ] 成品图（彩色金属、杯子、吊牌等）和场景图是 ChatGPT 出的，有实拍后换掉。
 - [ ] 清掉草稿主题里没人用的 `assets/os26-tmp-galvo-*`（18 个，在后台的代码编辑器里删）。
 - [ ] 质保条款写进 `scripts/pdp-plans.py` 的 `WARRANTY["galvo"]`，购物车的质保标记（`scripts/cart-drawer-snippets.mjs`）一起改。
-- [ ] 问答里的"什么时候能买"换掉；购买区加回运费和发货时间（方案里的 `delivery=`）。
+- [ ] 问答里的"什么时候能买"换掉；购买区加回运费和发货时间（方案里的 `delivery=`，现在是占位的 xx）。
 - [ ] 从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，再决定放进哪个菜单、分类和对比。
 - [ ] 购物车里只有它时，推荐的只有 LightBurn 和培训，没有板材（`DRAWER_MATERIALS.galvo`）。团队确认它能打哪些材料、配哪个旋转轴后再加。
+- [ ] 随手买的四样是我们先选的（`src/data/site.js` 的 `OWN_PICKS`：PiBurn Galvo Grip 旋转轴、LightBurn、FiltraBox Micro 和它的滤芯）。请团队确认 Galvo Grip 装得上这台机器；配件应用里给它配好推荐后，页面自动换成应用的那一组。
+- [ ] 宣传图上的说法逐条核对：10,000 mm/s（振镜厂家的最高定位速度）、6.9 × 6.9 in、风冷、BSL 和 LightBurn、脚踏启动。
 - [ ] 重新生成购买页模板和主题文件，跑一遍全部检查，再传进草稿。
 - [ ] 后台核对 F30 和 M60 各自的 SKU 和价格，两个型号都要填价格（有一个是 0，商品页就不显示价格）。
 - [ ] 在草稿里打开商品页核对：F30 和 M60 的价格都对，按钮不再写 Coming soon，助手点 "When can I order one?" 报的是新价格。商品还是"草稿"状态时加不进购物车，这一步先不测。

@@ -696,7 +696,16 @@ GALVO = dict(
                  ("icon:no-water", "No water to maintain", "Both lasers are cooled by air. Nothing to fill, drain or freeze."),
                  (GV + "ports.webp", "Ports for what you add", "Power, computer, foot pedal, rotary and USB key each have their own.")]),
     ],
-    off=[], flow=["main", "sticky_tab_nav_os26", "os26_highlights", "os26_more", "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26"],
+    off=[], flow=["product_list_nav_os26", "main", "sticky_tab_nav_os26", "os26_banner", "os26_overview", "os26_highlights", "os26_more", "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26"],
+    series=[("cobra-8-90w-co2-laser-engraver-cutter", "Cobra 8"), ("cobra-10-100w-co2-laser-engraver-cutter", "Cobra 10"), ("cobra-14-130w-co2-laser-engraver-cutter", "Cobra 14"), ("cobra-galvo-fiber-laser-marking-machine", "Cobra Galvo")],
+    self_label="Cobra Galvo",
+    # the Hydra's banner and overview, for this machine (the user, 12-24): pictures by ChatGPT, words set by 3d-models/cobra-galvo/promo/make.mjs
+    wide={
+        "os26_banner": dict(asset=GV + "banner-f30.webp", width=1800, height=900, asset_phone=GV + "banner-phone-f30.webp", width_phone=900, height_phone=1410, dark=False,
+                            alt="Metal marking, made for your bench. Logos, serial numbers, and gifts on steel, brass, aluminum, and more. 30W fiber or 60W MOPA, 360° tower, handheld marking, one-tap focus, air-cooled, U.S.-based support."),
+        "os26_overview": dict(asset=GV + "overview-f30.webp", width=1800, height=940, asset_phone=GV + "overview-phone-f30.webp", width_phone=900, height_phone=2100, dark=True,
+                              alt="Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, rotary ready, no water chiller."),
+    },
     trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",
     nav=[n for n in NAV if n[0] != "Reviews"],  # no videos and no owners yet
     button=("Book A Free Call", "/pages/sales-consultation"),  # no brochure yet

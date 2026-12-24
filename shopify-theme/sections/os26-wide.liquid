@@ -1,0 +1,42 @@
+{%- comment -%}
+  A wide picture across a machine's page: the banner under the buy box, or the "all features" picture. The words are in the picture, so a
+  phone gets a picture of its own instead of a small copy of the wide one, and the alt text says what the picture says.
+  A picture named os26-…-f30.webp follows the version picked (src/shopify/spin.js). Written by "wide" in scripts/pdp-plans.py; the files are
+  checked by scripts/check-pdp.mjs.
+{%- endcomment -%}
+{%- if section.settings.asset != blank -%}
+<div class="os26-wide{% if section.settings.dark %} os26-wide-dark{% endif %}">
+  <img class="os26-wide-d" src="{{ section.settings.asset | asset_url }}" width="{{ section.settings.width }}" height="{{ section.settings.height }}" alt="{{ section.settings.alt | escape }}" loading="lazy">
+  <img class="os26-wide-p" src="{{ section.settings.asset_phone | asset_url }}" width="{{ section.settings.width_phone }}" height="{{ section.settings.height_phone }}" alt="{{ section.settings.alt | escape }}" loading="lazy">
+</div>
+<style>
+  .os26-wide { background: #0a0a0b; }
+  .os26-wide img { display: block; width: 100%; max-width: 1920px; height: auto; margin: 0 auto; }
+  .os26-wide-dark { padding: 48px 0; }
+  .os26-wide-dark img { max-width: 1440px; }
+  .os26-wide .os26-wide-p { display: none; }
+  @media (max-width: 749px) {
+    .os26-wide .os26-wide-d { display: none; }
+    .os26-wide .os26-wide-p { display: block; }
+    .os26-wide-dark { padding: 24px 0; }
+  }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Wide picture",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "asset", "label": "Picture from the theme files", "info": "A file name starting with os26-." },
+    { "type": "number", "id": "width", "label": "Width", "default": 1800 },
+    { "type": "number", "id": "height", "label": "Height", "default": 844 },
+    { "type": "text", "id": "asset_phone", "label": "Picture for phones" },
+    { "type": "number", "id": "width_phone", "label": "Width", "default": 900 },
+    { "type": "number", "id": "height_phone", "label": "Height", "default": 1200 },
+    { "type": "textarea", "id": "alt", "label": "What the picture shows and says" },
+    { "type": "checkbox", "id": "dark", "label": "Black band around it", "default": false }
+  ],
+  "presets": [{ "name": "Wide picture" }]
+}
+{% endschema %}
