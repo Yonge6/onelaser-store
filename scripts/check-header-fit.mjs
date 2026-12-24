@@ -39,7 +39,7 @@ for (const cls of ["finder-pill", "store-btn"]) if (!new RegExp(`className="${cl
    they need 357 and the booking button is cut off (12-24). */
 {
   const at = css.lastIndexOf("@media (max-width: 359px) {\n  .site-header > .site-header-bar { padding: 0 10px; }"), part = at < 0 ? "" : css.slice(at, css.indexOf("\n}", at));
-  for (const rule of [".brand img { height: 14px; }", ".site-actions { gap: 3px; }", ".site-actions > * { margin-left: 0; margin-right: 0; }"]) if (!part.includes(rule)) fails.push(`src/styles.css: the top bar of phones up to 359px wide must keep "${rule}" (last block for .site-header-bar), or the booking button is cut off at 320px`);
+  for (const rule of [".brand img { height: 14px; }", ".site-actions { gap: 3px; }", ".site-actions > * { margin-left: 0; margin-right: 0; }", ".site-actions > .store-btn { margin-left: 9px; }"]) if (!part.includes(rule)) fails.push(`src/styles.css: the top bar of phones up to 359px wide must keep "${rule}" (last block for .site-header-bar), or the booking button is cut off at 320px`);
 }
 
 if (!/@media \(max-width: 860px\) \{ :is\([^)]*\) :is\(\.fx-quote, \.fx-call\) \{ height: auto;[^}]*white-space: normal;/.test(css)) fails.push("src/styles.css: the contact buttons (.fx-quote, .fx-call) must wrap on phones, or a longer language stretches the page (German at 320px: +19px)");

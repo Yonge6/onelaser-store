@@ -392,6 +392,7 @@ if (!/\.lb-upsell-ppa-card-product:has\(\.lb-spc-details-checkbox:checked\)/.tes
 // a popup's icon items side by side only where there is room: outside a min-width query the rule beats the phone's "one under the other"
 if (/^\.os26-group:has\([^{]*\{ grid-column: span 2; \}/m.test(css)) fails.push("pdp.css: the rule that sets three icon items side by side must stand in @media (min-width: 990px), or a phone or tablet shows them letter under letter");
 if (!/@media \(max-width: 359px\) \{ \.os26-hl-core > li:nth-child\(1\) \.os26-hl-claim \{ font-size: 24px;/.test(css)) fails.push("pdp.css: on phones up to 359px wide the first tile's claim must be 24px: 18 characters at 32px are wider than the tile");
+if (!css.includes("@media (max-width: 359px) { .os26-assure-btn { text-align: center; white-space: normal; } }")) fails.push("pdp.css: the two buttons under the promises must wrap on phones up to 359px, or German stretches the page (+4px)");
 // the spec list on a phone: a longer language must wrap, or the page gets wider than the screen (German +56 px, French +36 px)
 for (const rule of [".os26-spec-link { white-space: normal; }", ".spec-accordion-header .spec-group-title { flex: 1 1 0; min-width: 0; }"]) if (!css.includes(`@media (max-width: 749px) { ${rule} }`)) fails.push(`pdp.css: a phone needs "${rule}", or longer languages push the page wider than the screen`);
 // the user (12-17): the core tiles' claims are in the secondary blue; red stays for price, promotions and the main button

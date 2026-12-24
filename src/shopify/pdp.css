@@ -871,6 +871,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-assure-btn { gap: 6px; min-height: 44px; padding: 0 10px; font-size: 14px !important; line-height: 20px !important; white-space: nowrap; }
   .os26-assure-btn { padding: 0 8px; }
   .os26-assure-btn svg { display: none; }
+  @media (max-width: 359px) { .os26-assure-btn { text-align: center; white-space: normal; } }
   .os26-sheet-body { --edge: 16px; }
   .os26-sheet-body > .shopify-section > :is([class*="section-template"], .tech-showcase), .os26-sheet-body .cmp-section { padding: 24px var(--edge) !important; }
   .os26-group { gap: 32px 12px; padding: 20px 16px 32px; }
