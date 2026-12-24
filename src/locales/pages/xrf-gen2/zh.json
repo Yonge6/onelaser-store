@@ -1237,5 +1237,8 @@
  "Top travel speed": "最高空程速度",
  "FumeGuard™ monitoring": "FumeGuard™ 烟气监测",
  "It rides on the same low-friction steel wheels as our industrial Hydra. The motors report their position, and the controller corrects it at full speed.": "采用与工业级 Hydra 相同的低摩擦钢轮。电机实时反馈位置，控制器在全速运行时也能随时修正。",
- "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.": "加工时，它会监测封闭机身内的烟气浓度。仍需将废气排到室外，或使用净化器。"
+ "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.": "加工时，它会监测封闭机身内的烟气浓度。仍需将废气排到室外，或使用净化器。",
+ "Motion": "运动结构",
+ "Current": "电流",
+ "XRF GEN1 · OWNER STORY": "XRF GEN1 · 机主故事"
 }

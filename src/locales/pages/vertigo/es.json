@@ -791,5 +791,8 @@
  "Built-in bubble level": "Nivel de burbuja integrado",
  "It arrives {0}% assembled, with no beam to align. Unpack, connect and load a cup.": "Llega montada al {0}% y sin haz que alinear. Desembala, conecta y coloca un vaso.",
  "Tumblers with handles, bottles and bowls, from {0} to {1} in across.": "Vasos con asa, botellas y cuencos, de {0} a {1} in de diámetro.",
- "No mirrors to adjust": "Sin espejos que ajustar"
+ "No mirrors to adjust": "Sin espejos que ajustar",
+ "Leveling": "Nivelación",
+ "Noise": "Ruido",
+ "About {0} dB": "Unos {0} dB"
 }

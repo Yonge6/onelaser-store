@@ -685,5 +685,8 @@
  "A CO₂ laser can't mark bare metal. The infrared module can, right on the same machine.": "Ein CO₂-Laser kann blankes Metall nicht markieren. Das Infrarotmodul kann es – an derselben Maschine.",
  "Switches on the lid, the side panels and the scrap door keep the laser from firing until everything is shut.": "Schalter an Deckel, Seitenwänden und Abfallklappe verhindern, dass der Laser auslöst, bevor alles geschlossen ist.",
  "Mark bare metal, too.": "Auch blankes Metall markieren.",
- "Too hot? It stops": "Zu heiß? Die Maschine stoppt"
+ "Too hot? It stops": "Zu heiß? Die Maschine stoppt",
+ "Tables": "Arbeitstische",
+ "Safety": "Sicherheit",
+ "Interlocks": "Sicherheitsverriegelungen"
 }

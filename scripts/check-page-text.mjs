@@ -52,6 +52,7 @@ for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra"])
   const own = JSON.parse(fs.readFileSync(new URL("hydra-gen2/keys.json", root), "utf8")).filter((k) => /[a-z]{3}/.test(k) && k.length > 3 && !k.startsWith("{") && js.includes(`"${k}"`));
   for (const page of ["xrf-gen2", "vertigo", "hydra-gen1", "cobra"]) { const has = new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))); for (const k of own) if (!has.has(k)) bad.push(`${page}/keys.json: "${k}" is said by src/shopify/pdp.js and has no translation there: copy it from hydra-gen2`); }
 }
+const SAME = /\b(?:mm|in|lb|kg|dB|GB|Hz|DPI|dpi|MP|RF|USB|Wi-Fi|GT5c?|macOS|Windows|LightBurn|MakerBoost|AI|RDWorks|FumeGuard™|XFocus™|XRF|Hydra|Cobra|VertiGo|Gen2|Pro)(?![A-Za-z])/g;
 for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test(x))) {
   const list = LIST.find(([re]) => re.test(f))?.[1];
   if (!list) continue; // the XT page keeps its English words, as before
@@ -82,7 +83,8 @@ for (const f of fs.readdirSync(patches).filter((x) => /^product\..+\.json$/.test
     const plain = (t || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
     let n = 0;
     const key = plain.replace(NUM, () => `{${n++}}`);
-    if (!/\b(?!mm|in|lb|kg|dB|macOS|dpi)[a-z]{2,}/.test(plain)) continue; // figures, units and names read the same everywhere
+    // figures, units and names read the same everywhere; every other word counts, a single capitalized one too ("Noise", gpt-review 12-23)
+    if (!/[A-Za-z]{2,}/.test(plain.replace(SAME, " "))) continue;
     words++;
     if (!keys.has(key)) bad.push(`${f}: "${plain.slice(0, 80)}" is not in src/locales/pages/${list}: add it to keys.json and to the five languages`);
   }

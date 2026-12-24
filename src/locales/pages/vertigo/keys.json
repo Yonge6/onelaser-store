@@ -791,5 +791,8 @@
  "Built-in bubble level",
  "It arrives {0}% assembled, with no beam to align. Unpack, connect and load a cup.",
  "Tumblers with handles, bottles and bowls, from {0} to {1} in across.",
- "No mirrors to adjust"
+ "No mirrors to adjust",
+ "Leveling",
+ "Noise",
+ "About {0} dB"
 ]

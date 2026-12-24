@@ -799,9 +799,12 @@ def follow(data, plan, sample):
             if any(b["settings"].get("label") == label for b in spec["blocks"].values()):
                 raise SystemExit("%s: the team's list has \"%s\" itself now: take it out of spec_add in scripts/pdp-plans.py" % (plan["name"], label))
             key = "row_os26_%s" % PLAIN(label)
+            if key in spec["blocks"]:
+                raise SystemExit("%s: spec_add names two rows %s (\"%s\"): word one of the labels differently in scripts/pdp-plans.py" % (plan["name"], key, label))
             spec["blocks"][key] = {"type": "row", "settings": {"label": label, "value": value, "value_note": ""}}
             spec["block_order"].insert(spec["block_order"].index(at[0]) + 1, key)
-    assert len(spec["block_order"]) <= 50, plan["name"]
+    if len(spec["block_order"]) > 50:
+        raise SystemExit("%s: the list of numbers has %d rows and Shopify takes 50" % (plan["name"], len(spec["block_order"])))
     nav = sections[next(k for k in plan["flow"] if k.startswith("sticky_tab_nav"))]
     nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan["nav"]}
     nav["block_order"] = list(nav["blocks"])

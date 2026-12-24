@@ -1237,5 +1237,8 @@
  "Top travel speed": "Velocidad máxima de desplazamiento",
  "FumeGuard™ monitoring": "Control FumeGuard™",
  "It rides on the same low-friction steel wheels as our industrial Hydra. The motors report their position, and the controller corrects it at full speed.": "Usa las mismas ruedas de acero de baja fricción que nuestra Hydra industrial. Los motores informan de su posición y el controlador la corrige a toda velocidad.",
- "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.": "Controla el nivel de humo dentro de la máquina cerrada mientras trabajas. Aun así, debes ventilar al exterior o usar un filtro."
+ "It checks fume levels inside the closed machine while you work. You still need to vent outdoors or use a filter.": "Controla el nivel de humo dentro de la máquina cerrada mientras trabajas. Aun así, debes ventilar al exterior o usar un filtro.",
+ "Motion": "Movimiento",
+ "Current": "Corriente",
+ "XRF GEN1 · OWNER STORY": "XRF GEN1 · HISTORIA DE UN PROPIETARIO"
 }

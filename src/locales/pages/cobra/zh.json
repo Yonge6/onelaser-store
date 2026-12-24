@@ -685,5 +685,8 @@
  "A CO₂ laser can't mark bare metal. The infrared module can, right on the same machine.": "CO₂ 激光无法在裸金属上打标，同一台机器装上红外模块就可以。",
  "Switches on the lid, the side panels and the scrap door keep the laser from firing until everything is shut.": "上盖、侧板和废料门都有安全开关，全部关好后激光才会出光。",
  "Mark bare metal, too.": "裸金属也能打标。",
- "Too hot? It stops": "温度过高？自动停止"
+ "Too hot? It stops": "温度过高？自动停止",
+ "Tables": "工作平台",
+ "Safety": "安全防护",
+ "Interlocks": "安全联锁"
 }

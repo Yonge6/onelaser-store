@@ -791,5 +791,8 @@
  "Built-in bubble level": "Integrierte Wasserwaage",
  "It arrives {0}% assembled, with no beam to align. Unpack, connect and load a cup.": "Sie kommt zu {0}% montiert an, ohne Strahljustierung. Auspacken, anschließen und einen Becher einlegen.",
  "Tumblers with handles, bottles and bowls, from {0} to {1} in across.": "Becher mit Griff, Flaschen und Schalen mit {0} bis {1} in Durchmesser.",
- "No mirrors to adjust": "Keine Spiegel zum Einstellen"
+ "No mirrors to adjust": "Keine Spiegel zum Einstellen",
+ "Leveling": "Nivellierung",
+ "Noise": "Lautstärke",
+ "About {0} dB": "Etwa {0} dB"
 }

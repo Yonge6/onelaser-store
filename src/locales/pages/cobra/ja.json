@@ -685,5 +685,8 @@
  "A CO₂ laser can't mark bare metal. The infrared module can, right on the same machine.": "CO₂レーザーでは無処理の金属にマーキングできません。赤外線モジュールなら、同じマシンで可能です。",
  "Switches on the lid, the side panels and the scrap door keep the laser from firing until everything is shut.": "上ぶた、側面パネル、端材用の扉に安全スイッチを搭載。すべて閉じるまでレーザーは照射されません。",
  "Mark bare metal, too.": "無処理の金属にもマーキング。",
- "Too hot? It stops": "過熱時は自動停止"
+ "Too hot? It stops": "過熱時は自動停止",
+ "Tables": "テーブル",
+ "Safety": "安全機能",
+ "Interlocks": "インターロック"
 }

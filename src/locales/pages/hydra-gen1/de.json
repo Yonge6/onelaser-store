@@ -741,5 +741,7 @@
  "Added at checkout": "Wird an der Kasse berechnet",
  "Total before tax": "Summe vor Steuern",
  "Total before freight and tax": "Summe vor Versand und Steuern",
- "Get a quote": "Angebot anfordern"
+ "Get a quote": "Angebot anfordern",
+ "The": "Das",
+ "HYDRA {0} · FIRST JOB": "HYDRA {0} · ERSTER JOB"
 }
