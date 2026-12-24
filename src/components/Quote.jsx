@@ -72,7 +72,7 @@ export default function Quote({ start }) {
     setBad(b);
     if (Object.keys(b).length) { e.currentTarget.querySelector(`[name="${Object.keys(b)[0]}"]`)?.focus(); return; }
     const who = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.trim()]));
-    const no = `OL-Q-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const no = `OL-Q-${new Date().toLocaleDateString("en-CA").slice(2).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
     const ship = shipRegion(who.zip) === "akhi" ? null : rate ?? null; // Alaska and Hawaii: the team works it out
     setDone({ no, ship, who });
     const body = new URLSearchParams({ name: who.name, email: who.email, phone: who.phone, topic: "Quote request", message: quoteText(no, who, q, ship), sms_consent: "no", consent_text: "", page_url: window.location.href.split(/[?#]/)[0], website: trap.current?.value || "" });

@@ -3372,4 +3372,5 @@ export default {
   "Tax-exempt?": "Steuerbefreit?",
   "Email your certificate and skip sales tax": "Zertifikat senden und keine Sales Tax zahlen",
   "Sending…": "Wird gesendet…",
+  "Added at checkout": "Wird an der Kasse berechnet",
 };

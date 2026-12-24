@@ -3372,4 +3372,5 @@ export default {
   "Tax-exempt?": "免税対象ですか？",
   "Email your certificate and skip sales tax": "証明書をメールで送ると売上税がかかりません",
   "Sending…": "送信中…",
+  "Added at checkout": "チェックアウト時に加算",
 };

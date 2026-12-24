@@ -3,7 +3,7 @@
   - A card stands before a heading of the text itself, never inside a box: the first after about 3,000 characters, the next
     ones 40,000 apart, so an ordinary article has one and the longest list of projects has three. A chapter (h2) first; a
     chapter that runs on for more than 6,000 is parted at one of its own headings (h3). None before the last heading, none when the article is a sale page of its own (it starts with <article).
-  - Which card: drinkware → VertiGo; metal, plastic, large formats and buying questions → the three-question finder (the
+  - Which card: drinkware → VertiGo; metal, plastic, large formats and buying questions → the finder (the
     XRF is no metal laser); everything else → the XRF. Of several cards the second is the finder's.
   - None in articles for people who already own a machine (repairs, accessories) and in news.
   - Name, price and link come from the product. Not to be bought now: the finder's card.
@@ -95,7 +95,7 @@
     {%- if now == 'finder' -%}
       <aside class="os26-offer os26-offer--finder" aria-label="OneLaser">
         <img src="{{ 'os26-list-all-machines.webp' | asset_url }}" alt="" width="320" height="320" loading="lazy">
-        <div class="os26-offer-words"><p class="os26-offer-kicker">Thinking about a laser?</p><p class="os26-offer-title">Find the right laser for your projects</p><p>Answer three quick questions to see which OneLaser machine fits what you make.</p>
+        <div class="os26-offer-words"><p class="os26-offer-kicker">Thinking about a laser?</p><p class="os26-offer-title">Find the right laser for your projects</p><p>Answer a few quick questions and see which OneLaser machine fits what you make.</p>
         <p class="os26-offer-act"><a href="{{ routes.root_url }}" data-os26-finder>Find my laser</a></p></div>
       </aside>
     {%- else -%}
@@ -115,15 +115,16 @@
 {%- endfor -%}
 {%- if shown > 0 -%}
 <style>
-  .os26-offer { margin: 32px 0; padding: 20px; border: 1px solid #e5e5ea; border-radius: 20px; background: #fff; font-family: Poppins, Roboto, system-ui, sans-serif; color: #111; }
-  .os26-offer { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 24px; align-items: center; }
+  .os26-offer { margin: 32px 0; padding: 20px; border: 1px solid #e5e5ea; border-radius: 20px; background: #fff; font-family: Poppins, Roboto, system-ui, sans-serif; letter-spacing: 0; color: #111; }
+  .os26-offer { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 24px; align-items: center; }
   .os26-offer img { width: 100% !important; height: auto !important; max-height: 180px; margin: 0 !important; border-radius: 12px; object-fit: contain; }
+  .os26-offer * { letter-spacing: 0; }
   .rte .os26-offer p { margin: 0; font-size: 14px; line-height: 20px; color: #5c5c62; }
   .rte .os26-offer .os26-offer-kicker { color: #e7310e; font-size: 12px; line-height: 16px; font-weight: 600; }
   .rte .os26-offer .os26-offer-title { margin: 4px 0; color: #111; font-size: 20px; line-height: 28px; font-weight: 700; }
   .rte .os26-offer .os26-offer-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
   .os26-offer-act b { font-size: 18px; line-height: 26px; font-weight: 700; color: #111; }
-  .os26-offer-act small { flex: 1; min-width: 120px; font-size: 12px; line-height: 16px; color: #1a7f45; }
+  .os26-offer-act small { flex: 1; min-width: 100px; font-size: 12px; line-height: 16px; color: #1a7f45; }
   .rte .os26-offer .os26-offer-act a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #e7310e; color: #fff; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; }
   .rte .os26-offer .os26-offer-act a:hover { background: #c92a0c; color: #fff; }
   .os26-offer-act a:focus-visible { outline: 2px solid #111; outline-offset: 2px; }

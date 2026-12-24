@@ -103,7 +103,7 @@ export function costLines(cart, ship, say = t, sayf = tf) {
     free: ship === 0 && !digital, // said in green everywhere (the user, 12-23)
     shipping: ship === undefined ? "…" : digital ? say("No shipping needed") : ship == null ? at : ship ? money(ship) : say("Free"),
     where: digital || ship == null ? "" : say("Lower 48 states"),
-    tax: at,
+    tax: say("Added at checkout"),
     total: ship == null ? null : money(cart.total_price + ship),
     note: digital ? "" : sayf("Outside the lower 48? Call {phone} for a shipping quote.", { phone: PHONE }),
   };

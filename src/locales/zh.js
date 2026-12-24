@@ -3372,4 +3372,5 @@ export default {
   "Tax-exempt?": "可以免税？",
   "Email your certificate and skip sales tax": "发来免税证明，免收销售税",
   "Sending…": "发送中…",
+  "Added at checkout": "结账时加收",
 };

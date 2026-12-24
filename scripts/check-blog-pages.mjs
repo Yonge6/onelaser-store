@@ -49,6 +49,7 @@ if (!/request\.page_type != 'index'[\s\S]*"Organization"[\s\S]*\{%-? else -?%\}[
     const got = await cards(...args);
     if (got !== want) fails.push(`os26-article-offers.liquid: "${args[0]}" [${args[1]}] should show "${want}", shows "${got}"`);
   }
+  if (/\b(three|3|six|6) (quick )?questions/.test(read(T + "snippets/os26-article-offers.liquid"))) fails.push("os26-article-offers.liquid: no number of questions, the finder's own number changes (it was said as three while it asks six)");
   if (!/render 'os26-article-offers', html: os26_article, article: article/.test(article)) fails.push("theme-patches/main-article.liquid no longer renders the machine cards (os26-article-offers)");
 }
 

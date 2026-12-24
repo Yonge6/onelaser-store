@@ -5452,15 +5452,19 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .qx-ended.top { margin: 0 0 12px; }
 /* the store's quote popup (components/Quote.jsx): the form and the quote of .qx in the frame every popup has */
 .tdlg.tdlg-quote { width: min(560px, 100%); }
+.qt { padding: 28px 28px 24px; }
+@media (max-width: 640px) { .qt { padding: 32px 18px calc(20px + env(safe-area-inset-bottom)); } }
 .qt h3 { margin: 0; padding-right: 48px; font-size: 24px; line-height: 32px; font-weight: 700; color: var(--title); }
 .qt h3:focus { outline: none; }
-.qt-sub { margin: 4px 0 20px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.qt-sub { margin: 4px 0 20px; padding-right: 48px; font-size: 14px; line-height: 20px; color: var(--muted); }
 .qt-sub a { font-weight: 600; color: var(--accent-ink); }
 .qt .qx-quote { margin-bottom: 20px; }
 .qt .qx-lines li:last-child { border-bottom: 0; }
 .qt .qx-lines em { display: block; font-style: normal; font-size: 12px; line-height: 16px; color: var(--muted); }
 .qt .qx-lines b { white-space: nowrap; }
 .qt .qx-sums { padding-top: 10px; border-top: 1px solid var(--line); }
+.qt .qx-sums dt { white-space: nowrap; }
+.qt .qx-sums div:not(.tot) dd { font-size: 14px; line-height: 20px; }
 .qt .qt-free { color: #1a7f45; font-weight: 600; }
 .qt .qx-btn { width: 100%; }
 .qt-fine { margin: 14px 0; font-size: 12px; line-height: 16px; color: var(--muted); }
