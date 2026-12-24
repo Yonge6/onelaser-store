@@ -238,20 +238,23 @@
       for (const other of models) for (const li of items(other)) li.style.display = "";
       for (const li of items(m)) li.style.display = "none"; // the store pictures that name another version
       for (const s of gallery.querySelectorAll("slider-component")) s.resetPages?.();
-      // the picture in view was the other version's: the option's own (hero), as the theme does a moment later; without one, a picture that names this version, or else the first that may show (gpt-review 12-24)
+      // the picture in view was the other version's: the option's own (hero). The theme fetches it when the option is picked, so until it is there the first view of the 360° stands in, the same angle; an option without one gets a picture that names this version, or else the first that may show (gpt-review 12-24)
       // Only the list's own rows: the button inside a picture carries a data-media-id too, a bare number (gpt-review 12-24).
       const seen = () => {
         if (gallery.dataset.os26Version !== m.key) return; // asked for before another one was picked
         const list = gallery.querySelector(".product__media-list"), rows = [...list.children].filter((x) => x.dataset.mediaId), may = (x) => x.style.display !== "none";
-        if (rows.some((x) => may(x) && x.classList.contains("is-active"))) return;
+        const on = () => [...list.children].some((x) => x.dataset.mediaId && may(x) && x.classList.contains("is-active"));
+        if (on()) return;
         const own = models.filter((o) => o !== m).flatMap(items);
-        let li = rows.find((x) => may(x) && x.dataset.mediaId.endsWith(`-${m.hero}`)) || rows.find((x) => may(x) && own.includes(x)) || rows.find(may);
+        let li = rows.find((x) => may(x) && x.dataset.mediaId.endsWith(`-${m.hero}`)) || (m.hero ? undefined : rows.find((x) => may(x) && own.includes(x)) || rows.find(may));
         for (const x of rows) x.classList.toggle("is-active", x === li);
-        if (!li) { // the store has pictures of the other version only: this one's first view of the 360° (gpt-review 12-24)
+        if (!li) {
           if (list.querySelector(".os26-spin-still")) return;
           li = make("li", "product__media-item grid__item slider__slide is-active os26-spin-still", '<img width="1000" height="1000">');
           Object.assign(li.firstChild, { src: m.first.replace("-c00.webp", `-${id("c", HERO)}.webp`), alt: m.name });
           list.append(li);
+          const still = li, wait = new MutationObserver(() => { if (!on() && still.isConnected) return; still.remove(); wait.disconnect(); });
+          wait.observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
         }
         for (const b of gallery.querySelectorAll("[data-target] button")) if (b.closest("[data-target]").dataset.target === li.dataset.mediaId) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
         list.scrollTo({ left: li.offsetLeft });
