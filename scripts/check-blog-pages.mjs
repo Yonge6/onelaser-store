@@ -41,6 +41,7 @@ if (!/request\.page_type != 'index'[\s\S]*"Organization"[\s\S]*\{%-? else -?%\}[
   const cards = async (handle, tags, html = body(8, 3500), sold = true) => {
     const out = await e.render(tpl, { html, article: { handle, tags }, all_products: all(sold), routes: { root_url: "/" } }), found = [...out.matchAll(/<aside class="os26-offer[^]*?<\/aside>/g)].map((m) => m[0]);
     if (out.replace(/<aside class="os26-offer[^]*?<\/aside>/g, "").replace(/<style>[^]*$/, "").replace(/\s+/g, "") !== html.replace(/\s+/g, "")) fails.push(`os26-article-offers.liquid changes the words of an article (${handle})`);
+    if (/ data-os26-finder>/.test(out) && !/href="[^"]*\/pages\/help-me-choose" data-os26-finder/.test(out)) fails.push("os26-article-offers.liquid: \"Find my laser\" must lead to /pages/help-me-choose by itself, for a new tab or a page whose script is not there yet");
     if (handle === "headings-in-boxes" && !/<\/aside>\s*<h2>free/.test(out)) fails.push("os26-article-offers.liquid: a card inside a folded part, a quote, a table or a list; it belongs before a heading of the text itself");
     if (found.some((c) => /<h[1-6]/.test(c))) fails.push("os26-article-offers.liquid: no heading in a card, or it lands in the list of contents");
     return found.map((c) => (c.includes("data-os26-finder") ? "finder" : c.includes("/products/vertigo") ? "vertigo" : /From \$4499/.test(c) ? "xrf" : "?")).join(",");

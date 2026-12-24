@@ -5,6 +5,11 @@ export const today = () => new Date().toLocaleDateString("en-US", { year: "numer
 
 /** A line's product with its option. */
 export const lineName = (l) => [l.name, l.option].filter(Boolean).join(" · ");
+/** What is being bought, for every mail to the sales team: the items, what a discount takes off, and what is left to pay. */
+export function goodsText(q) {
+  const usd = (n) => money(n / 100);
+  return [...q.lines.map((l) => `- ${lineName(l)} × ${l.qty}: ${usd(l.total)}${l.note ? ` (Pre-order. ${l.note})` : ""}`), "", ...(q.off > 0 ? [`Discount: -${usd(q.off)}`] : []), `Subtotal: ${usd(q.total)}`].join("\n");
+}
 /** The quote as plain English text: it goes to the U.S. sales team. */
 export function quoteText(no, f, q, ship, date = today()) {
   const usd = (n) => money(n / 100);
@@ -12,11 +17,8 @@ export function quoteText(no, f, q, ship, date = today()) {
     `OneLaser quote ${no} · ${date}`,
     `For: ${f.name}${f.org ? `, ${f.org}` : ""} (${[f.email, f.phone, f.zip && `ZIP ${f.zip}`].filter(Boolean).join(", ")})`,
     "",
-    ...q.lines.map((l) => `- ${lineName(l)} × ${l.qty}: ${usd(l.total)}${l.note ? ` (Pre-order. ${l.note})` : ""}`),
-    "",
-    ...(q.off > 0 ? [`Discount: -${usd(q.off)}`] : []),
-    `Subtotal: ${usd(q.total)}`,
-    ship == null ? `Shipping: to be confirmed` : `Shipping: ${ship ? usd(ship) : `Free`} (lower 48 states)`,
+    goodsText(q),
+    q.cart?.requires_shipping === false ? `Shipping: none needed` : ship == null ? `Shipping: to be confirmed` : `Shipping: ${ship ? usd(ship) : `Free`} (lower 48 states)`,
     "Sales tax: by delivery address; none with a tax-exempt certificate",
     `Total before ${ship == null ? `shipping and tax` : `tax`}: ${usd(q.total + (ship || 0))}`,
   ].join("\n");

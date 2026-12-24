@@ -101,6 +101,7 @@ is("a date still to come", planWords('{"displayCondition":"x","deliveryDate":"20
 is("a date gone by", planWords('{"displayCondition":"x","deliveryDate":"2020-03-03T20:00:00Z"}'), "Yes");
 if (!/settleNotes\(cart\)/.test(readFileSync("src/shopify/costs.js", "utf8")) || !/settleNotes\(cart\)/.test(cart)) fails.push("the notes must be settled when a page loads (cart.js) and after every change of the cart (costs.js)");
 if (!/inventory_policy == 'continue'[^]*render 'os26-preorder-plan'[^]*os26_note \| json \}\},\{\{ v\.inventory_quantity/.test(data)) fails.push("os26-product-data.liquid must give the ship words (message or date) and how many are left");
+if (!/v\.inventory_quantity < 20 and/.test(data)) fails.push("os26-product-data.liquid: how many are left is needed up to 20 in stock, or six bought with five there are not marked as part pre-order (gpt-review 12-23, blocked)");
 // the guard of the machine pages and the campaign page, run as it is
 {
   const guard = readFileSync("theme-patches/preorder-selling-plan-guard.liquid", "utf8");

@@ -112,7 +112,7 @@
       <aside class="os26-offer os26-offer--finder" aria-label="OneLaser">
         <img src="{{ 'os26-list-all-machines.webp' | asset_url }}" alt="" width="320" height="320" loading="lazy">
         <div class="os26-offer-words"><p class="os26-offer-kicker">Thinking about a laser?</p><p class="os26-offer-title">Find the right laser for your projects</p><p>Answer a few quick questions and see which OneLaser machine fits what you make.</p>
-        <p class="os26-offer-act"><a href="{{ routes.root_url }}" data-os26-finder>Find my laser</a></p></div>
+        <p class="os26-offer-act"><a href="{{ routes.root_url | append: '/pages/help-me-choose' | replace: '//', '/' }}" data-os26-finder>Find my laser</a></p></div>
       </aside>
     {%- else -%}
       {%- assign p = xrf -%}{%- assign pic = 'os26-list-xrf.webp' -%}
