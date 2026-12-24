@@ -23,4 +23,5 @@ export default {
   "Which metals take color?": "カラー刻印できる金属は？",
   "Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.": "はい、ロータリーを使えば可能です。ポートは本体にあり、ロータリーは別売りです。対応機種はお問い合わせください。",
   "It marks up to 6.9 × 6.9 in (175 × 175 mm) at a time. Both models are air-cooled and work with LightBurn or BSL, on Windows or macOS.": "一度に刻印できる範囲は最大6.9 × 6.9 in（175 × 175 mm）です。どちらも空冷で、LightBurnとBSLに対応し、WindowsとmacOSで使えます。",
+  "M60: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.": "M60：60W MOPAレーザー。同じ作業をより高い出力と細かな調整でこなし、一部の金属にはカラーも出せます。",
 };

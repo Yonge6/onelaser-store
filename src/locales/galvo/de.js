@@ -23,4 +23,5 @@ export default {
   "Which metals take color?": "Welche Metalle nehmen Farbe an?",
   "Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.": "Ja, mit einer Rotationsachse. Der Anschluss ist an der Maschine, die Achse ist separat erhältlich. Fragen Sie uns, welches Modell passt.",
   "It marks up to 6.9 × 6.9 in (175 × 175 mm) at a time. Both models are air-cooled and work with LightBurn or BSL, on Windows or macOS.": "Sie markiert bis zu 6.9 × 6.9 in (175 × 175 mm) auf einmal. Beide Modelle sind luftgekühlt und arbeiten mit LightBurn oder BSL, unter Windows oder macOS.",
+  "M60: a 60W MOPA laser. It does the same work with more power and finer control, and adds color on certain metals.": "M60: ein 60W-MOPA-Laser. Er kann dasselbe mit mehr Leistung und feinerer Steuerung und bringt auf bestimmten Metallen Farbe.",
 };
