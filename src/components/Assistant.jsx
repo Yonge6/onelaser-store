@@ -14,7 +14,7 @@ import { SPECS } from "../data/compare.js";
 import { DRAWER_FINAL_SALE, HIDDEN, MACHINE_FITS, contact, faq as storeFaq, fits, homeFaq, homeReviews, promo, saleOn, soon } from "../data/site.js";
 import { ACCESSORIES, VERSION_FOR } from "../data/supplies.js";
 import { TICKET } from "../data/supportPages.js";
-import { GALVO, GALVO_AWAY, GALVO_CHIPS, GALVO_NAMED, GALVO_OPEN, GALVO_ORDER, GALVO_QUESTIONS, GALVO_SALE, GALVO_TEAM, galvoNext } from "./galvo.js";
+import { FIBER_LASER, GALVO, GALVO_AWAY, GALVO_CHIPS, GALVO_NAMED, GALVO_OPEN, GALVO_ORDER, GALVO_QUESTIONS, GALVO_SALE, GALVO_TEAM, galvoNext } from "./galvo.js";
 import { productHandle } from "../shopify/handle.js";
 import { quickAnswers } from "./answers.js";
 import { goToFinder } from "./goToFinder.js";
@@ -194,7 +194,8 @@ const isBare = (s) => says(BARE, s) || (says(UNCOATED, s) && (says(METAL, s) || 
 /* PVC and vinyl give off chlorine gas under a laser. This comes before every other answer, whatever else is asked. */
 const PVC = /pvc|\bpvdf\b|vin[iy]l|\bvini?lo\b|ptfe|teflon|t[eé]flon|fluoro?(?:ethylen|carbon|polymer|[eé]thyl[eè]ne|etilen)|\bsintra\b|\bnaugahyde\b|聚氯乙烯|氯乙烯|乙烯基|聚四氟乙烯|特氟龙|铁氟龙|ビニール|ビニル|塩ビ|テフロン|フッ素樹脂/i;
 /* Every other plastic, foam or fibre we have no checked answer for: some give off toxic fumes or catch fire, so our team is asked first. */
-const PLASTIC = /plasti|kunststoff|\babs\b|\bpla\b|\bpetg\b|\bpet\b(?! ?(?:'s|photo|portrait|picture|image|tag|name|memorial|urn|gift|bowl|id\b|owner|product|store|business|shop|suppl|lover|item|stuff|collar|silhouette|sign|face|design))|polycarb|policarb|lexan|makrolon|hdpe|ldpe|polyeth|poliet|polyprop|polipro|coroplast|polystyr|poliest|styro|\bfoams?\b|\beva\b|nylon|polyam|delrin|acetal|\bpom\b|polyur|kydex|fib(?:er|re) ?glass|fibra de (?!\d+\s*(?:w|v?watt|vatio|watio)|onelaser|cobra|mopa)|carbon fib|fibre de (?!\d+\s*(?:w|watt)|onelaser|cobra|mopa)|kohlefaser|\bg-?10\b|\bfr-?4\b|epoxy|resin|rubber|silicone|neoprene|faux leather|fake leather|vegan leather|pleather|塑料|聚碳酸酯|泡沫|玻璃纤维|碳纤维|树脂|橡胶|硅胶|プラスチック|ポリ|発泡|樹脂|ゴム|シリコン/i;
+const PLASTIC = /plasti|kunststoff|\babs\b|\bpla\b|\bpetg\b|\bpet\b(?! ?(?:'s|photo|portrait|picture|image|tag|name|memorial|urn|gift|bowl|id\b|owner|product|store|business|shop|suppl|lover|item|stuff|collar|silhouette|sign|face|design))|polycarb|policarb|lexan|makrolon|hdpe|ldpe|polyeth|poliet|polyprop|polipro|coroplast|polystyr|poliest|styro|\bfoams?\b|\beva\b|nylon|polyam|delrin|acetal|\bpom\b|polyur|kydex|fib(?:er|re) ?glass|fibra de|carbon fib|fibre de|kohlefaser|\bg-?10\b|\bfr-?4\b|epoxy|resin|rubber|silicone|neoprene|faux leather|fake leather|vegan leather|pleather|塑料|聚碳酸酯|泡沫|玻璃纤维|碳纤维|树脂|橡胶|硅胶|プラスチック|ポリ|発泡|樹脂|ゴム|シリコン/i;
+const risky = (s) => PLASTIC.test(s.replace(FIBER_LASER, "laser ").replace(/acrylic plastics?/g, "acrylic"));
 const ASK_FIRST = "I don't have a checked answer for that material. Some give off toxic fumes or catch fire under a laser, so please ask our team before you engrave or cut it.";
 const PVC_NOTE = "No. Never cut or engrave PVC, vinyl or Teflon with a laser: the fumes are toxic and can damage the machine.";
 /* Questions about an order, a sample, a visit, or just a greeting: the page or the people who can help, never "Sorry, I didn't catch that". */
@@ -468,11 +469,11 @@ const pickReply = () => guide({}, ["Let's find your match in 3 quick taps.", ONL
 const SIZE_LAST = /\b(hydra|cobra)((?:[\s-]+(?:series|pro|hybrid|(?:first|second|1st|2nd)[\s-]gen(?:eration)?|gen(?:eration)?[\s.-]*(?:[1-3]|one|two|three|i{1,3})))+)[\s-]+(7|8|9|10|12|13|14|16)\b(?![\d.,]?\d|\s*(?:mm|cm|in\b|inch|["”%x×]|w\b|watt|k\b|years?|yrs?|days?|months?|weeks?|of\b|machines?|units?))/g;
 /** One spelling for the rules: decimals with a comma ("3.5 mm": its dot would end the sentence for them), curly quotes, "1 on 1", "one-on-one", "1:1". */
 const tidy = (raw) => raw.toLowerCase().replace(/(\d)\s*(?:瓦特?|ワット)/g, "$1w").replace(/[’‘]/g, "'").replace(/(^|[^\d])\.(?=\d)/g, "$10,").replace(/(\d)\.(?=\d)/g, "$1,").replace(/\b(in|mm|cm|ft|approx|max|min)\.(?=\s+\S)/g, "$1").replace(/(?<!\b(?:cobra|hydra|gen)[\s-]*\d*)(\d)\s*in\b(?!\s+(?:a|an|the|my|your|total|one|stock)\b)/g, "$1 inch").replace(/\b(?:1|one)\s*(?:-|–|\s)?\s*(?:on|to|:)\s*(?:-|–|\s)?\s*(?:1|one)\b/g, "1-on-1").replace(SIZE_LAST, "$1 $3$2");
-/* page: the product page it is asked on, also when the catalog has no such machine (no price yet); tapped: one of the chat's own buttons, not something typed */
-export function reply(raw, product, page = product?.handle, tapped = false) {
+/* page: the product page it is asked on, also when the catalog has no such machine (no price yet); tapped: one of the chat's own buttons, not something typed; typed: the words before normalize() */
+export function reply(raw, product, page = product?.handle, tapped = false, typed = raw) {
   let s = tidy(raw); const d = shopData(), cart = d.cart?.refurb || "";
   if (PVC.test(s)) return usualReply(s, page === GALVO ? null : product); // the safety answer comes first, for a refurbished machine too
-  const galvo = galvoReply(s, page, tapped);
+  const galvo = galvoReply(s, page, tapped, tidy(typed));
   if (galvo === FROM_HOME) product = null;
   else if (galvo) return galvo;
   let a = usualReply(spelledOut(s.replace(AS_BUILT, "$1w"), product), product);
@@ -862,15 +863,16 @@ const supportReply = () => ({ text: faq("How does support"), links: withChat([["
    FROM_HOME: a button of the chat that is not about this machine (Cobra, Rotary attachments, "Which laser fits me?"): answered as on the home page. null: no Galvo in it. */
 const FROM_HOME = Symbol();
 const bareWords = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-function galvoReply(s, page, tapped) {
-  const here = page === GALVO, named = GALVO_NAMED.exec(s), p = byHandle[GALVO];
+function galvoReply(s, page, tapped, heard) { // heard: the words as they were typed; s also holds what normalize() adds for the rules
+  const fiber = s.search(FIBER_LASER) >= 0 && wantsToBuy(s) && !goodsNamed(s) && !SERIES_NAME_ONE.test(s);
+  const here = page === GALVO, named = GALVO_NAMED.exec(s) || (fiber && [""]), p = byHandle[GALVO];
   if (!named && !here) return null;
   const call = withChat([["Book a free call", "/pages/sales-consultation"], [tx("Call {phone}", { phone }), `tel:${contact.tel}`]]);
   const say1 = (text, more = {}) => ({ text, links: [...(!here && p ? [["View details", `/products/${GALVO}`]] : []), ...call], src: ["Product page"], next: here ? GALVO_CHIPS.filter((q) => !text.includes(GALVO_QUESTIONS.find((x) => x.q === q)?.a[0])).slice(0, 3).concat("Talk to a person") : ["Which laser fits me?", "Talk to a person"], ...more });
-  const its = s.replace(/\b(?:the |a )?(?:cobra[\s-]+)?galvo\b/g, "it"), same = (q) => [q, say(q)].some((x) => [s, its].some((y) => bareWords(y) === bareWords(tidy(normalize(x)))));
-  if (PLASTIC.test(s)) return say1([ASK_FIRST]); // before any answer: what a material gives off comes first
+  const its = heard.replace(/\b(?:the |a )?(?:cobra[\s-]+)?galvo\b/g, "it"), same = (q) => [q, say(q)].some((x) => [heard, its].some((y) => bareWords(y) === bareWords(tidy(x))));
+  if (risky(s)) return say1([ASK_FIRST]); // before any answer: what a material gives off comes first
   if (here || p) {
-    const known = GALVO_QUESTIONS.find((x) => same(x.q) || [s, its].some((y) => x.also?.test(y.replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim())));
+    const known = GALVO_QUESTIONS.find((x) => same(x.q) || [heard, its].some((y) => x.also?.test(y.replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim())));
     if (known) return say1(known.a);
     if (same(GALVO_ORDER)) return say1(...galvoOrder(p));
   }
@@ -908,7 +910,7 @@ function anyReply(s, product) {
   const topic = RETURNS.test(s) ? RETURNS : CARE.test(s) || SHIP_COST(s) ? CARE : null, picking = asksForPick(s); // "a laser for ABS and wood with free shipping" is still a pick
   const works = !!sample || /\bcut|engrav|\betch|\bmark|material|\blasers?\b|machine|\bsafe\b/.test(s);
   const askFirst = { text: ASK_FIRST, links: withChat([[tx("Call {phone}", { phone }), `tel:${contact.tel}`], write]), src: ["OneLaser FAQ"], next: ["What materials can it engrave or cut?", "Talk to a person"] };
-  if ((!topic || picking) && works && PLASTIC.test(s.replace(/acrylic plastics?/g, "acrylic"))) return askFirst;
+  if ((!topic || picking) && works && risky(s)) return askFirst;
   if (isBare(s)) {
     const left = without(s, BARE, UNCOATED), coated = COATED.test(left), rest = coated ? left.split(EACH).filter((x) => !says(NAKED, x) || isCoated(x)).join(" and ") : without(left, NAKED, METAL);
     if (picking && (coated || SURFACE.test(rest))) { const a = pickReply(); return { ...a, text: [BARE_NOTE, ...a.text] }; }
@@ -1208,7 +1210,7 @@ export default function Assistant({ product, guides, words = false }) { // words
     // every message goes through reply(): a shortcut here once skipped the PVC warning
     const done = (r) => { if (r.quick) setAns({}); answer(r); };
     if (guides) { Promise.all([guides.prepare?.(), new Promise((r) => setTimeout(r, 600))]).then(() => done(guideReply(v, guides))); return; }
-    setTimeout(() => done(reply(v, product, page, !typed)), 600);
+    setTimeout(() => done(reply(v, product, page, !typed, typed ? q.trim() : v)), 600);
   };
   const pick = (id, val, label) => {
     if (typing) return;
@@ -1343,6 +1345,8 @@ export default function Assistant({ product, guides, words = false }) { // words
                 </div>
               );
             })}
+            {/* the page changed since the last answer: that one's questions are gone, this page's come (gpt-review 12-24) */}
+            {!typing && msgs.at(-1)?.divider && <div className="ai-chips ai-next">{chips.slice(0, 4).map((c) => <button key={en(c)} type="button" onClick={() => ask(c)}>{say(c)}</button>)}</div>}
             {typing && <div className="ai-typing" aria-label={t("Assistant is typing")}><i /><i /><i /></div>}
           </div>
           <form className="ai-input" onSubmit={(e) => { e.preventDefault(); ask(text, true); }}>

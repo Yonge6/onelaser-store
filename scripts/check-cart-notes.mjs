@@ -49,7 +49,7 @@ if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer))
   const drawn = async (items, out) => { const html = await engine.parseAndRender(src, { all_products: all(out), cart: { items: items.map(([handle, type, now]) => ({ product: { handle, type, metafields: { refurb: { new_handle: { value: now } } } } })) } });
     return [...html.matchAll(/<li class="([^"]*)">([^]*?)<\/li>/g)].map(([, cls, body]) => ({ sheet: /os26-cd-sheet/.test(cls), more: /os26-cd-more/.test(cls), handle: /products\/([\w-]+)/.exec(body)[1], id: /data-os26-pair="([^"]*)"/.exec(body)?.[1], color: /os26-cd-pair-opt"><span>([^<]*)/.exec(body)?.[1] })); };
   const machines = [...products.filter((p) => p.kind === "machine").map((p) => p.handle), ...Object.keys(DRAWER_MACHINES), "a-new-machine", "a-refurbished-one"];
-  for (const h of machines) {
+  for (const h of machines.filter((x) => !x.includes("cobra-galvo"))) { // its own rule is below
     const got = (await drawn([[h, h === "a-refurbished-one" ? "Refurbished machine" : "Laser"]])).filter((x) => x.sheet);
     if (got.length < 3 || got.filter((x) => !x.more).length !== 2) bad.push(`os26-cart-pairs with ${h}: ${got.length} materials, ${got.filter((x) => !x.more).length} of them in the drawer; at least 3, and 2 expected (DRAWER_MATERIALS in src/data/site.js)`);
     if (/vertigo/.test(h) && got.some((x) => !/leatherette/.test(x.handle))) bad.push(`os26-cart-pairs with ${h}: a flat acrylic sheet is no use on a machine for round pieces`);

@@ -6,6 +6,8 @@
 export const GALVO = "cobra-galvo-fiber-laser-marking-machine";
 /* The machine's names, and MOPA, which only it is ("60瓦MOPA" is read as "60wmopa"). The PiBurn Galvo Grip is an accessory we sell, and "galvo" is also a part of a laser. */
 export const GALVO_NAMED = /\bcobra[\s-]+galvo\b|(?<!piburn[\s-]+)\bgalvo\b(?![\s-]*(?:grip|chuck|rotary|controller|head|lens|mirror|motor))|\bf30\b|\bm60\b|(?:(?<![a-z])|\dw)mopa(?![a-z])/;
+/* "a fiber laser", as a kind of machine: asked for its price, it is this one, never the machine of the page; and "fibra" in it is no material. "láser de fibra de vidrio" is: glass fiber. */
+export const FIBER_LASER = /\bfib(?:er|re)[\s-]lasers?\b|\bl[aá]ser(?:es)?(?: \S+)? de fibra\b(?!\s+de\s+(?:vidrio|carbono|aram|k[eé]vlar|basalt|poli|n[iy]lon|cer[aá]m|coco|madera|lino|algod))|\blasers?(?: \S+)? (?:à|a) (?:la )?fibre\b(?!\s+de\s+(?:verre|carbone|aram|k[eé]vlar|basalt|poly|nylon|c[eé]ram|coco|bois|lin|coton))|faserlaser|光纤激光|ファイバーレーザー/g;
 export const GALVO_SALE = "It isn't on sale yet, and its price isn't set. Book a free call and we'll share the latest.";
 /** Anything that is not one of the questions: typed on its page, and naming it on another one. */
 export const GALVO_TEAM = "On this page I can answer the questions below. For anything else, our team can help.";

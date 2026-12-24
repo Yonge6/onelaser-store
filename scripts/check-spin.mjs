@@ -121,6 +121,9 @@ if (/querySelectorAll\(`img\[src\*="-\$/.test(js) || !/img\[src\*="\/os26-"\]\[s
     if (m.hero !== 3 - other || d.drawn !== m.key || String(m.options) !== own || String(m.away) !== String(other) || !d.css.includes(`-${other}"]`) || d.css.includes(`-${3 - other}"]`)) bad.push(`os26-spin.liquid: with "${own}" picked: drawn ${d.drawn}, its options "${m.options}", put away ${m.away}`);
   }
 }
+// each version's own picture is put away for the others by its number, also when its text names no version (gpt-review 12-24, blocked)
+{ const src = /const items = \(on\) => [^\n]+/.exec(js)?.[0] || "", got = (on, models) => new Function("models", "gallery", "on", `${src}\nreturn items(on);`)(models, { querySelectorAll: (q) => [/-(\d+)"\]/.exec(q)[1]] }, on).join(); const a = { away: [], hero: 1 }, b = { away: [9], hero: 2 }, c = { away: [], hero: 0 };
+  if (got(a, [a, b]) !== "2" || got(b, [a, b]) !== "9,1" || got(a, [a, { ...b, hero: 1 }]) !== "" || got(a, [a, c]) !== "") bad.push("spin.js items(): the other versions' own pictures (hero) must be put away, a shared one must not"); }
 if (!/while \(q\.length && img === set\)/.test(js)) bad.push("spin.js load(): the pictures still waiting for one version must not be asked for after another was picked");
 if (!/\[\.\.\.mine\.querySelectorAll\("variant-selects input:checked/.test(js)) bad.push("spin.js picked(): read the choices of this product only (product-info), not of another one on the page");
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }

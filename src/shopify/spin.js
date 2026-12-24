@@ -229,7 +229,8 @@
 
   /* ---------- a machine sold in two versions (Cobra Galvo F30 / M60): the page shows the one picked ---------- */
   if (models.length) {
-    const items = (on) => on.away.flatMap((n) => [...gallery.querySelectorAll(`[data-media-id$="-${n}"], [data-target$="-${n}"]`)]);
+    // for this version: pictures whose text names another one, and every other version's own picture, whatever its text says (gpt-review 12-24)
+    const items = (on) => [...on.away, ...models.map((o) => o.hero).filter((h) => h && h !== on.hero)].flatMap((n) => [...gallery.querySelectorAll(`[data-media-id$="-${n}"], [data-target$="-${n}"]`)]);
     const version = (m) => {
       if (gallery.dataset.os26Version === m.key) return;
       const start = !gallery.dataset.os26Version, fresh = start && m.key === drawn && m.first === first; // the version the theme drew the page with
