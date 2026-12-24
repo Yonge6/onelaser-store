@@ -266,7 +266,8 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-group-item--words p { margin-top: 8px; padding: 0; font-size: 16px; line-height: 24px; }
 .os26-group-item--words:nth-last-child(1 of .os26-group-item--words):nth-child(1 of .os26-group-item--words) { grid-column: 1 / -1; }
 /* three beside each other only where there is room: on a phone they stood letter under letter (12-23) */
-@media (min-width: 750px) { .os26-group:has(> :nth-child(3 of .os26-group-item--words)) > .os26-group-item--words { grid-column: span 2; } }
+@media (min-width: 990px) { .os26-group:has(> :nth-child(3 of .os26-group-item--words)) > .os26-group-item--words { grid-column: span 2; } }
+@media (min-width: 750px) and (max-width: 989px) { .os26-group:has(> :nth-child(3 of .os26-group-item--words)) > .os26-group-item--words { grid-column: 1 / -1; } }
 dialog.os26-sheet:has(.os26-group) { height: min(92vh, 1000px); }
 /* every picture of a feature popup: two thirds of the full height (the user, 12-21: "高度降低1/3，这个模块都是"), whole and with
    no empty bands, so two thirds of the width too; its words stand beside it. With one picture only there is no magnifier,
@@ -1059,6 +1060,8 @@ details[open] > .spec-accordion-header .os26-spec-peek { visibility: hidden; }
   body:has(.os26-pdp) #MainContent [class*="one_grid_video_images"]:has(> .main-container.overall-width .os26-zoomable) { padding-top: 0 !important; }
   .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 32px; line-height: 40px; white-space: nowrap; }
   /* a longer language wraps instead of running out of the tile */
+  /* the narrowest phones: at 32px "1,200 mm/s · 3.5G" is 285px wide and the tile has 274px (gpt-review 12-23) */
+  @media (max-width: 359px) { .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 24px; line-height: 32px; } }
   html:not([lang="en"]) .os26-hl-core > li:nth-child(1) .os26-hl-claim { font-size: 24px; line-height: 32px; white-space: normal; }
   .os26-spec-peek { display: none; }
   body:has(.os26-pdp) #FAQS .one-block-item[class*="block-feature_card"] .one-block-inner { padding: 20px !important; }

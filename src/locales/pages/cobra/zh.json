@@ -663,7 +663,7 @@
  "When the power comes back, the machine goes on with the job it was on.": "恢复供电后，机器会继续执行断电前的任务。",
  "A Class {0} machine with switches on the lid, side panels and scrap door.": "Class {0} 级机器，上盖、侧板和废料门都有安全开关。",
  "Class {0} machine": "Class {0} 级机器",
- "{0}W or {1}W infrared": "{0}W 或 {1}W 红外",
+ "Optional infrared": "选配红外模块",
  "Add it when you need it": "需要时再加装",
  "Power outage? Pick up where you stopped": "停电了？来电后从断点接着做",
  "Rotary port": "旋转轴接口",
