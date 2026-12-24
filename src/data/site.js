@@ -349,7 +349,7 @@ export const DRAWER_MATERIALS = { all: SHEETS, vertigo: [NO_FOAM, HERITAGE, "mak
 /* Machines shown but not for sale yet (the user, 12-22: "XRF gen2 不能加购不能下单 按钮上写敬请期待吧"): every buy button reads
    "Coming soon" and does nothing, on their own page (the build writes snippets/os26-soon.liquid from this list, main-product.liquid
    draws the button) and in the redesign's cards; src/shopify/cart.js refuses them. On sale: take the handle out here. */
-export const COMING_SOON = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"];
+export const COMING_SOON = ["xrf-gen2-desktop-laser-38w-70w-rf-metal-tube", "cobra-galvo-fiber-laser-marking-machine"];
 export const soon = (handle) => COMING_SOON.includes(handle);
 /* Machines the site does not mention at all: no home card, no comparison, no link or price from the assistant, anywhere but on their own page.
    Empty: XRF Gen2 is shown, "Coming soon". The other places to take out with it are listed in docs/launch-steps.md. */

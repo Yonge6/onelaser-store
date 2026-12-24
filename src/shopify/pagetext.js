@@ -24,6 +24,7 @@ export const PAGES = {
   "cobra-8-90w-co2-laser-engraver-cutter": "cobra",
   "cobra-10-100w-co2-laser-engraver-cutter": "cobra",
   "cobra-14-130w-co2-laser-engraver-cutter": "cobra",
+  "cobra-galvo-fiber-laser-marking-machine": "cobra-galvo",
   "100-gift-card": "gift", "150-gift-card": "gift", "200-gift-card": "gift", "300-gift-card": "gift", "1000-gift-card": "gift", "rf-recharge-voucher": "gift", "sales-consultation-call": "gift",
   "/cart": "cart", // the store's cart page
   // the team's own pages (src/shopify/pages.css; the same list is in snippets/os26-chrome.liquid) share one list

@@ -1,0 +1,264 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_gFQ4hz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "separator_pxHxiB": {
+          "type": "Separator",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "installment_prompt_zd4z8z": {
+          "type": "Installment-prompt",
+          "settings": {
+            "text_1": "",
+            "text_2": "",
+            "btns_link_2": "",
+            "text3": "",
+            "btns_link_3": ""
+          }
+        },
+        "text_r98bj7": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "body"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "selleasy_lb_upsell_addon_block_XTrG7L": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-addon-block/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_custom_btns": false,
+            "cus_bts_background": "",
+            "cus_bts_color": "",
+            "padding_top": 10,
+            "padding_left": 15,
+            "border_radius": 15,
+            "cus_text": "",
+            "cus_link": "",
+            "activities": "",
+            "show_international_inquiry": true,
+            "international_link": ""
+          }
+        },
+        "custom_liquid_bJXF4D": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"pro_footer__payment\">\n          <p>Safe & secure checkout</p>\n            <ul class=\"list list-payment\" role=\"list\">\n              {%- for type in shop.enabled_payment_types -%}\n                <li class=\"list-payment__item\">\n                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}\n                </li>\n              {%- endfor -%}\n            </ul>\n          </div>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "judge_me_reviews_preview_badge_gFQ4hz",
+        "separator_pxHxiB",
+        "price",
+        "installment_prompt_zd4z8z",
+        "text_r98bj7",
+        "variant_picker",
+        "quantity_selector",
+        "selleasy_lb_upsell_addon_block_XTrG7L",
+        "buy_buttons",
+        "custom_liquid_bJXF4D"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "columns_desktop": "2",
+        "columns_mobile": "2",
+        "cus_text_1": "",
+        "cus_link_1": "",
+        "cus_link_background": "",
+        "cus_text_color": "",
+        "cus_text_2": "",
+        "cus_link_2": "",
+        "cus_link2_background": "",
+        "cus_text2_color": "",
+        "show_lins_icont": true,
+        "icon1": "shopify://shop_images/01-book-free-call-phone.png",
+        "tcvx1": "<p><a href=\"/pages/sales-consultation\" target=\"_blank\" title=\"Book a Free OneLaser Sales Consultation Call\"><strong>Book A Free Call</strong></a></p>",
+        "icon2": "shopify://shop_images/02-download-brochure.png",
+        "tcvx2": "<p><a href=\"https://webforms.pipedrive.com/f/72xPE2ikZ3fZM7aqpPzq3aMySQIAuQa9DIwQL1aFSOcaNan9uOpOCyvpoqGlnYSQtJ\" target=\"_blank\" title=\"https://webforms.pipedrive.com/f/72xPE2ikZ3fZM7aqpPzq3aMySQIAuQa9DIwQL1aFSOcaNan9uOpOCyvpoqGlnYSQtJ\"><strong>Download Brochure</strong></a></p>",
+        "icon3": "shopify://shop_images/03-lifetime-support-headset.png",
+        "tcvx3": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"Contact Us\"><strong>100% U.S.-based Engineers with &nbsp;<br/>Lifetime Support</strong></a></p>",
+        "icon4": "shopify://shop_images/04-warranty-shield-check.png",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"Mechanical parts: 3 years. Electrical components: 2 years. Optical components and power-source-related parts: 1 year.\"><strong>3/2/1-Year Limited Warranty</strong></a></p>",
+        "tcvx5": "",
+        "tcvx6": "",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_tag": false,
+        "customer_text_show_tags": "Early Bird Price",
+        "show_extra_tag": false,
+        "show_financing": true,
+        "show_origin_size": false,
+        "product_name_tag": "",
+        "event_main_title": "Save Over $4,000 on Laser Machines & Accessories",
+        "event_sub_title": "We're over hot, achy, restless sleep. You can be too — save up to 20% on a GelFlex Grid mattress and base.",
+        "event_text": "",
+        "shop_url": "",
+        "terms_text": "",
+        "change_add_btn_name": "",
+        "just_show_shoppay": false,
+        "more_loan_text": "More Financing Options",
+        "more_loan_btn_text": "Click here",
+        "more_loan_btn_url": "",
+        "switch_section": false,
+        "switch_section_id": ""
+      }
+    },
+    "product_comparison_table_galvo": {
+      "type": "product-comparison-table",
+      "blocks": {
+        "has_video_block_YzCUnq": {
+          "type": "has_video_block",
+          "settings": {
+            "section_id": "Compare",
+            "video_url": "",
+            "video_embed": "",
+            "video_border_radius": 16,
+            "subheading": "",
+            "heading": "F30 or M60: what changes.",
+            "description": "Same machine, two lasers. The M60 adds color and more control.",
+            "col_1_title": "What to compare",
+            "col_2_title": "F30",
+            "col_3_title": "M60",
+            "footer_text": "",
+            "row1_feature": "Laser source",
+            "row1_val1": "30W fiber",
+            "row1_val2": "60W MOPA fiber",
+            "row2_feature": "Color on metal",
+            "row2_val1": "No",
+            "row2_val2": "Yes, on certain metals",
+            "row3_feature": "Pulse frequency",
+            "row3_val1": "30–60 kHz",
+            "row3_val2": "1–3,000 kHz",
+            "row4_feature": "Pulse width",
+            "row4_val1": "80–120 ns",
+            "row4_val2": "2–500 ns",
+            "row5_feature": "Marking area",
+            "row5_val1": "6.9 × 6.9 in (175 × 175 mm)",
+            "row5_val2": "6.9 × 6.9 in (175 × 175 mm)",
+            "row6_feature": "360° tower and handheld use",
+            "row6_val1": "Yes",
+            "row6_val2": "Yes",
+            "row7_feature": "Cooling",
+            "row7_val1": "Air-cooled",
+            "row7_val2": "Air-cooled",
+            "row8_feature": "Good fit for",
+            "row8_val1": "Logos, serial numbers and tags in one tone",
+            "row8_val2": "Color work and finer control of each mark",
+            "row9_feature": "",
+            "row9_val1": "",
+            "row9_val2": "",
+            "row10_feature": "",
+            "row10_val1": "",
+            "row10_val2": "",
+            "row11_feature": "",
+            "row11_val1": "",
+            "row11_val2": "",
+            "row12_feature": "",
+            "row12_val1": "",
+            "row12_val2": "",
+            "bg_color": "#ffffff",
+            "card_bg_color": "#f5f5f7",
+            "table_bg_color": "#ffffff",
+            "subtitle_color": "#e54d26",
+            "accent_color": "#000000",
+            "highlight_bg_color": "#fff2f0",
+            "highlight_text_color": "#000000",
+            "text_color": "#000000",
+            "desc_color": "#000000",
+            "muted_text_color": "#000000",
+            "footer_text_title": "#6b6b70",
+            "border_color": "#d2d2d7",
+            "subheading_size_pc": 12,
+            "heading_size_pc": 48,
+            "desc_size_pc": 16,
+            "header_size_pc": 12,
+            "feature_size_pc": 12,
+            "body_size_pc": 12,
+            "footer_size_pc": 12,
+            "subheading_size_m": 12,
+            "heading_size_m": 28,
+            "desc_size_m": 16,
+            "header_size_m": 12,
+            "feature_size_m": 12,
+            "body_size_m": 12,
+            "footer_size_m": 12,
+            "max_width": 1280,
+            "card_border_radius": 32,
+            "card_padding_pc": 32,
+            "card_padding_m": 16,
+            "table_border_radius": 18,
+            "col_feature_width_pc": 30,
+            "col_feature_width_m": 35,
+            "mobile_min_width": 540,
+            "cell_padding_pc": 18,
+            "cell_padding_m": 12
+          }
+        }
+      },
+      "block_order": [
+        "has_video_block_YzCUnq"
+      ],
+      "name": "product-comparison-table",
+      "settings": {
+        "padding_top": 60,
+        "padding_left_pc": 40,
+        "padding_bottom": 30,
+        "padding_left_m": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product_comparison_table_galvo"
+  ]
+}

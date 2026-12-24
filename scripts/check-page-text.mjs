@@ -34,7 +34,7 @@ for (const page of dirs) {
 }
 /* Our own words on the machine pages (cards, their popups, videos, the four points, the spec list) are in the page's list, so
    later copy cannot stay English for readers of another language (gpt-review 12-21). The template's file → its list. */
-const LIST = [[/hydra-\d+-gen2/, "hydra-gen2"], [/xrf-model|demo-host/, "xrf-gen2"], [/vertigo/, "vertigo"], [/hydra-(9|16)-new/, "hydra-gen1"], [/cobra/, "cobra"]];
+const LIST = [[/hydra-\d+-gen2/, "hydra-gen2"], [/xrf-model|demo-host/, "xrf-gen2"], [/vertigo/, "vertigo"], [/hydra-(9|16)-new/, "hydra-gen1"], [/cobra-galvo/, "cobra-galvo"], [/cobra/, "cobra"]];
 const { NUM, translate } = await import("../src/shopify/pagetext.js");
 /* Run for real: a comma after a number is the sentence's, so the text is found (gpt-review 12-22: the cart's line stayed English). */
 for (const [page, text] of [["cobra", "1 of 2, ships within 30 business days"], ["hydra-gen1", "1 of 2, ships within 30 business days"], ["vertigo", "1 of 2, ships within 30 business days"], ["cobra", "Cobra 8, 10 or 14: which size should I get?"]])
@@ -42,7 +42,7 @@ for (const [page, text] of [["cobra", "1 of 2, ships within 30 business days"], 
 const patches = new URL("../theme-patches/", import.meta.url);
 let words = 0;
 // written by the pre-order app and the delivery box, not by a template: on every machine's page (12-21: English on three)
-for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra"]) {
+for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra", "cobra-galvo"]) {
   const has = JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"));
   for (const k of ["Ships within {0} business days.", "Pre-order. Ships within {0} business days."]) if (!has.includes(k)) bad.push(`${page}/keys.json: "${k}" is missing (the pre-order app writes it)`);
 }
@@ -50,7 +50,7 @@ for (const page of ["hydra-gen2", "xrf-gen2", "vertigo", "hydra-gen1", "cobra"])
 {
   const js = fs.readFileSync(new URL("../src/shopify/pdp.js", import.meta.url), "utf8");
   const own = JSON.parse(fs.readFileSync(new URL("hydra-gen2/keys.json", root), "utf8")).filter((k) => /[a-z]{3}/.test(k) && k.length > 3 && !k.startsWith("{") && js.includes(`"${k}"`));
-  for (const page of ["xrf-gen2", "vertigo", "hydra-gen1", "cobra"]) { const has = new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))); for (const k of own) if (!has.has(k)) bad.push(`${page}/keys.json: "${k}" is said by src/shopify/pdp.js and has no translation there: copy it from hydra-gen2`); }
+  for (const page of ["xrf-gen2", "vertigo", "hydra-gen1", "cobra", "cobra-galvo"]) { const has = new Set(JSON.parse(fs.readFileSync(new URL(`${page}/keys.json`, root), "utf8"))); for (const k of own) if (!has.has(k)) bad.push(`${page}/keys.json: "${k}" is said by src/shopify/pdp.js and has no translation there: copy it from hydra-gen2`); }
 }
 const SAME = /(?<![A-Za-z])(?:mm|in|lb|kg|dB|GB|Hz|DPI|dpi|MP|RF|USB|Wi-Fi|GT5c?|macOS|Windows|LightBurn|MakerBoost|AI|RDWorks|FumeGuard™|XFocus™|XRF|Hydra|Cobra|VertiGo|Gen2|Pro)(?![A-Za-z])/g;
 // a unit may stand right behind its number ("16MP"), and a word that only begins like a unit still counts

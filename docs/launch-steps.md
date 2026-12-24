@@ -58,6 +58,18 @@
 1. 后台把 XRF Gen2 商品（handle `xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`）状态从"不公开列出"改成"上架"（Active），并加进 X 系列和激光机分类；模板保持 `product.demo-host-detail`。
 2. 打开 `/products/xrf-gen2-desktop-laser-38w-70w-rf-metal-tube`：价格要和后台一致，选 38W / 70W 加购物车，购物车里是对应规格；点购买区的 "See real power" 要跳到计算器，38W 显示 33.4–34.2 W 和 47.3–56.4 W。
 
+## Cobra Galvo 商品页（开售前先定）
+
+购买页在草稿里做好了（12-24）：商品 `cobra-galvo-fiber-laser-marking-machine`，状态是"草稿"，外面看不到；模板 `product.cobra-galvo`；按钮写 Coming soon，价格填好之前不显示价格。菜单、首页和机器对比里都还没有它。
+
+开售前：
+
+- [ ] 团队给出：两个型号的价格和 SKU、运费、发货时间、整机尺寸和重量、电压和功耗、箱子里有什么（护目镜、脚踏带不带）、质保条款、能配的旋转轴型号、宣传册。
+- [ ] 换上机器图：Codex 交的 360°、短片、白底图。加进 `os26-spin.liquid`、`os26-gallery-video.liquid` 和商品图库，没加齐 `check-spin.mjs` 不让开售。
+- [ ] 质保条款写进 `scripts/pdp-plans.py` 的 `WARRANTY["galvo"]`，购物车的质保标记（`scripts/cart-drawer-snippets.mjs`）一起改。
+- [ ] 问答里的"什么时候能买"换掉；购买区加回运费和发货时间（方案里的 `delivery=`）。
+- [ ] 从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，再决定放进哪个菜单、分类、首页和对比；商品改成"上架"。
+
 ## 博客（发布后做）
 
 **已提前单独上线（2026-12-14，Trung 要求）。** 没有发布整个草稿：用 Shopify 命令行把 134 个新版文件（全部 `os26-*`，外加 `templates/blog.os26.json` 和 `templates/page.os26-topic.json`）推进正式主题，只加不删（`shopify theme push --nodelete`），正式店原有文件一个没改；然后把博客模板换成 `os26`、6 个分类页去掉 `seo.hidden`。下面第 12–14 步已在正式店核对通过，第 15 步交给 Trung。以后博客代码再改，要同时推到正式主题（同样只推改动的 `os26-*` 文件），否则正式店和草稿会不一致。

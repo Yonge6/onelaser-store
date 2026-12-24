@@ -9,6 +9,7 @@ import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 
 const fails = [];
+const NO_OVERVIEW = ["xrf", "galvo"]; // the team made no all-features picture of these two (Cobra Galvo: none yet, 12-24)
 const LOOKALIKE = [["g6Dcglv9sxE", "ZQ_VhgOepXE"]]; // two films, one cover: never on one page
 // the team's pictures that show every feature of a machine at once
 // words printed in a team picture above the cards (lower case, CO2 with a plain 2)
@@ -21,18 +22,20 @@ const FILMS = {
   xrf2: ["OneLaser-XRF-Gen2-V13-4K60", "244598b863e5457799cc41686fa93257", "31963263307c4f8e97fc1b02d4f86ee7", 38.1],
   vertigo: ["VertiGo-V8-1080p60", "7c3c95f82708476e9de85ca1c85ce6e6", "bad20ab10b884fe5a727e327eab01df0", 38.1],
 };
-const FAMILY = (name) => (/hydra-\d+-gen2/.test(name) ? "hydra2" : /hydra-(9|16)-new/.test(name) ? "hydra1" : /xrf-model/.test(name) ? "xrf" : /demo-host/.test(name) ? "xrf2" : /xt-model/.test(name) ? "xt" : /vertigo/.test(name) ? "vertigo" : /cobra/.test(name) ? "cobra" : "");
+const FAMILY = (name) => (/hydra-\d+-gen2/.test(name) ? "hydra2" : /hydra-(9|16)-new/.test(name) ? "hydra1" : /xrf-model/.test(name) ? "xrf" : /demo-host/.test(name) ? "xrf2" : /xt-model/.test(name) ? "xt" : /vertigo/.test(name) ? "vertigo" : /cobra-galvo/.test(name) ? "galvo" : /cobra/.test(name) ? "cobra" : "");
 // what must not be said about a machine, and why
 const NEVER = {
   xrf: [[/Leadshine|20% lighter|Hydra-derived/i, "the XRF Gen2 page lists it as new in Gen2"], [/\b(5|12) ?MP\b/, "the team's page gives the first XRF's camera as 5 MP and as 12 MP"], [/IVS|print and cut/i, "the print-and-cut camera is new in Gen2"]],
   vertigo: [[/30,000/, "the team's own note says the tube life is not a confirmed VertiGo figure"]],
+  // the team's workbook, 12-24: what it says not to publish, what its own test contradicts, what the machine cannot do
+  galvo: [[/0\.01|0\.05|0\.5 mm|2,000 mm\/s|4,000 mm\/s/, "the workbook's test does not bear out ±0.01 mm, and its measured values are marked not for publishing"], [/emergency stop/i, "the stop button is not an industrial emergency stop"], [/full[- ]color|any (?:material|metal)|every color/i, "color works on certain metals only"], [/\bRF\b|Hydra|CO₂ laser tube/, "it is a fiber laser"], [/10,000 mm\/s(?! positioning)(?!\. Marking)/, "10,000 mm/s is the mirrors' rated positioning speed, not a marking speed: say so"]],
   cobra: [[/\bRF\b/, "the Cobra has a glass tube"], [/300\+ materials/, "300+ counts the optional infrared module"], [/2,000 DPI|0\.07 mm/, "that is an RF machine's figure"]],
   hydra1: [[/2,000 mm\/s|\b4G\b/, "that is Hydra Gen2's speed"], [/MakerBoost/, "the first Hydra's page names LightBurn and RDWorks only"]],
 };
 const OVERVIEWS = /web\.webp"|Hydra_core_advantage|feature-overview-v1\.webp|FeatureOverviewCapabilities|features-overview-user|8AEF514F-176E-4530-BF28-CC94F6932738/;
 const read = (f) => readFileSync(f, "utf8");
 const names = readdirSync("theme-patches").filter((f) => /^product\..+\.json$/.test(f));
-if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine templates, expected 13: run scripts/pdp-templates.py`);
+if (names.length < 14) fails.push(`theme-patches holds ${names.length} machine templates, expected 14: run scripts/pdp-templates.py`);
 
 // the user (12-20): the owners' score opens the same reviews popup on a machine page as on the home page. One section, one
 // popup (openPopup), and the popup on every kind of page knows "reviews" and the Trustpilot list behind it.
@@ -220,7 +223,7 @@ for (const name of names) {
     if (cores.some((c) => !hl.block_order.some((k) => hl.blocks[k].settings === c))) say("the core tiles belong in the first section of cards (os26_highlights)");
     // the user (12-18, "上移一个模块"): the all-features picture comes right before the core tiles, the other cards right after them
     // (the first XRF's page has no such picture)
-    if ((family !== "xrf" && !OVERVIEWS.test(JSON.stringify(sections[order[at - 1]]))) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
+    if ((!NO_OVERVIEW.includes(family) && !OVERVIEWS.test(JSON.stringify(sections[order[at - 1]]))) || order[at + 1] !== "os26_more") say("the all-features picture comes right before the core tiles, and the other cards (os26_more) right after them");
   }
   // the user (12-22, "以 Hydra 为蓝本来做"): what the Hydra Gen2 page has around its cards, the XRF pages have too
   if (/^(hydra2|xrf2?)$/.test(family)) {
@@ -306,7 +309,7 @@ for (const name of names) {
         if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
       }
     }
-    if (!parts.includes("Reviews") || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
+    if ((family === "galvo" ? parts.includes("Reviews") : !parts.includes("Reviews")) || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
     if (hy2) for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     if (hy2) for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
     films.forEach((f, i) => { if (f.video_url) return; if (!{ hydra2: /^HYDRA (7|9|13|16)( GEN[12])? · /, hydra1: /^HYDRA( \d+)?( GEN1)? · /, xrf: /^(XRF GEN1|X SERIES|XT \/ XRF|DEMO HOST) · /, xrf2: /^(XRF GEN[12]|X SERIES|XT \/ XRF|DEMO HOST) · /, vertigo: /^VERTIGO · /, cobra: /^COBRA 10 · / }[family].test(f.subtitle) || !(f.video_imgs.includes(ids[i]) || f.video_imgs.endsWith("Meet_CO2_Laser_Cobra_Series.webp"))) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
@@ -344,7 +347,7 @@ for (const name of names) {
     // (the banner and the all-features picture right above carry them)
     if (lead || /two lasers/i.test(heading + line) || /^(\S+ ){0,3}\S+\. (\S+ ){0,3}\S+\. /.test(heading) || heading.length > 40 || !line || line.length > 90)
       say(`the heading over the core points is "${heading}" / "${line}": one plain heading (40 characters at most) and one line (90), no slogan and no "two lasers" (HYDRA in scripts/pdp-templates.py)`);
-    if (family !== "xrf" && !order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
+    if (!NO_OVERVIEW.includes(family) && !order.some((k) => OVERVIEWS.test(JSON.stringify(sections[k])))) say("the all-features picture is gone");
   }
   const shown = JSON.stringify(order.filter((k) => !sections[k].disabled).map((k) => sections[k]));
   for (const [pic, said] of Object.entries(BANNER_WORDS)) {

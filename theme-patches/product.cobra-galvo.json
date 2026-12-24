@@ -1,0 +1,1030 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_gFQ4hz": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "separator_pxHxiB": {
+          "type": "Separator",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "installment_prompt_zd4z8z": {
+          "type": "Installment-prompt",
+          "settings": {
+            "text_1": "",
+            "text_2": "",
+            "btns_link_2": "",
+            "text3": "",
+            "btns_link_3": ""
+          }
+        },
+        "text_r98bj7": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "body"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "selleasy_lb_upsell_addon_block_XTrG7L": {
+          "type": "shopify://apps/selleasy/blocks/lb-upsell-addon-block/790c1a03-a71f-4bc1-9869-00dad526d3c2",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true,
+            "show_custom_btns": false,
+            "cus_bts_background": "",
+            "cus_bts_color": "",
+            "padding_top": 10,
+            "padding_left": 15,
+            "border_radius": 15,
+            "cus_text": "",
+            "cus_link": "",
+            "activities": "",
+            "show_international_inquiry": true,
+            "international_link": ""
+          }
+        },
+        "custom_liquid_bJXF4D": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div class=\"pro_footer__payment\">\n          <p>Safe & secure checkout</p>\n            <ul class=\"list list-payment\" role=\"list\">\n              {%- for type in shop.enabled_payment_types -%}\n                <li class=\"list-payment__item\">\n                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}\n                </li>\n              {%- endfor -%}\n            </ul>\n          </div>"
+          }
+        },
+        "os26_points": {
+          "type": "feature-description",
+          "settings": {
+            "feature_desc": "<ul><li><strong>30W fiber or 60W MOPA:</strong> marks metal and ceramic.</li><li><strong>Color on metal:</strong> with the 60W M60.</li><li><strong>360° tower:</strong> plus handheld marking and one-tap focus.</li><li><strong>Marking area:</strong> 6.9 × 6.9 in. Air-cooled, no chiller.</li></ul>",
+            "desk_size": 12,
+            "phone_size": 12,
+            "text_color": "#000000",
+            "text_bold_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "os26_points",
+        "judge_me_reviews_preview_badge_gFQ4hz",
+        "separator_pxHxiB",
+        "price",
+        "installment_prompt_zd4z8z",
+        "text_r98bj7",
+        "variant_picker",
+        "quantity_selector",
+        "selleasy_lb_upsell_addon_block_XTrG7L",
+        "buy_buttons",
+        "custom_liquid_bJXF4D"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "none",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": true,
+        "columns_desktop": "2",
+        "columns_mobile": "2",
+        "cus_text_1": "",
+        "cus_link_1": "",
+        "cus_link_background": "",
+        "cus_text_color": "",
+        "cus_text_2": "",
+        "cus_link_2": "",
+        "cus_link2_background": "",
+        "cus_text2_color": "",
+        "show_lins_icont": true,
+        "icon1": "shopify://shop_images/01-book-free-call-phone.png",
+        "tcvx1": "<p><a href=\"/pages/sales-consultation\" target=\"_blank\" title=\"Book A Free Call\"><strong>Book A Free Call</strong></a></p>",
+        "icon2": "shopify://shop_images/02-download-brochure.png",
+        "tcvx2": "<p><a href=\"#Specs\" title=\"See All Specs\"><strong>See All Specs</strong></a></p>",
+        "icon3": "shopify://shop_images/03-lifetime-support-headset.png",
+        "tcvx3": "<p><a href=\"/pages/contact-us\" target=\"_blank\" title=\"100% U.S.-based Engineers with Lifetime Support\"><strong>100% U.S.-based Engineers with Lifetime Support</strong></a></p>",
+        "icon4": "shopify://shop_images/04-warranty-shield-check.png",
+        "tcvx4": "<p><a href=\"/pages/warranty-policy\" title=\"The terms for this machine will be listed before it goes on sale.\"><strong>Limited Warranty</strong></a></p>",
+        "tcvx5": "",
+        "tcvx6": "",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "show_tag": false,
+        "customer_text_show_tags": "Early Bird Price",
+        "show_extra_tag": false,
+        "show_financing": true,
+        "show_origin_size": false,
+        "product_name_tag": "",
+        "event_main_title": "Save Over $4,000 on Laser Machines & Accessories",
+        "event_sub_title": "We're over hot, achy, restless sleep. You can be too — save up to 20% on a GelFlex Grid mattress and base.",
+        "event_text": "",
+        "shop_url": "",
+        "terms_text": "",
+        "change_add_btn_name": "",
+        "just_show_shoppay": false,
+        "more_loan_text": "More Financing Options",
+        "more_loan_btn_text": "Click here",
+        "more_loan_btn_url": "",
+        "switch_section": false,
+        "switch_section_id": ""
+      }
+    },
+    "sticky_tab_nav_os26": {
+      "type": "sticky-tab-nav",
+      "blocks": {
+        "tab_Highlights": {
+          "type": "tab",
+          "settings": {
+            "title": "Highlights",
+            "target_id": "Highlights"
+          }
+        },
+        "tab_Morefeatures": {
+          "type": "tab",
+          "settings": {
+            "title": "Features",
+            "target_id": "More-features"
+          }
+        },
+        "tab_Specs": {
+          "type": "tab",
+          "settings": {
+            "title": "Specs",
+            "target_id": "Specs"
+          }
+        },
+        "tab_FAQS": {
+          "type": "tab",
+          "settings": {
+            "title": "Support",
+            "target_id": "FAQS"
+          }
+        }
+      },
+      "block_order": [
+        "tab_Highlights",
+        "tab_Morefeatures",
+        "tab_Specs",
+        "tab_FAQS"
+      ],
+      "name": "Sticky Tab Nav",
+      "settings": {
+        "trigger_target_id": "Highlights",
+        "header_offset": 72,
+        "header_offset_phone": 60,
+        "bg_color": "#f3f3f3",
+        "text_color": "#7d7d7d",
+        "active_color": "#ff3b00"
+      }
+    },
+    "os26_highlights": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Color on metal",
+            "title": "Mark steel in color, no ink.",
+            "text": "The M60 brings out gold, blue, violet and more on bare metal.",
+            "lead": "The color comes from the metal itself, so there is no ink or coating to buy.",
+            "facts": "60W MOPA laser (M60)|No ink, no coating|On certain metals",
+            "image_asset": "os26-galvo-color.webp",
+            "sections": "",
+            "items": "os26-galvo-color.webp | How the color gets there | The M60 lets you set how long and how often the laser pulses. The right mix turns the surface of the steel gold, blue or violet.\nicon:tested | Try it on your metal first | Color works on certain metals, such as stainless steel, and shifts with the alloy and the settings. Run a sample before a customer order."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "360° tower",
+            "title": "Mark the top, sides and all around.",
+            "text": "Turn the laser to the work instead of turning the work over.",
+            "lead": "The tower turns 360° and marks upright faces too, so odd shapes need fewer setups.",
+            "facts": "360° rotation|Marks upright faces|Fewer setups per piece",
+            "image_asset": "os26-galvo-sides.webp",
+            "sections": "",
+            "items": "os26-galvo-sides.webp | More than one side, one setup | Mark the top, then swing the tower to the side. The piece stays where it is."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "Handheld marking",
+            "title": "Too big to move? Bring the laser.",
+            "text": "Use it by hand on pieces that won't fit under the tower.",
+            "lead": "Vises, tool chests and machine frames get marked right where they stand.",
+            "facts": "Handheld or on the tower|For large, heavy pieces|Goes where the piece is",
+            "image_asset": "os26-galvo-heavy.webp",
+            "sections": "",
+            "items": "os26-galvo-heavy.webp | Mark it where it stands | Put a logo or a serial number on equipment you can't lift onto a bench.\nicon:target | Set up the area first | By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "One-tap focus",
+            "title": "Change pieces without a ruler.",
+            "text": "Press one button and the laser finds its focus height.",
+            "lead": "Go from a thin tag to a tall flask and keep the mark sharp.",
+            "facts": "One button|No measuring by hand|Quick piece-to-piece changes",
+            "image_asset": "os26-galvo-heights.webp",
+            "sections": "",
+            "items": "os26-galvo-heights.webp | Thin tag, tall flask, same sharp mark | Tap the button after each change of height and the focus is set.\nicon:chip | The button is on the machine | Focus is set there, not from the software."
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "size": "core",
+            "claim": "F30 or M60",
+            "title": "Pick the laser your work needs.",
+            "text": "F30 for clean marks in one tone. M60 when you want color.",
+            "lead": "Same tower, same field, same controls. The laser is what changes.",
+            "facts": "F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in field",
+            "image_asset": "os26-galvo-pair.webp",
+            "sections": "product_comparison_table_galvo",
+            "items": "os26-galvo-pair.webp | One drawing, two lasers | The F30 marks in shades of gray. The M60 can do that and add color on the right metal."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5"
+      ],
+      "settings": {
+        "heading": "Why shops pick Cobra Galvo.",
+        "text": "Five things that matter when you mark metal for a living.",
+        "popup_only": ""
+      }
+    },
+    "os26_more": {
+      "type": "os26-pdp-highlights",
+      "blocks": {
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "title": "Steel, brass, aluminum and more",
+            "group": "Materials and projects",
+            "text": "Made for metal, and it marks ceramic too.",
+            "lead": "One machine for the metals your customers bring in.",
+            "facts": "Bare and coated metal|Ceramic|Test your material first",
+            "image_asset": "os26-galvo-materials.webp",
+            "sections": "",
+            "items": "os26-galvo-materials.webp | Each metal takes its own tone | The same mark looks light on one metal and dark on another. Test a scrap of your material first.\nicon:layers | Mostly wood, leather or acrylic? | Look at our CO₂ machines instead. A fiber laser is made for metal."
+          }
+        },
+        "card_7": {
+          "type": "card",
+          "settings": {
+            "title": "Small goods, ready to sell",
+            "group": "Materials and projects",
+            "text": "Pet tags, openers, metal cards, key fobs and nameplates.",
+            "lead": "Low-cost blanks and quick marks make good add-ons for a shop or a market table.",
+            "facts": "Pet tags and key fobs|Metal cards and nameplates|Logos and serial numbers",
+            "image_asset": "os26-galvo-sell.webp",
+            "sections": "",
+            "items": "os26-galvo-sell.webp | One blank, many orders | Change the name or the number in the software and mark the next one."
+          }
+        },
+        "card_8": {
+          "type": "card",
+          "settings": {
+            "title": "Cups, rings and tubes",
+            "group": "Materials and projects",
+            "text": "Add a rotary and mark all the way around.",
+            "lead": "The port for a rotary is on the machine. The rotary itself is optional.",
+            "facts": "Rotary port included|Rotary sold separately|For round pieces",
+            "image_asset": "os26-galvo-round.webp",
+            "sections": "",
+            "items": "os26-galvo-round.webp | A mark that goes all the way round | The rotary turns the piece while the laser marks. Ask us which model fits before you order one."
+          }
+        },
+        "card_9": {
+          "type": "card",
+          "settings": {
+            "title": "Design in LightBurn",
+            "group": "Ease of use",
+            "text": "Or in BSL, on Windows or macOS.",
+            "lead": "Bring your logo or draw it on screen, then send it to the laser.",
+            "facts": "LightBurn|BSL|Windows and macOS",
+            "image_asset": "os26-galvo-software.webp",
+            "sections": "",
+            "items": "os26-galvo-software.webp | From screen to steel | Place the artwork, choose your settings and mark. It works with LightBurn and BSL."
+          }
+        },
+        "card_10": {
+          "type": "card",
+          "settings": {
+            "title": "See it, then press the pedal",
+            "group": "Ease of use",
+            "text": "A red light shows where the mark goes. Your foot starts it.",
+            "lead": "Fewer spoiled blanks, and both hands free for the next piece.",
+            "facts": "Red pointer light|Foot pedal start|Hands free",
+            "image_asset": "os26-galvo-aim.webp",
+            "sections": "",
+            "items": "os26-galvo-aim.webp | Check the spot before you mark | The red light traces the place on the piece. Move it until it sits right.\nicon:power | Start with your foot | Load, press the pedal, unload. Handy when the same part comes up again and again."
+          }
+        },
+        "card_11": {
+          "type": "card",
+          "settings": {
+            "title": "Quick from mark to mark",
+            "group": "Ease of use",
+            "text": "Mirrors steer the beam, so there's no heavy head to move.",
+            "lead": "That is why a tray of tags goes fast.",
+            "facts": "Mirror-steered beam|Up to 10,000 mm/s positioning|Good for batches",
+            "image_asset": "os26-galvo-batch.webp",
+            "sections": "",
+            "items": "os26-galvo-batch.webp | Made for trays of small parts | The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth."
+          }
+        },
+        "card_12": {
+          "type": "card",
+          "settings": {
+            "title": "Know the safety basics",
+            "group": "Safety and reliability",
+            "text": "A Class 4 laser: goggles on, area clear, every time.",
+            "lead": "A fiber laser is strong and its beam can't be seen. Plan your space before the first job.",
+            "facts": "Class 4 laser|Stop button on the machine|Optional protective cover",
+            "image_asset": "os26-galvo-safety.webp",
+            "sections": "",
+            "items": "os26-galvo-safety.webp | Goggles made for this laser | Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it.\nicon:box | Add the cover for bench work | The optional cover helps keep hands and stray light away from the beam.\nicon:air | Clear the fumes | Marking metal makes fine dust and fumes. Use an exhaust fan (optional) or a filter."
+          }
+        },
+        "card_13": {
+          "type": "card",
+          "settings": {
+            "title": "Slim body, 6.9 in field",
+            "group": "Size and setup",
+            "text": "An all-in-one body that leaves room on the bench. No water chiller.",
+            "lead": "Laser, controls and tower are one unit, cooled by air.",
+            "facts": "6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller",
+            "image_asset": "os26-galvo-field.webp",
+            "sections": "",
+            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) in one go. Move the piece or the laser for the next area.\nicon:no-water | No water to look after | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nicon:plug | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
+          }
+        }
+      },
+      "block_order": [
+        "card_6",
+        "card_7",
+        "card_8",
+        "card_9",
+        "card_10",
+        "card_11",
+        "card_12",
+        "card_13"
+      ],
+      "settings": {
+        "heading": "More Cobra Galvo features.",
+        "text": "",
+        "popup_only": "",
+        "anchor": "More-features"
+      }
+    },
+    "product_specs_accordion_os26": {
+      "type": "Product-specs-accordion",
+      "blocks": {
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "group_title": "Laser"
+          }
+        },
+        "row_1_1": {
+          "type": "row",
+          "settings": {
+            "label": "Laser source, F30",
+            "value": "30W fiber",
+            "value_note": ""
+          }
+        },
+        "row_1_2": {
+          "type": "row",
+          "settings": {
+            "label": "Laser source, M60",
+            "value": "60W MOPA fiber",
+            "value_note": ""
+          }
+        },
+        "row_1_3": {
+          "type": "row",
+          "settings": {
+            "label": "Pulse frequency",
+            "value": "F30: 30–60 kHz · M60: 1–3,000 kHz",
+            "value_note": ""
+          }
+        },
+        "row_1_4": {
+          "type": "row",
+          "settings": {
+            "label": "Pulse width",
+            "value": "F30: 80–120 ns · M60: 2–500 ns",
+            "value_note": ""
+          }
+        },
+        "row_1_5": {
+          "type": "row",
+          "settings": {
+            "label": "Power range",
+            "value": "1–100%",
+            "value_note": ""
+          }
+        },
+        "row_1_6": {
+          "type": "row",
+          "settings": {
+            "label": "Wavelength",
+            "value": "1064 nm",
+            "value_note": ""
+          }
+        },
+        "row_1_7": {
+          "type": "row",
+          "settings": {
+            "label": "Color marking",
+            "value": "M60, on certain metals",
+            "value_note": ""
+          }
+        },
+        "row_1_8": {
+          "type": "row",
+          "settings": {
+            "label": "Cooling",
+            "value": "Air-cooled, no water chiller",
+            "value_note": ""
+          }
+        },
+        "row_1_9": {
+          "type": "row",
+          "settings": {
+            "label": "Laser safety",
+            "value": "Class 4",
+            "value_note": "Laser goggles required"
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "group_title": "Marking"
+          }
+        },
+        "row_2_1": {
+          "type": "row",
+          "settings": {
+            "label": "Marking area",
+            "value": "6.9 × 6.9 in (175 × 175 mm)",
+            "value_note": ""
+          }
+        },
+        "row_2_2": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning speed",
+            "value": "Up to 10,000 mm/s",
+            "value_note": "The galvo maker's rating. Marking speed depends on the material and the depth."
+          }
+        },
+        "row_2_3": {
+          "type": "row",
+          "settings": {
+            "label": "Galvo aperture",
+            "value": "10 mm",
+            "value_note": ""
+          }
+        },
+        "row_2_4": {
+          "type": "row",
+          "settings": {
+            "label": "Tower",
+            "value": "360° rotation, marks upright faces",
+            "value_note": ""
+          }
+        },
+        "row_2_5": {
+          "type": "row",
+          "settings": {
+            "label": "Handheld marking",
+            "value": "Yes",
+            "value_note": ""
+          }
+        },
+        "row_2_6": {
+          "type": "row",
+          "settings": {
+            "label": "Engraving inside glass or crystal",
+            "value": "Not supported",
+            "value_note": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "group_title": "Controls and software"
+          }
+        },
+        "row_3_1": {
+          "type": "row",
+          "settings": {
+            "label": "Focus",
+            "value": "One-tap autofocus, button on the machine",
+            "value_note": ""
+          }
+        },
+        "row_3_2": {
+          "type": "row",
+          "settings": {
+            "label": "Start",
+            "value": "Foot pedal",
+            "value_note": ""
+          }
+        },
+        "row_3_3": {
+          "type": "row",
+          "settings": {
+            "label": "Positioning",
+            "value": "Red pointer light",
+            "value_note": ""
+          }
+        },
+        "row_3_4": {
+          "type": "row",
+          "settings": {
+            "label": "Stop",
+            "value": "Stop button on the machine",
+            "value_note": ""
+          }
+        },
+        "row_3_5": {
+          "type": "row",
+          "settings": {
+            "label": "Software",
+            "value": "LightBurn, BSL",
+            "value_note": ""
+          }
+        },
+        "row_3_6": {
+          "type": "row",
+          "settings": {
+            "label": "Computer",
+            "value": "Windows, macOS",
+            "value_note": ""
+          }
+        },
+        "row_3_7": {
+          "type": "row",
+          "settings": {
+            "label": "After a power cut",
+            "value": "Start the job again",
+            "value_note": ""
+          }
+        },
+        "group_4": {
+          "type": "group",
+          "settings": {
+            "group_title": "Ports and options"
+          }
+        },
+        "row_4_1": {
+          "type": "row",
+          "settings": {
+            "label": "Ports",
+            "value": "Power, computer, foot pedal, rotary, USB key",
+            "value_note": ""
+          }
+        },
+        "row_4_2": {
+          "type": "row",
+          "settings": {
+            "label": "Room temperature",
+            "value": "50–104 °F (10–40 °C)",
+            "value_note": ""
+          }
+        },
+        "row_4_3": {
+          "type": "row",
+          "settings": {
+            "label": "Optional",
+            "value": "Rotary, protective cover, exhaust fan",
+            "value_note": ""
+          }
+        }
+      },
+      "block_order": [
+        "group_1",
+        "row_1_1",
+        "row_1_2",
+        "row_1_3",
+        "row_1_4",
+        "row_1_5",
+        "row_1_6",
+        "row_1_7",
+        "row_1_8",
+        "row_1_9",
+        "group_2",
+        "row_2_1",
+        "row_2_2",
+        "row_2_3",
+        "row_2_4",
+        "row_2_5",
+        "row_2_6",
+        "group_3",
+        "row_3_1",
+        "row_3_2",
+        "row_3_3",
+        "row_3_4",
+        "row_3_5",
+        "row_3_6",
+        "row_3_7",
+        "group_4",
+        "row_4_1",
+        "row_4_2",
+        "row_4_3"
+      ],
+      "name": "Product-specs-accordion",
+      "settings": {
+        "section_id": "Specs",
+        "open_first": true,
+        "subheading": "",
+        "heading": "Specifications.",
+        "description": "The numbers for this machine. Check your outlet, ventilation and doorway with us before delivery.",
+        "btn_text": "Book A Free Call",
+        "btn_link": "",
+        "btn_file": "/pages/sales-consultation",
+        "open_new_tab": true,
+        "bg_color": "#ffffff",
+        "accent_color": "#e7310e",
+        "text_color": "#000000",
+        "muted_text_color": "#666666",
+        "border_color": "#d2d2d7",
+        "light_border_color": "#eeeeea",
+        "btn_bg_color": "#e7310e",
+        "btn_text_color": "#ffffff",
+        "subheading_size_pc": 12,
+        "heading_size_pc": 48,
+        "desc_size_pc": 16,
+        "btn_size_pc": 14,
+        "group_title_size_pc": 18,
+        "item_text_size_pc": 12,
+        "subheading_size_m": 12,
+        "heading_size_m": 32,
+        "desc_size_m": 14,
+        "btn_size_m": 13,
+        "group_title_size_m": 18,
+        "item_text_size_m": 12,
+        "max_width": 1280,
+        "btn_border_radius": 24,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 40,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 20
+      }
+    },
+    "one_combination_blocks_os26": {
+      "type": "one-combination-blocks",
+      "blocks": {
+        "feature_card_4mfF9r": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "correct",
+            "number_text": "01",
+            "title": "30-Day Returns.",
+            "description": "30 days from delivery. Non-defect: 25% restocking fee, no shipping refund. Leased or financed: no refunds.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_3iXNeG": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 50,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "safety",
+            "number_text": "02",
+            "title": "Limited Warranty.",
+            "description": "The terms for this machine will be listed here before it goes on sale.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        },
+        "feature_card_DzHgif": {
+          "type": "feature_card",
+          "settings": {
+            "width_pc": 100,
+            "layout_direction": "vertical",
+            "card_padding_pc": 28,
+            "card_padding_m": 24,
+            "icon": "star",
+            "number_text": "03",
+            "title": "One Support. Real engineers. Real experience.",
+            "description": "Talk to U.S.-based engineers who have built, tuned and repaired these machines.",
+            "card_bg_color": "#ffffff",
+            "card_border_color": "rgba(0,0,0,0)",
+            "icon_color": "#e54d26",
+            "number_color": "#777777",
+            "title_color": "#000000",
+            "desc_color": "#666666"
+          }
+        }
+      },
+      "block_order": [
+        "feature_card_4mfF9r",
+        "feature_card_3iXNeG",
+        "feature_card_DzHgif"
+      ],
+      "name": "One Combination Blocks",
+      "settings": {
+        "section_id": "FAQS",
+        "heading": "",
+        "subheading": "",
+        "header_align": "left",
+        "bg_color": "#f4f4f4",
+        "main_title_color": "#000000",
+        "main_sub_color": "#666666",
+        "gap_pc": 20,
+        "gap_m": 16,
+        "card_border_radius": 20,
+        "max_width": 1280,
+        "padding_top_pc": 60,
+        "padding_bottom_pc": 60,
+        "padding_left_pc": 20,
+        "padding_top_m": 30,
+        "padding_bottom_m": 30,
+        "padding_left_m": 12
+      }
+    },
+    "product_feature_faq_os26": {
+      "type": "product-feature-faq",
+      "settings": {
+        "container_width": 1200,
+        "subtitle": "",
+        "title": "Good answers before you commit.",
+        "title_size_pc": 48,
+        "title_size_mobile": 32,
+        "subtitle_color": "#e7310e",
+        "title_color": "#000000",
+        "block_title_color": "#000000",
+        "content_color": "#000000",
+        "app_spacing_top": 30,
+        "app_spacing_bottom": 30,
+        "app_spacing_top_ph": 30,
+        "app_spacing_bottom_ph": 30
+      },
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "F30 or M60: which one do I need?",
+            "answer": "<p><strong>F30</strong>: a 30W fiber laser for logos, serial numbers and drawings in one tone.</p><p><strong>M60</strong>: a 60W MOPA laser. It does the same work, gives you finer control of each mark and adds color on certain metals.</p>"
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What materials can it mark?",
+            "answer": "<p>Metal first of all: steel, brass, aluminum and more. It also marks ceramic. Results change with the alloy and the finish, so test a scrap first.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can it mark wood, leather or clear acrylic?",
+            "answer": "<p>That is work for a CO₂ laser. See <a href=\"https://www.1laser.com/collections/laser-engraving-cutting-marking-machines\">all OneLaser machines</a>.</p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which metals take color?",
+            "answer": "<p>Color marking needs the M60 and a suitable metal, such as stainless steel. The colors depend on the alloy and the settings, so run a sample before you promise one to a customer.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How large can one mark be?",
+            "answer": "<p>Up to 6.9 × 6.9 in (175 × 175 mm). For a larger piece, move it or the laser and mark the next area.</p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I mark tumblers and rings?",
+            "answer": "<p>Yes, with a rotary. The port is on the machine and the rotary is sold separately. Ask us which model fits.</p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What software does it use?",
+            "answer": "<p>LightBurn or BSL, on Windows or macOS.</p>"
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does it need a water chiller?",
+            "answer": "<p>No. Both lasers are cooled by air.</p>"
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What do I need to work safely?",
+            "answer": "<p>It is a Class 4 laser. Everyone in the room needs goggles rated for a 1064 nm fiber laser, and the fumes have to be taken away. A protective cover and an exhaust fan are optional.</p>"
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "question": "When can I order one?",
+            "answer": "<p>It isn't on sale yet. <a href=\"https://www.1laser.com/pages/sales-consultation\">Book a free call</a> and we'll tell you what we know and look at your samples.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8",
+        "faq_item_9",
+        "faq_item_10"
+      ]
+    },
+    "product_comparison_table_galvo": {
+      "type": "product-comparison-table",
+      "blocks": {
+        "has_video_block_YzCUnq": {
+          "type": "has_video_block",
+          "settings": {
+            "section_id": "Compare",
+            "video_url": "",
+            "video_embed": "",
+            "video_border_radius": 16,
+            "subheading": "",
+            "heading": "F30 or M60: what changes.",
+            "description": "Same machine, two lasers. The M60 adds color and more control.",
+            "col_1_title": "What to compare",
+            "col_2_title": "F30",
+            "col_3_title": "M60",
+            "footer_text": "",
+            "row1_feature": "Laser source",
+            "row1_val1": "30W fiber",
+            "row1_val2": "60W MOPA fiber",
+            "row2_feature": "Color on metal",
+            "row2_val1": "No",
+            "row2_val2": "Yes, on certain metals",
+            "row3_feature": "Pulse frequency",
+            "row3_val1": "30–60 kHz",
+            "row3_val2": "1–3,000 kHz",
+            "row4_feature": "Pulse width",
+            "row4_val1": "80–120 ns",
+            "row4_val2": "2–500 ns",
+            "row5_feature": "Marking area",
+            "row5_val1": "6.9 × 6.9 in (175 × 175 mm)",
+            "row5_val2": "6.9 × 6.9 in (175 × 175 mm)",
+            "row6_feature": "360° tower and handheld use",
+            "row6_val1": "Yes",
+            "row6_val2": "Yes",
+            "row7_feature": "Cooling",
+            "row7_val1": "Air-cooled",
+            "row7_val2": "Air-cooled",
+            "row8_feature": "Good fit for",
+            "row8_val1": "Logos, serial numbers and tags in one tone",
+            "row8_val2": "Color work and finer control of each mark",
+            "row9_feature": "",
+            "row9_val1": "",
+            "row9_val2": "",
+            "row10_feature": "",
+            "row10_val1": "",
+            "row10_val2": "",
+            "row11_feature": "",
+            "row11_val1": "",
+            "row11_val2": "",
+            "row12_feature": "",
+            "row12_val1": "",
+            "row12_val2": "",
+            "bg_color": "#ffffff",
+            "card_bg_color": "#f5f5f7",
+            "table_bg_color": "#ffffff",
+            "subtitle_color": "#e54d26",
+            "accent_color": "#000000",
+            "highlight_bg_color": "#fff2f0",
+            "highlight_text_color": "#000000",
+            "text_color": "#000000",
+            "desc_color": "#000000",
+            "muted_text_color": "#000000",
+            "footer_text_title": "#6b6b70",
+            "border_color": "#d2d2d7",
+            "subheading_size_pc": 12,
+            "heading_size_pc": 48,
+            "desc_size_pc": 16,
+            "header_size_pc": 12,
+            "feature_size_pc": 12,
+            "body_size_pc": 12,
+            "footer_size_pc": 12,
+            "subheading_size_m": 12,
+            "heading_size_m": 28,
+            "desc_size_m": 16,
+            "header_size_m": 12,
+            "feature_size_m": 12,
+            "body_size_m": 12,
+            "footer_size_m": 12,
+            "max_width": 1280,
+            "card_border_radius": 32,
+            "card_padding_pc": 32,
+            "card_padding_m": 16,
+            "table_border_radius": 18,
+            "col_feature_width_pc": 30,
+            "col_feature_width_m": 35,
+            "mobile_min_width": 540,
+            "cell_padding_pc": 18,
+            "cell_padding_m": 12
+          }
+        }
+      },
+      "block_order": [
+        "has_video_block_YzCUnq"
+      ],
+      "name": "product-comparison-table",
+      "settings": {
+        "padding_top": 60,
+        "padding_left_pc": 40,
+        "padding_bottom": 30,
+        "padding_left_m": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "sticky_tab_nav_os26",
+    "os26_highlights",
+    "os26_more",
+    "product_specs_accordion_os26",
+    "one_combination_blocks_os26",
+    "product_feature_faq_os26",
+    "product_comparison_table_galvo"
+  ]
+}

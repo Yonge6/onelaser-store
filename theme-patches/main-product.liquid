@@ -490,6 +490,8 @@
                 {% render 'product-mobile-actions' %}
               {%- endif -%}
               {%- assign os26_sells = '@app,buy_buttons,product_configuration,sticky-add-cart,delivery_estimate,shipping_cost,quantity_selector,quantity_selector_err_qty,Installment-prompt,financing_price,inventory,countdown,checkout_list,group_buying,complementary' | split: ',' -%}
+              {%- comment -%} no price typed in yet: "$0.00" would read as one {%- endcomment -%}
+              {%- if block.type == 'price' and product.price == 0 -%}{%- continue -%}{%- endif -%}
               {%- if os26_sells contains block.type or block.settings.custom_liquid contains 'pro_footer__payment' or block.settings.custom_liquid contains 'affirm' or block.settings.custom_liquid contains 'Financing For As Low As' -%}{%- continue -%}{%- endif -%}
             {%- endif -%}
             {%- case block.type -%}

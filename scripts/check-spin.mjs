@@ -51,6 +51,11 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
   const sold = [...readFileSync("src/shopify/pagetext.js", "utf8").matchAll(/"([\w-]+)": "(?:xrf-gen2|hydra-gen[12]|cobra|vertigo)"/g)].map((m) => m[1]);
   if (sold.length < 11) bad.push("check-spin: could not read the machine pages from src/shopify/pagetext.js");
   for (const h of new Set([...sold, ...[...liquid.matchAll(/when '([\w-]+)'/g)].map((m) => m[1])])) if (!OWN.includes(h) && !has.has(h)) bad.push(`${h} is a machine page without a video: add its clip to os26-gallery-video.liquid`);
+  // a new machine waits for its pictures only as long as it cannot be ordered (Cobra Galvo, 12-24: its 3D model is on another computer)
+  {
+    const { COMING_SOON } = await import("../src/data/site.js"), h = "cobra-galvo-fiber-laser-marking-machine";
+    if (!COMING_SOON.includes(h) && (!has.has(h) || !liquid.includes(`when '${h}'`))) bad.push(`${h} is for sale without its 360° or its video: add both (os26-spin.liquid, os26-gallery-video.liquid) before it leaves COMING_SOON`);
+  }
   const said = (h) => (liquid.split(`when '${h}'`)[1] || "").split(/\n +(?:when|endcase)/)[0]; // what os26-spin.liquid says of a machine
   const NO_MODEL = ["onelaser-hydra-9-laser-engraving-machine", "onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"]; // the first-generation Hydras go without 360° (the user, 12-22: "1代的Hydra不用做了")
   for (const h of sold) if (!NO_MODEL.includes(h) && !/assign spin_first = /.test(said(h))) bad.push(`${h} is a machine page without 360°: render its model (3d-models/README.md) and add it to os26-spin.liquid`);

@@ -243,6 +243,8 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
   const list = useMemo(() => comparable(handle), [handle]);
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
+  // a machine that is in no line of the comparison (Cobra Galvo, a fiber laser among CO₂ ones): the call alone
+  if (talk && !COMPARE_LINES.some(([, l]) => l.includes(handle))) return <section className="cm-entry"><TalkBand /></section>;
   if (!here || list.length < 2) return null;
   const start = startSet(list, handle);
   const show = bandSet(list, handle);

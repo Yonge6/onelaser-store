@@ -254,6 +254,7 @@ for _name, _n in (("product.cobra8.json", 8), ("product.cobra-2.json", 10), ("pr
     _plan = PAGES[_name]
     _plan["faq"] = FAQS.cobra(_n)
     _plan["flow"].insert(_plan["flow"].index(_plan["trust"][0]) + 1, FAQS.KEY)
+PAGES["product.cobra-galvo.json"]["faq"] = FAQS.GALVO
 
 PLAIN = lambda v: re.sub(r"[^A-Za-z0-9_]", "", v)
 NAV = [("Highlights", "Highlights"), ("Materials", "Materials"), ("Specs", "Specs"), ("Reviews", "Reviews"), ("Support", "FAQS")]

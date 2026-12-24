@@ -617,6 +617,101 @@ def cobra(n):
     )
 
 
+# ---------- Cobra Galvo (F30, M60) ----------
+# From the team's workbook "Cobra+Galvo+产品资料.xlsx" (the user, 12-24). Not for sale yet, so no price, freight or ship date.
+# Left out on purpose: ±0.01 mm (their own test over the whole field: 0.5 mm), the measured values marked "do not publish", 10,000 mm/s
+# as a marking speed (it is the galvo maker's positioning speed), "emergency stop" (the sheet: not an industrial one).
+# The pictures show finished work only; the machine's own come from its 3D model.
+GV = "os26-galvo-"
+WARRANTY["galvo"] = ("Limited Warranty", "The terms for this machine will be listed here before it goes on sale.", "The terms for this machine will be listed before it goes on sale.")
+GALVO = dict(
+    family="galvo", grid=True, heading="Why shops pick Cobra Galvo.", text="Five things that matter when you mark metal for a living.", more_heading="More Cobra Galvo features.",
+    cards=[
+        dict(size="top", claim="Color on metal", title="Mark steel in color, no ink.", text="The M60 brings out gold, blue, violet and more on bare metal.",
+             lead="The color comes from the metal itself, so there is no ink or coating to buy.",
+             facts="60W MOPA laser (M60)|No ink, no coating|On certain metals", image_asset=GV + "color.webp", sections="", items=[
+                 (GV + "color.webp", "How the color gets there", "The M60 lets you set how long and how often the laser pulses. The right mix turns the surface of the steel gold, blue or violet."),
+                 ("icon:tested", "Try it on your metal first", "Color works on certain metals, such as stainless steel, and shifts with the alloy and the settings. Run a sample before a customer order.")]),
+        dict(size="top", claim="360° tower", title="Mark the top, sides and all around.", text="Turn the laser to the work instead of turning the work over.",
+             lead="The tower turns 360° and marks upright faces too, so odd shapes need fewer setups.",
+             facts="360° rotation|Marks upright faces|Fewer setups per piece", image_asset=GV + "sides.webp", sections="", items=[
+                 (GV + "sides.webp", "More than one side, one setup", "Mark the top, then swing the tower to the side. The piece stays where it is.")]),
+        dict(size="top", claim="Handheld marking", title="Too big to move? Bring the laser.", text="Use it by hand on pieces that won't fit under the tower.",
+             lead="Vises, tool chests and machine frames get marked right where they stand.",
+             facts="Handheld or on the tower|For large, heavy pieces|Goes where the piece is", image_asset=GV + "heavy.webp", sections="", items=[
+                 (GV + "heavy.webp", "Mark it where it stands", "Put a logo or a serial number on equipment you can't lift onto a bench."),
+                 ("icon:target", "Set up the area first", "By hand, the beam is open. Keep people back, and have everyone nearby wear laser goggles.")]),
+        dict(size="top", claim="One-tap focus", title="Change pieces without a ruler.", text="Press one button and the laser finds its focus height.",
+             lead="Go from a thin tag to a tall flask and keep the mark sharp.",
+             facts="One button|No measuring by hand|Quick piece-to-piece changes", image_asset=GV + "heights.webp", sections="", items=[
+                 (GV + "heights.webp", "Thin tag, tall flask, same sharp mark", "Tap the button after each change of height and the focus is set."),
+                 ("icon:chip", "The button is on the machine", "Focus is set there, not from the software.")]),
+        dict(size="top", claim="F30 or M60", title="Pick the laser your work needs.", text="F30 for clean marks in one tone. M60 when you want color.",
+             lead="Same tower, same field, same controls. The laser is what changes.",
+             facts="F30: 30W fiber|M60: 60W MOPA|Same 6.9 × 6.9 in field", image_asset=GV + "pair.webp", sections="product_comparison_table_galvo", items=[
+                 (GV + "pair.webp", "One drawing, two lasers", "The F30 marks in shades of gray. The M60 can do that and add color on the right metal.")]),
+        dict(title="Steel, brass, aluminum and more", group=MP, text="Made for metal, and it marks ceramic too.",
+             lead="One machine for the metals your customers bring in.",
+             facts="Bare and coated metal|Ceramic|Test your material first", image_asset=GV + "materials.webp", sections="", items=[
+                 (GV + "materials.webp", "Each metal takes its own tone", "The same mark looks light on one metal and dark on another. Test a scrap of your material first."),
+                 ("icon:layers", "Mostly wood, leather or acrylic?", "Look at our CO₂ machines instead. A fiber laser is made for metal.")]),
+        dict(title="Small goods, ready to sell", group=MP, text="Pet tags, openers, metal cards, key fobs and nameplates.",
+             lead="Low-cost blanks and quick marks make good add-ons for a shop or a market table.",
+             facts="Pet tags and key fobs|Metal cards and nameplates|Logos and serial numbers", image_asset=GV + "sell.webp", sections="", items=[
+                 (GV + "sell.webp", "One blank, many orders", "Change the name or the number in the software and mark the next one.")]),
+        dict(title="Cups, rings and tubes", group=MP, text="Add a rotary and mark all the way around.",
+             lead="The port for a rotary is on the machine. The rotary itself is optional.",
+             facts="Rotary port included|Rotary sold separately|For round pieces", image_asset=GV + "round.webp", sections="", items=[
+                 (GV + "round.webp", "A mark that goes all the way round", "The rotary turns the piece while the laser marks. Ask us which model fits before you order one.")]),
+        dict(title="Design in LightBurn", group=EU, text="Or in BSL, on Windows or macOS.",
+             lead="Bring your logo or draw it on screen, then send it to the laser.",
+             facts="LightBurn|BSL|Windows and macOS", image_asset=GV + "software.webp", sections="", items=[
+                 (GV + "software.webp", "From screen to steel", "Place the artwork, choose your settings and mark. It works with LightBurn and BSL.")]),
+        dict(title="See it, then press the pedal", group=EU, text="A red light shows where the mark goes. Your foot starts it.",
+             lead="Fewer spoiled blanks, and both hands free for the next piece.",
+             facts="Red pointer light|Foot pedal start|Hands free", image_asset=GV + "aim.webp", sections="", items=[
+                 (GV + "aim.webp", "Check the spot before you mark", "The red light traces the place on the piece. Move it until it sits right."),
+                 ("icon:power", "Start with your foot", "Load, press the pedal, unload. Handy when the same part comes up again and again.")]),
+        dict(title="Quick from mark to mark", group=EU, text="Mirrors steer the beam, so there's no heavy head to move.",
+             lead="That is why a tray of tags goes fast.",
+             facts="Mirror-steered beam|Up to 10,000 mm/s positioning|Good for batches", image_asset=GV + "batch.webp", sections="", items=[
+                 (GV + "batch.webp", "Made for trays of small parts", "The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth.")]),
+        dict(title="Know the safety basics", group=SR, text="A Class 4 laser: goggles on, area clear, every time.",
+             lead="A fiber laser is strong and its beam can't be seen. Plan your space before the first job.",
+             facts="Class 4 laser|Stop button on the machine|Optional protective cover", image_asset=GV + "safety.webp", sections="", items=[
+                 (GV + "safety.webp", "Goggles made for this laser", "Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it."),
+                 ("icon:box", "Add the cover for bench work", "The optional cover helps keep hands and stray light away from the beam."),
+                 ("icon:air", "Clear the fumes", "Marking metal makes fine dust and fumes. Use an exhaust fan (optional) or a filter.")]),
+        dict(title="Slim body, 6.9 in field", group=SS, text="An all-in-one body that leaves room on the bench. No water chiller.",
+             lead="Laser, controls and tower are one unit, cooled by air.",
+             facts="6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller", image_asset=GV + "field.webp", sections="", items=[
+                 (GV + "field.webp", "How big a mark can be", "Up to 6.9 × 6.9 in (175 × 175 mm) in one go. Move the piece or the laser for the next area."),
+                 ("icon:no-water", "No water to look after", "Both lasers are cooled by air. Nothing to fill, drain or freeze."),
+                 ("icon:plug", "Ports for what you add", "Power, computer, foot pedal, rotary and USB key each have their own.")]),
+    ],
+    off=[], flow=["main", "sticky_tab_nav_os26", "os26_highlights", "os26_more", "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26"],
+    trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",
+    nav=[n for n in NAV if n[0] != "Reviews"],  # no videos and no owners yet
+    button=("Book A Free Call", "/pages/sales-consultation"),  # no brochure yet
+    spec_table=[
+        ("Laser", [
+            ("Laser source, F30", "30W fiber"), ("Laser source, M60", "60W MOPA fiber"),
+            ("Pulse frequency", "F30: 30–60 kHz · M60: 1–3,000 kHz"), ("Pulse width", "F30: 80–120 ns · M60: 2–500 ns"),
+            ("Power range", "1–100%"), ("Wavelength", "1064 nm"), ("Color marking", "M60, on certain metals"), ("Cooling", "Air-cooled, no water chiller"), ("Laser safety", "Class 4", "Laser goggles required")]),
+        ("Marking", [
+            ("Marking area", "6.9 × 6.9 in (175 × 175 mm)"), ("Positioning speed", "Up to 10,000 mm/s", "The galvo maker's rating. Marking speed depends on the material and the depth."),
+            ("Galvo aperture", "10 mm"), ("Tower", "360° rotation, marks upright faces"), ("Handheld marking", "Yes"), ("Engraving inside glass or crystal", "Not supported")]),
+        ("Controls and software", [
+            ("Focus", "One-tap autofocus, button on the machine"), ("Start", "Foot pedal"), ("Positioning", "Red pointer light"), ("Stop", "Stop button on the machine"),
+            ("Software", "LightBurn, BSL"), ("Computer", "Windows, macOS"), ("After a power cut", "Start the job again")]),
+        ("Ports and options", [
+            ("Ports", "Power, computer, foot pedal, rotary, USB key"), ("Room temperature", "50–104 °F (10–40 °C)"), ("Optional", "Rotary, protective cover, exhaust fan")]),
+    ],
+    tiles=dict(tiles("galvo", ("#Specs", "See All Specs")), tcvx2='<p><a href="#Specs" title="See All Specs"><strong>See All Specs</strong></a></p>'),
+    bullets=bullets(("30W fiber or 60W MOPA", "marks metal and ceramic."), ("Color on metal", "with the 60W M60."), ("360° tower", "plus handheld marking and one-tap focus."), ("Marking area", "6.9 × 6.9 in. Air-cooled, no chiller.")),
+)
+
+
 PAGES = {
     "product.xrf-model.json": speed_cover(new_covers(xrf(False)), "os26-xrf-cover-speed.webp"),
     "product.demo-host-detail.json": speed_cover(xrf(True), "os26-xrf-cover-speed-gen2.webp"),
@@ -627,4 +722,5 @@ PAGES = {
     "product.cobra8.json": cobra(8),
     "product.cobra-2.json": cobra(10),
     "product.cobra14.json": cobra(14),
+    "product.cobra-galvo.json": GALVO,
 }

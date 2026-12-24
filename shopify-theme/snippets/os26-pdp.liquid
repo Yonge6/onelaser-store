@@ -12,6 +12,8 @@
 {% enddoc %}
 {%- if product.title contains 'Gen2' and product.title contains 'Hydra' and product.variants.size > 1 -%}
   <button type="button" class="os26-pdp-which" aria-haspopup="dialog" data-os26-anchor="Compare" data-os26-title="Pro or Hybrid?">Pro or Hybrid? See the difference</button>
+{%- elsif product.handle contains 'cobra-galvo' and product.variants.size > 1 -%}
+  <button type="button" class="os26-pdp-which" aria-haspopup="dialog" data-os26-anchor="Compare" data-os26-title="F30 or M60?">F30 or M60? See the difference</button>
 {%- endif -%}
 {%- capture go -%}<svg class="os26-pdp-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
 {%- capture os26_soon -%}{%- render 'os26-soon', p: product -%}{%- endcapture -%}

@@ -487,6 +487,8 @@ ${sheets}
     if item.product.type == 'Laser'
       if item.product.handle contains 'hydra' or item.product.handle contains 'xrf' or item.product.handle contains '-xt-'
         assign os26_three = true
+      elsif item.product.handle contains 'cobra-galvo'
+        assign os26_other = true
       elsif item.product.handle contains 'cobra'
         assign os26_one = true
       else
