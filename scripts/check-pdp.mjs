@@ -467,8 +467,25 @@ if ((script.match(/os26-pdp-off/g) || []).length < 2 || !section.includes("html:
       const got = tabs.filter((x) => x.classList.contains("is-active")).map((x) => x.dataset.index).join("+"), aria = tabs.filter((x) => x.now).map((x) => x.dataset.index).join("+");
       if (got !== on || aria !== on || count.textContent !== n) fails.push(`pdp.js: ${when} the section bar marks "${got}" (aria "${aria}") and counts ${count.textContent}, not "${on}" and ${n}`);
     }
-    for (const [re, what] of [[/addEventListener\("scroll", moved/, "scroll"], [/addEventListener\("resize", moved/, "resize"], [/new ResizeObserver\(moved\)\.observe\(document\.body\)/, "change of the page's height"], [/const moved = \(\) => \{ mark\(\); clearTimeout\(rest\); rest = setTimeout\(mark, /, "stop, after the theme's own script"]])
-      if (!re.test(js)) fails.push(`pdp.js: the section bar must be marked again on every ${what}`);
+    // the wiring, run for real with a window, a popup and a page of our own (gpt-review 12-24, blocked: a window made lower under an open popup left the old part marked)
+    const wiring = /\n {2}(\{\n {4}const bar = document\.querySelector\("\.sticky-tab-nav"\);[\s\S]*?\n {2}\})\n/.exec(js)?.[1];
+    if (!wiring) fails.push("pdp.js: the part that hears scroll, resize and the popup for the section bar was not found");
+    else {
+      const heard = {}, on = (who) => (name, f) => { (heard[`${who} ${name}`] ??= []).push(f); }, sheet = { open: false, addEventListener: on("sheet") }, view = { innerHeight: 850, addEventListener: on("window") };
+      let late = null;
+      tabs.forEach((x, i) => { x.dataset.target = String(i); });
+      const bar = { querySelector: () => count, querySelectorAll: () => tabs };
+      tops = [-900, -100, 300];
+      new Function("document", "window", "sheet", "partTop", "barMark", "ResizeObserver", "setTimeout", "clearTimeout", wiring)({ querySelector: () => bar, getElementById: (id) => ({ id }), body: {} }, view, sheet, (part) => tops[Number(part.id)], new Function(`return ${markSrc}`)(), class { constructor(f) { on("page")("height", f); } observe() {} }, (f) => { late = f; return 1; }, () => { late = null; });
+      const fire = (name) => (heard[name] || []).forEach((f) => f()), rest = () => { const f = late; late = null; f?.(); }, is = (want, when) => { const got = tabs.filter((x) => x.classList.contains("is-active")).map((x) => x.dataset.index).join("+"); if (got !== want) fails.push(`pdp.js: ${when} the section bar marks "${got}", not "${want}"`); };
+      is("03", "when the page opens");
+      sheet.open = true; view.innerHeight = 600; fire("window resize"); rest(); is("03", "while a popup is open"); sheet.open = false; fire("sheet close"); is("02", "after a popup closed in a window made lower");
+      view.innerHeight = 850; fire("window resize"); is("03", "after a resize");
+      tops = [-900, 700, 1500]; fire("page height"); is("01", "after the page grew");
+      tops = [-2000, -900, -10]; fire("window scroll"); is("03", "after a scroll");
+      tabs[2].classList.toggle("is-active", false); tabs[1].classList.toggle("is-active", true); rest(); is("03", "at rest, after the theme's own script marked another");
+      if (js.indexOf('sheet.addEventListener("close", moved)') < js.search(/sheet\.addEventListener\("close", \(\) => \{\n[\s\S]{0,300}?restore\(\);/)) fails.push("pdp.js: the section bar hears the popup close before its sections are back in the page");
+    }
   }
 }
 /* The warranty page has no terms for the Cobra Galvo, but does say "Cobra Series: 1-Year": while its terms are open, its card and the popup say so. */

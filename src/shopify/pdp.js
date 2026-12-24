@@ -1021,6 +1021,7 @@
       const moved = () => { mark(); clearTimeout(rest); rest = setTimeout(mark, 140); };
       window.addEventListener("scroll", moved, { passive: true });
       window.addEventListener("resize", moved);
+      sheet.addEventListener("close", moved); // what changed under an open popup (a phone turned round); its sections are back in place by now: that listener stands above
       new ResizeObserver(moved).observe(document.body); // a video tab, an opened answer or a late app changes where the parts stand
       mark();
     }
