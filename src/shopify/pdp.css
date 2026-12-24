@@ -229,7 +229,7 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-doc-wait i:nth-child(5) { width: 70%; }
 @keyframes os26-shimmer { to { background-position: -200% 0; } }
 .os26-doc-more { display: flex; width: fit-content; align-items: center; gap: 6px; margin: 32px auto 0; padding: 10px 20px; border: 1px solid var(--pdp-line); border-radius: 999px; color: var(--pdp-ink) !important; font: 600 14px/20px Poppins, sans-serif; text-decoration: none !important; }
-.os26-doc-note { margin: 0 0 24px; padding: 14px 16px; border-radius: 12px; background: #eaf6fc; color: var(--pdp-ink); font: 500 14px/20px Poppins, sans-serif; }
+.os26-doc p.os26-doc-note { margin: 0 0 24px; padding: 14px 16px; border-radius: 12px; background: #eaf6fc; color: var(--pdp-ink); font-weight: 500; }
 .os26-doc-more:hover { border-color: var(--pdp-ink); }
 /* the support choices: a small card of four rows, each with its icon */
 .os26-doc .os26-help > p { margin: 0 0 20px; color: var(--pdp-soft); }

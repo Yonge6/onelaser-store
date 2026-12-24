@@ -447,20 +447,33 @@ if ((script.match(/os26-pdp-off/g) || []).length < 2 || !section.includes("html:
 }
 
 /* The section bar marks the part the page stands at, however fast the visitor swiped there: the theme's own script only marks a part while its
-   top crosses a thin band, and the questions and the footer still read "Specs" (all machine pages, 12-24). */
+   top crosses a thin band, and the questions and the footer still read "Specs" (all machine pages, 12-24). partTop and barMark are run as they
+   stand in pdp.js (gpt-review 12-24, blocked: a hidden video block counted as passed, the count kept the old part, a resize was not heard). */
 {
-  const js = read("src/shopify/pdp.js"), src = /const partAt = (.*);/.exec(js)?.[1];
-  if (!src) fails.push("pdp.js: partAt is gone, so the section bar is back to the theme's own marking, which skips parts on a quick swipe");
+  const js = read("src/shopify/pdp.js"), topSrc = /const partTop = (\(part\) => \{[\s\S]*?\n {2}\});/.exec(js)?.[1], markSrc = /const barMark = ([\s\S]*?\n {2}\});/.exec(js)?.[1];
+  if (!topSrc || !markSrc) fails.push("pdp.js: partTop or barMark is gone, so the section bar is back to the theme's own marking, which skips parts on a quick swipe");
   else {
-    const partAt = new Function(`return ${src}`)();
-    for (const [tops, want, when] of [[[900, 1800, 2700], -1, "above the first part"], [[300, 1200, 2100], 0, "in the first part"], [[-3000, -900, -200], 2, "in the last part or the footer, after a jump"], [[-900, 200, 1500], 1, "in the middle"]])
-      if (partAt(tops, 340) !== want) fails.push(`pdp.js: ${when} the section bar marks part ${partAt(tops, 340)}, not ${want}`);
-    if (!/addEventListener\("scroll", \(\) => \{ mark\(\); clearTimeout\(rest\); rest = setTimeout\(mark, /.test(js)) fails.push("pdp.js: the section bar must be marked on every scroll and once more at rest (the theme's script speaks after ours)");
+    const box = (top, more = {}) => ({ shown: top !== null, getBoundingClientRect: () => ({ top: top ?? 0 }), closest: () => null, ...more });
+    const seen = (el) => !!el && el.shown, page = (tabsTop) => ({ querySelector: (q) => (q === ".os26-reel-tabs" && tabsTop !== undefined ? { closest: () => box(tabsTop) } : null) });
+    const partTop = (part, tabsTop) => new Function("seen", "document", `return ${topSrc}`)(seen, page(tabsTop))(part);
+    const off = box(null, { closest: (q) => (q === ".os26-reel-off" ? {} : null) });
+    for (const [got, want, when] of [[partTop(box(120)), 120, "a part on the page"], [partTop(off, 900), 900, "the video block behind the other's tab"], [partTop(box(null)), Infinity, "a part hidden in any other way"]])
+      if (got !== want) fails.push(`pdp.js: partTop gives ${got} for ${when}, not ${want}`);
+    const count = { textContent: "01" }, tabs = ["01", "02", "03"].map((index) => { const on = new Set(), tab = { dataset: { index }, now: false, setAttribute: () => { tab.now = true; }, removeAttribute: () => { tab.now = false; }, classList: { contains: (c) => on.has(c), toggle: (c, yes) => (yes ? on.add(c) : on.delete(c)) } }; return tab; });
+    let tops = [], line = 340;
+    const mark = new Function(`return ${markSrc}`)()({ querySelector: () => count }, tabs.map((tab, i) => ({ tab, part: i })), (i) => tops[i], () => line);
+    for (const [t, l, on, n, when] of [[[-3000, -900, -200], 340, "03", "03", "in the footer, after a jump"], [[900, 1800, 2700], 340, "", "01", "back in the buy area"], [[-900, 300, 1500], 340, "02", "02", "in the middle"], [[-900, 300, 1500], 240, "01", "01", "in a window made lower"], [[100, Infinity, 1500], 340, "01", "01", "with a hidden part"]]) {
+      tops = t; line = l; mark();
+      const got = tabs.filter((x) => x.classList.contains("is-active")).map((x) => x.dataset.index).join("+"), aria = tabs.filter((x) => x.now).map((x) => x.dataset.index).join("+");
+      if (got !== on || aria !== on || count.textContent !== n) fails.push(`pdp.js: ${when} the section bar marks "${got}" (aria "${aria}") and counts ${count.textContent}, not "${on}" and ${n}`);
+    }
+    for (const [re, what] of [[/addEventListener\("scroll", moved/, "scroll"], [/addEventListener\("resize", moved/, "resize"], [/new ResizeObserver\(moved\)\.observe\(document\.body\)/, "change of the page's height"], [/const moved = \(\) => \{ mark\(\); clearTimeout\(rest\); rest = setTimeout\(mark, /, "stop, after the theme's own script"]])
+      if (!re.test(js)) fails.push(`pdp.js: the section bar must be marked again on every ${what}`);
   }
 }
 /* The warranty page has no terms for the Cobra Galvo, but does say "Cobra Series: 1-Year": while its terms are open, its card and the popup say so. */
 {
-  const open = /WARRANTY\["galvo"\] = \([^\n]*will be listed/.test(read("scripts/pdp-plans.py")), box = read("shopify-theme/snippets/os26-pdp.liquid");
+  const open = /^WARRANTY_OPEN = \[[^\]\n]*"galvo"/m.test(read("scripts/pdp-plans.py")), box = read("shopify-theme/snippets/os26-pdp.liquid");
   const said = /contains 'cobra-galvo' %\} data-os26-note="/.test(box) && /contains 'cobra-galvo' %\}Terms will be posted/.test(box), shown = /replaceChildren\(\.\.\.note\(row\), part/.test(read("src/shopify/pdp.js"));
   if (open && !(said && shown)) fails.push("Cobra Galvo: its warranty terms are open, and its warranty card or popup (os26-pdp.liquid, note() in pdp.js) does not say so: the Cobra Series terms read as its own");
   if (!open && /data-os26-note=|Terms will be posted/.test(box)) fails.push("Cobra Galvo: its warranty terms are set now: take \"Terms will be posted\" and data-os26-note out of snippets/os26-pdp.liquid");

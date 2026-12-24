@@ -996,22 +996,32 @@
   // the page's section bar marks the part being read. The section's own script marks a part only while its top crosses a thin
   // band, so a quick swipe skipped parts (the questions and the footer still said "Specs", every machine page, 12-24):
   // counted from where the page stands instead, and once more when it has come to rest, after that script has spoken.
+  // scripts/check-pdp.mjs runs partTop and barMark as they stand here.
+  // Where a part begins: one of the two video blocks is hidden behind the other's tab and stands where the other does; a part hidden any other way is nowhere.
+  const partTop = (part) => {
+    const at = seen(part) ? part : part.closest(".os26-reel-off") && document.querySelector(".os26-reel-tabs")?.closest(".shopify-section");
+    return at && seen(at) ? at.getBoundingClientRect().top : Infinity;
+  };
+  // The last part whose top has passed the line is marked; above the first one (the buy area) none is, and the count is back at the start.
+  const barMark = (bar, parts, topOf, lineAt) => () => {
+    const line = lineAt(), now = parts.reduce((n, x, i) => (topOf(x.part) <= line ? i : n), -1), at = bar.querySelector(".js-current-index");
+    parts.forEach(({ tab }, i) => {
+      if (tab.classList.contains("is-active") !== (i === now)) tab.classList.toggle("is-active", i === now);
+      if (i === now) tab.setAttribute("aria-current", "true"); else tab.removeAttribute("aria-current");
+    });
+    const count = parts[Math.max(now, 0)].tab.dataset.index;
+    if (at && at.textContent !== count) at.textContent = count;
+  };
   {
-    const bar = document.querySelector(".sticky-tab-nav"), at = bar?.querySelector(".js-current-index");
+    const bar = document.querySelector(".sticky-tab-nav");
     const parts = [...(bar?.querySelectorAll(".sticky-tab-nav__item") || [])].map((tab) => ({ tab, part: document.getElementById(tab.dataset.target) })).filter((x) => x.part);
-    // the last part whose top has passed the line; -1 above the first one (the buy area): none is marked there
-    const partAt = (tops, line) => tops.reduce((now, top, i) => (top <= line ? i : now), -1);
     if (parts.length) {
       let rest = 0;
-      const mark = () => {
-        const now = partAt(parts.map((x) => x.part.getBoundingClientRect().top), window.innerHeight * 0.4);
-        parts.forEach(({ tab }, i) => {
-          if (tab.classList.contains("is-active") !== (i === now)) tab.classList.toggle("is-active", i === now);
-          if (i === now) tab.setAttribute("aria-current", "true"); else tab.removeAttribute("aria-current");
-        });
-        if (at && now >= 0 && at.textContent !== parts[now].tab.dataset.index) at.textContent = parts[now].tab.dataset.index;
-      };
-      window.addEventListener("scroll", () => { mark(); clearTimeout(rest); rest = setTimeout(mark, 140); }, { passive: true });
+      const now = barMark(bar, parts, partTop, () => window.innerHeight * 0.4), mark = () => { if (!sheet.open) now(); }; // a section may stand in the popup
+      const moved = () => { mark(); clearTimeout(rest); rest = setTimeout(mark, 140); };
+      window.addEventListener("scroll", moved, { passive: true });
+      window.addEventListener("resize", moved);
+      new ResizeObserver(moved).observe(document.body); // a video tab, an opened answer or a late app changes where the parts stand
       mark();
     }
   }

@@ -625,6 +625,7 @@ def cobra(n):
 # The machine's own pictures are its 3D renders (*-f30 / *-m60 follow the version picked); finished work and the workshop scenes with the
 # machine (heavy, focus-button, both, bench) were drawn by ChatGPT from those renders, until there are photos.
 GV = "os26-galvo-"
+WARRANTY_OPEN = ["galvo"]  # no terms from the team yet: take it out when they are written below (scripts/check-pdp.mjs then asks for the page's "to be posted" lines to go too)
 WARRANTY["galvo"] = ("Limited Warranty", "The terms for this machine will be listed here before it goes on sale.", "The terms for this machine will be listed before it goes on sale.")
 GALVO = dict(
     specs_note="The numbers for both versions. Check your power outlet and ventilation with us before you order.",  # it stands on a bench: no doorway to measure
