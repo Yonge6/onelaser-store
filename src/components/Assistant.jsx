@@ -875,7 +875,7 @@ function galvoReply(s, page, tapped) {
   }
   if (here && tapped) return FROM_HOME;
   if (PLASTIC.test(s)) return say1([ASK_FIRST]);
-  if (here) return say1([GALVO_TEAM], { src: [] });
+  if (here) return say1([GALVO_TEAM], { src: [], next: [...GALVO_CHIPS.slice(0, 2), GALVO_ORDER, "Talk to a person"] });
   return p ? say1([GALVO_AWAY], { src: [] }) : say1([tx(NOT_HERE, { name: /[fm][36]0/.test(named[0]) ? named[0].toUpperCase() : "Cobra Galvo" }), "Our team can help."], { src: [] });
 }
 /* "When can I order one?": both versions, each with its own price and stock; never one's price for the other. */
@@ -1190,8 +1190,7 @@ export default function Assistant({ product, guides, words = false }) { // words
 
   const answer = (r) => {
     const out = { ...r, cards: r.cards?.map((p) => (typeof p === "string" ? p : p.handle)) };
-    out.next = liveChips(out.next || chips.slice(0, 3));
-    if (page === GALVO) out.next = galvoNext(out.next);
+    out.next = page === GALVO ? galvoNext(out.next || []) : liveChips(out.next || chips.slice(0, 3));
     if (!out.src && !out.quick) out.src = ["OneLaser product info"];
     setMsgs((m) => { setLive(m.length); return [...m, out]; });
     setTyping(false);

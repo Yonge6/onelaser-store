@@ -232,7 +232,7 @@ if (!/\(PVC\.test\(s\) \|\| START\.test\(s\)\) return reply\(raw, null\)/.test(r
     for (const x of GALVO_QUESTIONS) { for (const tap of [true, false]) want(name, x.q, G, is(x.a.join(" ")), false, tap); if (prices && /it\b/.test(x.q)) want(name, x.q.replace(/\bit\b/, "the Cobra Galvo"), "", is(x.a.join(" "))); }
     for (const q of ["What are the specs of the Cobra Galvo?", "Cobra Galvo"]) want(name, q, G, is(GALVO_QUESTIONS.at(-1).a.join(" ")));
     for (const tap of [true, false]) want(name, GALVO_ORDER, G, order, false, tap);
-    for (const q of typed) { const x = want(name, q, G, TEAM); if (!x.a.links?.some(([, u]) => /^tel:/.test(u))) bad.push(`Cobra Galvo, ${name}, "${q}": sends to our team without a way to reach it`); }
+    for (const q of typed) { const x = want(name, q, G, TEAM); if (!x.a.links?.some(([, u]) => /^tel:/.test(u))) bad.push(`Cobra Galvo, ${name}, "${q}": sends to our team without a way to reach it`); if (!x.a.next.includes(GALVO_ORDER)) bad.push(`Cobra Galvo, ${name}, "${q}": a question about the price must find "${GALVO_ORDER}" under the answer`); }
     for (const q of named) want(name, q, "", prices ? AWAY : NOT);
     for (const page of ["", G]) { want(name, "Can I cut PVC?", page, /Never cut or engrave PVC/); want(name, page ? "Is it safe to engrave ABS mugs?" : "Can the galvo mark polycarbonate?", page, /ask our team before you engrave/); }
     // the buttons: what they show at home they show here, and nothing about this machine
@@ -252,7 +252,7 @@ if (!/\(PVC\.test\(s\) \|\| START\.test\(s\)\) return reply\(raw, null\)/.test(r
   stage("no price yet", null, true, is(GALVO_SALE)); // as it was
   /* The page decides which questions may stay in the chat: this one's on another page would be answered for the CO₂ machines. */
   const jsx = readFileSync("src/components/Assistant.jsx", "utf8");
-  for (const [re, why] of [[/const ctx = guides \? "wiki" : page === GALVO \? GALVO : /, "ctx must know its page by address, or its questions stay in the chat on the next page"], [/if \(page === GALVO\) out\.next = galvoNext\(out\.next\);/, "answer(): on its page every answer's next questions go through galvoNext"], [/done\(reply\(v, product, page, !typed\)\)/, "ask() must tell reply() whether it was typed or a button"]]) if (!re.test(jsx)) bad.push(`Assistant.jsx: ${why}`);
+  for (const [re, why] of [[/const ctx = guides \? "wiki" : page === GALVO \? GALVO : /, "ctx must know its page by address, or its questions stay in the chat on the next page"], [/out\.next = page === GALVO \? galvoNext\(out\.next \|\| \[\]\) : /, "answer(): on its page every answer's next questions go through galvoNext"], [/done\(reply\(v, product, page, !typed\)\)/, "ask() must tell reply() whether it was typed or a button"]]) if (!re.test(jsx)) bad.push(`Assistant.jsx: ${why}`);
   /* Glass and carbon fiber stay a material to ask about; a fiber laser is none. */
   for (const q of ["¿Puedo cortar fibra de vidrio?", "Puis-je graver de la fibre de carbone ?"]) if (!/ask our team before you engrave/.test(say(q).text)) bad.push(`"${q}": must send to our team first ("${say(q).text.slice(0, 90)}")`);
   /* Its words in all five languages; and each question typed as it is offered there gets the same answer. */
