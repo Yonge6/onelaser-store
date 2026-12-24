@@ -4,6 +4,8 @@
      just now (entry.jsx, earlyAdd). When that takes over 9 s, the link leads to the product's page, where the store's own form works.
    - Any other button of ours that is only drawn yet (Filter, Find my machine, the phone's menu) looks pressed and is pressed again once it
      works (entry.jsx, replay). "Reset" clears the ticks at once.
+   - A choice with a name (data-os26-tap: the laser settings' machines, lasers and materials) is kept in the order of the taps, all of
+     them: the page works out what they come to when it starts (laserSettings.js, tapped).
    - A popup asked for early opens when its listener is there (entry.jsx, Popups).
    - "Largest piece" and "Fits my machine" take one answer: the last tick counts, so that is the one carried over (carry.js). */
 (function (w, d) {
@@ -24,10 +26,13 @@
     var b = e.target.closest && e.target.closest("button"), root = b && drawn(b);
     if (!root || b.type === "submit" || b.hasAttribute("onclick") || b.closest("[data-os26-keep]")) return;
     if (b.hasAttribute("data-os26-reset")) { root.querySelectorAll('input[name^="os26-"]').forEach(function (x) { x.checked = false; }); return; }
+    var name = b.getAttribute("data-os26-tap"), press = function () { b.setAttribute("aria-busy", "true"); b.style.opacity = ".55"; };
+    var letGo = function () { b.removeAttribute("aria-busy"); b.style.opacity = ""; };
+    if (name) { (w.__os26Picks = w.__os26Picks || []).push({ name: name, at: Date.now() }); press(); setTimeout(letGo, 12000); return; }
     var same = [].filter.call(root.querySelectorAll("button"), function (x) { return x.className === b.className; });
-    var tap = w.__os26Tap = { root: root.id, name: b.getAttribute("data-os26-tap"), look: b.className, n: same.indexOf(b), at: Date.now() };
-    b.setAttribute("aria-busy", "true"); b.style.opacity = ".55";
-    setTimeout(function () { b.removeAttribute("aria-busy"); b.style.opacity = ""; if (w.__os26Tap === tap) w.__os26Tap = null; }, 12000);
+    var tap = w.__os26Tap = { root: root.id, look: b.className, n: same.indexOf(b), at: Date.now() };
+    press();
+    setTimeout(function () { letGo(); if (w.__os26Tap === tap) w.__os26Tap = null; }, 12000);
   });
   d.addEventListener("change", function (e) {
     var one = e.target;

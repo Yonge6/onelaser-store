@@ -3,7 +3,7 @@ import { t, tf } from "../i18n.js";
 import { asset, img, money, products } from "../lib.js";
 import { AddButton, Icon, Link } from "../components/ui.jsx";
 import { Card } from "./Collection.jsx";
-import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, fromSaved, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
+import { GROUP_OF, GROUPS, MACHINES, NONE, TABS, blank, doubtful, fromSaved, tapped, airName, dpiOrLens, findMaterials, inches, jobName, laserName, materialName, materialPic, nameAt } from "../data/laserSettings.js";
 import { SOLD, gearFor, jobShop, lensFor, lensesNotFor, sheetsFor } from "../data/settingsShop.js";
 import { MATERIALS, ROTARIES } from "../data/supplies.js";
 import { TICKET } from "../data/supportPages.js";
@@ -145,10 +145,16 @@ function MaterialCard({ material, id, laser, on, doubt }) {
 }
 
 export default function Settings() {
-  const [at, setAt] = useState({ machine: MACHINES[0].id, laser: 0, material: TABS[0].materials[0].name });
+  // what this visitor picked last time, then what was tapped before this script was there: known before the first drawing
+  const [at, setAt] = useState(() => {
+    const start = { machine: MACHINES[0].id, laser: 0, material: TABS[0].materials[0].name };
+    return PRERENDER ? start : tapped({ ...start, ...fromSaved(saved()) }, window.__os26Picks);
+  });
   const [query, setQuery] = useState("");
   const answer = useRef(null);
   const first = useRef(null); // the big machine buttons
+  const nothing = useRef(null); // "No settings for …"
+  const byBar = useRef(false); // the last pick came from the slim bar
   const [stuck, setStuck] = useState(false);
   useEffect(() => {
     let raf = 0;
@@ -157,12 +163,16 @@ export default function Settings() {
     look();
     window.addEventListener("scroll", soon, { passive: true });
     window.addEventListener("resize", soon);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon); };
-  }, [at.machine]); // another machine has more or fewer lasers to pick from: the block is another height
-  useEffect(() => {
-    const was = fromSaved(saved());
-    if (was) setAt((now) => ({ ...now, ...was }));
+    const size = new ResizeObserver(soon); // other lasers, another language: the block is another height
+    size.observe(first.current);
+    return () => { size.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("scroll", soon); window.removeEventListener("resize", soon); };
   }, []);
+  useEffect(() => {
+    const taps = window.__os26Picks || [], last = taps.at(-1);
+    window.__os26Picks = null;
+    if (taps.length) pick({}); // kept for the next visit, like any other choice
+    if (last?.name.startsWith("material|") && Date.now() - last.at < 12000) toAnswer();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (next) => { const now = { ...at, ...next }; setAt(now); try { localStorage.setItem(KEY, JSON.stringify({ ...now, laserId: MACHINES.find((m) => m.id === now.machine).lasers[now.laser][0] })); } catch { /* private mode: this visit only */ } };
 
   const toMachine = (id) => { if (id === at.machine) return; setQuery(""); pick({ machine: id, laser: 0 }); };
@@ -172,20 +182,29 @@ export default function Settings() {
   const tab = TABS.find((x) => x.id === laser[0]);
   const named = tab && nameAt(tab, at.material); // the button that is pressed
   const material = named && !blank(tab, named) ? named : null; // the table that shows
-  // picked in the bar, and there are no numbers for it: the page gets short, so show the message that says so
-  useEffect(() => { if (stuck && !tab) first.current?.scrollIntoView({ block: "start" }); }, [machine.id, laser[0]]); // eslint-disable-line react-hooks/exhaustive-deps
+  // picked in the bar, and there are no numbers for it: bring the message that says so into view
+  useEffect(() => {
+    if (!byBar.current) return;
+    byBar.current = false;
+    const say = nothing.current, big = first.current;
+    if (material || !say || !big) return;
+    const css = getComputedStyle(big), top = parseFloat(css.getPropertyValue("--lset-top")), at0 = say.getBoundingClientRect(), high = window.innerHeight;
+    if (at0.top >= top + parseFloat(css.getPropertyValue("--lset-bar")) && at0.bottom <= high) return; // in sight already
+    // the big buttons with the message under them, where both fit; else (a phone on its side) the message alone
+    (!tab && at0.bottom - big.getBoundingClientRect().top + top + 16 <= high ? big : say).scrollIntoView({ block: "start" });
+  }, [machine.id, laser[0]]); // eslint-disable-line react-hooks/exhaustive-deps
   const names = tab ? [...new Set(tab.materials.map((m) => m.name))] : [];
   const buys = material ? jobShop(products, { machineId: machine.id, laserId: laser[0], material, rows: tab.materials.find((m) => m.name === material).rows }) : [];
   const { found, best } = findMaterials(names, query);
   /* On a phone the table stands under the list of materials: bring it into view, below the bar at the top. */
-  const choose = (name) => {
-    pick({ material: name });
+  const toAnswer = () => {
     if (window.matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() => answer.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
   };
+  const choose = (name) => { pick({ material: name }); toAnswer(); };
 
   return (
     <div className="lset">
-      {!PRERENDER && <MachineBar show={stuck} machine={machine} laser={at.laser} onMachine={toMachine} onLaser={toLaser} />}
+      {!PRERENDER && <MachineBar show={stuck} machine={machine} laser={at.laser} onMachine={(id) => { byBar.current = id !== at.machine; toMachine(id); }} onLaser={(i) => { byBar.current = i !== at.laser; toLaser(i); }} />}
       <div className="container">
         <header className="lset-top">
           <p className="lset-crumb"><Link to="/wiki">{t("Knowledge Center")}</Link><span aria-hidden="true">/</span>{t("Laser settings")}</p>
@@ -200,7 +219,7 @@ export default function Settings() {
           </div>
           <div className="lset-machines">
             {MACHINES.map((m) => (
-              <button key={m.id} type="button" data-os26-tap={`machine ${m.id}`} aria-pressed={m.id === machine.id} onClick={() => toMachine(m.id)}>
+              <button key={m.id} type="button" data-os26-tap={`machine|${m.id}`} aria-pressed={m.id === machine.id} onClick={() => toMachine(m.id)}>
                 <img src={asset(`settings/${m.id}.webp`)} alt="" width="224" height="128" />
                 <b>{m.name}</b>
               </button>
@@ -208,11 +227,11 @@ export default function Settings() {
           </div>
           {machine.lasers.length > 1 && <div className="lset-lasers" role="group" aria-labelledby="lset-laser">
             <p id="lset-laser">{tf("Which laser on your {machine}?", { machine: machine.name })}</p>
-            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" data-os26-tap={`laser ${l[0]}`} aria-pressed={i === at.laser} onClick={() => toLaser(i)}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>
+            <div>{machine.lasers.map((l, i) => <button key={l[0]} type="button" data-os26-tap={`laser|${machine.id}|${l[0]}`} aria-pressed={i === at.laser} onClick={() => toLaser(i)}>{laserName(l)}{l[3] && <small>{l[3]}</small>}</button>)}</div>
           </div>}
         </section>
 
-        {!tab && <div className="lset-empty">
+        {!tab && <div className="lset-empty" ref={nothing}>
           <h2>{tf("No settings for {laser} yet", { laser: `${machine.name}\u00a0·\u00a0${laserName(laser)}` })}</h2>
           <p>{t("Tell our support team your material and thickness, and they will help you.")}</p>
           <Link to={TICKET} className="btn-soft">{t("Ask support")}</Link>
@@ -228,7 +247,7 @@ export default function Settings() {
             {GROUPS.map(([g, title]) => [g, title, found.filter((n) => GROUP_OF[n] === g)]).filter(([, , list]) => list.length).map(([g, title, list]) => (
               <div key={g} className="lset-group" role="group" aria-label={title()}>
                 <h3>{title()}</h3>
-                <div>{list.map((n) => <button key={n} type="button" data-os26-tap={`material ${materialPic(n)}`} aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" loading="lazy" />{materialName(n)}</button>)}</div>
+                <div>{list.map((n) => <button key={n} type="button" data-os26-tap={`material|${n}`} aria-pressed={n === named} onClick={() => choose(n)}><img src={asset(materialPic(n, true))} alt="" width="96" height="96" loading="lazy" />{materialName(n)}</button>)}</div>
               </div>
             ))}
             {found.length === 0 && <div className="lset-nohit">
@@ -243,7 +262,7 @@ export default function Settings() {
                 {x.materials.map((m, n) => <div key={n} className="lset-item" hidden={x !== tab || m.name !== material}><MaterialCard material={m} id={`lset-${x.id}-${n}`} laser={`${x === tab ? `${machine.name} · ` : ""}${laserName([x.id, x.watts, x.kind])}`} on={x === tab ? { machineId: machine.id, laserId: laser[0], name: machine.name } : null} doubt={doubtful(x, m.name)} /></div>)}
               </div>
             ))}
-            {tab && !material && <div className="lset-empty">
+            {tab && !material && <div className="lset-empty" ref={nothing}>
               <h2>{tf("No settings for {material} with this laser", { material: materialName(at.material) })}</h2>
               <p>{t("Pick another material, or ask our support team.")}</p>
               <Link to={TICKET} className="btn-soft">{t("Ask support")}</Link>

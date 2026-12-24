@@ -133,15 +133,13 @@ function mount(id, draw) {
   if (focus) { const f = el.querySelector(`[name="${CSS.escape(focus[0])}"]`); if (f) { f.focus({ preventScroll: true }); try { f.setSelectionRange(focus[1], focus[2]); } catch { /* not a text field */ } } }
   replay(el);
 }
-/* A button tapped while it was only drawn (early.js), pressed now. Found by its name (data-os26-tap, where the live page may have
-   other buttons than the drawn one: the laser settings), else by its class and place, which no language changes. */
+/* A button tapped while it was only drawn (early.js), pressed now. Found by its class and place, which no language changes.
+   Choices with a name are not pressed again: their page reads them itself (laserSettings.js, tapped). */
 function replay(el) {
   const was = window.__os26Tap;
   if (!was || was.root !== el.id) return;
   window.__os26Tap = null;
-  if (Date.now() - was.at >= 12000) return;
-  if (was.name) { [...el.querySelectorAll("[data-os26-tap]")].find((b) => b.dataset.os26Tap === was.name)?.click(); return; } // gone: never another one
-  [...el.querySelectorAll("button")].filter((b) => b.className === was.look)[was.n]?.click();
+  if (Date.now() - was.at < 12000) [...el.querySelectorAll("button")].filter((b) => b.className === was.look)[was.n]?.click();
 }
 
 /* The booking calendar comes from the booking app's server, which can take many seconds to answer (9 s measured on

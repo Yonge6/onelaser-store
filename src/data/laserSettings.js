@@ -42,6 +42,15 @@ export const fromSaved = (was) => {
   const id = old ? old[was.laser] : was.laserId, at = id ? m.lasers.findIndex((l) => l[0] === id) : was.laser;
   return { machine: m.id, laser: m.lasers[at] ? at : 0, ...(typeof was.material === "string" && { material: was.material }) };
 };
+/** The choice after what was tapped while the page was only drawn (early.js, window.__os26Picks), in the order of the taps. The drawn
+    page is the first machine's, so a laser tapped there is that machine's, whatever this visitor picked last time; a material
+    keeps the machine. Two taps in a row both count: 70W, then Rubber, is never the 38W numbers (gpt-review 12-23, blocked). */
+export const tapped = (start, taps) => (taps || []).reduce((now, { name }) => {
+  const [what, a, b] = name.split("|"), m = MACHINES.find((x) => x.id === a);
+  if (what === "material") return { ...now, material: a };
+  const laser = what === "laser" ? m?.lasers.findIndex((l) => l[0] === b) : 0;
+  return !m || laser < 0 || (what === "machine" && now.machine === a) ? now : { ...now, machine: a, laser };
+}, start);
 /** "38W RF", "100W glass" in the visitor's language. */
 export const laserName = ([, watts, kind]) => (kind === "RF" ? `${watts} RF` : tf("{watts} glass", { watts }));
 

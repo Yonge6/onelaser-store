@@ -50,6 +50,18 @@ for (const [was, want] of [[{ machine: "hydra-16", laser: 1, material: "Acrylic"
   const r = page.fromSaved(was), got = r ? `${r.machine} ${page.MACHINES.find((m) => m.id === r.machine).lasers[r.laser][0]} ${r.material || ""}` : "";
   if (got !== want) fails.push(`src/data/laserSettings.js, fromSaved: ${JSON.stringify(was)} opens "${got}", expected "${want}"`);
 }
+/* What was tapped before the page script was there (early.js), with the names the drawn page really has. */
+{
+  const drawn = [1, 2].map((n) => readFileSync(`shopify-theme/snippets/os26-pre-settings-${n}.liquid`, "utf8")).join(""), names = [...drawn.matchAll(/data-os26-tap="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"'));
+  const xrf = { machine: "xrf", laser: 0, material: "Plywood" }, cobra = { machine: "cobra", laser: 1, material: "Acrylic" };
+  if (names.length < 20 || new Set(names).size !== names.length) fails.push(`the drawn settings page has ${names.length} named buttons, ${new Set(names).size} different ones`);
+  for (const n of names) { const [what, a, b] = n.split("|"), r = page.tapped(cobra, [{ name: n }]), m = page.MACHINES.find((x) => x.id === r.machine); if (what === "material" ? r.material !== a || r.machine !== "cobra" : r.machine !== a || (b && m.lasers[r.laser][0] !== b)) fails.push(`tapped early, "${n}" opens ${JSON.stringify(r)}`); }
+  for (const [start, taps, want] of [[xrf, ["laser|xrf|70w", "material|Rubber"], "xrf 70w Rubber"], [cobra, ["machine|xrf"], "xrf 38w Acrylic"], [xrf, ["machine|hydra", "material|Rubber"], "hydra 38w Rubber"], [xrf, ["laser|xrf|70w", "machine|xrf"], "xrf 70w Plywood"], [xrf, ["machine|gone", "laser|xrf|gone"], "xrf 38w Plywood"]]) {
+    for (const t of taps) if (!t.includes("gone") && !names.includes(t)) fails.push(`the drawn settings page has no button "${t}"`);
+    const r = page.tapped(start, taps.map((name) => ({ name }))), got = `${r.machine} ${page.MACHINES.find((m) => m.id === r.machine).lasers[r.laser][0]} ${r.material}`;
+    if (got !== want) fails.push(`src/data/laserSettings.js, tapped: ${taps.join(" then ")} opens "${got}", expected "${want}"`);
+  }
+}
 if (page.MACHINES.map((m) => m.name).join() !== "XRF,Cobra,Hydra,VertiGo") fails.push(`machines to pick from: ${page.MACHINES.map((m) => m.name)}. One per series, a size (Hydra 9, Cobra 10) is no choice of its own: name it on its laser in MACHINES (src/data/laserSettings.js)`);
 for (const m of page.MACHINES) for (const [id, , kind, model] of m.lasers) if (kind === "glass" && !model?.startsWith(`${m.name} `)) fails.push(`${m.name} ${id}: the button must name the machine this glass tube comes in`);
 for (const name of page.LEFT_OUT) if (!saved.tabs.some((x) => x.tab === name)) fails.push(`LEFT_OUT names "${name}", which the live page does not have`);

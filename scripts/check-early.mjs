@@ -43,17 +43,14 @@ const tap = (a, more = {}) => { const e = { target: a, button: 0, stopped: false
   const p = page(); p.w["onelaser:finder-open"]({ type: "onelaser:finder-open" }); need(p.win.__os26Ask?.kind === "finder", "early.js: a popup asked for early must be kept for the page script.");
   const q = page(true); q.w["onelaser:popup"]({ type: "onelaser:popup", detail: { kind: "book" } }); need(!q.win.__os26Ask, "early.js: once the page script works, it opens popups itself.");
 }
-{ // the laser settings: the live page has other buttons than the drawn one (a bar of its own, the machine picked last time), so a button counts by its name (gpt-review 12-23, blocked: Rubber brought Cherry Wood's numbers)
-  const p = page(), b = button(""); b.getAttribute = (k) => (k === "data-os26-tap" ? "material rubber" : null); inside(false, [button(""), b]); p.d.click({ target: b });
-  need(p.win.__os26Tap?.name === "material rubber", "early.js: a button with a name (data-os26-tap) is noted by it.");
-  const code2 = entry.slice(entry.indexOf("function replay(el)")), body = code2.slice(0, code2.indexOf("\n}\n") + 2), pressed = [];
-  const live = ["", "", "material cherry-wood", "material rubber"].map((name) => ({ className: "", dataset: { os26Tap: name }, click: () => pressed.push(name || "bar") }));
-  const run = (tap, all) => { pressed.length = 0; new Function("window", `${body}; return replay;`)({ __os26Tap: { root: "x", at: Date.now(), ...tap } })({ id: "x", querySelectorAll: (q) => (q === "button" ? all : all.filter((y) => y.dataset.os26Tap)) }); return pressed.join(); };
-  need(run({ name: "material rubber", look: "", n: 1 }, live) === "material rubber", "entry.jsx, replay: a named button is found by its name, wherever it stands.");
-  need(run({ name: "material gone", look: "", n: 1 }, live) === "", "entry.jsx, replay: a named button that is not there any more presses nothing else.");
-  need(run({ name: null, look: "", n: 1 }, live) === "bar", "entry.jsx, replay: a button without a name is found by class and place.");
-  const picks = readFileSync("src/pages/Settings.jsx", "utf8").match(/<button [^\n]*?aria-pressed/g) || [];
+{ // the laser settings: a choice with a name is kept, all of them in the order of the taps (gpt-review 12-23, blocked twice: Rubber brought Cherry Wood's numbers; 70W, then Rubber brought the 38W ones)
+  const p = page(), named = ["laser|xrf|70w", "material|Rubber"].map((name) => { const b = button(""); b.getAttribute = (k) => (k === "data-os26-tap" ? name : null); return b; });
+  inside(false, named); named.forEach((b) => p.d.click({ target: b }));
+  need((p.win.__os26Picks || []).map((x) => x.name).join() === "laser|xrf|70w,material|Rubber" && !p.win.__os26Tap && named.every((b) => b.busy), "early.js: every choice with a name (data-os26-tap) is kept, in order, and never pressed again by its place.");
+  const src = readFileSync("src/pages/Settings.jsx", "utf8"), picks = src.match(/<button [^\n]*?aria-pressed/g) || [];
   need(picks.length === 5 && picks.every((x) => /data-os26-tap=|className="lset-bar-b"/.test(x)), "Settings.jsx: every machine, laser and material button needs a data-os26-tap (those of the slim bar, which is never drawn ahead, the class lset-bar-b).");
+  need(/useState\(\(\) => \{[\s\S]{0,200}tapped\(\{ \.\.\.start, \.\.\.fromSaved\(saved\(\)\) \}, window\.__os26Picks\)/.test(src), "Settings.jsx: last time's choice, then the early taps, must be in the first drawing: put in later, the old choice wins over the tap.");
+  need((src.match(/className="lset-empty" ref=\{nothing\}/g) || []).length === 2, "Settings.jsx: both \"no settings\" messages (no table for the laser, none for the material) need ref={nothing}, or a pick in the slim bar leaves them out of sight.");
 }
 need(/<script>[^\n]*__os26Want/.test(readFileSync("shopify-theme/snippets/os26-script.liquid", "utf8")), "snippets/os26-script.liquid must hold early.js in the page itself.");
 need(/earlyAdd\(\);/.test(entry) && /data-os26-adds=\{product\.handle\}/.test(readFileSync("src/components/ui.jsx", "utf8")), "entry.jsx must do the add that was tapped early (earlyAdd, data-os26-adds on AddButton).");

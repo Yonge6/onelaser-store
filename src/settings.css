@@ -133,7 +133,7 @@
 .lset-tip span { color: var(--text); }
 .lset-tip b { display: block; font-weight: 600; color: var(--title); }
 
-.lset-empty { display: grid; justify-items: center; gap: 8px; margin-top: 32px; padding: 48px 24px; border-radius: 16px; background: var(--page); text-align: center; color: var(--muted); }
+.lset-empty { scroll-margin-top: calc(var(--lset-top) + var(--lset-bar) + 12px); display: grid; justify-items: center; gap: 8px; margin-top: 32px; padding: 48px 24px; border-radius: 16px; background: var(--page); text-align: center; color: var(--muted); }
 .lset-empty h2 { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--title); }
 .lset-answer .lset-empty { margin-top: 0; }
 .lset-tip[hidden] { display: none; }
