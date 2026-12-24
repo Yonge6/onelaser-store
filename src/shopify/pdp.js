@@ -964,7 +964,7 @@
     const returns = rowLink(/refund-policy/), warranty = rowLink(/warranty/), support = rowLink(/contact-us/);
     card(returns, own(returns?.querySelector("span")), words(returns?.querySelector("small")));
     card(warranty, words(tileLink(/warranty/)) || own(warranty?.querySelector("span")), words(warranty?.querySelector("small")));
-    card(support, own(support?.querySelector("span")), "Lifetime support · (626) 800-4130");
+    card(support, own(support?.querySelector("span")), "Lifetime support\u00a0· (626) 800-4130"); // the dot stays on the first line
     block.append(acts, list);
     const phone = matchMedia("(max-width: 749px)");
     const place = () => (phone.matches ? rowList.before(block) : tileList.before(block));
