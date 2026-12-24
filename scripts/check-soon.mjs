@@ -41,6 +41,8 @@ try {
   [globalThis.window, globalThis.document] = was;
   for (const f of ["src/shopify/entry.jsx", "src/shopify/pagetext.js", "src/lib.js", "src/components/Assistant.jsx"]) if (/pathname\.(?:match|endsWith)\([^\n]*products/.test(read(f)) || !/productHandle\(\)/.test(read(f))) fails.push(`${f}: ask productHandle() (src/shopify/handle.js) which product the page is about`);
 }
+/* A machine of HIDDEN has no card anywhere, the one without a price (teaser) neither (gpt-review 12-24, blocked). */
+if (!/return to && x && soon\(handle\) && !HIDDEN\.includes\(handle\) \?/.test(read("src/lib.js"))) fails.push("src/lib.js teaser(): a machine of HIDDEN must have no card on the home page either (!HIDDEN.includes(handle))");
 /* A product that cannot be found (a draft) is an empty one in Liquid: it must leave nothing behind, or the page's whole script stops (12-24). */
 {
   const got = await new Liquid().parseAndRender(read("shopify-theme/snippets/os26-product-data.liquid").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "").replace(/\{%- render [^%]*-%\}/g, ""), { p: { id: "", handle: "", title: "", type: "", variants: [] }, kind: "machine" });

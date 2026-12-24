@@ -29,7 +29,7 @@ export const products = SHOP ? mergeLive(catalog.products).map(known).filter((p)
    the card leads (teasers in snippets/os26-data.liquid): on the live store only once the product itself can be opened there. */
 export const teaser = (handle) => {
   const to = shopData().teasers?.[handle], x = COMPARE_EXTRA[handle];
-  return to && x && soon(handle) ? { handle, ...x, kind: "machine", to, teaser: true, variants: [], images: [], available: false } : null;
+  return to && x && soon(handle) && !HIDDEN.includes(handle) ? { handle, ...x, kind: "machine", to, teaser: true, variants: [], images: [], available: false } : null;
 };
 export const byHandle = Object.fromEntries(products.map((p) => [p.handle, p]));
 export const machines = products.filter((p) => p.kind === "machine");

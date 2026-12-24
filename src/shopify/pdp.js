@@ -1277,9 +1277,10 @@
     const pad = (n) => String(n).padStart(2, "0");
     const count = document.createElement("span");
     count.className = "os26-media-count";
-    const paint = () => { count.textContent = `${pad(at() + 1)} / ${pad(on().length)}`; };
+    const paint = () => { for (const x of [count, ...viewer.querySelectorAll(".os26-media-arrow")]) x.hidden = on().length < 2; count.textContent = `${pad(at() + 1)} / ${pad(on().length)}`; };
     const step = (d) => {
       const list = on(), b = list[(at() + d + list.length) % list.length];
+      if (!b) return;
       b.click();
       rail?.scrollTo({ left: b.parentElement.offsetLeft - rail.offsetLeft - 80, behavior: "smooth" });
     };

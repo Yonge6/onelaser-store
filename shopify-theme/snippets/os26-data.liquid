@@ -107,7 +107,7 @@ window.__OS26__ = {
   {%- if os26_page == 'home' -%}
     {%- assign os26_p = all_products['cobra-galvo-fiber-laser-marking-machine'] -%}{%- assign os26_to = os26_p.url -%}
     {%- if os26_p.id == blank and theme.role != 'main' -%}{%- assign os26_to = shop.metafields.os26.galvo_preview.value -%}{%- endif %}
-  teasers: { {{ 'cobra-galvo-fiber-laser-marking-machine' | json }}: {{ os26_to | json }} },
+  teasers: { {{ 'cobra-galvo-fiber-laser-marking-machine' | json }}: {{ os26_to | default: '' | json }} },
   {%- endif %}
   live: {
     {%- for os26_set in os26_sets -%}

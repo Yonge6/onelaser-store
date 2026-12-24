@@ -83,5 +83,16 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
 { const pdp = readFileSync("src/shopify/pdp.js", "utf8"); if (!/const on = \(\) => thumbs\.filter\(\(b\) => shown\(b\.parentElement\)\)/.test(pdp) || /thumbs\[\(at|pad\(thumbs\.length\)/.test(pdp) || !/const list = shots\(\)\.filter\(shown\), i = list\.indexOf\(li\)/.test(pdp) || !/attributeFilter: \["data-os26-version"\]/.test(pdp)) bad.push("pdp.js: the gallery's count, arrows and full-screen pictures must leave out the hidden version's (shown)");
   if (!/const shown = \(li\) => li\.style\.display !== "none";/.test(pdp)) bad.push("pdp.js: shown() reads the inline style spin.js sets; the computed one is none for every picture but one on a desktop, and the enlarged view then holds a single picture");
   if (!/const shots = \(\) => /.test(pdp) || !/new MutationObserver\(dress\)\.observe\(gallery/.test(pdp)) bad.push("pdp.js: the pictures to enlarge must be asked anew at each tap (shots()): picking an option brings a picture that was not there at the start, and a tap on it opened nothing of ours"); }
+// the version picked (gpt-review 12-24, blocked): never an empty picture area, no change to a picture that is not the page's own, a clip for each version
+if (!/if \(start\) seen\(\); else setTimeout\(seen, \d+\);/.test(js)) bad.push("spin.js version(): after hiding the other version's pictures, seen() must bring one that may show, or the picture area stays white");
+if (/querySelectorAll\(`img\[src\*="-\$/.test(js) || !/img\[src\*="\/os26-"\]\[src\*="-\$\{other\.key\}\.webp"\]/.test(js)) bad.push("spin.js version(): swap only the theme's own pictures (/os26-…); the cart's picture says which version was bought");
+{
+  const { Liquid } = await import("liquidjs"), src = readFileSync("shopify-theme/snippets/os26-gallery-video.liquid", "utf8").replace(/\{% doc %\}[\s\S]*?\{% enddoc %\}/, "");
+  for (const m of liquid.matchAll(/when '([\w-]+)'(?:(?!\n +when )[\s\S])*?assign spin_models = '([\w,]+)'/g)) {
+    const seen = new Set();
+    for (const v of m[2].split(",")) { const html = await new Liquid().parseAndRender(src, { product: { handle: m[1], selected_or_first_available_variant: { title: "" } }, place: "big", model: v }), clip = /<source src="([^"]+)"/.exec(html)?.[1]; if (!clip || seen.has(clip) || !html.toLowerCase().includes(` ${v}"`)) bad.push(`os26-gallery-video.liquid: ${m[1]} ${v} has no clip of its own, or not its name`); seen.add(clip); }
+    if (seen.size < 2) bad.push(`os26-gallery-video.liquid: ${m[1]} needs a clip for each of ${m[2]}`);
+  }
+}
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with a lid or door opening, 5 languages`);

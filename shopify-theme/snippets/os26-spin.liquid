@@ -67,6 +67,7 @@
   {%- assign spin_mark = spin_list[0] | upcase -%}
   {%- assign spin_picked = product.selected_or_first_available_variant.title -%}
   {%- assign spin_away = '' -%}
+  {%- assign spin_drawn = spin_list[0] -%}{%- for m in spin_list -%}{%- assign mark = m | upcase -%}{%- if spin_picked contains mark -%}{%- assign spin_drawn = m -%}{%- endif -%}{%- endfor -%}
   {%- capture spin_versions -%}[
     {%- for m in spin_list -%}
       {%- assign mark = m | upcase -%}
@@ -93,6 +94,6 @@
 {%- endif -%}
 {%- if spin_name != blank -%}
   {{ 'os26-spin.css' | asset_url | stylesheet_tag }}
-  <script type="application/json" id="os26-spin-data">{"first":{% if spin_first != '' %}{{ spin_first | asset_url | json }}{% else %}null{% endif %},"name":{{ spin_name | json }},"opens":{{ spin_opens | json }},"at":{{ spin_at }},"start":{{ spin_start }},"models":{{ spin_versions | default: '[]' }}}</script>
+  <script type="application/json" id="os26-spin-data">{"first":{% if spin_first != '' %}{{ spin_first | asset_url | json }}{% else %}null{% endif %},"name":{{ spin_name | json }},"opens":{{ spin_opens | json }},"at":{{ spin_at }},"start":{{ spin_start }},"drawn":{{ spin_drawn | json }},"models":{{ spin_versions | default: '[]' }}}</script>
   <script src="{{ 'os26-spin.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}

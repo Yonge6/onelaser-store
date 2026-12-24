@@ -257,6 +257,7 @@ for (const name of names) {
   }
   // the user (12-20): "让每个模块讲一组功能，点开弹窗尽量不要重复": on the Hydra Gen2 pages a section, a picture and a feature belong to
   // one popup only, no card opens a part of a section another card opens, and what a card says is true of this size
+    if (family === "galvo") for (const [re, why] of NEVER.galvo.slice(0, 1)) { const hit = re.exec(readFileSync(`theme-patches/${name}`, "utf8") + readFileSync("src/components/galvo.js", "utf8")); if (hit) say(`the page or the assistant says "${hit[0]}": ${why}`); }
   {
     const hy2 = family === "hydra2", size = /hydra-(\d+)-gen2/.exec(name)?.[1] || "", seenIn = new Map();
     const once = (what, where) => { if (seenIn.has(what)) say(`"${what}" is told by two popups, "${seenIn.get(what)}" and "${where}": one group of features each`); seenIn.set(what, where); };

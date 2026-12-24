@@ -11,7 +11,7 @@
   const row = gallery?.querySelector(".product-thumbnail-has-video-wrapper"); // the small pictures, the theme's phone tabs, the video's capsule
   const chip = row?.querySelector(":scope > .product-thumbnail-video-wrapper");
   if (!data || !chip || typeof HTMLDialogElement !== "function") return; // the theme's own way stays: the video in the big picture's place
-  const { opens, at, start: HERO = 3, models = [], ...base } = JSON.parse(data.textContent);
+  const { opens, at, start: HERO = 3, models = [], drawn, ...base } = JSON.parse(data.textContent);
   let { first, name } = base; // first: none for a machine without 360°; opens: "lid" or "door", what its other pictures show opening; at: the picture m1-m7 were taken at; HERO: the picture it starts on; models: a machine sold in two versions, each with its own pictures and clip (version() below)
   const url = (k) => first.replace("-c00.webp", `-${k}.webp`);
 
@@ -231,13 +231,22 @@
     const items = (on) => on.away.flatMap((n) => [...gallery.querySelectorAll(`[data-media-id$="-${n}"], [data-target$="-${n}"]`)]);
     const version = (m) => {
       if (gallery.dataset.os26Version === m.key) return;
-      const fresh = !gallery.dataset.os26Version && m.first === first; // the version the theme drew the page with
+      const start = !gallery.dataset.os26Version, fresh = start && m.key === drawn && m.first === first; // the version the theme drew the page with
       gallery.dataset.os26Version = m.key;
       for (const other of models) for (const li of items(other)) li.style.display = "";
       for (const li of items(m)) li.style.display = "none"; // the store pictures that name another version
       for (const s of gallery.querySelectorAll("slider-component")) s.resetPages?.();
-      // pictures on the page itself that carry the version's mark: os26-…-f30.webp and os26-…-m60.webp are the same view
-      for (const other of models) if (other !== m) for (const i of document.querySelectorAll(`img[src*="-${other.key}.webp"]`)) i.src = i.src.replace(`-${other.key}.webp`, `-${m.key}.webp`);
+      // the picture in view was the other version's: the theme brings the picked option's own; without one, the first that may show (gpt-review 12-24)
+      const seen = () => {
+        const on = gallery.querySelector(".product__media-list .is-active");
+        if (on && on.style.display !== "none") return;
+        const li = [...gallery.querySelectorAll(".product__media-list [data-media-id]")].find((x) => x.style.display !== "none");
+        if (li) gallery.querySelector(`[data-target="${li.dataset.mediaId}"] button`)?.click();
+      };
+      if (start) seen(); else setTimeout(seen, 900);
+      // the page's own pictures that carry the version's mark: os26-…-f30.webp and os26-…-m60.webp are the same view. Only the theme's files
+      // (os26-): a picture of the product itself, in the cart for one, says what was bought and stays (gpt-review 12-24)
+      for (const other of models) if (other !== m) for (const i of document.querySelectorAll(`img[src*="/os26-"][src*="-${other.key}.webp"]`)) i.src = i.src.replace(`-${other.key}.webp`, `-${m.key}.webp`);
       if (fresh) return;
       ({ first, name } = m);
       halt(); img = {}; shown = ""; started = false; state = "Drag to turn"; // the angle stays
