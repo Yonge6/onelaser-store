@@ -265,7 +265,8 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-group-item--words h3 { font-size: 20px; line-height: 28px; }
 .os26-group-item--words p { margin-top: 8px; padding: 0; font-size: 16px; line-height: 24px; }
 .os26-group-item--words:nth-last-child(1 of .os26-group-item--words):nth-child(1 of .os26-group-item--words) { grid-column: 1 / -1; }
-.os26-group:has(> :nth-child(3 of .os26-group-item--words)) > .os26-group-item--words { grid-column: span 2; }
+/* three beside each other only where there is room: on a phone they stood letter under letter (12-23) */
+@media (min-width: 750px) { .os26-group:has(> :nth-child(3 of .os26-group-item--words)) > .os26-group-item--words { grid-column: span 2; } }
 dialog.os26-sheet:has(.os26-group) { height: min(92vh, 1000px); }
 /* every picture of a feature popup: two thirds of the full height (the user, 12-21: "高度降低1/3，这个模块都是"), whole and with
    no empty bands, so two thirds of the width too; its words stand beside it. With one picture only there is no magnifier,

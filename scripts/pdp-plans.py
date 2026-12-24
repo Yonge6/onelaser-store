@@ -157,7 +157,7 @@ def xrf(two):
     return dict(
         family="xrf2" if two else "xrf", grid=True, heading="Why makers pick %s." % name, text="Five things you notice from the first job.", more_heading="More %s features." % name,
         cards=[
-            dict(size="top", claim="1,200 mm/s · True %s" % g, title="Finish orders in less time.", text="Desktop size, 1,200 mm/s, and the detail stays sharp.",
+            dict(size="top", claim="1,200 mm/s · %s" % g, title="Finish orders in less time.", text="Desktop size, 1,200 mm/s, and the detail stays sharp.",
                  lead="Quick starts and stops cut the time between lines, so photos, patches and signs come off the bed sooner.",
                  facts="1,200 mm/s engraving|True %s acceleration|%s" % (g, "8–15% less time than Gen1" if two else "Timed on four materials"), image_asset="os26-hero-still-xrf-maker.webp",
                  video=CLIP + "c/o/v/e6d156544ed24afab9984669ebdc60fe.mp4", sections=k["speed"],
@@ -530,7 +530,7 @@ def cobra(n):
                  video=CLIP + ("c/o/v/699cc51ffcc24fb7a98952e2bdcd44dc.mp4" if n == 10 else "c/vp/0bb41c33620c49619ad4a83a40f05ae4/0bb41c33620c49619ad4a83a40f05ae4.HD-720p-4.5Mbps-80116598.mp4"), sections="", items=[
                      ("DSP_5f57c37d-209d-444f-a0cf-31f47dafc10c.webp", "Where the time goes", "Less overshoot and faster recovery after each turn. The figures here are the team's own, next to a standard machine.")],
                  proof="Why he chose the Cobra after 10 years", proof_by="OneLaser", proof_video="UxN-bVOpAKg"),
-            dict(size="top", claim="3W / 5W infrared option", title="Mark bare metal, too.", text="Add an infrared module to mark aluminum, brass, copper and more.",
+            dict(size="top", claim="3W or 5W infrared", title="Mark bare metal, too.", text="Add an infrared module to mark aluminum, brass, copper and more.",
                  lead="A CO₂ laser can't mark bare metal. The infrared module can, right on the same machine.",
                  facts="3W or 5W module|Aluminum, brass, copper|Sold separately", image=SHOP + PIC["ir"], sections="", items=[
                      (PIC["ir"], "Add it when you need it", "The 3W and 5W infrared modules are sold separately. They mount beside the CO₂ head and run from LightBurn."),

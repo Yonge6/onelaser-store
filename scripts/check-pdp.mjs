@@ -245,6 +245,7 @@ for (const name of names) {
   for (const c of cores) {
     if (!c.claim) say(`core tile "${c.title}" has no claim (the big short line)`);
     else if (c.claim.length > 24) say(`core tile claim "${c.claim}" is too long for a small tile on a phone`);
+    else if (c === cores[0] && c.claim.length > 18) say(`the first tile's claim "${c.claim}" stands on one line in 32 px on a phone and is cut off there: 18 characters at most`);
     // the team's speed comparison is the cover of the XRF speed card and takes turns with the film (the user, 12-21)
     if (/^xrf/.test(family) && c.title === "Finish orders in less time." && !(c.worded && c.video && /cover-speed/.test(c.image_asset || ""))) say(`core tile "${c.title}" lost the team's speed picture or its film: scripts/pdp-plans.py, speed_cover()`);
     // a picture with words of its own is shown whole and never under the tile's words (12-23: "Up to 3x faster" was cut and lay under "2,000 mm/s")
@@ -388,6 +389,8 @@ if (/data-os26-addons/.test(rows) || /selleasy_lb_upsell"\]:not\(/.test(read("sr
 
 const css = read("src/shopify/pdp.css");
 if (!/\.lb-upsell-ppa-card-product:has\(\.lb-spc-details-checkbox:checked\)/.test(css) || !/closest\?\.\("\.os26-pdp \.lb-upsell-ppa-card-product"\)/.test(read("src/shopify/pdp.js"))) fails.push("the add-ons (Selleasy) keep their one-card look, a ticked row in blue, and a click anywhere on a row ticks it (pdp.css, pdp.js)");
+// a popup's icon items side by side only where there is room: outside a min-width query the rule beats the phone's "one under the other"
+if (/^\.os26-group:has\([^{]*\{ grid-column: span 2; \}/m.test(css)) fails.push("pdp.css: the rule that sets three icon items side by side must stand in @media (min-width: 750px), or a phone shows them letter under letter");
 // the user (12-17): the core tiles' claims are in the secondary blue; red stays for price, promotions and the main button
 // a card opens at a heading named in English; on a translated page that heading reads otherwise, so the translation
 // keeps the English words on it (data-os26-en) and the card looks there first

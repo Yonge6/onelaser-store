@@ -663,7 +663,7 @@
  "When the power comes back, the machine goes on with the job it was on.": "Cuando vuelve la luz, la máquina retoma el trabajo en curso.",
  "A Class {0} machine with switches on the lid, side panels and scrap door.": "Una máquina de Clase {0} con interruptores en la tapa, los paneles laterales y la puerta de residuos.",
  "Class {0} machine": "Máquina de Clase {0}",
- "{0}W / {1}W infrared option": "Infrarrojo {0}W / {1}W",
+ "{0}W or {1}W infrared": "Infrarrojo {0}W o {1}W",
  "Add it when you need it": "Añádelo cuando lo necesites",
  "Power outage? Pick up where you stopped": "¿Se fue la luz? Sigue donde te quedaste",
  "Rotary port": "Puerto para rotatorio",
