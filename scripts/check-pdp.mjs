@@ -65,7 +65,7 @@ if (names.length < 13) fails.push(`theme-patches holds ${names.length} machine t
     }
   }
   if (!/\.os26-hl-core \.os26-hl-more \{[^}]*color: var\(--pdp-accent\)/.test(read("src/shopify/pdp.css"))) fails.push('src/shopify/pdp.css: "Details" on the dark tiles must be the light blue (var(--pdp-accent))');
-  const css = read("src/shopify/pdp.css").replace(/@media \(max-width: 749px\)[\s\S]*/, "");
+  const css = read("src/shopify/pdp.css").replace(/@media \(max-width: 749px\) \{\n[\s\S]*/, "");
   if (!/#os26-layer \.ai-pill, body:has\(\.os26-pdp\) #os26-header \.to-top \{ right: \d+px; \}/.test(css) || (css.match(/\.(?:ai-pill|to-top) \{[^}]*\bright:/g) || []).length !== 1) fails.push('src/shopify/pdp.css: the assistant button and "back to top" stand on one line: one rule sets "right" for both');
 }
 
@@ -391,6 +391,8 @@ const css = read("src/shopify/pdp.css");
 if (!/\.lb-upsell-ppa-card-product:has\(\.lb-spc-details-checkbox:checked\)/.test(css) || !/closest\?\.\("\.os26-pdp \.lb-upsell-ppa-card-product"\)/.test(read("src/shopify/pdp.js"))) fails.push("the add-ons (Selleasy) keep their one-card look, a ticked row in blue, and a click anywhere on a row ticks it (pdp.css, pdp.js)");
 // a popup's icon items side by side only where there is room: outside a min-width query the rule beats the phone's "one under the other"
 if (/^\.os26-group:has\([^{]*\{ grid-column: span 2; \}/m.test(css)) fails.push("pdp.css: the rule that sets three icon items side by side must stand in @media (min-width: 750px), or a phone shows them letter under letter");
+// the spec list on a phone: a longer language must wrap, or the page gets wider than the screen (German +56 px, French +36 px)
+for (const rule of [".os26-spec-link { white-space: normal; }", ".spec-accordion-header .spec-group-title { flex: 1 1 0; min-width: 0; }"]) if (!css.includes(`@media (max-width: 749px) { ${rule} }`)) fails.push(`pdp.css: a phone needs "${rule}", or longer languages push the page wider than the screen`);
 // the user (12-17): the core tiles' claims are in the secondary blue; red stays for price, promotions and the main button
 // a card opens at a heading named in English; on a translated page that heading reads otherwise, so the translation
 // keeps the English words on it (data-os26-en) and the card looks there first
