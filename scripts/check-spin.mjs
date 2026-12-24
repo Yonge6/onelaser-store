@@ -81,6 +81,7 @@ if ((js.match(/^ +handOver\(\);/gm) || []).length < 2) bad.push("spin.js: call h
 }
 // a machine in two versions: the count, the arrows and the full-screen pictures go through the shown version's only
 { const pdp = readFileSync("src/shopify/pdp.js", "utf8"); if (!/const on = \(\) => thumbs\.filter\(\(b\) => shown\(b\.parentElement\)\)/.test(pdp) || /thumbs\[\(at|pad\(thumbs\.length\)/.test(pdp) || !/const list = shots\(\)\.filter\(shown\), i = list\.indexOf\(li\)/.test(pdp) || !/attributeFilter: \["data-os26-version"\]/.test(pdp)) bad.push("pdp.js: the gallery's count, arrows and full-screen pictures must leave out the hidden version's (shown)");
+  if (!/const shown = \(li\) => li\.style\.display !== "none";/.test(pdp)) bad.push("pdp.js: shown() reads the inline style spin.js sets; the computed one is none for every picture but one on a desktop, and the enlarged view then holds a single picture");
   if (!/const shots = \(\) => /.test(pdp) || !/new MutationObserver\(dress\)\.observe\(gallery/.test(pdp)) bad.push("pdp.js: the pictures to enlarge must be asked anew at each tap (shots()): picking an option brings a picture that was not there at the start, and a tap on it opened nothing of ours"); }
 if (bad.length) { console.error("360° view:\n  " + bad.slice(0, 20).join("\n  ")); process.exit(1); }
 console.log(`360° view: ${sets.length} machine(s), ${machines.filter(([, o]) => o).length} with a lid or door opening, 5 languages`);

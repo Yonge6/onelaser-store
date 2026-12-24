@@ -1267,7 +1267,7 @@
 
   /* ---------- the big picture: arrows and a count, as in the design draft (desktop; phones swipe) ---------- */
   const gallery = $("media-gallery");
-  const shown = (li) => getComputedStyle(li).display !== "none";
+  const shown = (li) => li.style.display !== "none"; // put away by spin.js (the other version's); not the computed value: on a desktop the theme itself hides all but the picture in view
   const thumbs = gallery ? [...gallery.querySelectorAll(".thumbnail-list__item button.thumbnail")] : [];
   const viewer = gallery && $("slider-component[id^='GalleryViewer']", gallery);
   if (viewer && thumbs.length > 1) {
