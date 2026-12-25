@@ -146,6 +146,8 @@ export function jobFit(handle) {
    same cards (CompareVersions.jsx; the user, 12-24: "还是有很多不一样的地方，你仔细核对"). key: how the page names the picked version (spin.js) and
    how the option's title names it. The clips: the turning renders on white, as on the home card. facts: the page's own spec list
    (scripts/pdp-plans.py), checked by scripts/check-pdp.mjs. */
+/** Which version these ticked options name ("f30" / "m60"), whatever stands before them: a page may ask for a package first. */
+export const versionIn = (values) => { for (const v of values) { const m = /f30|m60/i.exec(v || ""); if (m) return m[0].toLowerCase(); } return undefined; };
 export const VERSIONS = {
   "cobra-galvo-fiber-laser-marking-machine": {
     popup: "F30 or M60?", // the table under the choice of the laser, opened by the same words

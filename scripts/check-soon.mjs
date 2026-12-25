@@ -77,18 +77,58 @@ try {
   }
   if (/os26_v\b|os26_words|os26_marks/.test(src)) fails.push("Product-specs-accordion.liquid reads the words of a row again to find an owed number: only the tick os26_owed decides (see the note above)");
   if (!/"type": "checkbox",\s*"id": "os26_owed",[^}]*"default": false/.test(src)) fails.push("Product-specs-accordion.liquid: the row block needs its checkbox os26_owed (default false) in the schema");
-  if (!/class owed\(tuple\):/.test(read("scripts/pdp-plans.py")) || !/if type\(row\)\.__name__ == "owed":[^\n]*\n\s*spec\["blocks"\]\["row_%d_%d" % \(g, r\)\]\["settings"\]\["os26_owed"\] = True/.test(read("scripts/pdp-templates.py"))) fails.push("pdp-plans.py owed() and pdp-templates.py: a row written with owed() must get the tick os26_owed in its template");
-  /* Tick and x together. The plain shapes of an owed number ("xx", an x at a unit's or a size's place, a lone x) need the tick; a tick needs an x
-     in its row, or a real number would stay hidden on the live site. Rows are told by their type: one without a label counts too. */
-  const shape = (b) => { const t = `${b.value || ""} | ${b.value_note || ""}`.replace(/<[^>]+>/g, " ").toLowerCase(); return /xx/.test(t) || /(^|[^a-z0-9])x\s*(v|w|kw|a|lbs?|kg|in|mm|cm|hz)\b/.test(t) || /[×*]\s*x\s*([×*]|in\b|mm\b)/.test(t) || /(^|[^a-z0-9])x\s*[×*]/.test(t) || /(^|\|)\s*x\s*(\||$)/.test(t); };
-  for (const [v, want] of [["xx lb", true], ["X lb", true], ["xV", true], ["110 V (xA)", true], ["x", true], ["x × x × x in", true], ["15.7 × x × 27 in", true], ["400 × 310 × x mm", true], ["Windows (x64), macOS", false], ["IPX4", false], ["400 x 310 x 686 mm", false], ["400x310x686mm, 110 V", false], ['15.7" x 12.2" x 27"', false], ["X-axis, fixed", false], ["All-steel wheels on X and Y", false], ["3x faster than glass", false]]) if (shape({ value: v }) !== want) fails.push(`check-soon.mjs shape(): "${v}" is ${want ? "an owed number" : "a real value"} and is taken for the other`);
+  if (!/class owed\(tuple\):/.test(read("scripts/pdp-plans.py")) || !/if isinstance\(row, PLANS\.owed\):[^\n]*\n\s*spec\["blocks"\]\["row_%d_%d" % \(g, r\)\]\["settings"\]\["os26_owed"\] = True/.test(read("scripts/pdp-templates.py"))) fails.push("pdp-plans.py owed() and pdp-templates.py: a row written with owed() must get the tick os26_owed in its template");
+  /* Tick and x together, by ONE rule (shape), read in the value and in its note. A row in which it finds an owed number needs the tick; a ticked
+     row in which it finds none would hide a real number on the live site. Rows are told by their type: one without a label counts too.
+     An owed number is: "xx"; a lone x where a number stands (before a unit, among the × of a size, before or after another x, alone); an x
+     inside a number ("6x lb", "68x.0 mm", "2x0V"). Not one: the "by" of a size between two numbers ("400 x 310", "400x310"), x64, IPX4, X-axis,
+     "3x faster". */
+  const UNIT = "(?:v|w|kw|va|a|lbs?|kg|in|mm|cm|ft|hz|khz|%)";
+  const shape = (b) => { const t = `${b.value || ""} | ${b.value_note || ""}`.replace(/<[^>]+>/g, " ").replace(/[″"]/g, " in ").toLowerCase();
+    return /xx/.test(t)
+      || new RegExp(`(^|[^a-z0-9])x\\s*${UNIT}(?![a-z0-9])`).test(t)            // x V, xA, x lb
+      || /[×*]\s*x(?![a-z0-9])/.test(t) || /(^|[^a-z0-9])x\s*[×*]/.test(t)      // 15.7 × x × 27
+      || /(^|[^a-z0-9])x\s+x(?![a-z0-9])/.test(t)                                // 400 x x 686
+      || /(^|\|)\s*x\s+\d/.test(t) || /(^|\|)\s*x\s*(\||$)/.test(t)              // x 310 x 686, a lone x
+      || new RegExp(`\\dx\\s*${UNIT}(?![a-z0-9])`).test(t)                       // 6x lb, 2xkg, 22xV, 6x mm
+      || /\dx[.,]\d/.test(t)                                                      // 68x.0, 2x.5
+      || /\dx\d+\s*(?:v|w|kw|va|a|lbs?|kg|hz|khz)(?![a-z0-9])/.test(t); };       // 2x0V: no size ends in a volt
+  for (const [v, want, note] of [["xx lb", true], ["X lb", true], ["xV", true], ["110 V (xA)", true], ["x", true], ["x × x × x in", true], ["15.7 × x × 27 in", true], ["400 × 310 × x mm", true],
+    ["6x lb", true], ["62 lb", true, "2xkg"], ["62 lb", true, "2x.5 kg"], ["15.7 × 12.2 × 27 in", true, "400 × 310 × 68x.0 mm"], ["15.7 × 12.2 × 27 in", true, "400 x 310 x 6x mm"], ["15.7 × 12.2 × 27 in", true, "400 x x 686 mm"], ["15.7 × 12.2 × 27 in", true, "x 310 x 686 mm"],
+    ["110V 60Hz / 22xV 50Hz", true], ["110V 60Hz / 220V 5xHz", true], ["110V / 2x0V", true], ["XXXW", true], ["62 lb", true, "xx kg"],
+    ["Windows (x64), macOS", false], ["IPX4", false], ["400 x 310 x 686 mm", false], ["15.7 × 12.2 × 27 in", false, "400 x 310 x 686 mm"], ["15.7 × 12.2 × 27 in", false, "400x 310x 686 mm"], ["15.7 × 12.2 × 27 in", false, "400 x310 x686mm"], ["400x310x686mm, 110 V", false],
+    ['15.7" x 12.2" x 27"', false], ["15.7 in x 12.2 in x 27 in", false], ["X-axis, fixed", false], ["All-steel wheels on X and Y", false], ["3x faster than glass", false], ["Up to 500.5 W", false], ["1.2 kW", false, "Max. load, 2 axes"], ["110V 60Hz / 220V 50Hz", false], ["AC 100–240 V", false]])
+    if (shape({ value: v, value_note: note }) !== want) fails.push(`check-soon.mjs shape(): "${v}${note ? ` | ${note}` : ""}" is ${want ? "an owed number" : "a real value"} and is taken for the other`);
+  /* The four figures the Cobra Galvo page still owes: each row is there, and is either ticked or a number with its unit ("62" alone, or an empty
+     value, is no figure). */
+  const REAL = { "Machine size": /^\d[\d.]* × \d[\d.]* × \d[\d.]* in\b/, "Net weight": /^\d[\d.,]* lb\b/, "Power supply": /^(AC )?\d[\d–-]* ?V\b/, "Power consumption": /^(Up to )?\d[\d,]*(\.\d+)? ?k?W\b/ };
+  for (const [label, v, want] of [["Machine size", "15.7 × 12.2 × 27 in (400 × 310 × 686 mm)", true], ["Net weight", "62 lb (28 kg)", true], ["Power supply", "110V 60Hz / 220V 50Hz", true], ["Power supply", "AC 100–240 V", true], ["Power consumption", "Up to 500 W", true], ["Power consumption", "1,200 W", true], ["Power consumption", "1.2 kW", true],
+    ["Net weight", "62", false], ["Power consumption", "500", false], ["Power supply", "", false], ["Machine size", "15.7 × 12.2 in", false]]) if (REAL[label].test(v) !== want) fails.push(`check-soon.mjs REAL: "${label}: ${v}" is ${want ? "a full figure" : "no full figure"} and is taken for the other`);
+  const judge = (name, all) => { // the problems of one template's spec rows
+    const out = [], say = (b) => `"${b.label || "(no label)"}: ${b.value}${b.value_note ? ` | ${b.value_note}` : ""}"`;
+    for (const b of all) {
+      if (shape(b) && !b.os26_owed) out.push(`theme-patches/${name}: ${say(b)} holds an x for a number and is not ticked: the live site would print it. Write the row with owed() in scripts/pdp-plans.py`);
+      if (b.os26_owed && !shape(b)) out.push(`theme-patches/${name}: ${say(b)} is ticked as owed and holds no owed number: the live site would hide a real figure. Write it as a plain row in scripts/pdp-plans.py`);
+    }
+    if (name === GALVO) for (const [label, re] of Object.entries(REAL)) {
+      const b = all.find((x) => x.label === label);
+      if (!b) out.push(`theme-patches/${name}: the spec list has no row "${label}"`);
+      else if (!b.os26_owed && !shape(b) && !re.test(b.value || "")) out.push(`theme-patches/${name}: ${say(b)} needs its number and its unit (as "${{ "Machine size": "15.7 × 12.2 × 27 in", "Net weight": "62 lb", "Power supply": "110 V", "Power consumption": "500 W" }[label]}"), or stays owed()`);
+    }
+    return out;
+  };
+  { // judge() itself, on rows as the reviews named them
+    const base = [["Machine size", "15.7 × 12.2 × 27 in"], ["Net weight", "62 lb"], ["Power supply", "110 V"], ["Power consumption", "500 W"]].map(([label, value]) => ({ label, value, value_note: "" }));
+    const swap = (label, more) => base.map((b) => (b.label === label ? { ...b, ...more } : b));
+    for (const [what, rows, bad] of [["four real figures", base, 0], ["6x lb without a tick", swap("Net weight", { value: "6x lb" }), 1], ["68x.0 mm in a note, without a tick", swap("Machine size", { value_note: "400 × 310 × 68x.0 mm" }), 1],
+      ["a weight without its unit", swap("Net weight", { value: "62" }), 1], ["an empty voltage", swap("Power supply", { value: "" }), 1], ["a row gone", base.slice(1), 1],
+      ["a tick left on a real size whose note says 400 x 310 x 686 mm", swap("Machine size", { value_note: "400 x 310 x 686 mm", os26_owed: true }), 1], ["an owed row, ticked", swap("Net weight", { value: "xx lb", os26_owed: true }), 0],
+      ["a row without a label that holds xx lb", [...base, { label: "", value: "xx lb" }], 1], ["x64 in another row", [...base, { label: "Computer", value: "Windows (x64), macOS" }], 0]])
+      if (judge(GALVO, rows).length !== bad) fails.push(`check-soon.mjs judge(): ${what} gives ${judge(GALVO, rows).length} problem(s), expected ${bad}: ${judge(GALVO, rows).join(" / ").slice(0, 200)}`);
+  }
   for (const name of readdirSync("theme-patches").filter((f) => /^product\..*\.json$/.test(f))) {
     const all = Object.values(JSON.parse(read(`theme-patches/${name}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).filter((b) => b.type === "row").map((b) => b.settings);
-    const say = (b) => `"${b.label || "(no label)"}: ${b.value}${b.value_note ? ` | ${b.value_note}` : ""}"`;
-    for (const b of all) {
-      if (shape(b) && !b.os26_owed) fails.push(`theme-patches/${name}: ${say(b)} holds an x for a number and is not ticked: the live site would print it. Write the row with owed() in scripts/pdp-plans.py`);
-      if (b.os26_owed && !/x/i.test(`${b.value} ${b.value_note || ""}`)) fails.push(`theme-patches/${name}: ${say(b)} is ticked as owed and holds no x: the live site would hide a real number. Write it as a plain row in scripts/pdp-plans.py`);
-    }
+    fails.push(...judge(name, all));
     const left = all.filter((b) => b.os26_owed).map((b) => b.label || b.value);
     if (left.length && !(name === GALVO && NOT_YET.includes(HANDLE))) fails.push(`theme-patches/${name}: ${left.join(", ")} still owed (an x for the number); ask the team for the numbers (scripts/pdp-plans.py) before the machine goes on sale`);
     if (name === GALVO) console.log(`Cobra Galvo, figures still open: ${left.join(", ") || "none"}`);

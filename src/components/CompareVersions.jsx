@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { figure, t, tf } from "../i18n.js";
 import { asset, byHandle, money } from "../lib.js";
-import { VERSIONS } from "../data/compare.js";
+import { VERSIONS, versionIn } from "../data/compare.js";
 import { useCardClip } from "./cardClip.jsx";
 import TalkBand from "./TalkBand.jsx";
 
@@ -9,7 +9,9 @@ import TalkBand from "./TalkBand.jsx";
    (CompareEntry, CompareMachines.jsx). The table is the page's own: the buttons open it as "F30 or M60? See the difference"
    under the choice of the laser does (data-os26-anchor, src/shopify/pdp.js). They are links to it: in the theme editor and in a browser
    without <dialog> there are no popups, and the table stands in the page. */
-const picked = () => /f30|m60/i.exec(document.querySelector("variant-selects input:checked, variant-selects option:checked")?.value || "")?.[0].toLowerCase() || document.querySelector("media-gallery")?.dataset.os26Version;
+/* Read in the page's own buy box alone (the one pdp.js works in), and among all its ticked options: a picker of another product
+   earlier in the page, or a package asked for before the version, named the wrong one (gpt-review 12-24, blocked). */
+const picked = () => versionIn([...(document.querySelector(".os26-pdp .product__info-container")?.querySelectorAll("variant-selects input:checked, variant-selects option:checked") || [])].map((x) => x.value)) || document.querySelector("media-gallery")?.dataset.os26Version;
 /** The version ticked in the buy box. spin.js marks it on the gallery too, but not in a browser without <dialog> (gpt-review 12-24, blocked), so the choice itself is heard. */
 function usePicked(first) {
   const [key, setKey] = useState(() => picked() || first);

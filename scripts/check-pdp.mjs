@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
-import { VERSIONS } from "../src/data/compare.js";
+import { VERSIONS, versionIn } from "../src/data/compare.js";
 
 const fails = [];
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one
@@ -248,7 +248,8 @@ for (const name of names) {
     const table = Object.values(sections[order.find((k) => sections[k].type === "product-comparison-table")]?.blocks || {})[0]?.settings || {}, told = {};
     for (let i = 1; table[`row${i}_feature`]; i++) told[table[`row${i}_feature`]] = [table[`row${i}_val1`], table[`row${i}_val2`]];
     const both = VERSIONS["cobra-galvo-fiber-laser-marking-machine"].list;
-    { const js = readFileSync("src/components/CompareVersions.jsx", "utf8"); if (!/document\.addEventListener\("change", see\)/.test(js) || !/const picked = \(\) => \/f30\|m60\/i\.exec\(document\.querySelector\("variant-selects input:checked/.test(js)) say('CompareVersions.jsx: "Now Viewing" follows the choice in the buy box itself; spin.js does not run in every browser'); }
+    { const js = readFileSync("src/components/CompareVersions.jsx", "utf8"); if (!/document\.addEventListener\("change", see\)/.test(js) || !/const picked = \(\) => versionIn\(\[\.\.\.\(document\.querySelector\("\.os26-pdp \.product__info-container"\)\?\.querySelectorAll\("variant-selects input:checked, variant-selects option:checked"\)/.test(js) || /document\.querySelector\("variant-selects/.test(js)) say('CompareVersions.jsx: "Now Viewing" follows the choice in the page\'s own buy box (.os26-pdp .product__info-container), read among all its ticked options with versionIn(); spin.js does not run in every browser, and another product\'s picker on the page is not this one');
+      for (const [values, want] of [[["Cobra Galvo F30 - 30W Fiber"], "f30"], [["With rotary", "Cobra Galvo M60 - 60W MOPA"], "m60"], [["With rotary"], undefined], [[], undefined], [[undefined, "m60"], "m60"]]) if (versionIn(values) !== want) say(`compare.js versionIn(${JSON.stringify(values)}) gives ${versionIn(values)}, expected ${want}`); }
     if (!/href: "#Compare"/.test(readFileSync("src/components/CompareVersions.jsx", "utf8"))) say("CompareVersions.jsx: its buttons are links to #Compare, for the theme editor and browsers without popups");
     if (table.col_2_title !== both[0].key.toUpperCase() || table.col_3_title !== both[1].key.toUpperCase()) say(`the table F30 / M60 has its columns the other way round: ${table.col_2_title}, ${table.col_3_title}`);
     if (table.section_id !== "Compare") say('the table F30 / M60 (section id "Compare") is gone: the cards at the end of the page open it');
