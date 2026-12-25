@@ -1042,6 +1042,12 @@
     const words = !e.defaultPrevented && !e.target.closest("a, button") && e.target.closest("#MainContent .Slide-introduction-footenote");
     if (words) words.closest(".swiper-slide")?.querySelector(".video-popup-trigger")?.click();
   });
+  // the team's own video popup closes with Escape too, as every other popup here does
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const film = [...document.querySelectorAll('[class^="video-modal-"]')].find((m) => m.style.display === "block");
+    film?.querySelector(".modal-close")?.click();
+  });
   // another site's form (the brochure) in a frame: the shop's own pages may not be framed, that site's form may
   document.addEventListener("click", (e) => {
     const call = e.target.closest("[data-os26-book]");
