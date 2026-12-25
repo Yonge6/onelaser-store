@@ -182,6 +182,7 @@ ul { list-style: none; }
 .drawer-foot .drawer-phone { flex: 0 0 auto; }
 .drawer-foot .store-btn svg, .drawer-foot .store-btn span { display: inline-block; }
 .drawer-phone { display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px; border-radius: 50px; box-shadow: inset 0 0 0 1px #dfe2e8; font-size: 14px; font-weight: 500; color: #1d1d1f; white-space: nowrap; } .drawer-phone svg { color: var(--brand); }
+@media (max-width: 389px) { .drawer-foot .store-btn { padding: 0 12px; font-size: 14px; line-height: 20px; } .drawer-foot .drawer-phone { padding: 0 12px; } } /* a small phone: the call button and the number still share one row */
 .drawer-foot .drawer-lang { flex: 1 1 100%; border: 0; } .drawer-foot .drawer-lang summary { padding: 8px 4px; }
 .drawer-foot .drawer-lang > button { padding: 8px 4px 8px 34px; }
 
@@ -1726,7 +1727,7 @@ ul { list-style: none; }
   .il-slim > nav { justify-content: flex-start; gap: 6px; padding: 0 12px; }
   .il-slim a { height: 32px; padding: 0 14px; line-height: 32px; }
   .il-strip > div { justify-content: flex-start; gap: 8px; padding: 8px 12px 9px; }
-  .il-strip a { width: 88px; height: auto; min-height: 104px; padding: 8px 6px 10px; grid-template-rows: 52px 1fr; }
+  .il-strip a { width: min-content; min-width: 88px; height: auto; min-height: 104px; padding: 8px 6px 10px; grid-template-rows: 52px 1fr; } /* as wide as its longest word: "Attachments" in bold (the tile of the open page) stood out of an 88px tile onto the next one */
   .il-strip span, .il-strip img { width: 52px; height: 52px; }
   .il-strip b { font-size: 14px; line-height: 20px; }
   .il-body { display: block; }
@@ -6015,6 +6016,8 @@ body:has(.ip-bar) .ai-pill, .pdp ~ .ai-pill { bottom: 104px; }
 .su-desc table { display: block; width: 100% !important; max-width: 100%; margin: 0 0 16px; border-collapse: collapse; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 14px; line-height: 20px; }
 .su-desc :is(img, video) { max-width: 100%; height: auto; } .su-desc iframe { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; }
 .su-desc p, .su-desc ul { margin: 0 0 12px; } .su-desc ul { padding-left: 20px; list-style: disc; } .su-desc div a { color: var(--accent-ink); }
+/* the store's apps pin a second "Add to Cart" bar to the bottom of a product page: this page has its own (.su-bar), two would stack on a phone */
+body:has(.su) :is(.sticky-cart-bar, .ewck-s-atc-w) { display: none !important; }
 .su-bar { justify-content: center; height: auto; padding: 10px 24px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--su-line); box-shadow: none; }
 .su-bar > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1300px; } .su-bar p { min-width: 0; }
 .su-bar b { display: block; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--su-ink); } .su-bar p span { display: block; overflow: hidden; font-size: 14px; line-height: 20px; color: var(--su-soft); text-overflow: ellipsis; white-space: nowrap; }

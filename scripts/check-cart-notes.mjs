@@ -18,6 +18,10 @@ if (!/os26_final[^]*final sale/i.test(s)) bad.push('when a final-sale item is in
 // the warranty badge: 3/2/1 years only for a cart whose machines all have it (Warranty Policy: X Series and Hydra)
 const w = readFileSync("shopify-theme/snippets/os26-cart-warranty.liquid", "utf8"), drawer = readFileSync("theme-patches/cart-drawer.liquid", "utf8");
 if (!/if os26_three and os26_one == false and os26_other == false -%\}<p>3\/2\/1-Year Warranty/.test(w) || !/contains 'cobra'\s*assign os26_one = true/.test(w) || !/else -%\}<p>Limited Warranty/.test(w)) bad.push("os26-cart-warranty: 3/2/1 years is for X Series and Hydra carts only, 1 year for Cobra, else \"Limited Warranty\"");
+// each badge it can show is in the cart's word list, so it changes with the language on every page (number gaps as {0})
+{ const keys = JSON.parse(readFileSync("src/locales/pages/cart/keys.json", "utf8")); let n = 0;
+  for (const m of w.matchAll(/<p>([^<]+)<\/p>/g)) { n += 1; let i = 0; const k = m[1].replace(/\d+/g, () => `{${i++}}`); if (!keys.includes(k)) bad.push(`os26-cart-warranty: "${m[1]}" has no entry "${k}" in src/locales/pages/cart/keys.json (and zh, ja, es, fr, de beside it): the badge would stay English`); }
+  if (n < 3) bad.push("os26-cart-warranty: its three badges were not found as <p>…</p>"); }
 if (!/contains 'Warranty' -%\}\{% render 'os26-cart-warranty' %\}/.test(drawer)) bad.push("theme-patches/cart-drawer.liquid: the warranty badge must come from os26-cart-warranty");
 /* "Pairs well with your machine", drawn for real: an accessory sold in versions is offered in the version for every machine
    in the cart, or not at all. An XRF next to a Hydra once got the Hydra's PiBurn OMNI (gpt-review 12-21). */

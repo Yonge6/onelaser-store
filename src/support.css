@@ -154,7 +154,7 @@
 /* The story form is the store's own form app, printed by the theme right under the page (templates/page.os26-stories.json):
    same column as the text above it. */
 .tt_os26-stories #MainContent > .shopify-section ~ .shopify-section { max-width: 1248px; margin: 0 auto; padding: 0 24px 80px; }
-.tt_os26-stories #MainContent > .shopify-section ~ .shopify-section .globo-formbuilder { max-width: 860px; margin: 0 auto; }
+.tt_os26-stories #MainContent > .shopify-section ~ .shopify-section .globo-formbuilder { max-width: 860px; margin: 0 auto; position: relative; z-index: 0; isolation: isolate; } /* the form app gives its fields a layer of 100, above the menu bar (40): while scrolling they showed through it and took its taps */
 /* the form's own title says the same as the heading above it ("Share your story"): shown once */
 .tt_os26-stories #MainContent .globo-formbuilder .g-container > .header { display: none; }
 

@@ -184,5 +184,12 @@ if (process.argv.includes("--live")) {
   }
   if (!fails.length) console.log(`support pages: consent wording, form address and topics equal ${LIVE_URL} today; the rewards rules, rewards and questions equal the loyalty app's`);
 }
+/* The form app lays its fields on a layer of 100; the menu bar is on 40. Wherever one of its forms is drawn, its box keeps
+   those layers to itself (isolation), or the fields show through the bar while scrolling and take its taps (seen on the
+   testimonials page on a phone, 12-24; on the old pages before). */
+for (const [f, where] of [["src/support.css", ".tt_os26-stories"], ["src/shopify/pages.css", "#MainContent"]]) {
+  const rule = readFileSync(f, "utf8").split("\n").find((l) => l.startsWith(where) && /\.globo-formbuilder \{/.test(l)) || "";
+  if (!/position: relative; z-index: 0; isolation: isolate;/.test(rule)) fails.push(`${f}: the form app's box (${where} … .globo-formbuilder) must keep its layers to itself: "position: relative; z-index: 0; isolation: isolate;"`);
+}
 if (fails.length) { console.error(`\n[support pages] ${fails.length} problem(s):\n  ${fails.join("\n  ")}\n(see the notes at the top of scripts/check-support-pages.mjs for the fix)`); process.exit(1); }
 console.log(`support pages: ${Object.values(KEEP).flat().length} items of the live pages kept, consent wording word for word, story form in the template`);
