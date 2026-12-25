@@ -35,7 +35,30 @@ function draft(what, file, change, stop, line, old, skip = []) {
     if (!stop.test(err)) fails.push(`${what}: must stop with ${stop}, ${err ? `stopped with "${err.slice(0, 160)}"` : "went through"}`);
     if (readdirSync(out).length) fails.push(`${what}: stopped, but pages were written`);
   } else if (err) fails.push(`${what}: must go through, stopped with "${err.slice(0, 200)}"`);
-  else for (const f of names) if (readFileSync(join(out, f), "utf8") !== today[f] && !(old && f === file) && !skip.includes(f)) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
+  else for (const f of names) {
+    const now = readFileSync(join(out, f), "utf8");
+    if (now === today[f] || (old && f === file) || skip.includes(f)) continue;
+    if (f !== file || !kept(parse(readFileSync(join(src, f), "utf8")), parse(now), f)) fails.push(`${what}: ${f} comes out different from theme-patches/${f}`);
+  }
+}
+/* A setting of the team's differs between an old sample and today (picker_type "button", now "dropdown"): the page may come out with the sample's
+   own value, as long as the generator leaves that setting alone in today's page too (gpt-review 12-24, blocked: it stopped the build).
+   Anything the generator writes, and any part more or less, still has to come out as today. */
+function kept(sample, now, file) {
+  const twin = parse(today[file]), same = (d) => { const c = structuredClone(d); for (const s of Object.values(c.sections)) for (const b of [s, ...Object.values(s.blocks || {})]) delete b.settings; return c; };
+  if (!isDeepStrictEqual(same(twin), same(now))) return false;
+  for (const [k, s] of Object.entries(now.sections)) for (const id of [null, ...Object.keys(s.blocks || {})]) {
+    const at = (d) => (id ? d.sections[k]?.blocks?.[id] : d.sections[k])?.settings || {}, a = at(now), b = at(twin), was = at(sample);
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) if (!isDeepStrictEqual(a[key], b[key])) {
+      if (!isDeepStrictEqual(a[key], was[key])) return false; // the generator wrote it
+      if (key in a) b[key] = a[key]; else delete b[key];
+    }
+  }
+  const src = join(tmp, `in${++n}`), out = join(tmp, `out${n}`);
+  mkdirSync(src); mkdirSync(out);
+  for (const f of names) writeFileSync(join(src, f), f === file ? JSON.stringify(twin) : today[f]);
+  try { execFileSync("python3", ["-I", "scripts/pdp-templates.py", src, out], { stdio: "pipe" }); } catch { return false; }
+  return isDeepStrictEqual(parse(readFileSync(join(out, file), "utf8")), twin);
 }
 try {
   draft("today's draft", H7, () => {});
@@ -51,6 +74,9 @@ try {
   // the Cobra Galvo page from before its videos and their tab (gpt-review 12-24, blocked)
   const GV = "product.cobra-galvo.json", REEL = "slide_introduction_imgs_os26t";
   draft("Cobra Galvo before its videos", GV, (d) => { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, parse(gunzipSync(readFileSync("scripts/fixtures/cobra-galvo-before-videos.json.gz")).toString())); });
+  // the team chooses how the versions are picked; an old sample keeps its own choice, whatever today's is
+  const pick = (to) => (d) => { let hits = 0; for (const s of Object.values(d.sections)) for (const b of Object.values(s.blocks || {})) if (b.settings?.picker_type) { b.settings.picker_type = to; hits++; } if (!hits) fails.push("Cobra Galvo: no picker_type in the page, update this test"); };
+  for (const to of ["button", "dropdown"]) draft(`Cobra Galvo before its videos, versions as ${to}`, GV, (d) => { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, parse(gunzipSync(readFileSync("scripts/fixtures/cobra-galvo-before-videos.json.gz")).toString())); pick(to)(d); });
   const notab = (d) => { for (const s of Object.values(d.sections)) if (s.type === "sticky-tab-nav") s.block_order = s.block_order.filter((k) => s.blocks[k].settings.target_id !== "Reviews" || !delete s.blocks[k]); };
   draft("Cobra Galvo with its videos and their tab taken out", GV, (d) => { without(d, REEL); notab(d); }, /slide_introduction_imgs_os26t(, sticky_tab_nav_os26)? edited/);
   draft("Cobra Galvo with its videos taken out", GV, (d) => without(d, REEL), /slide_introduction_imgs_os26t edited/);

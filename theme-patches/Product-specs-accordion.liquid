@@ -50,32 +50,65 @@
     <div class="spec-accordion-list">
       {%- assign group_index = 0 -%}
       {%- for block in section.blocks -%}
-        {%- comment -%} A number the team still owes stands as x in the draft, in the value or in its note ("xx lb", "xV", "110 V (x A)"): the live theme never prints such a row. An x between two numbers is "by". Tried out in scripts/check-soon.mjs. {%- endcomment -%}
+        {%- comment -%} A number the team still owes stands as x in the draft, in the value or in its note ("xx lb", "xV", "110 V (x A)"): the live theme never prints such a row. An x between two numbers is "by", with or without spaces, unless a V, W, A, lb, kg or Hz follows ("1x0 V"). scripts/check-soon.mjs asks these very lines, so there is no second rule. {%- endcomment -%}
         {%- liquid
           assign os26_owed = false
           if theme.role == 'main' and block.type == 'row' and product.handle contains 'cobra-galvo'
-            assign os26_v = block.settings.value | append: ' | ' | append: block.settings.value_note | strip_html | newline_to_br | replace: '<br />', ' ' | replace: '(', ' ' | replace: ')', ' ' | replace: '/', ' ' | replace: ',', ' ' | replace: '.', ' ' | replace: ':', ' ' | replace: ';', ' ' | replace: '·', ' ' | replace: '×', ' * ' | replace: '–', ' ' | replace: '-', ' ' | downcase
-            assign os26_words = os26_v | split: ' '
-            assign os26_units = ',v,w,kw,a,lb,lbs,kg,in,mm,cm,ft,hz,°,°f,°c,'
-            assign os26_before = ''
-            for os26_w in os26_words
-              assign os26_next = os26_words[forloop.index] | slice: 0
-              assign os26_first = os26_w | slice: 0
-              assign os26_last = os26_w | slice: -1
-              assign os26_rest = os26_w | remove_first: 'x' | prepend: ',' | append: ','
-              if os26_w contains 'xx'
-                assign os26_owed = true
-              elsif os26_w == 'x'
-                unless '0123456789' contains os26_before and '0123456789' contains os26_next and os26_before != '' and os26_next != ''
+            assign os26_v = block.settings.value | append: ' | ' | append: block.settings.value_note | strip_html | newline_to_br | replace: '<br />', ' ' | replace: '"', ' in ' | replace: '″', ' in ' | replace: '×', ' * ' | downcase
+            if os26_v contains 'x'
+              assign os26_marks = '( ) [ ] / , . : ; · – - ± ~ ≈ ≤ ≥ + =' | split: ' '
+              for os26_m in os26_marks
+                assign os26_v = os26_v | replace: os26_m, ' '
+              endfor
+              assign os26_digits = '0 1 2 3 4 5 6 7 8 9' | split: ' '
+              assign os26_ends = 'x v w a k l h i m c f' | split: ' '
+              for os26_d in os26_digits
+                for os26_e in os26_ends
+                  assign os26_glued = os26_d | append: os26_e
+                  assign os26_apart = os26_d | append: ' ' | append: os26_e
+                  assign os26_v = os26_v | replace: os26_glued, os26_apart
+                endfor
+                assign os26_glued = 'x' | append: os26_d
+                assign os26_apart = ' x ' | append: os26_d
+                assign os26_v = os26_v | replace: os26_glued, os26_apart
+              endfor
+              assign os26_v = os26_v | replace: '    ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | strip
+              assign os26_words = os26_v | split: ' '
+              assign os26_units = ',v,w,kw,va,a,lb,lbs,kg,g,in,mm,cm,ft,hz,khz,mhz,ns,%,°,°f,°c,'
+              assign os26_before = ',none,'
+              assign os26_by = false
+              for os26_w in os26_words
+                assign os26_next = os26_words[forloop.index] | default: '' | slice: 0
+                assign os26_first = os26_w | slice: 0
+                assign os26_key = ',' | append: os26_w | append: ','
+                assign os26_rest = os26_w | remove_first: 'x' | prepend: ',' | append: ','
+                if os26_w contains 'xx'
                   assign os26_owed = true
-                endunless
-              elsif os26_first == 'x' and os26_units contains os26_rest
-                assign os26_owed = true
-              elsif os26_last == 'x' and '0123456789' contains os26_first
-                assign os26_owed = true
-              endif
-              assign os26_before = os26_last
-            endfor
+                elsif os26_w == 'x'
+                  assign os26_by = false
+                  if os26_next != '' and '0123456789' contains os26_next
+                    if ',in,mm,cm,ft,' contains os26_before or os26_before == '0'
+                      assign os26_by = true
+                    endif
+                  endif
+                  if os26_by == false and os26_words[forloop.index] != 'axis'
+                    assign os26_owed = true
+                  endif
+                elsif os26_first == 'x' and os26_units contains os26_rest
+                  assign os26_owed = true
+                elsif os26_by and ',v,w,kw,va,a,lb,lbs,kg,hz,khz,mhz,' contains os26_key
+                  assign os26_owed = true
+                endif
+                if '0123456789' contains os26_first
+                  assign os26_before = '0'
+                else
+                  assign os26_before = os26_key
+                  unless os26_w == 'x' or os26_w == '*'
+                    assign os26_by = false
+                  endunless
+                endif
+              endfor
+            endif
           endif
         -%}
         {%- if block.type == 'group' -%}

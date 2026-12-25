@@ -248,6 +248,7 @@ for (const name of names) {
     const table = Object.values(sections[order.find((k) => sections[k].type === "product-comparison-table")]?.blocks || {})[0]?.settings || {}, told = {};
     for (let i = 1; table[`row${i}_feature`]; i++) told[table[`row${i}_feature`]] = [table[`row${i}_val1`], table[`row${i}_val2`]];
     const both = VERSIONS["cobra-galvo-fiber-laser-marking-machine"].list;
+    { const js = readFileSync("src/components/CompareVersions.jsx", "utf8"); if (!/document\.addEventListener\("change", see\)/.test(js) || !/const picked = \(\) => \/f30\|m60\/i\.exec\(document\.querySelector\("variant-selects input:checked/.test(js)) say('CompareVersions.jsx: "Now Viewing" follows the choice in the buy box itself; spin.js does not run in every browser'); }
     if (!/href: "#Compare"/.test(readFileSync("src/components/CompareVersions.jsx", "utf8"))) say("CompareVersions.jsx: its buttons are links to #Compare, for the theme editor and browsers without popups");
     if (table.col_2_title !== both[0].key.toUpperCase() || table.col_3_title !== both[1].key.toUpperCase()) say(`the table F30 / M60 has its columns the other way round: ${table.col_2_title}, ${table.col_3_title}`);
     if (table.section_id !== "Compare") say('the table F30 / M60 (section id "Compare") is gone: the cards at the end of the page open it');

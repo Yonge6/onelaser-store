@@ -9,16 +9,15 @@ import TalkBand from "./TalkBand.jsx";
    (CompareEntry, CompareMachines.jsx). The table is the page's own: the buttons open it as "F30 or M60? See the difference"
    under the choice of the laser does (data-os26-anchor, src/shopify/pdp.js). They are links to it: in the theme editor and in a browser
    without <dialog> there are no popups, and the table stands in the page. */
-const picked = () => document.querySelector("media-gallery")?.dataset.os26Version || /f30|m60/i.exec(document.querySelector("variant-selects input:checked, variant-selects option:checked")?.value || "")?.[0].toLowerCase();
-/** The version the page shows; it follows the choice in the buy box (spin.js writes it on the gallery). */
+const picked = () => /f30|m60/i.exec(document.querySelector("variant-selects input:checked, variant-selects option:checked")?.value || "")?.[0].toLowerCase() || document.querySelector("media-gallery")?.dataset.os26Version;
+/** The version ticked in the buy box. spin.js marks it on the gallery too, but not in a browser without <dialog> (gpt-review 12-24, blocked), so the choice itself is heard. */
 function usePicked(first) {
   const [key, setKey] = useState(() => picked() || first);
   useEffect(() => {
-    const g = document.querySelector("media-gallery");
-    if (!g) return undefined;
-    const see = () => setKey(picked() || first), mo = new MutationObserver(see);
-    see(); mo.observe(g, { attributes: true, attributeFilter: ["data-os26-version"] });
-    return () => mo.disconnect();
+    const see = () => setKey(picked() || first), g = document.querySelector("media-gallery"), mo = new MutationObserver(see);
+    see(); document.addEventListener("change", see);
+    if (g) mo.observe(g, { attributes: true, attributeFilter: ["data-os26-version"] });
+    return () => { document.removeEventListener("change", see); mo.disconnect(); };
   }, [first]);
   return key;
 }
