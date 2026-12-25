@@ -71,6 +71,7 @@
 - [ ] 质保条款写进质保政策页和 `scripts/pdp-plans.py` 的 `WARRANTY["galvo"]`（同时从 `WARRANTY_OPEN` 里拿掉 galvo），再去掉 `snippets/os26-pdp.liquid` 里"条款稍后公布"的两句（`check-pdp.mjs` 会提醒），购物车的质保标记（`scripts/cart-drawer-snippets.mjs`）一起改。
 - [ ] 问答里的"什么时候能买"换掉；购买区加回运费和发货时间（方案里的 `delivery=`，现在是占位的 xx）。
 - [ ] 从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，再决定放进哪个菜单、分类和对比。
+  商品一上架，Cobra 8/10/14 页的切换条（`theme-patches/product-list-nav.liquid`）和导航里 Cobra 的型号会自动出现它；同时在后台把它加进 Cobra 系列和激光机分类，否则从 `COMING_SOON` 拿掉后导航里会不见。
 - [ ] 购物车里只有它时，推荐的只有 LightBurn 和培训，没有板材（`DRAWER_MATERIALS.galvo`）。团队确认它能打哪些材料、配哪个旋转轴后再加。
 - [ ] 参数里"Machine & electrical"的尺寸、重量、电压、功耗现在写 `xx`（`scripts/pdp-plans.py` 的 `spec_table`）：换成真数字。正式主题会自动藏掉还写着 x 的行；机器一开售，`check-soon.mjs` 不许再留 x。
 - [ ] 有宣传册表单后，把两处"See All Specs"/"Book A Free Call"换成 Download Brochure（`button`、`tiles`）；PDF 报价和快捷付款从 `COMING_SOON` 拿掉后自动出现。
