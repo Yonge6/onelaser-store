@@ -72,7 +72,10 @@
 - [ ] 问答里的"什么时候能买"换掉；购买区加回运费和发货时间（方案里的 `delivery=`，现在是占位的 xx）。
 - [ ] 从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，再决定放进哪个菜单、分类和对比。
 - [ ] 购物车里只有它时，推荐的只有 LightBurn 和培训，没有板材（`DRAWER_MATERIALS.galvo`）。团队确认它能打哪些材料、配哪个旋转轴后再加。
-- [ ] 随手买的四样是我们先选的（`src/data/site.js` 的 `OWN_PICKS`：PiBurn Galvo Grip 旋转轴、LightBurn、FiltraBox Micro 和它的滤芯）。请团队确认 Galvo Grip 装得上这台机器；配件应用里给它配好推荐后，页面自动换成应用的那一组。
+- [ ] 参数里"Machine & electrical"的尺寸、重量、电压、功耗现在写 `xx`（`scripts/pdp-plans.py` 的 `spec_table`）：换成真数字。正式主题会自动藏掉还写着 x 的行；机器一开售，`check-soon.mjs` 不许再留 x。
+- [ ] 有宣传册表单后，把两处"See All Specs"/"Book A Free Call"换成 Download Brochure（`button`、`tiles`）；PDF 报价和快捷付款从 `COMING_SOON` 拿掉后自动出现。
+- [ ] 视频模块第一张是自己的影片，后五张是其他机器的用户（卡片写明机型）；有人拍了 Cobra Galvo 后换掉。
+- [ ] 随手买的六样是我们先选的，一次三样，可以换一批（`src/data/site.js` 的 `OWN_PICKS`：PiBurn Galvo Grip 旋转轴、LightBurn、FiltraBox Micro、Compact X 和它们的滤芯）。请团队确认 Galvo Grip 装得上这台机器；配件应用里给它配好推荐后，页面自动换成应用的那一组。
 - [ ] 宣传图上的说法逐条核对：10,000 mm/s（振镜厂家的最高定位速度）、6.9 × 6.9 in、风冷、BSL 和 LightBurn、脚踏启动。
 - [ ] 重新生成购买页模板和主题文件，跑一遍全部检查，再传进草稿。
 - [ ] 后台核对 F30 和 M60 各自的 SKU 和价格，两个型号都要填价格（有一个是 0，商品页就不显示价格）。

@@ -227,6 +227,13 @@
             "target_id": "More-features"
           }
         },
+        "tab_Reviews": {
+          "type": "tab",
+          "settings": {
+            "title": "Reviews",
+            "target_id": "Reviews"
+          }
+        },
         "tab_Specs": {
           "type": "tab",
           "settings": {
@@ -245,6 +252,7 @@
       "block_order": [
         "tab_Highlights",
         "tab_Morefeatures",
+        "tab_Reviews",
         "tab_Specs",
         "tab_FAQS"
       ],
@@ -437,14 +445,14 @@
         "card_10": {
           "type": "card",
           "settings": {
-            "title": "See it, then press the pedal",
+            "title": "Serial numbers that count up",
             "group": "Ease of use",
-            "text": "A red light shows where the mark goes. Your foot starts it.",
-            "lead": "Fewer spoiled blanks, and both hands free for the next piece.",
-            "facts": "Red pointer light|Foot pedal start|Hands free",
-            "image_asset": "os26-galvo-aim.webp",
+            "text": "LightBurn moves to the next number, piece after piece.",
+            "lead": "Give every tag, tool or part its own number without typing each one.",
+            "facts": "Serial numbers|QR codes|Names from a list",
+            "image_asset": "os26-galvo-serial.webp",
             "sections": "",
-            "items": "os26-galvo-aim.webp | Check the spot before you mark | The red light traces the place on the piece. Move it until it sits right.\nicon:power | Start with your foot | Load, press the pedal, unload. Handy when the same part comes up again and again."
+            "items": "os26-galvo-serial.webp | Set the first number once | LightBurn adds one with each piece, so the next one is ready to mark.\nicon:folder | Got a spreadsheet? | Save it as a CSV file and LightBurn fills in a name or a part number on each piece."
           }
         },
         "card_11": {
@@ -463,6 +471,19 @@
         "card_12": {
           "type": "card",
           "settings": {
+            "title": "See it, then press the pedal",
+            "group": "Safety and reliability",
+            "text": "A red light shows where the mark goes. Your foot starts it.",
+            "lead": "Fewer spoiled blanks, and both hands free for the next piece.",
+            "facts": "Red pointer light|Foot pedal start|Hands free",
+            "image_asset": "os26-galvo-aim.webp",
+            "sections": "",
+            "items": "os26-galvo-aim.webp | Check the spot before you mark | The red light traces the place on the piece. Move it until it sits right.\nicon:power | Start with your foot | Load, press the pedal, unload. Handy when the same part comes up again and again."
+          }
+        },
+        "card_13": {
+          "type": "card",
+          "settings": {
             "title": "Know the safety basics",
             "group": "Safety and reliability",
             "text": "A Class 4 laser: goggles on, area clear, every time.",
@@ -473,17 +494,43 @@
             "items": "os26-galvo-safety.webp | Goggles made for this laser | Everyone in the room needs laser goggles rated for a 1064 nm fiber laser. Ordinary safety glasses don't stop it.\nos26-galvo-estop.webp | The Stop button is in front | It sits on the front panel, next to the power button.\nicon:box | Add the cover for bench work | The optional cover keeps hands out and helps block stray light.\nicon:air | Clear the fumes | Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter."
           }
         },
-        "card_13": {
+        "card_14": {
+          "type": "card",
+          "settings": {
+            "title": "No water to deal with",
+            "group": "Safety and reliability",
+            "text": "Fans cool the laser. Nothing to fill, drain or keep from freezing.",
+            "lead": "One less thing to buy and find room for.",
+            "facts": "Air-cooled|No water chiller|Both versions",
+            "image_asset": "os26-galvo-cooling.webp",
+            "sections": "",
+            "items": "os26-galvo-cooling.webp | Give the vents some space | Keep them clear on every side. Room temperature: 50–104 °F (10–40 °C)."
+          }
+        },
+        "card_15": {
           "type": "card",
           "settings": {
             "title": "Slim body, 6.9 in marking area",
             "group": "Size and setup",
-            "text": "An all-in-one body that leaves room on the bench. No water chiller.",
-            "lead": "Laser, controls and tower are one unit, cooled by air.",
-            "facts": "6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller",
+            "text": "One compact unit that leaves room on the bench.",
+            "lead": "Laser, controls and tower come as one unit.",
+            "facts": "6.9 × 6.9 in marking area|All-in-one body|Fits on a workbench",
             "image_asset": "os26-galvo-bench-f30.webp",
             "sections": "",
-            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area.\nicon:no-water | No water to maintain | Both lasers are cooled by air. Nothing to fill, drain or freeze.\nos26-galvo-ports.webp | Ports for what you add | Power, computer, foot pedal, rotary and USB key each have their own."
+            "items": "os26-galvo-field.webp | How big a mark can be | Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area."
+          }
+        },
+        "card_16": {
+          "type": "card",
+          "settings": {
+            "title": "Add what your shop needs",
+            "group": "Size and setup",
+            "text": "Start with the machine. Add a rotary, a cover or a fan later.",
+            "lead": "Buy what you need now. The rest can wait until the work asks for it.",
+            "facts": "Rotary|Protective cover|Exhaust fan",
+            "image_asset": "os26-galvo-addons.webp",
+            "sections": "",
+            "items": "os26-galvo-ports.webp | Each connection has its own port | Power, computer, foot pedal, rotary and USB key.\nicon:plug | Sold separately | The rotary, the cover and the fan are optional. Ask us which ones fit your work before you order."
           }
         }
       },
@@ -495,13 +542,160 @@
         "card_10",
         "card_11",
         "card_12",
-        "card_13"
+        "card_13",
+        "card_14",
+        "card_15",
+        "card_16"
       ],
       "settings": {
         "heading": "More Cobra Galvo features.",
         "text": "",
         "popup_only": "",
         "anchor": "More-features"
+      }
+    },
+    "slide_introduction_imgs_os26t": {
+      "type": "Slide-introduction-imgs",
+      "blocks": {
+        "video_1": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "",
+            "video_url": "shopify://files/videos/os26-galvo-beam-film.mp4",
+            "video_imgs": "",
+            "subtitle": "COBRA GALVO M60 · OFFICIAL FILM",
+            "content": "<p>From beam to mark, step by step</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "01 / 06"
+          }
+        },
+        "video_2": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=WD5has9K3IY",
+            "video_imgs": "shopify://shop_images/OneLaser-machine-video-WD5has9K3IY.jpg",
+            "subtitle": "DEMO HOST · OWNER STORY",
+            "content": "<p>A firefighter builds a laser business</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "02 / 06"
+          }
+        },
+        "video_3": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=RxgWwJg5kAk",
+            "video_imgs": "shopify://shop_images/RxgWwJg5kAk-HD.jpg",
+            "subtitle": "XRF GEN1 · OWNER STORY",
+            "content": "<p>Behind the Maker: nurse and maker Holly Whiteside</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "03 / 06"
+          }
+        },
+        "video_4": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=vf5KO_kGgmU",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-vf5KO_kGgmU.webp",
+            "subtitle": "HYDRA 16 GEN2 · OWNER STORY",
+            "content": "<p>A custom car interior shop's Hydra 16</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "04 / 06"
+          }
+        },
+        "video_5": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HdP62cQVzs0",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-HdP62cQVzs0.webp",
+            "subtitle": "HYDRA 16 GEN1 · OWNER STORY",
+            "content": "<p>The machine behind his best-selling maps</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "05 / 06"
+          }
+        },
+        "video_6": {
+          "type": "Slide-introduction-imgs",
+          "settings": {
+            "youtube_url": "https://www.youtube.com/watch?v=HhpgAgg2ZCs",
+            "video_imgs": "shopify://shop_images/OneLaser-Hydra_Gen2-hydra-video-HhpgAgg2ZCs.jpg",
+            "subtitle": "HYDRA 9 · OWNER STORY",
+            "content": "<p>The truth after a year with a Hydra 9</p>",
+            "head_title": "",
+            "description": "",
+            "author": "OneLaser",
+            "video_tags": "06 / 06"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ],
+      "name": "Slide introduction imgs",
+      "settings": {
+        "section_id": "Reviews",
+        "subtitle": "",
+        "subtitle_size": 12,
+        "subtitle_phone_size": 12,
+        "title": "See OneLaser at work.",
+        "title_size": 37,
+        "title_phone_size": 20,
+        "text_row": "left",
+        "text_row_phone": "left",
+        "description": "<p>Start with the Cobra Galvo film, then meet owners of other OneLaser machines. Each card names the machine shown.</p>",
+        "descr_size": 16,
+        "descr_phone_size": 14,
+        "text_links": "",
+        "text_links_size": 14,
+        "text_links_phone_size": 14,
+        "content_note": "",
+        "note_text_row": "left",
+        "note_text_row_phone": "center",
+        "max_width": 1280,
+        "padding_top": 60,
+        "padding_bottm": 60,
+        "padding_left": 40,
+        "padding_right": 40,
+        "padding_top_phone": 40,
+        "padding_bottm_phone": 40,
+        "padding_left_phone": 12,
+        "padding_right_phone": 12,
+        "arrange_pc": 3,
+        "arrange_ipad": 3,
+        "arrange_iphone": 1.3,
+        "note_size": 14,
+        "note_phone_size": 10,
+        "border_radius_size": 24,
+        "border_radius_phone_size": 24,
+        "show_pagination": true,
+        "show_sliding_width": true,
+        "show_height_content": true,
+        "slide_center": false,
+        "show_loop": false,
+        "show_buttons": true,
+        "background_color": "#f5f5f7",
+        "subcolor_heading": "#e73101",
+        "text_color": "",
+        "description_color": "#808080",
+        "text_links_color": "",
+        "content_bg": "#ffffff",
+        "border_bg": "#dedee3",
+        "note_color": "",
+        "img_video_radius": "24px 24px 0px 0px"
       }
     },
     "product_specs_accordion_os26": {
@@ -704,18 +898,42 @@
         "group_4": {
           "type": "group",
           "settings": {
-            "group_title": "Ports and options"
+            "group_title": "Machine & electrical"
           }
         },
         "row_4_1": {
           "type": "row",
           "settings": {
-            "label": "Ports",
-            "value": "Power, computer, foot pedal, rotary, USB key",
+            "label": "Machine size",
+            "value": "xx × xx × xx in",
             "value_note": ""
           }
         },
         "row_4_2": {
+          "type": "row",
+          "settings": {
+            "label": "Net weight",
+            "value": "xx lb",
+            "value_note": ""
+          }
+        },
+        "row_4_3": {
+          "type": "row",
+          "settings": {
+            "label": "Power supply",
+            "value": "xxx V",
+            "value_note": ""
+          }
+        },
+        "row_4_4": {
+          "type": "row",
+          "settings": {
+            "label": "Power consumption",
+            "value": "xxx W",
+            "value_note": ""
+          }
+        },
+        "row_4_5": {
           "type": "row",
           "settings": {
             "label": "Room temperature",
@@ -723,7 +941,21 @@
             "value_note": ""
           }
         },
-        "row_4_3": {
+        "group_5": {
+          "type": "group",
+          "settings": {
+            "group_title": "Ports and options"
+          }
+        },
+        "row_5_1": {
+          "type": "row",
+          "settings": {
+            "label": "Ports",
+            "value": "Power, computer, foot pedal, rotary, USB key",
+            "value_note": ""
+          }
+        },
+        "row_5_2": {
           "type": "row",
           "settings": {
             "label": "Optional",
@@ -761,7 +993,12 @@
         "group_4",
         "row_4_1",
         "row_4_2",
-        "row_4_3"
+        "row_4_3",
+        "row_4_4",
+        "row_4_5",
+        "group_5",
+        "row_5_1",
+        "row_5_2"
       ],
       "name": "Product-specs-accordion",
       "settings": {
@@ -1105,6 +1342,7 @@
     "os26_overview",
     "os26_highlights",
     "os26_more",
+    "slide_introduction_imgs_os26t",
     "product_specs_accordion_os26",
     "one_combination_blocks_os26",
     "product_feature_faq_os26",

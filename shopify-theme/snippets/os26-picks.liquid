@@ -34,7 +34,7 @@
       assign os26_mats = os26_mats | append: ',makerdepot-1-0mm-no-foam-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-1-5mm-heritage-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting,makerdepot-carbon-fiber-leatherette-sheets-12-20-5-pack-for-laser-engraving-cutting'
     when 'cobra-galvo-fiber-laser-marking-machine'
       assign os26_own = true
-      assign os26_want = ',piburn-galvo-grip-a-chuck-rotary-for-onelaser,lightburn-software-pro-license-key,filtrabox-micro,micro-filtrabox-replacement-filters'
+      assign os26_want = ',piburn-galvo-grip-a-chuck-rotary-for-onelaser,lightburn-software-pro-license-key,filtrabox-micro,micro-filtrabox-replacement-filters,filtrabox-compact-x,compact-x-filtrabox-replacement-filters'
   endcase
   assign os26_list = os26_want | append: os26_mats | remove_first: ',' | split: ','
   assign os26_booked = ',engineer-1-on-1-training-support,'

@@ -695,7 +695,7 @@ def follow(data, plan, sample):
     # the videos
     videos = dict(plan.get("videos", {}))
     for key, names in plan.get("reels", {}).items():
-        videos[key] = ([globals()[n] for n in names] + plan.get("more_films", {}).get(key, []), plan["lines"][key])
+        videos[key] = (videos.get(key, ([], ""))[0] + [globals()[n] for n in names] + plan.get("more_films", {}).get(key, []), plan["lines"][key])
     for key, (films, line) in videos.items():
         old = sections.get(key)
         kept = next((b for b in (old or {}).get("blocks", {}).values() if b["settings"].get("video_url")), None)
@@ -707,7 +707,7 @@ def follow(data, plan, sample):
             own = v == "film"
             cover = "" if own else ("shopify://shop_images/" + PLANS.COVER.get(v, "OneLaser-machine-video-%s.jpg" % v) if v in PLANS.V else "%shydra-video-%s.%s" % (HY, v, ext))
             blocks["video_%d" % i] = {"type": "Slide-introduction-imgs", "settings": {
-                "youtube_url": "" if own else "https://www.youtube.com/watch?v=" + v, **({"video_url": kept["settings"]["video_url"]} if own else {}), "video_imgs": cover, "subtitle": tag,
+                "youtube_url": "" if own else "https://www.youtube.com/watch?v=" + v, **({"video_url": plan.get("own_film") or kept["settings"]["video_url"]} if own else {}), "video_imgs": cover, "subtitle": tag,
                 "content": "<p>%s</p>" % title, "head_title": "", "description": "", "author": who, "video_tags": "%02d / %02d" % (i, len(films))}}
         s["blocks"], s["block_order"] = blocks, list(blocks)
     for key, name in plan.get("anchors", {}).items():

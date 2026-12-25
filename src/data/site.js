@@ -331,9 +331,9 @@ export const addOns = {
   cobra: ["onelaser-industrial-chiller-for-hydra-laser-engraver", "multi-function-rotary-axis-57-motor", "piburn-omni-for-onelaser", "filtrabox-compact-x", ...common],
   hydra: ["multi-function-rotary-axis-57-motor", "piburn-omni-for-onelaser", "filtrabox-compact-x", "2-inch-focal-lens-laser-engraver", ...common],
 };
-/* "Frequently bought together" on the page of a machine the add-ons app has no list for: our own, all of it in view
+/* "Frequently bought together" on the page of a machine the add-ons app has no list for: our own, three at a time with "Show others"
    (snippets/os26-picks.liquid, ownAddons() in src/shopify/swap.js). The rotary is PiBurn's for fiber and UV galvo lasers. */
-export const OWN_PICKS = { "cobra-galvo-fiber-laser-marking-machine": ["piburn-galvo-grip-a-chuck-rotary-for-onelaser", "lightburn-software-pro-license-key", "filtrabox-micro", "micro-filtrabox-replacement-filters"] };
+export const OWN_PICKS = { "cobra-galvo-fiber-laser-marking-machine": ["piburn-galvo-grip-a-chuck-rotary-for-onelaser", "lightburn-software-pro-license-key", "filtrabox-micro", "micro-filtrabox-replacement-filters", "filtrabox-compact-x", "compact-x-filtrabox-replacement-filters"] };
 /* The cart drawer's "Pairs well with it" (snippets/os26-cart-pairs.liquid, written by scripts/shopify-theme.mjs; after the
    cart drawer design the user chose 2026-12-11): for each machine in the cart, its family's add-ons above, the rotary,
    LightBurn and training first, then the rest; up to three that are in stock and not in the cart yet. Machines the

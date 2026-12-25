@@ -674,16 +674,21 @@ GALVO = dict(
              lead="Bring your logo or draw it on screen, then send it to the laser.",
              facts="LightBurn|BSL|Windows and macOS", image_asset=GV + "software.webp", sections="", items=[
                  (GV + "software.webp", "From screen to steel", "Place the artwork, choose your settings and mark. It works with LightBurn and BSL.")]),
-        dict(title="See it, then press the pedal", group=EU, text="A red light shows where the mark goes. Your foot starts it.",
-             lead="Fewer spoiled blanks, and both hands free for the next piece.",
-             facts="Red pointer light|Foot pedal start|Hands free", image_asset=GV + "aim.webp", sections="", items=[
-                 (GV + "aim.webp", "Check the spot before you mark", "The red light traces the place on the piece. Move it until it sits right."),
-                 ("icon:power", "Start with your foot", "Load, press the pedal, unload. Handy when the same part comes up again and again.")]),
+        dict(title="Serial numbers that count up", group=EU, text="LightBurn moves to the next number, piece after piece.",
+             lead="Give every tag, tool or part its own number without typing each one.",
+             facts="Serial numbers|QR codes|Names from a list", image_asset=GV + "serial.webp", sections="", items=[
+                 (GV + "serial.webp", "Set the first number once", "LightBurn adds one with each piece, so the next one is ready to mark."),
+                 ("icon:folder", "Got a spreadsheet?", "Save it as a CSV file and LightBurn fills in a name or a part number on each piece.")]),
         dict(title="Quick from mark to mark", group=EU, text="Mirrors steer the beam, so there's no heavy head to move.",
              lead="That is why a tray of tags goes fast.",
              facts="Mirror-steered beam|Up to 10,000 mm/s positioning|Good for batches", image_asset=GV + "batch.webp", sections="", items=[
                  (GV + "batch.webp", "Made for trays of small parts", "The mirrors are rated for positioning at up to 10,000 mm/s. Marking itself runs slower and depends on the metal and the depth."),
                  (GV + "optics.webp", "The part that does the work", "The mirrors sit right above this lens and aim the beam at the piece below.")]),
+        dict(title="See it, then press the pedal", group=SR, text="A red light shows where the mark goes. Your foot starts it.",
+             lead="Fewer spoiled blanks, and both hands free for the next piece.",
+             facts="Red pointer light|Foot pedal start|Hands free", image_asset=GV + "aim.webp", sections="", items=[
+                 (GV + "aim.webp", "Check the spot before you mark", "The red light traces the place on the piece. Move it until it sits right."),
+                 ("icon:power", "Start with your foot", "Load, press the pedal, unload. Handy when the same part comes up again and again.")]),
         dict(title="Know the safety basics", group=SR, text="A Class 4 laser: goggles on, area clear, every time.",
              lead="A fiber laser is strong and its beam can't be seen. Plan your space before the first job.",
              facts="Class 4 laser|Stop button on the machine|Optional protective cover", image_asset=GV + "safety.webp", sections="", items=[
@@ -691,14 +696,21 @@ GALVO = dict(
                  (GV + "estop.webp", "The Stop button is in front", "It sits on the front panel, next to the power button."),
                  ("icon:box", "Add the cover for bench work", "The optional cover keeps hands out and helps block stray light."),
                  ("icon:air", "Clear the fumes", "Marking metal makes fine dust and fumes. Vent them outdoors with an exhaust fan (sold separately), or use a fume filter.")]),
-        dict(title="Slim body, 6.9 in marking area", group=SS, text="An all-in-one body that leaves room on the bench. No water chiller.",
-             lead="Laser, controls and tower are one unit, cooled by air.",
-             facts="6.9 × 6.9 in marking area|All-in-one body|Air-cooled, no chiller", image_asset=GV + "bench-f30.webp", sections="", items=[
-                 (GV + "field.webp", "How big a mark can be", "Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area."),
-                 ("icon:no-water", "No water to maintain", "Both lasers are cooled by air. Nothing to fill, drain or freeze."),
-                 (GV + "ports.webp", "Ports for what you add", "Power, computer, foot pedal, rotary and USB key each have their own.")]),
+        dict(title="No water to deal with", group=SR, text="Fans cool the laser. Nothing to fill, drain or keep from freezing.",
+             lead="One less thing to buy and find room for.",
+             facts="Air-cooled|No water chiller|Both versions", image_asset=GV + "cooling.webp", sections="", items=[
+                 (GV + "cooling.webp", "Give the vents some space", "Keep them clear on every side. Room temperature: 50–104 °F (10–40 °C).")]),
+        dict(title="Slim body, 6.9 in marking area", group=SS, text="One compact unit that leaves room on the bench.",
+             lead="Laser, controls and tower come as one unit.",
+             facts="6.9 × 6.9 in marking area|All-in-one body|Fits on a workbench", image_asset=GV + "bench-f30.webp", sections="", items=[
+                 (GV + "field.webp", "How big a mark can be", "Up to 6.9 × 6.9 in (175 × 175 mm) at a time. Move the piece or the laser for the next area.")]),
+        dict(title="Add what your shop needs", group=SS, text="Start with the machine. Add a rotary, a cover or a fan later.",
+             lead="Buy what you need now. The rest can wait until the work asks for it.",
+             facts="Rotary|Protective cover|Exhaust fan", image_asset=GV + "addons.webp", sections="", items=[
+                 (GV + "ports.webp", "Each connection has its own port", "Power, computer, foot pedal, rotary and USB key."),
+                 ("icon:plug", "Sold separately", "The rotary, the cover and the fan are optional. Ask us which ones fit your work before you order.")]),
     ],
-    off=[], flow=["product_list_nav_os26", "main", "sticky_tab_nav_os26", "os26_banner", "os26_overview", "os26_highlights", "os26_more", "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26"],
+    off=[], flow=["product_list_nav_os26", "main", "sticky_tab_nav_os26", "os26_banner", "os26_overview", "os26_highlights", "os26_more", "slide_introduction_imgs_os26t", "product_specs_accordion_os26", "one_combination_blocks_os26", "product_feature_faq_os26"],
     series=[("cobra-8-90w-co2-laser-engraver-cutter", "Cobra 8"), ("cobra-10-100w-co2-laser-engraver-cutter", "Cobra 10"), ("cobra-14-130w-co2-laser-engraver-cutter", "Cobra 14"), ("cobra-galvo-fiber-laser-marking-machine", "Cobra Galvo")],
     self_label="Cobra Galvo",
     # the Hydra's banner and overview, for this machine (the user, 12-24): pictures by ChatGPT, words set by 3d-models/cobra-galvo/promo/make.mjs
@@ -714,7 +726,14 @@ GALVO = dict(
               film_text="See how the M60 turns light into a mark. Shown in red here, the real beam is invisible.",
               film_parts="MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light up to the laser head. | 11.2-17.6\nMirrors and lens | Two mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more, on certain metals. | 24.6-33"),
     trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",
-    nav=[n for n in NAV if n[0] != "Reviews"],  # no videos and no owners yet
+    nav=NAV,
+    # the videos, as on the Hydra's and the XRF Gen2's page (the user, 12-24: "还有哪些不同，需要补上"): its own film first; nobody has filmed one in
+    # a shop yet, so the rest are owners of other OneLaser machines, each card with its machine's name
+    new_reel=("slide_introduction_imgs_os26t", "os26_more"), own_film="shopify://files/videos/os26-galvo-beam-film.mp4",
+    videos={"slide_introduction_imgs_os26t": ([("film", "COBRA GALVO M60 · OFFICIAL FILM", "From beam to mark, step by step", "OneLaser", "")] + films("WD5has9K3IY", "RxgWwJg5kAk"), "")},
+    reels={"slide_introduction_imgs_os26t": ["INTERIORS", "MAPS", "YEARTRUTH"]},
+    lines={"slide_introduction_imgs_os26t": "Start with the Cobra Galvo film, then meet owners of other OneLaser machines. Each card names the machine shown."},
+    titles={"slide_introduction_imgs_os26t": "See OneLaser at work."}, anchors={"slide_introduction_imgs_os26t": "Reviews"},
     button=("Book A Free Call", "/pages/sales-consultation"),  # no brochure yet
     spec_table=[
         ("Laser", [
@@ -727,8 +746,12 @@ GALVO = dict(
         ("Controls and software", [
             ("Focus", "One-tap autofocus, button on the machine"), ("Start", "Foot pedal"), ("Positioning", "Red pointer light"), ("Stop", "Stop button on the machine"),
             ("Software", "LightBurn, BSL"), ("Computer", "Windows, macOS"), ("After a power outage", "Start the job again")]),
+        # x: a number the team still owes (the user, 12-24: "售价 你用 xxxx 代替 … 页面要完整 不要缺东西"). Never in the live theme (pdp.js), and
+        # check-soon.mjs stops the build when the machine goes on sale with one of them left
+        ("Machine & electrical", [
+            ("Machine size", "xx × xx × xx in"), ("Net weight", "xx lb"), ("Power supply", "xxx V"), ("Power consumption", "xxx W"), ("Room temperature", "50–104 °F (10–40 °C)")]),
         ("Ports and options", [
-            ("Ports", "Power, computer, foot pedal, rotary, USB key"), ("Room temperature", "50–104 °F (10–40 °C)"), ("Optional", "Rotary, protective cover, exhaust fan")]),
+            ("Ports", "Power, computer, foot pedal, rotary, USB key"), ("Optional", "Rotary, protective cover, exhaust fan")]),
     ],
     tiles=dict(tiles("galvo", ("#Specs", "See All Specs")), tcvx2='<p><a href="#Specs" title="See All Specs"><strong>See All Specs</strong></a></p>'),
     bullets=bullets(("30W fiber or 60W MOPA", "marks metal and ceramic."), ("Color on metal", "with the 60W M60."), ("360° tower", "plus handheld marking and one-tap focus."), ("Marking area", "6.9 × 6.9 in. Air-cooled, no chiller.")),

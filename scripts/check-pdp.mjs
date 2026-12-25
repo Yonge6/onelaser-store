@@ -236,6 +236,12 @@ for (const name of names) {
   if (family === "galvo") {
     if (sections[order[0]]?.type !== "product-list-nav" || !sections[order[0]].settings.self_label) say("the bar of the Cobra machines is not at the top of the page: plan[\"series\"] and plan[\"self_label\"] in scripts/pdp-plans.py");
     if (!/"os26-galvo-banner-f30\.webp"/.test(JSON.stringify(sections[order[order.indexOf("os26_highlights") - 2]]))) say("the wide banner comes before the all-features picture, as on the Hydra's page");
+    // what the Hydra's and the XRF Gen2's page have (the user, 12-24: "你仔细核对下 … 还有哪些不同，需要补上")
+    const reel = order.map((k) => sections[k]).find((s) => s.type === "Slide-introduction-imgs" && !s.disabled), films = reel ? reel.block_order.map((k) => reel.blocks[k].settings) : [];
+    if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "")) say("the videos (section Reviews) are gone, or the machine's own film is not the first of them");
+    if (sections.os26_more.block_order.length < 11) say(`only ${sections.os26_more.block_order.length} feature cards: the Hydra's and the XRF Gen2's page have 11`);
+    if (!Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).some((b) => b.settings.group_title === "Machine & electrical")) say('the spec list lacks "Machine & electrical" (size, weight, power), as on the other machines\' pages');
+    if (!/if os26_draft -%\}[^]*class="os26-total-more">See what you need to run it</.test(read("shopify-theme/snippets/os26-pdp.liquid"))) say('os26-pdp.liquid: the cost box of the draft needs "See what you need to run it"');
   }
   // our own wide pictures: there for both screens, and in both versions when the machine's mark is on them; the alt text says what the picture says
   for (const [id, s] of Object.entries(sections)) if (s.type === "os26-wide") for (const [k, w] of [["asset", "width"], ["asset_phone", "width_phone"]]) {
@@ -324,10 +330,10 @@ for (const name of names) {
         if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
       }
     }
-    if ((family === "galvo" ? parts.includes("Reviews") : !parts.includes("Reviews")) || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
+    if (!parts.includes("Reviews") || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
     if (hy2) for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     if (hy2) for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
-    films.forEach((f, i) => { if (f.video_url) return; if (!{ hydra2: /^HYDRA (7|9|13|16)( GEN[12])? · /, hydra1: /^HYDRA( \d+)?( GEN1)? · /, xrf: /^(XRF GEN1|X SERIES|XT \/ XRF|DEMO HOST) · /, xrf2: /^(XRF GEN[12]|X SERIES|XT \/ XRF|DEMO HOST) · /, vertigo: /^VERTIGO · /, cobra: /^COBRA 10 · /, galvo: /^COBRA GALVO · / }[family]?.test(f.subtitle) || !(f.video_imgs.includes(ids[i]) || f.video_imgs.endsWith("Meet_CO2_Laser_Cobra_Series.webp"))) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
+    films.forEach((f, i) => { if (f.video_url) return; if (!{ hydra2: /^HYDRA (7|9|13|16)( GEN[12])? · /, hydra1: /^HYDRA( \d+)?( GEN1)? · /, xrf: /^(XRF GEN1|X SERIES|XT \/ XRF|DEMO HOST) · /, xrf2: /^(XRF GEN[12]|X SERIES|XT \/ XRF|DEMO HOST) · /, vertigo: /^VERTIGO · /, cobra: /^COBRA 10 · /, galvo: /^(XRF GEN1|DEMO HOST|HYDRA (7|9|13|16)( GEN[12])?) · / }[family]?.test(f.subtitle) || !(f.video_imgs.includes(ids[i]) || f.video_imgs.endsWith("Meet_CO2_Laser_Cobra_Series.webp"))) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });
     if (size === "7" && ids.includes("ZQ_VhgOepXE")) say("the Hydra 7 has no glass tube: the glass-tube cutting test does not belong here");
     // printed in the picture, so no search of the words finds it: "we developed the new Q-Switch Fiber 30W / 50W Upgrade Kit"
     if (order.some((k) => !sections[k].disabled && JSON.stringify(sections[k]).includes("hydra-all-material-banner"))) say("the banner hydra-all-material-banner sells the fiber kit, which is not for sale yet");

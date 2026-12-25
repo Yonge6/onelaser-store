@@ -6,7 +6,7 @@
    Run after scripts/shopify-theme.mjs. */
 import { readFileSync } from "node:fs";
 import { Liquid } from "liquidjs";
-import { hideTwins, poolOf, showTurn, tickedOf, turnOf, withPicks } from "../src/shopify/swap.js";
+import { hideTwins, poolOf, showTurn, tickedOf, inView, turnOf, withPicks } from "../src/shopify/swap.js";
 import { ACCESSORIES, VERSION_FOR } from "../src/data/supplies.js";
 import { cartSnippets } from "./cart-drawer-snippets.mjs";
 import { addOns as ADD, COMING_SOON, DRAWER_FINAL_SALE, DRAWER_FIRST, DRAWER_MACHINES, DRAWER_MATERIALS, OWN_PICKS } from "../src/data/site.js";
@@ -73,7 +73,7 @@ for (const h of machines) {
   /* Liquid answers all_products for 20 products a page; a Hydra's page asks for up to 8 machines too (theme-patches/product-list-nav.liquid) */
   if (picks.length + 2 + (size ? 8 : 0) > 20) bad.push(`os26-picks on ${h}: ${picks.length} offers are more than a page can look up`);
 }
-/* a machine the app has no list for (the user, 12-24: "随手买 你添加一些"): our list in its order, marked so that the page draws all of it */
+/* a machine the app has no list for (the user, 12-24: "随手买 你添加一些"): our list in its order, marked so that the page draws it itself */
 for (const h of machines) {
   const html = await engine.parseAndRender(picksSrc, { product: { handle: h }, all_products: shop }), own = / data-own>/.test(html), want = OWN_PICKS[h];
   if (own !== !!want) bad.push(`os26-picks on ${h}: data-own must stand there only for a machine of OWN_PICKS (src/data/site.js)`);
@@ -81,6 +81,17 @@ for (const h of machines) {
 }
 for (const [h, list] of Object.entries(OWN_PICKS)) for (const x of list) if (!shop[x] || ACCESSORIES[x]?.booked) bad.push(`OWN_PICKS of ${h}: "${x}" is no product of the shop, or one that is booked`);
 if (!/dataset\.own === undefined \? null : ownAddons\(picks\)/.test(read("src/shopify/swap.js")) || !/if \(box\) \{ const kept = tickedOf\(own\); own\?\.remove\(\); swapAddons\(box, picks, kept\); \}/.test(read("src/shopify/swap.js")) || !/list\.append\(\.\.\.kept\);[^]*rows = \[\.\.\.kept, \.\.\.more\];/.test(read("src/shopify/swap.js"))) bad.push("swap.js: our own list is drawn for data-own, and goes when the app draws one, which takes over the rows that are ticked");
+{ // it has the button too, as beside the app's rows (the user, 12-24: "缺 换一批"): three at a time, every offer has its turn, a ticked one stays
+  for (const [h, list] of Object.entries(OWN_PICKS)) {
+    if (list.length < 4) bad.push(`OWN_PICKS of ${h}: ${list.length} offers, nothing to show others of`);
+    const turns = Math.ceil(list.length / 3), seen = new Set();
+    for (let at = 0; at < turns; at += 1) { const on = inView(list.length, at); if (on.filter(Boolean).length !== 3) bad.push(`swap.js inView: ${on.filter(Boolean).length} of ${list.length} at turn ${at}, not three`); on.forEach((x, i) => x && seen.add(i)); }
+    if (seen.size !== list.length) bad.push(`swap.js inView: only ${seen.size} of the ${list.length} offers of ${h} ever show`);
+    if (!inView(list.length, 1, (i) => i === 0)[0]) bad.push("swap.js inView: a ticked offer must stay in sight");
+  }
+  const own = /function ownAddons\(picks\) \{[^]*?\n\}/.exec(read("src/shopify/swap.js"))?.[0] || "";
+  if (!/if \(rows\.length > PER_PAGE\) \{\s*const btn = swapButton\(\);[^]*box\.append\(btn\);/.test(own)) bad.push('swap.js ownAddons: our own list needs the button "Show others" too');
+}
 { // what is ticked in our own list is not lost when the app's list comes (gpt-review 12-24, blocked)
   const row = (checked) => ({ checked, querySelector: () => ({ checked }) }), all = [row(true), row(false), row(true)];
   if (tickedOf(null).length || tickedOf({ querySelectorAll: () => all }).length !== 2 || tickedOf({ querySelectorAll: () => all }).some((r, i) => r !== all[i * 2])) bad.push("swap.js tickedOf: the ticked rows of our own list, all of them and only them");

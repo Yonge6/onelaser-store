@@ -98,6 +98,7 @@ function rowOf(p) {
 }
 
 const SWAP_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></svg>';
+const swapButton = () => { const b = document.createElement("button"); b.type = "button"; b.className = "os26-swap"; b.innerHTML = `${SWAP_ICON}<span>Show others</span>`; return b; };
 
 /* An app's row as its product: by handle, which the app keeps on the row's own element; by the store's words and the picture
    in case it stops doing so. */
@@ -124,10 +125,7 @@ function swapAddons(box, picks, kept = []) {
   const all = () => [...box.querySelectorAll(`${ROW}:not(.os26-pick)`)], theirs = () => all().filter((r) => !r.classList.contains(TWIN));
   const list = document.createElement("div");
   list.className = "os26-picks";
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "os26-swap";
-  btn.innerHTML = `${SWAP_ICON}<span>Show others</span>`;
+  const btn = swapButton();
   box.append(list, btn);
   let rows = null, rounds = 1;
   const edges = () => { const every = [...box.querySelectorAll(ROW)], seen = every.filter((r) => !r.classList.contains(OFF)); every.forEach((r) => { r.classList.toggle("os26-first", r === seen[0]); r.classList.toggle("os26-last", r === seen[seen.length - 1]); }); };
@@ -161,7 +159,11 @@ function swapAddons(box, picks, kept = []) {
   });
 }
 
-/** A machine the app has no list for (data-own, OWN_PICKS in src/data/site.js): ours alone in the app's look, all of it in view. */
+/** What stands in our own list at turn "at": the next three, and whatever is ticked. Exported for scripts/check-swap.mjs. */
+export const inView = (n, at, ticked = () => false) => { const now = turnOf(n, PER_PAGE, at); return Array.from({ length: n }, (_, i) => now.includes(i) || ticked(i)); };
+
+/** A machine the app has no list for (data-own, OWN_PICKS in src/data/site.js): ours alone in the app's look, three at a time, with the same
+    button as beside the app's rows (the user, 12-24: "缺 换一批"). */
 function ownAddons(picks) {
   const at = document.querySelector(".os26-pdp .product__info-container");
   if (!at) return null;
@@ -170,10 +172,19 @@ function ownAddons(picks) {
   head.className = "lb-upsell-ppa-title-cont";
   head.textContent = "Frequently Bought Together"; // the app's own words, which every page's list has
   list.className = "os26-picks";
-  rows[0].classList.add("os26-first");
-  rows[rows.length - 1].classList.add("os26-last");
   list.append(...rows);
   box.append(head, list);
+  let turn = 0;
+  const draw = () => {
+    const on = inView(rows.length, turn, (i) => rows[i].querySelector(TICK).checked), seen = rows.filter((r, i) => on[i]);
+    rows.forEach((r, i) => { r.classList.toggle(OFF, !on[i]); r.classList.toggle("os26-first", r === seen[0]); r.classList.toggle("os26-last", r === seen[seen.length - 1]); });
+  };
+  draw();
+  if (rows.length > PER_PAGE) {
+    const btn = swapButton();
+    btn.addEventListener("click", () => { turn = (turn + 1) % Math.ceil(rows.length / PER_PAGE); draw(); });
+    box.append(btn);
+  }
   at.append(box);
   return box;
 }

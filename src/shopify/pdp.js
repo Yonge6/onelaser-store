@@ -510,6 +510,8 @@
     if (!a.hasAttribute("data-os26-book")) asBook(a);
     a.removeAttribute("target");
   }
+  /* A number the team still owes stands as x in the draft's spec list (scripts/pdp-plans.py, Cobra Galvo): the live theme never shows such a row. */
+  if (window.Shopify?.theme?.role === "main") for (const row of document.querySelectorAll(".spec-row")) if (/\bxx+\b/.test($(".spec-value", row)?.textContent || "")) row.remove();
   /* ---------- the total to get running, and what the machine needs on day one ----------
      From marketing's page (the user, 12-17: "三点都加"). The total adds the price and the freight the page itself shows,
      so it follows the chosen option; "What you need to run it" lists the rest with the store's live prices (Hydra Gen2:
@@ -655,7 +657,12 @@
   // the needs list's prices, asked for before the list is opened
   const load = (src) => { if (src) new Image().src = src; };
   const machinePic = () => { const c = count(() => {}); const v = (product?.variants || []).find((x) => x.id === c?.id); return small(v?.featured_image?.src || product?.featured_image); };
-  const needsReady = () => { if (document.querySelector(".os26-total-more")) { productOnce().then(() => load(machinePic())); Object.values(PARTS_OF).forEach((h) => infoOf(h).then((i) => load(i?.pic))); } };
+  /* A machine without a price yet (snippets/os26-pdp.liquid, os26_draft: in the draft theme only): the same list, with x for the numbers the team
+     still owes and nothing to buy. The store does not give a draft product's record, so its version and picture are read from the page. */
+  const unpriced = () => !!document.getElementById("price-os26-draft");
+  const draftCount = () => ({ title: box.querySelector("variant-selects input:checked")?.value || "", qty: quantity(), hybrid: false, machine: 0, chiller: 0, freight: 0, ready: false, sum: null, unpriced: true });
+  const draftPic = () => small([...document.querySelectorAll(".os26-pdp .product__media-list img")].find(seen)?.src);
+  const needsReady = () => { if (unpriced()) { load(draftPic()); Object.values(PARTS_OF).forEach((h) => infoOf(h).then((i) => load(i?.pic))); return; } if (document.querySelector(".os26-total-more")) { productOnce().then(() => load(machinePic())); Object.values(PARTS_OF).forEach((h) => infoOf(h).then((i) => load(i?.pic))); } };
   if (deliveryBox && freightShown()) {
     const total = document.createElement("div");
     total.className = "os26-total";
@@ -749,10 +756,10 @@
     if (!btn || sheet.open || btn.disabled || buying) return;
     btn.disabled = true;
     try {
-      const [, first, chillerInfo, filter, rotary, lightburn] = await Promise.all([productOnce(), cartItems(), ...[PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf)]);
+      const [, first, chillerInfo, filter, rotary, lightburn] = await Promise.all([unpriced() ? null : productOnce(), cartItems(), ...[PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf)]);
       if (chillerInfo) known[PARTS_OF.chiller] = chillerInfo.price;
       if (first) { cartHeld = first; coolerId = chillerInfo?.id || 0; } // the box and the list from the same cart
-      const c = count(() => {});
+      const c = unpriced() ? draftCount() : count(() => {});
       if (!c || sheet.open) return;
       const panel = document.createElement("div");
       panel.className = "os26-doc os26-needs";
@@ -797,7 +804,7 @@
     // a row: title, text, price, tag, picture (the product's own, or a drawing for what is no product of ours), what it buys
     const COOL = "M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5", AIR = "M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2", FREIGHT = "M2.5 6.5h11v10h-11zM13.5 10h4l3.5 3.5v3h-7.5M6.5 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM17 19a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z";
     const rows = [
-      [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", usd(c.machine), "Required", machinePic(), machine],
+      [c.title || words($("h1", box)), c.qty > 1 ? "Your selected machine × " + c.qty + "." : "Your selected machine.", c.unpriced ? "$x,xxx" : usd(c.machine), "Required", c.unpriced ? draftPic() : machinePic(), machine],
       c.hybrid
         ? ["Cooling", chillerInfo && !chillerInfo.id ? "The glass CO₂ tube requires a water chiller, sold separately. The OneLaser chiller is sold out right now: ask us when it's back." : "The glass CO₂ tube requires a water chiller, sold separately. OneLaser chiller:", cooling != null ? usd(cooling) : "", "Required", chillerInfo?.pic || COOL, chiller]
         : ["Cooling", needs.cool || "The RF tube is air-cooled. Nothing to add.", "$0", "Built in", COOL],
@@ -808,7 +815,7 @@
         ? ["Rotary", "The rotary is part of the machine. Nothing to add.", "$0", "Built in", "M6 4h12M8 4v13a4 4 0 0 0 8 0V4M4 21h16"]
         : ["Rotary", needs.turn || (needs.riser ? "For tumblers, cups, and bottles. Use it with the Riser Base." : "For tumblers, cups, and bottles via the 4-pin rotary port."), rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
       ["Software", needs.soft + " LightBurn Pro license, final sale.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
-      ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
+      ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.unpriced ? "$xxx" : c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
     ];
     panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
       + '<div class="os26-needs-foot"><p class="os26-needs-sum"><span></span><b></b></p><p class="os26-needs-note">Select any add-ons you want. Tax and shipping for add-ons are calculated at checkout.</p><p class="os26-needs-say" role="status"></p></div>';
@@ -816,7 +823,7 @@
     const extras = []; // { buy, input }
     for (const [title, text, price, tag, pic, buy] of rows) {
       const li = document.createElement("li");
-      const pickable = tag === "Optional" && buy && !inCart(buy.id, buy.quantity);
+      const pickable = tag === "Optional" && buy && !c.unpriced && !inCart(buy.id, buy.quantity);
       const row = document.createElement(pickable ? "label" : "div");
       row.className = "os26-needs-row";
       row.innerHTML = '<span class="os26-needs-pic"></span><span class="os26-needs-what"><b></b><small></small></span><span class="os26-needs-price"><b></b><em></em></span>';
@@ -870,7 +877,11 @@
       sum.querySelector("span").textContent = c.freight == null ? "Subtotal before freight (selected items)" : "Subtotal (selected items + freight)";
       sum.querySelector("b").textContent = usd(c.sum - c.chiller + cooling + chosen().reduce((n, x) => n + x.buy.each, 0));
     };
-    if (c.ready) total();
+    if (c.unpriced) {
+      sum.querySelector("span").textContent = "Total before tax";
+      sum.querySelector("b").textContent = "$x,xxx";
+      panel.querySelector(".os26-needs-note").textContent = "Pricing will be posted here before this machine goes on sale.";
+    } else if (c.ready) total();
     else { // a required price did not load: no total rather than a short one, and nothing to buy here
       sum.querySelector("span").textContent = "The chiller price didn't load. Close this and try again, or ask us.";
       sum.querySelector("b").remove();

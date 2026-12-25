@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Liquid } from "liquidjs";
+import { COMING_SOON as NOT_YET } from "../src/data/site.js";
 
 const out = join(tmpdir(), `os26-soon-${process.pid}.mjs`), fails = [], read = (f) => readFileSync(f, "utf8");
 await build({ stdin: { contents: `
@@ -56,6 +57,16 @@ try {
   for (const part of ["Final Price", "$x,xxx", "MSRP", "Shipping &amp; delivery", "Cost to get up and running", "/mo. for 24 months", "Safe &amp; Secure Checkout", 'class="os26-bar"', "disabled>Coming soon"]) if (!now.includes(part)) fails.push(`snippets/os26-pdp.liquid: the Cobra Galvo's buy box in the draft lacks "${part}"`);
   for (const [why, args] of [["the live theme", ["soon", "main", 0]], ["a machine with a price", ["soon", "unpublished", 299900]], ["a machine for sale", ["", "unpublished", 299900]], ["a machine for sale in the live theme", ["", "main", 0]], ["another machine", ["soon", "unpublished", 0, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]]])
     if (X.test(await box(...args))) fails.push(`snippets/os26-pdp.liquid: ${why} shows an x for a number (os26_draft)`);
+}
+/* The same x in the spec list (scripts/pdp-plans.py, "Machine & electrical"): a machine that is for sale has none left, and the live theme takes such rows out. */
+{
+  const owes = (name) => Object.values(JSON.parse(read(`theme-patches/${name}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).map((b) => b.settings).filter((b) => /\bxx+\b/.test(b.value || "")).map((b) => b.label);
+  for (const name of readdirSync("theme-patches").filter((f) => /^product\..*\.json$/.test(f))) {
+    const left = owes(name);
+    if (left.length && !(name === "product.cobra-galvo.json" && NOT_YET.includes("cobra-galvo-fiber-laser-marking-machine"))) fails.push(`theme-patches/${name}: ${left.join(", ")} still an x; ask the team for the numbers (scripts/pdp-plans.py) before the machine goes on sale`);
+  }
+  if (!/theme\?\.role === "main"\) for \(const row of document\.querySelectorAll\("\.spec-row"\)\) if \(\/\\bxx\+\\b\/\.test/.test(read("src/shopify/pdp.js"))) fails.push("src/shopify/pdp.js: the live theme must take out a spec row whose value is still an x");
+  if (!/id="price-os26-draft"/.test(read("shopify-theme/snippets/os26-pdp.liquid")) || !/const unpriced = \(\) => !!document\.getElementById\("price-os26-draft"\);/.test(read("src/shopify/pdp.js"))) fails.push("pdp.js: the x in \"What you need to run it\" must hang on the draft's own price box (#price-os26-draft)");
 }
 /* A machine of HIDDEN has no card anywhere, the one without a price (teaser) neither (gpt-review 12-24, blocked). */
 if (!/return to && x && soon\(handle\) && !HIDDEN\.includes\(handle\) \?/.test(read("src/lib.js"))) fails.push("src/lib.js teaser(): a machine of HIDDEN must have no card on the home page either (!HIDDEN.includes(handle))");
