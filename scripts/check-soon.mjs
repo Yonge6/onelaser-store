@@ -350,5 +350,11 @@ if (!/t\(soon\(product\.handle\) \? "It's coming soon and can't be ordered yet\.
   }
   for (const h of ["hydra-9-gen-2-70w-rf-co2-dual-laser-machine", GALVO, "onelaser-xrf-desktop-laser-machine"]) if (draw(h, "unpublished", false, false).trim()) fails.push(`product-list-nav.liquid: the Cobra Galvo of the Cobra bar shows on ${h}`);
 }
+/* The menu's Cobra card names it too, on every page and from the same source as its home card; its own price and picture stay the Cobras'. */
+if (!/title: "Cobra Series"[^\n]*also: \["cobra-galvo-fiber-laser-marking-machine"\]/.test(read("src/data/site.js")) || (read("src/components/Chrome.jsx").match(/<Models g=\{g\} \/>/g) || []).length !== 2) fails.push('the menu: "Cobra Galvo" is gone from the models of the Cobra Series (nav, "also", in src/data/site.js; <Models> in Chrome.jsx, desktop and phone)');
+{
+  const src = read("shopify-theme/snippets/os26-data.liquid"), a = src.indexOf("{%- assign os26_p = all_products['cobra-galvo"), b = src.indexOf("\n", src.indexOf("teasers: {")), piece = src.slice(src.lastIndexOf("{%- endcomment -%}", a) + 18, b);
+  if (a < 0 || /os26_page/.test(piece)) fails.push("snippets/os26-data.liquid: teasers must be written on every page, the menu needs them");
+}
 if (fails.length) { console.error(`soon: ${fails.length} problem(s)\n- ${fails.join("\n- ")}`); process.exit(1); }
 console.log("soon: machines not for sale yet cannot be bought anywhere, and say so");

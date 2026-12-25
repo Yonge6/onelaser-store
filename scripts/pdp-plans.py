@@ -741,10 +741,10 @@ GALVO = dict(
     spec_table=[
         # the seven groups of the Hydra's list, in its order (the user, 12-24: "还是有很多不一样的地方，你仔细核对")
         ("Laser source", [
-            ("Laser source, F30", "30W fiber"), ("Laser source, M60", "60W MOPA fiber"), ("Wavelength", "1064 nm"), ("Cooling", "Air-cooled, no water chiller")]),
+            ("Laser source", "30W fiber (F30) or 60W MOPA fiber (M60)"), ("Wavelength", "1064 nm"), ("Cooling", "Air-cooled, no water chiller")]),
         ("Performance", [
-            ("Color marking", "M60, on certain metals"), ("Positioning speed", "Up to 10,000 mm/s", "The galvo maker's rating. Marking speed depends on the material and the depth."),
-            ("Pulse frequency", "F30: 30–60 kHz · M60: 1–3,000 kHz"), ("Pulse width", "F30: 80–120 ns · M60: 2–500 ns"), ("Power range", "1–100%")]),
+            ("Pulse frequency", "F30: 30–60 kHz · M60: 1–3,000 kHz"),  # the first line shows while the group is closed: not the galvo maker's 10,000 mm/s, which needs its note
+            ("Color marking", "M60, on certain metals"), ("Positioning speed", "Up to 10,000 mm/s", "The galvo maker's rating. Marking speed depends on the material and the depth."), ("Pulse width", "F30: 80–120 ns · M60: 2–500 ns"), ("Power range", "1–100%")]),
         ("Workspace", [
             ("Marking area", "6.9 × 6.9 in (175 × 175 mm)"), ("Tower", "360° rotation"), ("Handheld marking", "Yes"), ("Engraving inside glass or crystal", "Not supported")]),
         ("Control & software", [

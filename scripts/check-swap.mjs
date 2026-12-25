@@ -71,7 +71,7 @@ for (const h of machines) {
   const pool = poolOf(picks, [{ name: picks[0].title.toUpperCase() }, { handle: picks[2].h }, { img: `${picks[1].img.replace(".webp", "_200x200.webp")}?v=1` }]);
   if (pool.length !== picks.length - 3 || pool.includes(picks[2]) || pool.includes(picks[0]) || pool.includes(picks[1])) bad.push(`os26-picks on ${h}: what the app already offers is offered twice (poolOf)`);
   /* Liquid answers all_products for 20 products a page; a Hydra's page asks for up to 8 machines too (theme-patches/product-list-nav.liquid) */
-  if (picks.length + 2 + (size ? 8 : 0) > 20) bad.push(`os26-picks on ${h}: ${picks.length} offers are more than a page can look up`);
+  if (picks.length + 3 + (size ? 8 : 0) > 20) bad.push(`os26-picks on ${h}: ${picks.length} offers are more than a page can look up`);
 }
 /* a machine the app has no list for (the user, 12-24: "随手买 你添加一些"): our list in its order, marked so that the page draws it itself */
 for (const h of machines) {

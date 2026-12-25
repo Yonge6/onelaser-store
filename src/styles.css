@@ -1854,6 +1854,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 /* the turning machine: in every clip (3:4) it fills the width and the middle 47% of the height, so the clip is laid over the box at twice its height and only white is cut */
 .cm-turn { display: contents; }
 .cm-turn .ih-card-clip { inset: 50% auto auto 50%; width: min(100cqw, 136cqh); height: auto; max-width: none; aspect-ratio: 3 / 4; object-fit: contain; object-position: 50% 50%; border-radius: 0; translate: -50% -50%; filter: brightness(1.02); /* the clip's white is 253: its edge showed as a faint box */ -webkit-mask: linear-gradient(transparent 23%, #000 27%, #000 74%, transparent 77.5%); mask: linear-gradient(transparent 23%, #000 27%, #000 74%, transparent 77.5%); }
+.cm-turn.tall .ih-card-clip { width: 180cqh; max-width: none; } /* a tall, narrow machine takes 37% of its clip's height (CompareVersions.jsx) */
 .cm-turn.clip-on .ih-card-clip { opacity: 1; } .cm-turn.clip-on > img { opacity: 0; }
 .cm-entry-pic img.framed { position: absolute; left: 50%; top: 50%; max-width: none; max-height: none; height: auto; }
 .cm-entry-pic img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
@@ -1905,6 +1906,7 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
   .cm-entry-row::-webkit-scrollbar { display: none; }
   .cm-entry-row li { flex: none; width: 260px; scroll-snap-align: start; }
   .cm-entry-m { padding: 20px; border-radius: 20px; } .cm-entry-pic { height: 128px; }
+  .cm-entry-facts { grid-template-columns: minmax(0, 1fr); gap: 6px; } .cm-entry-facts > span { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .cm-entry-facts small { flex: none; } .cm-entry-facts b { font-size: 14px; line-height: 20px; text-align: right; }
 }
 .cm-sheet { position: fixed; inset: 0; z-index: 200; height: 100dvh; display: flex; flex-direction: column; background: #fff; animation: cm-sheet-in .3s cubic-bezier(.2, .7, .2, 1); }
 @keyframes cm-sheet-in { from { opacity: 0; transform: translateY(24px); } }

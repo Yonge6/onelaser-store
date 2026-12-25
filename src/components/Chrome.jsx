@@ -1,7 +1,7 @@
 import { toTopRule } from "../toTop.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
-import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg } from "../lib.js";
+import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg, teaser } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer, soon } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
@@ -11,6 +11,12 @@ import { findProducts, kindWords } from "./findProducts.js";
 import { SHOP, cur } from "../shopify/shop.js";
 import { openOldCart } from "../shopify/oldtheme.js";
 import ShopNews from "../shopify/ShopNews.jsx";
+/** The models of a series as links on its card in the menu. also: a machine of the series that counts for neither the card's price nor its picture
+    (Cobra Galvo; the user, 12-24: "怎么没有 Galvo了"): there once its page can be opened, as its home card (teaser). */
+function Models({ g }) {
+  const list = [...g.items, ...(g.also || [])].map((h) => byHandle[h] || teaser(h)).filter(Boolean);
+  return list.length > 1 && <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={p.to || `/products/${p.handle}`} title={p.name}>{(p.name.match(/\d+/) || [p.name.split(" ").pop()])[0]}</Link>)}</p>;
+}
 
 const hasMenu = (n) => !!(n.series || n.tiles || n.groups);
 /* In the store the word "Support" only opens its menu: the page behind it (book a call) still has the old design and
@@ -205,9 +211,7 @@ export function Header({ path }) {
                           <em>{t(g.desc)}</em>
                           <strong>{tf("From {price}", { price: usd(from).replace(".00", "") })}</strong>
                         </Go>
-                        {list.length > 1 && (
-                          <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={`/products/${p.handle}`} title={p.name}>{(p.name.match(/\d+/) || [p.name])[0]}</Link>)}</p>
-                        )}
+                        <Models g={g} />
                       </article>
                     );
                   })}
@@ -317,7 +321,7 @@ export function Header({ path }) {
                               <span className="mnav-text"><b>{t(g.title)}</b><em>{t(g.desc)}</em></span>
                               <strong>{tf("From {price}", { price: usd(Math.min(...list.map((p) => p.price))).replace(".00", "") })}</strong>
                             </Go>
-                            {list.length > 1 && <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={`/products/${p.handle}`} title={p.name}>{(p.name.match(/\d+/) || [p.name])[0]}</Link>)}</p>}
+                            <Models g={g} />
                           </article>
                         );
                       })}

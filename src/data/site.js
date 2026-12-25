@@ -65,7 +65,7 @@ export const nav = [
     // The menu tile uses it to show every machine at the same visual size (the photos have very different margins).
     series: [
       { title: "X Series", crop: [0.083, 0.405, 0.917, 0.611, 1], to: "/products/onelaser-xrf-desktop-laser-machine", desc: SERIES_COPY.xrf.slogan, items: ["onelaser-xrf-desktop-laser-machine"] },
-      { title: "Cobra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.724], to: "/products/cobra-10-100w-co2-laser-engraver-cutter", desc: SERIES_COPY.cobra.slogan, items: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"] },
+      { title: "Cobra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.724], to: "/products/cobra-10-100w-co2-laser-engraver-cutter", desc: SERIES_COPY.cobra.slogan, items: ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"], also: ["cobra-galvo-fiber-laser-marking-machine"] },
       { title: "Hydra Series", crop: [0.028, 0.028, 0.972, 0.972, 1.418], to: "/products/hydra-9-gen-2-70w-rf-co2-dual-laser-machine", desc: SERIES_COPY.hydra.slogan, items: ["hydra-7-gen-2-70w-rf-co2-dual-laser-machine", "hydra-9-gen-2-70w-rf-co2-dual-laser-machine", "hydra-13-gen-2-70w-rf-co2-dual-laser-machine", "hydra-16-gen-2-70w-rf-co2-dual-laser-machine"] },
       { title: "VertiGo", crop: [0.191, 0.152, 0.806, 0.855, 1], to: "/products/vertigo-vertical-laser-engraver", desc: SERIES_COPY.vertigo.slogan, items: ["vertigo-vertical-laser-engraver"] },
     ],

@@ -30,7 +30,7 @@ function Version({ handle, v, here, other, table }) {
   const turn = useCardClip({ src: v.clip });
   const card = (
     <>
-      <span className="cm-entry-pic"><span className={`cm-turn${turn.cls}`}><img src={asset(`spin-cobra-galvo-${v.key}-c33.webp`)} alt="" loading="lazy" />{turn.clip}</span></span>
+      <span className="cm-entry-pic"><span className={`cm-turn tall${turn.cls}`}><img src={asset(`spin-cobra-galvo-${v.key}-c33.webp`)} alt="" loading="lazy" />{turn.clip}</span></span>
       <span className="cm-entry-name"><b>{v.name}</b>{here && <em>{t("Now Viewing")}</em>}</span>
       <span className="cm-entry-facts">{v.facts.map(([k, x]) => <span key={k}><small>{t(k)}</small><b>{/^[\d.]+ ×/.test(x) ? figure(x) : t(x)}</b></span>)}</span>
       <span className="cm-entry-for">{t(v.bestFor)}</span>
