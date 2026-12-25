@@ -242,12 +242,14 @@ for (const name of names) {
     if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "") || !films[0].video_imgs) say("the videos (section Reviews) are gone, or the machine's own film is not the first of them, or it has no cover (it opens on black)");
     if (sections.os26_more.block_order.length < 11) say(`only ${sections.os26_more.block_order.length} feature cards: the Hydra's and the XRF Gen2's page have 11`);
     const lines = Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).filter((b) => !b.disabled).map((b) => b.settings.group_title || b.settings.label);
-    const groups = Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).filter((b) => b.settings.group_title).map((b) => b.settings.group_title).join(", ");
+    const specs = sections[order.find((k) => sections[k].type === "Product-specs-accordion")], groups = specs.block_order.map((k) => specs.blocks[k]).filter((b) => !b.disabled && b.settings.group_title).map((b) => b.settings.group_title).join(", ");
     if (groups !== "Laser source, Performance, Workspace, Control & software, Machine & electrical, Optics & safety, Optional expansion") say(`the spec list has other groups than the Hydra's page: ${groups}`);
     // the cards F30 / M60 at the end of the page (src/data/compare.js, VERSIONS) say what the page's own table says, and open it
     const table = Object.values(sections[order.find((k) => sections[k].type === "product-comparison-table")]?.blocks || {})[0]?.settings || {}, told = {};
     for (let i = 1; table[`row${i}_feature`]; i++) told[table[`row${i}_feature`]] = [table[`row${i}_val1`], table[`row${i}_val2`]];
     const both = VERSIONS["cobra-galvo-fiber-laser-marking-machine"].list;
+    if (!/href: "#Compare"/.test(readFileSync("src/components/CompareVersions.jsx", "utf8"))) say("CompareVersions.jsx: its buttons are links to #Compare, for the theme editor and browsers without popups");
+    if (table.col_2_title !== both[0].key.toUpperCase() || table.col_3_title !== both[1].key.toUpperCase()) say(`the table F30 / M60 has its columns the other way round: ${table.col_2_title}, ${table.col_3_title}`);
     if (table.section_id !== "Compare") say('the table F30 / M60 (section id "Compare") is gone: the cards at the end of the page open it');
     both.forEach((v, i) => v.facts.forEach(([k, x]) => { if (told[k] ? !told[k][i].startsWith(x) : !(k === "Marking area" && JSON.stringify(sections).includes(`"value":"${x} (175 × 175 mm)"`))) say(`src/data/compare.js: ${v.name}, ${k}: "${x}" is not what the page says (${told[k]?.[i]})`); }));
     for (const x of ["Machine & electrical", "Machine size", "Net weight", "Power supply", "Power consumption"]) if (!lines.includes(x)) say(`the spec list lacks "${x}", which the other machines' pages have`);

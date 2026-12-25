@@ -711,6 +711,9 @@ def follow(data, plan, sample):
                 "content": "<p>%s</p>" % title, "head_title": "", "description": "", "author": who, "video_tags": "%02d / %02d" % (i, len(films))}}
         s["blocks"], s["block_order"] = blocks, list(blocks)
     for key, name in plan.get("anchors", {}).items():
+        there = sections[key]["settings"].get("section_id") or name
+        if there != name:  # links of the team may lead there (gpt-review 12-24, blocked: it was written over in silence)
+            raise SystemExit('%s: the section %s is named "%s" in the page, the plan names it "%s": keep the team\'s name (anchors, menu_from in scripts/pdp-plans.py)' % (plan["name"], key, there, name))
         sections[key]["settings"]["section_id"] = name
     for key in plan.get("plain", []):  # no small red line above a title on these pages
         for k in ("subtitle", "subheading"):

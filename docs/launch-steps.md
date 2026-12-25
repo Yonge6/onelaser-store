@@ -60,7 +60,7 @@
 
 ## Cobra Galvo 商品页（开售前先定）
 
-购买页在草稿里做好了（12-24）：商品 `cobra-galvo-fiber-laser-marking-machine`，状态是"草稿"，外面看不到；模板 `product.cobra-galvo`；按钮写 Coming soon。价格填好之前，草稿里的价格、省多少、月供、发货天数写成 `$x,xxx`、`xx`（用户 12-24 定的占位；`snippets/os26-pdp.liquid` 的 `os26_draft`，正式主题里永远不出现，填了价格就自动消失，`check-soon.mjs` 守着）。方形宣传图、横幅和卖点合集是 ChatGPT 出底图、代码排字（`3d-models/cobra-galvo/promo/`，不在公开仓库里）。白底图、360° 和短片用的是 Codex 交的渲染，跟着 F30 / M60 切换。首页 Cobra 分页有它的卡片，不写价格：草稿里点开的是商品预览（地址在店铺字段 `os26.galvo_preview`），正式店里要等商品"上架"后卡片才出现。菜单和机器对比里还没有它。
+购买页在草稿里做好了（12-24）：商品 `cobra-galvo-fiber-laser-marking-machine`，状态是"草稿"，外面看不到；模板 `product.cobra-galvo`；按钮写 Coming soon。价格填好之前，草稿里的价格、省多少、月供、发货天数写成 `$x,xxx`、`xx`（用户 12-24 定的占位；`snippets/os26-pdp.liquid` 的 `os26_draft`，正式主题里永远不出现，填了价格就自动消失，`check-soon.mjs` 守着）。方形宣传图、横幅和卖点合集是 ChatGPT 出底图、代码排字（`3d-models/cobra-galvo/promo/`，不在公开仓库里）。白底图、360° 和短片用的是 Codex 交的渲染，跟着 F30 / M60 切换。首页 Cobra 分页有它的卡片，不写价格：草稿里点开的是商品预览（地址在店铺字段 `os26.galvo_preview`），正式店里要等商品"上架"后卡片才出现。导航里 Cobra 的型号、Cobra 8/10/14 页的切换条已经有它（草稿里通向预览）；商品页末尾有 F30 和 M60 的对比；全站的机器对比里还没有它。
 
 开售前：
 

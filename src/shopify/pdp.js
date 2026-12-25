@@ -1312,7 +1312,7 @@
       if (!title || d.querySelector(".os26-spec-peek")) continue;
       const peek = document.createElement("span");
       peek.className = "os26-spec-peek";
-      const told = [...d.querySelectorAll(".spec-value")].map((v) => v.textContent.trim().split("\n")[0].trim().replace(/\s*\([^)]*mm\)/, ""));
+      const told = [...d.querySelectorAll(".spec-value")].map((v) => (v.querySelector(".spec-value-main") || v).textContent.trim().split("\n")[0].trim().replace(/\s*\([^)]*mm\)/, ""));
       for (const v of told.slice(0, /^Up to [\d,]+ mm\/s$/.test(told[0] || "") || told[1] === "4G" ? 2 : 1)) { const s = document.createElement("span"); s.textContent = v; peek.append(s); }
       title.after(peek);
     }

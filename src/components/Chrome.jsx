@@ -1,7 +1,7 @@
 import { toTopRule } from "../toTop.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LANGS, getLang, setLang, t, tf } from "../i18n.js";
-import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg, teaser } from "../lib.js";
+import { asset, byHandle, dialogOpen, go, img, openPopup, products, frontImg, pageOf, teaser } from "../lib.js";
 import { useCart } from "../cart.jsx";
 import { collections, nav, promo, saleOn, benefits, contact, footer, soon } from "../data/site.js";
 import { Countdown, Icon, Link, usd } from "./ui.jsx";
@@ -15,7 +15,7 @@ import ShopNews from "../shopify/ShopNews.jsx";
     (Cobra Galvo; the user, 12-24: "怎么没有 Galvo了"): there once its page can be opened, as its home card (teaser). */
 function Models({ g }) {
   const list = [...g.items, ...(g.also || [])].map((h) => byHandle[h] || teaser(h)).filter(Boolean);
-  return list.length > 1 && <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={p.to || `/products/${p.handle}`} title={p.name}>{(p.name.match(/\d+/) || [p.name.split(" ").pop()])[0]}</Link>)}</p>;
+  return list.length > 1 && <p className="mega-models"><span>{t("Models")}</span>{list.map((p) => <Link key={p.handle} to={pageOf(p)} title={p.name}>{(p.name.match(/\d+/) || [p.name.split(" ").pop()])[0]}</Link>)}</p>;
 }
 
 const hasMenu = (n) => !!(n.series || n.tiles || n.groups);

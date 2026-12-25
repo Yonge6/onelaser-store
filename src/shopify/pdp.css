@@ -810,6 +810,7 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-pdp .ol-options__finance { padding-top: 12px; }
   .os26-pdp .ol-options__payment-summary { font-size: 16px !important; line-height: 24px !important; }
   .os26-draft-pay b { font-size: 16px; line-height: 24px; }
+  .os26-draft-ship { gap: 10px; padding: 15px 12px; }
   .os26-pdp .product__info-container > .feature-description-wrapper { order: 12; margin-top: 18px; }
   .os26-pdp .product__info-container > .pro_footer__payment { margin-bottom: 24px; } /* the last of the box: a wide picture follows it */
   .os26-pdp .product-form__input--pill label, .os26-pdp variant-selects label { min-height: 0; }

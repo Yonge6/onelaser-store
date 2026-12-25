@@ -31,6 +31,8 @@ export const teaser = (handle) => {
   const to = shopData().teasers?.[handle], x = COMPARE_EXTRA[handle];
   return to && x && soon(handle) && !HIDDEN.includes(handle) ? { handle, ...x, kind: "machine", to, teaser: true, variants: [], images: [], available: false } : null;
 };
+/** Where a machine's page opens: the address the theme gives for it first (a draft product with a price is known on its own page, but opens in its preview only). */
+export const pageOf = ({ handle, to }) => shopData().teasers?.[handle] || to || `/products/${handle}`;
 export const byHandle = Object.fromEntries(products.map((p) => [p.handle, p]));
 export const machines = products.filter((p) => p.kind === "machine");
 export const accessories = products.filter((p) => p.kind === "accessory");

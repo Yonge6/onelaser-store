@@ -54,6 +54,7 @@ try {
   const notab = (d) => { for (const s of Object.values(d.sections)) if (s.type === "sticky-tab-nav") s.block_order = s.block_order.filter((k) => s.blocks[k].settings.target_id !== "Reviews" || !delete s.blocks[k]); };
   draft("Cobra Galvo with its videos and their tab taken out", GV, (d) => { without(d, REEL); notab(d); }, /slide_introduction_imgs_os26t(, sticky_tab_nav_os26)? edited/);
   draft("Cobra Galvo with its videos taken out", GV, (d) => without(d, REEL), /slide_introduction_imgs_os26t edited/);
+  draft("a Cobra whose banner the team named itself", C8, (d) => { d.sections.one_grid_video_images_VzAijb.settings.section_id = "team-banner"; }, /is named "team-banner"/);
   draft("a question list taken out", C8, (d) => without(d, FAQ), /question list .* was taken out/);
   draft("a question the team changed", H7, (d) => { Object.values(d.sections[FAQ].blocks)[0].settings.answer = "<p>New.</p>"; }, /product_feature_faq_os26 edited/);
   draft("a card the team changed", C8, (d) => { Object.values(d.sections.os26_highlights.blocks)[0].settings.title = "New."; }, /os26_highlights edited/);
