@@ -65,6 +65,10 @@ cart-items .title-wrapper-with-link .underlined-link:hover { text-decoration: un
 .cart__footer-wrapper .os26-cost small { margin-left: 4px; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; }
 .cart__footer-wrapper .os26-cost b { font-weight: 400; text-align: right; }
 .cart__footer-wrapper .os26-cost b.os26-free { color: #1a7f45; font-weight: 600; }
+/* the store is being asked for shipping: a moving block where each figure will stand (costs.js) */
+.os26-cost-wait { display: inline-block; width: 64px; height: 14px; border-radius: 6px; vertical-align: middle; background: linear-gradient(90deg, #e6e7eb 25%, #f4f4f6 50%, #e6e7eb 75%) 0 0 / 200% 100%; animation: os26-cost-wait 1.2s linear infinite; } .os26-cost-total .os26-cost-wait { width: 96px; height: 20px; }
+@keyframes os26-cost-wait { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .os26-cost-wait { animation: none; } }
 .cart__footer-wrapper .os26-cost-total { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e0e1e6; font: 600 16px/24px Poppins, sans-serif !important; }
 .cart__footer-wrapper .os26-cost-total b { font: 600 24px/32px Poppins, sans-serif !important; }
 .cart__footer-wrapper .os26-cost-note { display: block; margin: 4px 0 0; color: #6e6e73; font: 400 12px/16px Poppins, sans-serif !important; letter-spacing: 0; }

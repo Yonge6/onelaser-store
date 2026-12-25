@@ -100,6 +100,7 @@ export function costLines(cart, ship, say = t, sayf = tf) {
   const digital = cart.requires_shipping === false;
   const at = say("Calculated at checkout");
   return {
+    asking: ship === undefined, // the store has not answered yet: both figures wait in place (rows below), the total line does not come and go
     free: ship === 0 && !digital, // said in green everywhere (the user, 12-23)
     shipping: ship === undefined ? "…" : digital ? say("No shipping needed") : ship == null ? at : ship ? money(ship) : say("Free"),
     where: digital || ship == null ? "" : say("Lower 48 states"),
@@ -113,11 +114,14 @@ export function costLines(cart, ship, say = t, sayf = tf) {
 const FOOTS = "#main-cart-footer .js-contents, cart-drawer .cart-drawer__footer";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+const WAIT = '<i class="os26-cost-wait" aria-hidden="true"></i>';
 function rows(cart, ship, say, sayf) {
   const l = costLines(cart, ship, say, sayf);
-  const row = (k, name, sub, v, green) => `<p class="os26-cost${k}"><span>${esc(name)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span><b${green ? ' class="os26-free"' : ""}>${esc(v)}</b></p>`;
-  return row("", say("Shipping"), l.where, l.shipping, l.free) + row("", say("Sales tax"), say("varies by state"), l.tax)
-    + (l.total ? row(" os26-cost-total", say("Total before tax"), "", l.total) : "")
+  /* While the store is asked (about 2 s after a changed quantity) a moving block stands where each figure will be: the
+     total line left and came back before, and the lines under it jumped twice (seen on a phone, 12-24). */
+  const row = (k, name, sub, v, green) => `<p class="os26-cost${k}"><span>${esc(name)}${sub ? ` <small>${esc(sub)}</small>` : ""}</span><b${green ? ' class="os26-free"' : ""}>${v === WAIT ? WAIT : esc(v)}</b></p>`;
+  return row("", say("Shipping"), l.asking ? "" : l.where, l.asking ? WAIT : l.shipping, l.free) + row("", say("Sales tax"), say("varies by state"), l.tax)
+    + (l.asking && cart.requires_shipping !== false ? row(" os26-cost-total os26-cost-asking", say("Total before tax"), "", WAIT) : l.total ? row(" os26-cost-total", say("Total before tax"), "", l.total) : "")
     + (l.note ? `<small class="os26-cost-note">${esc(l.note)}</small>` : "");
 }
 
@@ -151,6 +155,7 @@ export function cartCosts() {
     foot.querySelector(".os26-cost-items").textContent = say("Items total");
     box.dataset.for = String(cart.total_price);
     box.innerHTML = rows(cart, ship, say, sayf);
+    box.setAttribute("aria-busy", String(ship === undefined)); // a screen reader is told the figures are on their way, the moving blocks are for the eye
     foot.classList.toggle("os26-costs-known", ship != null);
   };
   const clear = (foot) => {

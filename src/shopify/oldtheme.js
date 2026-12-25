@@ -279,7 +279,7 @@ function drawerExtras(addToShopCart) {
   /* The phone bar's total is drawn with the drawer; some of the theme's own redraws replace only the items and the
      footer, so it takes the footer's total whenever the drawer changes. */
   const sync = () => {
-    const from = d.querySelector(".os26-cost-total b") || d.querySelector(".drawer__footer .totals__total-value"); // with shipping, when the store gave it (costs.js)
+    const from = d.querySelector(".os26-cost-total:not(.os26-cost-asking) b") || d.querySelector(".drawer__footer .totals__total-value"); // with shipping, when the store gave it (costs.js)
     const to = d.querySelector(".os26-cd-bar-total b");
     if (from && to && to.textContent !== from.textContent.trim()) to.textContent = from.textContent.trim();
   };

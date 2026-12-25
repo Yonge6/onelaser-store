@@ -59,35 +59,39 @@ try {
     if (X.test(await box(...args))) fails.push(`snippets/os26-pdp.liquid: ${why} shows an x for a number (os26_draft)`);
 }
 /* The same x in the spec list (scripts/pdp-plans.py, "Machine & electrical"): a machine that is for sale has none left, and the live theme never
-   prints such a row, with or without scripts (gpt-review 12-24, blocked: "x V" and "xxxV" went through). */
+   prints such a row, with or without scripts. The theme does not read the words for it: a rule on the words let "x V", then "68x.0 mm" through and
+   hid "x64" (gpt-review 12-24, three rounds). A row with an owed number is TICKED (os26_owed; pdp-plans.py writes it with owed()), and the tick
+   alone decides. Here: the theme's own lines run for real, and tick and x are kept together in every machine template. */
 {
   const GALVO = "product.cobra-galvo.json", HANDLE = "cobra-galvo-fiber-laser-marking-machine";
-  // The rule for an x stands once, in the theme (Product-specs-accordion.liquid); these lines run it for real: the numbers of the rows the page does not print.
   const src = read("theme-patches/Product-specs-accordion.liquid"), list = src.slice(src.indexOf('<div class="spec-accordion-list">'), src.indexOf("<style>")), lines = new Liquid({ strictFilters: true }).parse(list);
-  const hidden = async (rows, role = "main", handle = HANDLE) => {
-    const blocks = [{ type: "group", settings: { group_title: "Machine & electrical" } }, ...rows.map((r, i) => ({ type: "row", settings: { ...r, label: `#${i}` } }))];
-    const out = new Set(((await new Liquid({ strictFilters: true }).render(lines, { theme: { role }, product: { handle }, section: { blocks, settings: {} } })).match(/class="spec-label">#\d+/g) || []).map((x) => +x.split("#")[1]));
-    return rows.map((_, i) => i).filter((i) => !out.has(i));
+  const printed = async (rows, role, handle = HANDLE) => {
+    const blocks = [{ type: "group", settings: { group_title: "Machine & electrical" } }, ...rows.map((r, i) => ({ type: "row", settings: { value_note: "", ...r, label: `#${i}` } }))];
+    return new Set(((await new Liquid({ strictFilters: true }).render(lines, { theme: { role }, product: { handle }, section: { blocks, settings: {} } })).match(/class="spec-label">#\d+/g) || []).map((x) => +x.split("#")[1]));
   };
-  // the Cobra Galvo's four open figures: a number and its unit, nothing else will do
-  const REAL = { "Machine size": /^\d[\d.]* × \d[\d.]* × \d[\d.]* in\b/, "Net weight": /^\d[\d.,]* lb\b/, "Power supply": /^(AC )?\d[\d–-]* ?V\b/, "Power consumption": /^(Up to )?\d[\d,]*(\.\d+)? ?k?W\b/ };
-  const row = ([label, value, value_note]) => ({ label, value, value_note });
-  const real = [["Machine size", "15.7 × 12.2 × 27 in (400 × 310 × 686 mm)"], ["Net weight", "62 lb (28 kg)"], ["Power supply", "110V 60Hz / 220V 50Hz"], ["Power supply", "AC 100–240 V"], ["Power consumption", "Up to 500 W"], ["Power consumption", "Up to 500.5 W"], ["Power consumption", "1,200 W"], ["Power consumption", "1.2 kW", "Max. load, 2 axes"],
-    ["Machine size", "15.7 × 12.2 × 27 in", "400 x 310 x 686 mm"], ["Machine size", "15.7 × 12.2 × 27 in", "400x 310x 686 mm"], ["Machine size", "15.7 × 12.2 × 27 in", "400 x310 x686mm"], ["Machine size", "15.7 × 12.2 × 27 in", "400x310x686mm, 110 V"], ["Machine size", "15.7 × 12.2 × 27 in", "15.7 in x 12.2 in x 27 in"], ["Machine size", "15.7 × 12.2 × 27 in", '15.7" x 12.2" x 27"'],
-    ["Cooling", "Air-cooled, max. 2 fans"], ["Lift", "X-axis, fixed"]].map(row);
-  const open = [["Machine size", "xx × xx × xx in"], ["Machine size", "x × x × x in"], ["Machine size", "15.7 × x × 27 in"], ["Net weight", "xx lb"], ["Net weight", "X lb"], ["Power supply", "xxx V"], ["Power supply", "x V"], ["Power supply", "xxxV"], ["Power consumption", "XXXW"], ["Power consumption", "x"], ["Power supply", "110 V, 60 Hz (x A)"], ["Power supply", "110 V (xA)"], ["Net weight", "62 lb", "xx kg"], ["Net weight", "62 lb", "x kg"], ["Net weight", "6x lb"],
-    ["Machine size", "15.7 × 12.2 × 27 in", "400 × x × 686 mm"], ["Machine size", "15.7 × 12.2 × 27 in", "x x x x x mm"], ["Power supply", "110V 60Hz / 22xV 50Hz"], ["Power supply", "110V 60Hz / 220V 5xHz"], ["Power supply", "110V / 2x0V"], ["Net weight", "62 lb", "2xkg"], ["Net weight", "62 lb", "2x.5 kg"], ["Machine size", "15.7 × 12.2 × 27 in", "400 x 310 x 6x mm"], ["Machine size", "15.7 × 12.2 × 27 in", "400 x x 686 mm"], ["Machine size", "15.7 × 12.2 × 27 in", "x 310 x 686 mm"], ["Power consumption", "Up to 1.x kW"]].map(row);
-  const say = (r) => `"${r.value}${r.value_note ? ` | ${r.value_note}` : ""}" (${r.label})`;
-  for (const i of await hidden(real)) fails.push(`Product-specs-accordion.liquid: the live theme hides the real figure ${say(real[i])}`);
-  { const gone = new Set(await hidden(open)); open.forEach((r, i) => { if (!gone.has(i)) fails.push(`Product-specs-accordion.liquid: the live theme prints the open figure ${say(r)}`); }); }
-  if ((await hidden([...open, ...real], "unpublished")).length) fails.push("Product-specs-accordion.liquid: the draft must print every row, the open ones too");
-  for (const r of real) if (REAL[r.label] && !REAL[r.label].test(r.value)) fails.push(`check-soon.mjs takes the real figure ${say(r)} for an open one`);
+  const rows = [{ value: "xx lb", os26_owed: true }, { value: "62 lb (28 kg)" }, { value: "Windows (x64), macOS" }, { value: "15.7 × 12.2 × 27 in", value_note: "400 × 310 × 68x.0 mm", os26_owed: true }, { value: "15.7 × 12.2 × 27 in", value_note: "400 x 310 x 686 mm" }, { value: "IPX4", os26_owed: false }, { value: "3x faster than glass" }];
+  for (const handle of [HANDLE, "hydra-9-gen-2-70w-rf-co2-dual-laser-machine"]) {
+    const live = await printed(rows, "main", handle), draft = await printed(rows, "unpublished", handle);
+    rows.forEach((r, i) => { if (live.has(i) === !!r.os26_owed) fails.push(`Product-specs-accordion.liquid, live theme, ${handle}: the row "${r.value}${r.value_note ? ` | ${r.value_note}` : ""}" is ${r.os26_owed ? "ticked as owed and still printed" : "not ticked and left out"}; only the tick (block.settings.os26_owed) decides`); });
+    if (draft.size !== rows.length) fails.push("Product-specs-accordion.liquid: the draft must print every row, the ticked ones too");
+  }
+  if (/os26_v\b|os26_words|os26_marks/.test(src)) fails.push("Product-specs-accordion.liquid reads the words of a row again to find an owed number: only the tick os26_owed decides (see the note above)");
+  if (!/"type": "checkbox",\s*"id": "os26_owed",[^}]*"default": false/.test(src)) fails.push("Product-specs-accordion.liquid: the row block needs its checkbox os26_owed (default false) in the schema");
+  if (!/class owed\(tuple\):/.test(read("scripts/pdp-plans.py")) || !/if type\(row\)\.__name__ == "owed":[^\n]*\n\s*spec\["blocks"\]\["row_%d_%d" % \(g, r\)\]\["settings"\]\["os26_owed"\] = True/.test(read("scripts/pdp-templates.py"))) fails.push("pdp-plans.py owed() and pdp-templates.py: a row written with owed() must get the tick os26_owed in its template");
+  /* Tick and x together. The plain shapes of an owed number ("xx", an x at a unit's or a size's place, a lone x) need the tick; a tick needs an x
+     in its row, or a real number would stay hidden on the live site. Rows are told by their type: one without a label counts too. */
+  const shape = (b) => { const t = `${b.value || ""} | ${b.value_note || ""}`.replace(/<[^>]+>/g, " ").toLowerCase(); return /xx/.test(t) || /(^|[^a-z0-9])x\s*(v|w|kw|a|lbs?|kg|in|mm|cm|hz)\b/.test(t) || /[×*]\s*x\s*([×*]|in\b|mm\b)/.test(t) || /(^|[^a-z0-9])x\s*[×*]/.test(t) || /(^|\|)\s*x\s*(\||$)/.test(t); };
+  for (const [v, want] of [["xx lb", true], ["X lb", true], ["xV", true], ["110 V (xA)", true], ["x", true], ["x × x × x in", true], ["15.7 × x × 27 in", true], ["400 × 310 × x mm", true], ["Windows (x64), macOS", false], ["IPX4", false], ["400 x 310 x 686 mm", false], ["400x310x686mm, 110 V", false], ['15.7" x 12.2" x 27"', false], ["X-axis, fixed", false], ["All-steel wheels on X and Y", false], ["3x faster than glass", false]]) if (shape({ value: v }) !== want) fails.push(`check-soon.mjs shape(): "${v}" is ${want ? "an owed number" : "a real value"} and is taken for the other`);
   for (const name of readdirSync("theme-patches").filter((f) => /^product\..*\.json$/.test(f))) {
-    const all = Object.values(JSON.parse(read(`theme-patches/${name}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).map((b) => b.settings).filter((b) => b.label);
-    const away = name === GALVO ? new Set(await hidden(all)) : null;
-    const left = all.filter((b, i) => (away ? away.has(i) || (REAL[b.label] && !REAL[b.label].test(b.value)) : /xx|(^|[^a-z])x\s*(v|w|lb|in|mm|kg|hz|×|$)|×\s*x/i.test(b.value))).map((b) => b.label);
-    if (left.length && !(name === GALVO && NOT_YET.includes(HANDLE))) fails.push(`theme-patches/${name}: ${left.join(", ")} still an x or without its unit; ask the team for the numbers (scripts/pdp-plans.py) before the machine goes on sale`);
-    if (away) console.log(`Cobra Galvo, figures still open: ${left.join(", ") || "none"}`);
+    const all = Object.values(JSON.parse(read(`theme-patches/${name}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).filter((b) => b.type === "row").map((b) => b.settings);
+    const say = (b) => `"${b.label || "(no label)"}: ${b.value}${b.value_note ? ` | ${b.value_note}` : ""}"`;
+    for (const b of all) {
+      if (shape(b) && !b.os26_owed) fails.push(`theme-patches/${name}: ${say(b)} holds an x for a number and is not ticked: the live site would print it. Write the row with owed() in scripts/pdp-plans.py`);
+      if (b.os26_owed && !/x/i.test(`${b.value} ${b.value_note || ""}`)) fails.push(`theme-patches/${name}: ${say(b)} is ticked as owed and holds no x: the live site would hide a real number. Write it as a plain row in scripts/pdp-plans.py`);
+    }
+    const left = all.filter((b) => b.os26_owed).map((b) => b.label || b.value);
+    if (left.length && !(name === GALVO && NOT_YET.includes(HANDLE))) fails.push(`theme-patches/${name}: ${left.join(", ")} still owed (an x for the number); ask the team for the numbers (scripts/pdp-plans.py) before the machine goes on sale`);
+    if (name === GALVO) console.log(`Cobra Galvo, figures still open: ${left.join(", ") || "none"}`);
   }
   if (!/class="spec-value-main">\{\{ block\.settings\.value \}\}</.test(src)) fails.push("Product-specs-accordion.liquid: the value stands alone in .spec-value-main; a closed group shows it without its note");
   if (!/v\.querySelector\("\.spec-value-main"\) \|\| v\)\.textContent/.test(read("src/shopify/pdp.js"))) fails.push('pdp.js: a closed spec group must read .spec-value-main ("Class 4Laser goggles required" ran together)');

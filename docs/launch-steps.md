@@ -73,7 +73,7 @@
 - [ ] 从 `src/data/site.js` 的 `COMING_SOON` 里去掉它，再决定放进哪个菜单、分类和对比。
   商品一上架，Cobra 8/10/14 页的切换条（`theme-patches/product-list-nav.liquid`）和导航里 Cobra 的型号会自动出现它；同时在后台把它加进 Cobra 系列和激光机分类，否则从 `COMING_SOON` 拿掉后导航里会不见。
 - [ ] 购物车里只有它时，推荐的只有 LightBurn 和培训，没有板材（`DRAWER_MATERIALS.galvo`）。团队确认它能打哪些材料、配哪个旋转轴后再加。
-- [ ] 参数里"Machine & electrical"的尺寸、重量、电压、功耗现在写 `xx`（`scripts/pdp-plans.py` 的 `spec_table`）：换成真数字。正式主题会自动藏掉还写着 x 的行；机器一开售，`check-soon.mjs` 不许再留 x。
+- [ ] 参数里"Machine & electrical"的尺寸、重量、电压、功耗现在写 `xx`（`scripts/pdp-plans.py` 的 `spec_table`，用 `owed(...)` 写的四行）：拿到真数字后改成普通的一行（去掉 `owed`）。用 `owed` 写的行在模板里带"数字还没确认"的勾，正式主题不显示带勾的行；机器一开售，`check-soon.mjs` 不让带勾的行留着，也不让写着 x 却没打勾的行过。
 - [ ] 有宣传册表单后，把两处"See All Specs"/"Book A Free Call"换成 Download Brochure（`button`、`tiles`）；PDF 报价和快捷付款从 `COMING_SOON` 拿掉后自动出现。
 - [ ] 视频模块第一张是自己的影片，后五张是其他机器的用户（卡片写明机型）；有人拍了 Cobra Galvo 后换掉。
 - [ ] 随手买的六样是我们先选的，一次三样，可以换一批（`src/data/site.js` 的 `OWN_PICKS`：PiBurn Galvo Grip 旋转轴、LightBurn、FiltraBox Micro、Compact X 和它们的滤芯）。请团队确认 Galvo Grip 装得上这台机器；配件应用里给它配好推荐后，页面自动换成应用的那一组。

@@ -140,7 +140,7 @@ function payBar() {
   let seen = true;
   const draw = () => {
     const empty = !!document.querySelector("cart-items.is-empty") || !document.querySelector("#main-cart-items .cart-item");
-    const all = foot.querySelector(".os26-cost-total b"), goods = foot.querySelector(".totals__total-value");
+    const all = foot.querySelector(".os26-cost-total:not(.os26-cost-asking) b"), goods = foot.querySelector(".totals__total-value");
     if (bar.dataset.all !== String(!!all)) { bar.dataset.all = String(!!all); bar.querySelector("small").textContent = all ? "Total before tax" : "Items total"; }
     bar.querySelector("b").textContent = (all || goods)?.textContent.trim() || "";
     bar.querySelector("button").disabled = !!foot.querySelector("#checkout")?.disabled; // while the page holds its own button, this one too

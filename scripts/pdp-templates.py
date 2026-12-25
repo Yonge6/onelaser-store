@@ -676,6 +676,8 @@ def follow(data, plan, sample):
             spec["blocks"]["group_%d" % g] = {"type": "group", "settings": {"group_title": title}}
             for r, row in enumerate(rows, 1):
                 spec["blocks"]["row_%d_%d" % (g, r)] = {"type": "row", "settings": {"label": row[0], "value": row[1], "value_note": row[2] if len(row) > 2 else ""}}
+                if type(row).__name__ == "owed":  # a number the team still owes (pdp-plans.py): never printed by the live theme
+                    spec["blocks"]["row_%d_%d" % (g, r)]["settings"]["os26_owed"] = True
         spec["block_order"] = list(spec["blocks"])
         spec["settings"].update(btn_text=plan["button"][0], btn_link="", btn_file=plan["button"][1])
         sections[plan["specs"]] = spec

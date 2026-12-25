@@ -68,6 +68,14 @@ V = {i: (i, tag, title, who, "jpg") for i, tag, title, who in [
 ]}
 
 
+
+class owed(tuple):
+    """A row of a spec table whose number the team still owes: owed("Net weight", "xx lb"). The row is ticked in the
+    template (os26_owed) and the live theme leaves a ticked row out. Write every such row with this, never as a bare
+    tuple: scripts/check-soon.mjs stops the build for an x without its tick, and for a tick left on a real number."""
+    def __new__(cls, label, value, note=""):
+        return super().__new__(cls, (label, value, note))
+
 def films(*ids):
     return [V[i] for i in ids]
 
@@ -750,10 +758,10 @@ GALVO = dict(
         ("Control & software", [
             ("Focus", "One-tap autofocus, button on the machine"), ("Start", "Foot pedal"), ("Positioning", "Red pointer light"),
             ("Software", "LightBurn, BSL"), ("Computer", "Windows, macOS"), ("After a power outage", "Start the job again")]),
-        # x: a number the team still owes (the user, 12-24: "售价 你用 xxxx 代替 … 页面要完整 不要缺东西"). Never in the live theme (pdp.js), and
-        # check-soon.mjs stops the build when the machine goes on sale with one of them left
+        # x: a number the team still owes (the user, 12-24: "售价 你用 xxxx 代替 … 页面要完整 不要缺东西"). Written with owed(): the row is ticked, the live
+        # theme never prints a ticked row, and check-soon.mjs stops the build when the machine goes on sale with one of them left
         ("Machine & electrical", [
-            ("Machine size", "xx × xx × xx in"), ("Net weight", "xx lb"), ("Power supply", "xxx V"), ("Power consumption", "xxx W"),
+            owed("Machine size", "xx × xx × xx in"), owed("Net weight", "xx lb"), owed("Power supply", "xxx V"), owed("Power consumption", "xxx W"),
             ("Ports", "Power, computer, foot pedal, rotary, USB key"), ("Room temperature", "50–104 °F (10–40 °C)")]),
         ("Optics & safety", [
             ("Laser safety", "Class 4", "Laser goggles required"), ("Galvo aperture", "10 mm"), ("Stop", "Stop button on the machine")]),

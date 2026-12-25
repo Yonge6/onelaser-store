@@ -881,7 +881,8 @@
           "settings": {
             "label": "Machine size",
             "value": "xx × xx × xx in",
-            "value_note": ""
+            "value_note": "",
+            "os26_owed": true
           }
         },
         "row_5_2": {
@@ -889,7 +890,8 @@
           "settings": {
             "label": "Net weight",
             "value": "xx lb",
-            "value_note": ""
+            "value_note": "",
+            "os26_owed": true
           }
         },
         "row_5_3": {
@@ -897,7 +899,8 @@
           "settings": {
             "label": "Power supply",
             "value": "xxx V",
-            "value_note": ""
+            "value_note": "",
+            "os26_owed": true
           }
         },
         "row_5_4": {
@@ -905,7 +908,8 @@
           "settings": {
             "label": "Power consumption",
             "value": "xxx W",
-            "value_note": ""
+            "value_note": "",
+            "os26_owed": true
           }
         },
         "row_5_5": {
