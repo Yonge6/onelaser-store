@@ -316,8 +316,10 @@ for (const name of names) {
     // the Hydra's film is the Hydra 13 on all four pages: the others say so, and give their own bed, or a buyer takes the big one for theirs
     if (family === "hydra2") {
       const n = /hydra-(\d+)-gen2/.exec(name)[1], bed = { 7: "27.6 × 19.7 in", 9: "35.4 × 23.6 in", 16: "63 × 39.4 in" }[n], text = hl.settings.film_text || "";
-      if (!/\bHydra 13 Gen2\b/.test(text) || (bed && !(text.includes(bed) && new RegExp(`\\bHydra ${n}\\b`).test(text)))) say(`the film shows the Hydra 13 Gen2: its line has to say so${bed ? `, and name the Hydra ${n} with its own bed (${bed})` : ""} (scripts/pdp-templates.py, beam_film)`);
-      if (/\b(no|without|needs? no|never)( a| any)?( water)?[ -]*(chiller|cooling|water)\b|nothing to cool/i.test(`${text}\n${hl.settings.film_parts}`)) say("the film's words are read for the Hybrid too, whose glass tube needs a chiller: no \"no chiller\" there");
+// word for word: "63 × 39.4 in" is also found inside "163 × 39.4 in" (gpt-review 12-25, blocked)
+      const line = bed ? `Shown on the Hydra 13 Gen2. The Hydra ${n} has a ${bed} bed.` : "See how the Hydra 13 Gen2 engraves nine glass panels in one run.";
+      if (text !== line) say(`the film shows the Hydra 13 Gen2, and its line has to say so and give this machine's own bed: "${line}", not "${text}" (scripts/pdp-templates.py, beam_film)`);
+      if (/\b(no|without|needs? no|never)( a| any)?( water)?[ -]*(chiller|cooling|water)\b|nothing to cool/i.test(`${hl.settings.film_title}\n${text}\n${hl.settings.film_parts}`)) say("the film's words are read for the Hybrid too, whose glass tube needs a chiller: no \"no chiller\" there");
     }
     if (!spans.every(([a, b], i) => a < b && b <= length && (!i || a >= spans[i - 1][1]))) say(`the parts of the film do not follow each other within its ${Math.floor(length)} seconds`);
   }
