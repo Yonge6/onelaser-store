@@ -8,8 +8,10 @@ import { join } from "node:path";
 import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 import { VERSIONS, versionIn } from "../src/data/compare.js";
+/** The parts the page menu leads to, in its order: only tabs that are on. */
+const menuTabs = (sections) => Object.values(sections).filter((x) => x.type === "sticky-tab-nav" && !x.disabled).flatMap((x) => x.block_order.filter((k) => !x.blocks[k].disabled).map((k) => x.blocks[k].settings.target_id));
 /** What a page leaves out of its owners' part: the video block, "What owners say", the menu's "Reviews". */
-const ownersWait = (sections) => { const all = Object.values(sections), hl = sections.os26_highlights?.settings || {}; return [!all.some((x) => x.type === "Slide-introduction-imgs" && !x.disabled) && "the video block", hl.hide_owners && '"What owners say"', !all.some((x) => x.type === "sticky-tab-nav" && !x.disabled && x.block_order.some((k) => !x.blocks[k].disabled && x.blocks[k].settings.target_id === "Reviews")) && 'the menu\'s "Reviews"'].filter(Boolean); };
+const ownersWait = (sections) => { const all = Object.values(sections), hl = sections.os26_highlights?.settings || {}; return [!all.some((x) => x.type === "Slide-introduction-imgs" && !x.disabled) && "the video block", hl.hide_owners && '"What owners say"', !menuTabs(sections).includes("Reviews") && 'the menu\'s "Reviews"'].filter(Boolean); };
 
 const fails = [];
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one
@@ -344,7 +346,7 @@ for (const name of names) {
     // six in each block; the Cobra has three videos in all (12-21)
     for (const s of Object.values(sections).filter((x) => x.type === "Slide-introduction-imgs" && !x.disabled)) if (s.block_order.length !== (family === "cobra" ? 3 : 6)) say(`"${s.settings.title}" shows ${s.block_order.length} videos: six in each tab (docs/machine-page-sample.md)`);
     // the sample for the other machine pages (the user, 12-21; docs/machine-page-sample.md)
-    const parts = Object.values(Object.values(sections).find((x) => x.type === "sticky-tab-nav")?.blocks || {}).map((b) => b.settings.target_id), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
+    const parts = menuTabs(sections), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
     if (parts.some((p, i) => i && where(p) < where(parts[i - 1]))) say(`the page menu (${parts.join(", ")}) is not in the order of the page`);
     for (const [k, s] of Object.entries(sections)) {
       const title = ["os26-pdp-highlights", "Slide-introduction-imgs", "Product-specs-accordion"].includes(s.type) && !s.disabled ? s.settings.title || s.settings.heading : "";

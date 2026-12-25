@@ -26,11 +26,13 @@
   const section = (key) => document.querySelector(`.shopify-section[id$="__${CSS.escape(key)}"]`);
   const byAnchor = (id) => document.getElementById(id)?.closest(".shopify-section");
 
+  const reviewList = () => [...document.querySelectorAll("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")].find(seen);
+  // is there anything to lead to? A page may leave its owners' reviews out (hide_owners, sections/os26-pdp-highlights.liquid)
+  const hasOwners = () => !!(document.getElementById("os26-revs") || reviewList());
   /* To what owners say: our own block once it stands, until then the review app's list (entry.jsx hides that one only when ours is
      there). With neither on the page yet, as soon as ours has come. */
   function toOwners() {
-    const ours = document.querySelector("#os26-revs > *"), list = [...document.querySelectorAll("#MainContent .jdgm-review-widget, #MainContent #judgeme_product_reviews")].find(seen);
-    const to = ours || list;
+    const to = document.querySelector("#os26-revs > *") || reviewList();
     if (to) to.scrollIntoView({ behavior: "smooth", block: "start" });
     else { const at = Date.now(); window.addEventListener("onelaser:reviews-here", () => Date.now() - at < 10000 && document.getElementById("os26-revs")?.scrollIntoView({ behavior: "smooth", block: "start" }), { once: true }); }
   }
@@ -73,7 +75,7 @@
     fig.className = `os26-proof os26-proof--${id ? "video" : "words"}`;
     fig.innerHTML = id
       ? '<span class="os26-proof-pic"><img alt=""><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="os26-proof-text"><b></b><small></small></span>'
-      : '<span class="os26-proof-text"><b></b><small></small></span><button type="button" class="os26-proof-all">See all owner reviews</button>';
+      : '<span class="os26-proof-text"><b></b><small></small></span>' + (hasOwners() ? '<button type="button" class="os26-proof-all">See all owner reviews</button>' : "");
     $("b", fig).textContent = text;
     $("small", fig).textContent = by || "";
     if (id) {
@@ -92,7 +94,7 @@
         body.focus({ preventScroll: true });
       });
     } else {
-      $("button", fig).addEventListener("click", () => {
+      $("button", fig)?.addEventListener("click", () => {
         sheet.close();
         restore();
         document.documentElement.classList.remove("os26-sheet-open");

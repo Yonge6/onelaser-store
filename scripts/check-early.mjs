@@ -70,6 +70,7 @@ need(/pageLater\(parts\.page\)\.then\(takeOver\)/.test(entry), "entry.jsx: a pag
 const ux = readFileSync("src/shopify/cartux.js", "utf8"), fin = ux.slice(ux.indexOf("export function payOverTime"));
 need(/contains\("os26-on"\)\) return;\s*e\.preventDefault\(\)/.test(fin), "cartux.js: until somebody listens for the financing popup, the line must stay a link.");
 const pdp = readFileSync("src/shopify/pdp.js", "utf8");
-need((pdp.match(/toOwners\(\)/g) || []).length >= 2 && /const ours = [^\n]*list = \[/.test(pdp), "pdp.js: \"See all owner reviews\" must lead to the review app's list while our own block is not there (toOwners).");
+need((pdp.match(/toOwners\(\)/g) || []).length >= 2 && /const to = document\.querySelector\("#os26-revs > \*"\) \|\| reviewList\(\);/.test(pdp), "pdp.js: \"See all owner reviews\" must lead to the review app's list while our own block is not there (toOwners).");
+need(/const hasOwners = \(\) => !!\(document\.getElementById\("os26-revs"\) \|\| reviewList\(\)\);/.test(pdp) && (pdp.match(/class="os26-proof-all"/g) || []).length === 1 && /\(hasOwners\(\) \? '<button type="button" class="os26-proof-all">/.test(pdp), "pdp.js: \"See all owner reviews\" is drawn only where there are reviews to lead to (hasOwners): a page may leave them out (hide_owners).");
 if (bad.length) { console.error(`early taps: ${bad.length} problem(s)\n- ${bad.join("\n- ")}`); process.exit(1); }
 console.log("early taps: what is tapped before the page script is there still happens");
