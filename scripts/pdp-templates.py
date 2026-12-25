@@ -85,6 +85,18 @@ LONGBOARD = ("3YeqH4hEQeY", "HYDRA 7 · PASS-THROUGH", "A long board through the
 TESTS, STORIES = "slide_introduction_imgs_6zAiXQ", "slide_introduction_imgs_mig8DG"
 
 
+def beam_film(n):
+    """The team's own film (Drive, "OneLaser-Hydra-13-Gen2-V4-1080p60"; the user, 12-25: on every Hydra Gen2 page, "像 XRF Gen2 一样展示"). It shows
+    the Hydra 13, so the other sizes' pages say so and name their own bed. Told in five parts: the full bed is what a Hydra is bought for."""
+    bed = {7: "27.6 × 19.7 in", 9: "35.4 × 23.6 in", 16: "63 × 39.4 in"}
+    return dict(film="https://www.1laser.com/cdn/shop/videos/c/o/v/b597da8bbc39495ab405021bf4e99801.mp4", film_small="https://www.1laser.com/cdn/shop/videos/c/o/v/0e8baa006e10496295e4fd3ef2476b91.mp4",
+                film_still="os26-hydra-beam.webp", film_sound=True, film_title="From beam to full bed.",
+                film_text="See how the Hydra 13 Gen2 engraves nine glass panels in one run." if n == 13 else "The film shows the Hydra 13 Gen2. The Hydra %d is built on the same platform, with a %s bed." % (n, bed[n]),
+                film_parts="RF metal tube | Cooled by air. Rated for 20,000–30,000 hours. | 5.8-10.9\nBeam path | Mirrors carry the beam to every corner of the bed. | 10.9-18.5\n"
+                           "Laser head | Soft air to engrave, strong air to cut. | 18.5-24.1\nEngraving | A 0.07 mm spot keeps fine lines crisp on glass. | 24.1-31.6\n"
+                           "Full bed | Load a batch and run it in one job. | 31.6-43.6")
+
+
 def hydra(n):
     seven = n == 7
     load = "44 lb (20 kg)" if seven else "65 lb (30 kg)"
@@ -94,7 +106,7 @@ def hydra(n):
         proof="“Handles everything I throw at it, no hiccups.”", proof_by="Chris J., Hydra 9 (Gen1) owner", proof_video="", sections="",
         items=[(RUN_RF, "One laser for the whole job", "The 70W RF tube engraves fine shading and relief, then cuts the piece out. There is no second laser to set up and no water to manage.")])
     return dict(
-    faq=FAQS.hydra2(n),
+    faq=FAQS.hydra2(n), film=beam_film(n),
     # plain words for American shop owners, not another slogan (the user, 12-20: "文案优化下，要符合美国人习惯"; Gemini's
     # copy review): the banner and the picture above already carry the slogans, and "two lasers" is not true of the Pro
     heading="Why shops pick Hydra Gen2.",
@@ -455,6 +467,7 @@ def make_cards(sections, plan):
     for k, v in (("lead", plan.get("lead")), ("zoom", plan.get("zoom") or plan.get("overview"))):
         if v:
             head[k] = v
+    head.update(plan.get("film") or {})
     return blocks, names, head
 
 
@@ -729,7 +742,6 @@ def follow(data, plan, sample):
     rest = [n for n in names if n not in tops]
     sections["os26_highlights"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in tops}, "block_order": tops, "settings": head}
     sections["os26_more"] = {"type": "os26-pdp-highlights", "blocks": {n: blocks[n] for n in rest}, "block_order": rest, "settings": {"heading": plan["more_heading"], "text": "", "popup_only": "", "anchor": "More-features"}}
-    head.update(plan.get("film") or {})
     if plan.get("series"):  # the bar of the machines of this series above the page, as on the Hydra's
         nav = sections["product_list_nav_os26"] = like("product-list-nav")
         nav["blocks"] = {"product_%d" % i: {"type": "product", "settings": {"product_item": h, "label": name}} for i, (h, name) in enumerate(plan["series"], 1)}

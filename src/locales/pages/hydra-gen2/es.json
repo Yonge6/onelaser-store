@@ -1153,5 +1153,20 @@
  "Added at checkout": "Se añade al pagar",
  "Total before tax": "Total antes de impuestos",
  "Total before freight and tax": "Total antes de envío e impuestos",
- "Get a quote": "Pedir presupuesto"
+ "Get a quote": "Pedir presupuesto",
+ "From beam to full bed.": "Del haz a la mesa llena.",
+ "See how the Hydra {0} Gen2 engraves nine glass panels in one run.": "Mira cómo la Hydra {0} Gen2 graba nueve paneles de vidrio en un solo trabajo.",
+ "The film shows the Hydra {0} Gen2. The Hydra {1} is built on the same platform, with a {2} × {3} in bed.": "El video muestra la Hydra {0} Gen2. La Hydra {1} usa la misma plataforma, con una mesa de {2} × {3} in.",
+ "Cooled by air. Rated for {0}–{1} hours.": "Refrigerado por aire. Vida nominal de {0}–{1} horas.",
+ "Mirrors carry the beam to every corner of the bed.": "Los espejos llevan el haz a cada rincón de la mesa.",
+ "Soft air to engrave, strong air to cut.": "Aire suave para grabar, fuerte para cortar.",
+ "A {0} mm spot keeps fine lines crisp on glass.": "Un punto de {0} mm mantiene nítidas las líneas finas en vidrio.",
+ "Full bed": "Mesa completa",
+ "Load a batch and run it in one job.": "Coloca un lote y hazlo en un solo trabajo.",
+ "Beam path": "Recorrido del haz",
+ "Laser head": "Cabezal láser",
+ "Engraving": "Grabado",
+ "Full screen": "Pantalla completa",
+ "Turn on sound": "Activar sonido",
+ "Turn off sound": "Desactivar sonido"
 }

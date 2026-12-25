@@ -2987,7 +2987,14 @@
         "heading": "Why shops pick Hydra Gen2.",
         "text": "Five things that matter when orders start stacking up.",
         "popup_only": "",
-        "zoom": "one_grid_video_images_VMXcfX"
+        "zoom": "one_grid_video_images_VMXcfX",
+        "film": "https://www.1laser.com/cdn/shop/videos/c/o/v/b597da8bbc39495ab405021bf4e99801.mp4",
+        "film_small": "https://www.1laser.com/cdn/shop/videos/c/o/v/0e8baa006e10496295e4fd3ef2476b91.mp4",
+        "film_still": "os26-hydra-beam.webp",
+        "film_sound": true,
+        "film_title": "From beam to full bed.",
+        "film_text": "The film shows the Hydra 13 Gen2. The Hydra 9 is built on the same platform, with a 35.4 × 23.6 in bed.",
+        "film_parts": "RF metal tube | Cooled by air. Rated for 20,000–30,000 hours. | 5.8-10.9\nBeam path | Mirrors carry the beam to every corner of the bed. | 10.9-18.5\nLaser head | Soft air to engrave, strong air to cut. | 18.5-24.1\nEngraving | A 0.07 mm spot keeps fine lines crisp on glass. | 24.1-31.6\nFull bed | Load a batch and run it in one job. | 31.6-43.6"
       }
     },
     "os26_more": {

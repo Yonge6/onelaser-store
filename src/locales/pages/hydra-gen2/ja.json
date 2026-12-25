@@ -1153,5 +1153,20 @@
  "Added at checkout": "チェックアウト時に加算",
  "Total before tax": "税抜合計",
  "Total before freight and tax": "送料・税抜きの合計",
- "Get a quote": "見積もり"
+ "Get a quote": "見積もり",
+ "From beam to full bed.": "光から、ベッドいっぱいの作品へ。",
+ "See how the Hydra {0} Gen2 engraves nine glass panels in one run.": "Hydra {0} Gen2 が九枚のガラスを一度に彫刻する様子をご覧ください。",
+ "The film shows the Hydra {0} Gen2. The Hydra {1} is built on the same platform, with a {2} × {3} in bed.": "動画の機種は Hydra {0} Gen2 です。Hydra {1} も同じプラットフォームで、ベッドは {2} × {3} インチです。",
+ "Cooled by air. Rated for {0}–{1} hours.": "空冷。定格寿命は {0}〜{1} 時間。",
+ "Mirrors carry the beam to every corner of the bed.": "ミラーがビームをベッドの隅々まで届けます。",
+ "Soft air to engrave, strong air to cut.": "彫刻は弱いエア、切断は強いエア。",
+ "A {0} mm spot keeps fine lines crisp on glass.": "{0} mm のスポットで、ガラスの細い線もくっきり。",
+ "Full bed": "ベッド全面",
+ "Load a batch and run it in one job.": "まとめて並べて、一度のジョブで仕上げます。",
+ "Beam path": "光路",
+ "Laser head": "レーザーヘッド",
+ "Engraving": "彫刻",
+ "Full screen": "全画面で見る",
+ "Turn on sound": "音声をオンにする",
+ "Turn off sound": "音声をオフにする"
 }
