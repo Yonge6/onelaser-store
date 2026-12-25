@@ -317,7 +317,7 @@ for (const name of names) {
     if (family === "hydra2") {
       const n = /hydra-(\d+)-gen2/.exec(name)[1], bed = { 7: "27.6 × 19.7 in", 9: "35.4 × 23.6 in", 16: "63 × 39.4 in" }[n], text = hl.settings.film_text || "";
       if (!/\bHydra 13 Gen2\b/.test(text) || (bed && !(text.includes(bed) && new RegExp(`\\bHydra ${n}\\b`).test(text)))) say(`the film shows the Hydra 13 Gen2: its line has to say so${bed ? `, and name the Hydra ${n} with its own bed (${bed})` : ""} (scripts/pdp-templates.py, beam_film)`);
-      if (/no chiller|nothing to cool/i.test(hl.settings.film_parts)) say("the film's words are read for the Hybrid too, whose glass tube needs a chiller: no \"no chiller\" there");
+      if (/\b(no|without|needs? no|never)( a| any)?( water)?[ -]*(chiller|cooling|water)\b|nothing to cool/i.test(`${text}\n${hl.settings.film_parts}`)) say("the film's words are read for the Hybrid too, whose glass tube needs a chiller: no \"no chiller\" there");
     }
     if (!spans.every(([a, b], i) => a < b && b <= length && (!i || a >= spans[i - 1][1]))) say(`the parts of the film do not follow each other within its ${Math.floor(length)} seconds`);
   }

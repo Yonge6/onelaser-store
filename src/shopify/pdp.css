@@ -629,11 +629,15 @@ body:has(.os26-pdp) #MainContent :is(p, li, span, div, label, a, button, h2, h3,
 }
 @media (min-width: 1200px) {
   .os26-hl-film { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: center; }
-  .os26-hl-film-pic { order: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); } /* no edge where the film starts */
+  .os26-hl-film-pic { order: 0; align-self: stretch; aspect-ratio: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%); mask-image: linear-gradient(90deg, transparent, #000 14%); } /* no edge where the film starts */
+  .os26-hl-film-pic::before { content: ""; display: block; padding-top: 56.25%; } /* 16:9, and as high as the words beside it when they are higher: no dark strips */
   .os26-hl-film-text { padding: 24px 8px 24px 32px; }
-  .os26-hl-film ul, .os26-hl-film ul:has(> li:nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
+  .os26-hl-film-text:has(li:nth-child(5)) { padding-top: 12px; padding-bottom: 12px; }
+  .os26-hl-film li:nth-child(5) button, .os26-hl-film li:has(~ li:nth-child(5)) button { padding: 8px 0; }
+  .os26-hl-film ul { grid-template-columns: minmax(0, 1fr); }
+  .os26-hl-film ul:has(> li:nth-child(5)) { grid-template-columns: minmax(0, 1fr); } /* on its own: a browser without :has() drops the whole rule */
 }
-@media (min-width: 1200px) and (max-width: 1399px) { /* no higher than the film beside it, in every language */
+@media (min-width: 1200px) and (max-width: 1399px) { /* no higher than the film beside it */
   .os26-hl-film-text { padding-top: 12px; padding-bottom: 12px; }
   .os26-hl-film ul { margin-top: 12px; }
   .os26-hl-film li button { padding: 8px 0; }
