@@ -731,7 +731,7 @@ GALVO = dict(
     # a shop yet, so the rest are owners of other OneLaser machines, each card with its machine's name
     new_reel=("slide_introduction_imgs_os26t", "os26_more"), own_film="shopify://files/videos/os26-galvo-beam-film.mp4",
     own_cover="shopify://shop_images/OneLaser-Cobra-Galvo-film-cover.webp",  # the film opens on black
-    videos={"slide_introduction_imgs_os26t": ([("film", "COBRA GALVO M60 · OFFICIAL FILM", "From beam to mark, step by step", "OneLaser", "")] + films("WD5has9K3IY", "RxgWwJg5kAk"), "")},
+    videos={"slide_introduction_imgs_os26t": ([("film", "COBRA GALVO M60 · OFFICIAL FILM", "From beam to mark, step by step", "OneLaser", "")] + [("WD5has9K3IY", "HYDRA 9 · OWNER STORY", "A firefighter builds a laser business", "OneLaser", "")] + films("RxgWwJg5kAk"), "")},
     reels={"slide_introduction_imgs_os26t": ["INTERIORS", "MAPS", "YEARTRUTH"]},
     lines={"slide_introduction_imgs_os26t": "Start with the Cobra Galvo film, then meet owners of other OneLaser machines. Each card names the machine shown."},
     titles={"slide_introduction_imgs_os26t": "See OneLaser at work."}, anchors={"slide_introduction_imgs_os26t": "Reviews"},

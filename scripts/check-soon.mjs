@@ -34,8 +34,8 @@ try {
 {
   const { productHandle } = await import("../src/shopify/handle.js"), pdp = read("src/shopify/pdp.js"), from = pdp.indexOf("  const pageAt = "), to = pdp.indexOf("\n  const needs = ", from);
   const inPdp = from < 0 || to < 0 ? () => "" : new Function("location", "document", `${pdp.slice(from, to)}\nreturn handleNow;`), was = [globalThis.window, globalThis.document];
-  for (const [path, canonical, want] of [["/products/cobra-10", "", "cobra-10"], ["/en-ca/collections/all/products/cobra-10", "", "cobra-10"], ["/products_preview", "https://www.1laser.com/products/cobra-galvo", "cobra-galvo"], ["/products_preview", "", ""], ["/collections/machines", "https://www.1laser.com/products/x", ""], ["/", "", ""]]) {
-    const loc = { pathname: path }, doc = { querySelector: () => (canonical ? { href: canonical } : null) };
+  for (const [path, canonical, want, onPage] of [["/products/cobra-10", "", "cobra-10"], ["/en-ca/collections/all/products/cobra-10", "", "cobra-10"], ["/products_preview", "https://www.1laser.com/products/cobra-galvo", "cobra-galvo"], ["/products_preview", "", "cobra-galvo", "/products/cobra-galvo"], ["/products_preview", "", ""], ["/collections/machines", "https://www.1laser.com/products/x", ""], ["/", "", ""]]) {
+    const loc = { pathname: path }, doc = { querySelector: (s) => (/canonical/.test(s) ? canonical && { href: canonical } : onPage && { dataset: { url: onPage } }) || null };
     globalThis.window = { location: loc }; globalThis.document = doc;
     for (const [where, got] of [["src/shopify/handle.js", productHandle()], ["src/shopify/pdp.js", inPdp(loc, doc)]]) if (got !== want) fails.push(`${where}: at ${path} the product is "${want}", it said "${got}"`);
   }

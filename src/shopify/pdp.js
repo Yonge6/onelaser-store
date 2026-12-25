@@ -533,7 +533,7 @@
     [/^cobra-galvo-/, { desk: true, cool: "The fiber laser is air-cooled. Nothing to add.", vent: ["Marking metal makes fine dust and fumes. Vent them outdoors, or filter indoors.", "", "Plan ahead"], goggles: "Everyone in the room needs laser goggles rated for a 1064 nm fiber laser.", turn: "For tumblers, cups, and rings. Ask us which model fits before you order one.", soft: "Works with LightBurn and BSL." }],
   ];
   // as in handle.js (this is a plain script and imports nothing): a draft product is previewed at /products_preview, its address stands in the canonical link
-  const pageAt = (/\/products_preview\/?$/.test(location.pathname) && document.querySelector('link[rel="canonical"]')?.href) || location.pathname;
+  const pageAt = (/\/products_preview\/?$/.test(location.pathname) && (document.querySelector('link[rel="canonical"]')?.href || document.querySelector("product-info[data-url]")?.dataset.url)) || location.pathname;
   const handleNow = decodeURIComponent((pageAt.match(/\/products\/([^/?#]+)/) || [])[1] || "");
   const needs = (NEEDS.find(([re]) => re.test(handleNow)) || [])[1] || null;
   const glassTube = (title) => needs?.glass === "always" || (needs?.glass === "hybrid" && /hybrid/i.test(title || ""));
@@ -753,7 +753,7 @@
   };
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest(".os26-total-more");
-    if (!btn || sheet.open || btn.disabled || buying) return;
+    if (!btn || !needs || sheet.open || btn.disabled || buying) return;
     btn.disabled = true;
     try {
       const [, first, chillerInfo, filter, rotary, lightburn] = await Promise.all([unpriced() ? null : productOnce(), cartItems(), ...[PARTS_OF.chiller, PARTS_OF.filter, PARTS_OF.rotary, PARTS_OF.lightburn].map(infoOf)]);

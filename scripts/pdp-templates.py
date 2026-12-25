@@ -878,6 +878,10 @@ elif __name__ == "__main__":
         if plan.get("wide") and not any(k in data["sections"] for k in first) and data["sections"].get("os26_highlights", {}).get("name") != WIDE_SEEN:
             for k in first:  # a draft from before the bar and the wide pictures
                 theirs.pop(k, None)
+        # a draft from before its videos: the page menu has no "Reviews" yet either. With "Reviews" in the menu the team took them out.
+        tabs = [b["settings"].get("target_id") for s in data["sections"].values() if s["type"] == "sticky-tab-nav" for b in s.get("blocks", {}).values()]
+        if plan.get("new_reel") and plan["new_reel"][0] not in data["sections"] and "Reviews" not in tabs:
+            theirs.pop(plan["new_reel"][0], None)
         if plan.get("faq") and FAQS.KEY not in data["sections"]:
             # only a template from before the question list (it still has an EARLIER wording) may come without one
             if not older and "os26_highlights" in data["sections"]:

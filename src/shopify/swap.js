@@ -163,7 +163,8 @@ function swapAddons(box, picks, kept = []) {
 export const inView = (n, at, ticked = () => false) => { const now = turnOf(n, PER_PAGE, at); return Array.from({ length: n }, (_, i) => now.includes(i) || ticked(i)); };
 
 /** A machine the app has no list for (data-own, OWN_PICKS in src/data/site.js): ours alone in the app's look, three at a time, with the same
-    button as beside the app's rows (the user, 12-24: "缺 换一批"). */
+    button as beside the app's rows (the user, 12-24: "缺 换一批"). A row whose tick is taken off stays where it is until the button is pressed, as
+    in the app's list (swapAddons): a row that goes away under the finger would move the ones below it, and the next tap would hit another. */
 function ownAddons(picks) {
   const at = document.querySelector(".os26-pdp .product__info-container");
   if (!at) return null;

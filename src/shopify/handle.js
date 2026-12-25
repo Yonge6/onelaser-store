@@ -3,6 +3,6 @@
 export function productHandle() {
   if (typeof window === "undefined") return "";
   const here = window.location.pathname || "";
-  const path = (/\/products_preview\/?$/.test(here) && document.querySelector('link[rel="canonical"]')?.href) || here;
+  const path = (/\/products_preview\/?$/.test(here) && (document.querySelector('link[rel="canonical"]')?.href || document.querySelector("product-info[data-url]")?.dataset.url)) || here;
   return decodeURIComponent((path.match(/\/products\/([^/?#]+)/) || [])[1] || "");
 }
