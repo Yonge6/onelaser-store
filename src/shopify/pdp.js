@@ -815,7 +815,7 @@
         ? ["Rotary", "The rotary is part of the machine. Nothing to add.", "$0", "Built in", "M6 4h12M8 4v13a4 4 0 0 0 8 0V4M4 21h16"]
         : ["Rotary", needs.turn || (needs.riser ? "For tumblers, cups, and bottles. Use it with the Riser Base." : "For tumblers, cups, and bottles via the 4-pin rotary port."), rotary ? usd(rotary.price) : "", "Optional", rotary?.pic || "", part(rotary)],
       ["Software", needs.soft + " LightBurn Pro license, final sale.", lightburn ? usd(lightburn.price) : "", "Optional", lightburn?.pic || "", part(lightburn)],
-      ["Freight shipping", "Flat-rate crated delivery within the contiguous U.S.", c.unpriced ? "$xxx" : c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
+      ["Freight shipping", c.unpriced ? "Within the lower 48 states." : "Flat-rate crated delivery within the contiguous U.S.", c.unpriced ? "$xxx" : c.freight == null ? "Calculated at checkout" : c.freight ? usd(c.freight) : "Free", "Required", FREIGHT],
     ];
     panel.innerHTML = '<p class="os26-needs-lead">Everything this machine needs on day one, priced upfront so there are no surprises.</p><ul class="os26-needs-list"></ul>'
       + '<div class="os26-needs-foot"><p class="os26-needs-sum"><span></span><b></b></p><p class="os26-needs-note">Select any add-ons you want. Tax and shipping for add-ons are calculated at checkout.</p><p class="os26-needs-say" role="status"></p></div>';

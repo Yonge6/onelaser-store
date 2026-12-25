@@ -705,7 +705,7 @@ def follow(data, plan, sample):
         blocks = {}
         for i, (v, tag, title, who, ext) in enumerate(films, 1):
             own = v == "film"
-            cover = "" if own else ("shopify://shop_images/" + PLANS.COVER.get(v, "OneLaser-machine-video-%s.jpg" % v) if v in PLANS.V else "%shydra-video-%s.%s" % (HY, v, ext))
+            cover = plan.get("own_cover", "") if own else ("shopify://shop_images/" + PLANS.COVER.get(v, "OneLaser-machine-video-%s.jpg" % v) if v in PLANS.V else "%shydra-video-%s.%s" % (HY, v, ext))
             blocks["video_%d" % i] = {"type": "Slide-introduction-imgs", "settings": {
                 "youtube_url": "" if own else "https://www.youtube.com/watch?v=" + v, **({"video_url": plan.get("own_film") or kept["settings"]["video_url"]} if own else {}), "video_imgs": cover, "subtitle": tag,
                 "content": "<p>%s</p>" % title, "head_title": "", "description": "", "author": who, "video_tags": "%02d / %02d" % (i, len(films))}}

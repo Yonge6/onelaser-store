@@ -238,7 +238,7 @@ for (const name of names) {
     if (!/"os26-galvo-banner-f30\.webp"/.test(JSON.stringify(sections[order[order.indexOf("os26_highlights") - 2]]))) say("the wide banner comes before the all-features picture, as on the Hydra's page");
     // what the Hydra's and the XRF Gen2's page have (the user, 12-24: "你仔细核对下 … 还有哪些不同，需要补上")
     const reel = order.map((k) => sections[k]).find((s) => s.type === "Slide-introduction-imgs" && !s.disabled), films = reel ? reel.block_order.map((k) => reel.blocks[k].settings) : [];
-    if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "")) say("the videos (section Reviews) are gone, or the machine's own film is not the first of them");
+    if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "") || !films[0].video_imgs) say("the videos (section Reviews) are gone, or the machine's own film is not the first of them, or it has no cover (it opens on black)");
     if (sections.os26_more.block_order.length < 11) say(`only ${sections.os26_more.block_order.length} feature cards: the Hydra's and the XRF Gen2's page have 11`);
     if (!Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).some((b) => b.settings.group_title === "Machine & electrical")) say('the spec list lacks "Machine & electrical" (size, weight, power), as on the other machines\' pages');
     if (!/if os26_draft -%\}[^]*class="os26-total-more">See what you need to run it</.test(read("shopify-theme/snippets/os26-pdp.liquid"))) say('os26-pdp.liquid: the cost box of the draft needs "See what you need to run it"');
