@@ -9,7 +9,7 @@ import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 import { VERSIONS, versionIn } from "../src/data/compare.js";
 /** What a page leaves out of its owners' part: the video block, "What owners say", the menu's "Reviews". */
-const ownersWait = (sections) => { const all = Object.values(sections), hl = sections.os26_highlights?.settings || {}; return [!all.some((x) => x.type === "Slide-introduction-imgs" && !x.disabled) && "the video block", hl.hide_owners && '"What owners say"', !all.some((x) => x.type === "sticky-tab-nav" && Object.values(x.blocks).some((b) => b.settings.target_id === "Reviews")) && 'the menu\'s "Reviews"'].filter(Boolean); };
+const ownersWait = (sections) => { const all = Object.values(sections), hl = sections.os26_highlights?.settings || {}; return [!all.some((x) => x.type === "Slide-introduction-imgs" && !x.disabled) && "the video block", hl.hide_owners && '"What owners say"', !all.some((x) => x.type === "sticky-tab-nav" && !x.disabled && x.block_order.some((k) => !x.blocks[k].disabled && x.blocks[k].settings.target_id === "Reviews")) && 'the menu\'s "Reviews"'].filter(Boolean); };
 
 const fails = [];
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one

@@ -76,7 +76,7 @@
 - [ ] 参数里"Machine & electrical"的尺寸、重量、电压、功耗现在写 `xx`（`scripts/pdp-plans.py` 的 `spec_table`，用 `owed(...)` 写的四行）：拿到真数字后改成普通的一行（去掉 `owed`）。用 `owed` 写的行在模板里带"数字还没确认"的勾，正式主题不显示带勾的行；机器一开售，`check-soon.mjs` 不让带勾的行留着，也不让写着 x 却没打勾的行过。
 - [ ] 参数表组件（`sections/Product-specs-accordion.liquid`）和 Galvo 的商品模板（`templates/product.cobra-galvo.json`）要一起发到正式主题：新组件配旧模板，四行 x 会原样显示出来。
 - [ ] 有宣传册表单后，把两处"See All Specs"/"Book A Free Call"换成 Download Brochure（`button`、`tiles`）；PDF 报价和快捷付款从 `COMING_SOON` 拿掉后自动出现。
-- [ ] 视频模块、"What owners say"和页面导航里的"Reviews"先一起隐藏（12-24 用户定：还没有 Cobra Galvo 自己的用户内容）。有了自己的用户视频或评价后，删掉 `scripts/pdp-plans.py` 里 Galvo 的 `owners_later` 那一行，三处一起回来；视频模块第一张是自己的影片，后五张还是其他机器的用户，到时换掉。
+- [ ] 视频模块、"What owners say"和页面导航里的"Reviews"先一起隐藏（12-24 用户定：还没有 Cobra Galvo 自己的用户内容）。有了自己的用户视频或评价后，删掉 `scripts/pdp-plans.py` 里 Galvo 的 `owners_later` 那一行，三处一起回来；评价区要显示本机评价，还得在 `src/data/site.js` 的 `reviewSeries` 和 `reviewSets` 里加上 Galvo，否则出来的仍是其他机型的评价。发布时 `sections/os26-pdp-highlights.liquid` 和 Galvo 的商品模板要一起发，旧组件不认得隐藏开关。视频模块第一张是自己的影片，后五张还是其他机器的用户，到时换掉。
 - [ ] 随手买的六样是我们先选的，一次三样，可以换一批（`src/data/site.js` 的 `OWN_PICKS`：PiBurn Galvo Grip 旋转轴、LightBurn、FiltraBox Micro、Compact X 和它们的滤芯）。请团队确认 Galvo Grip 装得上这台机器；配件应用里给它配好推荐后，页面自动换成应用的那一组。
 - [ ] 宣传图上的说法逐条核对：10,000 mm/s（振镜厂家的最高定位速度）、6.9 × 6.9 in、风冷、BSL 和 LightBurn、脚踏启动。
 - [ ] 重新生成购买页模板和主题文件，跑一遍全部检查，再传进草稿。
