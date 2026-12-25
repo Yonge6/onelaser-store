@@ -735,6 +735,9 @@ GALVO = dict(
               film_parts="MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light up to the laser head. | 11.2-17.6\nMirrors and lens | Two mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more, on certain metals. | 24.6-33"),
     trust=("one_combination_blocks_os26", "galvo"), specs="product_specs_accordion_os26",
     nav=NAV,
+    # until the machine has videos and reviews of its own owners, its page shows neither (the user, 12-24: "目前没有真实内容，先隐藏"): the video block below is
+    # switched off, "What owners say" and the menu's "Reviews" are left out. Take this one line out and all three are back
+    owners_later="slide_introduction_imgs_os26t",
     # the videos, as on the Hydra's and the XRF Gen2's page (the user, 12-24: "还有哪些不同，需要补上"): its own film first; nobody has filmed one in
     # a shop yet, so the rest are owners of other OneLaser machines, each card with its machine's name
     # the cards of the page before it had videos (their marks in known.json): only such a draft may come without them

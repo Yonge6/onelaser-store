@@ -8,6 +8,8 @@ import { join } from "node:path";
 import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 import { VERSIONS, versionIn } from "../src/data/compare.js";
+/** What a page leaves out of its owners' part: the video block, "What owners say", the menu's "Reviews". */
+const ownersWait = (sections) => { const all = Object.values(sections), hl = sections.os26_highlights?.settings || {}; return [!all.some((x) => x.type === "Slide-introduction-imgs" && !x.disabled) && "the video block", hl.hide_owners && '"What owners say"', !all.some((x) => x.type === "sticky-tab-nav" && Object.values(x.blocks).some((b) => b.settings.target_id === "Reviews")) && 'the menu\'s "Reviews"'].filter(Boolean); };
 
 const fails = [];
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one
@@ -238,8 +240,10 @@ for (const name of names) {
     if (sections[order[0]]?.type !== "product-list-nav" || !sections[order[0]].settings.self_label) say("the bar of the Cobra machines is not at the top of the page: plan[\"series\"] and plan[\"self_label\"] in scripts/pdp-plans.py");
     if (!/"os26-galvo-banner-f30\.webp"/.test(JSON.stringify(sections[order[order.indexOf("os26_highlights") - 2]]))) say("the wide banner comes before the all-features picture, as on the Hydra's page");
     // what the Hydra's and the XRF Gen2's page have (the user, 12-24: "你仔细核对下 … 还有哪些不同，需要补上")
-    const reel = order.map((k) => sections[k]).find((s) => s.type === "Slide-introduction-imgs" && !s.disabled), films = reel ? reel.block_order.filter((k) => !reel.blocks[k].disabled).map((k) => reel.blocks[k].settings) : [];
-    if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "") || !films[0].video_imgs) say("the videos (section Reviews) are gone, or the machine's own film is not the first of them, or it has no cover (it opens on black)");
+    // (its videos and the owners' reviews wait, all together: the user, 12-24, "目前没有真实内容，先隐藏"; owners_later in scripts/pdp-plans.py. The videos stay ready in the template)
+    const reel = order.map((k) => sections[k]).find((s) => s.type === "Slide-introduction-imgs"), waits = ownersWait(sections), films = reel ? reel.block_order.filter((k) => !reel.blocks[k].disabled).map((k) => reel.blocks[k].settings) : [];
+    if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "") || !films[0].video_imgs) say("the videos (section Reviews, switched off or not) are gone, or the machine's own film is not the first of them, or it has no cover (it opens on black)");
+    if (waits.length && waits.length !== 3) say(`only ${waits.join(" and ")} left out: the video block, "What owners say" and the menu's "Reviews" are hidden together or shown together (owners_later in scripts/pdp-plans.py)`);
     if (sections.os26_more.block_order.length < 11) say(`only ${sections.os26_more.block_order.length} feature cards: the Hydra's and the XRF Gen2's page have 11`);
     const lines = Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).filter((b) => !b.disabled).map((b) => b.settings.group_title || b.settings.label);
     const specs = sections[order.find((k) => sections[k].type === "Product-specs-accordion")], groups = specs.block_order.map((k) => specs.blocks[k]).filter((b) => !b.disabled && b.settings.group_title).map((b) => b.settings.group_title).join(", ");
@@ -350,7 +354,7 @@ for (const name of names) {
         if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
       }
     }
-    if (!parts.includes("Reviews") || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
+    if ((!parts.includes("Reviews") && !(family === "galvo" && ownersWait(sections).length === 3)) || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
     if (hy2) for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     if (hy2) for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
     films.forEach((f, i) => { if (f.video_url) return; if (!{ hydra2: /^HYDRA (7|9|13|16)( GEN[12])? · /, hydra1: /^HYDRA( \d+)?( GEN1)? · /, xrf: /^(XRF GEN1|X SERIES|XT \/ XRF|DEMO HOST) · /, xrf2: /^(XRF GEN[12]|X SERIES|XT \/ XRF|DEMO HOST) · /, vertigo: /^VERTIGO · /, cobra: /^COBRA 10 · /, galvo: /^(COBRA GALVO( [FM]\d0)?|COBRA (8|10|14)|VERTIGO|XRF GEN[12]|HYDRA (7|9|13|16)( GEN[12])?) · / }[family]?.test(f.subtitle) || !(f.video_imgs.includes(ids[i]) || f.video_imgs.endsWith("Meet_CO2_Laser_Cobra_Series.webp"))) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });

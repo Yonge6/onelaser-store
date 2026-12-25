@@ -227,13 +227,6 @@
             "target_id": "More-features"
           }
         },
-        "tab_Reviews": {
-          "type": "tab",
-          "settings": {
-            "title": "Reviews",
-            "target_id": "Reviews"
-          }
-        },
         "tab_Specs": {
           "type": "tab",
           "settings": {
@@ -252,7 +245,6 @@
       "block_order": [
         "tab_Highlights",
         "tab_Morefeatures",
-        "tab_Reviews",
         "tab_Specs",
         "tab_FAQS"
       ],
@@ -384,7 +376,8 @@
         "film_sound": true,
         "film_title": "From beam to mark.",
         "film_text": "See how the M60 turns light into a mark. Shown in red here, the real beam is invisible.",
-        "film_parts": "MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light up to the laser head. | 11.2-17.6\nMirrors and lens | Two mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more, on certain metals. | 24.6-33"
+        "film_parts": "MOPA laser | 60W, cooled by fans. No water chiller. | 5.6-11.2\nFiber cable | Carries the light up to the laser head. | 11.2-17.6\nMirrors and lens | Two mirrors aim the beam at your piece. | 17.6-24.6\nColor with the M60 | Gold, blue and more, on certain metals. | 24.6-33",
+        "hide_owners": true
       },
       "name": "Core features"
     },
@@ -697,7 +690,8 @@
         "border_bg": "#dedee3",
         "note_color": "",
         "img_video_radius": "24px 24px 0px 0px"
-      }
+      },
+      "disabled": true
     },
     "product_specs_accordion_os26": {
       "type": "Product-specs-accordion",

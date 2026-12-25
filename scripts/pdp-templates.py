@@ -745,6 +745,10 @@ def follow(data, plan, sample):
     for key in plan["off"]:
         if key in sections:
             sections[key]["disabled"] = True
+    later = plan.get("owners_later")  # the video block of a machine nobody has filmed or reviewed yet: it, the reviews and their tab wait together
+    if later:
+        sections[later]["disabled"] = True
+        sections["os26_highlights"]["settings"]["hide_owners"] = True
     # the order of the page, then what stays out of sight; 25 sections at most, a switched-off one makes room
     hidden = [k for k in order if k in sections and k not in plan["flow"]]
     opened = {k for b in blocks.values() for k in b["settings"].get("sections", "").split(",") if k}
@@ -822,7 +826,7 @@ def follow(data, plan, sample):
     if len(spec["block_order"]) > 50:
         raise SystemExit("%s: the list of numbers has %d rows and Shopify takes 50" % (plan["name"], len(spec["block_order"])))
     nav = sections[next(k for k in plan["flow"] if k.startswith("sticky_tab_nav"))]
-    nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan["nav"]}
+    nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan["nav"] if not (plan.get("owners_later") and t == "Reviews")}
     nav["block_order"] = list(nav["blocks"])
     return data
 

@@ -127,8 +127,10 @@ try {
   draft("the first XRF's page with \"You may also like\" in use", G1, (d) => { without(d, BAR); d.sections[REL] = rel(); delete d.sections[REL].disabled; d.order.push(REL); }, /related-products or switched it on again/);
   // the Cobra Galvo's page from before its bar and its two wide pictures comes up to date; what was changed or taken out in today's stops the run (gpt-review 12-24, blocked)
   const CG = "product.cobra-galvo.json", WIDE = [BAR, "os26_banner", "os26_overview"];
-  draft("the Cobra Galvo before its film", CG, (d) => { const h = d.sections.os26_highlights.settings; for (const k of Object.keys(h)) if (/^film/.test(k)) delete h[k]; });
-  draft("the Cobra Galvo before its wide pictures", CG, (d) => { WIDE.forEach((k) => without(d, k)); delete d.sections.os26_highlights.name; const h = d.sections.os26_highlights.settings; for (const k of Object.keys(h)) if (/^film/.test(k)) delete h[k]; }); // the film came later the same day
+  draft("the Cobra Galvo before its film", CG, (d) => { const h = d.sections.os26_highlights.settings; for (const k of Object.keys(h)) if (/^film|^hide_owners$/.test(k)) delete h[k]; });
+  draft("the Cobra Galvo before its wide pictures", CG, (d) => { WIDE.forEach((k) => without(d, k)); delete d.sections.os26_highlights.name; const h = d.sections.os26_highlights.settings; for (const k of Object.keys(h)) if (/^film|^hide_owners$/.test(k)) delete h[k]; }); // the film came later the same day
+  // the page of the morning of 12-24, with its videos, its reviews and their tab on show: it goes through and comes out with all three left out
+  draft("the Cobra Galvo with its videos and reviews on show", CG, (d) => { delete d.sections[REEL].disabled; delete d.sections.os26_highlights.settings.hide_owners; const n = Object.values(d.sections).find((x) => x.type === "sticky-tab-nav"); n.blocks.tab_Reviews = { type: "tab", settings: { title: "Reviews", target_id: "Reviews" } }; n.block_order.splice(2, 0, "tab_Reviews"); });
   draft("the Cobra Galvo's bar and wide pictures all taken out", CG, (d) => WIDE.forEach((k) => without(d, k)), /product_list_nav_os26.* edited/);
   draft("one wide picture taken out", CG, (d) => without(d, "os26_overview"), /os26_overview edited/);
   draft("another banner chosen by the team", CG, (d) => { d.sections.os26_banner.settings.asset = "os26-galvo-both.webp"; }, /os26_banner edited/);

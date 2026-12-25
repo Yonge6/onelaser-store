@@ -66,8 +66,9 @@
 -%}
 {%- capture go -%}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>{%- endcapture -%}
 {%- comment -%} The spot for the store reviews on a machine page with none of its own (src/components/PdpReviews.jsx,
-  mounted by src/shopify/entry.jsx, which moves it after the videos). Once per page: not in the second section. {%- endcomment -%}
-{%- unless section.settings.anchor == 'More-features' -%}<div id="os26-revs"></div>{%- endunless -%}
+  mounted by src/shopify/entry.jsx, which moves it after the videos). Once per page: not in the second section. A machine without
+  owners of its own may leave it out (hide_owners; scripts/pdp-plans.py, owners_later). {%- endcomment -%}
+{%- unless section.settings.anchor == 'More-features' or section.settings.hide_owners -%}<div id="os26-revs"></div>{%- endunless -%}
 <div class="os26-hl{% if tops > 0 %} os26-hl--tiers{% endif %}" id="{{ section.settings.anchor | default: 'Highlights' | escape }}" data-zoom="{{ section.settings.zoom | escape }}">
   <div class="os26-hl-in">
     {%- if section.settings.heading != blank -%}
@@ -210,6 +211,7 @@
     { "type": "text", "id": "zoom", "label": "Pictures that open large on a phone", "info": "Section keys, separated by commas." },
     { "type": "text", "id": "anchor", "label": "Link name (id)", "info": "Empty: Highlights. A second section of this type needs another." },
     { "type": "text", "id": "popup_only", "label": "Sections opened only by a link", "info": "Section keys, separated by commas. Left out of the page, like the cards' sections." },
+    { "type": "checkbox", "id": "hide_owners", "label": "Leave out \"What owners say\"", "default": false, "info": "For a machine that has no owners' reviews of its own yet." },
     { "type": "header", "content": "Film under the cards" },
     { "type": "url", "id": "film", "label": "Film", "info": "A link to an .mp4 file of the shop, without words in it. Plays without sound once it is in view. Empty: no film." },
     { "type": "url", "id": "film_small", "label": "The same film, smaller, for phones" },

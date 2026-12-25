@@ -58,6 +58,14 @@ try {
   for (const [why, args] of [["the live theme", ["soon", "main", 0]], ["a machine with a price", ["soon", "unpublished", 299900]], ["a machine for sale", ["", "unpublished", 299900]], ["a machine for sale in the live theme", ["", "main", 0]], ["another machine", ["soon", "unpublished", 0, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]]])
     if (X.test(await box(...args))) fails.push(`snippets/os26-pdp.liquid: ${why} shows an x for a number (os26_draft)`);
 }
+/* "What owners say" stands in an empty place that sections/os26-pdp-highlights.liquid draws; hide_owners leaves it out (the user, 12-24: the Cobra Galvo
+   has no owners yet). The section's own line runs for real. */
+{
+  const line = read("shopify-theme/sections/os26-pdp-highlights.liquid").split("\n").filter((l) => l.includes('<div id="os26-revs">'));
+  if (line.length !== 1) fails.push("os26-pdp-highlights.liquid: the place of the owners' reviews (os26-revs) stands on one line of its own");
+  else for (const [settings, want] of [[{ anchor: "" }, true], [{ anchor: "", hide_owners: false }, true], [{ anchor: "", hide_owners: true }, false], [{ anchor: "More-features" }, false], [{ anchor: "More-features", hide_owners: true }, false]])
+    if (/os26-revs/.test(await new Liquid().parseAndRender(line[0], { section: { settings } })) !== want) fails.push(`os26-pdp-highlights.liquid with ${JSON.stringify(settings)}: the owners' reviews must ${want ? "have" : "not have"} their place`);
+}
 /* The same x in the spec list (scripts/pdp-plans.py, "Machine & electrical"): a machine that is for sale has none left, and the live theme never
    prints such a row, with or without scripts. The theme does not read the words for it: a rule on the words let "x V", then "68x.0 mm" through and
    hid "x64" (gpt-review 12-24, three rounds). A row with an owed number is TICKED (os26_owed; pdp-plans.py writes it with owed()), and the tick
