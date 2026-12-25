@@ -8,12 +8,35 @@ import { join } from "node:path";
 import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
 import { VERSIONS, versionIn } from "../src/data/compare.js";
-/** The parts the page menu leads to, in its order: only tabs that are on. */
-const menuTabs = (sections) => Object.values(sections).filter((x) => x.type === "sticky-tab-nav" && !x.disabled).flatMap((x) => x.block_order.filter((k) => !x.blocks[k].disabled).map((k) => x.blocks[k].settings.target_id));
-/** What a page leaves out of its owners' part: the video block, "What owners say", the menu's "Reviews". */
-const ownersWait = (sections) => { const all = Object.values(sections), hl = sections.os26_highlights?.settings || {}; return [!all.some((x) => x.type === "Slide-introduction-imgs" && !x.disabled) && "the video block", hl.hide_owners && '"What owners say"', !menuTabs(sections).includes("Reviews") && 'the menu\'s "Reviews"'].filter(Boolean); };
+/** The page menu as shown, in its order: only menus and tabs that are on. */
+const menuTabs = (sections) => Object.values(sections).filter((x) => x.type === "sticky-tab-nav" && !x.disabled).flatMap((x) => (x.block_order || []).map((k) => x.blocks?.[k]).filter((b) => b && !b.disabled).map((b) => b.settings || {}));
+/** The machine of each template, for reviewSeries() */
+const MACHINE = { "product.cobra8.json": "cobra-8-90w-co2-laser-engraver-cutter", "product.cobra-2.json": "cobra-10-100w-co2-laser-engraver-cutter", "product.cobra14.json": "cobra-14-130w-co2-laser-engraver-cutter", "product.cobra-galvo.json": "cobra-galvo-fiber-laser-marking-machine", "product.vertigo-new-202610126.json": "vertigo-vertical-laser-engraver",
+  "product.xrf-model.json": "onelaser-xrf-desktop-laser-machine", "product.demo-host-detail.json": "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube" };
+const machineOf = (name) => MACHINE[name] || /hydra-\d+/.exec(name)?.[0] || "";
+/* Reviews are of the page's own series or not there at all (the user, 12-24: "隐藏"), and the menu says what it leads to. "own": the series has reviews
+   (reviewSeries, src/data/site.js). "videos": the page may leave its videos out too (the Cobra Galvo, until somebody has filmed one). */
+function ownersProblems(sections, own, mayWait) {
+  const out = [], says = !sections.os26_highlights?.settings.hide_owners, tab = menuTabs(sections).find((t) => t.target_id === "Reviews"), films = Object.values(sections).some((x) => x.type === "Slide-introduction-imgs" && !x.disabled);
+  if (own && !says) out.push('"What owners say" is left out, and this series has reviews of its own: take reviews_later or owners_later out of scripts/pdp-plans.py');
+  if (!own && says) out.push("this series has no reviews of its own, so the page would show other machines' owners: reviews_later=True in scripts/pdp-plans.py, or its reviews in reviewSeries and reviewSets (src/data/site.js)");
+  if (!films && !mayWait) out.push("the videos are gone");
+  if (!films && says) out.push('the videos are left out and "What owners say" is there: they wait together (owners_later in scripts/pdp-plans.py)');
+  if (films !== !!tab) out.push(films ? "the page menu does not lead to the videos (target Reviews)" : 'the page menu leads to "Reviews", and the videos are left out');
+  if (films && tab && tab.title !== (says ? "Reviews" : "Videos")) out.push(`the page menu calls the videos "${tab.title || ""}": "${says ? "Reviews" : "Videos"}" is what they are with the reviews ${says ? "there" : "left out"}`);
+  return out;
+}
 
 const fails = [];
+{ // ownersProblems() itself: the three ways a page may stand, with and without reviews of its own, and the menus a draft may hold (gpt-review 12-24, blocked)
+  const page = (films, says, title, more = {}) => ({ os26_highlights: { type: "os26-pdp-highlights", settings: says ? {} : { hide_owners: true } }, v: { type: "Slide-introduction-imgs", ...(films ? {} : { disabled: true }), blocks: {}, block_order: [] },
+    m: { type: "sticky-tab-nav", blocks: title === null ? {} : { t: { type: "tab", settings: { title, target_id: "Reviews" } } }, block_order: title === null ? [] : ["t"] }, ...more });
+  const old = { old: { type: "sticky-tab-nav", disabled: true, blocks: { t: { type: "tab", settings: { title: "Reviews", target_id: "Reviews" } } }, block_order: ["t"] } };
+  for (const [what, sections, own, mayWait, bad] of [["its own reviews", page(true, true, "Reviews"), true, false, 0], ["videos, no reviews yet", page(true, false, "Videos"), false, false, 0], ["neither yet", page(false, false, null), false, true, 0],
+    ["neither yet, and an old menu switched off", page(false, false, null, old), false, true, 0], ["a switched-off menu without blocks", page(true, false, "Videos", { old: { type: "sticky-tab-nav", disabled: true } }), false, false, 0], ["a menu without blocks", page(false, false, null, { old: { type: "sticky-tab-nav" } }), false, true, 0],
+    ["other machines' reviews", page(true, true, "Reviews"), false, false, 1], ["reviews there, and left out", page(true, false, "Videos"), true, false, 1], ["the tab without a name", page(true, false, ""), false, false, 1], ["the tab gone", page(true, false, null), false, false, 1], ["videos gone", page(false, false, null), false, false, 1]])
+    if (ownersProblems(sections, own, mayWait).length !== bad) fails.push(`check-pdp.mjs ownersProblems(), ${what}: ${ownersProblems(sections, own, mayWait).join(" / ") || "no problem"}, expected ${bad}`);
+}
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one
 const LOOKALIKE = [["g6Dcglv9sxE", "ZQ_VhgOepXE"]]; // two films, one cover: never on one page
 // the team's pictures that show every feature of a machine at once
@@ -243,9 +266,8 @@ for (const name of names) {
     if (!/"os26-galvo-banner-f30\.webp"/.test(JSON.stringify(sections[order[order.indexOf("os26_highlights") - 2]]))) say("the wide banner comes before the all-features picture, as on the Hydra's page");
     // what the Hydra's and the XRF Gen2's page have (the user, 12-24: "你仔细核对下 … 还有哪些不同，需要补上")
     // (its videos and the owners' reviews wait, all together: the user, 12-24, "目前没有真实内容，先隐藏"; owners_later in scripts/pdp-plans.py. The videos stay ready in the template)
-    const reel = order.map((k) => sections[k]).find((s) => s.type === "Slide-introduction-imgs"), waits = ownersWait(sections), films = reel ? reel.block_order.filter((k) => !reel.blocks[k].disabled).map((k) => reel.blocks[k].settings) : [];
+    const reel = order.map((k) => sections[k]).find((s) => s.type === "Slide-introduction-imgs"), films = reel ? reel.block_order.filter((k) => !reel.blocks[k].disabled).map((k) => reel.blocks[k].settings) : [];
     if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "") || !films[0].video_imgs) say("the videos (section Reviews, switched off or not) are gone, or the machine's own film is not the first of them, or it has no cover (it opens on black)");
-    if (waits.length && waits.length !== 3) say(`only ${waits.join(" and ")} left out: the video block, "What owners say" and the menu's "Reviews" are hidden together or shown together (owners_later in scripts/pdp-plans.py)`);
     if (sections.os26_more.block_order.length < 11) say(`only ${sections.os26_more.block_order.length} feature cards: the Hydra's and the XRF Gen2's page have 11`);
     const lines = Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).filter((b) => !b.disabled).map((b) => b.settings.group_title || b.settings.label);
     const specs = sections[order.find((k) => sections[k].type === "Product-specs-accordion")], groups = specs.block_order.map((k) => specs.blocks[k]).filter((b) => !b.disabled && b.settings.group_title).map((b) => b.settings.group_title).join(", ");
@@ -346,7 +368,7 @@ for (const name of names) {
     // six in each block; the Cobra has three videos in all (12-21)
     for (const s of Object.values(sections).filter((x) => x.type === "Slide-introduction-imgs" && !x.disabled)) if (s.block_order.length !== (family === "cobra" ? 3 : 6)) say(`"${s.settings.title}" shows ${s.block_order.length} videos: six in each tab (docs/machine-page-sample.md)`);
     // the sample for the other machine pages (the user, 12-21; docs/machine-page-sample.md)
-    const parts = menuTabs(sections), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
+    const parts = menuTabs(sections).map((t) => t.target_id), where = (id) => id === "Highlights" ? order.indexOf("os26_highlights") : id === "More-features" ? order.indexOf("os26_more") : order.findIndex((k) => sections[k].settings?.section_id === id && !sections[k].disabled);
     if (parts.some((p, i) => i && where(p) < where(parts[i - 1]))) say(`the page menu (${parts.join(", ")}) is not in the order of the page`);
     for (const [k, s] of Object.entries(sections)) {
       const title = ["os26-pdp-highlights", "Slide-introduction-imgs", "Product-specs-accordion"].includes(s.type) && !s.disabled ? s.settings.title || s.settings.heading : "";
@@ -356,11 +378,8 @@ for (const name of names) {
         if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
       }
     }
-    // reviews are of the page's own series or not there at all (the user, 12-24: "隐藏"); a menu that says "Reviews" leads to some
-    { const own = /^(hydra|xrf)/.test(family), hides = !!sections.os26_highlights?.settings.hide_owners, name = Object.values(sections).filter((x) => x.type === "sticky-tab-nav").flatMap((x) => Object.values(x.blocks)).find((b) => b.settings.target_id === "Reviews")?.settings.title;
-      if (own === hides) say(own ? '"What owners say" is left out, and this series has reviews of its own: take reviews_later out of scripts/pdp-plans.py' : "this machine has no reviews of its own, so the page would show other machines' owners: reviews_later=True in scripts/pdp-plans.py");
-      if (name && name !== (own ? "Reviews" : "Videos")) say(`the menu says "${name}" for the videos: ${own ? '"Reviews"' : '"Videos", as long as there are no reviews'}`); }
-    if ((!parts.includes("Reviews") && !(family === "galvo" && ownersWait(sections).length === 3)) || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
+    ownersProblems(sections, !!reviewSeries(machineOf(name)), family === "galvo").forEach(say);
+    if (!parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out specs or support`);
     if (hy2) for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     if (hy2) for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);
     films.forEach((f, i) => { if (f.video_url) return; if (!{ hydra2: /^HYDRA (7|9|13|16)( GEN[12])? · /, hydra1: /^HYDRA( \d+)?( GEN1)? · /, xrf: /^(XRF GEN1|X SERIES|XT \/ XRF|DEMO HOST) · /, xrf2: /^(XRF GEN[12]|X SERIES|XT \/ XRF|DEMO HOST) · /, vertigo: /^VERTIGO · /, cobra: /^COBRA 10 · /, galvo: /^(COBRA GALVO( [FM]\d0)?|COBRA (8|10|14)|VERTIGO|XRF GEN[12]|HYDRA (7|9|13|16)( GEN[12])?) · / }[family]?.test(f.subtitle) || !(f.video_imgs.includes(ids[i]) || f.video_imgs.endsWith("Meet_CO2_Laser_Cobra_Series.webp"))) say(`video "${f.content}": its tag must name the machine shown ("HYDRA 9 GEN1 · CUT TEST") and its picture must be its own`); });

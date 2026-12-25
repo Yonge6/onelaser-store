@@ -837,15 +837,17 @@ def parts(data, plan):
     return {**{k: data["sections"].get(k) for k in rebuilt(plan)}, "main": ours_in_main(data, plan)}
 
 
-def owners_shown(data, reel=None):
-    """The parts of a page that show a machine's owners, and which of them are on. "Reviews" in the menu is on by its name: a page
-    without reviews of its own calls that tab "Videos" (reviews_later) or has none (owners_later)."""
+# how a page may stand: its videos, "What owners say", and what the menu calls the videos. As it should be, with reviews_later, with owners_later
+OWNERS = [(True, True, "Reviews"), (True, False, "Videos"), (False, False, "")]
+
+
+def owners_state(data, reel=None):
+    """What a page shows of its machine's owners now, as one of OWNERS, or something else when somebody changed a part of it."""
     sections = data["sections"]
     menus = [s for s in sections.values() if s["type"] == "sticky-tab-nav" and not s.get("disabled")]
-    tabs = [s["blocks"][k]["settings"] for s in menus for k in s["block_order"] if not s["blocks"][k].get("disabled")]
-    out = {"\"What owners say\"": not sections["os26_highlights"].get("settings", {}).get("hide_owners"),
-           "the menu's \"Reviews\"": any(t.get("target_id") == "Reviews" and t.get("title") == "Reviews" for t in tabs)}
-    return {"the videos": not sections[reel].get("disabled"), **out} if reel else out
+    tabs = [s["blocks"][k]["settings"] for s in menus for k in s.get("block_order", []) if not s["blocks"][k].get("disabled")]
+    return (not (reel and sections[reel].get("disabled")), not sections["os26_highlights"].get("settings", {}).get("hide_owners"),
+            next((t.get("title", "") for t in tabs if t.get("target_id") == "Reviews"), ""))
 
 
 def mark(part):
@@ -907,15 +909,14 @@ elif __name__ == "__main__":
             if not older and "os26_highlights" in data["sections"]:
                 raise SystemExit("%s: the question list %s was taken out in the theme editor. Put it back, or take it out of scripts/pdp-faq.py first." % (name, FAQS.KEY))
             theirs.pop(FAQS.KEY)
-        # "What owners say", the menu's "Reviews" and, on the Cobra Galvo, the videos were only ever published all on show or all left out
-        # (reviews_later, owners_later). Each alone is a version of ours, so a mix would pass the marks below: it is somebody's change (gpt-review 12-24, blocked)
+        # the videos, "What owners say" and the menu's word for them were only ever published in the three ways of OWNERS. Each part alone is a
+        # version of ours, so another mix would pass the marks below: it is somebody's change (gpt-review 12-24, blocked)
         reel = plan["new_reel"][0] if "before_reel" in plan else None
-        menu = any(s["type"] == "sticky-tab-nav" for s in data["sections"].values())
-        if "os26_highlights" in data["sections"] and menu and (reel is None or reel in data["sections"]):
-            shown = owners_shown(data, reel)
-            if len(set(shown.values())) > 1:
-                raise SystemExit("%s: %s switched on and %s switched off in the theme editor; they go together. Set %s in scripts/pdp-plans.py as the page should be, and all of them the same in the draft first." % (
-                    name, " and ".join(k for k, on in shown.items() if on), " and ".join(k for k, on in shown.items() if not on), "owners_later" if reel else "reviews_later"))
+        menu = any(s["type"] == "sticky-tab-nav" and not s.get("disabled") for s in data["sections"].values())
+        if "os26_highlights" in data["sections"] and menu and (reel is None or reel in data["sections"]) and owners_state(data, reel) not in OWNERS:
+            films, says, word = owners_state(data, reel)
+            raise SystemExit("%s: the videos are %s, \"What owners say\" is %s and the menu says \"%s\": changed in the theme editor, these three go together. Set owners_later or reviews_later in scripts/pdp-plans.py as the page should be, and the draft to one of OWNERS first." % (
+                name, "on" if films else "off", "on" if says else "off", word))
         seen = known.get(name, {})
         states = [parts(bring_up(raw, n)[0], plan) for n in range(len(EARLIER) + 1)]
         edited = [k for k, v in theirs.items() if (k in seen if v is None else not any(mark(x[k]) in seen.get(k, []) for x in states))]
