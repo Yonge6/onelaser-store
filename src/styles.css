@@ -1881,6 +1881,8 @@ button.cm-entry-m:hover { background: #ececef; transform: translateY(-3px); }
 .cm-entry-bed > span { display: grid; min-width: 0; }
 .cm-entry-bed small { font-size: 12px; line-height: 16px; color: #6e6e73; }
 .cm-entry-bed b { font-size: 16px; line-height: 24px; font-weight: 600; color: #262629; }
+.cm-entry-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; margin-top: 12px; } .cm-entry-facts > span { display: grid; align-content: start; min-width: 0; } /* a machine's versions (CompareVersions.jsx) */
+.cm-entry-facts small { font-size: 12px; line-height: 16px; color: #6e6e73; } .cm-entry-facts b { font-size: 16px; line-height: 24px; font-weight: 600; color: #262629; }
 .cm-entry-for { margin-top: 12px; font-size: 14px; line-height: 20px; color: #6e6e73; }
 .cm-entry-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 16px; font-size: 14px; line-height: 20px; color: #6e6e73; }
 .cm-entry-foot strong { font-size: 16px; line-height: 24px; font-weight: 600; color: #262629; }

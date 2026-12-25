@@ -3378,4 +3378,13 @@ export default {
   "Added at checkout": "チェックアウト時に加算",
   "We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.": "こちらは現在オンラインで見積もりできません。sales@1laser.com にメールするか、(626) 800-4130 にお電話ください。お見積もりします。",
   "Email sales": "営業にメールする",
+  "Which laser fits your work?": "仕事に合うレーザーは？",
+  "Same tower, same marking area, same controls. The laser is what changes.": "タワーも刻印エリアも操作も同じ。違うのはレーザーです。",
+  "Clean marks in one tone.": "単色できれいな刻印。",
+  "More power, and color on certain metals.": "より高出力で、一部の金属にはカラー刻印も。",
+  "Color on metal": "金属にカラー",
+  "30W fiber": "30Wファイバー",
+  "60W MOPA fiber": "60W MOPAファイバー",
+  "Yes, on certain metals": "対応（一部の金属）",
+  "Marking area": "刻印エリア",
 };

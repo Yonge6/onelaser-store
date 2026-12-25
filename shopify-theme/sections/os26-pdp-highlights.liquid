@@ -71,7 +71,7 @@
 <div class="os26-hl{% if tops > 0 %} os26-hl--tiers{% endif %}" id="{{ section.settings.anchor | default: 'Highlights' | escape }}" data-zoom="{{ section.settings.zoom | escape }}">
   <div class="os26-hl-in">
     {%- if section.settings.heading != blank -%}
-    <div class="os26-hl-head">
+    <div class="os26-hl-head"{% unless section.settings.anchor == 'More-features' %} id="os26-core"{% endunless %}>
       <h2>{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.lead != blank %}<p class="os26-hl-lead">{{ section.settings.lead | escape }}</p>{% endif -%}
       {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}

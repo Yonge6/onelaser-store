@@ -5,7 +5,7 @@
   checked by scripts/check-pdp.mjs.
 {%- endcomment -%}
 {%- if section.settings.asset != blank -%}
-<div class="os26-wide{% if section.settings.dark %} os26-wide-dark{% endif %}{% if section.settings.asset_phone == blank %} os26-wide-one{% endif %}">
+<div{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | escape }}"{% endif %} class="os26-wide{% if section.settings.dark %} os26-wide-dark{% endif %}{% if section.settings.asset_phone == blank %} os26-wide-one{% endif %}">
   <img class="os26-wide-d" src="{{ section.settings.asset | asset_url }}" width="{{ section.settings.width }}" height="{{ section.settings.height }}" alt="{{ section.settings.alt | escape }}" loading="lazy">
   {%- if section.settings.asset_phone != blank -%}<img class="os26-wide-p" src="{{ section.settings.asset_phone | asset_url }}" width="{{ section.settings.width_phone }}" height="{{ section.settings.height_phone }}" alt="{{ section.settings.alt | escape }}" loading="lazy">{%- endif -%}
 </div>
@@ -35,6 +35,7 @@
     { "type": "number", "id": "width_phone", "label": "Width", "default": 900 },
     { "type": "number", "id": "height_phone", "label": "Height", "default": 1200 },
     { "type": "textarea", "id": "alt", "label": "What the picture shows and says" },
+    { "type": "text", "id": "anchor", "label": "Name of this place in the page", "info": "The page menu shows from here on (the menu's trigger)." },
     { "type": "checkbox", "id": "dark", "label": "Black band around it", "default": false }
   ],
   "presets": [{ "name": "Wide picture" }]

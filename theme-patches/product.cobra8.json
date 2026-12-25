@@ -327,7 +327,7 @@
       ],
       "name": "Sticky Tab Nav",
       "settings": {
-        "trigger_target_id": "Highlights",
+        "trigger_target_id": "lasers",
         "header_offset": 72,
         "header_offset_phone": 60,
         "bg_color": "#f3f3f3",
@@ -339,7 +339,7 @@
       "type": "One-grid-video-images",
       "name": "One-grid-video-images",
       "settings": {
-        "section_id": "",
+        "section_id": "lasers",
         "subtitle": "",
         "title": "",
         "description": "",

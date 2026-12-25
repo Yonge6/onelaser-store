@@ -360,7 +360,7 @@
       ],
       "name": "Sticky Tab Nav",
       "settings": {
-        "trigger_target_id": "Highlights",
+        "trigger_target_id": "os26-core",
         "header_offset": 72,
         "header_offset_phone": 60,
         "bg_color": "#f3f3f3",

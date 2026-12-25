@@ -668,7 +668,7 @@ def follow(data, plan, sample):
     # what the older pages did not have: the page menu, the spec list, the three promises, a second block of videos
     if "sticky_tab_nav_os26" in plan["flow"]:
         sections["sticky_tab_nav_os26"] = like("sticky-tab-nav")
-        sections["sticky_tab_nav_os26"]["settings"]["trigger_target_id"] = "Highlights"
+        sections["sticky_tab_nav_os26"]["settings"]["trigger_target_id"] = plan.get("menu_from", "os26-core")  # from the first thing after the buy box, as on the Hydra Gen2 page ("lasers", its banner), or from the heading of the core tiles
     if plan.get("spec_table"):
         spec = like("Product-specs-accordion")
         spec["blocks"] = {}

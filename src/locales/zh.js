@@ -3378,4 +3378,13 @@ export default {
   "Added at checkout": "结账时加收",
   "We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.": "这一款现在没法在线报价。请发邮件到 sales@1laser.com 或致电 (626) 800-4130，我们来给你报价。",
   "Email sales": "发邮件给销售",
+  "Which laser fits your work?": "哪种激光适合你的活？",
+  "Same tower, same marking area, same controls. The laser is what changes.": "塔柱、打标范围、操作都一样，不同的是激光器。",
+  "Clean marks in one tone.": "单色标记，干净利落。",
+  "More power, and color on certain metals.": "功率更高，部分金属能打彩色。",
+  "Color on metal": "金属上的彩色",
+  "30W fiber": "30W 光纤",
+  "60W MOPA fiber": "60W MOPA 光纤",
+  "Yes, on certain metals": "支持，适用于部分金属",
+  "Marking area": "打标范围",
 };

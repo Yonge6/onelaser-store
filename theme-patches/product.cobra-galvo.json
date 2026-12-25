@@ -258,7 +258,7 @@
       ],
       "name": "Sticky Tab Nav",
       "settings": {
-        "trigger_target_id": "Highlights",
+        "trigger_target_id": "lasers",
         "header_offset": 72,
         "header_offset_phone": 60,
         "bg_color": "#f3f3f3",
@@ -269,6 +269,7 @@
     "os26_banner": {
       "type": "os26-wide",
       "settings": {
+        "anchor": "lasers",
         "asset": "os26-galvo-banner-f30.webp",
         "width": 1800,
         "height": 900,
@@ -704,7 +705,7 @@
         "group_1": {
           "type": "group",
           "settings": {
-            "group_title": "Laser"
+            "group_title": "Laser source"
           }
         },
         "row_1_1": {
@@ -726,44 +727,12 @@
         "row_1_3": {
           "type": "row",
           "settings": {
-            "label": "Pulse frequency",
-            "value": "F30: 30–60 kHz · M60: 1–3,000 kHz",
-            "value_note": ""
-          }
-        },
-        "row_1_4": {
-          "type": "row",
-          "settings": {
-            "label": "Pulse width",
-            "value": "F30: 80–120 ns · M60: 2–500 ns",
-            "value_note": ""
-          }
-        },
-        "row_1_5": {
-          "type": "row",
-          "settings": {
-            "label": "Power range",
-            "value": "1–100%",
-            "value_note": ""
-          }
-        },
-        "row_1_6": {
-          "type": "row",
-          "settings": {
             "label": "Wavelength",
             "value": "1064 nm",
             "value_note": ""
           }
         },
-        "row_1_7": {
-          "type": "row",
-          "settings": {
-            "label": "Color marking",
-            "value": "M60, on certain metals",
-            "value_note": ""
-          }
-        },
-        "row_1_8": {
+        "row_1_4": {
           "type": "row",
           "settings": {
             "label": "Cooling",
@@ -771,25 +740,17 @@
             "value_note": ""
           }
         },
-        "row_1_9": {
-          "type": "row",
-          "settings": {
-            "label": "Laser safety",
-            "value": "Class 4",
-            "value_note": "Laser goggles required"
-          }
-        },
         "group_2": {
           "type": "group",
           "settings": {
-            "group_title": "Marking"
+            "group_title": "Performance"
           }
         },
         "row_2_1": {
           "type": "row",
           "settings": {
-            "label": "Marking area",
-            "value": "6.9 × 6.9 in (175 × 175 mm)",
+            "label": "Color marking",
+            "value": "M60, on certain metals",
             "value_note": ""
           }
         },
@@ -804,12 +765,42 @@
         "row_2_3": {
           "type": "row",
           "settings": {
-            "label": "Galvo aperture",
-            "value": "10 mm",
+            "label": "Pulse frequency",
+            "value": "F30: 30–60 kHz · M60: 1–3,000 kHz",
             "value_note": ""
           }
         },
         "row_2_4": {
+          "type": "row",
+          "settings": {
+            "label": "Pulse width",
+            "value": "F30: 80–120 ns · M60: 2–500 ns",
+            "value_note": ""
+          }
+        },
+        "row_2_5": {
+          "type": "row",
+          "settings": {
+            "label": "Power range",
+            "value": "1–100%",
+            "value_note": ""
+          }
+        },
+        "group_3": {
+          "type": "group",
+          "settings": {
+            "group_title": "Workspace"
+          }
+        },
+        "row_3_1": {
+          "type": "row",
+          "settings": {
+            "label": "Marking area",
+            "value": "6.9 × 6.9 in (175 × 175 mm)",
+            "value_note": ""
+          }
+        },
+        "row_3_2": {
           "type": "row",
           "settings": {
             "label": "Tower",
@@ -817,7 +808,7 @@
             "value_note": ""
           }
         },
-        "row_2_5": {
+        "row_3_3": {
           "type": "row",
           "settings": {
             "label": "Handheld marking",
@@ -825,7 +816,7 @@
             "value_note": ""
           }
         },
-        "row_2_6": {
+        "row_3_4": {
           "type": "row",
           "settings": {
             "label": "Engraving inside glass or crystal",
@@ -833,13 +824,13 @@
             "value_note": ""
           }
         },
-        "group_3": {
+        "group_4": {
           "type": "group",
           "settings": {
-            "group_title": "Controls and software"
+            "group_title": "Control & software"
           }
         },
-        "row_3_1": {
+        "row_4_1": {
           "type": "row",
           "settings": {
             "label": "Focus",
@@ -847,7 +838,7 @@
             "value_note": ""
           }
         },
-        "row_3_2": {
+        "row_4_2": {
           "type": "row",
           "settings": {
             "label": "Start",
@@ -855,7 +846,7 @@
             "value_note": ""
           }
         },
-        "row_3_3": {
+        "row_4_3": {
           "type": "row",
           "settings": {
             "label": "Positioning",
@@ -863,15 +854,7 @@
             "value_note": ""
           }
         },
-        "row_3_4": {
-          "type": "row",
-          "settings": {
-            "label": "Stop",
-            "value": "Stop button on the machine",
-            "value_note": ""
-          }
-        },
-        "row_3_5": {
+        "row_4_4": {
           "type": "row",
           "settings": {
             "label": "Software",
@@ -879,7 +862,7 @@
             "value_note": ""
           }
         },
-        "row_3_6": {
+        "row_4_5": {
           "type": "row",
           "settings": {
             "label": "Computer",
@@ -887,7 +870,7 @@
             "value_note": ""
           }
         },
-        "row_3_7": {
+        "row_4_6": {
           "type": "row",
           "settings": {
             "label": "After a power outage",
@@ -895,13 +878,13 @@
             "value_note": ""
           }
         },
-        "group_4": {
+        "group_5": {
           "type": "group",
           "settings": {
             "group_title": "Machine & electrical"
           }
         },
-        "row_4_1": {
+        "row_5_1": {
           "type": "row",
           "settings": {
             "label": "Machine size",
@@ -909,7 +892,7 @@
             "value_note": ""
           }
         },
-        "row_4_2": {
+        "row_5_2": {
           "type": "row",
           "settings": {
             "label": "Net weight",
@@ -917,7 +900,7 @@
             "value_note": ""
           }
         },
-        "row_4_3": {
+        "row_5_3": {
           "type": "row",
           "settings": {
             "label": "Power supply",
@@ -925,7 +908,7 @@
             "value_note": ""
           }
         },
-        "row_4_4": {
+        "row_5_4": {
           "type": "row",
           "settings": {
             "label": "Power consumption",
@@ -933,21 +916,7 @@
             "value_note": ""
           }
         },
-        "row_4_5": {
-          "type": "row",
-          "settings": {
-            "label": "Room temperature",
-            "value": "50–104 °F (10–40 °C)",
-            "value_note": ""
-          }
-        },
-        "group_5": {
-          "type": "group",
-          "settings": {
-            "group_title": "Ports and options"
-          }
-        },
-        "row_5_1": {
+        "row_5_5": {
           "type": "row",
           "settings": {
             "label": "Ports",
@@ -955,11 +924,71 @@
             "value_note": ""
           }
         },
-        "row_5_2": {
+        "row_5_6": {
           "type": "row",
           "settings": {
-            "label": "Optional",
-            "value": "Rotary, protective cover, exhaust fan",
+            "label": "Room temperature",
+            "value": "50–104 °F (10–40 °C)",
+            "value_note": ""
+          }
+        },
+        "group_6": {
+          "type": "group",
+          "settings": {
+            "group_title": "Optics & safety"
+          }
+        },
+        "row_6_1": {
+          "type": "row",
+          "settings": {
+            "label": "Laser safety",
+            "value": "Class 4",
+            "value_note": "Laser goggles required"
+          }
+        },
+        "row_6_2": {
+          "type": "row",
+          "settings": {
+            "label": "Galvo aperture",
+            "value": "10 mm",
+            "value_note": ""
+          }
+        },
+        "row_6_3": {
+          "type": "row",
+          "settings": {
+            "label": "Stop",
+            "value": "Stop button on the machine",
+            "value_note": ""
+          }
+        },
+        "group_7": {
+          "type": "group",
+          "settings": {
+            "group_title": "Optional expansion"
+          }
+        },
+        "row_7_1": {
+          "type": "row",
+          "settings": {
+            "label": "Rotary",
+            "value": "Optional, sold separately",
+            "value_note": ""
+          }
+        },
+        "row_7_2": {
+          "type": "row",
+          "settings": {
+            "label": "Protective cover",
+            "value": "Optional, sold separately",
+            "value_note": ""
+          }
+        },
+        "row_7_3": {
+          "type": "row",
+          "settings": {
+            "label": "Exhaust fan",
+            "value": "Optional, sold separately",
             "value_note": ""
           }
         }
@@ -970,35 +999,39 @@
         "row_1_2",
         "row_1_3",
         "row_1_4",
-        "row_1_5",
-        "row_1_6",
-        "row_1_7",
-        "row_1_8",
-        "row_1_9",
         "group_2",
         "row_2_1",
         "row_2_2",
         "row_2_3",
         "row_2_4",
         "row_2_5",
-        "row_2_6",
         "group_3",
         "row_3_1",
         "row_3_2",
         "row_3_3",
         "row_3_4",
-        "row_3_5",
-        "row_3_6",
-        "row_3_7",
         "group_4",
         "row_4_1",
         "row_4_2",
         "row_4_3",
         "row_4_4",
         "row_4_5",
+        "row_4_6",
         "group_5",
         "row_5_1",
-        "row_5_2"
+        "row_5_2",
+        "row_5_3",
+        "row_5_4",
+        "row_5_5",
+        "row_5_6",
+        "group_6",
+        "row_6_1",
+        "row_6_2",
+        "row_6_3",
+        "group_7",
+        "row_7_1",
+        "row_7_2",
+        "row_7_3"
       ],
       "name": "Product-specs-accordion",
       "settings": {

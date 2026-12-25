@@ -600,7 +600,7 @@ def cobra(n):
               "product_specs_accordion_os26", "one_combination_blocks_os26", judge],
         popup_only=judge, zoom="",
         videos={spot: (films("fdmr7l_crhI", "F1ZJvoeANgk", "UxN-bVOpAKg"), "A patch test, the product tour and a long-time laser user's review. All three show the Cobra 10.")},
-        titles={spot: "See Cobra put to the test."}, anchors={spot: "Reviews"},
+        titles={spot: "See Cobra put to the test."}, anchors={spot: "Reviews", "one_grid_video_images_VzAijb": "lasers"}, menu_from="lasers",
         trust=("one_combination_blocks_os26", "cobra"), specs="product_specs_accordion_os26", nav=NAV, plain=[], button=("Download Brochure", BROCHURE["cobra"]),
         spec_table=[
             ("Laser source", [("Glass CO₂ tube", watts), ("Cooling", "Water"), ("Water chiller", "Required, sold separately"), ("Infrared module", "Optional, 3W or 5W")]),
@@ -715,7 +715,7 @@ GALVO = dict(
     self_label="Cobra Galvo",
     # the Hydra's banner and overview, for this machine (the user, 12-24): pictures by ChatGPT, words set by 3d-models/cobra-galvo/promo/make.mjs
     wide={
-        "os26_banner": dict(asset=GV + "banner-f30.webp", width=1800, height=900, asset_phone=GV + "banner-phone-f30.webp", width_phone=900, height_phone=1410, dark=False,
+        "os26_banner": dict(anchor="lasers", asset=GV + "banner-f30.webp", width=1800, height=900, asset_phone=GV + "banner-phone-f30.webp", width_phone=900, height_phone=1410, dark=False,
                             alt="Metal marking, made for your bench. Logos, serial numbers, and gifts on steel, brass, aluminum, and more. 30W fiber or 60W MOPA, 360° tower, handheld marking, one-tap focus, air-cooled, U.S.-based support."),
         "os26_overview": dict(asset=GV + "overview-f30.webp", width=1800, height=940, asset_phone=GV + "overview-phone-f30.webp", width_phone=900, height_phone=2262, dark=True,
                               alt="Cobra Galvo at a glance: color on steel with the M60, 360° tower, handheld marking, one-tap focus, red pointer light, foot pedal, LightBurn or BSL, 6.9 × 6.9 in marking area, round pieces with a rotary (sold separately), positioning at up to 10,000 mm/s (marking speed depends on the job), no water chiller."),
@@ -736,25 +736,29 @@ GALVO = dict(
     videos={"slide_introduction_imgs_os26t": ([("film", "COBRA GALVO M60 · OFFICIAL FILM", "From beam to mark, step by step", "OneLaser", "")] + [("WD5has9K3IY", "HYDRA 9 · OWNER STORY", "A firefighter builds a laser business", "OneLaser", "")] + films("RxgWwJg5kAk"), "")},
     reels={"slide_introduction_imgs_os26t": ["INTERIORS", "MAPS", "YEARTRUTH"]},
     lines={"slide_introduction_imgs_os26t": "Start with the Cobra Galvo film, then meet owners of other OneLaser machines. Each card names the machine shown."},
-    titles={"slide_introduction_imgs_os26t": "See OneLaser at work."}, anchors={"slide_introduction_imgs_os26t": "Reviews"},
+    titles={"slide_introduction_imgs_os26t": "See OneLaser at work."}, anchors={"slide_introduction_imgs_os26t": "Reviews"}, menu_from="lasers",
     button=("Book A Free Call", "/pages/sales-consultation"),  # no brochure yet
     spec_table=[
-        ("Laser", [
-            ("Laser source, F30", "30W fiber"), ("Laser source, M60", "60W MOPA fiber"),
-            ("Pulse frequency", "F30: 30–60 kHz · M60: 1–3,000 kHz"), ("Pulse width", "F30: 80–120 ns · M60: 2–500 ns"),
-            ("Power range", "1–100%"), ("Wavelength", "1064 nm"), ("Color marking", "M60, on certain metals"), ("Cooling", "Air-cooled, no water chiller"), ("Laser safety", "Class 4", "Laser goggles required")]),
-        ("Marking", [
-            ("Marking area", "6.9 × 6.9 in (175 × 175 mm)"), ("Positioning speed", "Up to 10,000 mm/s", "The galvo maker's rating. Marking speed depends on the material and the depth."),
-            ("Galvo aperture", "10 mm"), ("Tower", "360° rotation"), ("Handheld marking", "Yes"), ("Engraving inside glass or crystal", "Not supported")]),
-        ("Controls and software", [
-            ("Focus", "One-tap autofocus, button on the machine"), ("Start", "Foot pedal"), ("Positioning", "Red pointer light"), ("Stop", "Stop button on the machine"),
+        # the seven groups of the Hydra's list, in its order (the user, 12-24: "还是有很多不一样的地方，你仔细核对")
+        ("Laser source", [
+            ("Laser source, F30", "30W fiber"), ("Laser source, M60", "60W MOPA fiber"), ("Wavelength", "1064 nm"), ("Cooling", "Air-cooled, no water chiller")]),
+        ("Performance", [
+            ("Color marking", "M60, on certain metals"), ("Positioning speed", "Up to 10,000 mm/s", "The galvo maker's rating. Marking speed depends on the material and the depth."),
+            ("Pulse frequency", "F30: 30–60 kHz · M60: 1–3,000 kHz"), ("Pulse width", "F30: 80–120 ns · M60: 2–500 ns"), ("Power range", "1–100%")]),
+        ("Workspace", [
+            ("Marking area", "6.9 × 6.9 in (175 × 175 mm)"), ("Tower", "360° rotation"), ("Handheld marking", "Yes"), ("Engraving inside glass or crystal", "Not supported")]),
+        ("Control & software", [
+            ("Focus", "One-tap autofocus, button on the machine"), ("Start", "Foot pedal"), ("Positioning", "Red pointer light"),
             ("Software", "LightBurn, BSL"), ("Computer", "Windows, macOS"), ("After a power outage", "Start the job again")]),
         # x: a number the team still owes (the user, 12-24: "售价 你用 xxxx 代替 … 页面要完整 不要缺东西"). Never in the live theme (pdp.js), and
         # check-soon.mjs stops the build when the machine goes on sale with one of them left
         ("Machine & electrical", [
-            ("Machine size", "xx × xx × xx in"), ("Net weight", "xx lb"), ("Power supply", "xxx V"), ("Power consumption", "xxx W"), ("Room temperature", "50–104 °F (10–40 °C)")]),
-        ("Ports and options", [
-            ("Ports", "Power, computer, foot pedal, rotary, USB key"), ("Optional", "Rotary, protective cover, exhaust fan")]),
+            ("Machine size", "xx × xx × xx in"), ("Net weight", "xx lb"), ("Power supply", "xxx V"), ("Power consumption", "xxx W"),
+            ("Ports", "Power, computer, foot pedal, rotary, USB key"), ("Room temperature", "50–104 °F (10–40 °C)")]),
+        ("Optics & safety", [
+            ("Laser safety", "Class 4", "Laser goggles required"), ("Galvo aperture", "10 mm"), ("Stop", "Stop button on the machine")]),
+        ("Optional expansion", [
+            ("Rotary", "Optional, sold separately"), ("Protective cover", "Optional, sold separately"), ("Exhaust fan", "Optional, sold separately")]),
     ],
     tiles=dict(tiles("galvo", ("#Specs", "See All Specs")), tcvx2='<p><a href="#Specs" title="See All Specs"><strong>See All Specs</strong></a></p>'),
     bullets=bullets(("30W fiber or 60W MOPA", "marks metal and ceramic."), ("Color on metal", "with the 60W M60."), ("360° tower", "plus handheld marking and one-tap focus."), ("Marking area", "6.9 × 6.9 in. Air-cooled, no chiller.")),

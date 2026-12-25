@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { own, rules, target } from "./css-read.mjs";
 import { homeReviews, reviewSeries, reviewSet, trustpilot } from "../src/data/site.js";
+import { VERSIONS } from "../src/data/compare.js";
 
 const fails = [];
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one
@@ -241,8 +242,22 @@ for (const name of names) {
     if (films.length < 6 || !/^COBRA GALVO /.test(films[0]?.subtitle) || !/os26-galvo-beam-film\.mp4$/.test(films[0]?.video_url || "") || !films[0].video_imgs) say("the videos (section Reviews) are gone, or the machine's own film is not the first of them, or it has no cover (it opens on black)");
     if (sections.os26_more.block_order.length < 11) say(`only ${sections.os26_more.block_order.length} feature cards: the Hydra's and the XRF Gen2's page have 11`);
     const lines = Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).filter((b) => !b.disabled).map((b) => b.settings.group_title || b.settings.label);
+    const groups = Object.values(sections[order.find((k) => sections[k].type === "Product-specs-accordion")].blocks).filter((b) => b.settings.group_title).map((b) => b.settings.group_title).join(", ");
+    if (groups !== "Laser source, Performance, Workspace, Control & software, Machine & electrical, Optics & safety, Optional expansion") say(`the spec list has other groups than the Hydra's page: ${groups}`);
+    // the cards F30 / M60 at the end of the page (src/data/compare.js, VERSIONS) say what the page's own table says, and open it
+    const table = Object.values(sections[order.find((k) => sections[k].type === "product-comparison-table")]?.blocks || {})[0]?.settings || {}, told = {};
+    for (let i = 1; table[`row${i}_feature`]; i++) told[table[`row${i}_feature`]] = [table[`row${i}_val1`], table[`row${i}_val2`]];
+    const both = VERSIONS["cobra-galvo-fiber-laser-marking-machine"].list;
+    if (table.section_id !== "Compare") say('the table F30 / M60 (section id "Compare") is gone: the cards at the end of the page open it');
+    both.forEach((v, i) => v.facts.forEach(([k, x]) => { if (told[k] ? !told[k][i].startsWith(x) : !(k === "Marking area" && JSON.stringify(sections).includes(`"value":"${x} (175 × 175 mm)"`))) say(`src/data/compare.js: ${v.name}, ${k}: "${x}" is not what the page says (${told[k]?.[i]})`); }));
     for (const x of ["Machine & electrical", "Machine size", "Net weight", "Power supply", "Power consumption"]) if (!lines.includes(x)) say(`the spec list lacks "${x}", which the other machines' pages have`);
     if (!/if os26_draft -%\}[^]*class="os26-total-more">See what you need to run it</.test(read("shopify-theme/snippets/os26-pdp.liquid"))) say('os26-pdp.liquid: the cost box of the draft needs "See what you need to run it"');
+  }
+  // the page menu shows from the first thing after the buy box, on every machine page alike: with "Highlights" (all core tiles) it came screens later (the user, 12-24)
+  if (family !== "xt") {
+    const menu = Object.values(sections).find((s) => s.type === "sticky-tab-nav" && !s.disabled), from = menu?.settings.trigger_target_id;
+    const first = order.slice(order.indexOf("main") + 1).map((k) => sections[k]).find((s) => !s.disabled && s.type !== "sticky-tab-nav");
+    if (menu && !(from === "lasers" && [first?.settings.section_id, first?.settings.anchor].includes("lasers")) && !(from === "os26-core" && first?.type === "rich-text")) say(`the page menu shows from "${from}": it must be the first section after the buy box (menu_from in scripts/pdp-plans.py)`);
   }
   // our own wide pictures: there for both screens, and in both versions when the machine's mark is on them; the alt text says what the picture says
   for (const [id, s] of Object.entries(sections)) if (s.type === "os26-wide") for (const [k, w] of [["asset", "width"], ["asset_phone", "width_phone"]]) {

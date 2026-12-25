@@ -3378,4 +3378,13 @@ export default {
   "Added at checkout": "Se añade al pagar",
   "We can't price this one online right now. Email sales@1laser.com or call (626) 800-4130 and we'll quote it for you.": "Ahora no podemos calcular este precio en línea. Escribe a sales@1laser.com o llama al (626) 800-4130 y te haremos el presupuesto.",
   "Email sales": "Escribir a ventas",
+  "Which laser fits your work?": "¿Qué láser va con tu trabajo?",
+  "Same tower, same marking area, same controls. The laser is what changes.": "Misma torre, misma área, mismos controles. Lo que cambia es el láser.",
+  "Clean marks in one tone.": "Marcas limpias en un solo tono.",
+  "More power, and color on certain metals.": "Más potencia, y color en ciertos metales.",
+  "Color on metal": "Color sobre metal",
+  "30W fiber": "Fibra de 30W",
+  "60W MOPA fiber": "Fibra MOPA de 60W",
+  "Yes, on certain metals": "Sí, en ciertos metales",
+  "Marking area": "Área de marcado",
 };

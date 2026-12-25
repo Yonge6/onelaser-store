@@ -141,3 +141,17 @@ export function jobFit(handle) {
   const lean = engrave - cut >= 2 ? "Best for engraving" : cut - engrave >= 2 ? "Best for cutting" : "Engraves and cuts";
   return { engrave, cut, lean };
 }
+
+/* A machine that stands beside no other in the comparison, but comes in versions: at the end of its page they stand beside each other in the
+   same cards (CompareVersions.jsx; the user, 12-24: "还是有很多不一样的地方，你仔细核对"). key: how the page names the picked version (spin.js) and
+   how the option's title names it. The clips: the turning renders on white, as on the home card. facts: the page's own spec list
+   (scripts/pdp-plans.py), checked by scripts/check-pdp.mjs. */
+export const VERSIONS = {
+  "cobra-galvo-fiber-laser-marking-machine": {
+    popup: "F30 or M60?", // the table under the choice of the laser, opened by the same words
+    list: [
+      { key: "f30", name: "Cobra Galvo F30", clip: "https://cdn.shopify.com/videos/c/o/v/66b61326bc6e4790bfa8e05228f97c14.mp4", bestFor: "Clean marks in one tone.", facts: [["Laser source", "30W fiber"], ["Color on metal", "No"], ["Marking area", "6.9 × 6.9 in"]] },
+      { key: "m60", name: "Cobra Galvo M60", clip: "https://cdn.shopify.com/videos/c/o/v/6a94b8672ae94481820403e18bcf4c08.mp4", bestFor: "More power, and color on certain metals.", facts: [["Laser source", "60W MOPA fiber"], ["Color on metal", "Yes, on certain metals"], ["Marking area", "6.9 × 6.9 in"]] },
+    ],
+  },
+};

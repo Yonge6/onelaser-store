@@ -335,5 +335,20 @@ if (!/t\(soon\(product\.handle\) \? "It's coming soon and can't be ordered yet\.
   const shows = [["src/data/site.js", /homeTabs = \[[\s\S]*?\n\];/], ["shopify-theme/snippets/os26-data.liquid", /[\s\S]*/], ...readdirSync("theme-patches").filter((f) => /^product\..*\.json$/.test(f) && f !== "product.demo-host-detail.json").map((f) => [`theme-patches/${f}`, /[\s\S]*/])];
   for (const [f, part] of shows) if ((read(f).match(part)?.[0] || "").includes(GEN2) && !steps.includes(f)) fails.push(`docs/launch-steps.md: ${f} leads to XRF Gen2 and is not in the list of places to take it out of`);
 }
+/* The bar of the Cobra 8, 10 and 14 names the Cobra Galvo too (the user, 12-24: "怎么没有 Galvo了"): in a draft theme through its preview while
+   the product is a draft, in the live theme only once the product can be opened; the bars of other machines don't. */
+{
+  const GALVO = "cobra-galvo-fiber-laser-marking-machine", src = read("theme-patches/product-list-nav.liquid"), a = src.indexOf("{%- if currentProduct.handle contains 'cobra-'"), b = src.indexOf("{%- comment -%} a machine that is still a draft product");
+  const bar = new Liquid().parse(a > 0 && b > a ? src.slice(a, b) : "");
+  const draw = (handle, role, there, listed) => new Liquid().renderSync(bar, { currentProduct: { handle }, theme: { role }, section: { blocks: [{ settings: { product_item: { handle: listed ? GALVO : "cobra-8-90w-co2-laser-engraver-cutter" } } }] },
+    all_products: there ? { [GALVO]: { id: 1, url: `/products/${GALVO}` } } : {}, shop: { metafields: { os26: { galvo_preview: { value: "/preview" } } } } });
+  const cobras = readdirSync("theme-patches").filter((f) => /^product\.cobra[\w-]*\.json$/.test(f) && f !== "product.cobra-galvo.json");
+  if (cobras.length !== 3 || cobras.some((f) => !read(`theme-patches/${f}`).includes('"type": "product-list-nav"'))) fails.push("theme-patches/product.cobra*.json: each Cobra page needs the bar of machines on top (product-list-nav)");
+  for (const h of ["cobra-8-90w-co2-laser-engraver-cutter", "cobra-10-100w-co2-laser-engraver-cutter", "cobra-14-130w-co2-laser-engraver-cutter"]) for (const [role, there, listed, want] of [["unpublished", false, false, "/preview"], ["unpublished", true, false, `/products/${GALVO}`], ["main", true, false, `/products/${GALVO}`], ["main", false, false, ""], ["main", true, true, ""]]) {
+    const got = draw(h, role, there, listed), to = /<a href="([^"]*)" class="product-item">Cobra Galvo<\/a>/.exec(got)?.[1] || "";
+    if (to !== want) fails.push(`product-list-nav.liquid: on ${h} (${role} theme, product ${there ? "open" : "a draft"}${listed ? ", already in the bar" : ""}) the Cobra Galvo must lead to "${want}", it leads to "${to}"`);
+  }
+  for (const h of ["hydra-9-gen-2-70w-rf-co2-dual-laser-machine", GALVO, "onelaser-xrf-desktop-laser-machine"]) if (draw(h, "unpublished", false, false).trim()) fails.push(`product-list-nav.liquid: the Cobra Galvo of the Cobra bar shows on ${h}`);
+}
 if (fails.length) { console.error(`soon: ${fails.length} problem(s)\n- ${fails.join("\n- ")}`); process.exit(1); }
 console.log("soon: machines not for sale yet cannot be bought anywhere, and say so");

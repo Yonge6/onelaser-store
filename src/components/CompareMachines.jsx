@@ -20,7 +20,8 @@ import { byHandle, frontImg, img, isTopDialog, lockScroll, money, useFocusTrap }
 import { layer } from "../shopify/shop.js";
 import { cardVideo, COMPARE_EXTRA, COMPARE_LINES, COMPARE_NOT_BESIDE } from "../data/site.js";
 import { mayMove, useCardClip } from "./cardClip.jsx";
-import { ROW_GROUPS, SPECS, SPEC_WORDS } from "../data/compare.js";
+import { ROW_GROUPS, SPECS, SPEC_WORDS, VERSIONS } from "../data/compare.js";
+import CompareVersions from "./CompareVersions.jsx";
 import TalkBand from "./TalkBand.jsx";
 import { Icon, Link } from "./ui.jsx";
 
@@ -243,7 +244,8 @@ export function CompareEntry({ handle, dark = false, talk = !dark }) {
   const list = useMemo(() => comparable(handle), [handle]);
   const [picks, setPicks] = useState(null);
   const here = list.find((m) => m.handle === handle);
-  // a machine that is in no line of the comparison (Cobra Galvo, a fiber laser among CO₂ ones): the call alone
+  // a machine that is in no line of the comparison (Cobra Galvo, a fiber laser among CO₂ ones): its versions beside each other, or the call alone
+  if (VERSIONS[handle] && !dark) return <CompareVersions handle={handle} talk={talk} />;
   if (talk && !COMPARE_LINES.some(([, l]) => l.includes(handle))) return <section className="cm-entry"><TalkBand handle={handle} /></section>;
   if (!here || list.length < 2) return null;
   const start = startSet(list, handle);

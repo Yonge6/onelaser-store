@@ -213,6 +213,14 @@
             {% if pro_title_r != blank %}{{ pro_title_r }}{% else %}{{ block.settings.product_item.title }}{% endif %}
           </a>
         {% endfor %}
+        {%- comment -%} Cobra Galvo in the bar of the Cobra 8, 10 and 14 (the user, 12-24: "怎么没有 Galvo了"), as on its own page: there once its product can
+          be opened; before that only in a draft theme, where it leads to its preview (shop.metafields.os26.galvo_preview, as on the home page) {%- endcomment -%}
+        {%- if currentProduct.handle contains 'cobra-' and currentProduct.handle contains '-co2-' -%}
+          {%- assign galvo_listed = false -%}{%- for b in section.blocks -%}{%- if b.settings.product_item.handle == 'cobra-galvo-fiber-laser-marking-machine' -%}{%- assign galvo_listed = true -%}{%- endif -%}{%- endfor -%}
+          {%- assign galvo = all_products['cobra-galvo-fiber-laser-marking-machine'] -%}{%- assign galvo_to = galvo.url -%}
+          {%- if galvo.id == blank and theme.role != 'main' -%}{%- assign galvo_to = shop.metafields.os26.galvo_preview.value -%}{%- endif -%}
+          {%- if galvo_listed == false and galvo_to != blank -%}<a href="{{ galvo_to | escape }}" class="product-item">Cobra Galvo</a>{%- endif -%}
+        {%- endif -%}
         {%- comment -%} a machine that is still a draft product is not found by the blocks: on its own page it stands here by its label {%- endcomment -%}
         {%- if is_hy == false and os26_here == false and section.settings.self_label != blank -%}<a href="{{ currentProduct.url }}" class="product-item product-item-active" data-id="{{ currentProduct.id }}">{{ section.settings.self_label | escape }}</a>{%- endif -%}
       </div>

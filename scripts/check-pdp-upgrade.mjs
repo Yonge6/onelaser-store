@@ -52,7 +52,7 @@ try {
   const GV = "product.cobra-galvo.json", REEL = "slide_introduction_imgs_os26t";
   draft("Cobra Galvo before its videos", GV, (d) => { for (const k of Object.keys(d)) delete d[k]; Object.assign(d, parse(gunzipSync(readFileSync("scripts/fixtures/cobra-galvo-before-videos.json.gz")).toString())); });
   const notab = (d) => { for (const s of Object.values(d.sections)) if (s.type === "sticky-tab-nav") s.block_order = s.block_order.filter((k) => s.blocks[k].settings.target_id !== "Reviews" || !delete s.blocks[k]); };
-  draft("Cobra Galvo with its videos and their tab taken out", GV, (d) => { without(d, REEL); notab(d); }, /slide_introduction_imgs_os26t edited/);
+  draft("Cobra Galvo with its videos and their tab taken out", GV, (d) => { without(d, REEL); notab(d); }, /slide_introduction_imgs_os26t(, sticky_tab_nav_os26)? edited/);
   draft("Cobra Galvo with its videos taken out", GV, (d) => without(d, REEL), /slide_introduction_imgs_os26t edited/);
   draft("a question list taken out", C8, (d) => without(d, FAQ), /question list .* was taken out/);
   draft("a question the team changed", H7, (d) => { Object.values(d.sections[FAQ].blocks)[0].settings.answer = "<p>New.</p>"; }, /product_feature_faq_os26 edited/);

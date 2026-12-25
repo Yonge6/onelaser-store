@@ -77,6 +77,7 @@ for (const p of Array.isArray(beds) ? beds : beds.products) for (const x of (p.s
   const cmp = await import(pathToFileURL(path.join(root, "src/data/compare.js")).href);
   cmp.ROW_GROUPS.forEach(([g, rows]) => { keys.add(g); rows.forEach((r) => keys.add(r)); });
   cmp.SPEC_WORDS.forEach((k) => keys.add(k));
+  for (const { list } of Object.values(cmp.VERSIONS)) for (const v of list) { keys.add(v.bestFor); for (const [k, x] of v.facts) { keys.add(k); if (!/^[\d.]+ ×/.test(x)) keys.add(x); } } // CompareVersions.jsx
   const words = new Set(cmp.SPEC_WORDS);
   const bare = [...new Set(Object.values(cmp.SPECS).flatMap((m) => Object.values(m)))].filter((v) => /\b[a-z]{3,}\b/.test(v) && !words.has(v));
   if (bare.length) { console.error(`\n[i18n] src/data/compare.js: these spec values have words but are not in SPEC_WORDS, so they would never be translated. Add each to SPEC_WORDS and to every src/locales/<lang>.js:\n  ${bare.join("\n  ")}`); process.exit(1); }
