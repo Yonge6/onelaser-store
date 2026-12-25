@@ -17,11 +17,12 @@ const machineOf = (name) => MACHINE[name] || /hydra-\d+/.exec(name)?.[0] || "";
 /* Reviews are of the page's own series or not there at all (the user, 12-24: "隐藏"), and the menu says what it leads to. "own": the series has reviews
    (reviewSeries, src/data/site.js). "videos": the page may leave its videos out too (the Cobra Galvo, until somebody has filmed one). */
 function ownersProblems(sections, own, mayWait) {
-  const out = [], says = !sections.os26_highlights?.settings.hide_owners, tab = menuTabs(sections).find((t) => t.target_id === "Reviews"), films = Object.values(sections).some((x) => x.type === "Slide-introduction-imgs" && !x.disabled);
+  const out = [], says = !sections.os26_highlights?.settings.hide_owners, tabs = menuTabs(sections).filter((t) => t.target_id === "Reviews"), tab = tabs[0], films = Object.values(sections).some((x) => x.type === "Slide-introduction-imgs" && !x.disabled);
   if (own && !says) out.push('"What owners say" is left out, and this series has reviews of its own: take reviews_later or owners_later out of scripts/pdp-plans.py');
   if (!own && says) out.push("this series has no reviews of its own, so the page would show other machines' owners: reviews_later=True in scripts/pdp-plans.py, or its reviews in reviewSeries and reviewSets (src/data/site.js)");
   if (!films && !mayWait) out.push("the videos are gone");
   if (!films && says) out.push('the videos are left out and "What owners say" is there: they wait together (owners_later in scripts/pdp-plans.py)');
+  if (tabs.length > 1) out.push(`the page menu leads to the videos ${tabs.length} times (${tabs.map((t) => t.title).join(", ")})`);
   if (films !== !!tab) out.push(films ? "the page menu does not lead to the videos (target Reviews)" : 'the page menu leads to "Reviews", and the videos are left out');
   if (films && tab && tab.title !== (says ? "Reviews" : "Videos")) out.push(`the page menu calls the videos "${tab.title || ""}": "${says ? "Reviews" : "Videos"}" is what they are with the reviews ${says ? "there" : "left out"}`);
   return out;
@@ -34,7 +35,7 @@ const fails = [];
   const old = { old: { type: "sticky-tab-nav", disabled: true, blocks: { t: { type: "tab", settings: { title: "Reviews", target_id: "Reviews" } } }, block_order: ["t"] } };
   for (const [what, sections, own, mayWait, bad] of [["its own reviews", page(true, true, "Reviews"), true, false, 0], ["videos, no reviews yet", page(true, false, "Videos"), false, false, 0], ["neither yet", page(false, false, null), false, true, 0],
     ["neither yet, and an old menu switched off", page(false, false, null, old), false, true, 0], ["a switched-off menu without blocks", page(true, false, "Videos", { old: { type: "sticky-tab-nav", disabled: true } }), false, false, 0], ["a menu without blocks", page(false, false, null, { old: { type: "sticky-tab-nav" } }), false, true, 0],
-    ["other machines' reviews", page(true, true, "Reviews"), false, false, 1], ["reviews there, and left out", page(true, false, "Videos"), true, false, 1], ["the tab without a name", page(true, false, ""), false, false, 1], ["the tab gone", page(true, false, null), false, false, 1], ["videos gone", page(false, false, null), false, false, 1]])
+    ["other machines' reviews", page(true, true, "Reviews"), false, false, 1], ["reviews there, and left out", page(true, false, "Videos"), true, false, 1], ["the tab without a name", page(true, false, ""), false, false, 1], ["the tab gone", page(true, false, null), false, false, 1], ["two tabs to the videos", page(true, false, "Videos", { more: { type: "sticky-tab-nav", blocks: { t: { type: "tab", settings: { title: "Reviews", target_id: "Reviews" } } }, block_order: ["t"] } }), false, false, 1], ["videos gone", page(false, false, null), false, false, 1]])
     if (ownersProblems(sections, own, mayWait).length !== bad) fails.push(`check-pdp.mjs ownersProblems(), ${what}: ${ownersProblems(sections, own, mayWait).join(" / ") || "no problem"}, expected ${bad}`);
 }
 const NO_OVERVIEW = ["xrf"]; // the team made no all-features picture of this one

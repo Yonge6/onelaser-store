@@ -141,9 +141,13 @@ try {
   for (const [a, b, c] of [[true, false, false], [false, true, false], [false, false, true], [false, true, true], [true, false, true], [true, true, false]])
     draft(`the Cobra Galvo, videos ${a ? "on" : "off"}, reviews ${b ? "on" : "off"}, tab ${c ? "on" : "off"}`, CG, owners(a, b, c), /changed in the theme editor, these three go together/);
   // a machine with videos of its own and no reviews: "What owners say" and the menu's "Reviews" (then "Videos") are on or off together
-  const called = (on) => (d) => { menu(d).blocks.tab_Reviews.settings.title = on ? "Reviews" : "Videos"; };
-  for (const [name, f] of [["Cobra 8", C8], ["Cobra 10", "product.cobra-2.json"], ["Cobra 14", "product.cobra14.json"], ["VertiGo", V]]) for (const [a, b] of [[true, true], [false, false], [true, false], [false, true]])
-    draft(`${name}, reviews ${a ? "on" : "off"}, menu "${b ? "Reviews" : "Videos"}"`, f, (d) => { says(a)(d); called(b)(d); }, a === b ? null : /changed in the theme editor, these three go together/);
+  const called = (word) => (d) => { const m = menu(d); if (word) m.blocks.tab_Reviews.settings.title = word; else { delete m.blocks.tab_Reviews; m.block_order = m.block_order.filter((k) => k !== "tab_Reviews"); } };
+  const reel = (on) => (d) => { const hit = Object.values(d.sections).filter((x) => x.type === "Slide-introduction-imgs" && x.settings.section_id === "Reviews"); if (hit.length !== 1) fails.push(`${hit.length} video blocks named "Reviews", one is meant; update this test`); for (const x of hit) if (on) delete x.disabled; else x.disabled = true; };
+  // the videos of these pages stay: switched off by somebody they stop the run too, and the line says what is really off (gpt-review 12-24, blocked)
+  for (const [name, f] of [["Cobra 8", C8], ["Cobra 10", "product.cobra-2.json"], ["Cobra 14", "product.cobra14.json"], ["VertiGo", V]]) for (const [films, own, word, stop] of [
+    [true, true, "Reviews", null], [true, false, "Videos", null], [true, true, "Videos", /the videos are on, "What owners say" is on and the menu says "Videos"/], [true, false, "Reviews", /the videos are on, "What owners say" is off and the menu says "Reviews"/],
+    [false, true, "Reviews", /the videos are off, "What owners say" is on and the menu says "Reviews"/], [false, false, "Videos", /the videos are off, "What owners say" is off and the menu says "Videos"/], [false, true, "", /the videos are off, "What owners say" is on and the menu says ""/], [false, false, "", / edited in the theme editor/]])
+    draft(`${name}: videos ${films ? "on" : "off"}, reviews ${own ? "on" : "off"}, menu "${word}"`, f, (d) => { reel(films)(d); says(own)(d); called(word)(d); }, stop);
   draft("the Cobra Galvo's bar and wide pictures all taken out", CG, (d) => WIDE.forEach((k) => without(d, k)), /product_list_nav_os26.* edited/);
   draft("one wide picture taken out", CG, (d) => without(d, "os26_overview"), /os26_overview edited/);
   draft("another banner chosen by the team", CG, (d) => { d.sections.os26_banner.settings.asset = "os26-galvo-both.webp"; }, /os26_banner edited/);

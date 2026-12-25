@@ -841,12 +841,14 @@ def parts(data, plan):
 OWNERS = [(True, True, "Reviews"), (True, False, "Videos"), (False, False, "")]
 
 
-def owners_state(data, reel=None):
+def owners_state(data):
     """What a page shows of its machine's owners now, as one of OWNERS, or something else when somebody changed a part of it."""
     sections = data["sections"]
     menus = [s for s in sections.values() if s["type"] == "sticky-tab-nav" and not s.get("disabled")]
     tabs = [s["blocks"][k]["settings"] for s in menus for k in s.get("block_order", []) if not s["blocks"][k].get("disabled")]
-    return (not (reel and sections[reel].get("disabled")), not sections["os26_highlights"].get("settings", {}).get("hide_owners"),
+    # the videos the menu leads to; a draft from before that link had a name counts as showing them
+    films = [s for s in sections.values() if s["type"] == "Slide-introduction-imgs" and s.get("settings", {}).get("section_id") == "Reviews"]
+    return (not films or any(not s.get("disabled") for s in films), not sections["os26_highlights"].get("settings", {}).get("hide_owners"),
             next((t.get("title", "") for t in tabs if t.get("target_id") == "Reviews"), ""))
 
 
@@ -913,8 +915,8 @@ elif __name__ == "__main__":
         # version of ours, so another mix would pass the marks below: it is somebody's change (gpt-review 12-24, blocked)
         reel = plan["new_reel"][0] if "before_reel" in plan else None
         menu = any(s["type"] == "sticky-tab-nav" and not s.get("disabled") for s in data["sections"].values())
-        if "os26_highlights" in data["sections"] and menu and (reel is None or reel in data["sections"]) and owners_state(data, reel) not in OWNERS:
-            films, says, word = owners_state(data, reel)
+        if "os26_highlights" in data["sections"] and menu and (reel is None or reel in data["sections"]) and owners_state(data) not in OWNERS:
+            films, says, word = owners_state(data)
             raise SystemExit("%s: the videos are %s, \"What owners say\" is %s and the menu says \"%s\": changed in the theme editor, these three go together. Set owners_later or reviews_later in scripts/pdp-plans.py as the page should be, and the draft to one of OWNERS first." % (
                 name, "on" if films else "off", "on" if says else "off", word))
         seen = known.get(name, {})
