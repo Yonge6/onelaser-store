@@ -729,6 +729,8 @@ GALVO = dict(
     nav=NAV,
     # the videos, as on the Hydra's and the XRF Gen2's page (the user, 12-24: "还有哪些不同，需要补上"): its own film first; nobody has filmed one in
     # a shop yet, so the rest are owners of other OneLaser machines, each card with its machine's name
+    # the cards of the page before it had videos (their marks in known.json): only such a draft may come without them
+    before_reel=("os26_more", ["b6538b55871f88ae", "7cf958fc744e5164", "2c5d850b2aeaa6f8", "37937486dcad2165"]),
     new_reel=("slide_introduction_imgs_os26t", "os26_more"), own_film="shopify://files/videos/os26-galvo-beam-film.mp4",
     own_cover="shopify://shop_images/OneLaser-Cobra-Galvo-film-cover.webp",  # the film opens on black
     videos={"slide_introduction_imgs_os26t": ([("film", "COBRA GALVO M60 · OFFICIAL FILM", "From beam to mark, step by step", "OneLaser", "")] + [("WD5has9K3IY", "HYDRA 9 · OWNER STORY", "A firefighter builds a laser business", "OneLaser", "")] + films("RxgWwJg5kAk"), "")},

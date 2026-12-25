@@ -8,6 +8,8 @@
   if (!box || typeof HTMLDialogElement !== "function") return document.documentElement.classList.add("os26-pdp-off");
   const $ = (sel, root = document) => root.querySelector(sel);
   const seen = (el) => !!el && el.getClientRects().length > 0;
+  // the options ticked now, in the page's order, whether the theme draws them as buttons or as a list (its "picker_type")
+  const chosen = () => [...box.querySelectorAll("variant-selects input:checked, variant-selects option:checked")].map((i) => i.value);
 
   /* ---------- sheet ---------- */
   const sheet = document.createElement("dialog");
@@ -510,8 +512,6 @@
     if (!a.hasAttribute("data-os26-book")) asBook(a);
     a.removeAttribute("target");
   }
-  /* A number the team still owes stands as x in the draft's spec list (scripts/pdp-plans.py, Cobra Galvo): the live theme never shows such a row. */
-  if (window.Shopify?.theme?.role === "main") for (const row of document.querySelectorAll(".spec-row")) if (/\bxx+\b/.test($(".spec-value", row)?.textContent || "")) row.remove();
   /* ---------- the total to get running, and what the machine needs on day one ----------
      From marketing's page (the user, 12-17: "三点都加"). The total adds the price and the freight the page itself shows,
      so it follows the chosen option; "What you need to run it" lists the rest with the store's live prices (Hydra Gen2:
@@ -533,8 +533,8 @@
     [/^cobra-galvo-/, { desk: true, cool: "The fiber laser is air-cooled. Nothing to add.", vent: ["Marking metal makes fine dust and fumes. Vent them outdoors, or filter indoors.", "", "Plan ahead"], goggles: "Everyone in the room needs laser goggles rated for a 1064 nm fiber laser.", turn: "For tumblers, cups, and rings. Ask us which model fits before you order one.", soft: "Works with LightBurn and BSL." }],
   ];
   // as in handle.js (this is a plain script and imports nothing): a draft product is previewed at /products_preview, its address stands in the canonical link
-  const pageAt = (/\/products_preview\/?$/.test(location.pathname) && (document.querySelector('link[rel="canonical"]')?.href || document.querySelector("product-info[data-url]")?.dataset.url)) || location.pathname;
-  const handleNow = decodeURIComponent((pageAt.match(/\/products\/([^/?#]+)/) || [])[1] || "");
+  const pageAt = (path) => (String(path || "").match(/\/products\/([^/?#]+)/) || [])[1] || "";
+  const handleNow = decodeURIComponent(/\/products_preview\/?$/.test(location.pathname) ? pageAt(document.querySelector('link[rel="canonical"]')?.href) || pageAt(document.querySelector("product-info[data-url]")?.dataset.url) : pageAt(location.pathname));
   const needs = (NEEDS.find(([re]) => re.test(handleNow)) || [])[1] || null;
   const glassTube = (title) => needs?.glass === "always" || (needs?.glass === "hybrid" && /hybrid/i.test(title || ""));
   // the filter each unit's own page names for the size (FILTRA_FOR, src/data/supplies.js): the Micro is for desktop lasers
@@ -637,7 +637,7 @@
   };
   const count = (then) => {
     // the options ticked right now (they change on the click; the form's variant id follows a moment later)
-    const picked = [...box.querySelectorAll("variant-selects input:checked")].map((i) => i.value);
+    const picked = chosen();
     // not loaded yet: load, then count again; loaded but no variant matches: nothing, until the choice changes
     if (!product) { productOnce().then((j) => j && then()); return null; }
     const v = pickVariant(product.variants, picked, variantId());
@@ -660,7 +660,7 @@
   /* A machine without a price yet (snippets/os26-pdp.liquid, os26_draft: in the draft theme only): the same list, with x for the numbers the team
      still owes and nothing to buy. The store does not give a draft product's record, so its version and picture are read from the page. */
   const unpriced = () => !!document.getElementById("price-os26-draft");
-  const draftCount = () => ({ title: box.querySelector("variant-selects input:checked")?.value || "", qty: quantity(), hybrid: false, machine: 0, chiller: 0, freight: 0, ready: false, sum: null, unpriced: true });
+  const draftCount = () => ({ title: chosen().join(" / "), qty: quantity(), hybrid: false, machine: 0, chiller: 0, freight: 0, ready: false, sum: null, unpriced: true });
   const draftPic = () => small([...document.querySelectorAll(".os26-pdp .product__media-list img")].find(seen)?.src);
   const needsReady = () => { if (unpriced()) { load(draftPic()); Object.values(PARTS_OF).forEach((h) => infoOf(h).then((i) => load(i?.pic))); return; } if (document.querySelector(".os26-total-more")) { productOnce().then(() => load(machinePic())); Object.values(PARTS_OF).forEach((h) => infoOf(h).then((i) => load(i?.pic))); } };
   if (deliveryBox && freightShown()) {
@@ -785,7 +785,7 @@
     e.preventDefault();
     // the option ticked now, as in count(): the form's own id follows a moment after the click
     productOnce().then(() => {
-      const v = pickVariant(product?.variants, [...box.querySelectorAll("variant-selects input:checked")].map((i) => i.value), variantId());
+      const v = pickVariant(product?.variants, chosen(), variantId());
       if (!v) return (location.href = row.href); // the store did not give the product, or has no such option: ask the team
       const qty = quantity(), items = [{ handle: handleNow, id: v.id, qty }];
       if (glassTube(v.title) && PARTS_OF.chiller) items.push({ handle: PARTS_OF.chiller, qty });
@@ -1509,8 +1509,8 @@
       if (buy.classList.contains("os26-busy")) return; // "Adding…" is on it (cartux.js)
       const now = box.querySelector('[id^="price-"] .price--on-sale .price-item--last') || box.querySelector('[id^="price-"] .price__regular .price-item');
       if (now) price.textContent = now.textContent.trim();
-      const picked = box.querySelector("variant-selects input:checked");
-      name.textContent = picked ? picked.value : bar.dataset.name;
+      const picked = chosen()[0];
+      name.textContent = picked || bar.dataset.name;
       const b = real();
       const off = !b || b.disabled || b.getAttribute("aria-disabled") === "true";
       buy.disabled = off;

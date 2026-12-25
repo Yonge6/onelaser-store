@@ -162,3 +162,5 @@ them again without re-reading the draft theme first, since someone may have chan
   - `cart-drawer.liquid`: two stylesheets of the closed drawer no longer hold up the page.
   - `main-cart-items.liquid` (sections/): the empty cart's three links are in the page from the start.
   Kept by `scripts/check-first-view.mjs`.
+- 2026-12-24 `Product-specs-accordion.liquid` (sections/, the spec list): the Cobra Galvo's figures the team still owes stand as x in the
+  draft; the live theme leaves such a row out. Kept by `scripts/check-soon.mjs`.

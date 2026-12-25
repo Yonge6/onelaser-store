@@ -34,7 +34,7 @@ try {
 {
   const { productHandle } = await import("../src/shopify/handle.js"), pdp = read("src/shopify/pdp.js"), from = pdp.indexOf("  const pageAt = "), to = pdp.indexOf("\n  const needs = ", from);
   const inPdp = from < 0 || to < 0 ? () => "" : new Function("location", "document", `${pdp.slice(from, to)}\nreturn handleNow;`), was = [globalThis.window, globalThis.document];
-  for (const [path, canonical, want, onPage] of [["/products/cobra-10", "", "cobra-10"], ["/en-ca/collections/all/products/cobra-10", "", "cobra-10"], ["/products_preview", "https://www.1laser.com/products/cobra-galvo", "cobra-galvo"], ["/products_preview", "", "cobra-galvo", "/products/cobra-galvo"], ["/products_preview", "", ""], ["/collections/machines", "https://www.1laser.com/products/x", ""], ["/", "", ""]]) {
+  for (const [path, canonical, want, onPage] of [["/products/cobra-10", "", "cobra-10"], ["/en-ca/collections/all/products/cobra-10", "", "cobra-10"], ["/products_preview", "https://www.1laser.com/products/cobra-galvo", "cobra-galvo"], ["/products_preview", "", "cobra-galvo", "/products/cobra-galvo"], ["/products_preview", "https://www.1laser.com/products_preview", "cobra-galvo", "/products/cobra-galvo"], ["/products_preview", "https://www.1laser.com/", "cobra-galvo", "/products/cobra-galvo"], ["/products_preview", "", ""], ["/collections/machines", "https://www.1laser.com/products/x", ""], ["/", "", ""]]) {
     const loc = { pathname: path }, doc = { querySelector: (s) => (/canonical/.test(s) ? canonical && { href: canonical } : onPage && { dataset: { url: onPage } }) || null };
     globalThis.window = { location: loc }; globalThis.document = doc;
     for (const [where, got] of [["src/shopify/handle.js", productHandle()], ["src/shopify/pdp.js", inPdp(loc, doc)]]) if (got !== want) fails.push(`${where}: at ${path} the product is "${want}", it said "${got}"`);
@@ -58,14 +58,29 @@ try {
   for (const [why, args] of [["the live theme", ["soon", "main", 0]], ["a machine with a price", ["soon", "unpublished", 299900]], ["a machine for sale", ["", "unpublished", 299900]], ["a machine for sale in the live theme", ["", "main", 0]], ["another machine", ["soon", "unpublished", 0, "xrf-gen2-desktop-laser-38w-70w-rf-metal-tube"]]])
     if (X.test(await box(...args))) fails.push(`snippets/os26-pdp.liquid: ${why} shows an x for a number (os26_draft)`);
 }
-/* The same x in the spec list (scripts/pdp-plans.py, "Machine & electrical"): a machine that is for sale has none left, and the live theme takes such rows out. */
+/* The same x in the spec list (scripts/pdp-plans.py, "Machine & electrical"): a machine that is for sale has none left, and the live theme never
+   prints such a row, with or without scripts (gpt-review 12-24, blocked: "x V" and "xxxV" went through). */
 {
-  const owes = (name) => Object.values(JSON.parse(read(`theme-patches/${name}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).map((b) => b.settings).filter((b) => /\bxx+\b/.test(b.value || "")).map((b) => b.label);
+  const GALVO = "product.cobra-galvo.json", X = /xx|(^|[^a-z])x\s*(v|w|lb|in|mm|kg|hz|×|$)|×\s*x/i;
+  // the Cobra Galvo's four open figures: a number and its unit, nothing else will do
+  const REAL = { "Machine size": /^\d[\d.]* × \d[\d.]* × \d[\d.]* in\b/, "Net weight": /^\d[\d.,]* lb\b/, "Power supply": /^(AC )?\d[\d–-]* ?V\b/, "Power consumption": /^(Up to )?\d[\d,]* ?W\b/ };
+  const owed = ({ label = "", value = "" }, name) => X.test(value) || (name === GALVO && label in REAL && !REAL[label].test(value));
+  const real = [["Machine size", "15.7 × 12.2 × 27 in (400 × 310 × 686 mm)"], ["Net weight", "62 lb (28 kg)"], ["Power supply", "110V 60Hz / 220V 50Hz"], ["Power supply", "AC 100–240 V"], ["Power consumption", "Up to 500 W"], ["Cooling", "Air-cooled, max. 2 fans"]];
+  const open = [["Machine size", "xx × xx × xx in"], ["Machine size", "x × x × x in"], ["Machine size", "15.7 × x × 27 in"], ["Net weight", "xx lb"], ["Net weight", "X lb"], ["Power supply", "xxx V"], ["Power supply", "x V"], ["Power supply", "xxxV"], ["Power consumption", "XXXW"], ["Power consumption", "x"]];
+  for (const [label, value] of real) if (owed({ label, value }, GALVO)) fails.push(`check-soon.mjs takes the real figure "${value}" (${label}) for an open one`);
+  for (const [label, value] of open) if (!owed({ label, value }, GALVO)) fails.push(`check-soon.mjs lets the open figure "${value}" (${label}) through`);
   for (const name of readdirSync("theme-patches").filter((f) => /^product\..*\.json$/.test(f))) {
-    const left = owes(name);
-    if (left.length && !(name === "product.cobra-galvo.json" && NOT_YET.includes("cobra-galvo-fiber-laser-marking-machine"))) fails.push(`theme-patches/${name}: ${left.join(", ")} still an x; ask the team for the numbers (scripts/pdp-plans.py) before the machine goes on sale`);
+    const left = Object.values(JSON.parse(read(`theme-patches/${name}`).replace(/^\s*\/\*[\s\S]*?\*\//, "")).sections).filter((s) => s.type === "Product-specs-accordion").flatMap((s) => Object.values(s.blocks)).map((b) => b.settings).filter((b) => owed(b, name)).map((b) => b.label);
+    if (left.length && !(name === GALVO && NOT_YET.includes("cobra-galvo-fiber-laser-marking-machine"))) fails.push(`theme-patches/${name}: ${left.join(", ")} still an x or without its unit; ask the team for the numbers (scripts/pdp-plans.py) before the machine goes on sale`);
   }
-  if (!/theme\?\.role === "main"\) for \(const row of document\.querySelectorAll\("\.spec-row"\)\) if \(\/\\bxx\+\\b\/\.test/.test(read("src/shopify/pdp.js"))) fails.push("src/shopify/pdp.js: the live theme must take out a spec row whose value is still an x");
+  // the list's own part of the theme, run for real
+  const src = read("theme-patches/Product-specs-accordion.liquid"), list = src.slice(src.indexOf('<div class="spec-accordion-list">'), src.indexOf("<style>"));
+  const rows = [...open, ...real], blocks = [{ type: "group", settings: { group_title: "Machine & electrical" } }, ...rows.map(([label, value]) => ({ type: "row", settings: { label, value } }))];
+  const print = async (role, handle = "cobra-galvo-fiber-laser-marking-machine") => ((await new Liquid({ strictFilters: true }).parseAndRender(list, { theme: { role }, product: { handle }, section: { blocks, settings: {} } })).match(/class="spec-value">\s*[^<]*/g) || []).map((x) => x.replace(/^[^>]*>\s*/, "").trim());
+  const live = await print("main");
+  if (live.join("|") !== real.map((r) => r[1]).join("|")) fails.push(`Product-specs-accordion.liquid: the live theme must print the real figures and no open one, it prints: ${live.join(" | ")}`);
+  if ((await print("unpublished")).length !== rows.length) fails.push("Product-specs-accordion.liquid: the draft must print every row, the open ones too");
+  { const js = read("src/shopify/pdp.js"); if ((js.match(/variant-selects input:checked/g) || []).length !== 1 || !/const chosen = \(\) => \[\.\.\.box\.querySelectorAll\("variant-selects input:checked, variant-selects option:checked"\)\]/.test(js)) fails.push("src/shopify/pdp.js: ask chosen() for the version ticked now; it reads buttons and drop-down lists alike"); }
   if (!/id="price-os26-draft"/.test(read("shopify-theme/snippets/os26-pdp.liquid")) || !/const unpriced = \(\) => !!document\.getElementById\("price-os26-draft"\);/.test(read("src/shopify/pdp.js"))) fails.push("pdp.js: the x in \"What you need to run it\" must hang on the draft's own price box (#price-os26-draft)");
 }
 /* A machine of HIDDEN has no card anywhere, the one without a price (teaser) neither (gpt-review 12-24, blocked). */
