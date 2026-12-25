@@ -368,6 +368,7 @@ VERTIGO = dict(
     flow=["main", "sticky_tab_nav_BfN6Xk", "one_grid_video_images_6dgjaC", "one_grid_video_images_VMXcfX", "os26_highlights", "os26_more", "slide_introduction_imgs_mig8DG", "slide_introduction_imgs_os26s",
           "product_specs_accordion_qmjcgg", "one_combination_blocks_JLgdhA", "product_feature_faq_EewpQy"],
     trust=("one_combination_blocks_JLgdhA", "vertigo"), specs="product_specs_accordion_qmjcgg", nav=NAV,
+    reviews_later=True,  # no owners' reviews of its own yet: "What owners say" is left out (the user, 12-24: "隐藏"), the menu says "Videos". Take it out when they are there
     # the team's own film (Drive, "VertiGo-V8-1080p60"; the user 12-23: "也像 XRF Gen2 一样做一个一样的模块"), told as on the XRF Gen2
     film=dict(film=CLIP + "c/o/v/7c3c95f82708476e9de85ca1c85ce6e6.mp4", film_small=CLIP + "c/o/v/bad20ab10b884fe5a727e327eab01df0.mp4", film_still="os26-vertigo-beam.webp", film_sound=True, film_title="From beam to tumbler.",
               film_text="Inside VertiGo, from the laser tube to a finished tumbler.",
@@ -610,6 +611,7 @@ def cobra(n):
         videos={spot: (films("fdmr7l_crhI", "F1ZJvoeANgk", "UxN-bVOpAKg"), "A patch test, the product tour and a long-time laser user's review. All three show the Cobra 10.")},
         titles={spot: "See Cobra put to the test."}, anchors={spot: "Reviews", "one_grid_video_images_VzAijb": "lasers"}, menu_from="lasers",
         trust=("one_combination_blocks_os26", "cobra"), specs="product_specs_accordion_os26", nav=NAV, plain=[], button=("Download Brochure", BROCHURE["cobra"]),
+        reviews_later=True,  # no owners' reviews of its own yet: "What owners say" is left out (the user, 12-24: "隐藏"), the menu says "Videos". Take it out when they are there
         spec_table=[
             ("Laser source", [("Glass CO₂ tube", watts), ("Cooling", "Water"), ("Water chiller", "Required, sold separately"), ("Infrared module", "Optional, 3W or 5W")]),
             ("Performance", [("Engraving speed", "Up to 1,200 mm/s"), ("Acceleration", "2G"), ("Vector speed", "Up to 1,500 mm/s"), ("Resolution", "Up to 1,000 DPI"), ("Positioning accuracy", "±0.02 mm"), ("Smallest letter", "0.04 × 0.04 in (1 × 1 mm)"), ("Motors", "Hybrid stepper"), ("Focal lenses", "2 in and 2.5 in, magnetic holder")]),

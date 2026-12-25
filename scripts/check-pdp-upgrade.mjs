@@ -140,6 +140,10 @@ try {
   draft("the Cobra Galvo with its videos and reviews left out", CG, owners(false));
   for (const [a, b, c] of [[true, false, false], [false, true, false], [false, false, true], [false, true, true], [true, false, true], [true, true, false]])
     draft(`the Cobra Galvo, videos ${a ? "on" : "off"}, reviews ${b ? "on" : "off"}, tab ${c ? "on" : "off"}`, CG, owners(a, b, c), /switched on and .* switched off in the theme editor; they go together/);
+  // a machine with videos of its own and no reviews: "What owners say" and the menu's "Reviews" (then "Videos") are on or off together
+  const called = (on) => (d) => { menu(d).blocks.tab_Reviews.settings.title = on ? "Reviews" : "Videos"; };
+  for (const [name, f] of [["Cobra 8", C8], ["VertiGo", V]]) for (const [a, b] of [[true, true], [false, false], [true, false], [false, true]])
+    draft(`${name}, reviews ${a ? "on" : "off"}, menu "${b ? "Reviews" : "Videos"}"`, f, (d) => { says(a)(d); called(b)(d); }, a === b ? null : /switched on and .* switched off in the theme editor; they go together/);
   draft("the Cobra Galvo's bar and wide pictures all taken out", CG, (d) => WIDE.forEach((k) => without(d, k)), /product_list_nav_os26.* edited/);
   draft("one wide picture taken out", CG, (d) => without(d, "os26_overview"), /os26_overview edited/);
   draft("another banner chosen by the team", CG, (d) => { d.sections.os26_banner.settings.asset = "os26-galvo-both.webp"; }, /os26_banner edited/);

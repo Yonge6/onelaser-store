@@ -299,7 +299,7 @@
         "tab_Reviews": {
           "type": "tab",
           "settings": {
-            "title": "Reviews",
+            "title": "Videos",
             "target_id": "Reviews"
           }
         },
@@ -482,7 +482,8 @@
       "settings": {
         "heading": "Why shops pick Cobra 8.",
         "text": "Five things that matter when you cut for a living.",
-        "popup_only": "178226500207c6207d"
+        "popup_only": "178226500207c6207d",
+        "hide_owners": true
       }
     },
     "os26_more": {

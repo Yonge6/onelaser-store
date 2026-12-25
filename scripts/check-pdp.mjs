@@ -356,6 +356,10 @@ for (const name of names) {
         if (b.type === "row" && !b.disabled && (other || (size === "7" && /Hybrid/.test(v.label + v.value)))) say(`specs: "${v.label}: ${v.value}": a page shows its own machine's figures; the sizes stand side by side in the comparison`);
       }
     }
+    // reviews are of the page's own series or not there at all (the user, 12-24: "隐藏"); a menu that says "Reviews" leads to some
+    { const own = /^(hydra|xrf)/.test(family), hides = !!sections.os26_highlights?.settings.hide_owners, name = Object.values(sections).filter((x) => x.type === "sticky-tab-nav").flatMap((x) => Object.values(x.blocks)).find((b) => b.settings.target_id === "Reviews")?.settings.title;
+      if (own === hides) say(own ? '"What owners say" is left out, and this series has reviews of its own: take reviews_later out of scripts/pdp-plans.py' : "this machine has no reviews of its own, so the page would show other machines' owners: reviews_later=True in scripts/pdp-plans.py");
+      if (name && name !== (own ? "Reviews" : "Videos")) say(`the menu says "${name}" for the videos: ${own ? '"Reviews"' : '"Videos", as long as there are no reviews'}`); }
     if ((!parts.includes("Reviews") && !(family === "galvo" && ownersWait(sections).length === 3)) || !parts.includes("Specs") || !parts.includes("FAQS") || parts.some((x) => where(x) < 0)) say(`the page menu (${parts.join(", ")}) names a part that is not on the page, or leaves out reviews, specs or support`);
     if (hy2) for (const id of ["y0YUu-4rx7A", "HhpgAgg2ZCs", "HdP62cQVzs0", "Fqtlsk_NsKM", "mUyYcwdeC1g", "vf5KO_kGgmU", "sJx0-QZcXWo"]) if (!ids.includes(id)) say(`video ${id} is one the user wants on every Hydra Gen2 page (12-21)`);
     if (hy2) for (const id of ["dYYZXY_FHXc", "QnASI4XyATU", "xgY6aEGvvQQ", "godnvdc7raE"]) if (ids.includes(id)) say(`video ${id} was taken out on 12-20 (scripts/pdp-templates.py says why)`);

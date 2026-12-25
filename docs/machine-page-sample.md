@@ -47,7 +47,7 @@ XRF、XRF Gen2、VertiGo、一代 Hydra 9 和 16、Cobra 8 / 10 / 14。XT 按用
 
 每台机器的方案在 `scripts/pdp-plans.py`：五个核心卖点、分类卡片、视频、规格、四条要点。改文案和图片改这里，再跑生成脚本，不要直接改 `theme-patches/*.json`。
 
-- 没有本机评价的（Cobra、VertiGo、XRF Gen2）不引用任何人的话，用视频代替。XRF Gen2 页下方的评价区只放 XRF 车主的评价，每条标明买的是哪台（12-22）。
+- 没有本机评价的（Cobra、VertiGo）不放评价区，也不放其他机型的评价（12-24，`reviews_later`），导航里那一项叫"Videos"，指向本机的视频。有了本机评价后删掉那一行，并在 `src/data/site.js` 的 `reviewSeries` 和 `reviewSets` 里加上这个系列。XRF Gen2 页下方的评价区只放 XRF 车主的评价，每条标明买的是哪台（12-22）。
 - Cobra Galvo 还没有自己的用户视频和评价：视频模块、评价区、导航里的"Reviews"一起隐藏（12-24，`owners_later`），官方影片在核心卖点下面照常播放。
 - 视频不够 6 个就有几个放几个（Cobra 一共 3 个），每个标明拍的是哪台。
 - Cobra 8 和 14 不能用带"COBRA 10"字样的画面。

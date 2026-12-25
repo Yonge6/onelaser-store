@@ -288,7 +288,7 @@
         "tab_Reviews": {
           "type": "tab",
           "settings": {
-            "title": "Reviews",
+            "title": "Videos",
             "target_id": "Reviews"
           }
         },
@@ -497,7 +497,8 @@
         "film_sound": true,
         "film_title": "From beam to tumbler.",
         "film_text": "Inside VertiGo, from the laser tube to a finished tumbler.",
-        "film_parts": "RF metal tube | Cooled by air. No water, no chiller. | 5.8-11.6\nBeam path | Off the mirrors, up the column, to your tumbler. | 11.6-19\nLaser head | Autofocus built in. The lens slides out to clean. | 19-24.2\nEngraving | The tumbler turns upright. Up to 1,000 DPI. | 24.2-33.9"
+        "film_parts": "RF metal tube | Cooled by air. No water, no chiller. | 5.8-11.6\nBeam path | Off the mirrors, up the column, to your tumbler. | 11.6-19\nLaser head | Autofocus built in. The lens slides out to clean. | 19-24.2\nEngraving | The tumbler turns upright. Up to 1,000 DPI. | 24.2-33.9",
+        "hide_owners": true
       }
     },
     "os26_more": {

@@ -748,6 +748,7 @@ def follow(data, plan, sample):
     later = plan.get("owners_later")  # the video block of a machine nobody has filmed or reviewed yet: it, the reviews and their tab wait together
     if later:
         sections[later]["disabled"] = True
+    if later or plan.get("reviews_later"):  # or a machine that has videos of its own, and no reviews yet: only the reviews wait
         sections["os26_highlights"]["settings"]["hide_owners"] = True
     # the order of the page, then what stays out of sight; 25 sections at most, a switched-off one makes room
     hidden = [k for k in order if k in sections and k not in plan["flow"]]
@@ -826,7 +827,7 @@ def follow(data, plan, sample):
     if len(spec["block_order"]) > 50:
         raise SystemExit("%s: the list of numbers has %d rows and Shopify takes 50" % (plan["name"], len(spec["block_order"])))
     nav = sections[next(k for k in plan["flow"] if k.startswith("sticky_tab_nav"))]
-    nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": n, "target_id": t}} for n, t in plan["nav"] if not (plan.get("owners_later") and t == "Reviews")}
+    nav["blocks"] = {"tab_%s" % PLAIN(t): {"type": "tab", "settings": {"title": "Videos" if t == "Reviews" and plan.get("reviews_later") else n, "target_id": t}} for n, t in plan["nav"] if not (plan.get("owners_later") and t == "Reviews")}
     nav["block_order"] = list(nav["blocks"])
     return data
 
@@ -836,13 +837,15 @@ def parts(data, plan):
     return {**{k: data["sections"].get(k) for k in rebuilt(plan)}, "main": ours_in_main(data, plan)}
 
 
-def owners_shown(data, reel):
-    """The three parts of a page that show a machine's owners, and which of them are on."""
+def owners_shown(data, reel=None):
+    """The parts of a page that show a machine's owners, and which of them are on. "Reviews" in the menu is on by its name: a page
+    without reviews of its own calls that tab "Videos" (reviews_later) or has none (owners_later)."""
     sections = data["sections"]
     menus = [s for s in sections.values() if s["type"] == "sticky-tab-nav" and not s.get("disabled")]
-    return {"the videos": not sections[reel].get("disabled"),
-            "\"What owners say\"": not sections["os26_highlights"].get("settings", {}).get("hide_owners"),
-            "the menu's \"Reviews\"": any(s["blocks"][k]["settings"].get("target_id") == "Reviews" and not s["blocks"][k].get("disabled") for s in menus for k in s["block_order"])}
+    tabs = [s["blocks"][k]["settings"] for s in menus for k in s["block_order"] if not s["blocks"][k].get("disabled")]
+    out = {"\"What owners say\"": not sections["os26_highlights"].get("settings", {}).get("hide_owners"),
+           "the menu's \"Reviews\"": any(t.get("target_id") == "Reviews" and t.get("title") == "Reviews" for t in tabs)}
+    return {"the videos": not sections[reel].get("disabled"), **out} if reel else out
 
 
 def mark(part):
@@ -904,13 +907,15 @@ elif __name__ == "__main__":
             if not older and "os26_highlights" in data["sections"]:
                 raise SystemExit("%s: the question list %s was taken out in the theme editor. Put it back, or take it out of scripts/pdp-faq.py first." % (name, FAQS.KEY))
             theirs.pop(FAQS.KEY)
-        # the videos, "What owners say" and the menu's "Reviews" of such a page were only ever published all on show or all left out
-        # (owners_later). Each of the three alone is a version of ours, so a mix would pass the marks below: it is somebody's change (gpt-review 12-24, blocked)
-        if "before_reel" in plan and plan["new_reel"][0] in data["sections"]:
-            shown = owners_shown(data, plan["new_reel"][0])
+        # "What owners say", the menu's "Reviews" and, on the Cobra Galvo, the videos were only ever published all on show or all left out
+        # (reviews_later, owners_later). Each alone is a version of ours, so a mix would pass the marks below: it is somebody's change (gpt-review 12-24, blocked)
+        reel = plan["new_reel"][0] if "before_reel" in plan else None
+        menu = any(s["type"] == "sticky-tab-nav" for s in data["sections"].values())
+        if "os26_highlights" in data["sections"] and menu and (reel is None or reel in data["sections"]):
+            shown = owners_shown(data, reel)
             if len(set(shown.values())) > 1:
-                raise SystemExit("%s: %s switched on and %s switched off in the theme editor; they go together. Take owners_later out of scripts/pdp-plans.py (or put it in) and set all three the same first." % (
-                    name, " and ".join(k for k, on in shown.items() if on), " and ".join(k for k, on in shown.items() if not on)))
+                raise SystemExit("%s: %s switched on and %s switched off in the theme editor; they go together. Set %s in scripts/pdp-plans.py as the page should be, and all of them the same in the draft first." % (
+                    name, " and ".join(k for k, on in shown.items() if on), " and ".join(k for k, on in shown.items() if not on), "owners_later" if reel else "reviews_later"))
         seen = known.get(name, {})
         states = [parts(bring_up(raw, n)[0], plan) for n in range(len(EARLIER) + 1)]
         edited = [k for k, v in theirs.items() if (k in seen if v is None else not any(mark(x[k]) in seen.get(k, []) for x in states))]
