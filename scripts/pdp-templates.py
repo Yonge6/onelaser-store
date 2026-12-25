@@ -86,15 +86,16 @@ TESTS, STORIES = "slide_introduction_imgs_6zAiXQ", "slide_introduction_imgs_mig8
 
 
 def beam_film(n):
-    """The team's own film (Drive, "OneLaser-Hydra-13-Gen2-V4-1080p60"; the user, 12-25: on every Hydra Gen2 page, "像 XRF Gen2 一样展示"). It shows
-    the Hydra 13, so the other sizes' pages say so and name their own bed. Told in five parts: the full bed is what a Hydra is bought for."""
+    """The team's own film (Drive, "OneLaser-Hydra-13-Gen2-V5-1080p60"; the user, 12-25: on every Hydra Gen2 page, "像 XRF Gen2 一样展示"). It shows
+    the Hydra 13, so the other sizes' pages say so and name their own bed. Told in five parts: the full bed is what a Hydra is bought for.
+    V5 cuts the pieces out (V4 only engraved them): no word about glass, which a CO2 laser does not cut."""
     bed = {7: "27.6 × 19.7 in", 9: "35.4 × 23.6 in", 16: "63 × 39.4 in"}
-    return dict(film="https://www.1laser.com/cdn/shop/videos/c/o/v/b597da8bbc39495ab405021bf4e99801.mp4", film_small="https://www.1laser.com/cdn/shop/videos/c/o/v/0e8baa006e10496295e4fd3ef2476b91.mp4",
+    return dict(film="https://www.1laser.com/cdn/shop/videos/c/o/v/bbccad08314444b1843ca058605c63f0.mp4", film_small="https://www.1laser.com/cdn/shop/videos/c/o/v/beeeac0f0aed4b0da6d66bac060ebcc4.mp4",
                 film_still="os26-hydra-beam.webp", film_sound=True, film_title="From beam to full bed.",
-                film_text="See how the Hydra 13 Gen2 engraves nine glass panels in one run." if n == 13 else "Shown on the Hydra 13 Gen2. The Hydra %d has a %s bed." % (n, bed[n]),
+                film_text="See how the Hydra 13 Gen2 engraves and cuts nine pieces in one run." if n == 13 else "Shown on the Hydra 13 Gen2. The Hydra %d has a %s bed." % (n, bed[n]),
                 film_parts="RF metal tube | Cooled by air. Rated for 20,000–30,000 hours. | 5.8-10.9\nBeam path | Mirrors guide it across the whole bed. | 10.9-18.5\n"
-                           "Laser head | Soft air to engrave, strong air to cut. | 18.5-24.1\nEngraving | A 0.07 mm spot keeps fine lines crisp. | 24.1-31.6\n"
-                           "Full bed | Load a batch and run it in one job. | 31.6-43.6")
+                           "Laser head | Soft air to engrave, strong air to cut. | 18.5-24.1\nEngrave and cut | Fine detail first, then the outline. | 24.1-32.7\n"
+                           "Full bed | Load a batch and run it in one job. | 32.7-47.1")
 
 
 def hydra(n):

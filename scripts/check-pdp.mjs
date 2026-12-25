@@ -51,7 +51,7 @@ const FILMS = { // family: the file on Drive, the two copies in the shop, its le
   xrf2: ["OneLaser-XRF-Gen2-V13-4K60", "244598b863e5457799cc41686fa93257", "31963263307c4f8e97fc1b02d4f86ee7", 38.1, 4],
   vertigo: ["VertiGo-V8-1080p60", "7c3c95f82708476e9de85ca1c85ce6e6", "bad20ab10b884fe5a727e327eab01df0", 38.1, 4],
   galvo: ["OneLaser-Cobra-Galvo-M60-1080p60", "8cd95f3f49244347b5156bebb45d53b0", "d363c122cf25403d907a0373c27bcaeb", 38.1, 4],
-  hydra2: ["OneLaser-Hydra-13-Gen2-V4-1080p60", "b597da8bbc39495ab405021bf4e99801", "0e8baa006e10496295e4fd3ef2476b91", 48.5, 5],
+  hydra2: ["OneLaser-Hydra-13-Gen2-V5-1080p60", "bbccad08314444b1843ca058605c63f0", "beeeac0f0aed4b0da6d66bac060ebcc4", 52.1, 5],
 };
 const FAMILY = (name) => (/hydra-\d+-gen2/.test(name) ? "hydra2" : /hydra-(9|16)-new/.test(name) ? "hydra1" : /xrf-model/.test(name) ? "xrf" : /demo-host/.test(name) ? "xrf2" : /xt-model/.test(name) ? "xt" : /vertigo/.test(name) ? "vertigo" : /cobra-galvo/.test(name) ? "galvo" : /cobra/.test(name) ? "cobra" : "");
 // what must not be said about a machine, and why
@@ -317,9 +317,10 @@ for (const name of names) {
     if (family === "hydra2") {
       const n = /hydra-(\d+)-gen2/.exec(name)[1], bed = { 7: "27.6 × 19.7 in", 9: "35.4 × 23.6 in", 16: "63 × 39.4 in" }[n], text = hl.settings.film_text || "";
 // word for word: "63 × 39.4 in" is also found inside "163 × 39.4 in" (gpt-review 12-25, blocked)
-      const line = bed ? `Shown on the Hydra 13 Gen2. The Hydra ${n} has a ${bed} bed.` : "See how the Hydra 13 Gen2 engraves nine glass panels in one run.";
+      const line = bed ? `Shown on the Hydra 13 Gen2. The Hydra ${n} has a ${bed} bed.` : "See how the Hydra 13 Gen2 engraves and cuts nine pieces in one run.";
       if (text !== line) say(`the film shows the Hydra 13 Gen2, and its line has to say so and give this machine's own bed: "${line}", not "${text}" (scripts/pdp-templates.py, beam_film)`);
       if (/\b(no|without|needs? no|never)( a| any)?( water)?[ -]*(chiller|cooling|water)\b|nothing to cool/i.test(`${hl.settings.film_title}\n${text}\n${hl.settings.film_parts}`)) say("the film's words are read for the Hybrid too, whose glass tube needs a chiller: no \"no chiller\" there");
+      if (/glass/i.test(`${hl.settings.film_title}\n${text}\n${hl.settings.film_parts}`)) say("the film cuts the pieces out, and a CO2 laser does not cut glass: do not call them glass (V5, 12-25)");
     }
     if (!spans.every(([a, b], i) => a < b && b <= length && (!i || a >= spans[i - 1][1]))) say(`the parts of the film do not follow each other within its ${Math.floor(length)} seconds`);
   }
