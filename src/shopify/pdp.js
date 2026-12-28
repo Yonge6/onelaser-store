@@ -236,7 +236,8 @@
     const box = document.createElement("div");
     box.className = "os26-group";
     box.append(...[...src.children].map((el) => el.cloneNode(true)));
-    for (const film of box.querySelectorAll(".os26-group-film")) runFilm(film);
+    // the player itself is the film's box, not the feature around it: open() takes it to the top, and its keys must still count as inside it
+    for (const film of box.querySelectorAll(".os26-group-film > .os26-hl-film-pic")) runFilm(film);
     // Several pictures: each opens in the page's full-screen viewer, by click or by key. One picture only: it is large
     // enough as it is, no magnifier, two thirds as high with its words beside it (the user, 12-21; pdp.css).
     const pics = box.querySelectorAll(".os26-group-pic");
