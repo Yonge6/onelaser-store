@@ -350,8 +350,12 @@ for (const name of names) {
         const [pic, title, words] = it;
         // the user (12-21): "所有没有图的功能卖点，都加图标吧"
         const icon = /^icon:([a-z-]+)$/.exec(pic)?.[1];
+        if (pic === "film") {
+          for (const f of [c.film, c.film_small]) if (!/^https:\/\/www\.1laser\.com\/cdn\/shop\/videos\/.+\.mp4$/.test(f || "")) say(`card "${c.title}": its popup plays a film, and "film" or "film_small" is not the shop's own file: ${f || "empty"}`);
+          if (!/^os26-/.test(c.film_still || "") || !themePic(c.film_still)) say(`card "${c.title}": its popup's film has no still picture in the theme (film_still)`);
+        }
         if (!pic || (pic.startsWith("icon:") && !read("shopify-theme/snippets/os26-feature-icon.liquid").includes(`when '${icon}'`))) say(`card "${c.title}": "${title}" has no picture, so it needs an icon: "icon:name", drawn in snippets/os26-feature-icon.liquid`);
-        if (pic && !icon) once(pic, c.title);
+        if (pic && !icon) once(pic === "film" ? c.film : pic, c.title);
         once(title, c.title);
         if (title.length > 40) say(`card "${c.title}": the feature title "${title}" is too long (40)`);
         if (/dual-air-assist|rf-lifespan|workspace-sizes|SmartWorkflow(See|Control|Print)|xrf-full-bed|RFLongerLifespan|RFFasterResponse|RunCleaner|vertical-comparison|speed-comparison|footprint-checkout|DSP_5f57|654d3e67/.test(pic) && it[3] !== "wide") say(`card "${c.title}": "${title}": its picture has words to read in it; end the line with "| wide" so it fills the popup`);
@@ -360,6 +364,11 @@ for (const name of names) {
         if (/-three-parts/.test(pic) && !pic.includes(`-${size}-`)) say(`card "${c.title}" shows another size's machine (${pic})`);
       }
       if (c.image_asset && !themePic(c.image_asset)) say(`card "${c.title}": the theme has no picture ${c.image_asset}`);
+    }
+    // the team's film on the two air pressures (the user, 12-27): a clip of it on the tile, the whole film with its sound in the popup
+    if (hy2) {
+      const air = blocks.find((c) => c.claim === "Auto air assist"), at = (id) => `https://www.1laser.com/cdn/shop/videos/c/o/v/${id}.mp4`;
+      if (!air || air.video !== at("49b23f4fffcf4395bf8fcdfe11671319") || air.film !== at("e6ccaa71ef8a49f7a687b2e1f785b3d9") || air.film_small !== at("ce6c09882b204bdeb715a2d77367c8a1") || air.film_sound !== true || itemsOf(air)[0]?.[0] !== "film") say('the tile "Auto air assist" lost its clip, or its popup the film with sound (Drive, OneLaser-Smart-Dual-Air-Assist-1080p-EN; scripts/pdp-templates.py)');
     }
     const pics = cards.map((c) => c.image_asset || c.image);
     if (new Set(pics).size !== pics.length) say("two feature cards show the same picture");

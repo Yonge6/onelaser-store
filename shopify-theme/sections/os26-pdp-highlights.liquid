@@ -18,6 +18,7 @@
   A card may tell one group of features in its popup without any section of the page (setting "items"): one feature a line,
   "picture | title | text". The picture is a file of the shop, or of the theme when its name starts with "os26-"; a
   feature told in words has a line icon in its place, "icon:name" (snippets/os26-feature-icon.liquid). "| wide" at the end: the picture has words in it to read, so it fills the popup's width. No feature is told by two cards (scripts/check-pdp.mjs).
+  A line whose picture is "film" plays the card's own film there (settings "film", "film_small", "film_still", "film_sound").
   Cards may be sorted into a few kinds (setting "group"): the section then has a tab "All" (every card, the
   first one shown) and one tab per question, in the order the cards come (src/shopify/pdp.js; without the script every
   card shows).
@@ -140,6 +141,15 @@
                   {%- assign file = bits[0] | strip -%}
                   {%- assign size = bits[3] | default: '' | strip -%}
                   {%- assign icon = file | slice: 0, 5 -%}
+                  {%- if file == 'film' -%}
+                    {%- if block.settings.film != blank and block.settings.film_still != blank -%}
+                    <section class="os26-group-item os26-group-item--wide os26-group-film">
+                      {% render 'os26-film', film: block.settings.film, small: block.settings.film_small, still: block.settings.film_still, alt: bits[1], sound: block.settings.film_sound %}
+                      <div><h3>{{ bits[1] | strip | escape }}</h3><p>{{ bits[2] | strip | escape }}</p></div>
+                    </section>
+                    {%- endif -%}
+                    {%- continue -%}
+                  {%- endif -%}
                   {%- if icon == 'icon:' %}{% assign icon = file | remove_first: 'icon:' %}{% assign file = '' %}{% else %}{% assign icon = '' %}{% endif -%}
                   <section class="os26-group-item{% if file == blank %} os26-group-item--words{% elsif size == 'wide' %} os26-group-item--wide{% endif %}">
                     {%- if icon != blank %}<span class="os26-group-ico">{% render 'os26-feature-icon', name: icon %}</span>{% endif -%}
@@ -179,22 +189,7 @@
           {%- endfor -%}
         </ul>
       </div>
-      <div class="os26-hl-film-pic">
-        <img src="{{ section.settings.film_still | asset_url }}" alt="{{ section.settings.film_text | escape }}" loading="lazy" width="1600" height="900">
-        <video data-os26-film="{{ section.settings.film | escape }}"{% if section.settings.film_small != blank %} data-os26-small="{{ section.settings.film_small | escape }}"{% endif %} muted loop playsinline preload="none" aria-hidden="true"></video>
-        <div class="os26-hl-keys">
-        <button type="button" class="os26-hl-key os26-hl-full" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
-          <span>Full screen</span>
-        </button>
-        {%- if section.settings.film_sound %}
-        <button type="button" class="os26-hl-key os26-hl-sound" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="os26-hl-sound-on" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6"/><path class="os26-hl-sound-off" d="m16 9.5 5 5m0-5-5 5"/></svg>
-          <span class="os26-hl-sound-off">Turn on sound</span><span class="os26-hl-sound-on">Turn off sound</span>
-        </button>
-        {%- endif %}
-        </div>
-      </div>
+      {% render 'os26-film', film: section.settings.film, small: section.settings.film_small, still: section.settings.film_still, alt: section.settings.film_text, sound: section.settings.film_sound %}
     </div>
     {%- endif -%}
   </div>
@@ -243,7 +238,11 @@
         { "type": "text", "id": "part", "label": "Part to open at", "info": "First words of a heading or tab inside those sections. Empty: from the top. The popup then shows only that part, with a button for the rest." },
         { "type": "text", "id": "lead", "label": "Popup: answer first", "info": "One sentence at the top of the popup that answers the card's point." },
         { "type": "text", "id": "facts", "label": "Popup: key facts", "info": "Up to three short facts, separated by |, shown as chips under that sentence." },
-        { "type": "textarea", "id": "items", "label": "Popup: the features it tells", "info": "One a line: picture | title | text. Add | wide at the end for a picture with words in it: it fills the popup. The picture is a file name from Files, or icon:name for words with an icon (snippets/os26-feature-icon.liquid)." }
+        { "type": "textarea", "id": "items", "label": "Popup: the features it tells", "info": "One a line: picture | title | text. Add | wide at the end for a picture with words in it: it fills the popup. The picture is a file name from Files, or icon:name for words with an icon (snippets/os26-feature-icon.liquid), or film for the film below." },
+        { "type": "url", "id": "film", "label": "Popup: film", "info": "A link to an .mp4 file of the shop. It plays where a line above says film." },
+        { "type": "url", "id": "film_small", "label": "Popup: the same film, smaller, for phones" },
+        { "type": "text", "id": "film_still", "label": "Popup: the film's still picture from the theme files" },
+        { "type": "checkbox", "id": "film_sound", "label": "Popup: the film has sound", "default": false }
       ]
     }
   ],

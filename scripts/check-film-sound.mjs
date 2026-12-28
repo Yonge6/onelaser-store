@@ -9,7 +9,7 @@ const node = (more = {}) => {
   const on = {}, classes = new Set();
   return { on, classes, dataset: {}, style: { setProperty() {} }, setAttribute() {}, removeAttribute() {}, hidden: true,
     classList: { add: (c) => classes.add(c), toggle: (c, yes) => (yes ? classes.add(c) : classes.delete(c)) },
-    addEventListener: (k, f) => (on[k] ||= []).push(f), fire: (k, e = {}) => (on[k] || []).forEach((f) => f(e)), ...more };
+    addEventListener: (k, f) => (on[k] ||= []).push(f), removeEventListener: (k, f) => { on[k] = (on[k] || []).filter((x) => x !== f); }, fire: (k, e = {}) => (on[k] || []).forEach((f) => f(e)), ...more };
 };
 function page({ refuse = false, button = true, full = "" } = {}) {
   const b = node(), w = node(), part = node({ dataset: { os26Span: "5-9" } }), seen = [];
@@ -40,6 +40,7 @@ else {
   p = await loud(); p.view(false); is("out of view", p, false, false); p.view(true); await wait(); is("back in view", p, false);
   p = await loud(); p.press(node()); is("something else pressed", p, false);
   p = await loud(); p.doc.hidden = true; p.doc.fire("visibilitychange"); is("another tab", p, false);
+  p = await loud(); p.v.isConnected = false; p.press(node()); if (!p.v.muted || p.doc.on.click.length || p.doc.on.visibilitychange.length) fails.push("a popup's film that is gone with its popup is still heard, or still listens to the page");
   p = await loud({ refuse: true }); await wait(); is("a browser that refuses sound", p, false);
   p = page({ refuse: true }); p.press(p.b); await wait(); await wait(); is("refused at the very first press", p, false);
   p = await loud(); p.v.fire("error"); is("a film that did not load", p, false);
@@ -67,13 +68,13 @@ else {
   p = page({ full: "no" }); p.press(p.w); await wait(); if (p.v.controls || p.v.paused) fails.push("a browser that refuses the whole screen: the film runs on in its place");
   p = page({ button: false }); p.view(true); await wait(); if (p.v.paused || !p.v.muted) fails.push("a film without a sound button does not run silently");
 }
-const liquid = read("shopify-theme/sections/os26-pdp-highlights.liquid"), button = /\{%- if section\.settings\.film_sound %\}([^]*?)\{%- endif %\}/.exec(liquid)?.[1] || "";
+const liquid = read("shopify-theme/snippets/os26-film.liquid"), button = /\{%- if sound %\}([^]*?)\{%- endif %\}/.exec(liquid)?.[1] || "";
 const keys = /<div class="os26-hl-keys">([^]*?)<\/div>/.exec(liquid)?.[1] || "";
-if (!(keys.indexOf("os26-hl-full") > 0 && keys.indexOf("os26-hl-full") < keys.indexOf("os26-hl-sound"))) fails.push("os26-pdp-highlights.liquid: the full-screen button stands left of the sound button");
+if (!(keys.indexOf("os26-hl-full") > 0 && keys.indexOf("os26-hl-full") < keys.indexOf("os26-hl-sound"))) fails.push("os26-film.liquid: the full-screen button stands left of the sound button");
 const words = [...button.matchAll(/<span[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]);
-if (words.length !== 2) fails.push("os26-pdp-highlights.liquid: the sound button needs its two texts, on and off");
-if (!/<video data-os26-film=[^>]* muted /.test(liquid)) fails.push("os26-pdp-highlights.liquid: the film has to start without sound (muted), or browsers do not start it at all");
-for (const page of ["xrf-gen2", "vertigo", "cobra-galvo"]) for (const code of ["zh", "ja", "es", "fr", "de"]) { const has = JSON.parse(read(`src/locales/pages/${page}/${code}.json`)); for (const w of ["Full screen", ...words]) if (!has[w]) fails.push(`src/locales/pages/${page}/${code}.json: "${w}" is missing`); }
+if (words.length !== 2) fails.push("os26-film.liquid: the sound button needs its two texts, on and off");
+if (!/<video data-os26-film=[^>]* muted /.test(liquid)) fails.push("os26-film.liquid: the film has to start without sound (muted), or browsers do not start it at all");
+for (const page of ["xrf-gen2", "vertigo", "cobra-galvo", "hydra-gen2"]) for (const code of ["zh", "ja", "es", "fr", "de"]) { const has = JSON.parse(read(`src/locales/pages/${page}/${code}.json`)); for (const w of ["Full screen", ...words]) if (!has[w]) fails.push(`src/locales/pages/${page}/${code}.json: "${w}" is missing`); }
 if (/\.os26-hl-film button/.test(read("src/shopify/pdp.css"))) fails.push("src/shopify/pdp.css: the parts' buttons are .os26-hl-film li button; without the li the sound button takes their look");
 if (fails.length) { console.error(fails.map((f) => "  " + f).join("\n")); process.exit(1); }
 console.log("the film's keys: the whole screen and back, and sound: silent at first, on by a press, never follows the reader");

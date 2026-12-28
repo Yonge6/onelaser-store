@@ -128,8 +128,12 @@ def hydra(n):
              lead="Gentle air keeps engraving clean; strong air speeds up cuts and keeps them safe. Hydra adjusts airflow for you.",
              facts="Switches automatically|Low air for engraving|High air for cutting",
              proof="“The airflow control … no more annoying burn marks.”", proof_by="Emily R., Hydra 16 (Gen1) owner",
-             image_asset="os26-hydra-tile-air.webp", sections="", items=[
-                 (HY + "hydra-gen2-dual-air-assist-v2.webp", "Built in, not an add-on", "Low air keeps corners and fine engraving clean. High air clears the cut, for faster and safer cutting. The switch follows the job your software sends, so there is nothing to tune by hand.")]),
+             # the team's film (Drive, "OneLaser-Smart-Dual-Air-Assist-1080p-EN"; the user, 12-27: "看怎么放最合适"): whole and with sound in the
+             # popup; the tile plays three moments of it without its English words (soft air, the switch, the jet through the wood)
+             image_asset="os26-hydra-tile-dual-air.webp", video="https://www.1laser.com/cdn/shop/videos/c/o/v/49b23f4fffcf4395bf8fcdfe11671319.mp4",
+             film="https://www.1laser.com/cdn/shop/videos/c/o/v/e6ccaa71ef8a49f7a687b2e1f785b3d9.mp4", film_small="https://www.1laser.com/cdn/shop/videos/c/o/v/ce6c09882b204bdeb715a2d77367c8a1.mp4",
+             film_still="os26-hydra-dual-air.webp", film_sound=True, sections="", items=[
+                 ("film", "Built in, not an add-on", "Low air keeps corners and fine engraving clean. High air clears the cut, for faster and safer cutting. The switch follows the job your software sends, so there is nothing to tune by hand.")]),
         dict(size="top", claim="20,000–30,000 hrs", title="Years of work from the RF tube.", text="Rated for 20,000–30,000 hours, with no chiller for the RF tube. Less downtime for you.",
              lead="A sealed RF tube outlasts a glass tube by years and needs no water cooling.",
              facts="Rated 20,000–30,000 hours|No chiller for the RF tube|Sealed, low maintenance",

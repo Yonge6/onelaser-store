@@ -233,6 +233,7 @@
     const box = document.createElement("div");
     box.className = "os26-group";
     box.append(...[...src.children].map((el) => el.cloneNode(true)));
+    for (const film of box.querySelectorAll(".os26-group-film")) runFilm(film);
     // Several pictures: each opens in the page's full-screen viewer, by click or by key. One picture only: it is large
     // enough as it is, no magnifier, two thirds as high with its words beside it (the user, 12-21; pdp.css).
     const pics = box.querySelectorAll(".os26-group-pic");
@@ -297,8 +298,12 @@
     v.addEventListener("play", show);
     v.addEventListener("pause", show);
     button?.addEventListener("click", () => { if (heard()) return hush(); if (!v.volume) v.volume = volume; v.muted = false; play(); });
-    doc.addEventListener("click", (e) => { if (!inside(e.target)) hush(); }, true);
-    doc.addEventListener("visibilitychange", () => { if (doc.hidden) hush(); });
+    // a popup's film is a copy that goes when the popup closes: its ears on the page go with it
+    const gone = () => { if (v.isConnected !== false) return false; hush(); doc.removeEventListener("click", away, true); doc.removeEventListener("visibilitychange", left); return true; };
+    const away = (e) => { if (!gone() && !inside(e.target)) hush(); };
+    const left = () => { if (!gone() && doc.hidden) hush(); };
+    doc.addEventListener("click", away, true);
+    doc.addEventListener("visibilitychange", left);
     v.addEventListener("error", hush); // a film that did not load is not heard
     if (button) button.hidden = false;
     return hush;
@@ -330,10 +335,10 @@
     button.hidden = false;
     return whole;
   }
-  for (const box of document.querySelectorAll(".os26-hl-film")) {
+  function runFilm(box) {
     const v = box.querySelector("video[data-os26-film]");
     const rows = [...box.querySelectorAll("[data-os26-span]")].map((el) => { const [from, to] = el.dataset.os26Span.split("-").map(Number); return { el, from, to }; });
-    if (!v) continue;
+    if (!v) return;
     const load = () => { if (!v.src) v.src = (matchMedia("(max-width: 767px)").matches && v.dataset.os26Small) || v.dataset.os26Film; };
     // a browser that refuses to start it with sound gets it without
     const play = () => { load(); v.play().then(() => v.classList.add("os26-on"), (e) => { if (e.name === "NotAllowedError" && !v.muted) { v.muted = true; play(); } }); };
@@ -357,7 +362,7 @@
       if (v.readyState) go(); else v.addEventListener("loadedmetadata", go, { once: true });
       play();
     });
-    if (!("IntersectionObserver" in window)) continue;
+    if (!("IntersectionObserver" in window)) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!calm) new IntersectionObserver(([e], self) => { if (e.isIntersecting) { v.preload = "auto"; load(); self.disconnect(); } }, { rootMargin: "400px 0px" }).observe(v);
     watch = new IntersectionObserver((seen) => {
@@ -367,6 +372,7 @@
     }, { threshold: [0, 0.4] });
     watch.observe(v);
   }
+  for (const box of document.querySelectorAll(".os26-hl-film")) runFilm(box);
   document.addEventListener("click", (e) => {
     const card = e.target.closest("[data-os26-sections]");
     if (card && openCard(card)) return e.preventDefault();
