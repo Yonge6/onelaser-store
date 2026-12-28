@@ -260,8 +260,11 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-group-pic { position: relative; display: block; overflow: hidden; border-radius: 20px; background: var(--pdp-bg); cursor: zoom-in; }
 .os26-group-pic img { display: block; width: 100%; height: auto; }
 /* a film in a popup: the same as under the core tiles (.os26-hl-film-pic below), with an edge of its own */
-.os26-group-film > .os26-hl-film-pic { display: block; margin: 0; overflow: hidden; border-radius: 20px; background: #0c0d10; -webkit-mask-image: none; mask-image: none; }
-.os26-group-film .os26-hl-keys { bottom: 12px; }
+:is(.os26-group-film, .os26-answer) > .os26-hl-film-pic { display: block; max-width: calc((92vh - 120px) * 16 / 9); margin: 0 auto; overflow: hidden; border-radius: 20px; background: #0c0d10; -webkit-mask-image: none; mask-image: none; }
+:is(.os26-group-film, .os26-answer) .os26-hl-keys { bottom: 12px; }
+.os26-answer:has(> .os26-hl-film-pic) { padding-top: 24px; }
+.os26-answer > .os26-hl-film-pic + * { margin-top: 28px; }
+.os26-group-film > div:first-child { margin-top: 0; }
 .os26-group-pic:hover .os26-media-zoom { opacity: 1; transform: scale(1.06); }
 .os26-group-pic:focus-visible { outline: 2px solid var(--pdp-link); outline-offset: 3px; }
 .os26-group-item--words { grid-column: span 3; padding: 24px; border-radius: 20px; background: var(--pdp-bg); }
@@ -914,7 +917,9 @@ body:has(.os26-bar.on) #os26-header .to-top { bottom: calc(156px + env(safe-area
   .os26-group-item > div { display: block; margin-top: 14px; }
   .os26-group-item h3, .os26-group-item--words h3 { font-size: 20px; line-height: 28px; }
   .os26-group-item p, .os26-group-item--words p { margin-top: 4px; font-size: 16px; line-height: 24px; }
-  .os26-group-pic, .os26-group-film .os26-hl-film-pic { border-radius: 14px; }
+  .os26-group-pic, :is(.os26-group-film, .os26-answer) > .os26-hl-film-pic { border-radius: 14px; }
+  .os26-answer:has(> .os26-hl-film-pic) { padding-top: 16px; }
+  .os26-answer > .os26-hl-film-pic + * { margin-top: 20px; }
   .os26-group-item--words { padding: 18px 16px; border-radius: 14px; } .os26-group-item--words > div { margin: 0; }
   dialog.os26-sheet:has(.os26-group) { height: 92dvh; }
   .os26-answer { padding: 20px 16px 0; }

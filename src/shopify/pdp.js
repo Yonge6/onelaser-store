@@ -160,6 +160,9 @@
       body.append(el);
       return [[mark, el]];
     });
+    // a popup with a film opens on the film, whole: under the answer it began below the edge of the screen (12-27)
+    const film = body.querySelector(".os26-group-film > .os26-hl-film-pic");
+    if (film && head) head.prepend(film);
     sheet.showModal();
     eager(body); // everything in an open popup loads at once, not only as it is scrolled to
     document.documentElement.classList.add("os26-sheet-open");
