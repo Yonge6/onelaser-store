@@ -260,7 +260,7 @@ body:has(.os26-pdp) .sticky-tab-nav__item.is-active .sticky-tab-nav__title { col
 .os26-group-pic { position: relative; display: block; overflow: hidden; border-radius: 20px; background: var(--pdp-bg); cursor: zoom-in; }
 .os26-group-pic img { display: block; width: 100%; height: auto; }
 /* a film in a popup: the same as under the core tiles (.os26-hl-film-pic below), with an edge of its own */
-.os26-group-film .os26-hl-film-pic { overflow: hidden; border-radius: 20px; background: #0c0d10; -webkit-mask-image: none; mask-image: none; }
+.os26-group-film > .os26-hl-film-pic { display: block; margin: 0; overflow: hidden; border-radius: 20px; background: #0c0d10; -webkit-mask-image: none; mask-image: none; }
 .os26-group-film .os26-hl-keys { bottom: 12px; }
 .os26-group-pic:hover .os26-media-zoom { opacity: 1; transform: scale(1.06); }
 .os26-group-pic:focus-visible { outline: 2px solid var(--pdp-link); outline-offset: 3px; }
