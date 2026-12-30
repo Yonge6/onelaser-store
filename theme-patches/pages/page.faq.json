@@ -475,7 +475,7 @@
           "settings": {
             "heading": "How is my personal data used and protected?",
             "icon": "none",
-            "row_content": "<p>We use your data to process your orders, provide customer service, and enhance your experience. All data is encrypted and securely stored in compliance with <a href=\"https://www.1laser.com/pages/data-sharing-opt-out\" target=\"_blank\" title=\"data protection regulations\">data protection regulations</a>.</p>",
+            "row_content": "<p>We use your data to process your orders, provide customer service, and enhance your experience. All data is encrypted and securely stored in compliance with <a href=\"https://www.1laser.com/policies/privacy-policy\" target=\"_blank\" title=\"data protection regulations\">data protection regulations</a>.</p>",
             "page": ""
           }
         },

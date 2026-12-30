@@ -5,6 +5,8 @@
 import json, os, re, sys
 src, out = sys.argv[1:3]
 PIC = "shopify://shop_images/"
+# XRF's slogan (12-29), as SERIES_COPY.xrf.slogan in src/data/site.js; \u2060 keeps "All-In-One" on one line
+XRF = "The First and Best All-\u2060In-\u2060One RF Desktop Laser"
 EDITS = {
     # Support Hub: the ticket button led to the feedback form and the phone button to nowhere
     "page.troubleshooting.json": [
@@ -26,6 +28,7 @@ EDITS = {
     "page.user-manual.json": [("btn_url", ("https://zohodesk.1laser.com/portal/en/newticket", "https://www.1laser.com/pages/after-sales-service"), "https://www.1laser.com/pages/submit-a-ticket")],
     # three cartoon drawings → photographs
     "page.trade-up.json": [
+        ("richtext_content~", "The New King of Desktop Lasers", XRF),
         ("image", PIC + "02_2233f6a2-a996-49d1-a208-ea82ecc927b7.png", PIC + "OneLaser-trade-up-old-laser.jpg"),
         ("image", PIC + "FFA987.png", PIC + "OneLaser-trade-up-offer-by-email.jpg"),
         ("image", PIC + "04_7b11b24f-f97b-429d-bb4d-d0aea1eff113.png", PIC + "OneLaser-trade-up-new-hydra-9-gen2.jpg"),
@@ -34,6 +37,7 @@ EDITS = {
     "page.sample-lab.json": [("description~", "Phone: 626-800-4130", "Phone: (626) 800-4130")],
     # the machines card of Hydra 7 Gen1, which is no longer sold: no name, "$19.99" and an error for the customer (12-22)
     "page.wood-ideas.json": [
+        ("off_text", "The New King of Desktop Lasers", XRF),
         ("main_product@product_item_MJU6FW", "onelaser-hydra-7-cabinet-dual-laser-system-with-80-glass-tube-and-38w-rf-metal-tube", "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"),
         ("off_text@product_item_MJU6FW", "Dual-laser power for high demand", "High-volume engraving, fine detail"),
         ("financing_text_1@product_item_MJU6FW", "<p>Starting at\u00a0$388/mo or 0% APR with\u00a0Affirm.</p>", "<p>Pay over time with Affirm.</p>"),
@@ -50,6 +54,7 @@ EDITS = {
     ],
     # a 570 px picture over the full width: the same photograph, larger
     "page.why-choose-onelaser.json": [
+        ("main_title", "The New King of Desktop Laser", XRF),
         # XRF's new slogan (12-29), also in the picture of the banner
         ("image_pc@basic_banner_UNf9y8", PIC + "1_feb54a6a-5a39-4842-a2a9-34443895dd1b.jpg", PIC + "onelaser-why-hero-first-best.jpg"),
         ("image_mb@basic_banner_UNf9y8", PIC + "2_bfa1afe7-dd84-487a-b1da-13983c282887.png", PIC + "onelaser-why-hero-first-best-phone.jpg"),
@@ -59,7 +64,7 @@ EDITS = {
     ],
     # pages that moved
     "page.faq.json": [
-        ("row_content~", ("/policies/privacy-policy\" target=\"_blank\" title=\"data protection", "/pages/data-sale-opt-out\" target=\"_blank\" title=\"data protection"), "/pages/data-sharing-opt-out\" target=\"_blank\" title=\"data protection"),
+        ("row_content~", ("/pages/data-sale-opt-out\" target=\"_blank\" title=\"data protection", "/pages/data-sharing-opt-out\" target=\"_blank\" title=\"data protection"), "/policies/privacy-policy\" target=\"_blank\" title=\"data protection"),
         ("row_content~", "https://www.1laser.com/pages/refund-policy", "https://www.1laser.com/policies/refund-policy"),
         # "every items": the refund policy leaves out software, leased or financed machines and other brands' products
         ("row_content~", "We offer a 30-day return window for every items. The products must be in their original condition and packaging. There will be restocking and less shipping fee for all product return unless it is confirmed with manufacture defects. All sales are final, items are not eligible for returns after 30 days. For more information, please visit our",

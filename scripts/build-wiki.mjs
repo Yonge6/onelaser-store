@@ -82,7 +82,7 @@ function link(href, selfSlug) {
     if (s) return hash ? { to: s, anchor: hash } : { to: s };
   }
   if (/^https?:\/\/zohodesk\.1laser\.com\/portal\/[a-z]+\/newticket/i.test(abs)) return { url: "https://www.1laser.com/pages/submit-a-ticket" }; // the ticket form moved (12-26)
-  if (/1laser\.com\/pages\/firmware-updates/i.test(abs)) { placeholders++; return null; } // the store took that page down: the text without a link
+  if (/^https?:\/\/(www\.)?1laser\.com\/pages\/firmware-updates\/?([?#].*)?$/i.test(abs)) { placeholders++; return null; } // the store took that page down: the text without a link
   if (/^(https?:|mailto:|tel:)/i.test(abs)) return { url: abs };
   return null;
 }
