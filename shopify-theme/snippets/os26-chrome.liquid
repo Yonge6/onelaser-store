@@ -17,7 +17,7 @@
 {%- comment -%} text pages the layout does not hand to snippets/ol-shipping-policy.liquid itself {%- endcomment -%}
 {%- assign os26_doc_pages = 'sms-terms,onelaser-giveaway-general-terms-conditions,data-sharing-opt-out' | split: ',' -%}
 {%- comment -%} the team's own pages that get the new look from src/shopify/pages.css (the same list is in src/shopify/pagetext.js) {%- endcomment -%}
-{%- assign os26_team_pages = 'troubleshooting,after-sales-service,demoroom,community-videos,find-demo-host,user-manual,machine-comparison,trade-up,customer-feedback,support-and-feedback,engineer-1-on-1-feedback,education,makerboost,sample-testing,wood-laser-engraving-cutting-ideas,questions,product-pricing-delivery-changes' | split: ',' -%}
+{%- assign os26_team_pages = 'troubleshooting,demoroom,community-videos,find-demo-host,user-manual,machine-comparison,trade-up,education,makerboost,sample-testing,wood-laser-engraving-cutting-ideas,questions,product-pricing-delivery-changes' | split: ',' -%}
 {%- case part -%}
   {%- when 'head' -%}
     {% render 'os26-fonts', old: true %}

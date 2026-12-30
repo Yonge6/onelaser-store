@@ -150,7 +150,7 @@ function Promises({ second, final }) {
       </div>
       <ul>{[
         final ? ["/policies/refund-policy", "refresh", "Final sale", "See the refund policy"] : ["/policies/refund-policy", "refresh", "30-Day Returns", "See terms and fees"],
-        !final && ["/pages/shipping-policy", "truck", "Shipping", "See times and areas"],
+        !final && ["/policies/shipping-policy", "truck", "Shipping", "See times and areas"],
         ["contact", "headset", "U.S.-based support", "(626) 800-4130"],
       ].filter(Boolean).map(([href, name, title, sub]) => <li key={title}><Link {...(href === "contact" ? { to: "/pages/contact-us" } : { href })}><i><Icon name={name} size={20} /></i><b>{t(title)}</b><small>{t(sub)}</small></Link></li>)}</ul>
     </div>

@@ -30,16 +30,12 @@ export const PAGES = {
   "/cart": "cart", // the store's cart page
   // the team's own pages (src/shopify/pages.css; the same list is in snippets/os26-chrome.liquid) share one list
   "/pages/troubleshooting": "team-pages",
-  "/pages/after-sales-service": "team-pages",
   "/pages/demoroom": "team-pages",
   "/pages/community-videos": "team-pages",
   "/pages/find-demo-host": "team-pages",
   "/pages/user-manual": "team-pages",
   "/pages/machine-comparison": "team-pages",
   "/pages/trade-up": "team-pages",
-  "/pages/customer-feedback": "team-pages",
-  "/pages/support-and-feedback": "team-pages",
-  "/pages/engineer-1-on-1-feedback": "team-pages",
   "/pages/education": "team-pages",
   "/pages/makerboost": "team-pages",
   "/pages/sample-testing": "team-pages",

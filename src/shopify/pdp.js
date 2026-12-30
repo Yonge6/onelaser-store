@@ -1491,14 +1491,14 @@
   }
 
   /* ---------- what a pre-order means, before it is paid ----------
-     From the store's own policy (/pages/shipping-policy, "Pre-order & Backorder"): charged in full at the purchase, no
+     From the store's own policy (/policies/shipping-policy, "Pre-order & Backorder"): charged in full at the purchase, no
      cancelling, but a full refund when the ship window is missed. Shown while the chosen option is on pre-order. */
   {
     const form = document.querySelector(".os26-pdp product-form");
     const note = document.createElement("p");
     note.className = "os26-pre-terms";
     note.hidden = true;
-    note.innerHTML = '<span>Paid in full today. A pre-order can\'t be canceled, but if we miss the ship window you can cancel for a full refund.</span> <a href="/pages/shipping-policy" target="_blank" rel="noopener">Pre-order policy</a>';
+    note.innerHTML = '<span>Paid in full today. A pre-order can\'t be canceled, but if we miss the ship window you can cancel for a full refund.</span> <a href="/policies/shipping-policy#pre-order-backorder" target="_blank" rel="noopener">Pre-order policy</a>';
     const show = () => { const id = form?.querySelector('[name="id"]')?.value; note.hidden = !(id && window.OneLaserPreorderNote?.(id)); };
     if (form) {
       form.append(note);

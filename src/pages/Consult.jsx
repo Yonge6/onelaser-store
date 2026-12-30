@@ -615,7 +615,7 @@ export default function Consult() {
           <ul className="cs-ways">
             <li><a href="mailto:sales@1laser.com"><Icon name="mail" size={24} /><h3>{t("Email our team")}</h3><p>{t("Tell us about your projects, materials and machine questions. Contact our sales team by email.")}</p><span>sales@1laser.com<Icon name="arrow" size={16} /></span></a></li>
             <li><Link href="https://www.1laser.com/pages/contact-us"><Icon name="quote" size={24} /><h3>{t("Write to us")}</h3><p>{t("Send your question through our contact form so our team can follow up on your inquiry.")}</p><span>{t("Open the contact form")}<Icon name="arrow" size={16} /></span></Link></li>
-            <li><Link href="https://www.1laser.com/pages/faq"><Icon name="search" size={24} /><h3>{t("Browse helpful answers")}</h3><p>{t("Find answers about choosing a machine, purchasing, financing and product support.")}</p><span>{t("Explore OneLaser FAQs")}<Icon name="arrow" size={16} /></span></Link></li>
+            <li><Link href="https://www.1laser.com/pages/knowledge"><Icon name="search" size={24} /><h3>{t("Browse helpful answers")}</h3><p>{t("Find answers about choosing a machine, purchasing, financing and product support.")}</p><span>{t("Explore OneLaser FAQs")}<Icon name="arrow" size={16} /></span></Link></li>
           </ul>
         </div>
       </section>

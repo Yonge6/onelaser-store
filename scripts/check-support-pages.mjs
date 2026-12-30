@@ -4,7 +4,7 @@
    - every phone number, mailbox, link, picture and video of the live pages listed in KEEP is on the new page;
    - the SMS consent wording of the message form is the live form's, word for word (it is what the visitor agrees to
      and is sent along as the record), and the form sends the same fields to the same address;
-   - the testimonials template still carries the store's own story form (the form app's block);
+   - the contact page is the team's (six cards, made in the draft on 12-27), and the testimonials template carries the team's story form (CRM);
    - the rewards template still carries the loyalty app's page block (a signed-in customer's balance, rewards and
      check-in are the app's), the theme shows the new page only to visitors who are not signed in, and every rule and
      reward of the programme (EARN, REDEEM, REWARDS_FAQ in src/data/supportPages.js) is on the new page.
@@ -15,7 +15,7 @@
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
 import { readFileSync, readdirSync } from "node:fs";
-import { noteTicket, ticketBack, ticketJustSent, ticketUnsure, TICKET, TICKET_FORM, TICKET_TYPES, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
+import { TICKET, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
@@ -24,10 +24,8 @@ const LIVE_HOOK = "https://hooks.zapier.com/hooks/catch/20175189/3Vv3chg5Nb7Eoro
 const LIVE_TOPICS = ["Sales question", "Quote request", "Order or shipping", "Technical support", "Other"];
 const FIELDS = ["name", "email", "phone", "topic", "message", "sms_consent", "consent_text", "page_url", "website"];
 const KEEP = {
-  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "/pages/after-sales-service",
-    "/pages/sales-consultation", "/pages/laser-engraving-community", "/pages/privacy-policy", "/pages/sms-terms"],
-  // the old page's own links, and the help desk's web form
-  ticket: ["https://desk.zoho.com/support/WebToCase", "https://www.1laser.com/blogs/knowledge/faq", "tel:+16268004130", "mailto:cs@1laser.com"].map((x) => x.replace("https://www.1laser.com/blogs", "/blogs")),
+  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "/pages/submit-a-ticket",
+    "/pages/sales-consultation", "/pages/laser-engraving-community", "/policies/privacy-policy", "/pages/sms-terms"],
   community: ["https://www.facebook.com/groups/onelaserofficial/", "https://www.facebook.com/onelaser.official", "/pages/partners", "/pages/testimonials",
     "One_Laser_Engraved_Wooden_Ornaments.jpg", "One_Laser_Engraved_Phone_Case.jpg", "One_Laser_Engraved_Wooden_Coasters.jpg", "One_Laser_Engraved_Leather.jpg", "One_Laser_Engraved_Leather-1.jpg",
     "One_Laser_Engraved_Logo.jpg", "One_Laser_Engraved_Pokemon_Card.jpg", "One_Laser_Engraved_Wood_Photo.jpg", "One_Laser_Engraved_Wood_Decoration.jpg", "One_Laser_Engraved_Wood_and_Acrylic_Photo.jpg",
@@ -65,48 +63,17 @@ const drawnForm = /<form[^>]*id="send-message"[\s\S]*?<\/form>/.exec(readFileSyn
 if (!/<form[^>]*method="post"/.test(drawnForm)) fails.push('contact page as drawn ahead of time: the message form needs method="post" (src/pages/Contact.jsx), or a browser sending it before the script loads puts the name, email and message into the address');
 if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawnForm) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawnForm)) fails.push("contact page as drawn ahead of time: the send button must be off until the script is in charge (`disabled={!ready || …}` in src/pages/Contact.jsx)");
 if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(form)) fails.push('src/pages/Contact.jsx: the fields must be locked while a message is on its way (<fieldset className="sup-lock" disabled={state.kind === "busy"}>): text added after the click would be cleared without having been sent');
-/* Submit a ticket: a page of ours whose form is the help desk's web form, and no link to a ticket leads out of the store (the
-   user, 12-23: "提交工单 怎么跳转了"). The copy in scripts/fixtures is the team's section with Zoho's form as it was generated. */
+/* Submit a ticket: the team's own page (its form is the page's content, 12-26). The page before it is gone from the store, and
+   every link here still led to it (12-29): one address, TICKET, and no link to a ticket leads out of the store (the user, 12-23:
+   "提交工单 怎么跳转了"). That the address exists is checked by scripts/check-store-links.mjs. */
 {
-  const zoho = unescape(readFileSync("scripts/fixtures/zoho-after-sale.liquid", "utf8")).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
-  const drawn = unescape(readFileSync("shopify-theme/snippets/os26-pre-ticket.liquid", "utf8"));
-  if (!zoho.includes(`action="${TICKET_FORM.action}"`)) fails.push("TICKET_FORM.action is not the address of Zoho's form");
-  for (const [k, v] of Object.entries(TICKET_FORM.hidden)) if (!zoho.includes(`name="${k}" value="${v}"`)) fails.push(`TICKET_FORM.hidden.${k} (src/data/supportPages.js) is not what Zoho's form sends: tickets would be refused`);
-  for (const { value } of TICKET_TYPES) if (!zoho.includes(`<option value="${value}">`)) fails.push(`TICKET_TYPES: "${value}" is not a classification of Zoho's form`);
-  const named = [...new Set([...zoho.slice(zoho.indexOf("<form")).matchAll(/\sname="([^"]+)"/g)].map((m) => m[1]))].filter((n) => n !== "zsCaptchaImage" && !/^zsWebToCase_/.test(n));
-  if (named.length < 15) fails.push("the fields of Zoho's form were not found in scripts/fixtures/zoho-after-sale.liquid");
-  for (const n of named) if (!drawn.includes(` name="${n}"`)) fails.push(`ticket page: Zoho's field "${n}" is missing (src/pages/Ticket.jsx)`);
-  if (!/<form[^>]*enctype="multipart\/form-data"/i.test(drawn) || !/<form[^>]*method="post"/.test(drawn)) fails.push("ticket page: the form must be sent as multipart/form-data by post, or the files are lost");
-  if (!/<button[^>]*type="submit"[^>]*disabled=""/.test(drawn) && !/<button[^>]*disabled=""[^>]*type="submit"/.test(drawn)) fails.push("ticket page as drawn ahead of time: the send button is off until the script is in charge");
-  /* gpt-review 12-23 (blocked): what was filled in before the script came was lost, a refused code request counted as a code,
-     "#123456789" lost its last digit, and a wrong code still said "we got your ticket". */
-  if (!/<fieldset[^>]*class="tk-all"[^>]*disabled=""|<fieldset[^>]*disabled=""[^>]*class="tk-all"/.test(drawn)) fails.push("ticket page as drawn ahead of time: every field is off until the script is in charge (<fieldset className=\"tk-all\" disabled={!ready}>)");
-  if (/name="Order Number"[^>]*maxlength|maxlength[^>]*name="Order Number"/i.test(drawn)) fails.push("ticket page: no maxLength on the order number: a pasted \"#123456789\" loses its last digit; count the digits instead");
-  const page = readFileSync("src/pages/Ticket.jsx", "utf8");
-  if (!/r\.ok \? r\.json\(\) : null/.test(page) || !/c\?\.captchaUrl && c\.captchaDigest \?/.test(page) || !/onError=\{\(\) => setCode\(false\)\}/.test(page)) fails.push("src/pages/Ticket.jsx: a code counts only when the answer is ok, has picture and digest, and the picture loads");
-  if (!/if \(bad \|\| \(SHOP && !code\)\)/.test(page) || !/\{SHOP && <div className="sup-wide tk-code">/.test(page)) fails.push("src/pages/Ticket.jsx: the design preview has no code to type and must not ask for one");
-  const kept = new Map(), said = { type: "hardware", machine: "XRF", said: "x", files: false, fields: {} }, at = (ref, host = "1laser.com") => { globalThis.document = { referrer: ref }; globalThis.window = { location: { hostname: host } }; };
-  globalThis.sessionStorage = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) };
-  let opened = "navigate"; Object.defineProperty(globalThis, "performance", { value: { getEntriesByType: () => [{ type: opened }] }, configurable: true });
-  /* Through Zoho the browser tells only our address; a link of ours tells the whole address of the ticket page (gpt-review 12-23:
-     the logo pressed while the files were going out said "we got your ticket" and threw the draft away). */
-  const TICKET_PAGE = "https://www.1laser.com/pages/after-sales-service";
-  for (const [name, ref, want, how] of [["straight from our form", "https://www.1laser.com/", true], ["by a link on the ticket page", TICKET_PAGE, false], ["from Zoho's error page", "https://desk.zoho.com/", false], ["typed in or without a word", "", false], ["with the Back button", "https://www.1laser.com/", false, "back_forward"]]) {
-    kept.clear(); at(ref); opened = how || "navigate"; noteTicket(said);
-    if (ticketJustSent() !== want) fails.push(`home page after a ticket, reached ${name}: it must ${want ? "" : "not "}say that the ticket is in`);
-    at("https://www.1laser.com/"); opened = "navigate"; if (ticketJustSent()) fails.push(`home page after a ticket (${name}): said twice, or on the second visit`);
-    const back = ticketBack();
-    if (want ? !back?.done || back.draft : back?.draft?.said !== "x" || !back.unsure) fails.push(`ticket page after that (${name}): ${want ? "the ticket is in, nothing to send again" : "what was filled in is kept, and nobody knows whether it was sent"}`);
-    if (ticketBack()) fails.push("ticketBack answers once");
-  }
-  at("https://www.1laser.com/"); if (ticketJustSent()) fails.push("home page without a ticket must not say that one is in");
-  noteTicket(said); ticketUnsure(); if (ticketJustSent()) fails.push("a ticket whose sending was left or stopped must not be said to be in");
-  kept.clear(); noteTicket(said); if (ticketBack()?.draft?.said !== "x" || ticketBack()) fails.push("back on the ticket page after a wrong code, what was filled in comes back, once");
-  { const real = Date.now; noteTicket(said); Date.now = () => real() + 3700000; if (ticketBack()) fails.push("a draft holds a name and a phone number: it is not kept longer than an hour"); Date.now = real; }
-  if (!/if \(!e\.persisted \|\| !sent\.current\) return;/.test(page) || !/if \(now\?\.done\)/.test(page)) fails.push("src/pages/Ticket.jsx: the Back button says something only about a ticket that was on its way, and never \"not sent\" about one that is in");
-  if (!/onClick=\{stop\}/.test(page) || !/e\.key === "Escape"\) stop\(\)/.test(page) || !/addEventListener\("click", leave\)/.test(page) || !/inert=\{busy\}/.test(page)) fails.push("src/pages/Ticket.jsx: while a ticket is going out the fields rest (inert), there is a way back (Stop and edit, Escape), and following a link makes it unsure");
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
   for (const f of [...walk("src"), ...walk("shopify-theme/snippets"), ...walk("shopify-theme/sections")]) if (readFileSync(f, "utf8").includes("zohodesk.1laser.com")) fails.push(`${f}: a link leads out to the help desk's site: use TICKET ("${TICKET}")`);
+}
+/* The contact page is the team's own section (12-27): building this repo must not bring our earlier one back. */
+{
+  const t = JSON.parse(readFileSync("shopify-theme/templates/page.os26-contact.json", "utf8")), on = t.order.map((k) => t.sections[k]);
+  if (on.length !== 1 || on[0].type !== "ol-contact-cards" || on[0].block_order.length !== 6) fails.push("templates/page.os26-contact.json is no longer the team's contact page (section ol-contact-cards, six cards): take the draft's version, it is edited there");
 }
 /* Community: every project picture is on the page as drawn, owners' projects carry their maker's name, the hero
    only uses the team's own pictures, and no machine is named that is not one of ours. */
@@ -145,7 +112,8 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
 }
 if (PARTNER_SIGNUP !== "https://af.uppromote.com/OneLaser/register" || PARTNER_VIDEOS.length !== 3) fails.push("partners page: the sign-up address or the creators' videos changed (src/data/supportPages.js)");
 const tpl = readFileSync("shopify-theme/templates/page.os26-stories.json", "utf8");
-if (!tpl.includes("powerful-form-builder") || !tpl.includes('data-id=\\"OTU0OTY=\\"')) fails.push("templates/page.os26-stories.json lost the store's story form (the form app's block with data-id OTU0OTY=)");
+if (!tpl.includes('data-ol-form=\\"story\\"')) fails.push("templates/page.os26-stories.json lost the team's story form (a custom-liquid section with <div data-ol-form='story'>, filled by the CRM's forms.js)");
+for (const f of ["shopify-theme/layout/os26.liquid", "theme-patches/theme.liquid"]) if (!readFileSync(f, "utf8").includes('<script src="https://crm.craftos.app/forms.js" async></script>')) fails.push(`${f} no longer loads the team's forms (crm.craftos.app/forms.js, as the live theme does since 12-27): the story, education, demo host, trade-up and loan forms would be empty or the old ones`);
 
 if (process.argv.includes("--live")) {
   const html = await (await fetch(LIVE_URL)).text();
@@ -187,7 +155,7 @@ if (process.argv.includes("--live")) {
 /* The form app lays its fields on a layer of 100; the menu bar is on 40. Wherever one of its forms is drawn, its box keeps
    those layers to itself (isolation), or the fields show through the bar while scrolling and take its taps (seen on the
    testimonials page on a phone, 12-24; on the old pages before). */
-for (const [f, where] of [["src/support.css", ".tt_os26-stories"], ["src/shopify/pages.css", "#MainContent"]]) {
+for (const [f, where] of [["src/shopify/pages.css", "#MainContent"]]) {
   const rule = readFileSync(f, "utf8").split("\n").find((l) => l.startsWith(where) && /\.globo-formbuilder \{/.test(l)) || "";
   if (!/position: relative; z-index: 0; isolation: isolate;/.test(rule)) fails.push(`${f}: the form app's box (${where} … .globo-formbuilder) must keep its layers to itself: "position: relative; z-index: 0; isolation: isolate;"`);
 }

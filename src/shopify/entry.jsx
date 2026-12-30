@@ -23,7 +23,6 @@ import { hoverPlay } from "../hoverPlay.js";
 import { OLD_PAGE, STORE_CART, collectionKey, drawBookingCalendar, keepPart, layer, shopData, toast } from "./shop.js";
 import { byHandle } from "../lib.js";
 import { refurbPages } from "./refurb.js";
-import { ticketJustSent } from "../data/supportPages.js";
 import { REFURB_URL, draftView, linkView, previewView } from "./view.js";
 import { filled, refill } from "./carry.js";
 import { ACCESSORIES, MATERIALS, ROTARIES } from "../data/supplies.js";
@@ -239,7 +238,6 @@ async function start(parts, key) {
   teamPages(); // buttons without an address and pages without a title (src/shopify/teampages.js)
   if (STORE_CART()) alignOldType(); // the old theme's page between menu and footer: the store's font and sizes (src/shopify/oldtype.js)
   if (STORE_CART()) translateOldPage(); // a product page with its own word list (XRF Gen2) follows the language switch (src/shopify/pagetext.js)
-  if (home && ticketJustSent()) langReady().then(() => toast(t("We got your ticket. Our support team will get back to you by email."))); // Zoho leads there after a ticket (src/pages/Ticket.jsx)
   hoverPlay(); // a video card plays while the mouse is over it (src/hoverPlay.js)
   keepHeadWords(isSwapped); // Chinese headings break between words, not inside them (src/shopify/headwords.js)
 }

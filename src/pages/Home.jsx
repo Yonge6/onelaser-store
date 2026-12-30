@@ -379,7 +379,7 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
           <section><Faces /><p className="tdlg-days">{t("U.S.-based support")}</p><p>{t(faqText("How does support"))}</p></section></div>
         <div className="tdlg-links">
           <More href="https://www.1laser.com/pages/warranty-policy">{t("Warranty policy")}</More>
-          <More href="https://www.1laser.com/pages/refund-policy" ghost>{t("Refund policy")}</More>
+          <More href="https://www.1laser.com/policies/refund-policy" ghost>{t("Refund policy")}</More>
         </div>
       </>
     );
@@ -395,7 +395,7 @@ export function TrustDialog({ kind, onClose, onTrustpilot, onBook, start, childr
         <div className="tdlg-callout"><Faces /><span><b>{t("Want to pick right the first time?")}</b><small>{t("Not sure it is the right machine? A free call with a laser expert before you order is the surest way to pick right.")}</small></span></div>
         <div className="tdlg-links">
           <More to="/pages/sales-consultation">{t("Book a free call")}</More>
-          <More href="https://www.1laser.com/pages/refund-policy" ghost>{t("Refund policy")}</More>
+          <More href="https://www.1laser.com/policies/refund-policy" ghost>{t("Refund policy")}</More>
         </div>
       </>
     );

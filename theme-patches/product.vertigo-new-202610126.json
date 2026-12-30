@@ -1393,7 +1393,7 @@
           "type": "faq_item",
           "settings": {
             "question": "What warranty and return coverage does VertiGo include?",
-            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions. <a href=\"/pages/warranty-policy\">Read the Warranty Policy.</a></p><p>Returns and refunds are governed separately by our <a href=\"/pages/refund-policy\">Refund Policy</a>.</p>"
+            "answer": "<p>Mechanical parts and electrical components: 1 year. Optical power sources: 6 months. Optical lens and reflective mirror: 1 month. Applies to new machines purchased directly from OneLaser’s official website, starting from the date of order fulfillment. See the Warranty Policy for coverage and exclusions. <a href=\"/pages/warranty-policy\">Read the Warranty Policy.</a></p><p>Returns and refunds are governed separately by our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>"
           }
         },
         "faq_item_4HVWe6": {

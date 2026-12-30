@@ -38,7 +38,7 @@ try {
   execFileSync("python3", ["-I", "scripts/page-edits.py", dir, out], { stdio: "pipe" });
   for (const f of readdirSync(dir)) if (read(join(dir, f)) !== read(join(out, f))) fails.push(`${dir}/${f} is not what scripts/page-edits.py makes: run it again on the draft's templates`);
 } catch (e) { fails.push(`scripts/page-edits.py: ${String(e.stderr || e.message).trim()}`); }
-for (const f of ["page.troubleshooting.json", "page.support-and-feedback.json"]) {
+for (const f of ["page.troubleshooting.json"]) {
   const { sections } = JSON.parse(read(join(dir, f)).replace(/^\s*\/\*[\s\S]*?\*\//, ""));
   for (const s of Object.values(sections)) for (const b of Object.values(s.blocks || {})) {
     const x = b.settings || {};

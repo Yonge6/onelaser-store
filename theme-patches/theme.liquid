@@ -54,6 +54,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
+    {%- comment -%} SEO: fallback meta descriptions for pages with no description field (policies, /collections/all) {%- endcomment -%}
+    {%- if page_description == blank -%}
+      {%- case request.path -%}
+        {%- when '/policies/shipping-policy' -%}
+          {%- assign page_description = 'OneLaser shipping policy: order processing times, delivery options, shipping costs and pre-order/backorder details for laser machines and accessories.' -%}
+        {%- when '/policies/refund-policy' -%}
+          {%- assign page_description = 'OneLaser return and refund policy: return window, eligible items, condition requirements and how to request a refund.' -%}
+        {%- when '/policies/privacy-policy' -%}
+          {%- assign page_description = 'How OneLaser collects, uses and protects your personal information when you shop, create an account or contact our team.' -%}
+        {%- when '/policies/terms-of-service' -%}
+          {%- assign page_description = 'Terms of service for using the OneLaser website and purchasing OneLaser laser engravers, cutters and accessories.' -%}
+        {%- when '/policies/contact-information' -%}
+          {%- assign page_description = 'Contact OneLaser: phone 626-800-4130, email cs@1laser.com, and our office address in Lake Forest, California.' -%}
+        {%- when '/collections/all' -%}
+          {%- assign page_description = 'Browse every OneLaser product: CO₂ and RF laser engravers and cutters, rotary attachments, laser tubes, materials and accessories.' -%}
+      {%- endcase -%}
+    {%- endif -%}
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
@@ -365,6 +382,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   {%- comment -%} 2026 redesign: pages with the old design carry the new menu and footer (snippets/os26-chrome.liquid). Set os26_chrome to false to get the old header and footer groups back. {%- endcomment -%}
   {%- assign os26_chrome = true -%}
   {%- if os26_chrome -%}{% render 'os26-chrome', part: 'head' %}{%- endif -%}
+  <script src="https://crm.craftos.app/forms.js" async></script>
   </head>
 
   <body

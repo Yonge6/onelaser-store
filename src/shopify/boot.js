@@ -60,7 +60,6 @@ export const PAGES = {
   about: () => import("../pages/About.jsx"),
   loan: () => import("../pages/LoanForm.jsx"),
   contact: () => import("../pages/Contact.jsx"),
-  ticket: () => import("../pages/Ticket.jsx"),
   community: () => import("../pages/Community.jsx"),
   stories: () => import("../pages/Stories.jsx"),
   rewards: () => import("../pages/Rewards.jsx"),

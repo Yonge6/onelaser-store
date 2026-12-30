@@ -1,5 +1,86 @@
 {
   "layout": "os26",
-  "sections": { "main": { "type": "os26-info", "settings": {} } },
-  "order": ["main"]
+  "sections": {
+    "contact_cards": {
+      "type": "ol-contact-cards",
+      "blocks": {
+        "support": {
+          "type": "card",
+          "settings": {
+            "icon": "support",
+            "heading": "Customer Support",
+            "text": "Machine, order or warranty questions",
+            "link_label": "Submit a ticket",
+            "link": "/pages/submit-a-ticket"
+          }
+        },
+        "sales": {
+          "type": "card",
+          "settings": {
+            "icon": "sales",
+            "heading": "Corporate Sales",
+            "text": "Volume orders, purchase orders and tax-exempt accounts",
+            "link_label": "sales@1laser.com",
+            "link": "mailto:sales@1laser.com"
+          }
+        },
+        "store": {
+          "type": "card",
+          "settings": {
+            "icon": "store",
+            "heading": "Business Opportunities",
+            "text": "Partner with us and sell OneLaser in your region",
+            "link_label": "bd@1laser.com",
+            "link": "mailto:bd@1laser.com"
+          }
+        },
+        "feedback": {
+          "type": "card",
+          "settings": {
+            "icon": "feedback",
+            "heading": "Feedback & Suggestions",
+            "text": "Tell us what we can do better",
+            "link_label": "cs@1laser.com",
+            "link": "mailto:cs@1laser.com"
+          }
+        },
+        "media": {
+          "type": "card",
+          "settings": {
+            "icon": "media",
+            "heading": "Influencer & Media",
+            "text": "Reviews, content and press",
+            "link_label": "marketing@1laser.com",
+            "link": "mailto:marketing@1laser.com"
+          }
+        },
+        "expert": {
+          "type": "card",
+          "settings": {
+            "icon": "expert",
+            "heading": "Speak to an Expert",
+            "text": "Find the right laser for your shop",
+            "link_label": "Schedule a call",
+            "link": "/pages/sales-consultation"
+          }
+        }
+      },
+      "block_order": [
+        "support",
+        "sales",
+        "store",
+        "feedback",
+        "media",
+        "expert"
+      ],
+      "settings": {
+        "heading": "Contact Us",
+        "text": "Pick the right team below and get a faster answer.",
+        "cards_heading": "How can we help?"
+      }
+    }
+  },
+  "order": [
+    "contact_cards"
+  ]
 }

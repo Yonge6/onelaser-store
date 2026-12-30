@@ -14,7 +14,8 @@ EDITS = {
         ("main_title", "Quick Access to Support Solutions", "How can we help?"),
         ("main_title", "Need Additional Help?", "Still need help?"),
         ("main_text", "For personalized assistance, connect directly with our dedicated support team. Choose the best method:", "Reach our U.S. support team directly."),
-        ("url", "shopify://pages/customer-feedback", "shopify://pages/after-sales-service"),
+        ("url", ("shopify://pages/customer-feedback", "shopify://pages/after-sales-service"), "shopify://pages/submit-a-ticket"),
+        ("url", "https://www.1laser.com/pages/faq", "https://www.1laser.com/pages/knowledge"),
         ("btn_text", "Submit Now!", "Submit a ticket"),
         ("title", "Direct Contact", "Call or email us"),
         ("btn_text", ("Call Us Now!", "Call 626-800-4130"), "Call (626) 800-4130"),
@@ -22,20 +23,7 @@ EDITS = {
         ("url@item_yK8WBn", None, "tel:+16268004130"),
         ("url", "https://www.youtube.com/@OneLaserHQ", "https://www.youtube.com/@OneLaser"),  # the channel was renamed
     ],
-    "page.after-sales-service.json": [
-        ("title", "<p>Need Assistance? Submit Your Request, and ONELASER Customer Support Will Handle the Rest. </p><p></p>", "<p>Submit a support ticket</p>"),
-        ("text@sub_page_banner", "", "Tell us what's going on with your machine. Our U.S. support team will take it from there."),
-    ],
-    # two groups with the same name
-    "page.support-and-feedback.json": [
-        ("zoho_form_title", "Departments", "Get support"),
-        ("monday_form_title", "Departments", "Share your ideas"),
-        ("btn_text@form_iten_GMnWpP", "Submit Ticket", "Send feedback"),
-        # out of the store to the help desk's own site: our page has the same department's form (12-23)
-        ("btn_link@form_iten_9JKYwX", "https://zohodesk.1laser.com/portal/en/newticket?departmentId=1041815000001178575&layoutId=1041815000001185014", "https://www.1laser.com/pages/after-sales-service"),
-        ("btn_link@form_iten_GMnWpP", "https://forms.monday.com/forms/4bb8489409be37b98abba5ae1cdfb7ab?r=use1", "https://www.1laser.com/pages/customer-feedback"),  # that form was deleted
-    ],
-    "page.user-manual.json": [("btn_url", "https://zohodesk.1laser.com/portal/en/newticket", "https://www.1laser.com/pages/after-sales-service")],
+    "page.user-manual.json": [("btn_url", ("https://zohodesk.1laser.com/portal/en/newticket", "https://www.1laser.com/pages/after-sales-service"), "https://www.1laser.com/pages/submit-a-ticket")],
     # three cartoon drawings → photographs
     "page.trade-up.json": [
         ("image", PIC + "02_2233f6a2-a996-49d1-a208-ea82ecc927b7.png", PIC + "OneLaser-trade-up-old-laser.jpg"),
@@ -66,9 +54,11 @@ EDITS = {
         ("img_mobile@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
         ("product_parame~", "Original Price starting from $4295", "Starting from $4499"),  # the XRF's price in the store (scripts/check-team-pages.mjs)
     ],
-    # a page that no longer exists
+    # pages that moved
     "page.faq.json": [
-        ("row_content~", "https://www.1laser.com/pages/data-sale-opt-out", "https://www.1laser.com/policies/privacy-policy"),
+        ("row_content~", "/policies/privacy-policy\" target=\"_blank\" title=\"data protection", "/pages/data-sharing-opt-out\" target=\"_blank\" title=\"data protection"),
+        ("row_content~", "https://www.1laser.com/pages/data-sale-opt-out", "https://www.1laser.com/pages/data-sharing-opt-out"),
+        ("row_content~", "https://www.1laser.com/pages/refund-policy", "https://www.1laser.com/policies/refund-policy"),
         # "every items": the refund policy leaves out software, leased or financed machines and other brands' products
         ("row_content~", "We offer a 30-day return window for every items. The products must be in their original condition and packaging. There will be restocking and less shipping fee for all product return unless it is confirmed with manufacture defects. All sales are final, items are not eligible for returns after 30 days. For more information, please visit our",
          "You can return most items within 30 days of delivery, in their original condition and packaging. For returns not related to damage or defects, a 25% restocking fee applies, and shipping isn't refunded. Software and services are final sale, and leased or financed equipment can't be returned for a refund. Products from other brands follow their own return policies. For more information, please visit our"),

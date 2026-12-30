@@ -164,3 +164,9 @@ them again without re-reading the draft theme first, since someone may have chan
   Kept by `scripts/check-first-view.mjs`.
 - 2026-12-24 `Product-specs-accordion.liquid` (sections/, the spec list): the Cobra Galvo's figures the team still owes stand as x in the
   draft; the live theme leaves such a row out. Kept by `scripts/check-soon.mjs`.
+- 2026-12-29 sync with the live theme ("补进草稿"): the team's live edits of 12-26 to 12-29 went into the draft. Copied as they are
+  (the draft still had the live version of before): the CRM forms (education, user-testimonial, demo host), `main-page.liquid` with
+  `ol-ticket-seo.liquid`, footer, header links, promo banner, `header-drawer.liquid`, Black Friday and Christmas templates, llms.txt.
+  Merged with our own edits: `theme.liquid` (search descriptions of the policies), trade-up (form), faq, troubleshooting, sale,
+  collection-all. From the draft into this repo: the contact page (`shopify-theme/templates/page.os26-contact.json`) and the CRM's
+  script in both layouts. Our ticket page is gone: the team has its own, `/pages/submit-a-ticket`.
