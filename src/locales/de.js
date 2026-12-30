@@ -1009,7 +1009,7 @@ export default {
   "70W RF / hybrid": "70 W RF / Hybrid",
   "70W RF or RF + glass-tube hybrid, built to run every day.": "70 W RF oder RF + Glasröhren-Hybrid, für den täglichen Einsatz.",
   "Hydra Gen2: The Endgame of Industrial CO₂ Lasers. 70W RF floor machines; Hydra 9 and up also come as an RF + glass-tube Hybrid that cuts.": "Hydra Gen2: Das Endziel bei industriellen CO₂-Lasern. 70-W-RF-Standgeräte; ab Hydra 9 auch als RF + Glasröhren-Hybrid, der schneidet.",
-  "The Best RF Desktop Laser Just Got Better.": "Der beste RF-Desktop-Laser ist noch besser geworden.",
+  "The Best RF Desktop Laser Just Got Better.": "Der beste RF-Desktop-Laser, jetzt noch besser.",
   "The smallest Hydra, with a 70W RF laser.": "Der kleinste Hydra, mit 70-W-RF-Laser.",
   "Cobra Series: 90–130W glass-tube CO₂ for cutting.": "Cobra-Serie: 90–130 W Glasröhren-CO₂ zum Schneiden.",
   "70W RF, or RF + glass-tube hybrid.": "70 W RF oder RF + Glasröhren-Hybrid.",
