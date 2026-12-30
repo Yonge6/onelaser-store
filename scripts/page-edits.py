@@ -7,7 +7,8 @@ src, out = sys.argv[1:3]
 PIC = "shopify://shop_images/"
 # XRF's slogan, as SERIES_COPY.xrf.slogan in src/data/site.js, and the wordings these pages had before
 XRF = "The King of RF Desktop Lasers."
-XRF_WAS = ("The New King of Desktop Lasers", "The New King of Desktop Laser", "The First and Best All-\u2060In-\u2060One RF Desktop Laser")
+XRF_WAS = ("The New King of Desktop Lasers", "The New King of Desktop Laser", "The First and Best All-In-One RF Desktop Laser", "The First and Best All-\u2060In-\u2060One RF Desktop Laser")
+HEAD = "<p><strong>%s</strong></p>"  # a whole heading: a wording the team has changed since is not taken for an old one
 EDITS = {
     # Support Hub: the ticket button led to the feedback form and the phone button to nowhere
     "page.troubleshooting.json": [
@@ -29,7 +30,7 @@ EDITS = {
     "page.user-manual.json": [("btn_url", ("https://zohodesk.1laser.com/portal/en/newticket", "https://www.1laser.com/pages/after-sales-service"), "https://www.1laser.com/pages/submit-a-ticket")],
     # three cartoon drawings → photographs
     "page.trade-up.json": [
-        ("richtext_content~", XRF_WAS, XRF),
+        ("richtext_content~@product_g7rNak", tuple(HEAD % w for w in XRF_WAS), HEAD % XRF),
         ("image", PIC + "02_2233f6a2-a996-49d1-a208-ea82ecc927b7.png", PIC + "OneLaser-trade-up-old-laser.jpg"),
         ("image", PIC + "FFA987.png", PIC + "OneLaser-trade-up-offer-by-email.jpg"),
         ("image", PIC + "04_7b11b24f-f97b-429d-bb4d-d0aea1eff113.png", PIC + "OneLaser-trade-up-new-hydra-9-gen2.jpg"),
@@ -86,11 +87,12 @@ for name, edits in EDITS.items():
     head = re.match(r"\s*/\*.*?\*/\s*", raw, re.S)
     d = json.loads(raw[head.end():] if head else raw)
     for key, old, new in edits:
-        if key.endswith("~"):  # a piece of a longer text
-            key = key[:-1]
+        if "~" in key:  # a piece of a longer text, with ~@ only in that block
+            key, _, where = key.partition("~")
+            where = where.removeprefix("@")
             olds = old if isinstance(old, tuple) else (old,)
-            hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and isinstance(v, str) and any(p in v for p in olds)]
-            if not hits and not any(k == key and isinstance(v, str) and new in v for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {olds[0][:50]!r} is not there any more")
+            hits = [(o, k) for o, k, v, path in walk(d["sections"]) if k == key and isinstance(v, str) and any(p in v for p in olds) and (not where or where in path)]
+            if not hits and not any(k == key and isinstance(v, str) and new in v and (not where or where in path) for _, k, v, path in walk(d["sections"])): fails.append(f"{name}: {key} {olds[0][:50]!r} is not there any more")
             for o, k in hits:
                 for p in olds: o[k] = o[k].replace(p, new)
             continue

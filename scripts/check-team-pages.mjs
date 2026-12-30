@@ -8,7 +8,7 @@
    5. Every listing the store has shows a picture and a sentence (src/data/listPages.js, public/assets/list).
    6. Nothing is cut off on a phone (tables, players, names, columns).
    Fix: the message names the file and what is missing. */
-import { existsSync, readFileSync, readdirSync, mkdtempSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -38,6 +38,16 @@ try {
   execFileSync("python3", ["-I", "scripts/page-edits.py", dir, out], { stdio: "pipe" });
   for (const f of readdirSync(dir)) if (read(join(dir, f)) !== read(join(out, f))) fails.push(`${dir}/${f} is not what scripts/page-edits.py makes: run it again on the draft's templates`);
 } catch (e) { fails.push(`scripts/page-edits.py: ${String(e.stderr || e.message).trim()}`); }
+/* Every wording XRF's slogan had becomes today's one, and a heading the team has rewritten stops the script (gpt-review 12-29). */
+{
+  const now = "The King of RF Desktop Lasers.", pages = ["page.trade-up.json", "page.why-choose-onelaser.json", "page.wood-ideas.json"];
+  const run = (said) => {
+    const from = mkdtempSync(join(tmpdir(), "slogan-")), to = join(from, "out");
+    for (const f of readdirSync(dir)) writeFileSync(join(from, f), pages.includes(f) ? read(join(dir, f)).replaceAll(now, said) : read(join(dir, f)));
+    try { execFileSync("python3", ["-I", "scripts/page-edits.py", from, to], { stdio: "pipe" }); return pages.every((f) => read(join(to, f)) === read(join(dir, f))) ? "same" : "different"; } catch { return "stopped"; } finally { rmSync(from, { recursive: true, force: true }); }
+  };
+  for (const [said, want] of [["The New King of Desktop Lasers", "same"], ["The First and Best All-In-One RF Desktop Laser", "same"], ["The First and Best All-\u2060In-\u2060One RF Desktop Laser", "same"], ["The New King of Desktop Lasers.", "stopped"], ["A heading of the team", "stopped"]]) { const got = run(said); if (got !== want) fails.push(`scripts/page-edits.py on pages that say "${said}": ${got}, expected ${want}`); }
+}
 for (const f of ["page.troubleshooting.json"]) {
   const { sections } = JSON.parse(read(join(dir, f)).replace(/^\s*\/\*[\s\S]*?\*\//, ""));
   for (const s of Object.values(sections)) for (const b of Object.values(s.blocks || {})) {

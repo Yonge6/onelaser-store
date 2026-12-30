@@ -23,7 +23,8 @@ css.split("\n").forEach((l, i) => { if (/:not\([^)]*:is\(cart-drawer/.test(l) ||
 /* XRF's slogan was changed twice on 12-29 (the user): each time it stood in 15 files, the team's pages and five languages.
    SERIES_COPY in src/data/site.js has the slogans; a page that writes one out itself must say the same, never an earlier one. */
 {
-  const EARLIER = /The New King of Desktop Laser|First and Best All-(\\u2060|\u2060|&#8288;)?In-/i;
+  const EARLIER = /The New King of Desktop Laser|First and Best All-(\\u2060|\u2060|&#8288;)?In-(\\u2060|\u2060|&#8288;)?One RF Desktop Laser/i;
+  for (const [s, old] of [["The First and Best All-In-One RF Desktop Laser", true], ["The First and Best All-\\u2060In-\\u2060One RF Desktop Laser.", true], ["The First and Best All-&#8288;In-&#8288;One RF Desktop Laser", true], ["The New King of Desktop Lasers", true], ["The King of RF Desktop Lasers.", false], ["The First and Best All-In-One Rotary", false]]) if (EARLIER.test(s) !== old) fails.push(`the slogan check reads "${s}" wrongly`);
   const all = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(`${d}/${e.name}`) : /\.(jsx?|json|liquid)$/.test(e.name) ? [`${d}/${e.name}`] : []));
   for (const f of ["src", "theme-patches", "shopify-theme/snippets", "shopify-theme/sections", "shopify-theme/templates"].flatMap(all)) if (!f.includes("/os26-pre-") /* written by the build from these sources */ && EARLIER.test(readFileSync(f, "utf8"))) fails.push(`${f}: an earlier slogan of XRF: use SERIES_COPY.xrf.slogan, "The King of RF Desktop Lasers."`);
 }
