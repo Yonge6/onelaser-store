@@ -21,8 +21,8 @@
       "type": "basic-banner",
       "settings": {
         "show_collection_description": false,
-        "image_pc": "shopify://shop_images/1_feb54a6a-5a39-4842-a2a9-34443895dd1b.jpg",
-        "image_mb": "shopify://shop_images/2_bfa1afe7-dd84-487a-b1da-13983c282887.png",
+        "image_pc": "shopify://shop_images/onelaser-why-hero-first-best.jpg",
+        "image_mb": "shopify://shop_images/onelaser-why-hero-first-best-phone.jpg",
         "link_url": ""
       }
     },
@@ -183,7 +183,7 @@
       "settings": {
         "img_pc": "shopify://shop_images/Mask_group.png",
         "img_mb": "shopify://shop_images/Mask_group_1.png",
-        "main_title": "The First and Best All-In-One RF Desktop Laser",
+        "main_title": "The First and Best All-⁠In-⁠One RF Desktop Laser",
         "sub_title": "The flagship of the industry",
         "first_btn_name": "",
         "first_btn_url": "https://www.1laser.com/products/onelaser-xrf-desktop-laser-machine",

@@ -164,6 +164,6 @@ export function plan(lines = [], address) {
     training: !hasTraining,
   };
 
-  const policy = [[`${SITE}/policies/shipping-policy`, "Shipping Policy"], [`${SITE}/pages/pre-order-backorder-policy`, "Pre-order & Backorder Policy"]];
+  const policy = [[`${SITE}/policies/shipping-policy`, "Shipping Policy"], [`${SITE}/policies/shipping-policy#pre-order-backorder`, "Pre-order & Backorder Policy"]];
   return { title: "What happens next", policy, lead: `${one ? `Your ${name} ships` : "Your machines ship"} by freight truck, not as a regular package. Here's what to expect.`, steps, inspect, ready, help };
 }

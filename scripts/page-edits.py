@@ -50,14 +50,16 @@ EDITS = {
     ],
     # a 570 px picture over the full width: the same photograph, larger
     "page.why-choose-onelaser.json": [
+        # XRF's new slogan (12-29), also in the picture of the banner
+        ("image_pc@basic_banner_UNf9y8", PIC + "1_feb54a6a-5a39-4842-a2a9-34443895dd1b.jpg", PIC + "onelaser-why-hero-first-best.jpg"),
+        ("image_mb@basic_banner_UNf9y8", PIC + "2_bfa1afe7-dd84-487a-b1da-13983c282887.png", PIC + "onelaser-why-hero-first-best-phone.jpg"),
         ("img_pc@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
         ("img_mobile@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
         ("product_parame~", "Original Price starting from $4295", "Starting from $4499"),  # the XRF's price in the store (scripts/check-team-pages.mjs)
     ],
     # pages that moved
     "page.faq.json": [
-        ("row_content~", "/policies/privacy-policy\" target=\"_blank\" title=\"data protection", "/pages/data-sharing-opt-out\" target=\"_blank\" title=\"data protection"),
-        ("row_content~", "https://www.1laser.com/pages/data-sale-opt-out", "https://www.1laser.com/pages/data-sharing-opt-out"),
+        ("row_content~", ("/policies/privacy-policy\" target=\"_blank\" title=\"data protection", "/pages/data-sale-opt-out\" target=\"_blank\" title=\"data protection"), "/pages/data-sharing-opt-out\" target=\"_blank\" title=\"data protection"),
         ("row_content~", "https://www.1laser.com/pages/refund-policy", "https://www.1laser.com/policies/refund-policy"),
         # "every items": the refund policy leaves out software, leased or financed machines and other brands' products
         ("row_content~", "We offer a 30-day return window for every items. The products must be in their original condition and packaging. There will be restocking and less shipping fee for all product return unless it is confirmed with manufacture defects. All sales are final, items are not eligible for returns after 30 days. For more information, please visit our",
@@ -80,9 +82,11 @@ for name, edits in EDITS.items():
     for key, old, new in edits:
         if key.endswith("~"):  # a piece of a longer text
             key = key[:-1]
-            hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and isinstance(v, str) and old in v]
-            if not hits and not any(k == key and isinstance(v, str) and new in v for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {old[:50]!r} is not there any more")
-            for o, k in hits: o[k] = o[k].replace(old, new)
+            olds = old if isinstance(old, tuple) else (old,)
+            hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and isinstance(v, str) and any(p in v for p in olds)]
+            if not hits and not any(k == key and isinstance(v, str) and new in v for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {olds[0][:50]!r} is not there any more")
+            for o, k in hits:
+                for p in olds: o[k] = o[k].replace(p, new)
             continue
         key, _, where = key.partition("@")
         olds = old if isinstance(old, tuple) else (old,)  # several earlier wordings

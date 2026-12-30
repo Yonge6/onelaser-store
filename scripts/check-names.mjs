@@ -24,7 +24,7 @@ css.split("\n").forEach((l, i) => { if (/:not\([^)]*:is\(cart-drawer/.test(l) ||
    src/data/site.js has the slogans; a page that writes one out itself must say the same. */
 {
   const all = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(`${d}/${e.name}`) : /\.(jsx?|json|liquid)$/.test(e.name) ? [`${d}/${e.name}`] : []));
-  for (const f of ["src", "theme-patches", "shopify-theme/snippets", "shopify-theme/sections", "shopify-theme/templates"].flatMap(all)) if (/King of (RF )?Desktop Laser/i.test(readFileSync(f, "utf8"))) fails.push(`${f}: XRF's old slogan ("King of … Desktop Lasers"): use SERIES_COPY.xrf.slogan, "The First and Best All-In-One RF Desktop Laser."`);
+  for (const f of ["src", "theme-patches", "shopify-theme/snippets", "shopify-theme/sections", "shopify-theme/templates"].flatMap(all)) if (!f.startsWith("src/locales/pages/xrf-gen2/") && /King of (RF )?Desktop Laser/i.test(readFileSync(f, "utf8"))) fails.push(`${f}: XRF's old slogan ("King of … Desktop Lasers"): use SERIES_COPY.xrf.slogan, "The First and Best All-In-One RF Desktop Laser" (the old one is XRF Gen2's)`);
 }
 if (fails.length) { console.error(`names and scopes:\n  ${fails.join("\n  ")}`); process.exit(1); }
 console.log(`names and scopes: ${files.length} files import what they use; the drawer's rules stay in the drawer`);

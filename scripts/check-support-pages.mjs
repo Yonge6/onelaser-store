@@ -15,16 +15,17 @@
         the consent wording differs → copy the live wording into SMS_CONSENT (src/data/supportPages.js) and LIVE_CONSENT
         here; never reword it. */
 import { readFileSync, readdirSync } from "node:fs";
-import { TICKET, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
+import { MAIL, TICKET, COMMUNITY_HERO, EARN, MESSAGE_HOOK, OWNERS_MADE, PARTNER_SIGNUP, PARTNER_VIDEOS, REDEEM, REWARDS_FAQ, TOPICS, WORKSHOP, smsConsentText } from "../src/data/supportPages.js";
 
 const LIVE_URL = "https://www.1laser.com/pages/contact-us";
 // read from the live contact page on 2026-12-13
+const CARDS = [TICKET, `mailto:${MAIL.sales}`, `mailto:${MAIL.reseller}`, `mailto:${MAIL.support}`, `mailto:${MAIL.media}`, "/pages/sales-consultation"]; // the contact page's six cards, in order
 const LIVE_CONSENT = "Yes, I agree to receive conversational text messages from OneLaser. Message types: one-to-one conversations with OneLaser sales and support staff about my inquiry, including product questions, quote follow-ups, order updates, call scheduling and technical support. No marketing messages. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out. Consent is not a condition of purchase. See our Privacy Policy and SMS Terms.";
 const LIVE_HOOK = "https://hooks.zapier.com/hooks/catch/20175189/3Vv3chg5Nb7EoroF/";
 const LIVE_TOPICS = ["Sales question", "Quote request", "Order or shipping", "Technical support", "Other"];
 const FIELDS = ["name", "email", "phone", "topic", "message", "sms_consent", "consent_text", "page_url", "website"];
 const KEEP = {
-  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "/pages/submit-a-ticket",
+  contact: ["tel:+16268004130", "(626) 800-4130", "mailto:cs@1laser.com", "mailto:sales@1laser.com", "mailto:bd@1laser.com", "mailto:marketing@1laser.com", "/pages/submit-a-ticket",
     "/pages/sales-consultation", "/pages/laser-engraving-community", "/policies/privacy-policy", "/pages/sms-terms"],
   community: ["https://www.facebook.com/groups/onelaserofficial/", "https://www.facebook.com/onelaser.official", "/pages/partners", "/pages/testimonials",
     "One_Laser_Engraved_Wooden_Ornaments.jpg", "One_Laser_Engraved_Phone_Case.jpg", "One_Laser_Engraved_Wooden_Coasters.jpg", "One_Laser_Engraved_Leather.jpg", "One_Laser_Engraved_Leather-1.jpg",
@@ -68,12 +69,14 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
    "提交工单 怎么跳转了"). That the address exists is checked by scripts/check-store-links.mjs. */
 {
   const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
-  for (const f of [...walk("src"), ...walk("shopify-theme/snippets"), ...walk("shopify-theme/sections")]) if (readFileSync(f, "utf8").includes("zohodesk.1laser.com")) fails.push(`${f}: a link leads out to the help desk's site: use TICKET ("${TICKET}")`);
+  for (const f of [...walk("src"), ...walk("shopify-theme/snippets"), ...walk("shopify-theme/sections"), ...walk("public/wiki-data").filter((f) => !f.endsWith("en-19.json"))]) if (/zohodesk\.1laser\.com(?!\/galleryDocuments)/.test(readFileSync(f, "utf8"))) fails.push(`${f}: a link leads out to the help desk's site: use TICKET ("${TICKET}")`);
 }
+/* A ticket link in the design preview opens the store (the preview has no ticket page: it showed its home page, gpt-review 12-29). */
+if (!/STORE_ONLY = \[TICKET\]/.test(readFileSync("src/components/ui.jsx", "utf8")) || !/href = STORE_ONLY\.includes\(to\) \? to/.test(readFileSync("src/components/ui.jsx", "utf8"))) fails.push("src/components/ui.jsx: PreviewLink must send TICKET to the store (STORE_ONLY)");
 /* The contact page is the team's own section (12-27): building this repo must not bring our earlier one back. */
 {
   const t = JSON.parse(readFileSync("shopify-theme/templates/page.os26-contact.json", "utf8")), on = t.order.map((k) => t.sections[k]);
-  if (on.length !== 1 || on[0].type !== "ol-contact-cards" || on[0].block_order.length !== 6) fails.push("templates/page.os26-contact.json is no longer the team's contact page (section ol-contact-cards, six cards): take the draft's version, it is edited there");
+  if (on.length !== 1 || on[0].disabled || on[0].type !== "ol-contact-cards" || JSON.stringify(on[0].block_order.map((k) => on[0].blocks[k]).filter((b) => !b.disabled).map((b) => b.settings.link)) !== JSON.stringify(CARDS)) fails.push("templates/page.os26-contact.json is no longer the team's contact page (section ol-contact-cards, six cards): take the draft's version, it is edited there");
 }
 /* Community: every project picture is on the page as drawn, owners' projects carry their maker's name, the hero
    only uses the team's own pictures, and no machine is named that is not one of ours. */
@@ -112,17 +115,12 @@ if (!/<fieldset className="sup-lock" disabled=\{state\.kind === "busy"\}>/.test(
 }
 if (PARTNER_SIGNUP !== "https://af.uppromote.com/OneLaser/register" || PARTNER_VIDEOS.length !== 3) fails.push("partners page: the sign-up address or the creators' videos changed (src/data/supportPages.js)");
 const tpl = readFileSync("shopify-theme/templates/page.os26-stories.json", "utf8");
-if (!tpl.includes('data-ol-form=\\"story\\"')) fails.push("templates/page.os26-stories.json lost the team's story form (a custom-liquid section with <div data-ol-form='story'>, filled by the CRM's forms.js)");
+const story = JSON.parse(tpl); if (!story.order.some((k) => !story.sections[k].disabled && /data-ol-form="story"/.test(story.sections[k].settings?.custom_liquid || ""))) fails.push("templates/page.os26-stories.json lost the team's story form (a custom-liquid section with <div data-ol-form='story'>, filled by the CRM's forms.js)");
 for (const f of ["shopify-theme/layout/os26.liquid", "theme-patches/theme.liquid"]) if (!readFileSync(f, "utf8").includes('<script src="https://crm.craftos.app/forms.js" async></script>')) fails.push(`${f} no longer loads the team's forms (crm.craftos.app/forms.js, as the live theme does since 12-27): the story, education, demo host, trade-up and loan forms would be empty or the old ones`);
 
 if (process.argv.includes("--live")) {
-  const html = await (await fetch(LIVE_URL)).text();
-  const liveConsent = text(/id="olf-sms-text">([\s\S]*?)<\/span>/.exec(html)?.[1] || "");
-  if (!liveConsent) fails.push(`${LIVE_URL}: the message form's consent text (#olf-sms-text) was not found: the live form changed, read the page again`);
-  else if (liveConsent !== LIVE_CONSENT) fails.push(`the live consent wording changed:\n    live: ${liveConsent}\n    ours: ${LIVE_CONSENT}`);
-  if (!html.includes(LIVE_HOOK)) fails.push(`${LIVE_URL} no longer posts to ${LIVE_HOOK}: read the live form's address again`);
-  const liveTopics = [...(/<select id="olf-topic"[^>]*>([\s\S]*?)<\/select>/.exec(html)?.[1] || "").matchAll(/<option>([^<]+)<\/option>/g)].map((m) => unescape(m[1]));
-  if (JSON.stringify(liveTopics) !== JSON.stringify(LIVE_TOPICS)) fails.push(`the live form's topics changed: ${JSON.stringify(liveTopics)}`);
+  const html = await (await fetch(LIVE_URL)).text(); // six cards since 12-27; the message form it had is still what our quote pop-up sends to (MESSAGE_HOOK)
+  for (const to of CARDS) if (!html.includes(`href="${to}"`)) fails.push(`${LIVE_URL} has no card that leads to ${to}: the team changed its contact page, take the draft's version and MAIL in src/data/supportPages.js`);
   /* the loyalty app's own data on the live rewards page */
   const rw = await (await fetch("https://www.1laser.com/pages/onelaser-rewards")).text();
   const appData = (name) => {

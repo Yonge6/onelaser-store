@@ -7,7 +7,7 @@ const FILES = "https://www.1laser.com/cdn/shop/files/";
 export const storePic = (name, width) => `${FILES}${name}?width=${width}`;
 
 export const PHONE = { text: "(626) 800-4130", href: "tel:+16268004130" };
-export const MAIL = { support: "cs@1laser.com", sales: "sales@1laser.com", media: "bd@1laser.com", reseller: "cs@1laser.com" };
+export const MAIL = { support: "cs@1laser.com", sales: "sales@1laser.com", media: "marketing@1laser.com", reseller: "bd@1laser.com" };
 /* Submit a ticket: the team's own page since 12-26 (its form is the page's content, with SEO words in snippets/ol-ticket-seo.liquid); the
    page before it, /pages/after-sales-service, is gone. Every link to a ticket uses TICKET (scripts/check-support-pages.mjs). */
 export const TICKET = "/pages/submit-a-ticket";

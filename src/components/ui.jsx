@@ -6,6 +6,7 @@ import { useCart } from "../cart.jsx";
 import { PRERENDER, SHOP, cur, layer, lowestOption, officialUrl, ownPath, shopUrl } from "../shopify/shop.js";
 import { isBooked } from "../data/supplies.js";
 import { soon } from "../data/site.js";
+import { TICKET } from "../data/supportPages.js";
 
 /* In the store: routes become real addresses, and full 1laser.com addresses stay in the same tab. */
 const ShopLink = ({ to, href, children, ...rest }) => {
@@ -13,9 +14,11 @@ const ShopLink = ({ to, href, children, ...rest }) => {
   if (href && own == null) return <a href={href} {...(/^(tel:|mailto:)/.test(href) ? {} : { target: "_blank", rel: "noreferrer" })} {...rest}>{children}</a>;
   return <a href={own ?? shopUrl(to)} {...rest}>{children}</a>;
 };
+/* Pages that only the store has (the team's own): the preview has no page for them and would show its home page. */
+export const STORE_ONLY = [TICKET];
 /* Outside the store a store address ("/policies/…") opens on the official site: as it is, it would lead out of the preview's
    folder (gpt-review 12-21). */
-const PreviewLink = ({ to, href, children, ...rest }) =>
+const PreviewLink = ({ to, href = STORE_ONLY.includes(to) ? to : undefined, children, ...rest }) =>
   href ? (
     <a href={officialUrl(href)} target="_blank" rel="noreferrer" {...rest}>{children}</a>
   ) : (
