@@ -20,5 +20,11 @@ if (!ours.has("t") || !ours.has("toast")) fails.push("scripts/check-names.mjs no
 for (const [sel, at] of [["input:not(:placeholder-shown)~label", -1], [".a::before", 2], [".a:hover:after", 8], [".a:is(b::after) c", -1], ["input::placeholder", 5], [".x:first-child", -1], [".x[title='a::b']", -1]]) if (pseudoElement(sel) !== at) fails.push(`scripts/css-selector.mjs: pseudoElement("${sel}") is ${pseudoElement(sel)}, expected ${at}`);
 const css = readFileSync("src/shopify/cart-drawer.css", "utf8");
 css.split("\n").forEach((l, i) => { if (/:not\([^)]*:is\(cart-drawer/.test(l) || /:is\(cart-drawer, cart-drawer \*\)(?!::?[\w-])[^,{]*[ >+~][^\s,{]/.test(l) || /:is\(cart-drawer, cart-drawer \*\)::?[\w-]+[^,{]*[ >+~][^\s,{]/.test(l)) fails.push(`src/shopify/cart-drawer.css:${i + 1}: the drawer's mark is not on the element the rule is about: run scripts/cart-drawer-css.mjs again`); });
+/* XRF's slogan changed on 12-29 (the user): the old one stood in 15 files, the team's pages and five languages. SERIES_COPY in
+   src/data/site.js has the slogans; a page that writes one out itself must say the same. */
+{
+  const all = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? all(`${d}/${e.name}`) : /\.(jsx?|json|liquid)$/.test(e.name) ? [`${d}/${e.name}`] : []));
+  for (const f of ["src", "theme-patches", "shopify-theme/snippets", "shopify-theme/sections", "shopify-theme/templates"].flatMap(all)) if (/King of (RF )?Desktop Laser/i.test(readFileSync(f, "utf8"))) fails.push(`${f}: XRF's old slogan ("King of … Desktop Lasers"): use SERIES_COPY.xrf.slogan, "The First and Best All-In-One RF Desktop Laser."`);
+}
 if (fails.length) { console.error(`names and scopes:\n  ${fails.join("\n  ")}`); process.exit(1); }
 console.log(`names and scopes: ${files.length} files import what they use; the drawer's rules stay in the drawer`);

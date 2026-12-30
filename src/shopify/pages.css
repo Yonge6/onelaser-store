@@ -500,6 +500,7 @@
   #MainContent .zsFormClass tr + tr { margin-top: 16px; }
   #MainContent .zsFormClass td.zsFontClass { font-size: 14px; line-height: 20px; }
   #MainContent .globo-formbuilder { padding: 0 16px; }
+  #MainContent .globo-app-extension:not(.page-width):has(> .pipedriveWebForms) { padding: 0 16px; } /* the CRM's form in its place (trade-up) went to the screen's edge */
   #MainContent .globo-form-app { padding: 24px 16px !important; border-radius: 16px !important; }
   /* four or more answers next to each other do not fit a phone: two in a row */
   #MainContent .globo-form-app .globo-form-input ul:has(> li:nth-child(3)) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }

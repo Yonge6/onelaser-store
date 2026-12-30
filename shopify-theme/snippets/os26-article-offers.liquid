@@ -122,7 +122,7 @@
         <img src="{{ pic | asset_url }}" alt="{{ p.title | escape }}" width="1200" height="800" loading="lazy">
         <div class="os26-offer-words"><p class="os26-offer-kicker">{% if now == 'vertigo' %}Built for tumblers{% else %}A desktop laser for your projects{% endif %}</p>
         <p class="os26-offer-title">{% if now == 'vertigo' %}VertiGo™{% else %}OneLaser XRF{% endif %}</p>
-        <p>{% if now == 'vertigo' %}World’s First Rotary Laser for Drinkware.{% else %}The King of RF Desktop Lasers. Engrave and cut wood, acrylic, leather and more, right from your desktop.{% endif %}</p>
+        <p>{% if now == 'vertigo' %}World’s First Rotary Laser for Drinkware.{% else %}The First and Best All-In-One RF Desktop Laser. Engrave and cut wood, acrylic, leather and more, right from your desktop.{% endif %}</p>
         <p class="os26-offer-act"><b>{% if p.price_varies %}From {% endif %}{{ v.price | default: p.price | money_without_trailing_zeros }}</b><small>Free shipping in the lower 48 states</small><a href="{{ p.url }}">See the {% if now == 'vertigo' %}VertiGo{% else %}XRF{% endif %}</a></p></div>
       </aside>
     {%- endif -%}
