@@ -5,8 +5,9 @@
 import json, os, re, sys
 src, out = sys.argv[1:3]
 PIC = "shopify://shop_images/"
-# XRF's slogan (12-29), as SERIES_COPY.xrf.slogan in src/data/site.js; \u2060 keeps "All-In-One" on one line
-XRF = "The First and Best All-\u2060In-\u2060One RF Desktop Laser"
+# XRF's slogan, as SERIES_COPY.xrf.slogan in src/data/site.js, and the wordings these pages had before
+XRF = "The King of RF Desktop Lasers."
+XRF_WAS = ("The New King of Desktop Lasers", "The New King of Desktop Laser", "The First and Best All-\u2060In-\u2060One RF Desktop Laser")
 EDITS = {
     # Support Hub: the ticket button led to the feedback form and the phone button to nowhere
     "page.troubleshooting.json": [
@@ -28,7 +29,7 @@ EDITS = {
     "page.user-manual.json": [("btn_url", ("https://zohodesk.1laser.com/portal/en/newticket", "https://www.1laser.com/pages/after-sales-service"), "https://www.1laser.com/pages/submit-a-ticket")],
     # three cartoon drawings → photographs
     "page.trade-up.json": [
-        ("richtext_content~", "The New King of Desktop Lasers", XRF),
+        ("richtext_content~", XRF_WAS, XRF),
         ("image", PIC + "02_2233f6a2-a996-49d1-a208-ea82ecc927b7.png", PIC + "OneLaser-trade-up-old-laser.jpg"),
         ("image", PIC + "FFA987.png", PIC + "OneLaser-trade-up-offer-by-email.jpg"),
         ("image", PIC + "04_7b11b24f-f97b-429d-bb4d-d0aea1eff113.png", PIC + "OneLaser-trade-up-new-hydra-9-gen2.jpg"),
@@ -37,7 +38,7 @@ EDITS = {
     "page.sample-lab.json": [("description~", "Phone: 626-800-4130", "Phone: (626) 800-4130")],
     # the machines card of Hydra 7 Gen1, which is no longer sold: no name, "$19.99" and an error for the customer (12-22)
     "page.wood-ideas.json": [
-        ("off_text", "The New King of Desktop Lasers", XRF),
+        ("off_text", XRF_WAS, XRF),
         ("main_product@product_item_MJU6FW", "onelaser-hydra-7-cabinet-dual-laser-system-with-80-glass-tube-and-38w-rf-metal-tube", "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"),
         ("off_text@product_item_MJU6FW", "Dual-laser power for high demand", "High-volume engraving, fine detail"),
         ("financing_text_1@product_item_MJU6FW", "<p>Starting at\u00a0$388/mo or 0% APR with\u00a0Affirm.</p>", "<p>Pay over time with Affirm.</p>"),
@@ -54,10 +55,10 @@ EDITS = {
     ],
     # a 570 px picture over the full width: the same photograph, larger
     "page.why-choose-onelaser.json": [
-        ("main_title", "The New King of Desktop Laser", XRF),
+        ("main_title", XRF_WAS, XRF),
         # XRF's new slogan (12-29), also in the picture of the banner
-        ("image_pc@basic_banner_UNf9y8", PIC + "1_feb54a6a-5a39-4842-a2a9-34443895dd1b.jpg", PIC + "onelaser-why-hero-first-best.jpg"),
-        ("image_mb@basic_banner_UNf9y8", PIC + "2_bfa1afe7-dd84-487a-b1da-13983c282887.png", PIC + "onelaser-why-hero-first-best-phone.jpg"),
+        ("image_pc@basic_banner_UNf9y8", (PIC + "1_feb54a6a-5a39-4842-a2a9-34443895dd1b.jpg", PIC + "onelaser-why-hero-first-best.jpg"), PIC + "onelaser-why-hero-king.jpg"),
+        ("image_mb@basic_banner_UNf9y8", (PIC + "2_bfa1afe7-dd84-487a-b1da-13983c282887.png", PIC + "onelaser-why-hero-first-best-phone.jpg"), PIC + "onelaser-why-hero-king-phone.jpg"),
         ("img_pc@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
         ("img_mobile@one_bright_spot_Lj6YTm", PIC + "X.png", PIC + "X_2b130549-1f06-4f3b-88f4-fe599e5e54a4.png"),
         ("product_parame~", "Original Price starting from $4295", "Starting from $4499"),  # the XRF's price in the store (scripts/check-team-pages.mjs)
@@ -99,7 +100,7 @@ for name, edits in EDITS.items():
             box = next((b for b in [*d["sections"].items(), *[i for s in d["sections"].values() for i in s.get("blocks", {}).items()]] if b[0].startswith(where) and b[1].get("type") != "assist-banner"), None)
             if not box: fails.append(f"{name}: no {where}"); continue
             now = box[1]["settings"].get(key) or ""
-            if now not in (old or "", new): fails.append(f"{name}: {where}.{key} is now {now!r}"); continue
+            if now not in (*[o or "" for o in olds], new): fails.append(f"{name}: {where}.{key} is now {now!r}"); continue
             box[1]["settings"][key] = new; continue
         hits = [(o, k) for o, k, v, _ in walk(d["sections"]) if k == key and v in olds]
         if not hits and not any(k == key and v == new for _, k, v, _ in walk(d["sections"])): fails.append(f"{name}: {key} {str(old)[:50]!r} is not there any more")

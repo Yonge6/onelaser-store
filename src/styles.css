@@ -1150,7 +1150,7 @@ ul { list-style: none; }
 .ih-slide.on .ih-slide-copy > :nth-child(3) { transition-delay: .16s; }
 .ih-slide.on .ih-slide-copy > :nth-child(n + 4) { transition-delay: .24s; }
 .ih-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 42%, rgba(0, 0, 0, 0) 68%); }
-.ih-slide-copy { position: absolute; z-index: 1; left: max(64px, calc((100% - 1312px) / 2)); top: 0; bottom: 0; width: 736px; max-width: calc(100% - 128px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #fff; }
+.ih-slide-copy { position: absolute; z-index: 1; left: max(64px, calc((100% - 1312px) / 2)); top: 0; bottom: 0; width: 656px; max-width: calc(100% - 128px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; color: #fff; }
 .ih-top { font-size: 20px; line-height: 28px; font-weight: 600; margin-bottom: 8px; }
 .ih-slide-copy h1 { font-size: 48px; line-height: 56px; font-weight: 600; }
 .ih-slogan { font-size: 24px; line-height: 32px; margin-top: 8px; }
@@ -1339,7 +1339,7 @@ ul { list-style: none; }
   .ih-card:not(.fc) { --mh: 200px; }
   .ih-new { font-size: 12px; line-height: 21px; top: -26px; }
   .ih-card h3 { font-size: 24px; line-height: 32px; }
-  .ih-card-info p { font-size: 16px; line-height: 24px; margin-top: 4px; min-height: 48px; }
+  .ih-card-info p { font-size: 18px; line-height: 26px; margin-top: 4px; min-height: 48px; }
   .ih-card-media img { width: 240px; max-height: 240px; }
   .ih-viewall a { height: 40px; padding: 0 32px; font-size: 14px; line-height: 38px; }
   .ih-feature { height: 490px; border-radius: 16px; }
