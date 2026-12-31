@@ -45,16 +45,16 @@
         {%- assign groups = 'X Series,Hydra Series,VertiGo,Cobra Series,Accessories,Software' | split: ',' -%}
         {%- for g in groups -%}
         {%- assign files = section.blocks | where: 'type', 'file' -%}
-        {%- capture plain -%}{%- for block in files -%}{%- if block.settings.group == g and block.settings.board == blank -%}{% render 'kb-file', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- capture plain -%}{%- for block in files -%}{%- if block.settings.group == g and block.settings.board == blank and block.settings.url != blank -%}{% render 'kb-file', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
         {%- assign last = '' -%}
-        {%- capture firm -%}{%- for block in files -%}{%- if block.settings.group == g and block.settings.board != blank -%}{%- if block.settings.board != last -%}<h4>{{ block.settings.board }}</h4>{%- assign last = block.settings.board -%}{%- endif -%}{% render 'kb-file', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- capture firm -%}{%- for block in files -%}{%- if block.settings.group == g and block.settings.board != blank and block.settings.url != blank -%}{%- if block.settings.board != last -%}<h4>{{ block.settings.board | escape }}</h4>{%- assign last = block.settings.board -%}{%- endif -%}{% render 'kb-file', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
         {%- if plain != blank or firm != blank -%}
         <div class="kb-dcard">
           <h3>{{ g }}</h3>
           {{ plain }}
           {%- if firm != blank -%}
           <details class="kb-dfirm"><summary><span class="kb-tile">{% render 'kb-icon', name: 'Firmware' %}</span><span><strong>Firmware</strong><small>{{ section.settings.fw_hint }}</small></span>{% render 'kb-icon', name: 'chevron' %}</summary>
-            <p class="kb-dnote">{{ section.settings.fw_note }} <a href="{{ section.settings.ticket_url }}">Ask support first</a>.</p>
+            <p class="kb-dnote"><strong>{{ section.settings.fw_rule }}</strong>{{ section.settings.fw_note }} <a href="{{ section.settings.ticket_url }}">Ask support first</a>.</p>
             {{ firm }}
           </details>
           {%- endif -%}
@@ -110,12 +110,13 @@
 {"type":"text","id":"dl_heading","label":"Heading","default":"Manuals, firmware, and software"},
 {"type":"textarea","id":"dl_text","label":"Text","default":"Everything for your machine in one place. No sign-in needed."},
 {"type":"text","id":"fw_hint","label":"Firmware: line under the title","default":"Make sure it matches your machine"},
-{"type":"textarea","id":"fw_note","label":"Firmware: warning","default":"Install only the file that matches your machine, and never downgrade to an older version. Not sure which one you need?"}
+{"type":"text","id":"fw_rule","label":"Firmware: warning","default":"Match your machine. Never downgrade."},
+{"type":"text","id":"fw_note","label":"Firmware: question before the support link","default":"Not sure which file you need?"}
 ],
 "blocks":[
 {"type":"machine","name":"Machine","settings":[{"type":"text","id":"title","label":"Title"},{"type":"textarea","id":"text","label":"Description"},{"type":"text","id":"tag","label":"Article tag"},{"type":"product","id":"product","label":"Product (image)"},{"type":"image_picker","id":"image","label":"Image override"}]},
 {"type":"featured","name":"Featured article","settings":[{"type":"text","id":"article","label":"Article path, e.g. knowledge/x-series-manual"}]},
-{"type":"file","name":"Download","settings":[{"type":"select","id":"group","label":"Card","options":[{"value":"X Series","label":"X Series"},{"value":"Hydra Series","label":"Hydra Series"},{"value":"VertiGo","label":"VertiGo"},{"value":"Cobra Series","label":"Cobra Series"},{"value":"Accessories","label":"Accessories"},{"value":"Software","label":"Software"}],"default":"X Series"},{"type":"text","id":"title","label":"Title"},{"type":"text","id":"note","label":"Line under it (PDF, size)"},{"type":"text","id":"url","label":"Address of the file or guide"},{"type":"text","id":"board","label":"Firmware only: which board it is for","info":"Filled in: the file stands under Firmware, below this line. Files of one board one after another."}]}
+{"type":"file","name":"Download","settings":[{"type":"select","id":"group","label":"Card","options":[{"value":"X Series","label":"X Series"},{"value":"Hydra Series","label":"Hydra Series"},{"value":"VertiGo","label":"VertiGo"},{"value":"Cobra Series","label":"Cobra Series"},{"value":"Accessories","label":"Accessories"},{"value":"Software","label":"Software"}],"default":"X Series"},{"type":"text","id":"title","label":"Title"},{"type":"text","id":"note","label":"Line under it (PDF, size)"},{"type":"text","id":"url","label":"Address of the file or guide"},{"type":"text","id":"photo","label":"Photo above it (address, optional)"},{"type":"text","id":"board","label":"Firmware only: which board it is for","info":"Filled in: the file stands under Firmware, below this line. Files of one board one after another."}]}
 ],
 "presets":[{"name":"Help Center hub"}]}
 {% endschema %}

@@ -107,9 +107,10 @@
      "settings": {
       "group": "X Series",
       "title": "See which mainboard you have",
-      "note": "Photos of both labels",
+      "note": "Look for “1G” on the label",
       "url": "/blogs/knowledge/firmware-update",
-      "board": "Before you start"
+      "board": "Before you start",
+      "photo": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/kb-46.png?v=1796067390"
      }
     },
     "d04": {
@@ -126,40 +127,40 @@
      "type": "file",
      "settings": {
       "group": "X Series",
-      "title": "Mainboard firmware",
+      "title": "Mainboard firmware · 1G",
       "note": "V7.99.10 · UPD · 0.7 MB",
       "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-1G-LY-Mod5-V7.99.10.upd?v=1787959084",
-      "board": "“1G” on the mainboard label"
+      "board": "Label says “1G”"
      }
     },
     "d06": {
      "type": "file",
      "settings": {
       "group": "X Series",
-      "title": "Control panel firmware",
+      "title": "Control panel firmware · 1G",
       "note": "V01.09.02 · RAR · 5.8 MB",
       "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6445G-MOD5_01.09.02.rar?v=1787959084",
-      "board": "“1G” on the mainboard label"
+      "board": "Label says “1G”"
      }
     },
     "d07": {
      "type": "file",
      "settings": {
       "group": "X Series",
-      "title": "Mainboard firmware",
+      "title": "Mainboard firmware · no 1G",
       "note": "V7.16.02 · UPD · 0.7 MB",
       "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/rdc6442g-ly-mod5-v7.16.02-20250107.upd?v=1796081513",
-      "board": "No “1G” on the mainboard label"
+      "board": "Label has no “1G”"
      }
     },
     "d08": {
      "type": "file",
      "settings": {
       "group": "X Series",
-      "title": "Control panel firmware",
+      "title": "Control panel firmware · no 1G",
       "note": "128Mb V01.09.02 · RAR · 5.8 MB",
       "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6445G-MOD5-128Mb-V01.09.02.rar?v=1797413616",
-      "board": "No “1G” on the mainboard label"
+      "board": "Label has no “1G”"
      }
     },
     "d09": {
