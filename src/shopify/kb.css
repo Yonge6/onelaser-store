@@ -50,8 +50,11 @@
 .kb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 32px; border: 0; border-radius: 6px; background: #1d1d1f; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; color: #fff !important; white-space: nowrap; cursor: pointer; transition: background .2s, box-shadow .2s; }
 .kb-btn:hover { background: var(--a); box-shadow: 0 8px 18px rgba(231, 49, 14, 0.28); }
 .kb-pop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; font-size: 14px; line-height: 20px; color: var(--mut); }
-.kb-pop a, .kb-also a, .kb-chip { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 50px; background: #fff; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); transition: border-color .15s, background .15s; }
-.kb-pop a:hover, .kb-also a:hover, .kb-chip:hover { border-color: var(--ink); }
+.kb-pop :is(a, button), .kb-also a, .kb-chip { display: inline-block; font-family: inherit; cursor: pointer; padding: 8px 16px; border: 1px solid var(--line); border-radius: 50px; background: #fff; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); transition: border-color .15s, background .15s; }
+.kb-pop :is(a, button):hover, .kb-also a:hover, .kb-chip:hover { border-color: var(--ink); }
+
+.kb a.kb-dljump { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; font-weight: 600; color: var(--link); }
+.kb-dljump:hover { text-decoration: underline; }
 
 /* blocks */
 .kb-sec { padding: 64px 0 0; }
@@ -81,6 +84,24 @@
 .kb-row div { flex: 1; min-width: 0; }
 .kb-row > .kb-ico { width: 18px; color: #a1a1aa; }
 .kb-still { margin: 32px 0 0; } .kb-still a { font-weight: 600; color: var(--link); } .kb-still a:hover { text-decoration: underline; }
+
+/* downloads: a card for each machine, a line for each file; firmware opens on a tap, after "which board is yours" */
+#downloads { scroll-margin-top: 80px; }
+.kb-dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } .kb-dgrid:has(details[open]) { align-items: start; }
+.kb-dcard { padding: 24px 24px 12px; border: 1px solid var(--line); border-radius: 24px; background: #fff; }
+.kb-dcard h3 { margin-bottom: 8px; font-size: 24px; line-height: 32px; }
+.kb-file, .kb-dfirm summary { display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 10px 0; border-top: 1px solid var(--line); }
+.kb-dcard h3 + .kb-file { border-top: 0; }
+.kb-file > span, .kb-dfirm summary > span:not(.kb-tile) { flex: 1; min-width: 0; }
+.kb-file strong, .kb-dfirm strong { display: block; font-size: 16px; line-height: 24px; font-weight: 500; }
+.kb-file small, .kb-dfirm small { display: block; font-size: 14px; line-height: 20px; color: var(--mut); overflow-wrap: anywhere; }
+.kb-file > .kb-ico { color: var(--link); } .kb-file:hover strong { color: var(--link); }
+.kb-dfirm summary { list-style: none; cursor: pointer; } .kb-dfirm summary::-webkit-details-marker { display: none; }
+.kb-dfirm summary > .kb-ico { color: #85858c; transform: rotate(90deg); transition: transform .2s; } .kb-dfirm[open] summary > .kb-ico { transform: rotate(-90deg); }
+.kb-dfirm h4 { margin: 20px 0 4px; font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); }
+.kb-dfirm h4 + .kb-file { border-top: 0; }
+.kb .kb-dnote { margin: 8px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff8e8; font-size: 14px; line-height: 20px; }
+.kb-dnote a { font-weight: 600; color: var(--link); } .kb-dnote a:hover { text-decoration: underline; }
 
 /* article lists */
 .kb-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 32px 0 24px; font-size: 14px; line-height: 20px; color: var(--mut); }
@@ -152,7 +173,7 @@
 
 @media (max-width: 1180px) {
   .kb-wrap { padding: 0 40px; }
-  .kb-mgrid, .kb-tgrid, .kb-agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kb-mgrid, .kb-tgrid, .kb-agrid, .kb-dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kb-art { grid-template-columns: minmax(0, 1fr); } .kb-toc, .kb-sn-links { display: none; }
 }
 @media (max-width: 860px) {
@@ -160,11 +181,12 @@
   .kb-sn-crumbs { display: none; } .kb:has(.kb-hero-search) .kb-subnav { display: none; } /* the large search stands right below */ .kb-search--mini { max-width: none; } .kb-search--mini input { font-size: 16px; }
   .kb-hero { padding: 40px 0; } .kb-hero h1 { font-size: 32px; line-height: 40px; } .kb-hero p:not(.kb-eye) { margin: 12px auto 24px; font-size: 16px; line-height: 24px; }
   .kb-hero-search .kb-btn { display: none; } .kb-hero-search .kb-results { right: -8px; } .kb-hero-search input { text-overflow: ellipsis; }
-  .kb-pop a { padding: 11px 16px; }
+  .kb-pop :is(a, button) { padding: 11px 16px; }
   .kb-sec { padding-top: 48px; } .kb-sec--warm { margin-top: 48px; padding: 48px 0; } .kb-sec h2 { font-size: 24px; line-height: 32px; } .kb-sec .kb-sub { margin: 8px 0 24px; font-size: 16px; line-height: 24px; }
   .kb-tgrid, .kb-agrid, .kb-rows, .kb-related .kb-agrid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .kb-mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .kb-mcard { border-radius: 16px; } .kb-mimg { height: 150px; padding: 16px 16px 0; } .kb-mbody { padding: 16px; } .kb-mbody h3 { font-size: 18px; line-height: 26px; } .kb-mbody p { font-size: 14px; line-height: 20px; } .kb-mlink { display: grid; gap: 4px; font-size: 14px; line-height: 20px; }
   .kb-tcard, .kb-row { padding: 16px; }
+  .kb-dgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .kb-dcard { padding: 16px 16px 4px; border-radius: 16px; } .kb-dcard h3 { font-size: 18px; line-height: 26px; margin-bottom: 0; }
   .kb-crumb { margin: 24px 0 16px; } .kb-phead { flex-direction: column; gap: 16px; padding-bottom: 24px; } .kb-phead h1, .kb-art h1 { font-size: 32px; line-height: 40px; } .kb-phead p:not(.kb-eye) { font-size: 16px; line-height: 24px; }
   .kb-chip { padding: 11px 16px; } .kb-flabel { width: 100%; }
   .kb-body h2, .kb-ghead h2 { font-size: 20px; line-height: 28px; } .kb-body h3 { font-size: 18px; line-height: 26px; } .kb-body h2, .kb-body h3 { scroll-margin-top: 80px; }

@@ -1,0 +1,121 @@
+{{ 'kb-help-center.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'kb-help-center.js' | asset_url }}" defer></script>
+{%- assign kb_url = '/blogs/' | append: section.settings.blog_handle -%}
+<div class="kb">
+  {% render 'kb-subnav', crumb: '' %}
+  <section class="kb-hero">
+    <div class="kb-wrap">
+      <p class="kb-eye">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading | newline_to_br }}</h1>
+      <p>{{ section.settings.subheading | replace: '[count]', '<span data-kb-total>250+</span>' }}</p>
+      <div class="kb-hero-search">
+        <div class="kb-search" data-kb-search data-kb-autoq><span class="kb-s-ico">{% render 'kb-icon', name: 'search' %}</span><input type="search" placeholder="{{ section.settings.search_placeholder | escape }}" aria-label="Search the Help Center" autocomplete="off"><div class="kb-results"></div></div>
+        <button class="kb-btn" type="button" data-kb-go>Search</button>
+      </div>
+      {%- assign pops = section.settings.popular | split: ',' -%}
+      <div class="kb-pop" data-kb-pop>Popular:{%- for p in pops -%}{%- assign pt = p | strip -%}<button type="button" data-kb-q="{{ pt | escape }}">{{ pt }}</button>{%- endfor -%}</div>
+      <script>document.addEventListener('click',function(e){var b=e.target.closest('[data-kb-q]');if(!b)return;location.href=location.pathname+'?q='+encodeURIComponent(b.getAttribute('data-kb-q'));});</script>
+      <a class="kb-dljump" href="#downloads">{% render 'kb-file-icon' %}{{ section.settings.dl_jump }}</a>
+    </div>
+  </section>
+
+  <section class="kb-sec kb-sec--g">
+    <div class="kb-wrap">
+      <p class="kb-eye">Browse by machine</p>
+      <h2>Find your machine</h2>
+      <p class="kb-sub">Setup, manuals, maintenance and fixes — organized by the machine on your bench.</p>
+      <div class="kb-mgrid">
+        {%- for block in section.blocks -%}{%- if block.type == 'machine' -%}
+        <a class="kb-mcard" href="{{ kb_url }}/tagged/{{ block.settings.tag | handleize }}" {{ block.shopify_attributes }}>
+          <div class="kb-mimg">{%- if block.settings.image -%}{{ block.settings.image | image_url: width: 640 | image_tag: loading: 'lazy', alt: block.settings.title }}{%- elsif block.settings.product != blank and block.settings.product.featured_image -%}{{ block.settings.product.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: block.settings.title }}{%- endif -%}</div>
+          <div class="kb-mbody"><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p><span class="kb-mlink"><span>Browse guides</span><span class="kb-mcount" data-kb-count="{{ block.settings.tag }}" data-kb-word="guides"></span></span></div>
+        </a>
+        {%- endif -%}{%- endfor -%}
+      </div>
+      <div class="kb-also">Also covered:<a href="{{ kb_url }}/tagged/all-machines">All machines</a><a href="{{ kb_url }}/tagged/accessories">Accessories</a><a href="{{ kb_url }}/tagged/firmware">Firmware</a></div>
+    </div>
+  </section>
+
+  <section class="kb-sec" id="downloads">
+    <div class="kb-wrap">
+      <p class="kb-eye">Downloads</p>
+      <h2>{{ section.settings.dl_heading }}</h2>
+      <p class="kb-sub">{{ section.settings.dl_text }}</p>
+      <div class="kb-dgrid">
+        {%- assign groups = 'X Series,Hydra Series,VertiGo,Cobra Series,Accessories,Software' | split: ',' -%}
+        {%- for g in groups -%}
+        {%- assign files = section.blocks | where: 'type', 'file' -%}
+        {%- capture plain -%}{%- for block in files -%}{%- if block.settings.group == g and block.settings.board == blank -%}{% render 'kb-file', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- assign last = '' -%}
+        {%- capture firm -%}{%- for block in files -%}{%- if block.settings.group == g and block.settings.board != blank -%}{%- if block.settings.board != last -%}<h4>{{ block.settings.board }}</h4>{%- assign last = block.settings.board -%}{%- endif -%}{% render 'kb-file', block: block %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- if plain != blank or firm != blank -%}
+        <div class="kb-dcard">
+          <h3>{{ g }}</h3>
+          {{ plain }}
+          {%- if firm != blank -%}
+          <details class="kb-dfirm"><summary><span class="kb-tile">{% render 'kb-icon', name: 'Firmware' %}</span><span><strong>Firmware</strong><small>{{ section.settings.fw_hint }}</small></span>{% render 'kb-icon', name: 'chevron' %}</summary>
+            <p class="kb-dnote">{{ section.settings.fw_note }} <a href="{{ section.settings.ticket_url }}">Ask support first</a>.</p>
+            {{ firm }}
+          </details>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="kb-sec">
+    <div class="kb-wrap">
+      <p class="kb-eye">Browse by topic</p>
+      <h2>What are you working on?</h2>
+      <p class="kb-sub">Every one of our <span data-kb-total>250+</span> articles, filed by the job in front of you.</p>
+      <div class="kb-tgrid">
+        {%- assign topics = section.settings.topics | split: ',' -%}
+        {%- for t in topics -%}{%- assign tt = t | strip -%}
+        <a class="kb-tcard" href="{{ kb_url }}/tagged/{{ tt | handleize }}"><span class="kb-tile">{% render 'kb-icon', name: tt %}</span><span><strong>{{ tt }}</strong><small data-kb-count="{{ tt }}">&nbsp;</small></span></a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="kb-sec kb-sec--warm kb-center">
+    <div class="kb-wrap">
+      <p class="kb-eye">Start here</p>
+      <h2>The articles owners open most</h2>
+      <p class="kb-sub">New to your machine? These are the guides our support team sends most often.</p>
+      <div class="kb-rows">
+        {%- for block in section.blocks -%}{%- if block.type == 'featured' and block.settings.article != blank -%}
+        {%- assign a = articles[block.settings.article] -%}{%- if a -%}
+        {%- assign mset = 'X Series,Hydra Series,VertiGo,Cobra,All Machines' | split: ',' -%}{%- assign topic = '' -%}{%- assign mach = '' -%}{%- for t in a.tags -%}{%- if mset contains t -%}{%- if mach == '' -%}{%- assign mach = t -%}{%- endif -%}{%- elsif topic == '' -%}{%- assign topic = t -%}{%- endif -%}{%- endfor -%}
+        <a class="kb-row" href="{{ a.url }}" {{ block.shopify_attributes }}><span class="kb-tile">{% render 'kb-icon', name: topic %}</span><div><strong>{{ a.title }}</strong><small>{{ mach }} · {{ topic }}</small></div>{% render 'kb-icon', name: 'chevron' %}</a>
+        {%- endif -%}{%- endif -%}{%- endfor -%}
+      </div>
+      <p class="kb-still">Still stuck? <a href="{{ section.settings.ticket_url }}">Submit a ticket — our US support team will help →</a></p>
+    </div>
+  </section>
+</div>
+{% schema %}
+{"name":"Help Center hub","settings":[
+{"type":"text","id":"blog_handle","label":"Knowledge blog handle","default":"knowledge"},
+{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Help Center"},
+{"type":"textarea","id":"heading","label":"Heading","default":"Stuck mid-project?\nLet's fix it."},
+{"type":"text","id":"subheading","label":"Subheading ([count] = live article count)","default":"[count] guides, fixes and manuals for every OneLaser machine. Search it, or jump straight to your machine or what you're working on."},
+{"type":"text","id":"search_placeholder","label":"Search placeholder","default":"Search — try “RF tube”, “focus” or “LightBurn”"},
+{"type":"text","id":"popular","label":"Popular searches (comma separated)","default":"RF tube, focus, LightBurn, rotary, firmware, camera"},
+{"type":"textarea","id":"topics","label":"Topic tags (comma separated)","default":"Getting Started, User Manuals, Troubleshooting, Maintenance & Repair, Software, Materials & Settings, Firmware, Accessories, Laser Fundamentals, FAQ & Reference"},
+{"type":"text","id":"ticket_url","label":"Ticket URL","default":"https://www.1laser.com/pages/submit-a-ticket"},
+{"type":"header","content":"Downloads"},
+{"type":"text","id":"dl_jump","label":"Link under the search","default":"Download manuals and firmware"},
+{"type":"text","id":"dl_heading","label":"Heading","default":"Manuals, firmware, and software"},
+{"type":"textarea","id":"dl_text","label":"Text","default":"Everything for your machine in one place. No sign-in needed."},
+{"type":"text","id":"fw_hint","label":"Firmware: line under the title","default":"Make sure it matches your machine"},
+{"type":"textarea","id":"fw_note","label":"Firmware: warning","default":"Install only the file that matches your machine, and never downgrade to an older version. Not sure which one you need?"}
+],
+"blocks":[
+{"type":"machine","name":"Machine","settings":[{"type":"text","id":"title","label":"Title"},{"type":"textarea","id":"text","label":"Description"},{"type":"text","id":"tag","label":"Article tag"},{"type":"product","id":"product","label":"Product (image)"},{"type":"image_picker","id":"image","label":"Image override"}]},
+{"type":"featured","name":"Featured article","settings":[{"type":"text","id":"article","label":"Article path, e.g. knowledge/x-series-manual"}]},
+{"type":"file","name":"Download","settings":[{"type":"select","id":"group","label":"Card","options":[{"value":"X Series","label":"X Series"},{"value":"Hydra Series","label":"Hydra Series"},{"value":"VertiGo","label":"VertiGo"},{"value":"Cobra Series","label":"Cobra Series"},{"value":"Accessories","label":"Accessories"},{"value":"Software","label":"Software"}],"default":"X Series"},{"type":"text","id":"title","label":"Title"},{"type":"text","id":"note","label":"Line under it (PDF, size)"},{"type":"text","id":"url","label":"Address of the file or guide"},{"type":"text","id":"board","label":"Firmware only: which board it is for","info":"Filled in: the file stands under Firmware, below this line. Files of one board one after another."}]}
+],
+"presets":[{"name":"Help Center hub"}]}
+{% endschema %}

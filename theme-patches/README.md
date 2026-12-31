@@ -170,3 +170,8 @@ them again without re-reading the draft theme first, since someone may have chan
   Merged with our own edits: `theme.liquid` (search descriptions of the policies), trade-up (form), faq, troubleshooting, sale,
   collection-all. From the draft into this repo: the contact page (`shopify-theme/templates/page.os26-contact.json`) and the CRM's
   script in both layouts. Our ticket page is gone: the team has its own, `/pages/submit-a-ticket`.
+- 2026-12-30 Help Center downloads ("先做下载区"): `kb-hub.liquid` (sections/) has a Downloads block (`#downloads`), one card per machine, one line per
+  file (`kb-file.liquid`, `kb-file-icon.liquid`, snippets/); the lines are blocks of `page.knowledge.json` (templates/), so the team adds a file in
+  the theme editor. Firmware stands under the board it is for. `kb-subnav.liquid` (snippets/) got the link and the two links the live
+  theme had gained on 12-30 (Troubleshooting, Q&A); the popular searches are buttons as on live. New look in `src/shopify/kb.css`. All six go live
+  together. The MakerBoost download joins once its page is published. Kept by `scripts/check-downloads.mjs` (`--net` asks every address).

@@ -1,0 +1,375 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "sections": {
+  "main": {
+   "type": "kb-hub",
+   "blocks": {
+    "m1": {
+     "type": "machine",
+     "settings": {
+      "title": "X Series",
+      "text": "XRF & XT desktop lasers — 38W RF and 55W CO₂.",
+      "tag": "X Series",
+      "product": "onelaser-xrf-desktop-laser-machine"
+     }
+    },
+    "m2": {
+     "type": "machine",
+     "settings": {
+      "title": "Hydra Series",
+      "text": "Large-format RF and dual-source CO₂ lasers, Gen 1 & Gen 2.",
+      "tag": "Hydra Series",
+      "product": "hydra-7-gen-2-70w-rf-co2-dual-laser-machine"
+     }
+    },
+    "m3": {
+     "type": "machine",
+     "settings": {
+      "title": "VertiGo",
+      "text": "Vertical 38W RF engraving for tumblers and drinkware.",
+      "tag": "VertiGo",
+      "product": "vertigo-vertical-laser-engraver"
+     }
+    },
+    "m4": {
+     "type": "machine",
+     "settings": {
+      "title": "Cobra Series",
+      "text": "90W–130W CO₂ glass-tube laser cutters.",
+      "tag": "Cobra",
+      "product": "cobra-8-90w-co2-laser-engraver-cutter"
+     }
+    },
+    "f0": {
+     "type": "featured",
+     "settings": {
+      "article": "knowledge/x-series-manual"
+     }
+    },
+    "f1": {
+     "type": "featured",
+     "settings": {
+      "article": "knowledge/hydra-series-manual"
+     }
+    },
+    "f2": {
+     "type": "featured",
+     "settings": {
+      "article": "knowledge/connect-lightburn-via-wifi"
+     }
+    },
+    "f3": {
+     "type": "featured",
+     "settings": {
+      "article": "knowledge/laser-settings-38w"
+     }
+    },
+    "f4": {
+     "type": "featured",
+     "settings": {
+      "article": "knowledge/x-series-maintenance-guide"
+     }
+    },
+    "f5": {
+     "type": "featured",
+     "settings": {
+      "article": "knowledge/touchscreen-alarm-guide"
+     }
+    },
+    "d01": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "XRF user manual",
+      "note": "PDF · 5.0 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/2025_OneLaser_X_Series_User_Manual_f755315f-1c5e-4a46-9cea-4fe46f786cf9.pdf?v=1750223658"
+     }
+    },
+    "d02": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "XT user manual",
+      "note": "PDF · 4.8 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/OneLaser_X_Series_User_s_Manual--20250108.pdf?v=1741331097"
+     }
+    },
+    "d03": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "See which mainboard you have",
+      "note": "Photos of both labels",
+      "url": "/blogs/knowledge/firmware-update",
+      "board": "Before you start"
+     }
+    },
+    "d04": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "How to upgrade an X Series",
+      "note": "Guide for Windows and Mac",
+      "url": "/blogs/knowledge/x-series-firmware-upgrade",
+      "board": "Before you start"
+     }
+    },
+    "d05": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "Mainboard firmware",
+      "note": "V7.99.10 · UPD · 0.7 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-1G-LY-Mod5-V7.99.10.upd?v=1787959084",
+      "board": "“1G” on the mainboard label"
+     }
+    },
+    "d06": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "Control panel firmware",
+      "note": "V01.09.02 · RAR · 5.8 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6445G-MOD5_01.09.02.rar?v=1787959084",
+      "board": "“1G” on the mainboard label"
+     }
+    },
+    "d07": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "Mainboard firmware",
+      "note": "V7.16.02 · UPD · 0.7 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/rdc6442g-ly-mod5-v7.16.02-20250107.upd?v=1796081513",
+      "board": "No “1G” on the mainboard label"
+     }
+    },
+    "d08": {
+     "type": "file",
+     "settings": {
+      "group": "X Series",
+      "title": "Control panel firmware",
+      "note": "128Mb V01.09.02 · RAR · 5.8 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6445G-MOD5-128Mb-V01.09.02.rar?v=1797413616",
+      "board": "No “1G” on the mainboard label"
+     }
+    },
+    "d09": {
+     "type": "file",
+     "settings": {
+      "group": "Hydra Series",
+      "title": "Hydra Gen2 user manual",
+      "note": "PDF · 5.7 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_Hydra_Gen_2_Users_Manual-251126.pdf?v=1773987311"
+     }
+    },
+    "d10": {
+     "type": "file",
+     "settings": {
+      "group": "Hydra Series",
+      "title": "Hydra Gen1 user manual",
+      "note": "PDF · 5.3 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/Onelaser_Hydra_serial_User_s_Manual_-_20250114_1e0c8a28-753d-42fd-831b-8771e5ee26f7.pdf?v=1741331097"
+     }
+    },
+    "d11": {
+     "type": "file",
+     "settings": {
+      "group": "Hydra Series",
+      "title": "How to upgrade a Hydra",
+      "note": "Photo guide",
+      "url": "/blogs/knowledge/hydra-series-firmware-upgrade",
+      "board": "Before you start"
+     }
+    },
+    "d12": {
+     "type": "file",
+     "settings": {
+      "group": "Hydra Series",
+      "title": "Mainboard firmware",
+      "note": "V7.17.07 · UPD · 0.7 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/RDC6442G-1G-LY-GT5-DL-V7.17.07-LIB-20250804.upd?v=1787959084",
+      "board": "Both files, one at a time"
+     }
+    },
+    "d13": {
+     "type": "file",
+     "settings": {
+      "group": "Hydra Series",
+      "title": "Control panel firmware",
+      "note": "V20.14.07 · HMT · 3.8 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER-HMI-V20.14.07_20250827.hmt?v=1787959084",
+      "board": "Both files, one at a time"
+     }
+    },
+    "d14": {
+     "type": "file",
+     "settings": {
+      "group": "VertiGo",
+      "title": "VertiGo user manual",
+      "note": "PDF · 4.3 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/ONELASER_VertiGO_User_s_Manual-V1.6-20260330.pdf?v=1774921877"
+     }
+    },
+    "d15": {
+     "type": "file",
+     "settings": {
+      "group": "VertiGo",
+      "title": "VertiGo online manual",
+      "note": "Read online",
+      "url": "/blogs/knowledge/vertigo-series-manual"
+     }
+    },
+    "d16": {
+     "type": "file",
+     "settings": {
+      "group": "VertiGo",
+      "title": "All VertiGo guides",
+      "note": "Setup, care, and fixes",
+      "url": "/blogs/knowledge/tagged/vertigo"
+     }
+    },
+    "d17": {
+     "type": "file",
+     "settings": {
+      "group": "Cobra Series",
+      "title": "Cobra user manual",
+      "note": "Read online",
+      "url": "/blogs/knowledge/onelaser-cobra-user-manual"
+     }
+    },
+    "d18": {
+     "type": "file",
+     "settings": {
+      "group": "Cobra Series",
+      "title": "All Cobra guides",
+      "note": "Setup, care, and fixes",
+      "url": "/blogs/knowledge/tagged/cobra"
+     }
+    },
+    "d19": {
+     "type": "file",
+     "settings": {
+      "group": "Accessories",
+      "title": "Rotary instructions",
+      "note": "For the X Series",
+      "url": "/blogs/knowledge/rotary-usage-instruction"
+     }
+    },
+    "d20": {
+     "type": "file",
+     "settings": {
+      "group": "Accessories",
+      "title": "Air assist manual",
+      "note": "Air Assist Control Kit",
+      "url": "/blogs/knowledge/air-assist-control-kit"
+     }
+    },
+    "d21": {
+     "type": "file",
+     "settings": {
+      "group": "Accessories",
+      "title": "Auto feeder manual",
+      "note": "Setup and use",
+      "url": "/blogs/knowledge/auto-feeder-user-manual"
+     }
+    },
+    "d22": {
+     "type": "file",
+     "settings": {
+      "group": "Accessories",
+      "title": "Riser base manual",
+      "note": "Setup and use",
+      "url": "/blogs/knowledge/riser-base"
+     }
+    },
+    "d23": {
+     "type": "file",
+     "settings": {
+      "group": "Software",
+      "title": "LightBurn free trial",
+      "note": "Windows and Mac · lightburnsoftware.com",
+      "url": "https://lightburnsoftware.com/pages/download-trial"
+     }
+    },
+    "d24": {
+     "type": "file",
+     "settings": {
+      "group": "Software",
+      "title": "Get started with LightBurn",
+      "note": "Setup guide",
+      "url": "/blogs/knowledge/lightburn-software-introduction"
+     }
+    },
+    "d25": {
+     "type": "file",
+     "settings": {
+      "group": "Software",
+      "title": "Focus test file",
+      "note": "RLD · 0.7 MB",
+      "url": "https://cdn.shopify.com/s/files/1/0747/8748/7778/files/focal_length_test_file.rld?v=1796081524"
+     }
+    },
+    "d26": {
+     "type": "file",
+     "settings": {
+      "group": "Software",
+      "title": "How to run the focus test",
+      "note": "Photo guide",
+      "url": "/blogs/knowledge/test-optimal-laser-focal-length"
+     }
+    }
+   },
+   "block_order": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "d01",
+    "d02",
+    "d03",
+    "d04",
+    "d05",
+    "d06",
+    "d07",
+    "d08",
+    "d09",
+    "d10",
+    "d11",
+    "d12",
+    "d13",
+    "d14",
+    "d15",
+    "d16",
+    "d17",
+    "d18",
+    "d19",
+    "d20",
+    "d21",
+    "d22",
+    "d23",
+    "d24",
+    "d25",
+    "d26"
+   ],
+   "settings": {}
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

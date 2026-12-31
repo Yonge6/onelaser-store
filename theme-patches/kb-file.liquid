@@ -1,0 +1,3 @@
+{%- comment -%} One line of the Help Center's Downloads (sections/kb-hub.liquid): a file opens on its own, a guide in this tab. {%- endcomment -%}
+{%- assign u = block.settings.url -%}{%- assign out = false -%}{%- if u contains '://' -%}{%- assign out = true -%}{%- endif -%}
+{%- if u != blank -%}<a class="kb-file" href="{{ u | escape }}"{% if out %} target="_blank" rel="noopener"{% endif %} {{ block.shopify_attributes }}><span><strong>{{ block.settings.title }}</strong><small>{{ block.settings.note }}</small></span>{% if u contains '/files/' %}{% render 'kb-file-icon' %}{% else %}{% render 'kb-icon', name: 'chevron' %}{% endif %}</a>{%- endif -%}
