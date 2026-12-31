@@ -54,7 +54,7 @@
           {{ plain }}
           {%- if firm != blank -%}
           <details class="kb-dfirm"><summary><span class="kb-tile">{% render 'kb-icon', name: 'Firmware' %}</span><span><strong>Firmware</strong><small>{{ section.settings.fw_hint }}</small></span>{% render 'kb-icon', name: 'chevron' %}</summary>
-            <p class="kb-dnote"><strong>{{ section.settings.fw_rule }}</strong>{{ section.settings.fw_note }} <a href="{{ section.settings.ticket_url }}">Ask support first</a>.</p>
+            <p class="kb-dnote"><strong>{{ section.settings.fw_rule }}</strong> {{ section.settings.fw_note }} <a href="{{ section.settings.ticket_url }}">Ask support first</a>.</p>
             {{ firm }}
           </details>
           {%- endif -%}

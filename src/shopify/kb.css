@@ -22,7 +22,7 @@
 .kb-sn-links a:hover { color: var(--link); }
 .kb-sn-links i { margin: 0 12px; font-style: normal; color: #c4c7cc; }
 .kb-search { position: relative; }
-.kb-search--mini { flex: 1; max-width: 340px; }
+.kb-search--mini { flex: 1; min-width: 160px; max-width: 340px; }
 .kb-search input { width: 100%; font-family: inherit; color: var(--ink); outline: 0; }
 .kb-search--mini input { height: 44px; padding: 0 16px 0 42px; border: 1px solid var(--line); border-radius: 50px; background: var(--g); font-size: 14px; line-height: 20px; }
 .kb-search--mini input:focus { border-color: var(--ink); background: #fff; }
@@ -172,6 +172,8 @@
 .kb-toc a:hover { color: var(--ink); } .kb-toc a.is-active { border-left-color: var(--a); font-weight: 600; color: var(--ink); }
 .kb-related { margin-top: 8px; } .kb-related h2 { margin-bottom: 24px; font-size: 24px; line-height: 32px; } .kb-related .kb-agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* a laptop: the last two links make room for the search box beside an article's longer path */
+@media (max-width: 1420px) { .kb-sn-links > :nth-last-child(-n+4) { display: none; } }
 @media (max-width: 1180px) {
   .kb-wrap { padding: 0 40px; }
   .kb-mgrid, .kb-tgrid, .kb-agrid, .kb-dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
