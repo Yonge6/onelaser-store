@@ -14,7 +14,7 @@
 export const ROW_GROUPS = [
   ["Laser", ["Laser source", "Cooling", "Tube life", "Laser spot"]],
   ["Speed & precision", ["Max engraving speed", "Acceleration", "Positioning accuracy", "Max resolution"]],
-  ["Work area", ["Work area", "Z-axis travel", "Pass-through"]],
+  ["Work area", ["Work area", "X-axis travel", "Z-axis travel", "Pass-through"]],
   ["Smart features", ["Autofocus", "Camera", "Red dot positioning", "Connectivity", "Software", "Control panel"]],
   ["Machine", ["Size (L × W × H)", "Weight", "Power"]],
 ];
@@ -98,7 +98,7 @@ export const SPECS = {
   "vertigo-vertical-laser-engraver": {
     "Laser source": "38W RF CO₂", "Cooling": "Air-cooled",
     "Max engraving speed": "800 mm/s", "Acceleration": "3G", "Positioning accuracy": "≤0.01 mm", "Max resolution": "1,000 DPI",
-    "Work area": "Ø 0.62–9.05 in (16–230 mm) cylinders", "Z-axis travel": "11.81 in (300 mm) vertical travel",
+    "Work area": "Ø 0.62–9.05 in (16–230 mm) cylinders", "X-axis travel": "11.81 in (300 mm) vertical travel",
     "Autofocus": "✓ Ø 3.5–9.05 in (89–230 mm)", "Connectivity": "Wi-Fi / USB / Ethernet", "Software": "LightBurn / MakerBoost / RDWorks",
     "Size (L × W × H)": "24.8 × 21.7 × 28.0 in (630 × 550 × 710 mm)", "Weight": "141 lb (64 kg)", "Power": "115V or 220V · 706 W",
   },

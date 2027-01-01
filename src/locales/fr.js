@@ -2565,6 +2565,7 @@ export default {
   "Water (glass tube) + air (RF)": "Eau (tube verre) + air (RF)",
   "Weight": "Poids",
   "XFocus™ motorized": "XFocus™ motorisé",
+  "X-axis travel": "Course de l’axe X",
   "Z-axis travel": "Course de l'axe Z",
   "Ø 0.62–9.05 in (16–230 mm) cylinders": "Cylindres de Ø 0.62–9.05 in (16–230 mm)",
   "{n} specs differ": "{n} caractéristiques différentes",

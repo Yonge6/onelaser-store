@@ -317,7 +317,7 @@ def us_units(sections):
 
 # A figure the team's list (or its workbook) gives in one system only, with the other one beside it: the published metric figure where there is one
 # (user manuals, /blogs/knowledge), worked out otherwise, a shipping box to the nearest 10 mm as Cobra's sizes are.
-BOTH = {
+UNIT_PAIRS = {
     "59.05 × 45.07 × 40.74 in": "59.1 × 45.1 × 40.7 in (1,500 × 1,145 × 1,035 mm)",
     "86.61 × 60.82 × 40.74 in": "86.6 × 60.8 × 40.7 in (2,200 × 1,545 × 1,035 mm)",
     "5.91 in across": "5.91 in (150 mm) across",
@@ -351,13 +351,13 @@ def both_units(sections):
             value = thousands(v["value"])
             if re.match(r"^[\d.,]+(?:(?: × |–)[\d.,]+)* (mm|kg)$", note) and "(" not in value:  # VertiGo's list has the metric figure on a line of its own: that figure stays
                 value, v["value_note"] = "%s (%s)" % (value, thousands(note)), ""
-            v["value"] = BOTH.get(value, value)
+            v["value"] = UNIT_PAIRS.get(value, value)
 
 
 def thousands(text):
-    """1300 × 900 mm, 1085mm → 1,300 × 900 mm, 1,085 mm: one way of writing a metric size, before it is looked up in BOTH."""
+    """1300 × 900 mm, 1085mm → 1,300 × 900 mm, 1,085 mm: one way of writing a metric size, before it is looked up in UNIT_PAIRS."""
     text = re.sub(r"(\d)mm\b", r"\1 mm", text)
-    metric = lambda m: re.sub(r"(?<![\d.,])\d{4,}(?![\d.,])", lambda n: "{:,}".format(int(n.group(0))), m.group(0))
+    metric = lambda m: re.sub(r"(?<![\d.,])\d{4,}(?=(?:\.\d+)?(?![\d.,]))", lambda n: "{:,}".format(int(n.group(0))), m.group(0))
     return re.sub(r"\d[\d.,]*(?:(?: mm)?(?: × |–)\d[\d.,]*)* mm\b(?!/)", lambda m: metric(m).replace(" mm ×", " ×"), text)
 
 

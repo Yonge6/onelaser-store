@@ -36,7 +36,8 @@ for (const size of opts("size")) for (const work of opts("work")) for (const sho
       const exact = fitsExactly(M[key], SIZES[size]);
       if (!exact && p.fit && !/at the limit/.test(p.fit)) bad.add(`${key} / size ${size}: says the piece fits, but the bed is ${M[key].w} × ${M[key].h} in.`);
     }
-    if (/24 × 12 in\. bed/.test(p.lead)) bad.add(`${key}: lead writes the bed as 24 × 12 in.; take it from the catalog`);
+    const bed = /(\d[\d.]*) × (\d[\d.]*) in\.? bed/.exec(p.lead);
+    if (bed && (Math.abs(bed[1] - M[key].w) > 0.06 || Math.abs(bed[2] - M[key].h) > 0.06)) bad.add(`${key}: lead writes the bed as ${bed[1]} × ${bed[2]} in.; it is ${M[key].w} × ${M[key].h}, take it from the catalog`);
     const upKey = p.up && keyOf[p.up.handle];
     if (key === "vertigo" && upKey === "xrf" && !fitsExactly(M.xrf, SIZES[size])) bad.add(`vertigo / size ${size}: offers the XRF for flat pieces that are larger than its bed`);
     if (upKey && !M[upKey].vertical && !fits(M[upKey], SIZES[size])) bad.add(`${key} / size ${size}: suggests ${upKey}, whose bed cannot hold the piece`);

@@ -2565,6 +2565,7 @@ export default {
   "Water (glass tube) + air (RF)": "ガラス管は水冷 + RF は空冷",
   "Weight": "重量",
   "XFocus™ motorized": "XFocus™ 電動",
+  "X-axis travel": "X軸ストローク",
   "Z-axis travel": "Z軸ストローク",
   "Ø 0.62–9.05 in (16–230 mm) cylinders": "Ø 0.62–9.05 in (16–230 mm) の円筒物",
   "{n} specs differ": "{n} 項目が異なります",
