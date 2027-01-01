@@ -449,7 +449,7 @@
  "Red dot": "红点定位",
  "Machine & electrical": "机器与电气规格",
  "Machine size": "机器尺寸",
- "Some builds are {0} in long: check with us before delivery": "部分版本机身长 {0} in，请在送货前向我们确认",
+ "Some builds are {0} in ({1} mm) long: check with us before delivery": "部分版本机身长 {0} in ({1} mm)，请在送货前向我们确认",
  "Machine weight": "机器重量",
  "Outlet": "电源插座",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V，断路器额定电流至少 {2} A",

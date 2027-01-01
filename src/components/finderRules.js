@@ -1,6 +1,6 @@
 /* Machine finder rules, kept apart from the UI so they can be checked on their own.
    Every number comes from the catalog specs (work area, laser source, DPI, speed):
-   - XRF 38W RF, 23.6 × 11.8 in, 2,000 DPI, 1,200 mm/s — desktop.
+   - XRF 38W RF, 24 × 12 in (its own page, "True engraving area"), 2,000 DPI, 1,200 mm/s — desktop.
    - Cobra 8 / 10 / 14: 90 / 100 / 130W glass CO₂, 31.5 × 19.7 / 39.4 × 23.6 / 55.1 × 35.4 in, 1,000 DPI.
    - Hydra 7 Gen2: 70W RF only, 27.6 × 19.7 in. Hydra 9 / 13 / 16 Gen2: 38W RF + 100 / 130 / 150W glass, or 70W RF,
      35.4 × 23.6 / 51.2 × 35.4 / 63 × 39.4 in. All Hydra Gen2: 2,000 DPI, 2,000 mm/s, 4G.
@@ -9,7 +9,7 @@
    TODO(team): sales to confirm weights and wording. */
 
 export const M = {
-  xrf: { handle: "onelaser-xrf-desktop-laser-machine", w: 23.6, h: 11.8, tube: "rf", tier: 1, dpi: 2000 },
+  xrf: { handle: "onelaser-xrf-desktop-laser-machine", w: 24, h: 12, tube: "rf", tier: 1, dpi: 2000 },
   vertigo: { handle: "vertigo-vertical-laser-engraver", w: 0, h: 0, tube: "rf", tier: 1, dpi: 1000, vertical: true },
   cobra8: { handle: "cobra-8-90w-co2-laser-engraver-cutter", w: 31.5, h: 19.69, tube: "glass", tier: 2, dpi: 1000 },
   cobra10: { handle: "cobra-10-100w-co2-laser-engraver-cutter", w: 39.37, h: 23.62, tube: "glass", tier: 2, dpi: 1000 },

@@ -657,9 +657,9 @@
             "group": "Size and setup",
             "text": "A true 24 × 12 in work area, the size most sheet stock is sold in.",
             "lead": "Load a standard 24 × 12 in sheet and run it whole.",
-            "facts": "24 × 12 in work area|25.6 × 13.7 in table|No trimming first",
+            "facts": "24 × 12 in work area|25.6 × 13.8 in table|No trimming first",
             "sections": "",
-            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it."
+            "items": "OneLaser_XRFGen2_Product_Image_BusinessExpansionMainstreamStock_EN_v3.webp | One bed for most materials | The honeycomb table is 25.6 × 13.8 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it."
           }
         },
         "card_16": {
@@ -1131,7 +1131,7 @@
           "type": "row",
           "settings": {
             "label": "Honeycomb table",
-            "value": "25.6 × 13.7 in (650 × 350 mm)",
+            "value": "25.6 × 13.8 in (650 × 350 mm)",
             "value_note": ""
           }
         },

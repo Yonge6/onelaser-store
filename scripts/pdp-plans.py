@@ -241,8 +241,8 @@ def xrf(two):
                      ("icon:lens", "Dust stays off the lens", "The laser head is closed up tight, and its steep nozzle lets smoke slide past instead of settling.")] if two else [])),
             dict(title="Full sheets fit without trimming", group=SS, text="A true 24 × 12 in work area, the size most sheet stock is sold in.",
                  lead="Load a standard 24 × 12 in sheet and run it whole.",
-                 facts="24 × 12 in work area|25.6 × 13.7 in table|No trimming first", image=SHOP + XG + "BusinessExpansionMainstreamStock_EN_v3.webp", sections="", items=[
-                     (XG + "BusinessExpansionMainstreamStock_EN_v3.webp", "One bed for most materials", "The honeycomb table is 25.6 × 13.7 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it.")]),
+                 facts="24 × 12 in work area|25.6 × 13.8 in table|No trimming first", image=SHOP + XG + "BusinessExpansionMainstreamStock_EN_v3.webp", sections="", items=[
+                     (XG + "BusinessExpansionMainstreamStock_EN_v3.webp", "One bed for most materials", "The honeycomb table is 25.6 × 13.8 in (650 × 350 mm), and the laser reaches a true 24 × 12 in (610 × 305 mm) of it.")]),
             dict(title="Add what your shop needs", group=SS, text="Start with the machine. Add automatic air or indoor filtering when the work asks for it.",
                  lead="Nothing here is needed on day one. Each one takes a chore off your hands.",
                  facts="Smart Air Assist|Fume extractor|All sold separately", image_asset="os26-hot-filtrabox.jpg", sections="", items=[
@@ -396,7 +396,7 @@ HM = "OneLaser-Hydra_Gen2-hydra-material-"
 
 def hydra1(n):
     glass, bed, mm = {9: ("100W", "35.4 × 23.6 in", "900 × 600 mm"), 16: ("150W", "63 × 39.4 in", "1,600 × 1,000 mm")}[n]
-    size, note, weight, duct = {9: ("59.05 × 45.07 × 40.74 in", "Some builds are 74.8 in long: check with us before delivery", "628 lb (285 kg)", "5.91 in"),
+    size, note, weight, duct = {9: ("59.05 × 45.07 × 40.74 in", "Some builds are 74.8 in (1,900 mm) long: check with us before delivery", "628 lb (285 kg)", "5.91 in"),
                                 16: ("86.61 × 60.82 × 40.74 in", "", "1,058 lb (480 kg)", "7.87 in")}[n]
     shot = "Hydra-PC__20.jpg" if n == 9 else "hydra-16-gen1-features.jpg"
     first = {9: ["y0YUu-4rx7A", "sJx0-QZcXWo", "g6Dcglv9sxE", "ZQ_VhgOepXE", "0gGxQMZZhOs", "PLChFiyF-hs"], 16: ["HdP62cQVzs0"]}

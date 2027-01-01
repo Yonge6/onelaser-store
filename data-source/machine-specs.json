@@ -9,14 +9,14 @@
   "bestFor": "Personalized gifts, photos and small spaces",
   "specs": [
    "38W RF",
-   "23.6 × 11.8 in (600 × 300 mm)",
+   "24 × 12 in",
    "1,200 mm/s"
   ],
   "powers": [
    38
   ],
   "laser": "38W RF CO₂",
-  "workArea": "23.6 × 11.8 in (600 × 300 mm)",
+  "workArea": "24 × 12 in (610 × 305 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Air-cooled RF · 0.07 mm laser spot",
   "acceleration": "True 3G",
@@ -355,7 +355,7 @@
   "bestFor": "Desktop cutting on a budget",
   "specs": [
    "55W Glass",
-   "23.6 × 11.8 in (600 × 300 mm)",
+   "23.6 × 11.8 in",
    "1,000 mm/s"
   ],
   "laser": "55W Glass CO₂",
@@ -388,7 +388,7 @@
   "bestFor": "Two lasers in one at a lower price",
   "specs": [
    "80W Glass + 38W RF",
-   "28 × 20 in (700 × 500 mm)",
+   "28 × 20 in",
    "1,200 mm/s"
   ],
   "laser": "80W Glass CO₂ + 38W RF CO₂",

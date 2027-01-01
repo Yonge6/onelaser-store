@@ -53,12 +53,12 @@
    "family": "xrf",
    "chips": [
     "38W RF",
-    "23.6 × 11.8 in (600 × 300 mm)",
+    "24 × 12 in",
     "1,200 mm/s"
    ],
    "specs": {
     "Laser source": "38W RF CO₂",
-    "Work area": "23.6 × 11.8 in (600 × 300 mm)",
+    "Work area": "24 × 12 in (610 × 305 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "True 3G",
     "Positioning accuracy": "≤0.01 mm",
@@ -598,7 +598,7 @@
    "family": "xrf",
    "chips": [
     "55W Glass",
-    "23.6 × 11.8 in (600 × 300 mm)",
+    "23.6 × 11.8 in",
     "1,000 mm/s"
    ],
    "specs": {

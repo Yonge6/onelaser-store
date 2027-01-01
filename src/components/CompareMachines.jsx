@@ -27,12 +27,12 @@ import { Icon, Link } from "./ui.jsx";
 
 const WORDS = new Set(SPEC_WORDS);
 const value = (v) => (v ? (WORDS.has(v) ? t(v) : figure(v)) : "—");
-/* The metric figure under the inches or pounds, never broken in the middle on a wide screen; two versions (Pro · Hybrid) one under the other. */
-const METRIC = /([ ]?[(（][^()（）]*(?:mm|kg)[)）])/;
+/* The metric figure after the inches or pounds, on the next line when both do not fit, never broken in the middle on a wide screen; two versions (Pro · Hybrid) one under the other. */
+const METRIC = /([(（][^()（）]*(?:mm|kg)[)）])/;
 const figureLines = (v) => {
-  const s = value(v);
+  const s = value(v).replace(/(\d) (?=(?:in|lb|mm|kg)(?![A-Za-z]))/g, "$1\u00a0"); // the unit stays with its figure
   if (!METRIC.test(s)) return s;
-  return s.split(/ · (?=\p{L}[^·]*[(（])/u).map((line, i) => <span key={i} className="cm-line">{line.split(METRIC).map((x, k) => (k % 2 ? <span key={k} className="cm-metric"> {x.trim()}</span> : x))}</span>);
+  return s.split(/ · (?=\p{L}[^·]*[(（])/u).map((line, i) => <span key={i} className="cm-line">{line.split(METRIC).map((x, k) => (k % 2 ? <span key={k} className="cm-metric">{x}</span> : x))}</span>);
 };
 
 /* Every machine that can be compared, by product line (COMPARE_LINES), with its spec rows. A machine of COMPARE_EXTRA

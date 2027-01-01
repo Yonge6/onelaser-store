@@ -2561,7 +2561,7 @@ export default {
   "Top-cover camera": "Caméra du capot",
   "Tube life": "Durée de vie du tube",
   "Unlimited length": "Longueur illimitée",
-  "Up to 8.5 in (216 mm) with Riser Base": "Jusqu'à 8,5 in (216 mm) avec Riser Base",
+  "Up to 8.5 in (216 mm) with Riser Base": "Jusqu'à 8.5 in (216 mm) avec Riser Base",
   "Water (glass tube) + air (RF)": "Eau (tube verre) + air (RF)",
   "Weight": "Poids",
   "XFocus™ motorized": "XFocus™ motorisé",

@@ -449,7 +449,7 @@
  "Red dot": "Roter Zielpunkt",
  "Machine & electrical": "Maschine und Elektrik",
  "Machine size": "Maschinengröße",
- "Some builds are {0} in long: check with us before delivery": "Manche Ausführungen sind {0} in lang. Bitte vor der Lieferung bei uns nachfragen",
+ "Some builds are {0} in ({1} mm) long: check with us before delivery": "Manche Ausführungen sind {0} in ({1} mm) lang. Bitte vor der Lieferung bei uns nachfragen",
  "Machine weight": "Maschinengewicht",
  "Outlet": "Steckdose",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V, Absicherung mit mindestens {2} A",

@@ -449,7 +449,7 @@
  "Red dot": "Point rouge",
  "Machine & electrical": "Machine et caractéristiques électriques",
  "Machine size": "Dimensions de la machine",
- "Some builds are {0} in long: check with us before delivery": "Certaines versions mesurent {0} in de long. Vérifiez avec nous avant la livraison",
+ "Some builds are {0} in ({1} mm) long: check with us before delivery": "Certaines versions mesurent {0} in ({1} mm) de long. Vérifiez avec nous avant la livraison",
  "Machine weight": "Poids de la machine",
  "Outlet": "Prise électrique",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V, disjoncteur de {2} A ou plus",

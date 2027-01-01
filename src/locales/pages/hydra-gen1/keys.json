@@ -449,7 +449,7 @@
  "Red dot",
  "Machine & electrical",
  "Machine size",
- "Some builds are {0} in long: check with us before delivery",
+ "Some builds are {0} in ({1} mm) long: check with us before delivery",
  "Machine weight",
  "Outlet",
  "{0}–{1}V, {2} A breaker or more",

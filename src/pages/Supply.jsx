@@ -70,7 +70,7 @@ function Stage({ photos, first, name }) {
 /** The store's title as it is; a size (12" × 12") or "1-on-1" never breaks over two lines. */
 const whole = (title) => title.split(/(\d+" × \d+"|\d+-on-\d+)/).map((part, i) => (i % 2 ? <span key={i} className="nb">{part}</span> : part));
 /* What it weighs and measures is for the details further down: it is a point only when there is nothing better to say. */
-const LATER = ["Weight", "Net weight", "Size", "Power"];
+const LATER = ["Weight", "Net weight", "Size", "Size (H × W × D)", "Power"];
 const byUse = (facts) => [...facts].sort((a, b) => LATER.includes(a[0]) - LATER.includes(b[0]));
 /** Up to four facts, as the machine pages' points: [name, text]. */
 const Points = ({ list }) => (list.length ? <ul className="su-points">{list.slice(0, 4).map(([k, v]) => <li key={k}><b>{tf("{x}:", { x: t(k) })}</b> {v}</li>)}</ul> : null);

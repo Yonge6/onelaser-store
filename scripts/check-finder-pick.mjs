@@ -1,11 +1,11 @@
 // Fails the build when the machine finder's "Our pick for you" panel (src/components/finderPick.js) says something the
 // catalog does not back, for any set of answers:
-//  - "fits" for a piece that is larger than the bed (the "up to" sizes are rounded: a 23.6 × 11.8 in. bed is not 24 × 12);
+//  - "fits" for a piece that is larger than the bed (the "up to" sizes are rounded: the XT's 23.6 × 11.8 in. bed is not 24 × 12);
 //  - an upgrade or "also worth a look" machine whose bed cannot hold the visitor's largest piece;
 //  - a fume-filter price that is the single pre-filter instead of the full 3-stage set, or a filter box named for a machine
 //    the catalog does not match it to (Compact X: XRF; Expand X-2: Hydra);
 //  - an upgrade price for a machine with several versions (Pro / Hybrid) that does not say "from";
-//  - a bed size written by hand that differs from the catalog (XRF is 23.6 × 11.8 in., not 24 × 12).
+//  - a bed size written by hand that differs from the catalog (the XRF is 24 × 12 in., as its own page says; the XT 23.6 × 11.8).
 // Fix: build the line from fitsExactly() / fits() in finderRules.js and the variant prices in the catalog.
 import { build } from "esbuild";
 import fs from "fs";

@@ -325,11 +325,11 @@ BOTH = {
     "8.5 in with optional Riser Base": "8.5 in (216 mm) with optional Riser Base",
     "Optional · up to 8.5 in work height": "Optional · up to 8.5 in (216 mm) work height",
     "127 lb": "127 lb (58 kg)",
-    "141.1 lb": "141 lb (64 kg)",
+    "141.1 lb (64 kg)": "141 lb (64 kg)",
     "46.9 × 32.3 × 16.9 in · 172 lb": "46.9 × 32.3 × 16.9 in (1,190 × 820 × 430 mm) · 172 lb (78 kg)",
     "71 × 48 × 45 in · 805 lb": "71 × 48 × 45 in (1,800 × 1,220 × 1,140 mm) · 805 lb (365 kg)",
     "76 × 59 × 45 in · 1,168 lb": "76 × 59 × 45 in (1,930 × 1,500 × 1,140 mm) · 1,168 lb (530 kg)",
-    "24 × 12 in (610mm × 305mm)": "24 × 12 in (610 × 305 mm)",
+    "25.6 × 13.7 in (650 × 350 mm)": "25.6 × 13.8 in (650 × 350 mm)",  # 350 mm is 13.78 in, as the page's own text and the manual say
     "27.56 × 19.69 in (700 × 500 mm)": "27.6 × 19.7 in (700 × 500 mm)",
     "35.43 × 23.62 in (900 × 600 mm)": "35.4 × 23.6 in (900 × 600 mm)",
     "51.18 × 35.43 in (1,300 × 900 mm)": "51.2 × 35.4 in (1,300 × 900 mm)",
@@ -347,13 +347,18 @@ def both_units(sections):
             v = block.get("settings", {})
             if block["type"] != "row" or not v.get("value"):
                 continue
-            note = v.get("value_note") or ""
-            if re.match(r"^[\d.,]+(?:(?: × |–)[\d.,]+)* (mm|kg)$", note) and "(" not in v["value"]:  # VertiGo's list has the metric figure on a line of its own
-                if v["value"] not in BOTH:
-                    v["value"] = "%s (%s)" % (v["value"], note)
-                v["value_note"] = ""
-            v["value"] = BOTH.get(v["value"], v["value"])
-            v["value"] = re.sub(r"\((\d{4}) × ", lambda m: "({:,} × ".format(int(m.group(1))), v["value"])
+            note = (v.get("value_note") or "").strip()
+            value = thousands(v["value"])
+            if re.match(r"^[\d.,]+(?:(?: × |–)[\d.,]+)* (mm|kg)$", note) and "(" not in value:  # VertiGo's list has the metric figure on a line of its own: that figure stays
+                value, v["value_note"] = "%s (%s)" % (value, thousands(note)), ""
+            v["value"] = BOTH.get(value, value)
+
+
+def thousands(text):
+    """1300 × 900 mm, 1085mm → 1,300 × 900 mm, 1,085 mm: one way of writing a metric size, before it is looked up in BOTH."""
+    text = re.sub(r"(\d)mm\b", r"\1 mm", text)
+    metric = lambda m: re.sub(r"(?<![\d.,])\d{4,}(?![\d.,])", lambda n: "{:,}".format(int(n.group(0))), m.group(0))
+    return re.sub(r"\d[\d.,]*(?:(?: mm)?(?: × |–)\d[\d.,]*)* mm\b(?!/)", lambda m: metric(m).replace(" mm ×", " ×"), text)
 
 
 def own_specs(sections, n):

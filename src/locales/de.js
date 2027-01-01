@@ -2561,7 +2561,7 @@ export default {
   "Top-cover camera": "Deckelkamera",
   "Tube life": "Röhrenlebensdauer",
   "Unlimited length": "Unbegrenzte Länge",
-  "Up to 8.5 in (216 mm) with Riser Base": "Bis 8,5 in (216 mm) mit Riser Base",
+  "Up to 8.5 in (216 mm) with Riser Base": "Bis 8.5 in (216 mm) mit Riser Base",
   "Water (glass tube) + air (RF)": "Wasser (Glasröhre) + Luft (RF)",
   "Weight": "Gewicht",
   "XFocus™ motorized": "XFocus™ motorisiert",

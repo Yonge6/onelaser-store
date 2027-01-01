@@ -449,7 +449,7 @@
  "Red dot": "赤色ポインター",
  "Machine & electrical": "本体・電気仕様",
  "Machine size": "本体サイズ",
- "Some builds are {0} in long: check with us before delivery": "仕様によっては全長が{0} inになります。お届け前にお問い合わせください",
+ "Some builds are {0} in ({1} mm) long: check with us before delivery": "仕様によっては全長が{0} in ({1} mm)になります。お届け前にお問い合わせください",
  "Machine weight": "本体重量",
  "Outlet": "コンセント",
  "{0}–{1}V, {2} A breaker or more": "{0}〜{1}V、{2} A以上のブレーカー",

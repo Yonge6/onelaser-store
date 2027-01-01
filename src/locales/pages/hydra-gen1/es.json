@@ -449,7 +449,7 @@
  "Red dot": "Punto rojo",
  "Machine & electrical": "Máquina y sistema eléctrico",
  "Machine size": "Tamaño de la máquina",
- "Some builds are {0} in long: check with us before delivery": "Algunas versiones miden {0} in de largo. Consúltanos antes de la entrega",
+ "Some builds are {0} in ({1} mm) long: check with us before delivery": "Algunas versiones miden {0} in ({1} mm) de largo. Consúltanos antes de la entrega",
  "Machine weight": "Peso de la máquina",
  "Outlet": "Tomacorriente",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V, interruptor automático de {2} A o más",
