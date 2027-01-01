@@ -53,12 +53,12 @@
    "family": "xrf",
    "chips": [
     "38W RF",
-    "23.6 × 11.8 in",
+    "23.6 × 11.8 in (600 × 300 mm)",
     "1,200 mm/s"
    ],
    "specs": {
     "Laser source": "38W RF CO₂",
-    "Work area": "23.6 × 11.8 in",
+    "Work area": "23.6 × 11.8 in (600 × 300 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "True 3G",
     "Positioning accuracy": "≤0.01 mm",
@@ -286,7 +286,7 @@
    ],
    "specs": {
     "Laser source": "70W RF CO₂",
-    "Work area": "27.56 × 19.69 in",
+    "Work area": "27.56 × 19.69 in (700 × 500 mm)",
     "Max engraving speed": "2,000 mm/s",
     "Acceleration": "4G",
     "Positioning accuracy": "≤0.01 mm",
@@ -351,7 +351,7 @@
    ],
    "specs": {
     "Laser source": "38W RF + 100W Glass CO₂, or 70W RF",
-    "Work area": "35.43 × 23.62 in",
+    "Work area": "35.43 × 23.62 in (900 × 600 mm)",
     "Max engraving speed": "2,000 mm/s",
     "Acceleration": "4G",
     "Positioning accuracy": "≤0.01 mm",
@@ -416,7 +416,7 @@
    ],
    "specs": {
     "Laser source": "38W RF + 130W Glass CO₂, or 70W RF",
-    "Work area": "51.18 × 35.43 in",
+    "Work area": "51.18 × 35.43 in (1,300 × 900 mm)",
     "Max engraving speed": "2,000 mm/s",
     "Acceleration": "4G",
     "Positioning accuracy": "≤0.01 mm",
@@ -481,7 +481,7 @@
    ],
    "specs": {
     "Laser source": "38W RF + 150W Glass CO₂, or 70W RF",
-    "Work area": "62.99 × 39.37 in",
+    "Work area": "62.99 × 39.37 in (1,600 × 1,000 mm)",
     "Max engraving speed": "2,000 mm/s",
     "Acceleration": "4G",
     "Positioning accuracy": "≤0.01 mm",
@@ -533,17 +533,17 @@
    "family": "vertigo",
    "chips": [
     "38W RF",
-    "Ø 16–230 mm",
+    "Ø 0.62–9.05 in",
     "800 mm/s"
    ],
    "specs": {
     "Laser source": "38W RF CO₂",
-    "Work area": "300 mm X travel; Ø 16–230 mm manual focus",
+    "Work area": "11.81 in (300 mm) X travel; Ø 0.62–9.05 in (16–230 mm) manual focus",
     "Max engraving speed": "800 mm/s",
     "Acceleration": "3G",
     "Positioning accuracy": "≤0.01 mm",
     "Max resolution": "1,000 DPI",
-    "Key capability": "Integrated rotary · Ø 89–230 mm autofocus range",
+    "Key capability": "Integrated rotary · Ø 3.5–9.05 in (89–230 mm) autofocus range",
     "Product line": "VertiGo™"
    }
   },
@@ -598,12 +598,12 @@
    "family": "xrf",
    "chips": [
     "55W Glass",
-    "23.6 × 11.8 in",
+    "23.6 × 11.8 in (600 × 300 mm)",
     "1,000 mm/s"
    ],
    "specs": {
     "Laser source": "55W Glass CO₂",
-    "Work area": "23.6 × 11.8 in",
+    "Work area": "23.6 × 11.8 in (600 × 300 mm)",
     "Max engraving speed": "1,000 mm/s",
     "Acceleration": "3G",
     "Positioning accuracy": "≤0.01 mm",
@@ -660,7 +660,7 @@
    ],
    "specs": {
     "Laser source": "100W Glass CO₂ + 38W RF CO₂",
-    "Work area": "35.43 × 23.62 in",
+    "Work area": "35.43 × 23.62 in (900 × 600 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "3G",
     "Positioning accuracy": "≤0.01 mm",
@@ -717,7 +717,7 @@
    ],
    "specs": {
     "Laser source": "150W Glass CO₂ + 38W RF CO₂",
-    "Work area": "62.99 × 39.37 in",
+    "Work area": "62.99 × 39.37 in (1,600 × 1,000 mm)",
     "Max engraving speed": "1,200 mm/s",
     "Acceleration": "3G",
     "Positioning accuracy": "≤0.01 mm",

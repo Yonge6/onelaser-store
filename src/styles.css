@@ -1799,6 +1799,8 @@ ul { list-style: none; }
 /* machines differ here: one value per column, full strength */
 .cm-row.differs p { font-size: 18px; line-height: 27px; font-weight: 600; color: #1d1d1f; }
 .cm-row.differs h4 { color: #1d1d1f; }
+.cm-line { display: block; } .cm-metric { display: inline-block; white-space: nowrap; }
+.cm-row.differs .cm-metric { font-weight: 500; color: #6e6e73; } .cm.dark .cm-row.differs .cm-metric { color: #a1a1a6; }
 /* every machine shown is the same here: one value across the row, quieter */
 .cm-row.same .cm-one { grid-column: 1 / -1; font-size: 16px; line-height: 24px; font-weight: 400; color: #6e6e73; }
 /* the preview's black product page, under its own section menu */
@@ -1831,6 +1833,7 @@ ul { list-style: none; }
   .cm-row:not(.cm-heads) { padding: 16px 0; }
   .cm-row h4 { margin-bottom: 8px; font-size: 12px; }
   .cm-row.differs p { font-size: 14px; line-height: 21px; }
+  .cm-metric { display: inline; white-space: normal; } .cm-line + .cm-line { margin-top: 6px; }
   .cm-row.same .cm-one { font-size: 14px; line-height: 21px; }
   .cm-best { font-size: 12px; line-height: 18px; }
   .cm-tools { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 12px; }

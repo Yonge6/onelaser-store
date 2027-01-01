@@ -35,7 +35,7 @@ function Pick({ r, kind, a }) {
       <span className="ff-alt-text">
         <small>{t(kind)}</small>
         <b>{p.name}</b>
-        <em>{[p.specs?.["Laser source"]?.split(/;|, or /)[0], p.series === "vertigo" ? "Ø 16–230 mm" : shortArea(p.specs?.["Work area"]), money(v.price)].filter(Boolean).join(" · ")}</em>
+        <em>{[p.specs?.["Laser source"]?.split(/;|, or /)[0], p.series === "vertigo" ? "Ø 0.62–9.05 in" : shortArea(p.specs?.["Work area"]), money(v.price)].filter(Boolean).join(" · ")}</em>
       </span>
       <Icon name="chevron" size={18} />
     </Link>

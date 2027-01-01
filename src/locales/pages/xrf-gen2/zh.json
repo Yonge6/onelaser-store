@@ -395,7 +395,6 @@
  "{0} × {1} in ({2}mm × {3}mm)": "{0} × {1} in（{2} mm × {3} mm）",
  "Honeycomb table": "蜂窝工作台",
  "Maximum work height": "最大加工高度",
- "{0} in with optional Riser Base": "加装增高底座后达 {0} in",
  "Maximum length": "最大长度",
  "Unlimited with pass-through workflow": "直通加工，长度不限",
  "Control & software": "控制与软件",
@@ -424,7 +423,6 @@
  "Optional expansion": "可选扩展",
  "Smart Air Control": "Smart Air 控制",
  "Riser Base": "增高底座",
- "Optional · up to {0} in work height": "可选 · 加工高度最高 {0} in",
  "Automatic Conveyor": "自动送料传送带",
  "Optional · unlimited-length workflow": "可选 · 加工长度不限",
  "Rotary / Fume Extractor / {0} in lens": "旋转轴 / 排烟净化器 / {0} in 镜片",
@@ -1247,5 +1245,7 @@
  "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com：订单、物流、保修、技术帮助",
  "Email sales": "邮件联系销售",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com：产品信息、价格、下单",
- "Send us a message": "给我们留言"
+ "Send us a message": "给我们留言",
+ "{0} in ({1} mm) with optional Riser Base": "加装增高底座后达 {0} in ({1} mm)",
+ "Optional · up to {0} in ({1} mm) work height": "可选 · 加工高度最高 {0} in ({1} mm)"
 }

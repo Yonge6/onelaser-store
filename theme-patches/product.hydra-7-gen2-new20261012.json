@@ -2156,7 +2156,7 @@
           "type": "row",
           "settings": {
             "label": "Work area",
-            "value": "27.56 × 19.69 in (700 × 500 mm)",
+            "value": "27.6 × 19.7 in (700 × 500 mm)",
             "value_note": ""
           }
         },
@@ -2164,7 +2164,7 @@
           "type": "row",
           "settings": {
             "label": "Hydra 9",
-            "value": "35.43 × 23.62 in (900 × 600 mm)",
+            "value": "35.4 × 23.6 in (900 × 600 mm)",
             "value_note": ""
           },
           "disabled": true
@@ -2173,7 +2173,7 @@
           "type": "row",
           "settings": {
             "label": "Hydra 13",
-            "value": "51.18 × 35.43 in (1,300 × 900 mm)",
+            "value": "51.2 × 35.4 in (1,300 × 900 mm)",
             "value_note": ""
           },
           "disabled": true
@@ -2182,7 +2182,7 @@
           "type": "row",
           "settings": {
             "label": "Hydra 16",
-            "value": "62.99 × 39.37 in (1,600 × 1,000 mm)",
+            "value": "63 × 39.4 in (1,600 × 1,000 mm)",
             "value_note": ""
           },
           "disabled": true

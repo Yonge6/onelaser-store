@@ -315,6 +315,47 @@ def us_units(sections):
                         v[k] = re.sub(r"(\d+) ?kg", lambda m: "{:,} lb ({} kg)".format(round(int(m.group(1)) * 2.20462), m.group(1)), x)
 
 
+# A figure the team's list (or its workbook) gives in one system only, with the other one beside it: the published metric figure where there is one
+# (user manuals, /blogs/knowledge), worked out otherwise, a shipping box to the nearest 10 mm as Cobra's sizes are.
+BOTH = {
+    "59.05 × 45.07 × 40.74 in": "59.1 × 45.1 × 40.7 in (1,500 × 1,145 × 1,035 mm)",
+    "86.61 × 60.82 × 40.74 in": "86.6 × 60.8 × 40.7 in (2,200 × 1,545 × 1,035 mm)",
+    "5.91 in across": "5.91 in (150 mm) across",
+    "7.87 in across": "7.87 in (200 mm) across",
+    "8.5 in with optional Riser Base": "8.5 in (216 mm) with optional Riser Base",
+    "Optional · up to 8.5 in work height": "Optional · up to 8.5 in (216 mm) work height",
+    "127 lb": "127 lb (58 kg)",
+    "141.1 lb": "141 lb (64 kg)",
+    "46.9 × 32.3 × 16.9 in · 172 lb": "46.9 × 32.3 × 16.9 in (1,190 × 820 × 430 mm) · 172 lb (78 kg)",
+    "71 × 48 × 45 in · 805 lb": "71 × 48 × 45 in (1,800 × 1,220 × 1,140 mm) · 805 lb (365 kg)",
+    "76 × 59 × 45 in · 1,168 lb": "76 × 59 × 45 in (1,930 × 1,500 × 1,140 mm) · 1,168 lb (530 kg)",
+    "24 × 12 in (610mm × 305mm)": "24 × 12 in (610 × 305 mm)",
+    "27.56 × 19.69 in (700 × 500 mm)": "27.6 × 19.7 in (700 × 500 mm)",
+    "35.43 × 23.62 in (900 × 600 mm)": "35.4 × 23.6 in (900 × 600 mm)",
+    "51.18 × 35.43 in (1,300 × 900 mm)": "51.2 × 35.4 in (1,300 × 900 mm)",
+    "62.99 × 39.37 in (1,600 × 1,000 mm)": "63 × 39.4 in (1,600 × 1,000 mm)",
+}
+
+
+def both_units(sections):
+    """Every size, travel and weight of the spec list in inches or pounds, the metric figure in brackets after it, written one way
+    (the user, 2027-01-01: "统一标准 毫米和英寸 还有重量等"). Run last; on its own output it changes nothing. Kept by scripts/check-units.mjs."""
+    for s in sections.values():
+        if s["type"] != "Product-specs-accordion":
+            continue
+        for block in s.get("blocks", {}).values():
+            v = block.get("settings", {})
+            if block["type"] != "row" or not v.get("value"):
+                continue
+            note = v.get("value_note") or ""
+            if re.match(r"^[\d.,]+(?:(?: × |–)[\d.,]+)* (mm|kg)$", note) and "(" not in v["value"]:  # VertiGo's list has the metric figure on a line of its own
+                if v["value"] not in BOTH:
+                    v["value"] = "%s (%s)" % (v["value"], note)
+                v["value_note"] = ""
+            v["value"] = BOTH.get(v["value"], v["value"])
+            v["value"] = re.sub(r"\((\d{4}) × ", lambda m: "({:,} × ".format(int(m.group(1))), v["value"])
+
+
 def own_specs(sections, n):
     """The Hydra Gen2 pages share one table with all four sizes in it. Each page shows its own machine's figures (the user,
     12-21: the Hydra page is the sample for the others); the sizes stand side by side under "Which size fits your shop?".
@@ -942,6 +983,7 @@ elif __name__ == "__main__":
         if any(theirs.values()) and edited:
             raise SystemExit("%s: %s edited in the theme editor (or an unknown version of ours). Bring the edits into the plan here and into theme-patches/%s first." % (name, ", ".join(edited), name))
         data = follow(data, plan, sample) if plan.get("flow") else shorten(data, plan)
+        both_units(data["sections"])
         assert len(data["order"]) <= 25 and len(set(data["order"])) == len(data["order"]), name
         ready[name] = data
     # nothing is written until every page came out right

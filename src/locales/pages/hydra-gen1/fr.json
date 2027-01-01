@@ -454,7 +454,6 @@
  "Outlet": "Prise électrique",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V, disjoncteur de {2} A ou plus",
  "Exhaust port": "Sortie d’extraction",
- "{0} in across": "{0} in de diamètre",
  "Safety": "Sécurité",
  "Laser stops when a cover opens": "Le laser s’arrête dès qu’un capot s’ouvre",
  "Covers": "Capots",
@@ -751,5 +750,6 @@
  "Email sales": "Écrire aux ventes",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com : infos produits, prix, commandes",
  "Send us a message": "Envoyez-nous un message",
- "Our U.S. team replies within one business day.": "Notre équipe aux États-Unis répond sous un jour ouvré."
+ "Our U.S. team replies within one business day.": "Notre équipe aux États-Unis répond sous un jour ouvré.",
+ "{0} in ({1} mm) across": "{0} in ({1} mm) de diamètre"
 }

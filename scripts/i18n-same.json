@@ -33,7 +33,6 @@
   "1,200 mm/s",
   "90–130W CO₂",
   "2,000 mm/s · 4G",
-  "Ø 16–230 mm",
   "800 mm/s",
   "12 × 12 in.",
   "24 × 12 in.",
@@ -116,7 +115,9 @@
   "Apple Pay",
   "Discover",
   "Google Pay",
-  "Amazon Pay"
+  "Amazon Pay",
+  "1.6 gal (6 L)",
+  "2.6 gal/min (10 L/min)"
  ],
  "markup": [
   "alt=\"Venmo\"",

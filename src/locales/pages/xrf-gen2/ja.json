@@ -395,7 +395,6 @@
  "{0} × {1} in ({2}mm × {3}mm)": "{0} × {1} in（{2} mm × {3} mm）",
  "Honeycomb table": "ハニカムテーブル",
  "Maximum work height": "最大加工高さ",
- "{0} in with optional Riser Base": "オプションのライザーベース装着時 {0} in",
  "Maximum length": "最大長",
  "Unlimited with pass-through workflow": "通し加工で長さ無制限",
  "Control & software": "操作とソフトウェア",
@@ -424,7 +423,6 @@
  "Optional expansion": "拡張オプション",
  "Smart Air Control": "Smart Air 制御",
  "Riser Base": "ライザーベース",
- "Optional · up to {0} in work height": "オプション · 最大加工高さ {0} in",
  "Automatic Conveyor": "自動コンベア",
  "Optional · unlimited-length workflow": "オプション · 長さ制限なしの加工",
  "Rotary / Fume Extractor / {0} in lens": "ロータリー / 集煙機 / {0} in レンズ",
@@ -1247,5 +1245,7 @@
  "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com：ご注文、配送、保証、技術サポート",
  "Email sales": "メールで営業に問い合わせ",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com：製品情報、価格、ご注文",
- "Send us a message": "メッセージを送る"
+ "Send us a message": "メッセージを送る",
+ "{0} in ({1} mm) with optional Riser Base": "オプションのライザーベース装着時 {0} in ({1} mm)",
+ "Optional · up to {0} in ({1} mm) work height": "オプション · 最大加工高さ {0} in ({1} mm)"
 }

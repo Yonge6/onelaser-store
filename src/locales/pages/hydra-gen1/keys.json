@@ -454,7 +454,7 @@
  "Outlet",
  "{0}–{1}V, {2} A breaker or more",
  "Exhaust port",
- "{0} in across",
+ "{0} in ({1} mm) across",
  "Safety",
  "Laser stops when a cover opens",
  "Covers",

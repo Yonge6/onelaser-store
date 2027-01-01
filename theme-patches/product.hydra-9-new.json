@@ -1207,7 +1207,7 @@
           "type": "row",
           "settings": {
             "label": "Machine size",
-            "value": "59.05 × 45.07 × 40.74 in",
+            "value": "59.1 × 45.1 × 40.7 in (1,500 × 1,145 × 1,035 mm)",
             "value_note": "Some builds are 74.8 in long: check with us before delivery"
           }
         },
@@ -1231,7 +1231,7 @@
           "type": "row",
           "settings": {
             "label": "Exhaust port",
-            "value": "5.91 in across",
+            "value": "5.91 in (150 mm) across",
             "value_note": ""
           }
         },

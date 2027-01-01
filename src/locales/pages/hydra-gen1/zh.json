@@ -454,7 +454,6 @@
  "Outlet": "电源插座",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V，断路器额定电流至少 {2} A",
  "Exhaust port": "排烟口",
- "{0} in across": "直径 {0} in",
  "Safety": "安全防护",
  "Laser stops when a cover opens": "打开防护盖，激光即停",
  "Covers": "防护盖",
@@ -751,5 +750,6 @@
  "Email sales": "邮件联系销售",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com：产品信息、价格、下单",
  "Send us a message": "给我们留言",
- "Our U.S. team replies within one business day.": "我们的美国团队会在一个工作日内回复。"
+ "Our U.S. team replies within one business day.": "我们的美国团队会在一个工作日内回复。",
+ "{0} in ({1} mm) across": "直径 {0} in ({1} mm)"
 }

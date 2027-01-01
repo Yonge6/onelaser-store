@@ -175,3 +175,6 @@ them again without re-reading the draft theme first, since someone may have chan
   the theme editor. Firmware stands under the board it is for. `kb-subnav.liquid` (snippets/) got the link and the two links the live
   theme had gained on 12-30 (Troubleshooting, Q&A); the popular searches are buttons as on live. New look in `src/shopify/kb.css`. All six go live
   together. The MakerBoost download joins once its page is published. Kept by `scripts/check-downloads.mjs` (`--net` asks every address).
+- 2027-01-01 one way of writing sizes and weights ("你都看下统一标准 毫米和英寸 还有重量等"): inches and pounds first, the metric figure in brackets,
+  in every spec list (`both_units()` in `scripts/pdp-templates.py`; 11 machine templates), "Compare models", the refurbished machines and the
+  accessories. Kept by `scripts/check-units.mjs`. The XT's own page is left as it is.

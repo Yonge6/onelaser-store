@@ -454,7 +454,6 @@
  "Outlet": "Tomacorriente",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V, interruptor automático de {2} A o más",
  "Exhaust port": "Salida de extracción",
- "{0} in across": "{0} in de diámetro",
  "Safety": "Seguridad",
  "Laser stops when a cover opens": "El láser se detiene al abrir una cubierta",
  "Covers": "Cubiertas",
@@ -751,5 +750,6 @@
  "Email sales": "Escribir a ventas",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com: información de productos, precios, pedidos",
  "Send us a message": "Envíanos un mensaje",
- "Our U.S. team replies within one business day.": "Nuestro equipo en EE. UU. responde en un día hábil."
+ "Our U.S. team replies within one business day.": "Nuestro equipo en EE. UU. responde en un día hábil.",
+ "{0} in ({1} mm) across": "{0} in ({1} mm) de diámetro"
 }

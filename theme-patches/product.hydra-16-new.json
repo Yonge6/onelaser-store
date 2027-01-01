@@ -1194,7 +1194,7 @@
           "type": "row",
           "settings": {
             "label": "Machine size",
-            "value": "86.61 × 60.82 × 40.74 in",
+            "value": "86.6 × 60.8 × 40.7 in (2,200 × 1,545 × 1,035 mm)",
             "value_note": ""
           }
         },
@@ -1218,7 +1218,7 @@
           "type": "row",
           "settings": {
             "label": "Exhaust port",
-            "value": "7.87 in across",
+            "value": "7.87 in (200 mm) across",
             "value_note": ""
           }
         },

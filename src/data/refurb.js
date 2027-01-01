@@ -24,9 +24,9 @@ const XRF = [
 ];
 /* gen: said beside the price of a new machine of a later generation, so the two are not taken for the same model. */
 export const REFURB_MODELS = {
-  "hydra-7-gen1": { gen: "Gen1", rma: ["OCL-HRA07-8038"], cards: hydra1("80W"), specs: { ...H9, "Laser source": "80W CO₂ glass + 38W RF", "Work area": "28 × 20 in (700 × 500 mm)", "Size (L × W × H)": "66.9 × 41.1 × 40.7 in", "Weight": "556 lb (252 kg)" } },
+  "hydra-7-gen1": { gen: "Gen1", rma: ["OCL-HRA07-8038"], cards: hydra1("80W"), specs: { ...H9, "Laser source": "80W CO₂ glass + 38W RF", "Work area": "28 × 20 in (700 × 500 mm)", "Size (L × W × H)": "66.9 × 41.1 × 40.7 in (1,700 × 1,045 × 1,035 mm)", "Weight": "556 lb (252 kg)" } },
   "hydra-9-gen1": { gen: "Gen1", rma: [], cards: hydra1("100W"), specs: H9 },
-  "hydra-13-gen1": { gen: "Gen1", rma: [], cards: hydra1("130W"), specs: { ...H9, "Laser source": "130W CO₂ glass + 38W RF", "Work area": "51.2 × 35.4 in (1,300 × 900 mm)", "Size (L × W × H)": "74.8 × 56.9 × 40.7 in", "Weight": "933 lb (423 kg)" } },
+  "hydra-13-gen1": { gen: "Gen1", rma: [], cards: hydra1("130W"), specs: { ...H9, "Laser source": "130W CO₂ glass + 38W RF", "Work area": "51.2 × 35.4 in (1,300 × 900 mm)", "Size (L × W × H)": "74.8 × 56.9 × 40.7 in (1,900 × 1,445 × 1,035 mm)", "Weight": "933 lb (423 kg)" } },
   "hydra-16-gen1": { gen: "Gen1", rma: [], cards: hydra1("150W"), specs: SPECS["onelaser-hydra-16-cabinet-dual-laser-system-with150w-glass-tube-and-38w-rf-metal-tube"] },
   "xrf-38w": { gen: "Gen1", rma: ["ODL-XRF-38"], cards: XRF, specs: SPECS["onelaser-xrf-desktop-laser-machine"] },
   "xt-55w": { rma: ["ODL-XT-55"], specs: SPECS["onelaser-xt-desktop-laser-machine"] },

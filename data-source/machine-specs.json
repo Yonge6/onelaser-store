@@ -9,14 +9,14 @@
   "bestFor": "Personalized gifts, photos and small spaces",
   "specs": [
    "38W RF",
-   "23.6 × 11.8 in",
+   "23.6 × 11.8 in (600 × 300 mm)",
    "1,200 mm/s"
   ],
   "powers": [
    38
   ],
   "laser": "38W RF CO₂",
-  "workArea": "23.6 × 11.8 in",
+  "workArea": "23.6 × 11.8 in (600 × 300 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Air-cooled RF · 0.07 mm laser spot",
   "acceleration": "True 3G",
@@ -165,7 +165,7 @@
    70
   ],
   "laser": "70W RF CO₂",
-  "workArea": "27.56 × 19.69 in",
+  "workArea": "27.56 × 19.69 in (700 × 500 mm)",
   "maxSpeed": "2,000 mm/s",
   "keyCapability": "Air-cooled 70W RF · optional fiber upgrade",
   "acceleration": "4G",
@@ -204,7 +204,7 @@
    100
   ],
   "laser": "38W RF + 100W Glass CO₂, or 70W RF",
-  "workArea": "35.43 × 23.62 in",
+  "workArea": "35.43 × 23.62 in (900 × 600 mm)",
   "maxSpeed": "2,000 mm/s",
   "keyCapability": "Hybrid or Pro configuration · Smart Dual Air-Assist",
   "acceleration": "4G",
@@ -245,7 +245,7 @@
    130
   ],
   "laser": "38W RF + 130W Glass CO₂, or 70W RF",
-  "workArea": "51.18 × 35.43 in",
+  "workArea": "51.18 × 35.43 in (1,300 × 900 mm)",
   "maxSpeed": "2,000 mm/s",
   "keyCapability": "Hybrid or Pro configuration · Smart Dual Air-Assist",
   "acceleration": "4G",
@@ -286,7 +286,7 @@
    150
   ],
   "laser": "38W RF + 150W Glass CO₂, or 70W RF",
-  "workArea": "62.99 × 39.37 in",
+  "workArea": "62.99 × 39.37 in (1,600 × 1,000 mm)",
   "maxSpeed": "2,000 mm/s",
   "keyCapability": "Hybrid or Pro configuration · Smart Dual Air-Assist",
   "acceleration": "4G",
@@ -317,16 +317,16 @@
   "bestFor": "Tumblers, mugs, bottles and bulk drinkware orders",
   "specs": [
    "38W RF",
-   "Ø 16–230 mm",
+   "Ø 0.62–9.05 in",
    "800 mm/s"
   ],
   "powers": [
    38
   ],
   "laser": "38W RF CO₂",
-  "workArea": "300 mm X travel; Ø 16–230 mm manual focus",
+  "workArea": "11.81 in (300 mm) X travel; Ø 0.62–9.05 in (16–230 mm) manual focus",
   "maxSpeed": "800 mm/s",
-  "keyCapability": "Integrated rotary · Ø 89–230 mm autofocus range",
+  "keyCapability": "Integrated rotary · Ø 3.5–9.05 in (89–230 mm) autofocus range",
   "acceleration": "3G",
   "positioningAccuracy": "≤0.01 mm",
   "maxResolution": "1,000 DPI",
@@ -355,11 +355,11 @@
   "bestFor": "Desktop cutting on a budget",
   "specs": [
    "55W Glass",
-   "23.6 × 11.8 in",
+   "23.6 × 11.8 in (600 × 300 mm)",
    "1,000 mm/s"
   ],
   "laser": "55W Glass CO₂",
-  "workArea": "23.6 × 11.8 in",
+  "workArea": "23.6 × 11.8 in (600 × 300 mm)",
   "maxSpeed": "1,000 mm/s",
   "keyCapability": "Built-in water cooling · 5MP camera",
   "acceleration": "3G",
@@ -388,11 +388,11 @@
   "bestFor": "Two lasers in one at a lower price",
   "specs": [
    "80W Glass + 38W RF",
-   "28 × 20 in",
+   "28 × 20 in (700 × 500 mm)",
    "1,200 mm/s"
   ],
   "laser": "80W Glass CO₂ + 38W RF CO₂",
-  "workArea": "28 × 20 in",
+  "workArea": "28 × 20 in (700 × 500 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Dual-laser cabinet · 5MP camera",
   "acceleration": "3G",
@@ -427,7 +427,7 @@
    "1,200 mm/s"
   ],
   "laser": "100W Glass CO₂ + 38W RF CO₂",
-  "workArea": "35.43 × 23.62 in",
+  "workArea": "35.43 × 23.62 in (900 × 600 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Dual-laser cabinet · 5MP camera",
   "acceleration": "3G",
@@ -463,7 +463,7 @@
    "1,200 mm/s"
   ],
   "laser": "150W Glass CO₂ + 38W RF CO₂",
-  "workArea": "62.99 × 39.37 in",
+  "workArea": "62.99 × 39.37 in (1,600 × 1,000 mm)",
   "maxSpeed": "1,200 mm/s",
   "keyCapability": "Dual-laser cabinet · 5MP camera",
   "acceleration": "3G",

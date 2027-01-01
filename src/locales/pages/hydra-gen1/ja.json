@@ -454,7 +454,6 @@
  "Outlet": "コンセント",
  "{0}–{1}V, {2} A breaker or more": "{0}〜{1}V、{2} A以上のブレーカー",
  "Exhaust port": "排気口",
- "{0} in across": "直径{0} in",
  "Safety": "安全機能",
  "Laser stops when a cover opens": "カバーを開けるとレーザーが停止",
  "Covers": "カバー",
@@ -751,5 +750,6 @@
  "Email sales": "メールで営業に問い合わせ",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com：製品情報、価格、ご注文",
  "Send us a message": "メッセージを送る",
- "Our U.S. team replies within one business day.": "米国チームが1営業日以内に返信します。"
+ "Our U.S. team replies within one business day.": "米国チームが1営業日以内に返信します。",
+ "{0} in ({1} mm) across": "直径{0} in ({1} mm)"
 }

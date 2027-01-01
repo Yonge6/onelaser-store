@@ -454,7 +454,6 @@
  "Outlet": "Steckdose",
  "{0}–{1}V, {2} A breaker or more": "{0}–{1}V, Absicherung mit mindestens {2} A",
  "Exhaust port": "Abluftanschluss",
- "{0} in across": "{0} in Durchmesser",
  "Safety": "Sicherheit",
  "Laser stops when a cover opens": "Abdeckung auf, Laser stoppt",
  "Covers": "Abdeckungen",
@@ -751,5 +750,6 @@
  "Email sales": "Vertrieb per E-Mail",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com: Produktinfos, Preise, Bestellung",
  "Send us a message": "Nachricht senden",
- "Our U.S. team replies within one business day.": "Unser US-Team antwortet innerhalb eines Werktags."
+ "Our U.S. team replies within one business day.": "Unser US-Team antwortet innerhalb eines Werktags.",
+ "{0} in ({1} mm) across": "{0} in ({1} mm) Durchmesser"
 }

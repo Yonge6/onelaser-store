@@ -1113,7 +1113,7 @@
           "type": "row",
           "settings": {
             "label": "True engraving area",
-            "value": "24 × 12 in (610mm × 305mm)"
+            "value": "24 × 12 in (610 × 305 mm)"
           }
         },
         "row_aV4BaE": {
@@ -1127,7 +1127,7 @@
           "type": "row",
           "settings": {
             "label": "Maximum work height",
-            "value": "8.5 in with optional Riser Base"
+            "value": "8.5 in (216 mm) with optional Riser Base"
           }
         },
         "row_MbY6mk": {
@@ -1188,14 +1188,14 @@
           "type": "row",
           "settings": {
             "label": "Standalone size",
-            "value": "42.7 × 28.5 × 10.6 in (1085 × 725 × 268 mm)"
+            "value": "42.7 × 28.5 × 10.6 in (1,085 × 725 × 268 mm)"
           }
         },
         "row_VJGATa": {
           "type": "row",
           "settings": {
             "label": "Standalone weight",
-            "value": "127 lb"
+            "value": "127 lb (58 kg)"
           }
         },
         "row_VfhMir": {
@@ -1263,7 +1263,7 @@
           "type": "row",
           "settings": {
             "label": "Riser Base",
-            "value": "Optional · up to 8.5 in work height"
+            "value": "Optional · up to 8.5 in (216 mm) work height"
           }
         },
         "row_Ja6VcL": {
@@ -1337,7 +1337,7 @@
           "type": "row",
           "settings": {
             "label": "Size with Riser Base",
-            "value": "42.7 × 28.5 × 17.4 in (1085 × 725 × 441 mm)",
+            "value": "42.7 × 28.5 × 17.4 in (1,085 × 725 × 441 mm)",
             "value_note": ""
           }
         },
@@ -1345,7 +1345,7 @@
           "type": "row",
           "settings": {
             "label": "Shipping box",
-            "value": "46.9 × 32.3 × 16.9 in · 172 lb",
+            "value": "46.9 × 32.3 × 16.9 in (1,190 × 820 × 430 mm) · 172 lb (78 kg)",
             "value_note": ""
           }
         },

@@ -938,16 +938,16 @@
           "type": "row",
           "settings": {
             "label": "Machine size",
-            "value": "24.8 × 21.65 × 27.95 in",
-            "value_note": "630 × 550 × 710 mm"
+            "value": "24.8 × 21.65 × 27.95 in (630 × 550 × 710 mm)",
+            "value_note": ""
           }
         },
         "row_Caf746": {
           "type": "row",
           "settings": {
             "label": "Machine weight",
-            "value": "141.1 lb",
-            "value_note": "64 kg"
+            "value": "141 lb (64 kg)",
+            "value_note": ""
           }
         },
         "row_FHawcU": {
@@ -1022,16 +1022,16 @@
           "type": "row",
           "settings": {
             "label": "Autofocus diameter",
-            "value": "3.5–9.05 in",
-            "value_note": "89–230 mm"
+            "value": "3.5–9.05 in (89–230 mm)",
+            "value_note": ""
           }
         },
         "row_epDGQ7": {
           "type": "row",
           "settings": {
             "label": "Manual-focus diameter",
-            "value": "0.62–9.05 in",
-            "value_note": "16–230 mm"
+            "value": "0.62–9.05 in (16–230 mm)",
+            "value_note": ""
           }
         },
         "group_8Fy8Yx": {

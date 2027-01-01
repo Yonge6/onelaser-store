@@ -395,7 +395,6 @@
  "{0} × {1} in ({2}mm × {3}mm)": "{0} × {1} in ({2} mm × {3} mm)",
  "Honeycomb table": "Wabentisch",
  "Maximum work height": "Maximale Arbeitshöhe",
- "{0} in with optional Riser Base": "{0} in mit optionalem Erhöhungssockel",
  "Maximum length": "Maximale Länge",
  "Unlimited with pass-through workflow": "Unbegrenzt bei Durchlaufbearbeitung",
  "Control & software": "Steuerung und Software",
@@ -424,7 +423,6 @@
  "Optional expansion": "Optionale Erweiterung",
  "Smart Air Control": "Smart Air Steuerung",
  "Riser Base": "Erhöhungssockel",
- "Optional · up to {0} in work height": "Optional · Bis zu {0} in Arbeitshöhe",
  "Automatic Conveyor": "Automatisches Förderband",
  "Optional · unlimited-length workflow": "Optional · Bearbeitung ohne Längenbegrenzung",
  "Rotary / Fume Extractor / {0} in lens": "Rotationsaufsatz / Absauganlage / Linse mit {0} in",
@@ -1247,5 +1245,7 @@
  "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com: Bestellungen, Versand, Garantie, technische Hilfe",
  "Email sales": "Vertrieb per E-Mail",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com: Produktinfos, Preise, Bestellung",
- "Send us a message": "Nachricht senden"
+ "Send us a message": "Nachricht senden",
+ "{0} in ({1} mm) with optional Riser Base": "{0} in ({1} mm) mit optionalem Erhöhungssockel",
+ "Optional · up to {0} in ({1} mm) work height": "Optional · Bis zu {0} in ({1} mm) Arbeitshöhe"
 }

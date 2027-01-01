@@ -18,7 +18,7 @@ export function quickAnswers(p) {
   else if (glass) out.push(["Can it cut, or only engrave?", { tpl: "Both. The {w}W glass tube is made for cutting wood and acrylic, and it engraves too.", v: { w: watt } }]);
   else if (/70W RF/.test(src)) out.push(["Can it cut, or only engrave?", "Both. The 70W RF laser engraves fine detail and cuts with clean edges."]);
   else out.push(["Can it cut, or only engrave?", "Both, but it's at its best on fine, fast engraving. For thick wood and acrylic, a higher-power glass-tube machine such as Cobra is the better choice."]);
-  if (p.series === "vertigo") out.push(["How big can my items be?", "Round items from 16 to 230 mm across (about 0.6 to 9 in)."]);
+  if (p.series === "vertigo") out.push(["How big can my items be?", "Round items from 0.62 to 9.05 in (16 to 230 mm) across."]);
   else out.push(["How big can my pieces be?", { tpl: "Up to {area}, the size of the work area.", v: { area: shortArea(p.specs?.["Work area"]) } }]);
   out.push(["Do I need a water chiller?", !glass ? "No. It uses an air-cooled RF laser, so no chiller is needed." : p.series === "hydra" ? "Only for the Hybrid version: its glass tube is water-cooled. The Pro version (70W RF) is air-cooled." : "Yes. The glass tube is water-cooled, so you'll need a chiller."]);
   if (p.series !== "vertigo") out.push(["Can it engrave tumblers and other round items?", "Yes, with a rotary attachment (sold separately). If drinkware is most of your work, VertiGo holds tumblers upright with its rotary built in."]);

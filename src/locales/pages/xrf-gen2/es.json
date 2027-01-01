@@ -395,7 +395,6 @@
  "{0} × {1} in ({2}mm × {3}mm)": "{0} × {1} in ({2} mm × {3} mm)",
  "Honeycomb table": "Mesa de panal",
  "Maximum work height": "Altura de trabajo máxima",
- "{0} in with optional Riser Base": "{0} in con base elevadora opcional",
  "Maximum length": "Longitud máxima",
  "Unlimited with pass-through workflow": "Sin límite con paso directo de material",
  "Control & software": "Control y software",
@@ -424,7 +423,6 @@
  "Optional expansion": "Ampliación opcional",
  "Smart Air Control": "Control Smart Air",
  "Riser Base": "Base elevadora",
- "Optional · up to {0} in work height": "Opcional · Altura de trabajo de hasta {0} in",
  "Automatic Conveyor": "Transportador automático",
  "Optional · unlimited-length workflow": "Opcional · Trabajo sin límite de longitud",
  "Rotary / Fume Extractor / {0} in lens": "Rotativo / Extractor de humo / Lente de {0} in",
@@ -1247,5 +1245,7 @@
  "cs@{0}laser.com: orders, shipping, warranty, technical help": "cs@{0}laser.com: pedidos, envíos, garantía, ayuda técnica",
  "Email sales": "Escribir a ventas",
  "sales@{0}laser.com: product info, pricing, ordering": "sales@{0}laser.com: información de productos, precios, pedidos",
- "Send us a message": "Envíanos un mensaje"
+ "Send us a message": "Envíanos un mensaje",
+ "{0} in ({1} mm) with optional Riser Base": "{0} in ({1} mm) con base elevadora opcional",
+ "Optional · up to {0} in ({1} mm) work height": "Opcional · Altura de trabajo de hasta {0} in ({1} mm)"
 }

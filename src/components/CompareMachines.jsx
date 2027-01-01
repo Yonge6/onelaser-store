@@ -27,6 +27,13 @@ import { Icon, Link } from "./ui.jsx";
 
 const WORDS = new Set(SPEC_WORDS);
 const value = (v) => (v ? (WORDS.has(v) ? t(v) : figure(v)) : "—");
+/* The metric figure under the inches or pounds, never broken in the middle on a wide screen; two versions (Pro · Hybrid) one under the other. */
+const METRIC = /([ ]?[(（][^()（）]*(?:mm|kg)[)）])/;
+const figureLines = (v) => {
+  const s = value(v);
+  if (!METRIC.test(s)) return s;
+  return s.split(/ · (?=\p{L}[^·]*[(（])/u).map((line, i) => <span key={i} className="cm-line">{line.split(METRIC).map((x, k) => (k % 2 ? <span key={k} className="cm-metric"> {x.trim()}</span> : x))}</span>);
+};
 
 /* Every machine that can be compared, by product line (COMPARE_LINES), with its spec rows. A machine of COMPARE_EXTRA
    (not in the bundled catalog yet) takes its short name from there, its price and picture from the store; the GitHub
@@ -155,7 +162,7 @@ export default function CompareMachines({ handle = null, picks: given, onPicks, 
             {rows.map(({ r, vals, same }) => (
               <div key={r} className={`cm-row${same ? " same" : " differs"}`}>
                 <h4>{!same && <i className="cm-dot" aria-hidden="true" />}{t(r)}{same && <em>{t("Same")}</em>}</h4>
-                {same ? <p className="cm-one">{value(vals[0])}</p> : vals.map((v, i) => <p key={shown[i].handle}>{value(v)}</p>)}
+                {same ? <p className="cm-one">{figureLines(vals[0])}</p> : vals.map((v, i) => <p key={shown[i].handle}>{figureLines(v)}</p>)}
               </div>
             ))}
           </div>
